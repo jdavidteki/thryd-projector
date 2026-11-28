@@ -33974,14 +33974,14 @@
      ],
      "consequence": "The lines that landed: \"These clueless people can’t hear the weird, na smo smo\", \"#seniorboys[[ami]] - see maaaiiiii guy!!!!!!!\", \"a love letter to the new nigerian.",
      "consequence_job": "j17",
-     "resolved": "letter.hide(feeling=love:Feeling) from j16",
+     "resolved": "letter.hide(feeling=joy:Feeling) from j15",
      "injected": [
       {
        "param": "feeling",
        "class": "Feeling",
-       "instance": "love",
+       "instance": "joy",
        "from_run": "run-788e05",
-       "from_job": "j16",
+       "from_job": "j15",
        "source": "pick"
       }
      ]
@@ -34641,7 +34641,8 @@
    "object": "family",
    "method": "hide",
    "args": [
-    "guess"
+    "guess",
+    "wear"
    ],
    "runs": [
     "run-788e05"
@@ -34654,8 +34655,35 @@
     "emoji": "☔",
     "at": "2026-11-28T16:08:57-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "family.hide(wear)",
+     "emoji": "🐊",
+     "arg": "wear",
+     "run": "run-788e05",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "why do we still wear their wigs? #nnb",
+       "year": "2023",
+       "id": "1720270718120657287"
+      }
+     ],
+     "consequence": "The lines that landed: \"because people love to take freedoms - i'm living them#seniorboys\", \"(because society is such a big baby these days).\", \"debby: but see, that child of god thing is a lie.\" and \"why do we still wear their wigs?",
+     "consequence_job": "j20",
+     "resolved": "family.hide(what=wear:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "wear",
+       "from_run": "run-788e05",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "family.hide(guess)",
      "emoji": "☔",
@@ -34700,6 +34728,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "family.hide",
+     "title": "family.hide(guess)",
+     "run": "run-788e05",
+     "job": "j18",
+     "at": "2026-11-28T16:08:57-05:00",
+     "why": "same method"
+    },
+    {
      "id": "man.hide",
      "title": "man.hide(pride)",
      "run": "run-788e05",
@@ -34722,14 +34758,6 @@
      "job": "j15",
      "at": "2026-11-28T12:31:46-05:00",
      "why": "same method"
-    },
-    {
-     "id": "god.hide",
-     "title": "god.hide(joy)",
-     "run": "run-788e05",
-     "job": "j13",
-     "at": "2026-11-28T12:26:06-05:00",
-     "why": "same method"
     }
    ],
    "faded": false,
@@ -34739,7 +34767,8 @@
    "object": "god",
    "method": "give",
    "args": [
-    "longing"
+    "longing",
+    "society"
    ],
    "runs": [
     "run-788e05"
@@ -34752,8 +34781,34 @@
     "emoji": "🌈",
     "at": "2026-11-28T16:08:57-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "god.give(society)",
+     "emoji": "🦩",
+     "arg": "society",
+     "run": "run-788e05",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "(because society is such a big baby these days).",
+       "year": "2022"
+      }
+     ],
+     "consequence": "The lines that landed: \"because people love to take freedoms - i'm living them#seniorboys\", \"(because society is such a big baby these days).\", \"debby: but see, that child of god thing is a lie.\" and \"why do we still wear their wigs?",
+     "consequence_job": "j20",
+     "resolved": "god.give(what=wear:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "wear",
+       "from_run": "run-788e05",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.give(longing)",
      "emoji": "🌈",
@@ -34799,6 +34854,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "god.give",
+     "title": "god.give(longing)",
+     "run": "run-788e05",
+     "job": "j18",
+     "at": "2026-11-28T16:08:57-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorgehs.give",
      "title": "seniorgehs.give(god)",
      "run": "run-788e05",
@@ -34820,14 +34883,6 @@
      "run": "run-788e05",
      "job": "j15",
      "at": "2026-11-28T12:31:46-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "life.give",
-     "title": "life.give(joy)",
-     "run": "run-788e05",
-     "job": "j14",
-     "at": "2026-11-28T12:29:03-05:00",
      "why": "same method"
     }
    ],
@@ -34903,6 +34958,148 @@
      "run": "run-5a58c4",
      "job": "j53",
      "at": "2026-11-24T15:31:13-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-788e05"
+  },
+  "baba.hears": {
+   "object": "baba",
+   "method": "hears",
+   "args": [
+    "debby"
+   ],
+   "runs": [
+    "run-788e05"
+   ],
+   "defined": {
+    "run": "run-788e05",
+    "job": "j19",
+    "card": "w19",
+    "title": "baba.hears(debby)",
+    "emoji": "🐢",
+    "at": "2026-11-28T16:24:40-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "baba.hears(debby)",
+     "emoji": "🐢",
+     "arg": "debby",
+     "run": "run-788e05",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "debby: but see, that child of god thing is a lie.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "The lines that landed: \"because people love to take freedoms - i'm living them#seniorboys\", \"(because society is such a big baby these days).\", \"debby: but see, that child of god thing is a lie.\" and \"why do we still wear their wigs?",
+     "consequence_job": "j20",
+     "resolved": "baba.hears(what=debby:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "debby",
+       "from_run": "run-788e05",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "debby",
+      "first_run": "run-788e05",
+      "first_job": "j19"
+     }
+    ],
+    "text": "hears(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [],
+   "faded": false,
+   "last_run": "run-788e05"
+  },
+  "seniorboys.break": {
+   "object": "seniorboys",
+   "method": "break",
+   "args": [
+    "love"
+   ],
+   "runs": [
+    "run-788e05"
+   ],
+   "defined": {
+    "run": "run-788e05",
+    "job": "j19",
+    "card": "w19",
+    "title": "seniorboys.break(love)",
+    "emoji": "🦎",
+    "at": "2026-11-28T16:24:40-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.break(love)",
+     "emoji": "🦎",
+     "arg": "love",
+     "run": "run-788e05",
+     "job": "j19",
+     "tweets": [],
+     "consequence": "The lines that landed: \"because people love to take freedoms - i'm living them#seniorboys\", \"(because society is such a big baby these days).\", \"debby: but see, that child of god thing is a lie.\" and \"why do we still wear their wigs?",
+     "consequence_job": "j20",
+     "resolved": "seniorboys.break(feeling=love:Feeling) from j19",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "love",
+       "from_run": "run-788e05",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "feeling",
+      "class": "Feeling",
+      "default": "love",
+      "first_run": "run-5a58c4",
+      "first_job": "j58"
+     }
+    ],
+    "text": "break(feeling: Feeling)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "baba.break",
+     "title": "baba.break(life)",
+     "run": "run-788e05",
+     "job": "j18",
+     "at": "2026-11-28T16:08:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "shaqs.break",
+     "title": "shaqs.break(longing)",
+     "run": "run-788e05",
+     "job": "j17",
+     "at": "2026-11-28T14:14:58-05:00",
      "why": "same method"
     }
    ],
@@ -39234,7 +39431,8 @@
   "baba": [
    "baba.draw",
    "baba.hold",
-   "baba.break"
+   "baba.break",
+   "baba.hears"
   ],
   "back_row_chemistry_subject_third": [
    "person.rest"
@@ -40888,7 +41086,8 @@
   ],
   "seniorboys": [
    "seniorboys.grow",
-   "seniorboys.give"
+   "seniorboys.give",
+   "seniorboys.break"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -66339,6 +66538,8 @@
     "family.hide",
     "god.give",
     "seniorgehs.win",
+    "baba.hears",
+    "seniorboys.break",
     "thryd.importtheme",
     "chrome.add",
     "thryd.log",
@@ -66896,7 +67097,9 @@
     "baba.break",
     "family.hide",
     "god.give",
-    "seniorgehs.win"
+    "seniorgehs.win",
+    "baba.hears",
+    "seniorboys.break"
    ],
    "runs": [
     "run-788e05"
@@ -68814,6 +69017,13 @@
    ],
    "runs": []
   },
+  "ae3eb5c80ae": {
+   "title": "504. out of place",
+   "funcs": [
+    "god.give"
+   ],
+   "runs": []
+  },
   "ae3ee411f127": {
    "title": "304. i can break bread anytime",
    "funcs": [
@@ -69543,7 +69753,8 @@
   "f4e584f1fa52": {
    "title": "**child of god",
    "funcs": [
-    "debby.see"
+    "debby.see",
+    "baba.hears"
    ],
    "runs": []
   },
@@ -70690,6 +70901,9 @@
   ],
   "1*NvIP47QeHIdnCpslvGl3kg.jpeg": [
    "6d72f12ca0c4"
+  ],
+  "1*enL9YOZ-Q6Y-_5-Q0wg99A.png": [
+   "ae3eb5c80ae"
   ],
   "1*A8VcdJRdAnAsX2tFDP9GbQ.gif": [
    "b294af183233"
@@ -72134,7 +72348,8 @@
   "baba": [
    "baba.draw",
    "baba.hold",
-   "baba.break"
+   "baba.break",
+   "baba.hears"
   ],
   "beat": [
    "beat.out"
@@ -72975,7 +73190,8 @@
   ],
   "seniorboys": [
    "seniorboys.grow",
-   "seniorboys.give"
+   "seniorboys.give",
+   "seniorboys.break"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -74152,5 +74368,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-28T16:10:07-05:00"
+ "updated": "2026-11-28T16:25:56-05:00"
 }
