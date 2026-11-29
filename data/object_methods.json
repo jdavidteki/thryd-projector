@@ -35359,7 +35359,8 @@
    "object": "child",
    "method": "hide",
    "args": [
-    "parents"
+    "parents",
+    "check"
    ],
    "runs": [
     "run-606ed7"
@@ -35372,8 +35373,34 @@
     "emoji": "🪵",
     "at": "2026-11-29T01:36:39-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "child.hide(check)",
+     "emoji": "🫧",
+     "arg": "check",
+     "run": "run-606ed7",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "- check her line history to see the last updates",
+       "year": "2024"
+      }
+     ],
+     "consequence": "Fresh blood we need.\", \"check her line history to see the last updates\", \"still right outside, dancing only a few miles from our shores.\" and \"for me!",
+     "consequence_job": "j5",
+     "resolved": "child.hide(who=parents:Person) from j1",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "parents",
+       "from_run": "run-606ed7",
+       "from_job": "j1",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "child.hide(parents)",
      "emoji": "🪵",
@@ -35418,35 +35445,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "football.hide",
+     "title": "football.hide(bits)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.hide",
+     "title": "match.hide(vibes)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "child.hide",
+     "title": "child.hide(parents)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    },
+    {
      "id": "family.hide",
      "title": "family.hide(pls)",
      "run": "run-788e05",
      "job": "j21",
      "at": "2026-11-28T23:44:16-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "family.hide",
-     "title": "family.hide(ive)",
-     "run": "run-788e05",
-     "job": "j20",
-     "at": "2026-11-28T22:28:48-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "family.hide",
-     "title": "family.hide(wear)",
-     "run": "run-788e05",
-     "job": "j19",
-     "at": "2026-11-28T16:24:40-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "family.hide",
-     "title": "family.hide(guess)",
-     "run": "run-788e05",
-     "job": "j18",
-     "at": "2026-11-28T16:08:57-05:00",
      "why": "same method"
     }
    ],
@@ -35672,7 +35699,7 @@
        "instance": "outside",
        "from_run": "run-606ed7",
        "from_job": "j1",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -36374,6 +36401,263 @@
      "run": "run-cf203b",
      "job": "j66",
      "at": "2026-11-27T13:26:27-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "grok.need": {
+   "object": "grok",
+   "method": "need",
+   "args": [
+    "verdict"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j4",
+    "card": "w4",
+    "title": "grok.need(verdict)",
+    "emoji": "🪩",
+    "at": "2026-11-29T02:45:56-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "grok.need(verdict)",
+     "emoji": "🪩",
+     "arg": "verdict",
+     "run": "run-606ed7",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "Verdict from Grok stress test: Signed! Fresh blood we need.",
+       "year": "2026",
+       "id": "2027077610384118083"
+      }
+     ],
+     "consequence": "The lines that landed: \"Verdict from Grok stress test: Signed!",
+     "consequence_job": "j5",
+     "resolved": "grok.need(what=verdict:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "verdict",
+       "from_run": "run-606ed7",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "verdict",
+      "first_run": "run-606ed7",
+      "first_job": "j4"
+     }
+    ],
+    "text": "need(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "signed.need",
+     "title": "signed.need(outside)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lie.need",
+     "title": "lie.need(longing)",
+     "run": "run-788e05",
+     "job": "j16",
+     "at": "2026-11-28T13:22:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "guy.need",
+     "title": "guy.need(therapy)",
+     "run": "run-cf203b",
+     "job": "j39",
+     "at": "2026-11-26T13:15:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "marisol.need",
+     "title": "marisol.need(variety)",
+     "run": "run-5a58c4",
+     "job": "j66",
+     "at": "2026-11-24T21:47:08-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "parents.interactwith": {
+   "object": "parents",
+   "method": "interactwith",
+   "args": [
+    "child"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j4",
+    "card": "w4",
+    "title": "parents.interactwith(child)",
+    "emoji": "🦉",
+    "at": "2026-11-29T02:45:56-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "parents.interactwith(child)",
+     "emoji": "🦉",
+     "arg": "child",
+     "run": "run-606ed7",
+     "job": "j4",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"love was the first real thing that happened to me\".",
+     "consequence_job": "j5",
+     "resolved": "parents.interactwith(what=child:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "child",
+       "from_run": "run-606ed7",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "child",
+      "first_run": "run-788e05",
+      "first_job": "j6"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "signed.give": {
+   "object": "signed",
+   "method": "give",
+   "args": [
+    "outside"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j4",
+    "card": "w4",
+    "title": "signed.give(outside)",
+    "emoji": "🪸",
+    "at": "2026-11-29T02:45:56-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "signed.give(outside)",
+     "emoji": "🪸",
+     "arg": "outside",
+     "run": "run-606ed7",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "still right outside, dancing only a few miles from our shores.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "The lines that landed: \"Verdict from Grok stress test: Signed!",
+     "consequence_job": "j5",
+     "resolved": "signed.give(where=outside:Place) from j4",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "outside",
+       "from_run": "run-606ed7",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "where",
+      "class": "Place",
+      "default": "outside",
+      "first_run": "run-606ed7",
+      "first_job": "j1"
+     }
+    ],
+    "text": "give(where: Place)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "baba.give",
+     "title": "baba.give(tiwwn)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "namco.give",
+     "title": "namco.give(naija)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.give",
+     "title": "god.give(play)",
+     "run": "run-788e05",
+     "job": "j21",
+     "at": "2026-11-28T23:44:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.give",
+     "title": "god.give(praise)",
+     "run": "run-788e05",
+     "job": "j20",
+     "at": "2026-11-28T22:28:48-05:00",
      "why": "same method"
     }
    ],
@@ -41433,6 +41717,9 @@
   "green": [
    "green.passport"
   ],
+  "grok": [
+   "grok.need"
+  ],
   "grok_aunty_figure": [
    "person.rest"
   ],
@@ -42115,7 +42402,8 @@
    "person.rest"
   ],
   "parents": [
-   "parents.taught"
+   "parents.taught",
+   "parents.interactwith"
   ],
   "part": [
    "part.d",
@@ -42421,7 +42709,8 @@
    "sia.count"
   ],
   "signed": [
-   "signed.need"
+   "signed.need",
+   "signed.give"
   ],
   "sinzling": [
    "sinzling.juniorboys"
@@ -50469,6 +50758,7 @@
     "from": "d15604eed466",
     "title": "803. excuse me",
     "funcs": [
+     "child.hide",
      "bumbum.what",
      "history.see"
     ]
@@ -67786,7 +68076,10 @@
     "match.return",
     "football.hide",
     "match.break",
-    "match.love"
+    "match.love",
+    "grok.need",
+    "parents.interactwith",
+    "signed.give"
    ]
   },
   "run-65400f": {
@@ -69500,6 +69793,13 @@
    ],
    "runs": []
   },
+  "6f5952618f14": {
+   "title": "powerhouses2: the oracle",
+   "funcs": [
+    "signed.give"
+   ],
+   "runs": []
+  },
   "7031937aab0a": {
    "title": "1103. the world has finished dancing",
    "funcs": [
@@ -70367,7 +70667,10 @@
     "match.return",
     "football.hide",
     "match.break",
-    "match.love"
+    "match.love",
+    "grok.need",
+    "parents.interactwith",
+    "signed.give"
    ],
    "runs": [
     "run-606ed7"
@@ -70754,7 +71057,8 @@
    "title": "803. excuse me",
    "funcs": [
     "history.see",
-    "bumbum.what"
+    "bumbum.what",
+    "child.hide"
    ],
    "runs": []
   },
@@ -72259,6 +72563,9 @@
   ],
   "1*89QLNQXrTQMp1hCKNoKEzA.gif": [
    "ac7459359b3d"
+  ],
+  "1*dnKxaDr8ZQHxmHxsUCxAeQ.png": [
+   "6f5952618f14"
   ],
   "1*caHcC60SRLE7nr8l-mXc1w.jpeg": [
    "75c8a354a7c7"
@@ -74094,6 +74401,9 @@
   "green": [
    "green.passport"
   ],
+  "grok": [
+   "grok.need"
+  ],
   "guy": [
    "guy.wan",
    "guy.can",
@@ -74452,7 +74762,8 @@
    "oyinboman.know"
   ],
   "parents": [
-   "parents.taught"
+   "parents.taught",
+   "parents.interactwith"
   ],
   "part": [
    "part.d",
@@ -74648,7 +74959,8 @@
    "sia.count"
   ],
   "signed": [
-   "signed.need"
+   "signed.need",
+   "signed.give"
   ],
   "sinzling": [
    "sinzling.juniorboys"
@@ -75365,7 +75677,8 @@
    "Foldable"
   ],
   "child": [
-   "Foldable"
+   "Foldable",
+   "Readable"
   ],
   "football": [
    "Foldable"
@@ -75374,6 +75687,7 @@
   "match": [
    "Foldable"
   ],
+  "grok": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -75794,8 +76108,10 @@
    "baba",
    "child",
    "football",
+   "grok",
    "match",
    "namco",
+   "parents",
    "signed"
   ]
  },
@@ -75814,5 +76130,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T02:26:16-05:00"
+ "updated": "2026-11-29T02:47:00-05:00"
 }

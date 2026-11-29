@@ -26360,7 +26360,7 @@
   },
   "run-606ed7": {
    "forked_from": "safe:acf6b4479989",
-   "head": "0b7d1e05d3",
+   "head": "6316fb4275",
    "commits": [
     {
      "id": "64ce00bb6c",
@@ -26432,10 +26432,6 @@
        [
         "naija",
         "Thing"
-       ],
-       [
-        "outside",
-        "Place"
        ]
       ]
      }
@@ -26598,6 +26594,124 @@
        ]
       ]
      }
+    },
+    {
+     "id": "6316fb4275",
+     "parent": "0b7d1e05d3",
+     "branch": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_6b074f2a9e",
+        "object": "grok",
+        "kind": "state",
+        "code": "grok.need(verdict);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d5881fe102",
+        "object": "child",
+        "kind": "consequence",
+        "code": "child.receives(grok.verdict); child.set('verdict', 'signed! fresh blood we need');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bd63eff626",
+        "object": "child",
+        "kind": "state",
+        "code": "child.hide(check);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dac66cd807",
+        "object": "parents",
+        "kind": "consequence",
+        "code": "parents.receives(child.check); parents.set('check', 'history to see the last updates');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_30a18cc3b6",
+        "object": "signed",
+        "kind": "state",
+        "code": "signed.give(outside);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b64d8948fe",
+        "object": "child",
+        "kind": "consequence",
+        "code": "child.receives(signed.outside); child.set('outside', 'a few miles from our shores');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_69fcbebc89",
+        "object": "parents",
+        "kind": "state",
+        "code": "parents.interactwith(child);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_464b268736",
+        "object": "naija",
+        "kind": "consequence",
+        "code": "naija.receives(parents.state); naija.set('state', 'i tried…i tried');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 8,
+      "functions": [
+       {
+        "func": "child.hide",
+        "title": "child.hide(check)",
+        "op": "call"
+       },
+       {
+        "func": "grok.need",
+        "title": "grok.need(verdict)",
+        "op": "define"
+       },
+       {
+        "func": "parents.interactwith",
+        "title": "parents.interactwith(child)",
+        "op": "define"
+       },
+       {
+        "func": "signed.give",
+        "title": "signed.give(outside)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "check",
+        "Action"
+       ],
+       [
+        "verdict",
+        "Thing"
+       ],
+       [
+        "child",
+        "Thing"
+       ],
+       [
+        "outside",
+        "Place"
+       ]
+      ]
+     }
     }
    ]
   }
@@ -26632,8 +26746,8 @@
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "539a558721",
-  "run-606ed7": "0b7d1e05d3"
+  "run-606ed7": "6316fb4275"
  },
- "commits": 269,
- "updated": "2026-11-29T02:26:16-05:00"
+ "commits": 270,
+ "updated": "2026-11-29T02:46:59-05:00"
 }

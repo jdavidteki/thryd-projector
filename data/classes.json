@@ -109,8 +109,8 @@
     "give",
     "say"
    ],
-   "instances": 575,
-   "arg_instances": 235,
+   "instances": 576,
+   "arg_instances": 236,
    "parent": null,
    "chain": [
     "Thing"
@@ -187,6 +187,7 @@
    ],
    "overrides": {},
    "implements": [
+    "Foldable",
     "Playable",
     "Readable",
     "Speakable",
@@ -1541,7 +1542,8 @@
    "first_job": "j11",
    "source": "pick",
    "runs": [
-    "run-bd649b"
+    "run-bd649b",
+    "run-606ed7"
    ],
    "tweets": [
     {
@@ -1573,7 +1575,8 @@
    "first_job": "j6",
    "source": "pick",
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-606ed7"
    ],
    "tweets": [
     {
@@ -6417,7 +6420,12 @@
    "runs": [
     "run-606ed7"
    ],
-   "tweets": []
+   "tweets": [
+    {
+     "text": "still right outside, dancing only a few miles from our shores.",
+     "year": "2022"
+    }
+   ]
   },
   "own": {
    "class": "Thing",
@@ -9563,6 +9571,23 @@
     }
    ]
   },
+  "verdict": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j4",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": [
+    {
+     "text": "Verdict from Grok stress test: Signed! Fresh blood we need.",
+     "year": "2026",
+     "id": "2027077610384118083"
+    }
+   ]
+  },
   "veryhot": {
    "class": "Thing",
    "cue": "default",
@@ -12662,12 +12687,6 @@
     "pick"
    ],
    [
-    "outside",
-    "Place",
-    "j1",
-    "pick"
-   ],
-   [
     "tiwwn",
     "Thing",
     "j2",
@@ -12701,6 +12720,30 @@
     "first",
     "Thing",
     "j3",
+    "pick"
+   ],
+   [
+    "check",
+    "Action",
+    "j4",
+    "pick"
+   ],
+   [
+    "verdict",
+    "Thing",
+    "j4",
+    "pick"
+   ],
+   [
+    "child",
+    "Thing",
+    "j4",
+    "pick"
+   ],
+   [
+    "outside",
+    "Place",
+    "j4",
     "pick"
    ],
    [
@@ -15663,6 +15706,9 @@
   "football.hide": "hide(what: Thing)",
   "match.break": "break(what: Thing)",
   "match.love": "love(what: Thing)",
+  "grok.need": "need(what: Thing)",
+  "parents.interactwith": "interactwith(what: Thing)",
+  "signed.give": "give(where: Place)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -15854,6 +15900,7 @@
     "calla",
     "can",
     "chairman",
+    "child",
     "could",
     "crime",
     "debby",
@@ -15890,6 +15937,7 @@
     "vanish"
    ],
    "classes": [
+    "Action",
     "Feeling",
     "Manner",
     "Person",
@@ -16418,8 +16466,10 @@
    "baba",
    "child",
    "football",
+   "grok",
    "match",
    "namco",
+   "parents",
    "signed"
   ]
  },
@@ -16495,5 +16545,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-11-29T02:25:26-05:00"
+ "updated": "2026-11-29T02:46:09-05:00"
 }

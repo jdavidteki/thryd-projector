@@ -15329,6 +15329,36 @@
 "run": "run-606ed7",
 "card": "j1",
 "other": null
+},
+{
+"id": "wt_d5881fe102",
+"kind": "consequence",
+"text": "ripple: child.receives(grok.verdict); child.set('verdict', 'signed! fresh blood we need');",
+"code": "child.receives(grok.verdict); child.set('verdict', 'signed! fresh blood we need');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_bd63eff626",
+"kind": "state",
+"text": "Child hide check: history to see the last updates",
+"code": "child.hide(check);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_b64d8948fe",
+"kind": "consequence",
+"text": "ripple: child.receives(signed.outside); child.set('outside', 'a few miles from our shores');",
+"code": "child.receives(signed.outside); child.set('outside', 'a few miles from our shores');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
 }
 ],
 "signed": [
@@ -15340,6 +15370,16 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j1",
+"other": null
+},
+{
+"id": "wt_30a18cc3b6",
+"kind": "state",
+"text": "Signed give outside: a few miles from our shores",
+"code": "signed.give(outside);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
 "other": null
 }
 ],
@@ -15406,53 +15446,55 @@
 "card": "j3",
 "other": null
 }
+],
+"grok": [
+{
+"id": "wt_6b074f2a9e",
+"kind": "state",
+"text": "Grok need verdict: signed! fresh blood we need",
+"code": "grok.need(verdict);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
+}
+],
+"parents": [
+{
+"id": "wt_dac66cd807",
+"kind": "consequence",
+"text": "ripple: parents.receives(child.check); parents.set('check', 'history to see the last updates');",
+"code": "parents.receives(child.check); parents.set('check', 'history to see the last updates');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_69fcbebc89",
+"kind": "state",
+"text": "Parents interacts with child.",
+"code": "parents.interactwith(child);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
+}
+],
+"naija": [
+{
+"id": "wt_464b268736",
+"kind": "consequence",
+"text": "ripple: naija.receives(parents.state); naija.set('state', 'i tried…i tried');",
+"code": "naija.receives(parents.state); naija.set('state', 'i tried…i tried');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_1817c365c4",
-"ts": "2026-11-27T22:59:15-0500",
-"a": "notnotnotnotyn_nov",
-"b": "ikorodu",
-"code": "notnotnotnotyn_nov.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_nov.code); ikorodu.remembers(ejiro, 'juju code'); }",
-"text": "The ikorodu leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-788e05",
-"card": "j2"
-},
-{
-"id": "wf_e0ea6e4bb5",
-"ts": "2026-11-28T02:41:24-0500",
-"a": "yaba",
-"b": "abeokuta_parlour",
-"code": "yaba.interactwith(abeokuta_parlour){ abeokuta_parlour.receives(yaba.envelope); abeokuta_parlour.remembers(bisola, 'brown envelope'); }",
-"text": "The abeokuta parlour leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-788e05",
-"card": "j6"
-},
-{
-"id": "wf_31b70cf7e8",
-"ts": "2026-11-28T03:28:33-0500",
-"a": "clock",
-"b": "oke_ayo_bus",
-"code": "clock.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(clock.something); }",
-"text": "The oke ayo bus now remembers the clock: The clock hears it (because titi.let(what=finish:Thing) from j13).",
-"author": "cos",
-"run": "run-788e05",
-"card": "j13"
-},
-{
-"id": "wt_94dff6d7ab",
-"ts": "2026-11-28T10:24:42-0500",
-"a": "oke_ayo_bus",
-"b": "samson",
-"code": "samson.interactwith(oke_ayo_bus){ samson.set('cap', 'pulled low on the oke ayo bus so nobody stares at his hair'); }",
-"text": "Samson sits on the Oke Ayo bus with a cap pulled low, so nobody stares at his hair.",
-"author": "cos",
-"run": "run-788e05",
-"card": "j6"
-},
 {
 "id": "wt_aa9c0079f4",
 "ts": "2026-11-28T10:24:42-0500",
@@ -15848,6 +15890,50 @@
 "author": "cos",
 "run": "run-788e05",
 "card": "j6"
+},
+{
+"id": "wt_d5881fe102",
+"ts": "2026-11-29T02:45:56-0500",
+"a": null,
+"b": "child",
+"code": "child.receives(grok.verdict); child.set('verdict', 'signed! fresh blood we need');",
+"text": "ripple: child.receives(grok.verdict); child.set('verdict', 'signed! fresh blood we need');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4"
+},
+{
+"id": "wt_dac66cd807",
+"ts": "2026-11-29T02:45:56-0500",
+"a": null,
+"b": "parents",
+"code": "parents.receives(child.check); parents.set('check', 'history to see the last updates');",
+"text": "ripple: parents.receives(child.check); parents.set('check', 'history to see the last updates');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4"
+},
+{
+"id": "wt_b64d8948fe",
+"ts": "2026-11-29T02:45:56-0500",
+"a": null,
+"b": "child",
+"code": "child.receives(signed.outside); child.set('outside', 'a few miles from our shores');",
+"text": "ripple: child.receives(signed.outside); child.set('outside', 'a few miles from our shores');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4"
+},
+{
+"id": "wt_464b268736",
+"ts": "2026-11-29T02:45:56-0500",
+"a": null,
+"b": "naija",
+"code": "naija.receives(parents.state); naija.set('state', 'i tried…i tried');",
+"text": "ripple: naija.receives(parents.state); naija.set('state', 'i tried…i tried');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j4"
 }
 ],
 "memories": [
@@ -15951,5 +16037,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-29T02:25:23-0500"
+"updated": "2026-11-29T02:46:07-0500"
 }
