@@ -7219,26 +7219,6 @@
 ],
 "lagos": [
 {
-"id": "wf_64599d4e78",
-"kind": "consequence",
-"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
-"code": "mount_mercy.interactwith(lagos){ lagos.receives(mount_mercy.bead); lagos.remembers(bisola, 'blue glass bead'); }",
-"author": "cos",
-"run": "run-g1-B",
-"card": "j5",
-"other": "mount_mercy"
-},
-{
-"id": "wf_706b80ddea",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the lagos, and Bisola reads the name twice.",
-"code": "uch.interactwith(lagos){ lagos.receives(uch.envelope); lagos.remembers(bisola, 'brown envelope'); lagos.tucks(uch, 'yaba bookshop receipt into the blue glass bead'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "uch"
-},
-{
 "id": "wt_c643f75036",
 "kind": "func_call",
 "text": "Someone at the projector saw the lagos get tangled up with the cup.",
@@ -7267,6 +7247,26 @@
 "run": "run-606ed7",
 "card": "w6",
 "other": null
+},
+{
+"id": "wt_fa6c35251b",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos get tangled up with the people scene figure.",
+"code": "lagos.interactwith(people_scene_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wf_44f9212151",
+"kind": "consequence",
+"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(lagos){ lagos.receives(people_scene.envelope); lagos.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "oke_ayo_bus": [
@@ -15690,17 +15690,6 @@
 },
 "consequences": [
 {
-"id": "wt_c6d7d1e656",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "pastor_obi",
-"b": "mama",
-"code": "mama.interactwith(pastor_obi){ mama.set('mama_asks_pastor_obi_to_count', 'yes: He counts it once out loud, finds it short, and learns what she has been carrying. Cut to…",
-"text": "He counts it once out loud, finds it short, and learns what she has been carrying. Cut to a slow push-in on the hands.",
-"author": "cos",
-"run": "run-0e8c",
-"card": "p5"
-},
-{
 "id": "wt_ca1bf3ceb8",
 "ts": "2026-11-28T10:33:46-0500",
 "a": "bus_stop",
@@ -16128,6 +16117,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "j7"
+},
+{
+"id": "wf_44f9212151",
+"ts": "2026-11-29T08:06:00-0500",
+"a": "people_scene",
+"b": "lagos",
+"code": "people_scene.interactwith(lagos){ lagos.receives(people_scene.envelope); lagos.remembers(bisola, 'brown envelope'); }",
+"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
 }
 ],
 "memories": [
@@ -16231,5 +16231,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-29T07:00:55-0500"
+"updated": "2026-11-29T08:06:53-0500"
 }
