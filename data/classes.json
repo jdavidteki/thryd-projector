@@ -81,8 +81,8 @@
     "follow",
     "getlocation"
    ],
-   "instances": 16,
-   "arg_instances": 11,
+   "instances": 17,
+   "arg_instances": 12,
    "parent": "Thing",
    "chain": [
     "Place",
@@ -106,11 +106,11 @@
    "param": "what",
    "methods": [
     "see",
-    "say",
-    "give"
+    "give",
+    "say"
    ],
-   "instances": 569,
-   "arg_instances": 229,
+   "instances": 570,
+   "arg_instances": 231,
    "parent": null,
    "chain": [
     "Thing"
@@ -821,10 +821,11 @@
   "ayrastarr": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-5a58c4",
-   "first_job": "j35",
+   "first_run": "run-606ed7",
+   "first_job": "j1",
    "source": "typed",
    "runs": [
+    "run-606ed7",
     "run-5a58c4"
    ],
    "tweets": []
@@ -5914,6 +5915,22 @@
     }
    ]
   },
+  "naija": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j1",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": [
+    {
+     "text": "- na only this guy dey give naija good [[namco]]",
+     "year": "2025"
+    }
+   ]
+  },
   "namco": {
    "class": "Thing",
    "cue": "default",
@@ -6060,10 +6077,11 @@
   "nigeria": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-17efb0",
+   "first_run": "run-606ed7",
    "first_job": "j1",
-   "source": "typed",
+   "source": "pick",
    "runs": [
+    "run-606ed7",
     "run-17efb0",
     "run-0e8c",
     "run-5a58c4",
@@ -6334,6 +6352,17 @@
     }
    ]
   },
+  "outside": {
+   "class": "Place",
+   "cue": "word",
+   "first_run": "run-606ed7",
+   "first_job": "j1",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": []
+  },
   "own": {
    "class": "Thing",
    "cue": "default",
@@ -6391,12 +6420,17 @@
    "first_job": "j12",
    "source": "pick",
    "runs": [
-    "run-cb805f"
+    "run-cb805f",
+    "run-606ed7"
    ],
    "tweets": [
     {
      "text": "[[jwvbs]] - her parents are in the temple",
      "year": "2024"
+    },
+    {
+     "text": "you only care about being a good child to your parents.",
+     "year": "2022"
     }
    ]
   },
@@ -12523,6 +12557,38 @@
     "typed"
    ]
   ],
+  "run-606ed7": [
+   [
+    "parents",
+    "Person",
+    "j1",
+    "pick"
+   ],
+   [
+    "nigeria",
+    "Thing",
+    "j1",
+    "pick"
+   ],
+   [
+    "naija",
+    "Thing",
+    "j1",
+    "pick"
+   ],
+   [
+    "outside",
+    "Place",
+    "j1",
+    "pick"
+   ],
+   [
+    "ayrastarr",
+    "Thing",
+    "j1",
+    "typed"
+   ]
+  ],
   "run-f73e23": [
    [
     "delayall",
@@ -15453,6 +15519,10 @@
   "seniorgehs.win": "win(who: Person)",
   "baba.hears": "hears(what: Thing)",
   "seniorboys.break": "break(feeling: Feeling)",
+  "child.hide": "hide(who: Person)",
+  "football.return": "return(what: Thing)",
+  "namco.give": "give(what: Thing)",
+  "signed.need": "need(where: Place)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -15687,6 +15757,7 @@
    ],
    "objects": [
     "buy",
+    "child",
     "daughter",
     "dez",
     "family",
@@ -16200,6 +16271,12 @@
    "wym",
    "yeah",
    "yuwa"
+  ],
+  "run-606ed7": [
+   "child",
+   "football",
+   "namco",
+   "signed"
   ]
  },
  "genre_types": {
@@ -16274,5 +16351,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-11-28T23:44:34-05:00"
+ "updated": "2026-11-29T01:37:09-05:00"
 }
