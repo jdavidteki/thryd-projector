@@ -35902,12 +35902,12 @@
      ],
      "consequence": "What just happened: The last card asked for the next line, the one that answers \"still right outside, Signed.",
      "consequence_job": "j3",
-     "resolved": "football.break(what=match:Thing) from j2",
+     "resolved": "football.break(what=tiwwn:Thing) from j2",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "match",
+       "instance": "tiwwn",
        "from_run": "run-606ed7",
        "from_job": "j2",
        "source": "pick"
@@ -38085,7 +38085,8 @@
    "object": "football",
    "method": "interactwith",
    "args": [
-    "thryd"
+    "thryd",
+    "match"
    ],
    "runs": [
     "run-606ed7"
@@ -38098,8 +38099,29 @@
     "emoji": "🛶",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "football.interactwith(match)",
+     "emoji": "💡",
+     "arg": "match",
+     "run": "run-606ed7",
+     "job": "j11",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"what good is education as long as you can ball\".",
+     "consequence_job": "j12",
+     "resolved": "football.interactwith(what=match:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "match",
+       "from_run": "run-606ed7",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "football.interactwith(thryd)",
      "emoji": "🛶",
@@ -38145,6 +38167,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "football.interactwith",
+     "title": "football.interactwith(thryd)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
      "id": "match.interactwith",
      "title": "match.interactwith(football)",
      "run": "run-606ed7",
@@ -38170,7 +38200,7 @@
     }
    ],
    "faded": false,
-   "last_run": null
+   "last_run": "run-606ed7"
   },
   "seniorboys.set": {
    "object": "seniorboys",
@@ -38268,7 +38298,7 @@
     }
    ],
    "faded": false,
-   "last_run": null
+   "last_run": "run-606ed7"
   },
   "thryd.receives": {
    "object": "thryd",
@@ -38354,6 +38384,301 @@
      "run": "run-606ed7",
      "job": "j7",
      "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "care.receives": {
+   "object": "care",
+   "method": "receives",
+   "args": [
+    "match.first"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j11",
+    "card": "w11",
+    "title": "care.receives(match.first)",
+    "emoji": "🔬",
+    "at": "2026-11-29T17:37:09-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "care.receives(match.first)",
+     "emoji": "🔬",
+     "arg": "match.first",
+     "run": "run-606ed7",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "you only care about being a good child to your parents.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[tnw]] — #nnb — and they no eez awa #time — daz y deya navos\", \"Weight crack enchanted, and what are they doing here?\", \"you only care about being a good child to your parents.\" and \"so what happens when these ideas",
+     "consequence_job": "j12",
+     "resolved": "care.receives(what=matchfirst:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "matchfirst",
+       "from_run": "run-606ed7",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "matchfirst",
+      "first_run": "run-606ed7",
+      "first_job": "j11"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Feeling",
+   "prior": [
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(football.care)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "home.receives",
+     "title": "home.receives(match.setwatery)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wdidn.receives",
+     "title": "wdidn.receives(match.hard)",
+     "run": "run-606ed7",
+     "job": "j8",
+     "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "parents.receives",
+     "title": "parents.receives(child.verdict)",
+     "run": "run-606ed7",
+     "job": "j7",
+     "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "deya.set": {
+   "object": "deya",
+   "method": "set",
+   "args": [
+    "tnw"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j11",
+    "card": "w11",
+    "title": "deya.set(tnw)",
+    "emoji": "🗝️",
+    "at": "2026-11-29T17:37:09-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "deya.set(tnw)",
+     "emoji": "🗝️",
+     "arg": "tnw",
+     "run": "run-606ed7",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "[[tnw]] — #nnb — and they no eez awa #time — daz y deya navos",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[tnw]] — #nnb — and they no eez awa #time — daz y deya navos\", \"Weight crack enchanted, and what are they doing here?\", \"you only care about being a good child to your parents.\" and \"so what happens when these ideas",
+     "consequence_job": "j12",
+     "resolved": "deya.set(what=tnw:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "tnw",
+       "from_run": "run-606ed7",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "tnw",
+      "first_run": "run-5a58c4",
+      "first_job": "j23"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(money)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(visualize)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(jesuyear)",
+     "run": "run-606ed7",
+     "job": "j8",
+     "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tell.say",
+     "title": "tell.say(make)",
+     "run": "run-788e05",
+     "job": "j1",
+     "at": "2026-11-27T23:01:34-05:00",
+     "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "textyng.love": {
+   "object": "textyng",
+   "method": "love",
+   "args": [
+    "seniorgehs"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j11",
+    "card": "w11",
+    "title": "textyng.love(seniorgehs)",
+    "emoji": "🔭",
+    "at": "2026-11-29T17:37:09-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "textyng.love(seniorgehs)",
+     "emoji": "🔭",
+     "arg": "seniorgehs",
+     "run": "run-606ed7",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "so what happens when these ideas clash?- conflict #textyng #seniorgehs",
+       "year": "2023",
+       "id": "1716290156687245666"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[tnw]] — #nnb — and they no eez awa #time — daz y deya navos\", \"Weight crack enchanted, and what are they doing here?\", \"you only care about being a good child to your parents.\" and \"so what happens when these ideas",
+     "consequence_job": "j12",
+     "resolved": "textyng.love(who=seniorgehs:Person) from j11",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorgehs",
+       "from_run": "run-606ed7",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "seniorgehs",
+      "first_run": "run-788e05",
+      "first_job": "j14"
+     }
+    ],
+    "text": "love(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "match.love",
+     "title": "match.love(love)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.love",
+     "title": "oyinboman.love(first)",
+     "run": "run-606ed7",
+     "job": "j7",
+     "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.love",
+     "title": "match.love(fall)",
+     "run": "run-606ed7",
+     "job": "j6",
+     "at": "2026-11-29T12:45:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.love",
+     "title": "match.love(first)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
      "why": "same method"
     }
    ],
@@ -42867,7 +43192,8 @@
    "person.rest"
   ],
   "care": [
-   "care.on"
+   "care.on",
+   "care.receives"
   ],
   "cashew_nut_belly_figure": [
    "person.rest"
@@ -43120,7 +43446,8 @@
    "person.rest"
   ],
   "deya": [
-   "deya.fighting"
+   "deya.fighting",
+   "deya.set"
   ],
   "dez": [
    "dez.sit",
@@ -44656,6 +44983,9 @@
   ],
   "textbook": [
    "textbook.ulterior"
+  ],
+  "textyng": [
+   "textyng.love"
   ],
   "then": [
    "then.hand",
@@ -59739,6 +60069,7 @@
     "from": "9a3a7cd2c055",
     "title": "1211. the new wave",
     "funcs": [
+     "deya.set",
      "teo.hide"
     ]
    },
@@ -69887,6 +70218,9 @@
     "football.interactwith",
     "seniorboys.set",
     "thryd.receives",
+    "care.receives",
+    "deya.set",
+    "textyng.love",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -72312,7 +72646,8 @@
   "9a3a7cd2c055": {
    "title": "1211. the new wave",
    "funcs": [
-    "teo.hide"
+    "teo.hide",
+    "deya.set"
    ],
    "runs": []
   },
@@ -72532,7 +72867,10 @@
     "home.receives",
     "football.interactwith",
     "seniorboys.set",
-    "thryd.receives"
+    "thryd.receives",
+    "care.receives",
+    "deya.set",
+    "textyng.love"
    ],
    "runs": [
     "run-606ed7"
@@ -73308,7 +73646,8 @@
    "funcs": [
     "debby.see",
     "baba.hears",
-    "child.hide"
+    "child.hide",
+    "care.receives"
    ],
    "runs": []
   },
@@ -76022,7 +76361,8 @@
    "cant.cough"
   ],
   "care": [
-   "care.on"
+   "care.on",
+   "care.receives"
   ],
   "chairman": [
    "chairman.check",
@@ -76121,7 +76461,8 @@
    "destiny.get"
   ],
   "deya": [
-   "deya.fighting"
+   "deya.fighting",
+   "deya.set"
   ],
   "dez": [
    "dez.sit",
@@ -76964,6 +77305,9 @@
   "textbook": [
    "textbook.ulterior"
   ],
+  "textyng": [
+   "textyng.love"
+  ],
   "then": [
    "then.hand",
    "then.much",
@@ -77615,6 +77959,7 @@
   ],
   "thryd": [],
   "wdidn": [],
+  "textyng": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -78033,7 +78378,9 @@
   ],
   "run-606ed7": [
    "baba",
+   "care",
    "child",
+   "deya",
    "football",
    "god",
    "grok",
@@ -78045,6 +78392,7 @@
    "parents",
    "seniorboys",
    "signed",
+   "textyng",
    "thryd",
    "tiwwn",
    "wdidn"
@@ -78065,5 +78413,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T14:37:05-05:00"
+ "updated": "2026-11-29T17:37:22-05:00"
 }
