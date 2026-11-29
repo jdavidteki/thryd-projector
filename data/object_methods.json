@@ -36416,12 +36416,12 @@
      ],
      "consequence": "#sessy [[htpto]] - bad guy\", \"We can now only see bits and pieces of reality.\" and \"love was the first real thing that happened to me\".",
      "consequence_job": "j4",
-     "resolved": "match.love(what=first:Thing) from j3",
+     "resolved": "match.love(what=bits:Thing) from j3",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "first",
+       "instance": "bits",
        "from_run": "run-606ed7",
        "from_job": "j3",
        "source": "pick"
@@ -36592,12 +36592,12 @@
      "tweets": [],
      "consequence": "What just happened: The last card asked for the next line, the one that answers \"love was the first real thing that happened to me\".",
      "consequence_job": "j5",
-     "resolved": "parents.interactwith(what=child:Thing) from j4",
+     "resolved": "parents.interactwith(what=verdict:Thing) from j4",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "child",
+       "instance": "verdict",
        "from_run": "run-606ed7",
        "from_job": "j4",
        "source": "pick"
@@ -37305,6 +37305,236 @@
    ],
    "faded": false,
    "last_run": "run-606ed7"
+  },
+  "oyinboman.love": {
+   "object": "oyinboman",
+   "method": "love",
+   "args": [
+    "first"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j7",
+    "card": "w7",
+    "title": "oyinboman.love(first)",
+    "emoji": "📯",
+    "at": "2026-11-29T12:50:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "oyinboman.love(first)",
+     "emoji": "📯",
+     "arg": "first",
+     "run": "run-606ed7",
+     "job": "j7",
+     "tweets": [
+      {
+       "text": "#oyinboman - it was [[love]] at first sight, right?",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"#oyinboman - it was [[love]] at first sight, right?\", \"#seniorboys - container has landed\", \"Do you understand now?",
+     "consequence_job": "j8",
+     "resolved": "oyinboman.love(what=first:Thing) from j7",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "first",
+       "from_run": "run-606ed7",
+       "from_job": "j7",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "first",
+      "first_run": "run-cf203b",
+      "first_job": "j75"
+     }
+    ],
+    "text": "love(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "match.love",
+     "title": "match.love(fall)",
+     "run": "run-606ed7",
+     "job": "j6",
+     "at": "2026-11-29T12:45:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.love",
+     "title": "match.love(first)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "self.love",
+     "title": "self.love(juice)",
+     "run": "run-cf203b",
+     "job": "j66",
+     "at": "2026-11-27T13:26:27-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "parents.receives": {
+   "object": "parents",
+   "method": "receives",
+   "args": [
+    "child.verdict"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j7",
+    "card": "w7",
+    "title": "parents.receives(child.verdict)",
+    "emoji": "🪕",
+    "at": "2026-11-29T12:50:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "parents.receives(child.verdict)",
+     "emoji": "🪕",
+     "arg": "child.verdict",
+     "run": "run-606ed7",
+     "job": "j7",
+     "tweets": [
+      {
+       "text": "We need to see these people up close in a supporting painting",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[pp]] -- .setwatery() property #thryd - ok, return the line\".",
+     "consequence_job": "j8",
+     "resolved": "parents.receives(what=childverdict:Thing) from j7",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "childverdict",
+       "from_run": "run-606ed7",
+       "from_job": "j7",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "childverdict",
+      "first_run": "run-606ed7",
+      "first_job": "j7"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
+  "seniorboys.interactwith": {
+   "object": "seniorboys",
+   "method": "interactwith",
+   "args": [
+    "child"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j7",
+    "card": "w7",
+    "title": "seniorboys.interactwith(child)",
+    "emoji": "🪗",
+    "at": "2026-11-29T12:50:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.interactwith(child)",
+     "emoji": "🪗",
+     "arg": "child",
+     "run": "run-606ed7",
+     "job": "j7",
+     "tweets": [
+      {
+       "text": "#seniorboys - container has landed",
+       "year": "2026",
+       "id": "2028194409024512129"
+      }
+     ],
+     "consequence": "The lines that landed: \"#oyinboman - it was [[love]] at first sight, right?\", \"#seniorboys - container has landed\", \"Do you understand now?",
+     "consequence_job": "j8",
+     "resolved": "seniorboys.interactwith(what=child:Thing) from j7",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "child",
+       "from_run": "run-606ed7",
+       "from_job": "j7",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "child",
+      "first_run": "run-788e05",
+      "first_job": "j6"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "parents.interactwith",
+     "title": "parents.interactwith(child)",
+     "run": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -43088,7 +43318,8 @@
    "own.going"
   ],
   "oyinboman": [
-   "oyinboman.know"
+   "oyinboman.know",
+   "oyinboman.love"
   ],
   "pain_figure": [
    "person.rest"
@@ -43099,7 +43330,8 @@
   "parents": [
    "parents.taught",
    "parents.interactwith",
-   "parents.hide"
+   "parents.hide",
+   "parents.receives"
   ],
   "part": [
    "part.d",
@@ -43362,7 +43594,8 @@
   "seniorboys": [
    "seniorboys.grow",
    "seniorboys.give",
-   "seniorboys.break"
+   "seniorboys.break",
+   "seniorboys.interactwith"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -51482,6 +51715,16 @@
      "eez.now",
      "titi.let",
      "care.on"
+    ]
+   }
+  ],
+  "fake_nigerian_figure": [
+   {
+    "scope": "safe",
+    "from": "4087b0c6add2",
+    "title": "810. you fake a** nigerian!",
+    "funcs": [
+     "oyinboman.love"
     ]
    }
   ],
@@ -68788,6 +69031,9 @@
     "heat.break",
     "home.hide",
     "thryd.return",
+    "oyinboman.love",
+    "parents.receives",
+    "seniorboys.interactwith",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -70098,6 +70344,13 @@
    ],
    "runs": []
   },
+  "4087b0c6add2": {
+   "title": "810. you fake a** nigerian!",
+   "funcs": [
+    "oyinboman.love"
+   ],
+   "runs": []
+  },
   "40a61eb8865b": {
    "title": "324. confusion",
    "funcs": [
@@ -71348,7 +71601,8 @@
   "a9fcb1a0507f": {
    "title": "god.com",
    "funcs": [
-    "daughter.hide"
+    "daughter.hide",
+    "parents.receives"
    ],
    "runs": []
   },
@@ -71404,7 +71658,10 @@
     "tiwwn.return",
     "heat.break",
     "home.hide",
-    "thryd.return"
+    "thryd.return",
+    "oyinboman.love",
+    "parents.receives",
+    "seniorboys.interactwith"
    ],
    "runs": [
     "run-606ed7"
@@ -73117,6 +73374,9 @@
   "1*OH_gobwb3zcC715bRdm3lg.gif": [
    "5dd267d18a0c"
   ],
+  "1*VwZzSGSc0bm9yx46cKg7Dg.gif": [
+   "4087b0c6add2"
+  ],
   "1*wBc96VCRNSAVjALoTEOSRw.gif": [
    "848a4737f33b"
   ],
@@ -74426,6 +74686,12 @@
     "ecbaffa655c1"
    ]
   },
+  "1*VwZzSGSc0bm9yx46cKg7Dg.gif": {
+   "runs": [],
+   "safes": [
+    "4087b0c6add2"
+   ]
+  },
   "1*ydvI98r-Gi1LIhWMk0fXow.gif": {
    "runs": [],
    "safes": [
@@ -75510,12 +75776,14 @@
    "own.going"
   ],
   "oyinboman": [
-   "oyinboman.know"
+   "oyinboman.know",
+   "oyinboman.love"
   ],
   "parents": [
    "parents.taught",
    "parents.interactwith",
-   "parents.hide"
+   "parents.hide",
+   "parents.receives"
   ],
   "part": [
    "part.d",
@@ -75677,7 +75945,8 @@
   "seniorboys": [
    "seniorboys.grow",
    "seniorboys.give",
-   "seniorboys.break"
+   "seniorboys.break",
+   "seniorboys.interactwith"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -76879,7 +77148,9 @@
    "home",
    "match",
    "namco",
+   "oyinboman",
    "parents",
+   "seniorboys",
    "signed",
    "thryd",
    "tiwwn"
@@ -76900,5 +77171,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T12:47:12-05:00"
+ "updated": "2026-11-29T12:51:25-05:00"
 }
