@@ -8031,16 +8031,6 @@
 ],
 "thryd": [
 {
-"id": "wt_8ad80d8f37",
-"kind": "state",
-"text": "Thryd sets jesuyear: @jesuyear thryd - awa a&r guy",
-"code": "thryd.set('jesuyear', '@jesuyear thryd - awa a&r guy');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j8",
-"other": null
-},
-{
 "id": "wt_18676eab82",
 "kind": "state",
 "text": "Thryd sets visualize: om-- the people need to see",
@@ -8068,6 +8058,16 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_87951c0a86",
+"kind": "state",
+"text": "Thryd receives match.first.",
+"code": "thryd.receives(match.first);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
 "other": null
 },
 {
@@ -8547,16 +8547,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wf_0da334b9d2",
-"kind": "consequence",
-"text": "The seniorgehs leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "b_md.interactwith(seniorgehs){ seniorgehs.receives(b_md.envelope); seniorgehs.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "b_md"
-},
-{
 "id": "wf_40a47717aa",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the seniorgehs, and Bisola reads the name twice.",
@@ -8594,6 +8584,16 @@
 "author": "cos",
 "run": "run-788e05",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_39653e6684",
+"kind": "state",
+"text": "Seniorgehs interacts with match.",
+"code": "seniorgehs.interactwith(match);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
 "other": null
 }
 ],
@@ -15845,26 +15845,6 @@
 ],
 "match": [
 {
-"id": "wt_a0dccb5d32",
-"kind": "consequence",
-"text": "ripple: match.receives(football.care); match.set('care', 'these ideas clash?- conflict textyng seniorgehs, e con dey make sense now');",
-"code": "match.receives(football.care); match.set('care', 'these ideas clash?- conflict textyng seniorgehs, e con dey make sense now');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j11",
-"other": null
-},
-{
-"id": "wt_6328c678d1",
-"kind": "consequence",
-"text": "ripple: match.receives(seniorboys.money); match.set('baba', 'calm? seniorboys, these ideas clash?- conflict textyng seniorgehs');",
-"code": "match.receives(seniorboys.money); match.set('baba', 'calm? seniorboys, these ideas clash?- conflict textyng seniorgehs');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_8798c6a5c3",
 "kind": "consequence",
 "text": "ripple: match.receives(football.baba); match.set('care', 'oh na na na- fo cleack, these ideas clash?- conflict textyng seniorgehs, a good child to your parents');",
@@ -15893,49 +15873,29 @@
 "run": "run-606ed7",
 "card": "j12",
 "other": null
+},
+{
+"id": "wt_8f5251fa29",
+"kind": "state",
+"text": "Match give seniorboys: good now i can see",
+"code": "match.give(seniorboys);",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_cb21f140df",
+"kind": "consequence",
+"text": "ripple: match.receives(football.first); match.set('baba', 'where is the next mummy are, now dat all the good lines');",
+"code": "match.receives(football.first); match.set('baba', 'where is the next mummy are, now dat all the good lines');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
+"other": null
 }
 ],
 "football": [
-{
-"id": "wt_2f657f2279",
-"kind": "consequence",
-"text": "ripple: football.receives(care.first); football.set('baba', 'a good child to your parents, look at him and see money');",
-"code": "football.receives(care.first); football.set('baba', 'a good child to your parents, look at him and see money');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j11",
-"other": null
-},
-{
-"id": "wt_37dc9a8599",
-"kind": "consequence",
-"text": "ripple: football.receives(textyng.seniorgehs); football.set('care', 'these ideas clash?- conflict textyng seniorgehs, freedoms - and i love him');",
-"code": "football.receives(textyng.seniorgehs); football.set('care', 'these ideas clash?- conflict textyng seniorgehs, freedoms - and i love him');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j11",
-"other": null
-},
-{
-"id": "wt_4035950b89",
-"kind": "consequence",
-"text": "ripple: football.receives(social.first); football.set('baba', 'oh na na na- fo cleack, a good child to your parents');",
-"code": "football.receives(social.first); football.set('baba', 'oh na na na- fo cleack, a good child to your parents');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_0fc8696dae",
-"kind": "consequence",
-"text": "ripple: football.receives(child.hard); football.set('baba', 'after you make your money, a good child to your parents, look at him and see money');",
-"code": "football.receives(child.hard); football.set('baba', 'after you make your money, a good child to your parents, look at him and see money');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j12",
-"other": null
-},
 {
 "id": "wt_a26683c0fc",
 "kind": "state",
@@ -15944,6 +15904,46 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_21c2f8e469",
+"kind": "consequence",
+"text": "ripple: football.receives(match.care); football.set('baba', 'good now i can see, after you make your money');",
+"code": "football.receives(match.care); football.set('baba', 'good now i can see, after you make your money');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_a4397915c0",
+"kind": "consequence",
+"text": "ripple: football.receives(thryd.jesuyear); football.set('care', '- so these two ideas collide');",
+"code": "football.receives(thryd.jesuyear); football.set('care', '- so these two ideas collide');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_0d2c9250ce",
+"kind": "consequence",
+"text": "ripple: football.receives(match.care); football.set('fall', 'love niggas know, these ideas clash?- conflict textyng seniorgehs, oh na na na- fo cleack');",
+"code": "football.receives(match.care); football.set('fall', 'love niggas know, these ideas clash?- conflict textyng seniorgehs, oh na na na- fo cleack');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_05227e9bb7",
+"kind": "consequence",
+"text": "ripple: football.receives(mummy.tnbt); football.set('first', 'where is the next mummy are, after you make your money');",
+"code": "football.receives(mummy.tnbt); football.set('first', 'where is the next mummy are, after you make your money');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
 "other": null
 }
 ],
@@ -16512,64 +16512,21 @@
 "card": "j12",
 "other": null
 }
+],
+"mummy": [
+{
+"id": "wt_775fb8c745",
+"kind": "state",
+"text": "Mummy sets tnbt: where is the next mummy are",
+"code": "mummy.set('tnbt', 'where is the next mummy are');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_1eef6df3f0",
-"ts": "2026-11-29T12:50:49-0500",
-"a": null,
-"b": "parents",
-"code": "parents.receives(grok.verdict); parents.set('check', 'seniorboys container landed, history to see the last updates');",
-"text": "ripple: parents.receives(grok.verdict); parents.set('check', 'seniorboys container landed, history to see the last updates');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7"
-},
-{
-"id": "wt_fe7a0c4dc3",
-"ts": "2026-11-29T12:50:49-0500",
-"a": null,
-"b": "htpto",
-"code": "htpto.receives(sessy.understand); htpto.set('understand', 'now? emeka japan is immaculate! sessy');",
-"text": "ripple: htpto.receives(sessy.understand); htpto.set('understand', 'now? emeka japan is immaculate! sessy');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7"
-},
-{
-"id": "wt_772b4bb536",
-"ts": "2026-11-29T12:50:49-0500",
-"a": null,
-"b": "football",
-"code": "football.receives(htpto.understand); football.set('understand', 'now? emeka japan is immaculate! sessy');",
-"text": "ripple: football.receives(htpto.understand); football.set('understand', 'now? emeka japan is immaculate! sessy');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7"
-},
-{
-"id": "wt_923c629545",
-"ts": "2026-11-29T12:50:49-0500",
-"a": null,
-"b": "match",
-"code": "match.receives(football.understand); match.set('understand', 'now? emeka japan is immaculate! sessy');",
-"text": "ripple: match.receives(football.understand); match.set('understand', 'now? emeka japan is immaculate! sessy');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7"
-},
-{
-"id": "wt_2b729352ec",
-"ts": "2026-11-29T12:50:49-0500",
-"a": null,
-"b": "check",
-"code": "check.receives(parents.check); check.set('check', 'up close in a supporting painting, history to see the last updates');",
-"text": "ripple: check.receives(parents.check); check.set('check', 'up close in a supporting painting, history to see the last updates');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7"
-},
 {
 "id": "wt_eb6482b09f",
 "ts": "2026-11-29T12:50:49-0500",
@@ -16954,6 +16911,61 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j12"
+},
+{
+"id": "wt_21c2f8e469",
+"ts": "2026-11-29T18:16:48-0500",
+"a": null,
+"b": "football",
+"code": "football.receives(match.care); football.set('baba', 'good now i can see, after you make your money');",
+"text": "ripple: football.receives(match.care); football.set('baba', 'good now i can see, after you make your money');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13"
+},
+{
+"id": "wt_a4397915c0",
+"ts": "2026-11-29T18:16:48-0500",
+"a": null,
+"b": "football",
+"code": "football.receives(thryd.jesuyear); football.set('care', '- so these two ideas collide');",
+"text": "ripple: football.receives(thryd.jesuyear); football.set('care', '- so these two ideas collide');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13"
+},
+{
+"id": "wt_0d2c9250ce",
+"ts": "2026-11-29T18:16:48-0500",
+"a": null,
+"b": "football",
+"code": "football.receives(match.care); football.set('fall', 'love niggas know, these ideas clash?- conflict textyng seniorgehs, oh na na na- fo cleack');",
+"text": "ripple: football.receives(match.care); football.set('fall', 'love niggas know, these ideas clash?- conflict textyng seniorgehs, oh na na na- fo cleack');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13"
+},
+{
+"id": "wt_05227e9bb7",
+"ts": "2026-11-29T18:16:48-0500",
+"a": null,
+"b": "football",
+"code": "football.receives(mummy.tnbt); football.set('first', 'where is the next mummy are, after you make your money');",
+"text": "ripple: football.receives(mummy.tnbt); football.set('first', 'where is the next mummy are, after you make your money');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13"
+},
+{
+"id": "wt_cb21f140df",
+"ts": "2026-11-29T18:16:48-0500",
+"a": null,
+"b": "match",
+"code": "match.receives(football.first); match.set('baba', 'where is the next mummy are, now dat all the good lines');",
+"text": "ripple: match.receives(football.first); match.set('baba', 'where is the next mummy are, now dat all the good lines');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j13"
 }
 ],
 "memories": [
@@ -17057,5 +17069,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-29T17:44:55-0500"
+"updated": "2026-11-29T18:17:28-0500"
 }

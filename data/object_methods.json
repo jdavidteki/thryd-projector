@@ -38156,12 +38156,12 @@
      "tweets": [],
      "consequence": "What just happened: The last card asked for the next line, the one that answers \"what good is education as long as you can ball\".",
      "consequence_job": "j12",
-     "resolved": "football.interactwith(what=match:Thing) from j11",
+     "resolved": "football.interactwith(what=tnw:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "match",
+       "instance": "tnw",
        "from_run": "run-606ed7",
        "from_job": "j11",
        "source": "pick"
@@ -38376,7 +38376,8 @@
    "object": "thryd",
    "method": "receives",
    "args": [
-    "football.care"
+    "football.care",
+    "match.first"
    ],
    "runs": [
     "run-606ed7"
@@ -38389,8 +38390,34 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "thryd.receives(match.first)",
+     "emoji": "🏝️",
+     "arg": "match.first",
+     "run": "run-606ed7",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "#thryd - so [[when]] these two ideas collide",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"ok, good now i can see [[it]]\", \"#thryd - so [[when]] these two ideas collide\", \"#seniorgehs love their niggas!",
+     "consequence_job": "j14",
+     "resolved": "thryd.receives(what=matchfirst:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "matchfirst",
+       "from_run": "run-606ed7",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(football.care)",
      "emoji": "🚲",
@@ -38435,27 +38462,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "social.receives",
+     "title": "social.receives(care.first)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "care.receives",
+     "title": "care.receives(match.first)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(football.care)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
      "id": "home.receives",
      "title": "home.receives(match.setwatery)",
      "run": "run-606ed7",
      "job": "j9",
      "at": "2026-11-29T13:55:04-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "wdidn.receives",
-     "title": "wdidn.receives(match.hard)",
-     "run": "run-606ed7",
-     "job": "j8",
-     "at": "2026-11-29T13:46:49-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "parents.receives",
-     "title": "parents.receives(child.verdict)",
-     "run": "run-606ed7",
-     "job": "j7",
-     "at": "2026-11-29T12:50:48-05:00",
      "why": "same method"
     }
    ],
@@ -38495,12 +38530,12 @@
      ],
      "consequence": "The lines that landed: \"[[tnw]] — #nnb — and they no eez awa #time — daz y deya navos\", \"Weight crack enchanted, and what are they doing here?\", \"you only care about being a good child to your parents.\" and \"so what happens when these ideas",
      "consequence_job": "j12",
-     "resolved": "care.receives(what=matchfirst:Thing) from j11",
+     "resolved": "care.receives(what=tnw:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "matchfirst",
+       "instance": "tnw",
        "from_run": "run-606ed7",
        "from_job": "j11",
        "source": "pick"
@@ -38948,6 +38983,296 @@
      "run": "run-606ed7",
      "job": "j8",
      "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "match.give": {
+   "object": "match",
+   "method": "give",
+   "args": [
+    "seniorboys"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j13",
+    "card": "w13",
+    "title": "match.give(seniorboys)",
+    "emoji": "🌾",
+    "at": "2026-11-29T18:16:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "match.give(seniorboys)",
+     "emoji": "🌾",
+     "arg": "seniorboys",
+     "run": "run-606ed7",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "- ok, good now i can see [[it]]",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"eez now dat all the good lines\".",
+     "consequence_job": "j14",
+     "resolved": "match.give(who=seniorboys:Person) from j13",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorboys",
+       "from_run": "run-606ed7",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "seniorboys",
+      "first_run": "run-788e05",
+      "first_job": "j17"
+     }
+    ],
+    "text": "give(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "football.give",
+     "title": "football.give(deya)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "signed.give",
+     "title": "signed.give(outside)",
+     "run": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "baba.give",
+     "title": "baba.give(tiwwn)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "namco.give",
+     "title": "namco.give(naija)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "mummy.set": {
+   "object": "mummy",
+   "method": "set",
+   "args": [
+    "tnbt"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j13",
+    "card": "w13",
+    "title": "mummy.set(tnbt)",
+    "emoji": "🌵",
+    "at": "2026-11-29T18:16:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "mummy.set(tnbt)",
+     "emoji": "🌵",
+     "arg": "tnbt",
+     "run": "run-606ed7",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "[[tnbt]] - #juniorgirls - where is the next mummy are?",
+       "year": "2025",
+       "id": "1956041601450414442"
+      }
+     ],
+     "consequence": "you know?\" and \"[[tnbt]] - #juniorgirls - where is the next mummy are?\".",
+     "consequence_job": "j14",
+     "resolved": "mummy.set(what=tnbt:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "tnbt",
+       "from_run": "run-606ed7",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "tnbt",
+      "first_run": "run-606ed7",
+      "first_job": "j13"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(money)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "deya.set",
+     "title": "deya.set(tnw)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(visualize)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(jesuyear)",
+     "run": "run-606ed7",
+     "job": "j8",
+     "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "seniorgehs.interactwith": {
+   "object": "seniorgehs",
+   "method": "interactwith",
+   "args": [
+    "match"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j13",
+    "card": "w13",
+    "title": "seniorgehs.interactwith(match)",
+    "emoji": "🍁",
+    "at": "2026-11-29T18:16:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorgehs.interactwith(match)",
+     "emoji": "🍁",
+     "arg": "match",
+     "run": "run-606ed7",
+     "job": "j13",
+     "tweets": [],
+     "consequence": "The lines that landed: \"ok, good now i can see [[it]]\", \"#thryd - so [[when]] these two ideas collide\", \"#seniorgehs love their niggas!",
+     "consequence_job": "j14",
+     "resolved": "seniorgehs.interactwith(what=match:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "match",
+       "from_run": "run-606ed7",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "match",
+      "first_run": "run-606ed7",
+      "first_job": "j2"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.interactwith",
+     "title": "football.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.interactwith",
+     "title": "football.interactwith(thryd)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.interactwith",
+     "title": "match.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
      "why": "same method"
     }
    ],
@@ -44509,7 +44834,8 @@
    "match.break",
    "match.love",
    "match.need",
-   "match.interactwith"
+   "match.interactwith",
+   "match.give"
   ],
   "mean": [
    "mean.come"
@@ -44558,6 +44884,9 @@
   ],
   "mouth_big_figure": [
    "person.rest"
+  ],
+  "mummy": [
+   "mummy.set"
   ],
   "namco": [
    "namco.nawa",
@@ -45027,7 +45356,8 @@
    "seniorgehs.straight",
    "seniorgehs.return",
    "seniorgehs.give",
-   "seniorgehs.win"
+   "seniorgehs.win",
+   "seniorgehs.interactwith"
   ],
   "shakespopi_figure": [
    "person.rest"
@@ -50238,6 +50568,7 @@
     "from": "d4cfac9fb526",
     "title": "511. canary is actually very perfect",
     "funcs": [
+     "match.give",
      "match.break"
     ]
    }
@@ -67753,6 +68084,14 @@
    },
    {
     "scope": "safe",
+    "from": "afa633905f0f",
+    "title": "811. and the aunties are not judgemental",
+    "funcs": [
+     "thryd.receives"
+    ]
+   },
+   {
+    "scope": "safe",
     "from": "b4186d5597d1",
     "title": "1212. 6 months in africa",
     "funcs": [
@@ -70497,6 +70836,9 @@
     "textyng.love",
     "football.give",
     "social.receives",
+    "match.give",
+    "mummy.set",
+    "seniorgehs.interactwith",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -73148,7 +73490,10 @@
     "deya.set",
     "textyng.love",
     "football.give",
-    "social.receives"
+    "social.receives",
+    "match.give",
+    "mummy.set",
+    "seniorgehs.interactwith"
    ],
    "runs": [
     "run-606ed7"
@@ -73198,6 +73543,13 @@
    "funcs": [
     "kazeem.run",
     "can.see"
+   ],
+   "runs": []
+  },
+  "afa633905f0f": {
+   "title": "811. and the aunties are not judgemental",
+   "funcs": [
+    "thryd.receives"
    ],
    "runs": []
   },
@@ -73594,7 +73946,8 @@
   "d4cfac9fb526": {
    "title": "511. canary is actually very perfect",
    "funcs": [
-    "match.break"
+    "match.break",
+    "match.give"
    ],
    "runs": []
   },
@@ -74926,6 +75279,12 @@
   "1*hVDvLB17CmKpndJbRpJ3Pw.gif": [
    "763a14885cf0",
    "0edd03763978"
+  ],
+  "1*m-AHhYq_9JBaXpciYAbRKg.gif": [
+   "afa633905f0f"
+  ],
+  "1*O8888sVN1SInUIlU49M1jg.jpeg": [
+   "afa633905f0f"
   ],
   "1*tq4GnWP3Ql8PPNPlnn5H0w.jpeg": [
    "5d6e5dad01be"
@@ -76348,6 +76707,12 @@
     "95c536f4481b"
    ]
   },
+  "1*m-AHhYq_9JBaXpciYAbRKg.gif": {
+   "runs": [],
+   "safes": [
+    "afa633905f0f"
+   ]
+  },
   "1*cxPiorOEixTS9BMkPYr8LA.gif": {
    "runs": [],
    "safes": [
@@ -77181,7 +77546,8 @@
    "match.break",
    "match.love",
    "match.need",
-   "match.interactwith"
+   "match.interactwith",
+   "match.give"
   ],
   "mean": [
    "mean.come"
@@ -77200,6 +77566,9 @@
   ],
   "most": [
    "most.prolific"
+  ],
+  "mummy": [
+   "mummy.set"
   ],
   "namco": [
    "namco.nawa",
@@ -77460,7 +77829,8 @@
    "seniorgehs.straight",
    "seniorgehs.return",
    "seniorgehs.give",
-   "seniorgehs.win"
+   "seniorgehs.win",
+   "seniorgehs.interactwith"
   ],
   "shapes": [
    "shapes.do"
@@ -78245,6 +78615,7 @@
   "wdidn": [],
   "textyng": [],
   "social": [],
+  "mummy": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -78672,10 +79043,12 @@
    "heat",
    "home",
    "match",
+   "mummy",
    "namco",
    "oyinboman",
    "parents",
    "seniorboys",
+   "seniorgehs",
    "signed",
    "social",
    "textyng",
@@ -78699,5 +79072,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T17:45:48-05:00"
+ "updated": "2026-11-29T18:18:21-05:00"
 }

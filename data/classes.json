@@ -26,8 +26,8 @@
    "param": "who",
    "methods": [
     "hide",
-    "on",
-    "best"
+    "give",
+    "on"
    ],
    "instances": 61,
    "arg_instances": 20,
@@ -110,8 +110,8 @@
     "give",
     "say"
    ],
-   "instances": 587,
-   "arg_instances": 248,
+   "instances": 589,
+   "arg_instances": 249,
    "parent": null,
    "chain": [
     "Thing"
@@ -7985,7 +7985,8 @@
    "first_job": "j17",
    "source": "pick",
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-606ed7"
    ],
    "tweets": [
     {
@@ -9247,6 +9248,23 @@
     }
    ]
   },
+  "tnbt": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j13",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": [
+    {
+     "text": "[[tnbt]] - #juniorgirls - where is the next mummy are?",
+     "year": "2025",
+     "id": "1956041601450414442"
+    }
+   ]
+  },
   "tnw": {
    "class": "Thing",
    "cue": "word",
@@ -10432,6 +10450,17 @@
    "source": "typed",
    "runs": [
     "run-merge-1017-145411"
+   ],
+   "tweets": []
+  },
+  "yext": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j13",
+   "source": "typed",
+   "runs": [
+    "run-606ed7"
    ],
    "tweets": []
   },
@@ -13091,18 +13120,6 @@
     "pick"
    ],
    [
-    "match",
-    "Thing",
-    "j11",
-    "pick"
-   ],
-   [
-    "matchfirst",
-    "Thing",
-    "j11",
-    "pick"
-   ],
-   [
     "tnw",
     "Thing",
     "j11",
@@ -13139,6 +13156,30 @@
     "pick"
    ],
    [
+    "matchfirst",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
+    "seniorboys",
+    "Person",
+    "j13",
+    "pick"
+   ],
+   [
+    "tnbt",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
+    "match",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
     "ayrastarr",
     "Thing",
     "j1",
@@ -13160,6 +13201,12 @@
     "seyivibez",
     "Thing",
     "j5",
+    "typed"
+   ],
+   [
+    "yext",
+    "Thing",
+    "j13",
     "typed"
    ]
   ],
@@ -16129,6 +16176,9 @@
   "textyng.love": "love(who: Person)",
   "football.give": "give(who: Person)",
   "social.receives": "receives(what: Thing)",
+  "match.give": "give(who: Person)",
+  "mummy.set": "set(what: Thing)",
+  "seniorgehs.interactwith": "interactwith(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -16898,10 +16948,12 @@
    "heat",
    "home",
    "match",
+   "mummy",
    "namco",
    "oyinboman",
    "parents",
    "seniorboys",
+   "seniorgehs",
    "signed",
    "social",
    "textyng",
@@ -16982,5 +17034,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-11-29T17:44:57-05:00"
+ "updated": "2026-11-29T18:17:30-05:00"
 }
