@@ -1129,11 +1129,11 @@ function stripTweetUrls(s){
     if(showSheet){
       // v652: Prayer jobs / Show all agendas take the card area so ~5 cards (or the agenda list) stay on screen
     } else if(!c || !c.open || !(c.options || []).length){
-      if(c && isLocked(meta || c)){ /* the lock banner above says it */ }
+      if(c && !c.saving && isLocked(meta || c)){ /* the lock banner above says it */ }
       else {
       const empty = document.createElement('div'); empty.className = 'aicempty';
       // v627: a pinned [[god]] run between a seat and its next card says so instead of showing another agenda
-      empty.textContent = c && !c.open ? (c.waiting && c.seated_job ? c.seated_job + ' is seated \u2014 the next job appears here when it is posted.' : 'No open job card right now. The next one appears here when it is posted.') : 'loading card\u2026';
+      empty.textContent = c && c.saving ? 'saving your picks' : c && !c.open ? (c.waiting && c.seated_job ? c.seated_job + ' is seated \u2014 the next job appears here when it is posted.' : 'No open job card right now. The next one appears here when it is posted.') : 'loading card\u2026';
       body.appendChild(empty);
       }
     } else {
@@ -1185,6 +1185,7 @@ function stripTweetUrls(s){
       const n = document.createElement('div'); n.className = 'aicnote'; n.id = 'aicnote'; n.setAttribute('role', 'status'); n.setAttribute('aria-live', 'polite');
       if(status.job === c.job && status.text){ n.textContent = status.text; if(status.kind) n.classList.add(status.kind); }
       else if(locked){ n.textContent = 'sent \u2014 next job coming'; n.classList.add('ok'); }
+      else if(c.preview){ n.textContent = 'queued'; n.classList.add('q'); }   // v663: a banked card, seats when the box opens it
       const waitingReceipt = !!(locked && pendingSend && pendingSend.state === 'waiting' && pendingSend.job === c.job);   // v644: no tick before the receipt
       const go = document.createElement('button'); go.type = 'button'; go.className = 'aicgo' + (waitingReceipt ? ' busy' : (locked ? ' sent' : ''));
       go.textContent = waitingReceipt ? 'sending\u2026' : (locked ? 'sent \u2713' : (resendFor(c) ? '#thryd again' : '#thryd')); go.disabled = locked;
@@ -1344,7 +1345,8 @@ function stripTweetUrls(s){
     if(btn){ btn.disabled = true; btn.classList.add('busy'); btn.textContent = 'sending\u2026'; }
     setStatus('Checking the card is still open\u2026', 'busy');
     const job = card.job;
-    const fresh = await fetchOpen(6000);
+    const isPreview = !!card.preview;                // v663: a banked card picked ahead; the box queues it
+    const fresh = isPreview ? null : await fetchOpen(6000);
     if(fresh && typeof fresh === 'object' && (!fresh.open || fresh.job !== job)){
       sending = false;
       const was = job; card = fresh; meta = fresh; cardSig = JSON.stringify(fresh);
@@ -1357,6 +1359,14 @@ function stripTweetUrls(s){
     const body = again ? again.body : {v:1, type:'card_pick', event_id:eid, rid:eid+'-r', run:card.run, job:card.job, card:card.card,
       options:chosen, labels:labels, source:'projector', client_ts:new Date().toISOString()};
     if(!again && text) body.text = text.slice(0, 500);
+    if(!again){
+      body.seq = nextSeq();
+      if(isPreview){
+        body.queued = true; body.bank_sig = card.sig || undefined;
+        const prev = qAll().find(e => e.run === card.run && jn(e.job) === jn(job) - 1);
+        if(prev) body.after = prev.event_id;
+      }
+    }
     const t0 = again ? again.t0 : Math.floor(Date.now() / 1000) - 5;
     const ps = pendingSend = {job, sig: optSig(card), body, t0, r: null, state: 'waiting'};
     setStatus(again ? '\u2026 resending the same pick to the box' : '\u2026 sending to the box', 'busy');
@@ -1376,6 +1386,19 @@ function stripTweetUrls(s){
     ps.r = r;
     markSent(job, card);   // holds the card while the receipt is pending (no second pick)
     logSent({kind: 'pick', run: body.run, job, label: labels.join(', ').slice(0, 80), event_id: eid});
+    // v663: ntfy holds the pick now, so the queue keeps it and the next banked card (if any) shows at once.
+    {
+      const first = (card.options || []).find(o => sel.values.has(o.value));
+      qAdd({run: body.run, job, event_id: eid, seq: body.seq, n: chosen.length + (text ? 1 : 0),
+        line: first ? tweetLine(first).slice(0, 140) : (text ? String(text).slice(0, 140) : '')});
+      if(advanceView()){
+        sending = false; pendingSend = null; status = {job: null, text: '', kind: ''};
+        log({event: 'send_queued', job, id: r.ntfyId, event_id: eid, preview: isPreview});
+        awaitReply(body, t0, r, RECEIPT_MS).then(m => m || awaitReply(body, t0, r, 0, [5000, 10000, 15000, 15000, 15000]))
+          .then(m => quietReceipt(ps, m)).catch(() => {});
+        return;
+      }
+    }
     if(btn){ btn.classList.add('busy'); btn.textContent = 'sending\u2026'; }
     try{ updateStrip(); }catch(e){}
     setStatus('\u2026 waiting for the box to confirm ' + job, 'busy');
@@ -1440,7 +1463,7 @@ function stripTweetUrls(s){
     btn.disabled = true; menuNote((again ? 'resending ' : 'sending ') + o.label + '\u2026', '');
     const eid = again ? again.body.event_id : uid('menu-');
     const body = again ? again.body : {v:1, type:'menu_action', event_id:eid, rid:eid+'-r', run:card && card.run, job:card && card.job, card:card && card.card,
-      action:o.value, label:o.label, source:'projector', client_ts:new Date().toISOString()};
+      action:o.value, label:o.label, source:'projector', client_ts:new Date().toISOString(), seq:nextSeq()};
     const t0 = again ? again.t0 : Math.floor(Date.now() / 1000) - 5;
     const pm = pendingMenu[o.value] = {body, t0, r: null, state: 'waiting'};
     const onRetry = (n, wait) => menuNote(o.label + ': the network is busy \u2014 retrying in ' + Math.round(wait / 1000) + ' s (' + (n + 1) + '/3)\u2026', 'busy');
@@ -1473,6 +1496,99 @@ function stripTweetUrls(s){
     }).catch(fail);
   }
 
+  // v663 queue (Jesuye 12:29 AM "discretion!", #thryd's idea): while the box sleeps the customer keeps picking on the
+  // banked cards the box published (open_card.json `banked`, at most 2 ahead). A pick that ntfy has accepted is kept
+  // here in order; the box seats the queue strictly in order when it wakes. The preview is replaced by the live card
+  // the moment it arrives. After 2 queued picks ahead (or at the lock) the panel quietly says 'saving your picks'.
+  const QSTORE = 'thryd_queue_v663', SEQ_STORE = 'thryd_seq_v663', Q_AHEAD = 2, Q_TTL = 12 * 3600 * 1000;
+  const QDONE = {seated: 1, done: 1, needs_repick: 1, cancelled: 1, declined: 1, rejected: 1, too_late: 1};
+  let bankCache = {};                 // 'run|jK' -> banked card (kept while the box is asleep)
+  function nextSeq(){ let n = 0; try{ n = (+localStorage.getItem(SEQ_STORE) || 0) + 1; localStorage.setItem(SEQ_STORE, String(n)); }catch(e){ n = Date.now(); } return n; }
+  function qAll(){ try{ const a = JSON.parse(localStorage.getItem(QSTORE) || '[]'); return Array.isArray(a) ? a.filter(e => e && e.event_id && Date.now() - (+e.sent_at || 0) < Q_TTL) : []; }catch(e){ return []; } }
+  function qSave(a){ try{ localStorage.setItem(QSTORE, JSON.stringify(a.slice(-8))); }catch(e){} }
+  function qAdd(e){ const a = qAll().filter(x => x.event_id !== e.event_id && !(x.run === e.run && x.job === e.job)); a.push(Object.assign({sent_at: Date.now()}, e)); qSave(a); }
+  function qDrop(eid){ qSave(qAll().filter(x => x.event_id !== eid)); }
+  function liveN(j){ return j ? (j.open ? jn(j.job) : jn(j.seated_job)) : 0; }
+  // unsettled queued picks for the live run, oldest first; settles (drops) the ones the box has answered
+  function qList(j){
+    if(!j || !j.run) return [];
+    const res = {}; (j.resolved || []).forEach(x => { if(x && x.event_id) res[x.event_id] = x; });
+    const boxQ = new Set((j.queued || []).map(x => x && x.event_id));
+    const seatedN = j.last_seat ? jn(j.last_seat.job) : 0;
+    let changed = false;
+    const keep = qAll().filter(e => {
+      if(e.run !== j.run){ changed = true; return false; }
+      const r = res[e.event_id];
+      if(r && QDONE[r.status]){
+        changed = true;
+        if(r.status === 'needs_repick') status = {job: e.job, text: e.job + ' changed before it opened \u2014 pick again', kind: ''};
+        return false;
+      }
+      if(!boxQ.has(e.event_id) && jn(e.job) <= seatedN && j.open && jn(j.job) > jn(e.job)){ changed = true; return false; }
+      return true;
+    });
+    if(changed) qSave(keep.concat(qAll().filter(e => e.run !== j.run && Date.now() - (+e.sent_at || 0) < Q_TTL)));
+    return keep.sort((a, b) => jn(a.job) - jn(b.job));
+  }
+  function cacheBanks(j){
+    if(!j || !j.run || !Array.isArray(j.banked)) return;
+    const live = liveN(j);
+    Object.keys(bankCache).forEach(k => { const [r, jb] = k.split('|'); if(r !== j.run || jn(jb) <= live) delete bankCache[k]; });
+    j.banked.forEach(c => { if(c && c.job && (c.options || []).length) bankCache[j.run + '|' + c.job] = c; });
+  }
+  function previewPrompt(j, job, q){
+    const first = String((j && j.prompt) || '').split('\n')[0] || '';
+    const lines = (+j.lines || 0) + q.reduce((t, e) => t + (+e.n || 0), 0);
+    const title = first ? first.replace(/^j\d+:/, job + ':').replace(/\b\d+ lines in\b/, lines + ' lines in') : job + ':';
+    const last = q.length ? q[q.length - 1] : null;
+    return title + '\n\ud83d\udcd6 Now: Get the next line' + (last && last.line ? ', the one that answers \u201c' + last.line + '\u201d.' : '.');
+  }
+  // what the panel shows for live payload j: j itself, a banked preview, or the quiet saving state
+  function viewFor(j){
+    if(!j || !j.run || (!j.open && !j.waiting)) return j;
+    const q = qList(j);
+    const live = liveN(j);
+    const liveSent = j.open && q.some(e => e.job === j.job);
+    if(j.open && !liveSent) return j;
+    const top = Math.max(live, ...q.map(e => jn(e.job)));
+    if(!j.open && !q.some(e => jn(e.job) > live) && top === live && !bankCache[j.run + '|j' + (live + 1)]) return j;
+    const ahead = q.filter(e => jn(e.job) > live).length;
+    const lines = (+j.lines || 0) + q.filter(e => !(j.open ? false : jn(e.job) <= live)).reduce((t, e) => t + (+e.n || 0), 0);
+    const locked = !!(j.next_lock_at_lines && lines >= j.next_lock_at_lines);
+    const nb = bankCache[j.run + '|j' + (top + 1)];
+    const saving = {open: false, saving: true, run: j.run, job: null, menus: j.menus, lines: j.lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
+    if(ahead >= Q_AHEAD || locked || !nb) return q.length ? saving : j;
+    return {open: true, preview: true, run: j.run, job: nb.job, card: nb.card, kind: 'job', sig: nb.sig,
+      prompt: previewPrompt(j, nb.job, q.filter(e => jn(e.job) >= live)), helpText: j.helpText || '',
+      options: nb.options, multiSelect: nb.multiSelect !== false, allowCustom: nb.allowCustom !== false,
+      menus: j.menus, lines: lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
+  }
+  function showView(v){
+    const sig = JSON.stringify(Object.assign({}, v, {at: null}));
+    if(card && sig === cardSig) return;
+    card = v; cardSig = sig;
+    if(box() && box().classList.contains('on')) render(); else paintJobBadge();
+  }
+  function advanceView(){
+    const j = meta; if(!j) return false;
+    const v = viewFor(j);
+    if(v && (v.preview || v.saving)){ showView(v); return true; }
+    return false;
+  }
+  function quietReceipt(ps, m){
+    if(pendingSend === ps) pendingSend = null;
+    const eid = ps.body.event_id, job = ps.job;
+    if(!m){ patchSent(eid, {unconfirmed: true}); return; }          // ntfy holds it; the box answers when it wakes
+    if(m.ok){ patchSent(eid, {receipt_at: Date.now(), note: m.note || undefined}); return; }
+    if(m.code === 'banked_wait' || m.code === 'waiting_for_earlier') return;   // the relay holds it and retries in order
+    if(m.code === 'duplicate' || m.status === 'duplicate') return;
+    qDrop(eid); unmarkSent(job);
+    patchSent(eid, {done_at: Date.now(), note: m.detail || m.code || 'not accepted'});
+    status = {job, text: '\u2717 ' + job + ' not accepted \u00b7 ' + (m.detail || m.code || 'rejected') + ' \u00b7 pick again', kind: 'err'};
+    const v = viewFor(meta);
+    if(v === meta){ card = null; cardSig = ''; applyCard(meta, 'local'); } else showView(v);
+  }
+
   function fetchCard(){
     if(document.hidden) return Promise.resolve();
     // v656: still fetch when the panel is closed so the job alert / [[god]] badge can update
@@ -1483,6 +1599,12 @@ function stripTweetUrls(s){
     }).catch(()=>{});
   }
   function applyCard(j, src){
+    cacheBanks(j);
+    const v = viewFor(j);
+    if(v !== j && (v.preview || v.saving)){ meta = j; settleSent(j); showView(v); return; }
+    return applyLive(j, src);
+  }
+  function applyLive(j, src){
     {
       const settled = settleSent(j);
       const sig = JSON.stringify(Object.assign({}, j, {at: null}));
