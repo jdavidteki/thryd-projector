@@ -5285,6 +5285,16 @@
 "run": "run-cf203b",
 "card": "j71",
 "other": null
+},
+{
+"id": "wf_8b021eb862",
+"kind": "consequence",
+"text": "The heat leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(heat){ heat.receives(people_scene.envelope); heat.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "youngteacher": [
@@ -7153,6 +7163,26 @@
 "run": "run-g1-B",
 "card": "j5",
 "other": "mount_mercy"
+},
+{
+"id": "wt_59a5646a98",
+"kind": "func_call",
+"text": "Someone at the projector saw the surulere meets the people scene figure.",
+"code": "surulere.meets(people_scene_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wf_8756e6d9b0",
+"kind": "consequence",
+"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(surulere){ surulere.receives(people_scene.envelope); surulere.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "against_all_odds": [
@@ -9519,16 +9549,6 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_d48068a09f",
-"kind": "call",
-"text": "Someone at the projector tapped the people scene figure and made it set its mood (happy).",
-"code": "people_scene_figure.setmood('happy');",
-"author": "projector",
-"run": "run-2eb42d",
-"card": "w1",
-"other": null
-},
-{
 "id": "wt_73e2bb319e",
 "kind": "call",
 "text": "Someone at the projector tapped the people scene figure and made it grow.",
@@ -9566,6 +9586,16 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w20",
+"other": null
+},
+{
+"id": "wt_243fd24220",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure gets tangled up with the heat.",
+"code": "people_scene_figure.interactwith(heat);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
 "other": null
 }
 ],
@@ -15568,28 +15598,6 @@
 },
 "consequences": [
 {
-"id": "wt_98444f0ca3",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "lateef",
-"b": "amina_seidu",
-"code": "amina_seidu.interactwith(lateef){ amina_seidu.set('amina_seidu_asks_lateef_to_stay', 'yes: Lateef stays.'); }",
-"text": "Lateef stays.",
-"author": "cos",
-"run": "run-cb805f",
-"card": "p7"
-},
-{
-"id": "wt_f5faf87dde",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "dapo",
-"b": "kunle",
-"code": "kunle.interactwith(dapo){ kunle.set('to_finish_a_job_exactly', 'yes: Dapo grants it, and Kunle is seen doing what Kunle came to do.'); }",
-"text": "Dapo grants it, and Kunle is seen doing what Kunle came to do.",
-"author": "cos",
-"run": "run-0e8c",
-"card": "p1"
-},
-{
 "id": "wt_e3b982e835",
 "ts": "2026-11-28T10:33:46-0500",
 "a": "daddy",
@@ -16006,6 +16014,28 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j5"
+},
+{
+"id": "wf_8b021eb862",
+"ts": "2026-11-29T03:23:09-0500",
+"a": "people_scene",
+"b": "heat",
+"code": "people_scene.interactwith(heat){ heat.receives(people_scene.envelope); heat.remembers(bisola, 'brown envelope'); }",
+"text": "The heat leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
+},
+{
+"id": "wf_8756e6d9b0",
+"ts": "2026-11-29T03:24:50-0500",
+"a": "people_scene",
+"b": "surulere",
+"code": "people_scene.interactwith(surulere){ surulere.receives(people_scene.envelope); surulere.remembers(bisola, 'brown envelope'); }",
+"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
 }
 ],
 "memories": [
@@ -16109,5 +16139,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-29T02:59:00-0500"
+"updated": "2026-11-29T03:24:51-0500"
 }
