@@ -36365,7 +36365,8 @@
    "method": "love",
    "args": [
     "first",
-    "fall"
+    "fall",
+    "love"
    ],
    "runs": [
     "run-606ed7"
@@ -36378,8 +36379,29 @@
     "emoji": "🪜",
     "at": "2026-11-29T02:24:34-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "match.love(love)",
+     "emoji": "🛸",
+     "arg": "love",
+     "run": "run-606ed7",
+     "job": "j10",
+     "tweets": [],
+     "consequence": "The lines that landed: \"#seniorboys — people look at him and see money\", \"#thryd - e con dey make sense now\", \"because people love to take freedoms - and i love him!\" and \"what good is education as long as you can ball\".",
+     "consequence_job": "j11",
+     "resolved": "match.love(what=thryd:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "thryd",
+       "from_run": "run-606ed7",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "match.love(fall)",
      "emoji": "🎺",
@@ -36445,6 +36467,22 @@
    },
    "receiver_class": "Thing",
    "prior": [
+    {
+     "id": "oyinboman.love",
+     "title": "oyinboman.love(first)",
+     "run": "run-606ed7",
+     "job": "j7",
+     "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.love",
+     "title": "match.love(fall)",
+     "run": "run-606ed7",
+     "job": "j6",
+     "at": "2026-11-29T12:45:52-05:00",
+     "why": "same method"
+    },
     {
      "id": "match.love",
      "title": "match.love(first)",
@@ -38042,6 +38080,285 @@
    ],
    "faded": false,
    "last_run": "run-606ed7"
+  },
+  "football.interactwith": {
+   "object": "football",
+   "method": "interactwith",
+   "args": [
+    "thryd"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j10",
+    "card": "w10",
+    "title": "football.interactwith(thryd)",
+    "emoji": "🛶",
+    "at": "2026-11-29T14:36:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "football.interactwith(thryd)",
+     "emoji": "🛶",
+     "arg": "thryd",
+     "run": "run-606ed7",
+     "job": "j10",
+     "tweets": [
+      {
+       "text": "what good is education as long as you can ball",
+       "year": "2022",
+       "id": "1604232858981261312"
+      }
+     ],
+     "consequence": "The lines that landed: \"#seniorboys — people look at him and see money\", \"#thryd - e con dey make sense now\", \"because people love to take freedoms - and i love him!\" and \"what good is education as long as you can ball\".",
+     "consequence_job": "j11",
+     "resolved": "football.interactwith(what=thryd:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "thryd",
+       "from_run": "run-606ed7",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "thryd",
+      "first_run": "run-606ed7",
+      "first_job": "j10"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "match.interactwith",
+     "title": "match.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(child)",
+     "run": "run-606ed7",
+     "job": "j7",
+     "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "parents.interactwith",
+     "title": "parents.interactwith(child)",
+     "run": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "seniorboys.set": {
+   "object": "seniorboys",
+   "method": "set",
+   "args": [
+    "money"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j10",
+    "card": "w10",
+    "title": "seniorboys.set(money)",
+    "emoji": "🎳",
+    "at": "2026-11-29T14:36:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.set(money)",
+     "emoji": "🎳",
+     "arg": "money",
+     "run": "run-606ed7",
+     "job": "j10",
+     "tweets": [
+      {
+       "text": "#seniorboys — people look at him and see money",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"#seniorboys — people look at him and see money\", \"#thryd - e con dey make sense now\", \"because people love to take freedoms - and i love him!\" and \"what good is education as long as you can ball\".",
+     "consequence_job": "j11",
+     "resolved": "seniorboys.set(what=money:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "money",
+       "from_run": "run-606ed7",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "money",
+      "first_run": "run-5a58c4",
+      "first_job": "j32"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(visualize)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(jesuyear)",
+     "run": "run-606ed7",
+     "job": "j8",
+     "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tell.say",
+     "title": "tell.say(make)",
+     "run": "run-788e05",
+     "job": "j1",
+     "at": "2026-11-27T23:01:34-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "then.say",
+     "title": "then.say(iyiz)",
+     "run": "run-cf203b",
+     "job": "j51",
+     "at": "2026-11-26T18:30:47-05:00",
+     "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "thryd.receives": {
+   "object": "thryd",
+   "method": "receives",
+   "args": [
+    "football.care"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j10",
+    "card": "w10",
+    "title": "thryd.receives(football.care)",
+    "emoji": "🚲",
+    "at": "2026-11-29T14:36:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.receives(football.care)",
+     "emoji": "🚲",
+     "arg": "football.care",
+     "run": "run-606ed7",
+     "job": "j10",
+     "tweets": [
+      {
+       "text": "#thryd - e con dey make sense now",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"#seniorboys — people look at him and see money\", \"#thryd - e con dey make sense now\", \"because people love to take freedoms - and i love him!\" and \"what good is education as long as you can ball\".",
+     "consequence_job": "j11",
+     "resolved": "thryd.receives(what=footballcare:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "footballcare",
+       "from_run": "run-606ed7",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "footballcare",
+      "first_run": "run-606ed7",
+      "first_job": "j10"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "home.receives",
+     "title": "home.receives(match.setwatery)",
+     "run": "run-606ed7",
+     "job": "j9",
+     "at": "2026-11-29T13:55:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wdidn.receives",
+     "title": "wdidn.receives(match.hard)",
+     "run": "run-606ed7",
+     "job": "j8",
+     "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "parents.receives",
+     "title": "parents.receives(child.verdict)",
+     "run": "run-606ed7",
+     "job": "j7",
+     "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -43034,7 +43351,8 @@
   "football": [
    "football.return",
    "football.break",
-   "football.hide"
+   "football.hide",
+   "football.interactwith"
   ],
   "football_match_figure": [
    "person.rest"
@@ -44105,7 +44423,8 @@
    "seniorboys.grow",
    "seniorboys.give",
    "seniorboys.break",
-   "seniorboys.interactwith"
+   "seniorboys.interactwith",
+   "seniorboys.set"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -44373,6 +44692,7 @@
   "thryd": [
    "thryd.return",
    "thryd.set",
+   "thryd.receives",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -45284,6 +45604,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "against_all_odds_figure": [
+   {
+    "scope": "safe",
+    "from": "48d2b68e2eb3",
+    "title": "919. against all odds",
+    "funcs": [
+     "thryd.receives"
     ]
    }
   ],
@@ -69554,6 +69884,9 @@
     "thryd.set",
     "wdidn.receives",
     "home.receives",
+    "football.interactwith",
+    "seniorboys.set",
+    "thryd.receives",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -70989,6 +71322,13 @@
    ],
    "runs": []
   },
+  "48d2b68e2eb3": {
+   "title": "919. against all odds",
+   "funcs": [
+    "thryd.receives"
+   ],
+   "runs": []
+  },
   "49319632985b": {
    "title": "413. like spirit",
    "funcs": [
@@ -72043,7 +72383,8 @@
    "title": "1124. this is very very veerrrryyyyyy important",
    "funcs": [
     "teo.guess",
-    "people.look"
+    "people.look",
+    "seniorboys.set"
    ],
    "runs": []
   },
@@ -72188,7 +72529,10 @@
     "match.interactwith",
     "thryd.set",
     "wdidn.receives",
-    "home.receives"
+    "home.receives",
+    "football.interactwith",
+    "seniorboys.set",
+    "thryd.receives"
    ],
    "runs": [
     "run-606ed7"
@@ -74228,6 +74572,9 @@
   "1*4llXz9KgsLxdald2QPL_UA.gif": [
    "edabb8db520c"
   ],
+  "1*xt41WEalgZcfl6JVFB_txQ.gif": [
+   "48d2b68e2eb3"
+  ],
   "1*g-lEb2NgBAu07OiOjlViTw.gif": [
    "447f42f463a5"
   ],
@@ -75482,6 +75829,12 @@
     "471bcc903b7e"
    ]
   },
+  "1*xt41WEalgZcfl6JVFB_txQ.gif": {
+   "runs": [],
+   "safes": [
+    "48d2b68e2eb3"
+   ]
+  },
   "1*41Tcus9cP3e-v9zjh-PhSQ.gif": {
    "runs": [],
    "safes": [
@@ -75882,7 +76235,8 @@
   "football": [
    "football.return",
    "football.break",
-   "football.hide"
+   "football.hide",
+   "football.interactwith"
   ],
   "forgive": [
    "forgive.oloriburuku"
@@ -76477,7 +76831,8 @@
    "seniorboys.grow",
    "seniorboys.give",
    "seniorboys.break",
-   "seniorboys.interactwith"
+   "seniorboys.interactwith",
+   "seniorboys.set"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -76629,6 +76984,7 @@
   "thryd": [
    "thryd.return",
    "thryd.set",
+   "thryd.receives",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -77709,5 +78065,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T13:56:35-05:00"
+ "updated": "2026-11-29T14:37:05-05:00"
 }
