@@ -7219,16 +7219,6 @@
 ],
 "lagos": [
 {
-"id": "wt_c643f75036",
-"kind": "func_call",
-"text": "Someone at the projector saw the lagos get tangled up with the cup.",
-"code": "lagos.interactwith(cup);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_1cfc90083a",
 "kind": "func_call",
 "text": "Someone at the projector saw the lagos meet the notnotnotnotyn nov figure.",
@@ -7267,6 +7257,16 @@
 "run": "run-606ed7",
 "card": "j6",
 "other": "people_scene"
+},
+{
+"id": "wf_5e99313563",
+"kind": "consequence",
+"text": "Lagos hears what quilox hums: a quiet night, word goes round the street.",
+"code": "lagos.interactwith(quilox){ lagos.receives(quilox.hum); lagos.remembers(baba, 'quilox quiet'); }",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21",
+"other": "quilox"
 }
 ],
 "oke_ayo_bus": [
@@ -14875,26 +14875,6 @@
 ],
 "baba": [
 {
-"id": "wt_8711437188",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w22",
-"other": null
-},
-{
-"id": "wt_da49e573e9",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w22",
-"other": null
-},
-{
 "id": "wt_bc4d7dad75",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
@@ -14923,6 +14903,26 @@
 "run": "run-606ed7",
 "card": "j5",
 "other": null
+},
+{
+"id": "wf_e089123949",
+"kind": "consequence",
+"text": "Baba's voice cracks: the voice is his own and it is broken.",
+"code": "baba.set('voice','broken');",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21",
+"other": "voice"
+},
+{
+"id": "wf_43af4a9de3",
+"kind": "consequence",
+"text": "After the projector rests the voice, baba's voice is rested and the loop closes.",
+"code": "baba.set('voice','rested');",
+"author": "cos",
+"run": "run-788e05",
+"card": "w22",
+"other": "voice"
 }
 ],
 "ojuelegba_bus_stop_subject_second": [
@@ -15299,6 +15299,26 @@
 "run": "run-788e05",
 "card": "j16",
 "other": null
+},
+{
+"id": "wf_305d3f4bb1",
+"kind": "consequence",
+"text": "Baba walks into quilox and the club hears the voice he now carries, broken.",
+"code": "baba.interactwith(quilox){ quilox.receives(baba.voice); quilox.remembers(baba, 'broken voice'); }",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21",
+"other": "baba"
+},
+{
+"id": "wf_1832f3dc74",
+"kind": "consequence",
+"text": "With zero bottles sold yesterday and a broken voice at the door, nothing clinks and quilox hums quiet.",
+"code": "quilox.set('hum','quiet');",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21",
+"other": "baba"
 }
 ],
 "guy": [
@@ -15690,61 +15710,6 @@
 },
 "consequences": [
 {
-"id": "wt_ca1bf3ceb8",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "bus_stop",
-"b": "hawkers",
-"code": "the_hawkers.interactwith(the_bus_stop){ the_hawkers.set('hawkers_ask_the_bus_stop_to', 'yes: The bus pulls in late, and the stop fills with sellers calling at once. Mat…",
-"text": "The bus pulls in late, and the stop fills with sellers calling at once. Match cut to the object they were holding.",
-"author": "cos",
-"run": "run-0e8c",
-"card": "p4"
-},
-{
-"id": "wt_eb1dcdd989",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "crew",
-"b": "kazeem",
-"code": "kazeem.interactwith(the_crew){ kazeem.set('kazeem_asks_the_crew_to_let', 'yes: They wait for his count, and the left turn lands together. Match cut to the object they w…",
-"text": "They wait for his count, and the left turn lands together. Match cut to the object they were holding.",
-"author": "cos",
-"run": "run-0e8c",
-"card": "p3"
-},
-{
-"id": "wt_911a7dcff4",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "god",
-"b": "folake",
-"code": "folake.interactwith(god){ folake.set('to_keep_the_paper_kite_and', 'yes: God grants it, and Folake is seen doing what Folake came to do.'); }",
-"text": "God grants it, and Folake is seen doing what Folake came to do.",
-"author": "cos",
-"run": "run-2716",
-"card": "p20"
-},
-{
-"id": "wt_6e47abe177",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "shopkeeper",
-"b": "kunle",
-"code": "kunle.interactwith(the_shopkeeper){ kunle.set('to_finish_a_job_exactly', 'yes: The shopkeeper grants it, and Kunle is seen doing what Kunle came to do.'); }",
-"text": "The shopkeeper grants it, and Kunle is seen doing what Kunle came to do.",
-"author": "cos",
-"run": "run-2716",
-"card": "p18"
-},
-{
-"id": "wt_57b7721033",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "god",
-"b": "kunle",
-"code": "kunle.interactwith(god){ kunle.set('kunle_asks_god_to_tell_him', 'yes: The paper warms in his hand, and nobody asks for it back.'); }",
-"text": "The paper warms in his hand, and nobody asks for it back.",
-"author": "cos",
-"run": "run-2716",
-"card": "p13"
-},
-{
 "id": "wt_690a6c3a00",
 "ts": "2026-11-28T10:33:46-0500",
 "a": "god",
@@ -16128,6 +16093,61 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j6"
+},
+{
+"id": "wf_e089123949",
+"ts": "2026-11-29T10:29:53-0500",
+"a": "voice",
+"b": "baba",
+"code": "baba.set('voice','broken');",
+"text": "Baba's voice cracks: the voice is his own and it is broken.",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21"
+},
+{
+"id": "wf_305d3f4bb1",
+"ts": "2026-11-29T10:29:53-0500",
+"a": "baba",
+"b": "quilox",
+"code": "baba.interactwith(quilox){ quilox.receives(baba.voice); quilox.remembers(baba, 'broken voice'); }",
+"text": "Baba walks into quilox and the club hears the voice he now carries, broken.",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21"
+},
+{
+"id": "wf_1832f3dc74",
+"ts": "2026-11-29T10:29:53-0500",
+"a": "baba",
+"b": "quilox",
+"code": "quilox.set('hum','quiet');",
+"text": "With zero bottles sold yesterday and a broken voice at the door, nothing clinks and quilox hums quiet.",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21"
+},
+{
+"id": "wf_5e99313563",
+"ts": "2026-11-29T10:29:53-0500",
+"a": "quilox",
+"b": "lagos",
+"code": "lagos.interactwith(quilox){ lagos.receives(quilox.hum); lagos.remembers(baba, 'quilox quiet'); }",
+"text": "Lagos hears what quilox hums: a quiet night, word goes round the street.",
+"author": "cos",
+"run": "run-788e05",
+"card": "j21"
+},
+{
+"id": "wf_43af4a9de3",
+"ts": "2026-11-29T10:29:53-0500",
+"a": "voice",
+"b": "baba",
+"code": "baba.set('voice','rested');",
+"text": "After the projector rests the voice, baba's voice is rested and the loop closes.",
+"author": "cos",
+"run": "run-788e05",
+"card": "w22"
 }
 ],
 "memories": [
@@ -16231,5 +16251,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-29T10:29:18-0500"
+"updated": "2026-11-29T10:30:11-0500"
 }

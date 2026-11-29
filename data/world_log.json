@@ -23578,7 +23578,7 @@
   },
   "run-788e05": {
    "forked_from": "safe:08a8466187dc",
-   "head": "fbb4cb6260",
+   "head": "41376189ae",
    "commits": [
     {
      "id": "b60596990d",
@@ -25287,7 +25287,7 @@
      }
     },
     {
-     "id": "fd6924d883",
+     "id": "d45db5a15b",
      "parent": "3251802552",
      "branch": "run-788e05",
      "job": "j21",
@@ -25327,9 +25327,41 @@
         "code": "seniorgehs.win(longing);",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_e089123949",
+        "object": "baba",
+        "kind": "consequence",
+        "code": "baba.set('voice','broken');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wf_305d3f4bb1",
+        "object": "quilox",
+        "kind": "consequence",
+        "code": "baba.interactwith(quilox){ quilox.receives(baba.voice); quilox.remembers(baba, 'broken voice'); }",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wf_1832f3dc74",
+        "object": "quilox",
+        "kind": "consequence",
+        "code": "quilox.set('hum','quiet');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wf_5e99313563",
+        "object": "lagos",
+        "kind": "consequence",
+        "code": "lagos.interactwith(quilox){ lagos.receives(quilox.hum); lagos.remembers(baba, 'quilox quiet'); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 4,
+      "facts_total": 8,
       "functions": [
        {
         "func": "baba.break",
@@ -25373,8 +25405,8 @@
      }
     },
     {
-     "id": "fbb4cb6260",
-     "parent": "fd6924d883",
+     "id": "41376189ae",
+     "parent": "d45db5a15b",
      "branch": "run-788e05",
      "job": "j22",
      "at": "2026-11-29T00:12:59-0500",
@@ -25509,9 +25541,17 @@
         "code": "because.hears(notnotnotnotyn_mar_figure, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_90e304305f"
+       },
+       {
+        "id": "wf_43af4a9de3",
+        "object": "baba",
+        "kind": "consequence",
+        "code": "baba.set('voice','rested');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 16,
+      "facts_total": 17,
       "functions": [],
       "instances": []
      }
@@ -27069,7 +27109,7 @@
   "run-ab4653": "dd8e54daee",
   "run-cf203b": "ef471d637d",
   "run-888ea9": "e7f8e2d9e6",
-  "run-788e05": "fbb4cb6260",
+  "run-788e05": "41376189ae",
   "run-dfd59e": "563e029cd5",
   "run-cb805f": "6744be496a",
   "run-0e8c": "51d2ab38f8",
@@ -27083,5 +27123,5 @@
   "run-606ed7": "fb1287b0c0"
  },
  "commits": 272,
- "updated": "2026-11-29T08:06:56-05:00"
+ "updated": "2026-11-29T10:30:14-05:00"
 }
