@@ -2123,16 +2123,6 @@
 ],
 "laptop": [
 {
-"id": "wf_965937ed1b",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the lamp soot at the laptop, and Taiwo reads the name twice.",
-"code": "itmoai.interactwith(laptop){ laptop.receives(itmoai.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "itmoai"
-},
-{
 "id": "wf_da0c45a1a8",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the lamp soot at the laptop, and Taiwo reads the name twice.",
@@ -2141,6 +2131,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "marker_b"
+},
+{
+"id": "wt_036c79f4b1",
+"kind": "func_call",
+"text": "Someone at the projector saw the laptop gets tangled up with Kunle.",
+"code": "laptop.interactwith(kunle);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
 },
 {
 "id": "wt_00586a397c",
@@ -5829,16 +5829,6 @@
 ],
 "miami": [
 {
-"id": "wf_f283a4272a",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
-"code": "hose.interactwith(miami){ miami.receives(hose.envelope); miami.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "hose"
-},
-{
 "id": "wf_3553d58ec2",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
@@ -5877,6 +5867,16 @@
 "run": "run-5a58c4",
 "card": "j2",
 "other": "heatflag"
+},
+{
+"id": "wf_3c0a27a01e",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
+"code": "plot.interactwith(miami){ miami.receives(plot.envelope); miami.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "plot"
 }
 ],
 "teo": [
@@ -6267,6 +6267,16 @@
 "run": "run-cf203b",
 "card": "j63",
 "other": null
+},
+{
+"id": "wf_f6bd40f5eb",
+"kind": "consequence",
+"text": "The itmoai leaves with a Bird note with Bisola's name and 'envelope corner' on it.",
+"code": "bird.interactwith(itmoai){ itmoai.receives(bird.corner); itmoai.remembers(bisola, 'envelope corner'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j7",
+"other": "bird"
 }
 ],
 "marisol": [
@@ -7151,6 +7161,16 @@
 "run": "run-cf203b",
 "card": "w65",
 "other": null
+},
+{
+"id": "wt_fbaa82e872",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikeja meets the people scene figure.",
+"code": "ikeja.meets(people_scene_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
 }
 ],
 "surulere": [
@@ -7226,6 +7246,26 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w20",
+"other": null
+},
+{
+"id": "wt_1cfc90083a",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos meet the notnotnotnotyn nov figure.",
+"code": "lagos.meets(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wt_b1c50e8575",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos arrive at the cooler.",
+"code": "lagos.arrivesat(cooler);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
 "other": null
 }
 ],
@@ -10881,6 +10921,16 @@
 "run": "run-cf203b",
 "card": "w22",
 "other": null
+},
+{
+"id": "wt_85389a8539",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn jan figure arrives at the apapa container yard.",
+"code": "notnotnotnotyn_jan_figure.arrivesat(apapa_container_yard);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
 }
 ],
 "titi": [
@@ -11409,36 +11459,6 @@
 ],
 "ikorodu": [
 {
-"id": "wf_530bfee68a",
-"kind": "consequence",
-"text": "The ikorodu now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"code": "cooler.interactwith(ikorodu){ ikorodu.receives(cooler.something); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j1",
-"other": "cooler"
-},
-{
-"id": "wt_159d089534",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu gets tangled up with the foc me.",
-"code": "ikorodu.interactwith(foc_me);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w65",
-"other": null
-},
-{
-"id": "wt_bb09f5fec8",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu meets the notnotnotnotyn nov figure.",
-"code": "ikorodu.meets(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w1",
-"other": null
-},
-{
 "id": "wf_1817c365c4",
 "kind": "consequence",
 "text": "The ikorodu leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
@@ -11457,6 +11477,36 @@
 "run": "run-788e05",
 "card": "w20",
 "other": null
+},
+{
+"id": "wt_769d9a5c39",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu passes over the notnotnotnotyn nov figure.",
+"code": "ikorodu.passes(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wt_abeb9ad61d",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu meets the people scene figure.",
+"code": "ikorodu.meets(people_scene_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wf_d799bb74b0",
+"kind": "consequence",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(ikorodu){ ikorodu.receives(people_scene.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "ngozi": [
@@ -15319,26 +15369,6 @@
 ],
 "notnotnotnotyn_mar_figure": [
 {
-"id": "wt_5c217f2e26",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the people scene figure.",
-"code": "notnotnotnotyn_mar_figure.passes(people_scene_figure);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
-"id": "wt_ed43638c94",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the notnotnotnotyn nov figure.",
-"code": "notnotnotnotyn_mar_figure.passes(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_aa41ac96cc",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn mar figure gets tangled up with the people scene figure.",
@@ -15346,6 +15376,46 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w20",
+"other": null
+},
+{
+"id": "wt_7e79ecbd3e",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the true love figure.",
+"code": "notnotnotnotyn_mar_figure.passes(true_love_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wt_450226c414",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the true love figure.",
+"code": "notnotnotnotyn_mar_figure.passes(true_love_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wt_9afa2e69af",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn mar figure gets tangled up with the chair.",
+"code": "notnotnotnotyn_mar_figure.interactwith(chair);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wt_3dc07dc6f8",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the clock.",
+"code": "notnotnotnotyn_mar_figure.passes(clock);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
 "other": null
 }
 ],
@@ -15594,42 +15664,31 @@
 "card": "j5",
 "other": null
 }
+],
+"notnotnotnotyn_nov_figure": [
+{
+"id": "wt_d4099944ce",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure passes over the true love figure.",
+"code": "notnotnotnotyn_nov_figure.passes(true_love_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+},
+{
+"id": "wt_350e4098c7",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure passes over the people scene figure.",
+"code": "notnotnotnotyn_nov_figure.passes(people_scene_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w6",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_e3b982e835",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "daddy",
-"b": "bimbo",
-"code": "bimbo.interactwith(daddy){ bimbo.set('bimbo_asks_daddy_to_bless_the', 'yes: His voice drops from booming to quiet, and the church sees her stand straight. Close-up, sha…",
-"text": "His voice drops from booming to quiet, and the church sees her stand straight. Close-up, shallow depth, a long held beat.",
-"author": "cos",
-"run": "run-2716",
-"card": "p23"
-},
-{
-"id": "wt_7cba3129c9",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "god",
-"b": "adaora",
-"code": "adaora.interactwith(god){ adaora.set('to_be_listened_to_the_first', 'yes: God grants it, and Adaora is seen doing what Adaora came to do.'); }",
-"text": "God grants it, and Adaora is seen doing what Adaora came to do.",
-"author": "cos",
-"run": "run-2716",
-"card": "p22"
-},
-{
-"id": "wt_382deefc11",
-"ts": "2026-11-28T10:33:46-0500",
-"a": "kunle",
-"b": "adaora",
-"code": "adaora.interactwith(kunle){ adaora.set('to_be_heard_the_first_time', 'yes: Kunle grants it, and Adaora is seen doing what Adaora came to do.'); }",
-"text": "Kunle grants it, and Adaora is seen doing what Adaora came to do.",
-"author": "cos",
-"run": "run-2716",
-"card": "p21"
-},
 {
 "id": "wt_c6d7d1e656",
 "ts": "2026-11-28T10:33:46-0500",
@@ -16036,6 +16095,39 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j6"
+},
+{
+"id": "wf_d799bb74b0",
+"ts": "2026-11-29T06:59:08-0500",
+"a": "people_scene",
+"b": "ikorodu",
+"code": "people_scene.interactwith(ikorodu){ ikorodu.receives(people_scene.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
+},
+{
+"id": "wf_3c0a27a01e",
+"ts": "2026-11-29T07:00:02-0500",
+"a": "plot",
+"b": "miami",
+"code": "plot.interactwith(miami){ miami.receives(plot.envelope); miami.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wf_f6bd40f5eb",
+"ts": "2026-11-29T07:00:55-0500",
+"a": "bird",
+"b": "itmoai",
+"code": "bird.interactwith(itmoai){ itmoai.receives(bird.corner); itmoai.remembers(bisola, 'envelope corner'); }",
+"text": "The itmoai leaves with a Bird note with Bisola's name and 'envelope corner' on it.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j7"
 }
 ],
 "memories": [
@@ -16139,5 +16231,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-29T03:24:51-0500"
+"updated": "2026-11-29T07:00:55-0500"
 }
