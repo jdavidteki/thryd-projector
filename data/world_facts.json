@@ -1571,16 +1571,6 @@
 ],
 "people_scene": [
 {
-"id": "wf_3b1d9b9b2b",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the boss joke at the people scene, and Bisola reads the name twice.",
-"code": "cell_phone.interactwith(people_scene){ people_scene.receives(cell_phone.code); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "cell_phone"
-},
-{
 "id": "wf_e41a6055a1",
 "kind": "consequence",
 "text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the juju code at the people scene, and Ejiro reads the name twice.",
@@ -1619,6 +1609,16 @@
 "run": "run-2eb42d",
 "card": "j4",
 "other": "agenda_scene"
+},
+{
+"id": "wf_8f2f778b90",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the people scene, and Bisola reads the name twice.",
+"code": "notnotnotnotyn_mar.interactwith(people_scene){ people_scene.receives(notnotnotnotyn_mar.code); … }",
+"author": "cos",
+"run": "run-788e05",
+"card": "j2",
+"other": "notnotnotnotyn_mar"
 }
 ],
 "ronke_tray": [
@@ -2607,26 +2607,6 @@
 ],
 "cup": [
 {
-"id": "wf_20bc2e5c8e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the cup, and Ejiro reads the name twice.",
-"code": "since.interactwith(cup){ cup.receives(since.envelope); cup.remembers(bisola, 'brown envelope'); cup.tucks(since, 'yaba bookshop receipt into the juju code'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "since"
-},
-{
-"id": "wt_18e1e8ee42",
-"kind": "func_call",
-"text": "Someone at the projector saw the cup passes over the point kill figure.",
-"code": "cup.passes(point_kill_figure);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_ddec00c3db",
 "kind": "func_call",
 "text": "The cup hears it (because person.rest(what=mind:Thing) from j4).",
@@ -2645,6 +2625,26 @@
 "run": "run-888ea9",
 "card": "w11",
 "other": null
+},
+{
+"id": "wt_64d7b962e1",
+"kind": "func_call",
+"text": "Someone at the projector saw the cup arrives at the cooler.",
+"code": "cup.arrivesat(cooler);",
+"author": "projector",
+"run": "run-788e05",
+"card": "w20",
+"other": null
+},
+{
+"id": "wf_7c8bd66e55",
+"kind": "consequence",
+"text": "The cup now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(cup){ cup.receives(cooler.something); }",
+"author": "cos",
+"run": "run-788e05",
+"card": "j1",
+"other": "cooler"
 },
 {
 "id": "wt_9a530635c7",
@@ -15200,28 +15200,6 @@
 },
 "consequences": [
 {
-"id": "wf_c82a2f7be3",
-"ts": "2026-11-27T22:41:43-0500",
-"a": "sheep",
-"b": "hpr",
-"code": "sheep.interactwith(hpr){ hpr.receives(sheep.number); hpr.remembers(kunle, 'scorched container number'); }",
-"text": "The hpr leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "w7"
-},
-{
-"id": "wf_591ae09c56",
-"ts": "2026-11-27T22:44:14-0500",
-"a": "lagos",
-"b": "oke_ayo_bus",
-"code": "lagos.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(lagos.envelope); oke_ayo_bus.remembers(bisola, 'brown envelope'); }",
-"text": "The oke ayo bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-788e05",
-"card": "j6"
-},
-{
 "id": "wf_44756c6cfc",
 "ts": "2026-11-27T22:52:34-0500",
 "a": "yaba",
@@ -15638,6 +15616,28 @@
 "author": "cos",
 "run": "run-6e6a",
 "card": "p1"
+},
+{
+"id": "wf_7c8bd66e55",
+"ts": "2026-11-28T16:42:28-0500",
+"a": "cooler",
+"b": "cup",
+"code": "cooler.interactwith(cup){ cup.receives(cooler.something); }",
+"text": "The cup now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-788e05",
+"card": "j1"
+},
+{
+"id": "wf_8f2f778b90",
+"ts": "2026-11-28T20:58:43-0500",
+"a": "notnotnotnotyn_mar",
+"b": "people_scene",
+"code": "notnotnotnotyn_mar.interactwith(people_scene){ people_scene.receives(notnotnotnotyn_mar.code); … }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the people scene, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-788e05",
+"card": "j2"
 }
 ],
 "memories": [
@@ -15741,5 +15741,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-28T16:25:03-0500"
+"updated": "2026-11-28T20:58:43-0500"
 }
