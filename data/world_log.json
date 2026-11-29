@@ -26360,7 +26360,7 @@
   },
   "run-606ed7": {
    "forked_from": "safe:acf6b4479989",
-   "head": "6316fb4275",
+   "head": "ae1409181a",
    "commits": [
     {
      "id": "64ce00bb6c",
@@ -26712,6 +26712,156 @@
        ]
       ]
      }
+    },
+    {
+     "id": "ae1409181a",
+     "parent": "6316fb4275",
+     "branch": "run-606ed7",
+     "job": "j5",
+     "at": "2026-11-29T02:58:23-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_29b93e8a01",
+        "object": "tiwwn",
+        "kind": "state",
+        "code": "tiwwn.return(care);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9874a866ae",
+        "object": "baba",
+        "kind": "consequence",
+        "code": "baba.receives(tiwwn.care); baba.set('care', 'eez a bomb! nnb');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2ffc5b3374",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(baba.care); football.set('care', 'eez a bomb! nnb');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dfe1de4474",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.care); match.set('care', 'eez a bomb! nnb');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_45725c8264",
+        "object": "match",
+        "kind": "state",
+        "code": "match.need(switch);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4ca2681310",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(match.switch); football.set('switch', 'need to switch to mtn 😂');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_cc457bb3ec",
+        "object": "parents",
+        "kind": "state",
+        "code": "parents.hide(hard);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e6b2b3b95e",
+        "object": "child",
+        "kind": "consequence",
+        "code": "child.receives(parents.hard); child.set('hard', 'lessson awa parents lend the way');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a4e436ba15",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(child.hard); football.set('hard', 'lessson awa parents lend the way');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_760513bd3b",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.hard); match.set('hard', 'lessson awa parents lend the way');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b455595325",
+        "object": "football",
+        "kind": "state",
+        "code": "football.break(theyve);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_968679be3b",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.theyve); match.set('theyve', 'left the shores of our tongues');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 12,
+      "functions": [
+       {
+        "func": "football.break",
+        "title": "football.break(theyve)",
+        "op": "call"
+       },
+       {
+        "func": "match.need",
+        "title": "match.need(switch)",
+        "op": "define"
+       },
+       {
+        "func": "parents.hide",
+        "title": "parents.hide(hard)",
+        "op": "define"
+       },
+       {
+        "func": "tiwwn.return",
+        "title": "tiwwn.return(care)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "theyve",
+        "Thing"
+       ],
+       [
+        "switch",
+        "Action"
+       ],
+       [
+        "hard",
+        "Manner"
+       ],
+       [
+        "care",
+        "Feeling"
+       ]
+      ]
+     }
     }
    ]
   }
@@ -26746,8 +26896,8 @@
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "539a558721",
-  "run-606ed7": "6316fb4275"
+  "run-606ed7": "ae1409181a"
  },
- "commits": 270,
- "updated": "2026-11-29T02:46:59-05:00"
+ "commits": 271,
+ "updated": "2026-11-29T02:59:54-05:00"
 }

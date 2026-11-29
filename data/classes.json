@@ -109,8 +109,8 @@
     "give",
     "say"
    ],
-   "instances": 576,
-   "arg_instances": 236,
+   "instances": 577,
+   "arg_instances": 237,
    "parent": null,
    "chain": [
     "Thing"
@@ -151,8 +151,8 @@
     "give",
     "teach"
    ],
-   "instances": 8,
-   "arg_instances": 8,
+   "instances": 9,
+   "arg_instances": 9,
    "parent": "Thing",
    "chain": [
     "Feeling",
@@ -178,8 +178,8 @@
     "back",
     "can"
    ],
-   "instances": 33,
-   "arg_instances": 31,
+   "instances": 34,
+   "arg_instances": 32,
    "parent": "Thing",
    "chain": [
     "Action",
@@ -1478,6 +1478,17 @@
    "source": "typed",
    "runs": [
     "run-17efb0"
+   ],
+   "tweets": []
+  },
+  "care": {
+   "class": "Feeling",
+   "cue": "word",
+   "first_run": "run-606ed7",
+   "first_job": "j5",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
    ],
    "tweets": []
   },
@@ -3738,6 +3749,7 @@
    "source": "pick",
    "runs": [
     "run-5a58c4",
+    "run-606ed7",
     "run-0e8c"
    ],
    "tweets": [
@@ -3747,6 +3759,10 @@
     },
     {
      "text": "- the tin too hard",
+     "year": "2025"
+    },
+    {
+     "text": "- eez a lessson awa parents lend the [[hard]] way",
      "year": "2025"
     }
    ]
@@ -7934,10 +7950,11 @@
   "seyivibez": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-dfd59e",
-   "first_job": null,
+   "first_run": "run-606ed7",
+   "first_job": "j5",
    "source": "typed",
    "runs": [
+    "run-606ed7",
     "run-dfd59e"
    ],
    "tweets": []
@@ -8618,6 +8635,22 @@
    ],
    "tweets": []
   },
+  "switch": {
+   "class": "Action",
+   "cue": "tweet: to/will ...",
+   "first_run": "run-606ed7",
+   "first_job": "j5",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": [
+    {
+     "text": "SnrTersee: This guy you need to switch to MTN 😂",
+     "year": "2024"
+    }
+   ]
+  },
   "symplysimi": {
    "class": "Thing",
    "cue": "default",
@@ -8905,6 +8938,23 @@
     {
      "text": "- this guy you need therapy",
      "year": "2024"
+    }
+   ]
+  },
+  "theyve": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j5",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": [
+    {
+     "text": "where do words go after they've left the shores of our tongues?",
+     "year": "2022",
+     "id": "1542693334803775489"
     }
    ]
   },
@@ -12747,6 +12797,30 @@
     "pick"
    ],
    [
+    "theyve",
+    "Thing",
+    "j5",
+    "pick"
+   ],
+   [
+    "switch",
+    "Action",
+    "j5",
+    "pick"
+   ],
+   [
+    "hard",
+    "Manner",
+    "j5",
+    "pick"
+   ],
+   [
+    "care",
+    "Feeling",
+    "j5",
+    "pick"
+   ],
+   [
     "ayrastarr",
     "Thing",
     "j1",
@@ -12762,6 +12836,12 @@
     "florida",
     "Thing",
     "j3",
+    "typed"
+   ],
+   [
+    "seyivibez",
+    "Thing",
+    "j5",
     "typed"
    ]
   ],
@@ -15709,6 +15789,9 @@
   "grok.need": "need(what: Thing)",
   "parents.interactwith": "interactwith(what: Thing)",
   "signed.give": "give(where: Place)",
+  "match.need": "need(act: Action)",
+  "parents.hide": "hide(how: Manner)",
+  "tiwwn.return": "return(feeling: Feeling)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -15956,6 +16039,7 @@
     "man",
     "match",
     "omo",
+    "parents",
     "ronke",
     "teo"
    ]
@@ -16470,7 +16554,8 @@
    "match",
    "namco",
    "parents",
-   "signed"
+   "signed",
+   "tiwwn"
   ]
  },
  "genre_types": {
@@ -16545,5 +16630,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-11-29T02:46:09-05:00"
+ "updated": "2026-11-29T02:59:02-05:00"
 }

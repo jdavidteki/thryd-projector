@@ -35845,7 +35845,8 @@
    "object": "football",
    "method": "break",
    "args": [
-    "match"
+    "match",
+    "theyve"
    ],
    "runs": [
     "run-606ed7"
@@ -35858,8 +35859,35 @@
     "emoji": "🫖",
     "at": "2026-11-29T02:02:07-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "football.break(theyve)",
+     "emoji": "🦀",
+     "arg": "theyve",
+     "run": "run-606ed7",
+     "job": "j5",
+     "tweets": [
+      {
+       "text": "where do words go after they've left the shores of our tongues?",
+       "year": "2022",
+       "id": "1542693334803775489"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"for me.",
+     "consequence_job": "j6",
+     "resolved": "football.break(what=theyve:Thing) from j5",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "theyve",
+       "from_run": "run-606ed7",
+       "from_job": "j5",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "football.break(match)",
      "emoji": "🫖",
@@ -35904,6 +35932,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "match.break",
+     "title": "match.break(football)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.break",
+     "title": "football.break(match)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
      "id": "baba.break",
      "title": "baba.break(voice)",
      "run": "run-788e05",
@@ -35917,22 +35961,6 @@
      "run": "run-788e05",
      "job": "j20",
      "at": "2026-11-28T22:28:48-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.break",
-     "title": "seniorboys.break(love)",
-     "run": "run-788e05",
-     "job": "j19",
-     "at": "2026-11-28T16:24:40-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "baba.break",
-     "title": "baba.break(life)",
-     "run": "run-788e05",
-     "job": "j18",
-     "at": "2026-11-28T16:08:57-05:00",
      "why": "same method"
     }
    ],
@@ -36658,6 +36686,295 @@
      "run": "run-788e05",
      "job": "j20",
      "at": "2026-11-28T22:28:48-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "match.need": {
+   "object": "match",
+   "method": "need",
+   "args": [
+    "switch"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j5",
+    "card": "w5",
+    "title": "match.need(switch)",
+    "emoji": "🍋",
+    "at": "2026-11-29T02:58:23-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "match.need(switch)",
+     "emoji": "🍋",
+     "arg": "switch",
+     "run": "run-606ed7",
+     "job": "j5",
+     "tweets": [
+      {
+       "text": "SnrTersee: This guy you need to switch to MTN 😂",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"They didn’t care that curiosity once killed a cat; eez a bomb!#nnb\", \"SnrTersee: This guy you need to switch to MTN 😂\", \"eez a lessson awa parents lend the [[hard]] way\" and \"where do words go after they've left the ",
+     "consequence_job": "j6",
+     "resolved": "match.need(act=switch:Action) from j5",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "switch",
+       "from_run": "run-606ed7",
+       "from_job": "j5",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "switch",
+      "first_run": "run-606ed7",
+      "first_job": "j5"
+     }
+    ],
+    "text": "need(act: Action)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "grok.need",
+     "title": "grok.need(verdict)",
+     "run": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "signed.need",
+     "title": "signed.need(outside)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lie.need",
+     "title": "lie.need(longing)",
+     "run": "run-788e05",
+     "job": "j16",
+     "at": "2026-11-28T13:22:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "guy.need",
+     "title": "guy.need(therapy)",
+     "run": "run-cf203b",
+     "job": "j39",
+     "at": "2026-11-26T13:15:20-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "parents.hide": {
+   "object": "parents",
+   "method": "hide",
+   "args": [
+    "hard"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j5",
+    "card": "w5",
+    "title": "parents.hide(hard)",
+    "emoji": "🐌",
+    "at": "2026-11-29T02:58:23-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "parents.hide(hard)",
+     "emoji": "🐌",
+     "arg": "hard",
+     "run": "run-606ed7",
+     "job": "j5",
+     "tweets": [
+      {
+       "text": "- eez a lessson awa parents lend the [[hard]] way",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"They didn’t care that curiosity once killed a cat; eez a bomb!#nnb\", \"SnrTersee: This guy you need to switch to MTN 😂\", \"eez a lessson awa parents lend the [[hard]] way\" and \"where do words go after they've left the ",
+     "consequence_job": "j6",
+     "resolved": "parents.hide(how=hard:Manner) from j5",
+     "injected": [
+      {
+       "param": "how",
+       "class": "Manner",
+       "instance": "hard",
+       "from_run": "run-606ed7",
+       "from_job": "j5",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "how",
+      "class": "Manner",
+      "default": "hard",
+      "first_run": "run-5a58c4",
+      "first_job": "j45"
+     }
+    ],
+    "text": "hide(how: Manner)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "child.hide",
+     "title": "child.hide(check)",
+     "run": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.hide",
+     "title": "football.hide(bits)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.hide",
+     "title": "match.hide(vibes)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "child.hide",
+     "title": "child.hide(parents)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "tiwwn.return": {
+   "object": "tiwwn",
+   "method": "return",
+   "args": [
+    "care"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j5",
+    "card": "w5",
+    "title": "tiwwn.return(care)",
+    "emoji": "🥥",
+    "at": "2026-11-29T02:58:23-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "tiwwn.return(care)",
+     "emoji": "🥥",
+     "arg": "care",
+     "run": "run-606ed7",
+     "job": "j5",
+     "tweets": [],
+     "consequence": "The lines that landed: \"They didn’t care that curiosity once killed a cat; eez a bomb!#nnb\", \"SnrTersee: This guy you need to switch to MTN 😂\", \"eez a lessson awa parents lend the [[hard]] way\" and \"where do words go after they've left the ",
+     "consequence_job": "j6",
+     "resolved": "tiwwn.return(feeling=care:Feeling) from j5",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "care",
+       "from_run": "run-606ed7",
+       "from_job": "j5",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "feeling",
+      "class": "Feeling",
+      "default": "care",
+      "first_run": "run-606ed7",
+      "first_job": "j5"
+     }
+    ],
+    "text": "return(feeling: Feeling)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "match.return",
+     "title": "match.return(football)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.return",
+     "title": "football.return(nigeria)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.return",
+     "title": "seniorgehs.return(longing)",
+     "run": "run-788e05",
+     "job": "j14",
+     "at": "2026-11-28T12:29:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.return",
+     "title": "life.return(longing)",
+     "run": "run-788e05",
+     "job": "j13",
+     "at": "2026-11-28T12:26:06-05:00",
      "why": "same method"
     }
    ],
@@ -42159,7 +42476,8 @@
    "match.hide",
    "match.return",
    "match.break",
-   "match.love"
+   "match.love",
+   "match.need"
   ],
   "mean": [
    "mean.come"
@@ -42403,7 +42721,8 @@
   ],
   "parents": [
    "parents.taught",
-   "parents.interactwith"
+   "parents.interactwith",
+   "parents.hide"
   ],
   "part": [
    "part.d",
@@ -42961,6 +43280,9 @@
   ],
   "tiwa_savage_friends_figure": [
    "person.rest"
+  ],
+  "tiwwn": [
+   "tiwwn.return"
   ],
   "toast_figure": [
    "person.rest"
@@ -68079,7 +68401,10 @@
     "match.love",
     "grok.need",
     "parents.interactwith",
-    "signed.give"
+    "signed.give",
+    "match.need",
+    "parents.hide",
+    "tiwwn.return"
    ]
   },
   "run-65400f": {
@@ -69660,6 +69985,13 @@
    ],
    "runs": []
   },
+  "5d6e5dad01be": {
+   "title": "juniorboys.thryd(jbs)",
+   "funcs": [
+    "match.need"
+   ],
+   "runs": []
+  },
   "5dd267d18a0c": {
    "title": "1202. the goat",
    "funcs": [
@@ -70302,6 +70634,13 @@
    ],
    "runs": []
   },
+  "90dad5e0ec4f": {
+   "title": "420. the drop knowledge challenge",
+   "funcs": [
+    "parents.hide"
+   ],
+   "runs": []
+  },
   "91015ab851a4": {
    "title": "423. giggling in bed",
    "funcs": [
@@ -70670,7 +71009,10 @@
     "match.love",
     "grok.need",
     "parents.interactwith",
-    "signed.give"
+    "signed.give",
+    "match.need",
+    "parents.hide",
+    "tiwwn.return"
    ],
    "runs": [
     "run-606ed7"
@@ -72154,6 +72496,7 @@
    "65c8a08fe242"
   ],
   "1*FbcxXhpha7lQDMzkl0LG_Q.gif": [
+   "90dad5e0ec4f",
    "75c8a354a7c7"
   ],
   "1*A4BH3PL0RHPgB53LhNEFBg.gif": [
@@ -72385,6 +72728,9 @@
   "1*wBc96VCRNSAVjALoTEOSRw.gif": [
    "848a4737f33b"
   ],
+  "1*YE15MMkJjb8EfQDigI7iJA.jpeg": [
+   "90dad5e0ec4f"
+  ],
   "1*ycCPFyDDCjmfMZ0oVaJEyw.png": [
    "53f30f3b0bb1"
   ],
@@ -72437,6 +72783,9 @@
   "1*hVDvLB17CmKpndJbRpJ3Pw.gif": [
    "763a14885cf0",
    "0edd03763978"
+  ],
+  "1*tq4GnWP3Ql8PPNPlnn5H0w.jpeg": [
+   "5d6e5dad01be"
   ],
   "1*w4dyp3G_eaYwojHsZHopUA.jpeg": [
    "1d08b133d292"
@@ -74657,7 +75006,8 @@
    "match.hide",
    "match.return",
    "match.break",
-   "match.love"
+   "match.love",
+   "match.need"
   ],
   "mean": [
    "mean.come"
@@ -74763,7 +75113,8 @@
   ],
   "parents": [
    "parents.taught",
-   "parents.interactwith"
+   "parents.interactwith",
+   "parents.hide"
   ],
   "part": [
    "part.d",
@@ -75095,6 +75446,9 @@
    "titi.listen",
    "titi.let",
    "titi.keep"
+  ],
+  "tiwwn": [
+   "tiwwn.return"
   ],
   "tobi": [
    "tobi.setbloodpressure"
@@ -75601,7 +75955,9 @@
   "wiitbaw": [],
   "feminist": [],
   "get": [],
-  "parents": [],
+  "parents": [
+   "Foldable"
+  ],
   "self": [],
   "when": [],
   "would": [],
@@ -75688,6 +76044,7 @@
    "Foldable"
   ],
   "grok": [],
+  "tiwwn": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -76112,7 +76469,8 @@
    "match",
    "namco",
    "parents",
-   "signed"
+   "signed",
+   "tiwwn"
   ]
  },
  "gc": {
@@ -76130,5 +76488,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T02:47:00-05:00"
+ "updated": "2026-11-29T02:59:54-05:00"
 }
