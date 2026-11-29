@@ -97,6 +97,7 @@
     "say": "quake"
    },
    "implements": [
+    "Foldable",
     "Readable",
     "Speakable",
     "Watchable"
@@ -109,8 +110,8 @@
     "give",
     "say"
    ],
-   "instances": 577,
-   "arg_instances": 237,
+   "instances": 579,
+   "arg_instances": 239,
    "parent": null,
    "chain": [
     "Thing"
@@ -860,7 +861,8 @@
    "first_job": "j3",
    "source": "pick",
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-606ed7"
    ],
    "tweets": [
     {
@@ -2970,6 +2972,17 @@
      "year": "2025"
     }
    ]
+  },
+  "fall": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j6",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": []
   },
   "false": {
    "class": "Thing",
@@ -6797,6 +6810,7 @@
    "source": "pick",
    "runs": [
     "run-788e05",
+    "run-606ed7",
     "run-b9b963"
    ],
    "tweets": [
@@ -7944,6 +7958,23 @@
     {
      "text": "#thryd - na the settings",
      "year": "2025"
+    }
+   ]
+  },
+  "setwatery": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-606ed7",
+   "first_job": "j6",
+   "source": "pick",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": [
+    {
+     "text": "[[pp]] -- .setwatery() property #thryd - ok, return the line",
+     "year": "2026",
+     "id": "2024979054823137495"
     }
    ]
   },
@@ -12821,6 +12852,30 @@
     "pick"
    ],
    [
+    "fall",
+    "Thing",
+    "j6",
+    "pick"
+   ],
+   [
+    "play",
+    "Action",
+    "j6",
+    "pick"
+   ],
+   [
+    "baba",
+    "Person",
+    "j6",
+    "pick"
+   ],
+   [
+    "setwatery",
+    "Thing",
+    "j6",
+    "pick"
+   ],
+   [
     "ayrastarr",
     "Thing",
     "j1",
@@ -15792,6 +15847,9 @@
   "match.need": "need(act: Action)",
   "parents.hide": "hide(how: Manner)",
   "tiwwn.return": "return(feeling: Feeling)",
+  "heat.break": "break(act: Action)",
+  "home.hide": "hide(who: Person)",
+  "thryd.return": "return(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -16025,6 +16083,7 @@
     "Feeling",
     "Manner",
     "Person",
+    "Place",
     "Thing"
    ],
    "objects": [
@@ -16035,6 +16094,7 @@
     "family",
     "football",
     "god",
+    "home",
     "lateef",
     "letter",
     "man",
@@ -16101,6 +16161,7 @@
    ],
    "objects": [
     "god",
+    "heat",
     "irteiutk",
     "kazeem",
     "kunle",
@@ -16552,10 +16613,13 @@
    "child",
    "football",
    "grok",
+   "heat",
+   "home",
    "match",
    "namco",
    "parents",
    "signed",
+   "thryd",
    "tiwwn"
   ]
  },
@@ -16631,5 +16695,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-11-29T10:28:28-05:00"
+ "updated": "2026-11-29T12:46:20-05:00"
 }

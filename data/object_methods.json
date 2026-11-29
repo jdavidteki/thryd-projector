@@ -36364,7 +36364,8 @@
    "object": "match",
    "method": "love",
    "args": [
-    "first"
+    "first",
+    "fall"
    ],
    "runs": [
     "run-606ed7"
@@ -36377,8 +36378,29 @@
     "emoji": "🪜",
     "at": "2026-11-29T02:24:34-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "match.love(fall)",
+     "emoji": "🎺",
+     "arg": "fall",
+     "run": "run-606ed7",
+     "job": "j6",
+     "tweets": [],
+     "consequence": "na ![[heat]][[play]] own still\", \"if they fall down and die now, for longer\", \"eez good to come back [[home]] and see\" and \"[[pp]] -- .setwatery() property #thryd - ok, return the line\".",
+     "consequence_job": "j7",
+     "resolved": "match.love(what=fall:Thing) from j6",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "fall",
+       "from_run": "run-606ed7",
+       "from_job": "j6",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "match.love(first)",
      "emoji": "🪜",
@@ -36423,6 +36445,14 @@
    },
    "receiver_class": "Thing",
    "prior": [
+    {
+     "id": "match.love",
+     "title": "match.love(first)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
     {
      "id": "self.love",
      "title": "self.love(juice)",
@@ -36975,6 +37005,301 @@
      "run": "run-788e05",
      "job": "j13",
      "at": "2026-11-28T12:26:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "heat.break": {
+   "object": "heat",
+   "method": "break",
+   "args": [
+    "play"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j6",
+    "card": "w6",
+    "title": "heat.break(play)",
+    "emoji": "🥁",
+    "at": "2026-11-29T12:45:52-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "heat.break(play)",
+     "emoji": "🥁",
+     "arg": "play",
+     "run": "run-606ed7",
+     "job": "j6",
+     "tweets": [
+      {
+       "text": "- now but i no see. na ![[heat]][[play]] own still",
+       "year": "2025"
+      }
+     ],
+     "consequence": "na ![[heat]][[play]] own still\", \"if they fall down and die now, for longer\", \"eez good to come back [[home]] and see\" and \"[[pp]] -- .setwatery() property #thryd - ok, return the line\".",
+     "consequence_job": "j7",
+     "resolved": "heat.break(act=play:Action) from j6",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "play",
+       "from_run": "run-606ed7",
+       "from_job": "j6",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "play",
+      "first_run": "run-788e05",
+      "first_job": "j21"
+     }
+    ],
+    "text": "break(act: Action)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "football.break",
+     "title": "football.break(theyve)",
+     "run": "run-606ed7",
+     "job": "j5",
+     "at": "2026-11-29T02:58:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.break",
+     "title": "match.break(football)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.break",
+     "title": "football.break(match)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "baba.break",
+     "title": "baba.break(voice)",
+     "run": "run-788e05",
+     "job": "j21",
+     "at": "2026-11-28T23:44:16-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "home.hide": {
+   "object": "home",
+   "method": "hide",
+   "args": [
+    "baba"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j6",
+    "card": "w6",
+    "title": "home.hide(baba)",
+    "emoji": "🧂",
+    "at": "2026-11-29T12:45:52-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "home.hide(baba)",
+     "emoji": "🧂",
+     "arg": "baba",
+     "run": "run-606ed7",
+     "job": "j6",
+     "tweets": [
+      {
+       "text": "- eez good to come back [[home]] and see",
+       "year": "2025"
+      }
+     ],
+     "consequence": "na ![[heat]][[play]] own still\", \"if they fall down and die now, for longer\", \"eez good to come back [[home]] and see\" and \"[[pp]] -- .setwatery() property #thryd - ok, return the line\".",
+     "consequence_job": "j7",
+     "resolved": "home.hide(who=baba:Person) from j6",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "baba",
+       "from_run": "run-606ed7",
+       "from_job": "j6",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "baba",
+      "first_run": "run-788e05",
+      "first_job": "j3"
+     }
+    ],
+    "text": "hide(who: Person)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "parents.hide",
+     "title": "parents.hide(hard)",
+     "run": "run-606ed7",
+     "job": "j5",
+     "at": "2026-11-29T02:58:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "child.hide",
+     "title": "child.hide(check)",
+     "run": "run-606ed7",
+     "job": "j4",
+     "at": "2026-11-29T02:45:56-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.hide",
+     "title": "football.hide(bits)",
+     "run": "run-606ed7",
+     "job": "j3",
+     "at": "2026-11-29T02:24:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.hide",
+     "title": "match.hide(vibes)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-606ed7"
+  },
+  "thryd.return": {
+   "object": "thryd",
+   "method": "return",
+   "args": [
+    "setwatery"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j6",
+    "card": "w6",
+    "title": "thryd.return(setwatery)",
+    "emoji": "🍯",
+    "at": "2026-11-29T12:45:52-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.return(setwatery)",
+     "emoji": "🍯",
+     "arg": "setwatery",
+     "run": "run-606ed7",
+     "job": "j6",
+     "tweets": [
+      {
+       "text": "[[pp]] -- .setwatery() property #thryd - ok, return the line",
+       "year": "2026",
+       "id": "2024979054823137495"
+      }
+     ],
+     "consequence": "na ![[heat]][[play]] own still\", \"if they fall down and die now, for longer\", \"eez good to come back [[home]] and see\" and \"[[pp]] -- .setwatery() property #thryd - ok, return the line\".",
+     "consequence_job": "j7",
+     "resolved": "thryd.return(what=setwatery:Thing) from j6",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "setwatery",
+       "from_run": "run-606ed7",
+       "from_job": "j6",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "setwatery",
+      "first_run": "run-606ed7",
+      "first_job": "j6"
+     }
+    ],
+    "text": "return(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "tiwwn.return",
+     "title": "tiwwn.return(care)",
+     "run": "run-606ed7",
+     "job": "j5",
+     "at": "2026-11-29T02:58:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.return",
+     "title": "match.return(football)",
+     "run": "run-606ed7",
+     "job": "j2",
+     "at": "2026-11-29T02:02:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.return",
+     "title": "football.return(nigeria)",
+     "run": "run-606ed7",
+     "job": "j1",
+     "at": "2026-11-29T01:36:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.return",
+     "title": "seniorgehs.return(longing)",
+     "run": "run-788e05",
+     "job": "j14",
+     "at": "2026-11-28T12:29:03-05:00",
      "why": "same method"
     }
    ],
@@ -42134,6 +42459,9 @@
   "hear_baby_figure": [
    "person.rest"
   ],
+  "heat": [
+   "heat.break"
+  ],
   "heat_figure": [
    "person.rest"
   ],
@@ -42163,6 +42491,9 @@
   ],
   "holy_water_figure": [
    "person.rest"
+  ],
+  "home": [
+   "home.hide"
   ],
   "honey": [
    "honey.pot"
@@ -43297,6 +43628,7 @@
    "thrill.know"
   ],
   "thryd": [
+   "thryd.return",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -63594,6 +63926,7 @@
     "from": "35e37a321959",
     "title": "803. satan don fall for gutter",
     "funcs": [
+     "heat.break",
      "god.give",
      "now.see",
      "ronke.say",
@@ -65479,6 +65812,7 @@
     "from": "1d08b133d292",
     "title": "918. and then the yoruba christians",
     "funcs": [
+     "home.hide",
      "eez.good",
      "art.look"
     ]
@@ -68451,6 +68785,9 @@
     "match.need",
     "parents.hide",
     "tiwwn.return",
+    "heat.break",
+    "home.hide",
+    "thryd.return",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -69400,7 +69737,8 @@
    "title": "918. and then the yoruba christians",
    "funcs": [
     "art.look",
-    "eez.good"
+    "eez.good",
+    "home.hide"
    ],
    "runs": []
   },
@@ -69631,7 +69969,8 @@
     "mamaronke.claim",
     "ronke.say",
     "now.see",
-    "god.give"
+    "god.give",
+    "heat.break"
    ],
    "runs": [
     "run-7c51d3"
@@ -71062,7 +71401,10 @@
     "signed.give",
     "match.need",
     "parents.hide",
-    "tiwwn.return"
+    "tiwwn.return",
+    "heat.break",
+    "home.hide",
+    "thryd.return"
    ],
    "runs": [
     "run-606ed7"
@@ -74833,6 +75175,9 @@
    "hear.setword",
    "hear.shaking"
   ],
+  "heat": [
+   "heat.break"
+  ],
   "higherups": [
    "higherups.powerhouses"
   ],
@@ -74841,6 +75186,9 @@
   ],
   "hold": [
    "hold.jare"
+  ],
+  "home": [
+   "home.hide"
   ],
   "honey": [
    "honey.pot"
@@ -75479,6 +75827,7 @@
    "thrill.know"
   ],
   "thryd": [
+   "thryd.return",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -76098,6 +76447,13 @@
   ],
   "grok": [],
   "tiwwn": [],
+  "heat": [
+   "Playable"
+  ],
+  "home": [
+   "Foldable"
+  ],
+  "thryd": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -76124,7 +76480,6 @@
   "fuel": [],
   "rainbow": [],
   "townhallmeeting": [],
-  "thryd": [],
   "randomrestaurant": [],
   "sakitout": [],
   "receipt": [],
@@ -76520,10 +76875,13 @@
    "child",
    "football",
    "grok",
+   "heat",
+   "home",
    "match",
    "namco",
    "parents",
    "signed",
+   "thryd",
    "tiwwn"
   ]
  },
@@ -76542,5 +76900,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-29T10:40:20-05:00"
+ "updated": "2026-11-29T12:47:12-05:00"
 }

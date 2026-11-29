@@ -26408,7 +26408,7 @@
   },
   "run-606ed7": {
    "forked_from": "safe:acf6b4479989",
-   "head": "b206c480a8",
+   "head": "30636d3145",
    "commits": [
     {
      "id": "34e4369e5a",
@@ -27440,11 +27440,11 @@
      }
     },
     {
-     "id": "b206c480a8",
+     "id": "30636d3145",
      "parent": "31f637e972",
      "branch": "run-606ed7",
      "job": "j6",
-     "at": "2026-11-29T03:20:03-0500",
+     "at": "2026-11-29T12:45:52-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -27768,11 +27768,145 @@
         "code": "because.hears(cooler_subject, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_8ebcd25d3d"
+       },
+       {
+        "id": "wt_7adb669e4f",
+        "object": "heat",
+        "kind": "state",
+        "code": "heat.break(play);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0ed1fa1e2c",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(heat.play); football.set('play', 'no see. na ! own still');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_01f920b746",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.play); match.set('play', 'no see. na ! own still');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_32e3fdf8ef",
+        "object": "match",
+        "kind": "state",
+        "code": "match.love(fall);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_07199b7e1b",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(match.fall); football.set('fall', 'longer');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1ac9ed7916",
+        "object": "home",
+        "kind": "state",
+        "code": "home.hide(baba);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_68fb87c408",
+        "object": "tiwwn",
+        "kind": "consequence",
+        "code": "tiwwn.receives(home.baba); tiwwn.set('baba', 'good to come back and see');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2ca2198403",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(tiwwn.baba); football.set('baba', 'good to come back and see');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0b0ba6237a",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.baba); match.set('baba', 'good to come back and see');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ae4bc48dfa",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.return(setwatery);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7977629f03",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(thryd.setwatery); football.set('setwatery', 'return the line');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4b556be1a2",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.setwatery); match.set('setwatery', 'return the line');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 40,
-      "functions": [],
-      "instances": []
+      "facts_total": 52,
+      "functions": [
+       {
+        "func": "match.love",
+        "title": "match.love(fall)",
+        "op": "call"
+       },
+       {
+        "func": "heat.break",
+        "title": "heat.break(play)",
+        "op": "define"
+       },
+       {
+        "func": "home.hide",
+        "title": "home.hide(baba)",
+        "op": "define"
+       },
+       {
+        "func": "thryd.return",
+        "title": "thryd.return(setwatery)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "fall",
+        "Thing"
+       ],
+       [
+        "play",
+        "Action"
+       ],
+       [
+        "baba",
+        "Person"
+       ],
+       [
+        "setwatery",
+        "Thing"
+       ]
+      ]
      }
     }
    ]
@@ -27808,8 +27942,8 @@
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "539a558721",
-  "run-606ed7": "b206c480a8"
+  "run-606ed7": "30636d3145"
  },
  "commits": 272,
- "updated": "2026-11-29T12:30:28-05:00"
+ "updated": "2026-11-29T12:47:12-05:00"
 }
