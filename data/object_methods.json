@@ -34944,7 +34944,8 @@
     "society",
     "praise",
     "play",
-    "apun"
+    "apun",
+    "life"
    ],
    "runs": [
     "run-788e05",
@@ -34958,8 +34959,29 @@
     "emoji": "🌈",
     "at": "2026-11-28T16:08:57-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "god.give(life)",
+     "emoji": "📯",
+     "arg": "life",
+     "run": "run-2716",
+     "job": "j17",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"i want him bad\".",
+     "consequence_job": "j17",
+     "resolved": "god.give(what=life:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "life",
+       "from_run": "run-2716",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.give(apun)",
      "emoji": "🍋",
@@ -35105,6 +35127,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "god.give",
+     "title": "god.give(apun)",
+     "run": "run-2716",
+     "job": "j15",
+     "at": "2026-11-30T17:09:02-05:00",
+     "why": "same method"
+    },
+    {
      "id": "lai.give",
      "title": "lai.give(life)",
      "run": "run-2716",
@@ -35126,14 +35156,6 @@
      "run": "run-2716",
      "job": "j12",
      "at": "2026-11-30T16:17:46-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "learn.give",
-     "title": "learn.give(love)",
-     "run": "run-2716",
-     "job": "j11",
-     "at": "2026-11-30T16:17:44-05:00",
      "why": "same method"
     }
    ],
@@ -39746,10 +39768,12 @@
    "object": "seniorgehs",
    "method": "interactwith",
    "args": [
-    "match"
+    "match",
+    "a_clerk"
    ],
    "runs": [
-    "run-606ed7"
+    "run-606ed7",
+    "run-2716"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -39759,8 +39783,34 @@
     "emoji": "🍁",
     "at": "2026-11-29T18:16:48-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorgehs.interactwith(a_clerk)",
+     "emoji": "🪗",
+     "arg": "a_clerk",
+     "run": "run-2716",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "#seniorgehs - when God was creating them i told him",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"i want him bad\".",
+     "consequence_job": "j17",
+     "resolved": "seniorgehs.interactwith(what=life:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "life",
+       "from_run": "run-2716",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.interactwith(match)",
      "emoji": "🍁",
@@ -39800,35 +39850,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "seniorboys.interactwith",
-     "title": "seniorboys.interactwith(football)",
-     "run": "run-606ed7",
+     "id": "a_clerk.interactwith",
+     "title": "a_clerk.interactwith(god)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lai.interactwith",
+     "title": "lai.interactwith(god)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(adaora)",
+     "run": "run-2716",
      "job": "j12",
-     "at": "2026-11-29T17:44:38-05:00",
+     "at": "2026-11-30T16:17:46-05:00",
      "why": "same method"
     },
     {
-     "id": "football.interactwith",
-     "title": "football.interactwith(match)",
-     "run": "run-606ed7",
+     "id": "adaora.interactwith",
+     "title": "adaora.interactwith(god)",
+     "run": "run-2716",
      "job": "j11",
-     "at": "2026-11-29T17:37:09-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "football.interactwith",
-     "title": "football.interactwith(thryd)",
-     "run": "run-606ed7",
-     "job": "j10",
-     "at": "2026-11-29T14:36:36-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "match.interactwith",
-     "title": "match.interactwith(football)",
-     "run": "run-606ed7",
-     "job": "j9",
-     "at": "2026-11-29T13:55:04-05:00",
+     "at": "2026-11-30T16:17:44-05:00",
      "why": "same method"
     }
    ],
@@ -41683,12 +41733,12 @@
      ],
      "consequence": "The lines that landed: \"i want to be free to live this life for myself — oda #tyn - oda tin\", \"the spirit of God said don’t lie\", \"white people are not better than you\" and \"god in your #life [[when]] [[omaylt]] can be\".",
      "consequence_job": "j17",
-     "resolved": "god.set(what=life:Thing) from j16",
+     "resolved": "god.set(what=god:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "life",
+       "instance": "god",
        "from_run": "run-2716",
        "from_job": "j16",
        "source": "pick"
@@ -43524,6 +43574,203 @@
    ],
    "faded": false,
    "last_run": "run-2716"
+  },
+  "evidence.receives": {
+   "object": "evidence",
+   "method": "receives",
+   "args": [
+    "god.light"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j17",
+    "card": "w17",
+    "title": "evidence.receives(god.light)",
+    "emoji": "🪕",
+    "at": "2026-11-30T18:09:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "evidence.receives(god.light)",
+     "emoji": "🪕",
+     "arg": "god.light",
+     "run": "run-2716",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "- you go explain taya no evidence!!!- so good! #abeokutakodes",
+       "year": "2023",
+       "id": "1741122595250905431"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"i want him bad\".",
+     "consequence_job": "j17",
+     "resolved": "evidence.receives(what=godlight:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "godlight",
+       "from_run": "run-2716",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "godlight",
+      "first_run": "run-2716",
+      "first_job": "j17"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "lie.receives",
+     "title": "lie.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "key.receives",
+     "title": "key.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j15",
+     "at": "2026-11-30T17:09:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.receives",
+     "title": "god.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j14",
+     "at": "2026-11-30T16:49:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thequeenisdead.receives",
+     "title": "thequeenisdead.receives(god.trousers)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "life.set": {
+   "object": "life",
+   "method": "set",
+   "args": [
+    "ideas"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j17",
+    "card": "w17",
+    "title": "life.set(ideas)",
+    "emoji": "🎺",
+    "at": "2026-11-30T18:09:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "life.set(ideas)",
+     "emoji": "🎺",
+     "arg": "ideas",
+     "run": "run-2716",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "The Back End of Life: Ideas as Controllers of Reality",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"i want him bad\".",
+     "consequence_job": "j17",
+     "resolved": "life.set(what=ideas:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ideas",
+       "from_run": "run-2716",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ideas",
+      "first_run": "run-2716",
+      "first_job": "j17"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.set",
+     "title": "god.set(life)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yorubbbygehinny.set",
+     "title": "yorubbbygehinny.set(tin)",
+     "run": "run-2716",
+     "job": "j15",
+     "at": "2026-11-30T17:09:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "textyng.set",
+     "title": "textyng.set(happens)",
+     "run": "run-2716",
+     "job": "j14",
+     "at": "2026-11-30T16:49:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(tin)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -48437,6 +48684,9 @@
    "everywhere.getcome",
    "everywhere.getyanju"
   ],
+  "evidence": [
+   "evidence.receives"
+  ],
   "excuse_me_figure": [
    "person.rest"
   ],
@@ -49003,7 +49253,8 @@
   "life": [
    "life.give",
    "life.what",
-   "life.return"
+   "life.return",
+   "life.set"
   ],
   "life_works_heija_figure": [
    "person.rest"
@@ -62007,6 +62258,16 @@
     ]
    }
   ],
+  "kunle_afolayon_been_subject": [
+   {
+    "scope": "safe",
+    "from": "2d45a2b033c0",
+    "title": "kunle afolayon been wan use oyo movies finish us",
+    "funcs": [
+     "life.set"
+    ]
+   }
+  ],
   "lady": [
    {
     "scope": "run",
@@ -65161,6 +65422,8 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "life.set",
+     "evidence.receives",
      "lie.receives",
      "bimbo.live",
      "yorubbbygehinny.set",
@@ -65181,6 +65444,7 @@
      "god.set",
      "adaora.give",
      "god.interactwith",
+     "seniorgehs.interactwith",
      "god.give",
      "investor.give"
     ]
@@ -72243,6 +72507,8 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "life.set",
+     "evidence.receives",
      "lie.receives",
      "bimbo.live",
      "yorubbbygehinny.set",
@@ -72263,6 +72529,7 @@
      "god.set",
      "adaora.give",
      "god.interactwith",
+     "seniorgehs.interactwith",
      "god.give",
      "investor.give"
     ]
@@ -75018,6 +75285,7 @@
    "safe": "8e5bbd0ffb78",
    "funcs": [
     "god.give",
+    "seniorgehs.interactwith",
     "god.interactwith",
     "adaora.give",
     "god.set",
@@ -75037,7 +75305,9 @@
     "key.receives",
     "yorubbbygehinny.set",
     "bimbo.live",
-    "lie.receives"
+    "lie.receives",
+    "evidence.receives",
+    "life.set"
    ]
   },
   "run-2eb42d": {
@@ -76420,6 +76690,13 @@
    ],
    "runs": []
   },
+  "2d45a2b033c0": {
+   "title": "kunle afolayon been wan use oyo movies finish us",
+   "funcs": [
+    "life.set"
+   ],
+   "runs": []
+  },
   "2dc47878adf9": {
    "title": "924. the president$ of nigeria",
    "funcs": [
@@ -76860,6 +77137,13 @@
    "title": "628. king",
    "funcs": [
     "call.court"
+   ],
+   "runs": []
+  },
+  "508b79e66f05": {
+   "title": "322. god said weya a useless and stupid people",
+   "funcs": [
+    "seniorgehs.interactwith"
    ],
    "runs": []
   },
@@ -77570,6 +77854,7 @@
    "funcs": [
     "investor.give",
     "god.give",
+    "seniorgehs.interactwith",
     "god.interactwith",
     "adaora.give",
     "god.set",
@@ -77589,7 +77874,9 @@
     "key.receives",
     "yorubbbygehinny.set",
     "bimbo.live",
-    "lie.receives"
+    "lie.receives",
+    "evidence.receives",
+    "life.set"
    ],
    "runs": [
     "run-2716"
@@ -79479,6 +79766,9 @@
   "1*lTZvzp39NwAPjchTuA1FEg.gif": [
    "0cbfdbb450c9"
   ],
+  "1*hmXrqtHmbk5XNbRIdf20Yg.gif": [
+   "2d45a2b033c0"
+  ],
   "1*M7PP8y5XxO_g-lWVYiJqLg.gif": [
    "f4ff9cc7d7bd",
    "1a9d986eb980"
@@ -79561,7 +79851,11 @@
    "496841dc938"
   ],
   "1*PazOivjHaFfUH4x1xQ-GSw.gif": [
+   "508b79e66f05",
    "a574892d43f3"
+  ],
+  "1*keZm5SUlKULmE8G8_QretA.gif": [
+   "508b79e66f05"
   ],
   "1*URiYsW3-nkTqkmX-GsiZTA.gif": [
    "058a1a2478c5"
@@ -80621,6 +80915,12 @@
     "94e1b60daa74",
     "3fde8517f985",
     "9b4b423fcdb7"
+   ]
+  },
+  "1*hmXrqtHmbk5XNbRIdf20Yg.gif": {
+   "runs": [],
+   "safes": [
+    "2d45a2b033c0"
    ]
   },
   "1*lTZvzp39NwAPjchTuA1FEg.gif": {
@@ -81866,6 +82166,9 @@
    "everywhere.getcome",
    "everywhere.getyanju"
   ],
+  "evidence": [
+   "evidence.receives"
+  ],
   "false": [
    "false.agenda"
   ],
@@ -82177,7 +82480,8 @@
   "life": [
    "life.give",
    "life.what",
-   "life.return"
+   "life.return",
+   "life.set"
   ],
   "like": [
    "like.about"
@@ -83359,6 +83663,7 @@
   "a_clerk": [],
   "key": [],
   "bimbo": [],
+  "evidence": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -83810,13 +84115,16 @@
    "adaora",
    "bimbo",
    "daddy",
+   "evidence",
    "god",
    "key",
    "lai",
    "learn",
    "lie",
+   "life",
    "name",
    "omaylt",
+   "seniorgehs",
    "textyng",
    "thequeenisdead",
    "women",
@@ -83839,5 +84147,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T17:26:11-05:00"
+ "updated": "2026-11-30T18:09:50-05:00"
 }
