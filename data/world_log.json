@@ -26408,7 +26408,7 @@
   },
   "run-606ed7": {
    "forked_from": "safe:acf6b4479989",
-   "head": "69ce051848",
+   "head": "823c9eecea",
    "commits": [
     {
      "id": "34e4369e5a",
@@ -26943,12 +26943,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "bits",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -28810,10 +28805,6 @@
       ],
       "instances": [
        [
-        "football",
-        "Thing"
-       ],
-       [
         "money",
         "Thing"
        ],
@@ -28955,11 +28946,11 @@
      }
     },
     {
-     "id": "69ce051848",
+     "id": "f710b8a3ef",
      "parent": "df75f9ae7c",
      "branch": "run-606ed7",
      "job": "j14",
-     "at": "2026-11-29T19:00:33-0500",
+     "at": "2026-11-29T19:00:32-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -29038,6 +29029,92 @@
        }
       ],
       "facts_total": 9,
+      "functions": [
+       {
+        "func": "match.interactwith",
+        "title": "match.interactwith(football)",
+        "op": "call"
+       },
+       {
+        "func": "thryd.receives",
+        "title": "thryd.receives(football.first)",
+        "op": "call"
+       },
+       {
+        "func": "football.give",
+        "title": "football.give(bits)",
+        "op": "call"
+       },
+       {
+        "func": "production.set",
+        "title": "production.set(thats)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "football",
+        "Thing"
+       ],
+       [
+        "footballfirst",
+        "Thing"
+       ],
+       [
+        "bits",
+        "Thing"
+       ],
+       [
+        "thats",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "823c9eecea",
+     "parent": "f710b8a3ef",
+     "branch": "run-606ed7",
+     "job": "j15",
+     "at": "2026-11-29T19:01:23-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_421e50a1cc",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('football');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_fc14682da2",
+        "object": "bowl",
+        "kind": "func_call",
+        "code": "bowl.hears(carbohydrates_maggi_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_421e50a1cc"
+       },
+       {
+        "id": "wt_f9dfb5aef6",
+        "object": "baba",
+        "kind": "func_call",
+        "code": "baba.hears(carbohydrates_maggi_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_421e50a1cc"
+       },
+       {
+        "id": "wt_2d79dfc564",
+        "object": "care",
+        "kind": "func_call",
+        "code": "care.hears(carbohydrates_maggi_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_421e50a1cc"
+       }
+      ],
+      "facts_total": 4,
       "functions": [],
       "instances": []
      }
@@ -29075,8 +29152,8 @@
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "539a558721",
-  "run-606ed7": "69ce051848"
+  "run-606ed7": "823c9eecea"
  },
- "commits": 280,
- "updated": "2026-11-29T19:00:41-05:00"
+ "commits": 281,
+ "updated": "2026-11-29T19:01:38-05:00"
 }
