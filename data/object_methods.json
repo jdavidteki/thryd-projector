@@ -34126,10 +34126,12 @@
    "object": "seniorboys",
    "method": "give",
    "args": [
-    "ami"
+    "ami",
+    "father"
    ],
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-606ed7"
    ],
    "defined": {
     "run": "run-788e05",
@@ -34139,8 +34141,29 @@
     "emoji": "🪐",
     "at": "2026-11-28T13:22:52-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorboys.give(father)",
+     "emoji": "🐞",
+     "arg": "father",
+     "run": "run-606ed7",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "The lines that landed: \"ruffy, no dey bring bad vibes come my tl abeg\", \"#seniorgehs — i don’t dance now, i make money moooveesss!\", \"i defended your father.",
+     "consequence_job": "j17",
+     "resolved": "seniorboys.give(what=money:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "money",
+       "from_run": "run-606ed7",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.give(ami)",
      "emoji": "🪐",
@@ -34185,35 +34208,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "lola.give",
-     "title": "lola.give(pride)",
-     "run": "run-788e05",
+     "id": "match.give",
+     "title": "match.give(life)",
+     "run": "run-606ed7",
      "job": "j15",
-     "at": "2026-11-28T12:31:46-05:00",
+     "at": "2026-11-30T01:27:03-05:00",
      "why": "same method"
     },
     {
-     "id": "life.give",
-     "title": "life.give(joy)",
-     "run": "run-788e05",
+     "id": "football.give",
+     "title": "football.give(bits)",
+     "run": "run-606ed7",
      "job": "j14",
-     "at": "2026-11-28T12:29:03-05:00",
+     "at": "2026-11-29T19:00:32-05:00",
      "why": "same method"
     },
     {
-     "id": "teo.give",
-     "title": "teo.give(precisions)",
-     "run": "run-5a58c4",
-     "job": "j43",
-     "at": "2026-11-24T01:36:54-05:00",
+     "id": "match.give",
+     "title": "match.give(seniorboys)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
      "why": "same method"
     },
     {
-     "id": "investor.give",
-     "title": "investor.give(advice)",
-     "run": "run-2eb42d",
-     "job": "j40",
-     "at": "2026-11-18T19:11:58-05:00",
+     "id": "football.give",
+     "title": "football.give(deya)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
      "why": "same method"
     }
    ],
@@ -37555,12 +37578,12 @@
      "tweets": [],
      "consequence": "#seniorboys\", \"i been thinking bout you oh na na na- fo[[social engineering]]#cleack\", \"[[3t.a]] - #seniorboys - see, after you make your money\" and \"eez now dat all the good lines\".",
      "consequence_job": "j13",
-     "resolved": "seniorboys.interactwith(what=money:Thing) from j12",
+     "resolved": "seniorboys.interactwith(what=carefirst:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "money",
+       "instance": "carefirst",
        "from_run": "run-606ed7",
        "from_job": "j12",
        "source": "pick"
@@ -38182,8 +38205,61 @@
     "emoji": "🛶",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 1,
+   "calls": 3,
    "titles": [
+    {
+     "title": "football.interactwith(match)",
+     "emoji": "🪰",
+     "arg": "match",
+     "run": "run-606ed7",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "Do you understand now? Great! I love a good visual.",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"now i can make love with my wife, for longer\".",
+     "consequence_job": "j18",
+     "resolved": "football.interactwith(what=match:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "match",
+       "from_run": "run-606ed7",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
+    {
+     "title": "football.interactwith(match)",
+     "emoji": "🐍",
+     "arg": "match",
+     "run": "run-606ed7",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "ruffy, no dey bring bad vibes come my tl abeg",
+       "year": "2023",
+       "id": "1660674360624001024"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"you see am now.",
+     "consequence_job": "j17",
+     "resolved": "football.interactwith(what=money:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "money",
+       "from_run": "run-606ed7",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "football.interactwith(match)",
      "emoji": "💡",
@@ -38250,35 +38326,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "match.interactwith",
+     "title": "match.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
      "id": "football.interactwith",
      "title": "football.interactwith(thryd)",
      "run": "run-606ed7",
      "job": "j10",
      "at": "2026-11-29T14:36:36-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "match.interactwith",
-     "title": "match.interactwith(football)",
-     "run": "run-606ed7",
-     "job": "j9",
-     "at": "2026-11-29T13:55:04-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.interactwith",
-     "title": "seniorboys.interactwith(child)",
-     "run": "run-606ed7",
-     "job": "j7",
-     "at": "2026-11-29T12:50:48-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "parents.interactwith",
-     "title": "parents.interactwith(child)",
-     "run": "run-606ed7",
-     "job": "j4",
-     "at": "2026-11-29T02:45:56-05:00",
      "why": "same method"
     }
    ],
@@ -38318,12 +38394,12 @@
      ],
      "consequence": "#seniorboys\", \"i been thinking bout you oh na na na- fo[[social engineering]]#cleack\", \"[[3t.a]] - #seniorboys - see, after you make your money\" and \"eez now dat all the good lines\".",
      "consequence_job": "j13",
-     "resolved": "seniorboys.set(what=money:Thing) from j12",
+     "resolved": "seniorboys.set(what=carefirst:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "money",
+       "instance": "carefirst",
        "from_run": "run-606ed7",
        "from_job": "j12",
        "source": "pick"
@@ -38428,8 +38504,34 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "thryd.receives(match.first)",
+     "emoji": "🦗",
+     "arg": "match.first",
+     "run": "run-606ed7",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "- eez been a long #time",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"now i can make love with my wife, for longer\".",
+     "consequence_job": "j18",
+     "resolved": "thryd.receives(what=match:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "match",
+       "from_run": "run-606ed7",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(football.first)",
      "emoji": "🌙",
@@ -38470,12 +38572,12 @@
      ],
      "consequence": "The lines that landed: \"ok, good now i can see [[it]]\", \"#thryd - so [[when]] these two ideas collide\", \"#seniorgehs love their niggas!",
      "consequence_job": "j14",
-     "resolved": "thryd.receives(what=matchfirst:Thing) from j13",
+     "resolved": "thryd.receives(what=tnbt:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "matchfirst",
+       "instance": "tnbt",
        "from_run": "run-606ed7",
        "from_job": "j13",
        "source": "pick"
@@ -38526,11 +38628,19 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(match.first)",
+     "id": "baba.receives",
+     "title": "baba.receives(match.care)",
      "run": "run-606ed7",
-     "job": "j13",
-     "at": "2026-11-29T18:16:48-05:00",
+     "job": "j15",
+     "at": "2026-11-30T01:27:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(football.first)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
      "why": "same method"
     },
     {
@@ -38547,14 +38657,6 @@
      "run": "run-606ed7",
      "job": "j11",
      "at": "2026-11-29T17:37:09-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.receives",
-     "title": "thryd.receives(football.care)",
-     "run": "run-606ed7",
-     "job": "j10",
-     "at": "2026-11-29T14:36:36-05:00",
      "why": "same method"
     }
    ],
@@ -39084,7 +39186,8 @@
    "object": "match",
    "method": "give",
    "args": [
-    "seniorboys"
+    "seniorboys",
+    "life"
    ],
    "runs": [
     "run-606ed7"
@@ -39097,8 +39200,29 @@
     "emoji": "🌾",
     "at": "2026-11-29T18:16:48-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "match.give(life)",
+     "emoji": "🐢",
+     "arg": "life",
+     "run": "run-606ed7",
+     "job": "j15",
+     "tweets": [],
+     "consequence": "The lines that landed: \"The back end of life, am already yours\", \"[[ljimbf]] — #thryd — now eez time to build cake.js\" and \"you see am now?",
+     "consequence_job": "j16",
+     "resolved": "match.give(who=seniorboys:Person) from j13",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorboys",
+       "from_run": "run-606ed7",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "match.give(seniorboys)",
      "emoji": "🌾",
@@ -39144,6 +39268,22 @@
    "prior": [
     {
      "id": "football.give",
+     "title": "football.give(bits)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.give",
+     "title": "match.give(seniorboys)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.give",
      "title": "football.give(deya)",
      "run": "run-606ed7",
      "job": "j12",
@@ -39156,22 +39296,6 @@
      "run": "run-606ed7",
      "job": "j4",
      "at": "2026-11-29T02:45:56-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "baba.give",
-     "title": "baba.give(tiwwn)",
-     "run": "run-606ed7",
-     "job": "j2",
-     "at": "2026-11-29T02:02:07-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "namco.give",
-     "title": "namco.give(naija)",
-     "run": "run-606ed7",
-     "job": "j1",
-     "at": "2026-11-29T01:36:39-05:00",
      "why": "same method"
     }
    ],
@@ -39305,12 +39429,12 @@
      "tweets": [],
      "consequence": "The lines that landed: \"ok, good now i can see [[it]]\", \"#thryd - so [[when]] these two ideas collide\", \"#seniorgehs love their niggas!",
      "consequence_job": "j14",
-     "resolved": "seniorgehs.interactwith(what=match:Thing) from j13",
+     "resolved": "seniorgehs.interactwith(what=tnbt:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "match",
+       "instance": "tnbt",
        "from_run": "run-606ed7",
        "from_job": "j13",
        "source": "pick"
@@ -39468,6 +39592,591 @@
    ],
    "faded": false,
    "last_run": "run-606ed7"
+  },
+  "baba.receives": {
+   "object": "baba",
+   "method": "receives",
+   "args": [
+    "match.care"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j15",
+    "card": "w15",
+    "title": "baba.receives(match.care)",
+    "emoji": "🐊",
+    "at": "2026-11-30T01:27:03-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "baba.receives(match.care)",
+     "emoji": "🐊",
+     "arg": "match.care",
+     "run": "run-606ed7",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- you see am now? [[tiwwn]]! baba ibeji!",
+       "year": "2025"
+      }
+     ],
+     "consequence": "baba ibeji!\".",
+     "consequence_job": "j16",
+     "resolved": "baba.receives(what=life:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "life",
+       "from_run": "run-606ed7",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "matchcare",
+      "first_run": "run-606ed7",
+      "first_job": "j15"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(football.first)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(match.first)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "social.receives",
+     "title": "social.receives(care.first)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "care.receives",
+     "title": "care.receives(match.first)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "cake.set": {
+   "object": "cake",
+   "method": "set",
+   "args": [
+    "ljimbf"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j15",
+    "card": "w15",
+    "title": "cake.set(ljimbf)",
+    "emoji": "🦚",
+    "at": "2026-11-30T01:27:03-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cake.set(ljimbf)",
+     "emoji": "🦚",
+     "arg": "ljimbf",
+     "run": "run-606ed7",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "[[ljimbf]] — #thryd — now eez time to build cake.js",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"The back end of life, am already yours\", \"[[ljimbf]] — #thryd — now eez time to build cake.js\" and \"you see am now?",
+     "consequence_job": "j16",
+     "resolved": "cake.set(what=ljimbf:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ljimbf",
+       "from_run": "run-606ed7",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ljimbf",
+      "first_run": "run-606ed7",
+      "first_job": "j15"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "production.set",
+     "title": "production.set(thats)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mummy.set",
+     "title": "mummy.set(tnbt)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(money)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "deya.set",
+     "title": "deya.set(tnw)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "seniorgehs.set": {
+   "object": "seniorgehs",
+   "method": "set",
+   "args": [
+    "money"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j16",
+    "card": "w16",
+    "title": "seniorgehs.set(money)",
+    "emoji": "🦎",
+    "at": "2026-11-30T01:27:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorgehs.set(money)",
+     "emoji": "🦎",
+     "arg": "money",
+     "run": "run-606ed7",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "#seniorgehs — i don’t dance now, i make money moooveesss!",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"ruffy, no dey bring bad vibes come my tl abeg\", \"#seniorgehs — i don’t dance now, i make money moooveesss!\", \"i defended your father.",
+     "consequence_job": "j17",
+     "resolved": "seniorgehs.set(what=money:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "money",
+       "from_run": "run-606ed7",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "money",
+      "first_run": "run-5a58c4",
+      "first_job": "j32"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "cake.set",
+     "title": "cake.set(ljimbf)",
+     "run": "run-606ed7",
+     "job": "j15",
+     "at": "2026-11-30T01:27:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "production.set",
+     "title": "production.set(thats)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mummy.set",
+     "title": "mummy.set(tnbt)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(money)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "wife.receives": {
+   "object": "wife",
+   "method": "receives",
+   "args": [
+    "match.care"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j16",
+    "card": "w16",
+    "title": "wife.receives(match.care)",
+    "emoji": "🦂",
+    "at": "2026-11-30T01:27:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "wife.receives(match.care)",
+     "emoji": "🦂",
+     "arg": "match.care",
+     "run": "run-606ed7",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "- now i can make love with my wife, for longer",
+       "year": "2024",
+       "id": "1758753241498550569"
+      }
+     ],
+     "consequence": "now, eez a bad habit!#seniorboys\" and \"now i can make love with my wife, for longer\".",
+     "consequence_job": "j17",
+     "resolved": "wife.receives(what=matchcare:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "matchcare",
+       "from_run": "run-606ed7",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "matchcare",
+      "first_run": "run-606ed7",
+      "first_job": "j15"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "baba.receives",
+     "title": "baba.receives(match.care)",
+     "run": "run-606ed7",
+     "job": "j15",
+     "at": "2026-11-30T01:27:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(football.first)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(match.first)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "social.receives",
+     "title": "social.receives(care.first)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "match.set": {
+   "object": "match",
+   "method": "set",
+   "args": [
+    "maintain"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j17",
+    "card": "w17",
+    "title": "match.set(maintain)",
+    "emoji": "🕸️",
+    "at": "2026-11-30T01:27:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "match.set(maintain)",
+     "emoji": "🕸️",
+     "arg": "maintain",
+     "run": "run-606ed7",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "- i maintain my champion like bolu",
+       "year": "2025",
+       "id": "1984360549346656341"
+      }
+     ],
+     "consequence": "I love a good visual.\", \"It’s a gateway to the future, a #ttb - tech bra\", \"i maintain my champion like bolu\" and \"eez been a long #time\".",
+     "consequence_job": "j18",
+     "resolved": "match.set(what=maintain:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "maintain",
+       "from_run": "run-606ed7",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "maintain",
+      "first_run": "run-606ed7",
+      "first_job": "j17"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "cake.set",
+     "title": "cake.set(ljimbf)",
+     "run": "run-606ed7",
+     "job": "j15",
+     "at": "2026-11-30T01:27:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "production.set",
+     "title": "production.set(thats)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mummy.set",
+     "title": "mummy.set(tnbt)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(money)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "production.give": {
+   "object": "production",
+   "method": "give",
+   "args": [
+    "gateway"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j17",
+    "card": "w17",
+    "title": "production.give(gateway)",
+    "emoji": "🐳",
+    "at": "2026-11-30T01:27:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "production.give(gateway)",
+     "emoji": "🐳",
+     "arg": "gateway",
+     "run": "run-606ed7",
+     "job": "j17",
+     "tweets": [],
+     "consequence": "I love a good visual.\", \"It’s a gateway to the future, a #ttb - tech bra\", \"i maintain my champion like bolu\" and \"eez been a long #time\".",
+     "consequence_job": "j18",
+     "resolved": "production.give(what=gateway:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "gateway",
+       "from_run": "run-606ed7",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "gateway",
+      "first_run": "run-606ed7",
+      "first_job": "j17"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "match.give",
+     "title": "match.give(life)",
+     "run": "run-606ed7",
+     "job": "j15",
+     "at": "2026-11-30T01:27:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.give",
+     "title": "football.give(bits)",
+     "run": "run-606ed7",
+     "job": "j14",
+     "at": "2026-11-29T19:00:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.give",
+     "title": "match.give(seniorboys)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.give",
+     "title": "football.give(deya)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -43840,7 +44549,8 @@
    "baba.hold",
    "baba.break",
    "baba.hears",
-   "baba.give"
+   "baba.give",
+   "baba.receives"
   ],
   "back_row_chemistry_subject_third": [
    "person.rest"
@@ -43914,6 +44624,9 @@
   ],
   "buy": [
    "buy.fold"
+  ],
+  "cake": [
+   "cake.set"
   ],
   "cake_by_ocean_figure": [
    "person.rest"
@@ -45025,7 +45738,8 @@
    "match.love",
    "match.need",
    "match.interactwith",
-   "match.give"
+   "match.give",
+   "match.set"
   ],
   "mean": [
    "mean.come"
@@ -45344,7 +46058,8 @@
    "person.rest"
   ],
   "production": [
-   "production.set"
+   "production.set",
+   "production.give"
   ],
   "production_figure": [
    "person.rest"
@@ -45550,7 +46265,8 @@
    "seniorgehs.return",
    "seniorgehs.give",
    "seniorgehs.win",
-   "seniorgehs.interactwith"
+   "seniorgehs.interactwith",
+   "seniorgehs.set"
   ],
   "shakespopi_figure": [
    "person.rest"
@@ -46026,7 +46742,8 @@
    "why.cheat"
   ],
   "wife": [
-   "wife.kill"
+   "wife.kill",
+   "wife.receives"
   ],
   "wifey_subject": [
    "object.look"
@@ -53353,6 +54070,7 @@
     "from": "ff9027478b51",
     "title": "1227. be doing something",
     "funcs": [
+     "baba.receives",
      "baba.hold",
      "see.now",
      "kazeem.lift"
@@ -67074,6 +67792,7 @@
     "from": "fdcd9522e0c9",
     "title": "1111. streets protocol",
     "funcs": [
+     "thryd.receives",
      "people.everybody"
     ]
    }
@@ -70993,6 +71712,7 @@
   "run-606ed7": {
    "safe": "acf6b4479989",
    "funcs": [
+    "seniorboys.give",
     "child.hide",
     "football.return",
     "namco.give",
@@ -71033,6 +71753,12 @@
     "mummy.set",
     "seniorgehs.interactwith",
     "production.set",
+    "baba.receives",
+    "cake.set",
+    "seniorgehs.set",
+    "wife.receives",
+    "match.set",
+    "production.give",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -72565,6 +73291,13 @@
    ],
    "runs": []
   },
+  "4e8c3b6226de": {
+   "title": "you people",
+   "funcs": [
+    "football.interactwith"
+   ],
+   "runs": []
+  },
   "501211f2bf6a": {
    "title": "628. king",
    "funcs": [
@@ -72590,6 +73323,13 @@
    "title": "powerhouses1: ojuelegba",
    "funcs": [
     "well.loosely"
+   ],
+   "runs": []
+  },
+  "54233569836a": {
+   "title": "809. the human condition",
+   "funcs": [
+    "seniorgehs.set"
    ],
    "runs": []
   },
@@ -73182,7 +73922,8 @@
   "83dda907155a": {
    "title": "1012. before eez too late",
    "funcs": [
-    "nobody.weigh"
+    "nobody.weigh",
+    "cake.set"
    ],
    "runs": []
   },
@@ -73650,6 +74391,7 @@
    "title": "1020. i maintain my champion",
    "funcs": [
     "kunle.teach",
+    "seniorboys.give",
     "child.hide",
     "football.return",
     "namco.give",
@@ -73689,7 +74431,13 @@
     "match.give",
     "mummy.set",
     "seniorgehs.interactwith",
-    "production.set"
+    "production.set",
+    "baba.receives",
+    "cake.set",
+    "seniorgehs.set",
+    "wife.receives",
+    "match.set",
+    "production.give"
    ],
    "runs": [
     "run-606ed7"
@@ -74656,7 +75404,8 @@
   "fdcd9522e0c9": {
    "title": "1111. streets protocol",
    "funcs": [
-    "people.everybody"
+    "people.everybody",
+    "thryd.receives"
    ],
    "runs": []
   },
@@ -74692,7 +75441,8 @@
    "funcs": [
     "kazeem.lift",
     "see.now",
-    "baba.hold"
+    "baba.hold",
+    "baba.receives"
    ],
    "runs": []
   }
@@ -74861,6 +75611,7 @@
   ],
   "1*kKqO6Nx1W2WMSbMiklNk3g.gif": [
    "9ef5a1153057",
+   "54233569836a",
    "1c61078f1d2f"
   ],
   "1*VlksqfR5mOLmYofEabzIrA.gif": [
@@ -75229,6 +75980,9 @@
   ],
   "1*ALYtnG53nl6AhT5q1nnwNA.png": [
    "b35798a20d7a"
+  ],
+  "1*ATxFUrin-LvqwIFzBD6Fug.jpeg": [
+   "4e8c3b6226de"
   ],
   "1*zrB4_o17RWv4gL-UWlmLjw.gif": [
    "ab50ea626b8b"
@@ -77140,7 +77894,8 @@
    "baba.hold",
    "baba.break",
    "baba.hears",
-   "baba.give"
+   "baba.give",
+   "baba.receives"
   ],
   "beat": [
    "beat.out"
@@ -77175,6 +77930,9 @@
   ],
   "buy": [
    "buy.fold"
+  ],
+  "cake": [
+   "cake.set"
   ],
   "call": [
    "call.court",
@@ -77751,7 +78509,8 @@
    "match.love",
    "match.need",
    "match.interactwith",
-   "match.give"
+   "match.give",
+   "match.set"
   ],
   "mean": [
    "mean.come"
@@ -77905,7 +78664,8 @@
    "precision.accuracy"
   ],
   "production": [
-   "production.set"
+   "production.set",
+   "production.give"
   ],
   "put": [
    "put.down"
@@ -78037,7 +78797,8 @@
    "seniorgehs.return",
    "seniorgehs.give",
    "seniorgehs.win",
-   "seniorgehs.interactwith"
+   "seniorgehs.interactwith",
+   "seniorgehs.set"
   ],
   "shapes": [
    "shapes.do"
@@ -78316,7 +79077,8 @@
    "why.cheat"
   ],
   "wife": [
-   "wife.kill"
+   "wife.kill",
+   "wife.receives"
   ],
   "wiitbaw": [
    "wiitbaw.woman"
@@ -78824,6 +79586,7 @@
   "social": [],
   "mummy": [],
   "production": [],
+  "cake": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -79242,6 +80005,7 @@
   ],
   "run-606ed7": [
    "baba",
+   "cake",
    "care",
    "child",
    "deya",
@@ -79263,7 +80027,8 @@
    "textyng",
    "thryd",
    "tiwwn",
-   "wdidn"
+   "wdidn",
+   "wife"
   ]
  },
  "gc": {
@@ -79281,5 +80046,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T01:18:38-05:00"
+ "updated": "2026-11-30T01:27:49-05:00"
 }
