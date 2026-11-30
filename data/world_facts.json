@@ -7475,6 +7475,16 @@
 "run": "run-606ed7",
 "card": "w15",
 "other": null
+},
+{
+"id": "wt_16378b7e18",
+"kind": "func_call",
+"text": "Someone at the projector saw the surulere party hall passes over the notnotnotnotyn mar figure.",
+"code": "surulere_party_hall.passes(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-93d6ff",
+"card": "w12",
+"other": null
 }
 ],
 "ikorodu_marina": [
@@ -11133,26 +11143,6 @@
 ],
 "no_palmgrove_close": [
 {
-"id": "wf_44756c6cfc",
-"kind": "consequence",
-"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "yaba.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(yaba.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-788e05",
-"card": "j6",
-"other": "yaba"
-},
-{
-"id": "wt_6716d655a9",
-"kind": "consequence",
-"text": "At No Palmgrove Close the neighbours repeat what Debby said, and someone adds: if we have offended God, let him say so.",
-"code": "no_palmgrove_close.receives(debby.doubt); no_palmgrove_close.set('gist', 'neighbours repeat debby, one says if we have offended god let him just say so');",
-"author": "cos",
-"run": "run-788e05",
-"card": "j8",
-"other": "debby"
-},
-{
 "id": "wt_5c50145a14",
 "kind": "func_call",
 "text": "Someone at the projector saw the no palmgrove close passes over the people scene figure.",
@@ -11181,6 +11171,26 @@
 "run": "run-606ed7",
 "card": "j6",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wt_dcd819e02f",
+"kind": "func_call",
+"text": "Someone at the projector saw the no palmgrove close gets tangled up with the notnotnotnotyn may figure.",
+"code": "no_palmgrove_close.interactwith(notnotnotnotyn_may_figure);",
+"author": "projector",
+"run": "run-93d6ff",
+"card": "w12",
+"other": null
+},
+{
+"id": "wf_d00a333e9a",
+"kind": "consequence",
+"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_may.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(notnotnotnotyn_may.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "notnotnotnotyn_may"
 }
 ],
 "cake_by_ocean_figure": [
@@ -16764,17 +16774,6 @@
 },
 "consequences": [
 {
-"id": "wt_9a68e3cad9",
-"ts": "2026-11-30T01:27:04-0500",
-"a": null,
-"b": "match",
-"code": "match.receives(football.care); match.set('baba', 'eez a bad habit! seniorboys, where is the next mummy are');",
-"text": "ripple: match.receives(football.care); match.set('baba', 'eez a bad habit! seniorboys, where is the next mummy are');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j16"
-},
-{
 "id": "wt_45b82a5c05",
 "ts": "2026-11-30T01:27:04-0500",
 "a": null,
@@ -17202,6 +17201,17 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j23"
+},
+{
+"id": "wf_d00a333e9a",
+"ts": "2026-11-30T03:00:44-0500",
+"a": "notnotnotnotyn_may",
+"b": "no_palmgrove_close",
+"code": "notnotnotnotyn_may.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(notnotnotnotyn_may.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
+"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
 }
 ],
 "memories": [
@@ -17305,5 +17315,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T02:50:27-0500"
+"updated": "2026-11-30T03:00:45-0500"
 }
