@@ -26408,7 +26408,7 @@
   },
   "run-606ed7": {
    "forked_from": "safe:acf6b4479989",
-   "head": "1eb3320596",
+   "head": "64dcb73ce0",
    "commits": [
     {
      "id": "34e4369e5a",
@@ -27197,10 +27197,6 @@
        }
       ],
       "instances": [
-       [
-        "check",
-        "Action"
-       ],
        [
         "verdict",
         "Thing"
@@ -29458,10 +29454,6 @@
        [
         "money",
         "Thing"
-       ],
-       [
-        "matchcare",
-        "Thing"
        ]
       ]
      }
@@ -29818,10 +29810,6 @@
       ],
       "instances": [
        [
-        "football",
-        "Thing"
-       ],
-       [
         "footballcare",
         "Thing"
        ],
@@ -29837,11 +29825,11 @@
      }
     },
     {
-     "id": "1eb3320596",
+     "id": "83fc3960c4",
      "parent": "450bf29e88",
      "branch": "run-606ed7",
      "job": "j20",
-     "at": "2026-11-30T01:50:54-0500",
+     "at": "2026-11-30T02:26:31-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -29920,6 +29908,196 @@
        }
       ],
       "facts_total": 9,
+      "functions": [
+       {
+        "func": "match.set",
+        "title": "match.set(check)",
+        "op": "call"
+       },
+       {
+        "func": "football.arrive",
+        "title": "football.arrive(capitalism)",
+        "op": "define"
+       },
+       {
+        "func": "seniorboys.receives",
+        "title": "seniorboys.receives(match.care)",
+        "op": "define"
+       },
+       {
+        "func": "world.interactwith",
+        "title": "world.interactwith(football)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "check",
+        "Action"
+       ],
+       [
+        "capitalism",
+        "Thing"
+       ],
+       [
+        "matchcare",
+        "Thing"
+       ],
+       [
+        "football",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "19d0996e1c",
+     "parent": "83fc3960c4",
+     "branch": "run-606ed7",
+     "job": "j21",
+     "at": "2026-11-30T02:28:30-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_f7b3b67818",
+        "object": "football",
+        "kind": "state",
+        "code": "football.love(first);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_05c8bba971",
+        "object": "home",
+        "kind": "state",
+        "code": "home.receives(match.care);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8c6e54e6ab",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.set('future', 'future of africa is sure. seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8e123b9f7d",
+        "object": "match",
+        "kind": "state",
+        "code": "match.interactwith(football);",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 4,
+      "functions": [],
+      "instances": []
+     }
+    },
+    {
+     "id": "64dcb73ce0",
+     "parent": "19d0996e1c",
+     "branch": "run-606ed7",
+     "job": "j22",
+     "at": "2026-11-30T02:28:31-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_acf454e3ae",
+        "object": "god",
+        "kind": "state",
+        "code": "god.interactwith(football);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9fcd25861a",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.care); match.set('baba', 'told everyone they broke up, can manage even bad employees ttb');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2f3726d804",
+        "object": "baba",
+        "kind": "state",
+        "code": "baba.give(home);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_67d2a460e3",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(baba.care); football.set('baba', 'now dat all the good lines, can manage even bad employees ttb, last lines');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8394c3c228",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.baba); match.set('care', 'now dat all the good lines, i see this line eez');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_43ee9d656a",
+        "object": "home",
+        "kind": "state",
+        "code": "home.receives(baba.care);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a9325865b6",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(home.care); football.set('baba', 'said come back');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_de0cc521c7",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.baba); match.set('first', 'said come back, good to come back and see');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8cd20a1768",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.set('ive', 'no even sabi commit am seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_321635bdad",
+        "object": "football",
+        "kind": "consequence",
+        "code": "football.receives(seniorboys.ive); football.set('baba', 'no even sabi commit am seniorboys, can manage even bad employees ttb');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ee4304af71",
+        "object": "match",
+        "kind": "consequence",
+        "code": "match.receives(football.baba); match.set('hard', 'no even sabi commit am seniorboys, can manage even bad employees ttb');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 11,
       "functions": [],
       "instances": []
      }
@@ -29957,8 +30135,8 @@
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "539a558721",
-  "run-606ed7": "1eb3320596"
+  "run-606ed7": "64dcb73ce0"
  },
- "commits": 286,
- "updated": "2026-11-30T02:26:45-05:00"
+ "commits": 288,
+ "updated": "2026-11-30T02:28:35-05:00"
 }
