@@ -41841,6 +41841,105 @@
    "faded": false,
    "last_run": "run-2716"
   },
+  "adaora.receives": {
+   "object": "adaora",
+   "method": "receives",
+   "args": [
+    "kunle.trousers"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j10",
+    "card": "w10",
+    "title": "adaora.receives(kunle.trousers)",
+    "emoji": "",
+    "at": "2026-11-30T14:16:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "adaora.receives(kunle.trousers)",
+     "emoji": "",
+     "arg": "kunle.trousers",
+     "run": "run-2716",
+     "job": "j10",
+     "tweets": [
+      {
+       "text": "-- interaction between these two ideas would look something like this",
+       "year": "2024",
+       "id": "1751363960270434622"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"eez giving i learn from the best o.",
+     "consequence_job": "j11",
+     "resolved": "adaora.receives(what=kunletrousers:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "kunletrousers",
+       "from_run": "run-2716",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "kunletrousers",
+      "first_run": "run-2716",
+      "first_job": "j10"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "name.receives",
+     "title": "name.receives(kunle.exactly)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ibhb.receives",
+     "title": "ibhb.receives(match.care)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "home.receives",
+     "title": "home.receives(baba.care)",
+     "run": "run-606ed7",
+     "job": "j22",
+     "at": "2026-11-30T02:28:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "home.receives",
+     "title": "home.receives(match.care)",
+     "run": "run-606ed7",
+     "job": "j21",
+     "at": "2026-11-30T02:28:30-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -46113,7 +46212,8 @@
    "adaora.write",
    "adaora.note",
    "adaora.cap",
-   "adaora.give"
+   "adaora.give",
+   "adaora.receives"
   ],
   "african_ish_figure": [
    "person.rest"
@@ -63420,6 +63520,7 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "adaora.receives",
      "women.interactwith",
      "name.receives",
      "god.set",
@@ -70474,6 +70575,7 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "adaora.receives",
      "women.interactwith",
      "name.receives",
      "god.set",
@@ -73233,7 +73335,8 @@
     "adaora.give",
     "god.set",
     "name.receives",
-    "women.interactwith"
+    "women.interactwith",
+    "adaora.receives"
    ]
   },
   "run-2eb42d": {
@@ -75737,7 +75840,8 @@
     "adaora.give",
     "god.set",
     "name.receives",
-    "women.interactwith"
+    "women.interactwith",
+    "adaora.receives"
    ],
    "runs": [
     "run-2716"
@@ -79651,7 +79755,8 @@
    "adaora.write",
    "adaora.note",
    "adaora.cap",
-   "adaora.give"
+   "adaora.give",
+   "adaora.receives"
   ],
   "agboro": [
    "agboro.lan"
@@ -81891,5 +81996,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T12:59:39-05:00"
+ "updated": "2026-11-30T14:16:22-05:00"
 }
