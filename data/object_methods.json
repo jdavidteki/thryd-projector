@@ -34943,10 +34943,12 @@
     "longing",
     "society",
     "praise",
-    "play"
+    "play",
+    "apun"
    ],
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-2716"
    ],
    "defined": {
     "run": "run-788e05",
@@ -34956,8 +34958,29 @@
     "emoji": "🌈",
     "at": "2026-11-28T16:08:57-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "god.give(apun)",
+     "emoji": "🍋",
+     "arg": "apun",
+     "run": "run-2716",
+     "job": "j15",
+     "tweets": [],
+     "consequence": "#yorubbbygehinny - hmmmm\", \"don't injure yourself; you better have faith (with key)\", \"apun is you!",
+     "consequence_job": "j16",
+     "resolved": "god.give(what=apun:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "apun",
+       "from_run": "run-2716",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.give(play)",
      "emoji": "🐳",
@@ -35082,35 +35105,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "god.give",
-     "title": "god.give(praise)",
-     "run": "run-788e05",
-     "job": "j20",
-     "at": "2026-11-28T22:28:48-05:00",
+     "id": "lai.give",
+     "title": "lai.give(life)",
+     "run": "run-2716",
+     "job": "j14",
+     "at": "2026-11-30T16:49:51-05:00",
      "why": "same method"
     },
     {
-     "id": "god.give",
-     "title": "god.give(society)",
-     "run": "run-788e05",
-     "job": "j19",
-     "at": "2026-11-28T16:24:40-05:00",
+     "id": "adaora.give",
+     "title": "adaora.give(pls)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
      "why": "same method"
     },
     {
-     "id": "god.give",
-     "title": "god.give(longing)",
-     "run": "run-788e05",
-     "job": "j18",
-     "at": "2026-11-28T16:08:57-05:00",
+     "id": "adaora.give",
+     "title": "adaora.give(juju)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorgehs.give",
-     "title": "seniorgehs.give(god)",
-     "run": "run-788e05",
-     "job": "j17",
-     "at": "2026-11-28T14:14:58-05:00",
+     "id": "learn.give",
+     "title": "learn.give(love)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
      "why": "same method"
     }
    ],
@@ -42695,8 +42718,34 @@
     "emoji": "🧯",
     "at": "2026-11-30T16:49:51-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "a_clerk.interactwith(god)",
+     "emoji": "🦀",
+     "arg": "god",
+     "run": "run-2716",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- i want him bad",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"The back end of life, for longer\".",
+     "consequence_job": "j16",
+     "resolved": "a_clerk.interactwith(what=god:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "god",
+       "from_run": "run-2716",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "a_clerk.interactwith(god)",
      "emoji": "🧯",
@@ -42711,12 +42760,12 @@
      ],
      "consequence": "The lines that landed: \"the #seniorboys, he said God doesn't exist in nigeria - only devil\", \"so what happens when these ideas clash?- conflict #textyng #seniorgehs\", \"Juju bring back life, but kasala burst wild,\" and \"The back end of life,",
      "consequence_job": "j15",
-     "resolved": "a_clerk.interactwith(what=god:Thing) from j14",
+     "resolved": "a_clerk.interactwith(what=life:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "god",
+       "instance": "life",
        "from_run": "run-2716",
        "from_job": "j14",
        "source": "pick"
@@ -42810,12 +42859,12 @@
      ],
      "consequence": "The lines that landed: \"the #seniorboys, he said God doesn't exist in nigeria - only devil\", \"so what happens when these ideas clash?- conflict #textyng #seniorgehs\", \"Juju bring back life, but kasala burst wild,\" and \"The back end of life,",
      "consequence_job": "j15",
-     "resolved": "god.receives(what=aclerkomaylt:Thing) from j14",
+     "resolved": "god.receives(what=life:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "aclerkomaylt",
+       "instance": "life",
        "from_run": "run-2716",
        "from_job": "j14",
        "source": "pick"
@@ -43066,6 +43115,203 @@
    ],
    "faded": false,
    "last_run": "run-2716"
+  },
+  "key.receives": {
+   "object": "key",
+   "method": "receives",
+   "args": [
+    "a_clerk.omaylt"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j15",
+    "card": "w15",
+    "title": "key.receives(a_clerk.omaylt)",
+    "emoji": "🐌",
+    "at": "2026-11-30T17:09:02-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "key.receives(a_clerk.omaylt)",
+     "emoji": "🐌",
+     "arg": "a_clerk.omaylt",
+     "run": "run-2716",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "don't injure yourself; you better have faith (with key)",
+       "year": "2024"
+      }
+     ],
+     "consequence": "#yorubbbygehinny - hmmmm\", \"don't injure yourself; you better have faith (with key)\", \"apun is you!",
+     "consequence_job": "j16",
+     "resolved": "key.receives(what=aclerkomaylt:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "aclerkomaylt",
+       "from_run": "run-2716",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "aclerkomaylt",
+      "first_run": "run-2716",
+      "first_job": "j14"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.receives",
+     "title": "god.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j14",
+     "at": "2026-11-30T16:49:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thequeenisdead.receives",
+     "title": "thequeenisdead.receives(god.trousers)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "name.receives",
+     "title": "name.receives(kunle.exactly)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "omaylt.receives",
+     "title": "omaylt.receives(god.omaylt)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "yorubbbygehinny.set": {
+   "object": "yorubbbygehinny",
+   "method": "set",
+   "args": [
+    "tin"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j15",
+    "card": "w15",
+    "title": "yorubbbygehinny.set(tin)",
+    "emoji": "🦉",
+    "at": "2026-11-30T17:09:02-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "yorubbbygehinny.set(tin)",
+     "emoji": "🦉",
+     "arg": "tin",
+     "run": "run-2716",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- you want to do this kind of tin in nigeria? #yorubbbygehinny - hmmmm",
+       "year": "2026",
+       "id": "2018205741677486541"
+      }
+     ],
+     "consequence": "The lines that landed: \"you want to do this kind of tin in nigeria?",
+     "consequence_job": "j16",
+     "resolved": "yorubbbygehinny.set(what=tin:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "tin",
+       "from_run": "run-2716",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "tin",
+      "first_run": "run-2716",
+      "first_job": "j13"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "textyng.set",
+     "title": "textyng.set(happens)",
+     "run": "run-2716",
+     "job": "j14",
+     "at": "2026-11-30T16:49:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(tin)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "daddy.set",
+     "title": "daddy.set(omaylt)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(light)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -48444,6 +48690,9 @@
   "kemisister": [
    "kemisister.getname"
   ],
+  "key": [
+   "key.receives"
+  ],
   "key_person_figure": [
    "person.rest"
   ],
@@ -49745,7 +49994,8 @@
    "person.rest"
   ],
   "yorubbbygehinny": [
-   "yorubbbygehinny.getagenda"
+   "yorubbbygehinny.getagenda",
+   "yorubbbygehinny.set"
   ],
   "yuwa": [
    "yuwa.best"
@@ -55282,6 +55532,14 @@
    },
    {
     "scope": "safe",
+    "from": "7f4cce3573d6",
+    "title": "don't injure yourself; you better have faith",
+    "funcs": [
+     "key.receives"
+    ]
+   },
+   {
+    "scope": "safe",
     "from": "95c536f4481b",
     "title": "615. when you know you should drink water but coca-cola is life",
     "funcs": [
@@ -55449,6 +55707,14 @@
    }
   ],
   "clock": [
+   {
+    "scope": "safe",
+    "from": "77ac300cba05",
+    "title": "1115. not all of dem are bad",
+    "funcs": [
+     "a_clerk.interactwith"
+    ]
+   },
    {
     "scope": "safe",
     "from": "ddeca0a1b3fa",
@@ -64668,6 +64934,8 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "yorubbbygehinny.set",
+     "key.receives",
      "textyng.set",
      "lai.give",
      "god.receives",
@@ -64684,6 +64952,7 @@
      "god.set",
      "adaora.give",
      "god.interactwith",
+     "god.give",
      "investor.give"
     ]
    }
@@ -71745,6 +72014,8 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "yorubbbygehinny.set",
+     "key.receives",
      "textyng.set",
      "lai.give",
      "god.receives",
@@ -71761,6 +72032,7 @@
      "god.set",
      "adaora.give",
      "god.interactwith",
+     "god.give",
      "investor.give"
     ]
    }
@@ -74514,6 +74786,7 @@
   "run-2716": {
    "safe": "8e5bbd0ffb78",
    "funcs": [
+    "god.give",
     "god.interactwith",
     "adaora.give",
     "god.set",
@@ -74529,7 +74802,9 @@
     "a_clerk.interactwith",
     "god.receives",
     "lai.give",
-    "textyng.set"
+    "textyng.set",
+    "key.receives",
+    "yorubbbygehinny.set"
    ]
   },
   "run-2eb42d": {
@@ -76866,6 +77141,13 @@
    ],
    "runs": []
   },
+  "77ac300cba05": {
+   "title": "1115. not all of dem are bad",
+   "funcs": [
+    "a_clerk.interactwith"
+   ],
+   "runs": []
+  },
   "78fa7a5387e6": {
    "title": "1226. faith can go fly herself!",
    "funcs": [
@@ -76935,6 +77217,13 @@
    "title": "826. not.tyn",
    "funcs": [
     "come.back"
+   ],
+   "runs": []
+  },
+  "7f4cce3573d6": {
+   "title": "don't injure yourself; you better have faith",
+   "funcs": [
+    "key.receives"
    ],
    "runs": []
   },
@@ -77039,6 +77328,7 @@
    "title": "105. there are approximately 93 thousand steps up the ladder of success",
    "funcs": [
     "investor.give",
+    "god.give",
     "god.interactwith",
     "adaora.give",
     "god.set",
@@ -77054,7 +77344,9 @@
     "a_clerk.interactwith",
     "god.receives",
     "lai.give",
-    "textyng.set"
+    "textyng.set",
+    "key.receives",
+    "yorubbbygehinny.set"
    ],
    "runs": [
     "run-2716"
@@ -79211,6 +79503,9 @@
   "1*oQ4TekiFK5_Po9GKLDmDKw.gif": [
    "9f3dc89806c5"
   ],
+  "1*H3ALorbzXYVmueNxa4R3bw.gif": [
+   "77ac300cba05"
+  ],
   "1*Nz3m53BcKFjuypjVwrANdg.gif": [
    "f73e23ee778d"
   ],
@@ -79491,6 +79786,9 @@
   ],
   "1*OR1pmmoyL41AhRruNUeC7A.gif": [
    "2e3f2dae964a"
+  ],
+  "1*S1rfsdfpkiyc1wFUZvNnvA.gif": [
+   "7f4cce3573d6"
   ],
   "1*D3gWdg9Dn-e54KKlmX8oXg.gif": [
    "132d9f3e6cde"
@@ -80616,6 +80914,12 @@
     "99382b159447"
    ]
   },
+  "1*H3ALorbzXYVmueNxa4R3bw.gif": {
+   "runs": [],
+   "safes": [
+    "77ac300cba05"
+   ]
+  },
   "1*11oRJiih2OeYmE4v5HAF7A.gif": {
    "runs": [],
    "safes": [
@@ -80676,6 +80980,12 @@
    "safes": [
     "7ba78a2d336f",
     "11fea09eb292"
+   ]
+  },
+  "1*S1rfsdfpkiyc1wFUZvNnvA.gif": {
+   "runs": [],
+   "safes": [
+    "7f4cce3573d6"
    ]
   },
   "1*fRybDa0nJYSdJgMbSrO3iw.gif": {
@@ -81551,6 +81861,9 @@
   "kemisister": [
    "kemisister.getname"
   ],
+  "key": [
+   "key.receives"
+  ],
   "know": [
    "know.african",
    "know.uber",
@@ -82305,7 +82618,8 @@
    "yeah.something"
   ],
   "yorubbbygehinny": [
-   "yorubbbygehinny.getagenda"
+   "yorubbbygehinny.getagenda",
+   "yorubbbygehinny.set"
   ],
   "yuwa": [
    "yuwa.best"
@@ -82787,6 +83101,7 @@
   "lai": [],
   "thequeenisdead": [],
   "a_clerk": [],
+  "key": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -83238,13 +83553,15 @@
    "adaora",
    "daddy",
    "god",
+   "key",
    "lai",
    "learn",
    "name",
    "omaylt",
    "textyng",
    "thequeenisdead",
-   "women"
+   "women",
+   "yorubbbygehinny"
   ]
  },
  "gc": {
@@ -83263,5 +83580,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T16:51:34-05:00"
+ "updated": "2026-11-30T17:09:18-05:00"
 }
