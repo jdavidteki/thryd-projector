@@ -5497,16 +5497,6 @@
 ],
 "htpto": [
 {
-"id": "wf_115fa7c106",
-"kind": "consequence",
-"text": "The teomarisollove ends up with the htpto, still in love, said out loud by Marisol (w14 causeway).",
-"code": "teomarisollove.interactwith(htpto){ teomarisollove.db.copyto(htpto); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "",
-"other": "teomarisollove"
-},
-{
 "id": "wf_fb28e2ccc0",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the teomarisollove, which is still in love, said out loud by Marisol (w14 causeway).",
@@ -5545,6 +5535,16 @@
 "run": "run-606ed7",
 "card": "j7",
 "other": null
+},
+{
+"id": "wf_81a4af6d0a",
+"kind": "consequence",
+"text": "The htpto leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "fire_escape_outside.interactwith(htpto){ htpto.receives(fire_escape_outside.envelope); htpto.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "fire_escape_outside"
 }
 ],
 "sandal": [
@@ -7383,16 +7383,6 @@
 ],
 "abeokuta_parlour": [
 {
-"id": "wf_2a147ce2fd",
-"kind": "consequence",
-"text": "The abeokuta parlour leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "surulere_party_hall.interactwith(abeokuta_parlour){ abeokuta_parlour.receives(surulere_party_hall.envelope); abeokuta_parlour.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-cf203b",
-"card": "j6",
-"other": "surulere_party_hall"
-},
-{
 "id": "wt_e6520250c2",
 "kind": "func_call",
 "text": "Someone at the projector saw the abeokuta parlour meets the surulere party hall.",
@@ -7431,6 +7421,16 @@
 "run": "run-788e05",
 "card": "j10",
 "other": "no_palmgrove_close"
+},
+{
+"id": "wt_70ec402565",
+"kind": "func_call",
+"text": "Someone at the projector saw the abeokuta parlour gets tangled up with the notnotnotnotyn mar figure.",
+"code": "abeokuta_parlour.interactwith(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w23",
+"other": null
 }
 ],
 "uch": [
@@ -11133,26 +11133,6 @@
 ],
 "no_palmgrove_close": [
 {
-"id": "wf_1eeed20848",
-"kind": "consequence",
-"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "abeokuta_parlour.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(abeokuta_parlour.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "abeokuta_parlour"
-},
-{
-"id": "wt_dd9f520219",
-"kind": "func_call",
-"text": "Someone at the projector saw the no palmgrove close meets the yaba.",
-"code": "no_palmgrove_close.meets(yaba);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w1",
-"other": null
-},
-{
 "id": "wf_44756c6cfc",
 "kind": "consequence",
 "text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -11181,6 +11161,26 @@
 "run": "run-788e05",
 "card": "w20",
 "other": null
+},
+{
+"id": "wt_c734a58687",
+"kind": "func_call",
+"text": "Someone at the projector saw the no palmgrove close passes over the notnotnotnotyn mar figure.",
+"code": "no_palmgrove_close.passes(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w23",
+"other": null
+},
+{
+"id": "wf_4f22de4ae4",
+"kind": "consequence",
+"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_mar.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(notnotnotnotyn_mar.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "notnotnotnotyn_mar"
 }
 ],
 "cake_by_ocean_figure": [
@@ -15065,6 +15065,16 @@
 "run": "run-cf203b",
 "card": "w79",
 "other": null
+},
+{
+"id": "wt_8eb06e65e9",
+"kind": "func_call",
+"text": "Someone at the projector saw the does mean figure passes over the bus.",
+"code": "does_mean_figure.passes(bus);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w23",
+"other": null
 }
 ],
 "uber": [
@@ -16732,28 +16742,6 @@
 },
 "consequences": [
 {
-"id": "wf_a32fa08d1e",
-"ts": "2026-11-30T00:50:12-0500",
-"a": "surulere_party_hall",
-"b": "notnotnotnotyn_mar",
-"code": "surulere_party_hall.interactwith(notnotnotnotyn_mar){ notnotnotnotyn_mar.receives(surulere_party_hall.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the notnotnotnotyn mar, and Ejiro reads the name twice.",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j6"
-},
-{
-"id": "wt_433b6b352c",
-"ts": "2026-11-30T01:27:04-0500",
-"a": null,
-"b": "football",
-"code": "football.receives(match.life); football.set('baba', 'already yours, bug ttb - what happened there');",
-"text": "ripple: football.receives(match.life); football.set('baba', 'already yours, bug ttb - what happened there');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j15"
-},
-{
 "id": "wt_ecff47c1dd",
 "ts": "2026-11-30T01:27:04-0500",
 "a": null,
@@ -17170,6 +17158,28 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j22"
+},
+{
+"id": "wf_81a4af6d0a",
+"ts": "2026-11-30T02:31:55-0500",
+"a": "fire_escape_outside",
+"b": "htpto",
+"code": "fire_escape_outside.interactwith(htpto){ htpto.receives(fire_escape_outside.envelope); htpto.remembers(bisola, 'brown envelope'); }",
+"text": "The htpto leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wf_4f22de4ae4",
+"ts": "2026-11-30T02:32:47-0500",
+"a": "notnotnotnotyn_mar",
+"b": "no_palmgrove_close",
+"code": "notnotnotnotyn_mar.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(notnotnotnotyn_mar.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
+"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
 }
 ],
 "memories": [
@@ -17273,5 +17283,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T02:28:32-0500"
+"updated": "2026-11-30T02:38:39-0500"
 }
