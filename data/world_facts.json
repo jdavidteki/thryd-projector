@@ -6363,26 +6363,6 @@
 ],
 "god": [
 {
-"id": "wt_bed67479dc",
-"kind": "state",
-"text": "God sets light: let light",
-"code": "god.set('light', 'let light, ideas would look something like this');",
-"author": "cos",
-"run": "run-2716",
-"card": "j11",
-"other": null
-},
-{
-"id": "wt_37c79c5688",
-"kind": "consequence",
-"text": "ripple: god.receives(adaora.juju); god.set('omaylt', 'lifeless body find, can help now');",
-"code": "god.receives(adaora.juju); god.set('omaylt', 'lifeless body find, can help now');",
-"author": "cos",
-"run": "run-2716",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_f3404ac71e",
 "kind": "state",
 "text": "God interacts with adaora.",
@@ -6410,6 +6390,26 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_fc002473af",
+"kind": "state",
+"text": "God receives a_clerk.omaylt.",
+"code": "god.receives(a_clerk.omaylt);",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_024808a2b5",
+"kind": "consequence",
+"text": "ripple: god.receives(lai.life); god.set('light', 'longer, nigeria is the first and last');",
+"code": "god.receives(lai.life); god.set('light', 'longer, nigeria is the first and last');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
 "other": null
 }
 ],
@@ -13603,6 +13603,26 @@
 "run": "run-2716",
 "card": "j11",
 "other": null
+},
+{
+"id": "wt_428165e2b4",
+"kind": "consequence",
+"text": "ripple: omaylt.receives(god.omaylt); omaylt.set('omaylt', 'exist in nigeria - only devil, nigeria is the first and last');",
+"code": "omaylt.receives(god.omaylt); omaylt.set('omaylt', 'exist in nigeria - only devil, nigeria is the first and last');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_e3f8d36826",
+"kind": "consequence",
+"text": "ripple: omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'kasala burst wild');",
+"code": "omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'kasala burst wild');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
+"other": null
 }
 ],
 "ijbui": [
@@ -15593,26 +15613,6 @@
 ],
 "clerk": [
 {
-"id": "wt_905c558a2b",
-"kind": "consequence",
-"text": "ripple: a_clerk.receives(omaylt.omaylt); a_clerk.set('clerk_asks_god_for_one_minute', 'only two');",
-"code": "a_clerk.receives(omaylt.omaylt); a_clerk.set('clerk_asks_god_for_one_minute', 'only two');",
-"author": "cos",
-"run": "run-2716",
-"card": "j11",
-"other": null
-},
-{
-"id": "wt_84ea041068",
-"kind": "consequence",
-"text": "ripple: a_clerk.receives(god.light); a_clerk.set('light', 'let light');",
-"code": "a_clerk.receives(god.light); a_clerk.set('light', 'let light');",
-"author": "cos",
-"run": "run-2716",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_70f59c8fa1",
 "kind": "consequence",
 "text": "ripple: a_clerk.receives(thequeenisdead.trousers); a_clerk.set('clerk_asks_god_for_one_minute', 'i\\'m nowhere. thequeenisdead');",
@@ -15640,6 +15640,26 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_8f3cbf863e",
+"kind": "consequence",
+"text": "ripple: a_clerk.receives(textyng.happens); a_clerk.set('clerk_asks_god_for_one_minute', 'these ideas clash?- conflict textyng seniorgehs, said look at him');",
+"code": "a_clerk.receives(textyng.happens); a_clerk.set('clerk_asks_god_for_one_minute', 'these ideas clash?- conflict textyng seniorgehs, said look at him');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_ebcb8a376d",
+"kind": "state",
+"text": "A clerk interacts with god.",
+"code": "a_clerk.interactwith(god);",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
 "other": null
 }
 ],
@@ -16729,6 +16749,16 @@
 "run": "run-606ed7",
 "card": "j16",
 "other": null
+},
+{
+"id": "wt_ae304c4a6e",
+"kind": "state",
+"text": "Textyng sets happens: these ideas clash?- conflict textyng seniorgehs",
+"code": "textyng.set('happens', 'these ideas clash?- conflict textyng seniorgehs');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
+"other": null
 }
 ],
 "social": [
@@ -16995,54 +17025,20 @@
 "run": "run-2716",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_4feaa724dd",
+"kind": "state",
+"text": "Lai give life: longer",
+"code": "lai.give(life);",
+"author": "cos",
+"run": "run-2716",
+"card": "j14",
+"other": null
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_5f3c016c35",
-"ts": "2026-11-30T01:45:54-0500",
-"a": null,
-"b": "match",
-"code": "match.receives(football.manager); match.set('baba', 'can manage even bad employees ttb');",
-"text": "ripple: match.receives(football.manager); match.set('baba', 'can manage even bad employees ttb');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j19"
-},
-{
-"id": "wt_5b4bc80bc8",
-"ts": "2026-11-30T01:45:54-0500",
-"a": null,
-"b": "match",
-"code": "match.receives(thryd.jesuyear); match.set('care', 'i see this line eez');",
-"text": "ripple: match.receives(thryd.jesuyear); match.set('care', 'i see this line eez');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j19"
-},
-{
-"id": "wt_271ab31591",
-"ts": "2026-11-30T01:45:54-0500",
-"a": null,
-"b": "baba",
-"code": "baba.receives(match.care); baba.set('care', 'last lines');",
-"text": "ripple: baba.receives(match.care); baba.set('care', 'last lines');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j19"
-},
-{
-"id": "wf_5f99a4639f",
-"ts": "2026-11-30T01:52:09-0500",
-"a": "ikorodu",
-"b": "guarda_municipal_officer",
-"code": "ikorodu.interactwith(guarda_municipal_officer){ guarda_municipal_officer.receives(ikorodu.something); }",
-"text": "The guarda municipal officer now remembers the ikorodu: Someone at the projector saw the ikorodu meets the people scene figure.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "w6"
-},
 {
 "id": "wf_864034641f",
 "ts": "2026-11-30T01:54:43-0500",
@@ -17438,6 +17434,50 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j13"
+},
+{
+"id": "wt_428165e2b4",
+"ts": "2026-11-30T16:49:52-0500",
+"a": null,
+"b": "omaylt",
+"code": "omaylt.receives(god.omaylt); omaylt.set('omaylt', 'exist in nigeria - only devil, nigeria is the first and last');",
+"text": "ripple: omaylt.receives(god.omaylt); omaylt.set('omaylt', 'exist in nigeria - only devil, nigeria is the first and last');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14"
+},
+{
+"id": "wt_8f3cbf863e",
+"ts": "2026-11-30T16:49:52-0500",
+"a": null,
+"b": "clerk",
+"code": "a_clerk.receives(textyng.happens); a_clerk.set('clerk_asks_god_for_one_minute', 'these ideas clash?- conflict textyng seniorgehs, said look at him');",
+"text": "ripple: a_clerk.receives(textyng.happens); a_clerk.set('clerk_asks_god_for_one_minute', 'these ideas clash?- conflict textyng seniorgehs, said look at him');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14"
+},
+{
+"id": "wt_e3f8d36826",
+"ts": "2026-11-30T16:49:52-0500",
+"a": null,
+"b": "omaylt",
+"code": "omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'kasala burst wild');",
+"text": "ripple: omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'kasala burst wild');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14"
+},
+{
+"id": "wt_024808a2b5",
+"ts": "2026-11-30T16:49:52-0500",
+"a": null,
+"b": "god",
+"code": "god.receives(lai.life); god.set('light', 'longer, nigeria is the first and last');",
+"text": "ripple: god.receives(lai.life); god.set('light', 'longer, nigeria is the first and last');",
+"author": "cos",
+"run": "run-2716",
+"card": "j14"
 }
 ],
 "memories": [
@@ -17541,5 +17581,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T16:18:40-0500"
+"updated": "2026-11-30T16:50:41-0500"
 }
