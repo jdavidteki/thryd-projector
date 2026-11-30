@@ -7383,16 +7383,6 @@
 ],
 "abeokuta_parlour": [
 {
-"id": "wt_e6520250c2",
-"kind": "func_call",
-"text": "Someone at the projector saw the abeokuta parlour meets the surulere party hall.",
-"code": "abeokuta_parlour.meets(surulere_party_hall);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w72",
-"other": null
-},
-{
 "id": "wt_c515627df4",
 "kind": "func_call",
 "text": "Someone at the projector saw the abeokuta parlour passes over the yaba.",
@@ -7431,6 +7421,16 @@
 "run": "run-606ed7",
 "card": "w23",
 "other": null
+},
+{
+"id": "wf_25a880a7c6",
+"kind": "consequence",
+"text": "The abeokuta parlour leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_mar.interactwith(abeokuta_parlour){ abeokuta_parlour.receives(notnotnotnotyn_mar.envelope); abeokuta_parlour.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "notnotnotnotyn_mar"
 }
 ],
 "uch": [
@@ -16738,31 +16738,21 @@
 "card": "j20",
 "other": null
 }
+],
+"does_mean": [
+{
+"id": "wf_64052fdf71",
+"kind": "consequence",
+"text": "The does mean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bus.interactwith(does_mean){ does_mean.receives(bus.envelope); does_mean.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6",
+"other": "bus"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_ecff47c1dd",
-"ts": "2026-11-30T01:27:04-0500",
-"a": null,
-"b": "football",
-"code": "football.receives(cake.ljimbf); football.set('care', 'now eez time to build cake.js');",
-"text": "ripple: football.receives(cake.ljimbf); football.set('care', 'now eez time to build cake.js');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j15"
-},
-{
-"id": "wt_61b48bfbb7",
-"ts": "2026-11-30T01:27:04-0500",
-"a": null,
-"b": "match",
-"code": "match.receives(football.care); match.set('baba', 'now eez time to build cake.js, these lines for a long time');",
-"text": "ripple: match.receives(football.care); match.set('baba', 'now eez time to build cake.js, these lines for a long time');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j15"
-},
 {
 "id": "wt_9d7a4f2f6a",
 "ts": "2026-11-30T01:27:04-0500",
@@ -17180,6 +17170,28 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j6"
+},
+{
+"id": "wf_64052fdf71",
+"ts": "2026-11-30T02:39:31-0500",
+"a": "bus",
+"b": "does_mean",
+"code": "bus.interactwith(does_mean){ does_mean.receives(bus.envelope); does_mean.remembers(bisola, 'brown envelope'); }",
+"text": "The does mean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
+},
+{
+"id": "wf_25a880a7c6",
+"ts": "2026-11-30T02:40:24-0500",
+"a": "notnotnotnotyn_mar",
+"b": "abeokuta_parlour",
+"code": "notnotnotnotyn_mar.interactwith(abeokuta_parlour){ abeokuta_parlour.receives(notnotnotnotyn_mar.envelope); abeokuta_parlour.remembers(bisola, 'brown envelope'); }",
+"text": "The abeokuta parlour leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j6"
 }
 ],
 "memories": [
@@ -17283,5 +17295,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T02:38:39-0500"
+"updated": "2026-11-30T02:40:24-0500"
 }
