@@ -37802,12 +37802,12 @@
      ],
      "consequence": "Where things stand: Everyone is where the last card left them.",
      "consequence_job": "j20",
-     "resolved": "match.interactwith(what=football:Thing) from j19",
+     "resolved": "match.interactwith(what=footballcare:Thing) from j19",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "football",
+       "instance": "footballcare",
        "from_run": "run-606ed7",
        "from_job": "j19",
        "source": "pick"
@@ -40065,12 +40065,12 @@
      ],
      "consequence": "now, eez a bad habit!#seniorboys\" and \"now i can make love with my wife, for longer\".",
      "consequence_job": "j17",
-     "resolved": "wife.receives(what=matchcare:Thing) from j16",
+     "resolved": "wife.receives(what=money:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "matchcare",
+       "instance": "money",
        "from_run": "run-606ed7",
        "from_job": "j16",
        "source": "pick"
@@ -40134,7 +40134,8 @@
    "object": "match",
    "method": "set",
    "args": [
-    "maintain"
+    "maintain",
+    "check"
    ],
    "runs": [
     "run-606ed7"
@@ -40147,8 +40148,34 @@
     "emoji": "🕸️",
     "at": "2026-11-30T01:27:04-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "match.set(check)",
+     "emoji": "🦌",
+     "arg": "check",
+     "run": "run-606ed7",
+     "job": "j20",
+     "tweets": [
+      {
+       "text": "- check her line history to see the last updates",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[isl]] - imagine a world where nobody is allowed to laff\", \"capitalism comes before everything; you have to switch positions\", \"#seniorboys - ok, i see it now\" and \"check her line history to see the last updates\".",
+     "consequence_job": "j21",
+     "resolved": "match.set(what=capitalism:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "capitalism",
+       "from_run": "run-606ed7",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "match.set(maintain)",
      "emoji": "🕸️",
@@ -40194,35 +40221,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "cake.set",
-     "title": "cake.set(ljimbf)",
+     "id": "football.set",
+     "title": "football.set(manager)",
      "run": "run-606ed7",
-     "job": "j15",
-     "at": "2026-11-30T01:27:03-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "production.set",
-     "title": "production.set(thats)",
-     "run": "run-606ed7",
-     "job": "j14",
-     "at": "2026-11-29T19:00:32-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "mummy.set",
-     "title": "mummy.set(tnbt)",
-     "run": "run-606ed7",
-     "job": "j13",
-     "at": "2026-11-29T18:16:48-05:00",
+     "job": "j19",
+     "at": "2026-11-30T01:45:54-05:00",
      "why": "same method"
     },
     {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(money)",
+     "title": "seniorboys.set(hip)",
      "run": "run-606ed7",
-     "job": "j12",
-     "at": "2026-11-29T17:44:38-05:00",
+     "job": "j18",
+     "at": "2026-11-30T01:31:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.set",
+     "title": "seniorgehs.set(money)",
+     "run": "run-606ed7",
+     "job": "j16",
+     "at": "2026-11-30T01:27:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.set",
+     "title": "match.set(maintain)",
+     "run": "run-606ed7",
+     "job": "j17",
+     "at": "2026-11-30T01:27:04-05:00",
      "why": "same method"
     }
    ],
@@ -40571,6 +40598,263 @@
    ],
    "faded": false,
    "last_run": "run-606ed7"
+  },
+  "football.arrive": {
+   "object": "football",
+   "method": "arrive",
+   "args": [
+    "capitalism"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j20",
+    "card": "w20",
+    "title": "football.arrive(capitalism)",
+    "emoji": "🦍",
+    "at": "2026-11-30T02:26:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "football.arrive(capitalism)",
+     "emoji": "🦍",
+     "arg": "capitalism",
+     "run": "run-606ed7",
+     "job": "j20",
+     "tweets": [],
+     "consequence": "The lines that landed: \"[[isl]] - imagine a world where nobody is allowed to laff\", \"capitalism comes before everything; you have to switch positions\", \"#seniorboys - ok, i see it now\" and \"check her line history to see the last updates\".",
+     "consequence_job": "j21",
+     "resolved": "football.arrive(what=capitalism:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "capitalism",
+       "from_run": "run-606ed7",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "capitalism",
+      "first_run": "run-606ed7",
+      "first_job": "j20"
+     }
+    ],
+    "text": "arrive(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
+  "seniorboys.receives": {
+   "object": "seniorboys",
+   "method": "receives",
+   "args": [
+    "match.care"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j20",
+    "card": "w20",
+    "title": "seniorboys.receives(match.care)",
+    "emoji": "🐆",
+    "at": "2026-11-30T02:26:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.receives(match.care)",
+     "emoji": "🐆",
+     "arg": "match.care",
+     "run": "run-606ed7",
+     "job": "j20",
+     "tweets": [
+      {
+       "text": "#seniorboys - ok, i see it now",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[isl]] - imagine a world where nobody is allowed to laff\", \"capitalism comes before everything; you have to switch positions\", \"#seniorboys - ok, i see it now\" and \"check her line history to see the last updates\".",
+     "consequence_job": "j21",
+     "resolved": "seniorboys.receives(what=matchcare:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "matchcare",
+       "from_run": "run-606ed7",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "matchcare",
+      "first_run": "run-606ed7",
+      "first_job": "j15"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(football.care)",
+     "run": "run-606ed7",
+     "job": "j19",
+     "at": "2026-11-30T01:45:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "home.receives",
+     "title": "home.receives(football.care)",
+     "run": "run-606ed7",
+     "job": "j18",
+     "at": "2026-11-30T01:31:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(match.first)",
+     "run": "run-606ed7",
+     "job": "j17",
+     "at": "2026-11-30T01:27:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wife.receives",
+     "title": "wife.receives(match.care)",
+     "run": "run-606ed7",
+     "job": "j16",
+     "at": "2026-11-30T01:27:04-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "world.interactwith": {
+   "object": "world",
+   "method": "interactwith",
+   "args": [
+    "football"
+   ],
+   "runs": [
+    "run-606ed7"
+   ],
+   "defined": {
+    "run": "run-606ed7",
+    "job": "j20",
+    "card": "w20",
+    "title": "world.interactwith(football)",
+    "emoji": "🐅",
+    "at": "2026-11-30T02:26:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "world.interactwith(football)",
+     "emoji": "🐅",
+     "arg": "football",
+     "run": "run-606ed7",
+     "job": "j20",
+     "tweets": [
+      {
+       "text": "[[isl]] - imagine a world where nobody is allowed to laff",
+       "year": "2025",
+       "id": "1977589231452365147"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[isl]] - imagine a world where nobody is allowed to laff\", \"capitalism comes before everything; you have to switch positions\", \"#seniorboys - ok, i see it now\" and \"check her line history to see the last updates\".",
+     "consequence_job": "j21",
+     "resolved": "world.interactwith(what=football:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "football",
+       "from_run": "run-606ed7",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "football",
+      "first_run": "run-606ed7",
+      "first_job": "j2"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "match.interactwith",
+     "title": "match.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j19",
+     "at": "2026-11-30T01:45:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.interactwith",
+     "title": "football.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j18",
+     "at": "2026-11-30T01:31:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j13",
+     "at": "2026-11-29T18:16:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j12",
+     "at": "2026-11-29T17:44:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -45573,7 +45857,8 @@
    "football.hide",
    "football.interactwith",
    "football.give",
-   "football.set"
+   "football.set",
+   "football.arrive"
   ],
   "football_match_figure": [
    "person.rest"
@@ -46655,7 +46940,8 @@
    "seniorboys.give",
    "seniorboys.break",
    "seniorboys.interactwith",
-   "seniorboys.set"
+   "seniorboys.set",
+   "seniorboys.receives"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -47170,6 +47456,9 @@
   ],
   "woman_big_nyash_figure": [
    "person.rest"
+  ],
+  "world": [
+   "world.interactwith"
   ],
   "world_has_finished_figure": [
    "person.rest"
@@ -54788,6 +55077,7 @@
     "from": "d15604eed466",
     "title": "803. excuse me",
     "funcs": [
+     "match.set",
      "child.hide",
      "bumbum.what",
      "history.see"
@@ -70271,6 +70561,7 @@
     "from": "a0a9ef150ce6",
     "title": "914. tracking number",
     "funcs": [
+     "seniorboys.receives",
      "always.believed"
     ]
    }
@@ -72178,6 +72469,9 @@
     "match.believe",
     "baba.bring",
     "football.set",
+    "football.arrive",
+    "seniorboys.receives",
+    "world.interactwith",
     "cli.cli",
     "thryd.importtheme",
     "thryd.log",
@@ -74715,7 +75009,8 @@
   "a0a9ef150ce6": {
    "title": "914. tracking number",
    "funcs": [
-    "always.believed"
+    "always.believed",
+    "seniorboys.receives"
    ],
    "runs": []
   },
@@ -74868,7 +75163,10 @@
     "production.give",
     "match.believe",
     "baba.bring",
-    "football.set"
+    "football.set",
+    "football.arrive",
+    "seniorboys.receives",
+    "world.interactwith"
    ],
    "runs": [
     "run-606ed7"
@@ -75264,7 +75562,8 @@
    "funcs": [
     "history.see",
     "bumbum.what",
-    "child.hide"
+    "child.hide",
+    "match.set"
    ],
    "runs": []
   },
@@ -78639,7 +78938,8 @@
    "football.hide",
    "football.interactwith",
    "football.give",
-   "football.set"
+   "football.set",
+   "football.arrive"
   ],
   "forgive": [
    "forgive.oloriburuku"
@@ -79245,7 +79545,8 @@
    "seniorboys.give",
    "seniorboys.break",
    "seniorboys.interactwith",
-   "seniorboys.set"
+   "seniorboys.set",
+   "seniorboys.receives"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -79551,6 +79852,9 @@
   ],
   "woman": [
    "woman.setname"
+  ],
+  "world": [
+   "world.interactwith"
   ],
   "worry": [
    "worry.have"
@@ -80025,7 +80329,8 @@
   ],
   "signed": [],
   "match": [
-   "Foldable"
+   "Foldable",
+   "Readable"
   ],
   "grok": [],
   "tiwwn": [],
@@ -80042,6 +80347,7 @@
   "mummy": [],
   "production": [],
   "cake": [],
+  "world": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -80483,7 +80789,8 @@
    "thryd",
    "tiwwn",
    "wdidn",
-   "wife"
+   "wife",
+   "world"
   ]
  },
  "gc": {
@@ -80501,5 +80808,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T01:47:09-05:00"
+ "updated": "2026-11-30T02:26:46-05:00"
 }
