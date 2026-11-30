@@ -41134,10 +41134,12 @@
    "method": "interactwith",
    "args": [
     "football",
-    "match"
+    "match",
+    "adaora"
    ],
    "runs": [
-    "run-606ed7"
+    "run-606ed7",
+    "run-2716"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -41147,8 +41149,29 @@
     "emoji": "🐏",
     "at": "2026-11-30T02:28:31-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "god.interactwith(adaora)",
+     "emoji": "🦋",
+     "arg": "adaora",
+     "run": "run-2716",
+     "job": "j12",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[god]] -- let there be light\".",
+     "consequence_job": "j13",
+     "resolved": "god.interactwith(what=juju:Thing) from j12",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "juju",
+       "from_run": "run-2716",
+       "from_job": "j12",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.interactwith(match)",
      "emoji": "🦊",
@@ -41221,35 +41244,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "adaora.interactwith",
+     "title": "adaora.interactwith(god)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "women.interactwith",
+     "title": "women.interactwith(adaora)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    },
+    {
      "id": "god.interactwith",
      "title": "god.interactwith(football)",
      "run": "run-606ed7",
      "job": "j22",
      "at": "2026-11-30T02:28:31-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "match.interactwith",
-     "title": "match.interactwith(football)",
-     "run": "run-606ed7",
-     "job": "j21",
-     "at": "2026-11-30T02:28:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "world.interactwith",
-     "title": "world.interactwith(football)",
-     "run": "run-606ed7",
-     "job": "j20",
-     "at": "2026-11-30T02:26:31-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "football.interactwith",
-     "title": "football.interactwith(match)",
-     "run": "run-606ed7",
-     "job": "j18",
-     "at": "2026-11-30T01:31:23-05:00",
      "why": "same method"
     }
    ],
@@ -41457,7 +41480,9 @@
    "object": "adaora",
    "method": "give",
    "args": [
-    "learn"
+    "learn",
+    "juju",
+    "pls"
    ],
    "runs": [
     "run-2716"
@@ -41470,8 +41495,61 @@
     "emoji": "📋",
     "at": "2026-11-30T12:58:06-05:00"
    },
-   "calls": 0,
+   "calls": 2,
    "titles": [
+    {
+     "title": "adaora.give(pls)",
+     "emoji": "🧭",
+     "arg": "pls",
+     "run": "run-2716",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "-- pls, nigeria is [[not]] the first and last",
+       "year": "2025",
+       "id": "1900887695414489400"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[god]] -- let there be light\".",
+     "consequence_job": "j13",
+     "resolved": "adaora.give(what=pls:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "pls",
+       "from_run": "run-2716",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
+    {
+     "title": "adaora.give(juju)",
+     "emoji": "🫖",
+     "arg": "juju",
+     "run": "run-2716",
+     "job": "j12",
+     "tweets": [
+      {
+       "text": "Back story juju bring life, lifeless body find,",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"The regulation line sits under it as the later comment:\", \"Back story juju bring life, lifeless body find,\", \"my spirit and my body, God don do bad thing??\" and \"[[omaylt]] - only daddy #tyn i want\".",
+     "consequence_job": "j13",
+     "resolved": "adaora.give(what=juju:Thing) from j12",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "juju",
+       "from_run": "run-2716",
+       "from_job": "j12",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "adaora.give(learn)",
      "emoji": "📋",
@@ -41511,35 +41589,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "adaora.give",
+     "title": "adaora.give(juju)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "learn.give",
+     "title": "learn.give(love)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "adaora.give",
+     "title": "adaora.give(learn)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorboys.give",
      "title": "seniorboys.give(longing)",
      "run": "run-606ed7",
      "job": "j23",
      "at": "2026-11-30T02:49:42-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "baba.give",
-     "title": "baba.give(home)",
-     "run": "run-606ed7",
-     "job": "j22",
-     "at": "2026-11-30T02:28:31-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.give",
-     "title": "seniorboys.give(father)",
-     "run": "run-606ed7",
-     "job": "j16",
-     "at": "2026-11-30T01:27:04-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "production.give",
-     "title": "production.give(gateway)",
-     "run": "run-606ed7",
-     "job": "j17",
-     "at": "2026-11-30T01:27:04-05:00",
      "why": "same method"
     }
    ],
@@ -41550,7 +41628,9 @@
    "object": "god",
    "method": "set",
    "args": [
-    "omaylt"
+    "omaylt",
+    "light",
+    "tin"
    ],
    "runs": [
     "run-2716"
@@ -41563,8 +41643,60 @@
     "emoji": "🪬",
     "at": "2026-11-30T12:58:06-05:00"
    },
-   "calls": 0,
+   "calls": 2,
    "titles": [
+    {
+     "title": "god.set(tin)",
+     "emoji": "🔦",
+     "arg": "tin",
+     "run": "run-2716",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "[[god]] - have i now done bad tin?!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[god]] -- let there be light\".",
+     "consequence_job": "j13",
+     "resolved": "god.set(what=pls:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "pls",
+       "from_run": "run-2716",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
+    {
+     "title": "god.set(light)",
+     "emoji": "🧵",
+     "arg": "light",
+     "run": "run-2716",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "[[god]] -- let there be light",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"love was the first real thing that happened to me\", \"ah yes, and i love him!\", \"[[omaylt]] - only the two [[tbota]] of [[us]]\" and \"[[god]] -- let there be light\".",
+     "consequence_job": "j12",
+     "resolved": "god.set(what=light:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "light",
+       "from_run": "run-2716",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.set(omaylt)",
      "emoji": "🪬",
@@ -41579,12 +41711,12 @@
      ],
      "consequence": "The lines that landed: \"[[omaylt]] - only god can help him now\", \"i said it!",
      "consequence_job": "j10",
-     "resolved": "god.set(what=omaylt:Thing) from j9",
+     "resolved": "god.set(what=learn:Thing) from j9",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "omaylt",
+       "instance": "learn",
        "from_run": "run-2716",
        "from_job": "j9",
        "source": "pick"
@@ -41609,35 +41741,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "daddy.set",
+     "title": "daddy.set(omaylt)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(light)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(omaylt)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
      "id": "hpr.set",
      "title": "hpr.set(precision)",
      "run": "run-606ed7",
      "job": "j23",
      "at": "2026-11-30T02:49:42-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(ive)",
-     "run": "run-606ed7",
-     "job": "j22",
-     "at": "2026-11-30T02:28:31-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(future)",
-     "run": "run-606ed7",
-     "job": "j21",
-     "at": "2026-11-30T02:28:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "match.set",
-     "title": "match.set(check)",
-     "run": "run-606ed7",
-     "job": "j20",
-     "at": "2026-11-30T02:26:31-05:00",
      "why": "same method"
     }
    ],
@@ -41661,8 +41793,35 @@
     "emoji": "🧊",
     "at": "2026-11-30T12:58:06-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "name.receives(kunle.exactly)",
+     "emoji": "🎲",
+     "arg": "kunle.exactly",
+     "run": "run-2716",
+     "job": "j12",
+     "tweets": [
+      {
+       "text": "The regulation line sits under it as the later comment:",
+       "year": "2024",
+       "id": "1871817359650144690"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[god]] -- let there be light\".",
+     "consequence_job": "j13",
+     "resolved": "name.receives(how=kunleexactly:Manner) from j12",
+     "injected": [
+      {
+       "param": "how",
+       "class": "Manner",
+       "instance": "kunleexactly",
+       "from_run": "run-2716",
+       "from_job": "j12",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "name.receives(kunle.exactly)",
      "emoji": "🧊",
@@ -41685,7 +41844,7 @@
        "instance": "kunleexactly",
        "from_run": "run-2716",
        "from_job": "j9",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -41707,6 +41866,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "omaylt.receives",
+     "title": "omaylt.receives(god.omaylt)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "adaora.receives",
+     "title": "adaora.receives(kunle.trousers)",
+     "run": "run-2716",
+     "job": "j10",
+     "at": "2026-11-30T14:16:10-05:00",
+     "why": "same method"
+    },
+    {
      "id": "ibhb.receives",
      "title": "ibhb.receives(match.care)",
      "run": "run-606ed7",
@@ -41720,22 +41895,6 @@
      "run": "run-606ed7",
      "job": "j22",
      "at": "2026-11-30T02:28:31-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "home.receives",
-     "title": "home.receives(match.care)",
-     "run": "run-606ed7",
-     "job": "j21",
-     "at": "2026-11-30T02:28:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(match.care)",
-     "run": "run-606ed7",
-     "job": "j20",
-     "at": "2026-11-30T02:26:31-05:00",
      "why": "same method"
     }
    ],
@@ -41776,15 +41935,15 @@
      ],
      "consequence": "women want both security and nutrition!",
      "consequence_job": "j10",
-     "resolved": "women.interactwith(who=adaora:Person) from j9",
+     "resolved": "women.interactwith(who=bolanle:Person) from j2",
      "injected": [
       {
        "param": "who",
        "class": "Person",
-       "instance": "adaora",
+       "instance": "bolanle",
        "from_run": "run-2716",
-       "from_job": "j9",
-       "source": "pick"
+       "from_job": "j2",
+       "source": "typed"
       }
      ]
     }
@@ -41939,6 +42098,585 @@
    ],
    "faded": false,
    "last_run": "run-2716"
+  },
+  "adaora.interactwith": {
+   "object": "adaora",
+   "method": "interactwith",
+   "args": [
+    "god"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j11",
+    "card": "w11",
+    "title": "adaora.interactwith(god)",
+    "emoji": "🔑",
+    "at": "2026-11-30T16:17:44-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "adaora.interactwith(god)",
+     "emoji": "🔑",
+     "arg": "god",
+     "run": "run-2716",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "love was the first real thing that happened to me",
+       "year": "2022",
+       "id": "1551113118356590595"
+      }
+     ],
+     "consequence": "The lines that landed: \"love was the first real thing that happened to me\", \"ah yes, and i love him!\", \"[[omaylt]] - only the two [[tbota]] of [[us]]\" and \"[[god]] -- let there be light\".",
+     "consequence_job": "j12",
+     "resolved": "adaora.interactwith(what=light:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "light",
+       "from_run": "run-2716",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "god",
+      "first_run": "run-5a58c4",
+      "first_job": "j40"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "women.interactwith",
+     "title": "women.interactwith(adaora)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j22",
+     "at": "2026-11-30T02:28:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.interactwith",
+     "title": "match.interactwith(football)",
+     "run": "run-606ed7",
+     "job": "j21",
+     "at": "2026-11-30T02:28:30-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "learn.give": {
+   "object": "learn",
+   "method": "give",
+   "args": [
+    "love"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j11",
+    "card": "w11",
+    "title": "learn.give(love)",
+    "emoji": "🎈",
+    "at": "2026-11-30T16:17:44-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "learn.give(love)",
+     "emoji": "🎈",
+     "arg": "love",
+     "run": "run-2716",
+     "job": "j11",
+     "tweets": [],
+     "consequence": "The lines that landed: \"love was the first real thing that happened to me\", \"ah yes, and i love him!\", \"[[omaylt]] - only the two [[tbota]] of [[us]]\" and \"[[god]] -- let there be light\".",
+     "consequence_job": "j12",
+     "resolved": "learn.give(feeling=love:Feeling) from j11",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "love",
+       "from_run": "run-2716",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "feeling",
+      "class": "Feeling",
+      "default": "love",
+      "first_run": "run-5a58c4",
+      "first_job": "j58"
+     }
+    ],
+    "text": "give(feeling: Feeling)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "adaora.give",
+     "title": "adaora.give(learn)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(longing)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "baba.give",
+     "title": "baba.give(home)",
+     "run": "run-606ed7",
+     "job": "j22",
+     "at": "2026-11-30T02:28:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(father)",
+     "run": "run-606ed7",
+     "job": "j16",
+     "at": "2026-11-30T01:27:04-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "omaylt.receives": {
+   "object": "omaylt",
+   "method": "receives",
+   "args": [
+    "god.omaylt"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j11",
+    "card": "w11",
+    "title": "omaylt.receives(god.omaylt)",
+    "emoji": "🪁",
+    "at": "2026-11-30T16:17:44-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "omaylt.receives(god.omaylt)",
+     "emoji": "🪁",
+     "arg": "god.omaylt",
+     "run": "run-2716",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "[[omaylt]] - only the two [[tbota]] of [[us]]",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"love was the first real thing that happened to me\", \"ah yes, and i love him!\", \"[[omaylt]] - only the two [[tbota]] of [[us]]\" and \"[[god]] -- let there be light\".",
+     "consequence_job": "j12",
+     "resolved": "omaylt.receives(what=godomaylt:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "godomaylt",
+       "from_run": "run-2716",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "godomaylt",
+      "first_run": "run-2716",
+      "first_job": "j11"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "adaora.receives",
+     "title": "adaora.receives(kunle.trousers)",
+     "run": "run-2716",
+     "job": "j10",
+     "at": "2026-11-30T14:16:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "name.receives",
+     "title": "name.receives(kunle.exactly)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ibhb.receives",
+     "title": "ibhb.receives(match.care)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "home.receives",
+     "title": "home.receives(baba.care)",
+     "run": "run-606ed7",
+     "job": "j22",
+     "at": "2026-11-30T02:28:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "daddy.set": {
+   "object": "daddy",
+   "method": "set",
+   "args": [
+    "omaylt"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j12",
+    "card": "w12",
+    "title": "daddy.set(omaylt)",
+    "emoji": "🪷",
+    "at": "2026-11-30T16:17:46-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "daddy.set(omaylt)",
+     "emoji": "🪷",
+     "arg": "omaylt",
+     "run": "run-2716",
+     "job": "j12",
+     "tweets": [
+      {
+       "text": "[[omaylt]] - only daddy #tyn i want",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"The regulation line sits under it as the later comment:\", \"Back story juju bring life, lifeless body find,\", \"my spirit and my body, God don do bad thing??\" and \"[[omaylt]] - only daddy #tyn i want\".",
+     "consequence_job": "j13",
+     "resolved": "daddy.set(what=omaylt:Thing) from j12",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "omaylt",
+       "from_run": "run-2716",
+       "from_job": "j12",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "omaylt",
+      "first_run": "run-2716",
+      "first_job": "j9"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.set",
+     "title": "god.set(light)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(omaylt)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "hpr.set",
+     "title": "hpr.set(precision)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(ive)",
+     "run": "run-606ed7",
+     "job": "j22",
+     "at": "2026-11-30T02:28:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "lai.interactwith": {
+   "object": "lai",
+   "method": "interactwith",
+   "args": [
+    "god"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j13",
+    "card": "w13",
+    "title": "lai.interactwith(god)",
+    "emoji": "🪜",
+    "at": "2026-11-30T16:17:47-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "lai.interactwith(god)",
+     "emoji": "🪜",
+     "arg": "god",
+     "run": "run-2716",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "[[lai]] - he said look at him!",
+       "year": "2026"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[god]] -- let there be light\".",
+     "consequence_job": "j13",
+     "resolved": "lai.interactwith(what=god:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "god",
+       "from_run": "run-2716",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "god",
+      "first_run": "run-5a58c4",
+      "first_job": "j40"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(adaora)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "adaora.interactwith",
+     "title": "adaora.interactwith(god)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "women.interactwith",
+     "title": "women.interactwith(adaora)",
+     "run": "run-2716",
+     "job": "j9",
+     "at": "2026-11-30T12:58:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(match)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "thequeenisdead.receives": {
+   "object": "thequeenisdead",
+   "method": "receives",
+   "args": [
+    "god.trousers"
+   ],
+   "runs": [
+    "run-2716"
+   ],
+   "defined": {
+    "run": "run-2716",
+    "job": "j13",
+    "card": "w13",
+    "title": "thequeenisdead.receives(god.trousers)",
+    "emoji": "🪣",
+    "at": "2026-11-30T16:17:47-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thequeenisdead.receives(god.trousers)",
+     "emoji": "🪣",
+     "arg": "god.trousers",
+     "run": "run-2716",
+     "job": "j13",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"[[god]] -- let there be light\".",
+     "consequence_job": "j13",
+     "resolved": "thequeenisdead.receives(what=godtrousers:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "godtrousers",
+       "from_run": "run-2716",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "godtrousers",
+      "first_run": "run-2716",
+      "first_job": "j13"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "name.receives",
+     "title": "name.receives(kunle.exactly)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "omaylt.receives",
+     "title": "omaylt.receives(god.omaylt)",
+     "run": "run-2716",
+     "job": "j11",
+     "at": "2026-11-30T16:17:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "adaora.receives",
+     "title": "adaora.receives(kunle.trousers)",
+     "run": "run-2716",
+     "job": "j10",
+     "at": "2026-11-30T14:16:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ibhb.receives",
+     "title": "ibhb.receives(match.care)",
+     "run": "run-606ed7",
+     "job": "j23",
+     "at": "2026-11-30T02:49:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -46213,7 +46951,8 @@
    "adaora.note",
    "adaora.cap",
    "adaora.give",
-   "adaora.receives"
+   "adaora.receives",
+   "adaora.interactwith"
   ],
   "african_ish_figure": [
    "person.rest"
@@ -46641,7 +47380,8 @@
    "crime.know"
   ],
   "daddy": [
-   "daddy.freeze"
+   "daddy.freeze",
+   "daddy.set"
   ],
   "dami_going_japa_figure": [
    "person.rest"
@@ -47353,6 +48093,9 @@
   "lagbara": [
    "lagbara.on"
   ],
+  "lai": [
+   "lai.interactwith"
+  ],
   "laptop_scene_figure": [
    "person.rest"
   ],
@@ -47368,6 +48111,9 @@
   ],
   "lead_us_mood_figure": [
    "person.rest"
+  ],
+  "learn": [
+   "learn.give"
   ],
   "leave_confirmation_figure": [
    "person.rest"
@@ -47708,6 +48454,9 @@
   ],
   "oloriburuku_figure": [
    "person.rest"
+  ],
+  "omaylt": [
+   "omaylt.receives"
   ],
   "omo": [
    "omo.fold"
@@ -48296,6 +49045,9 @@
   ],
   "then_yoruba_christians_figure": [
    "person.rest"
+  ],
+  "thequeenisdead": [
+   "thequeenisdead.receives"
   ],
   "there": [
    "there.line"
@@ -61177,6 +61929,7 @@
     "from": "0d1e8045251b",
     "title": "918. the magician",
     "funcs": [
+     "god.set",
      "road.air"
     ]
    }
@@ -63520,11 +64273,18 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "thequeenisdead.receives",
+     "lai.interactwith",
+     "daddy.set",
+     "omaylt.receives",
+     "learn.give",
+     "adaora.interactwith",
      "adaora.receives",
      "women.interactwith",
      "name.receives",
      "god.set",
      "adaora.give",
+     "god.interactwith",
      "investor.give"
     ]
    }
@@ -66686,6 +67446,7 @@
     "from": "9aa1737aecfa",
     "title": "830. everybody in the industry",
     "funcs": [
+     "daddy.set",
      "teo.know"
     ]
    }
@@ -69611,6 +70372,16 @@
     ]
    }
   ],
+  "sugar_figure": [
+   {
+    "scope": "safe",
+    "from": "bbf83ddf246b",
+    "title": "1101. sugar",
+    "funcs": [
+     "omaylt.receives"
+    ]
+   }
+  ],
   "suitcase": [
    {
     "scope": "safe",
@@ -70575,11 +71346,18 @@
     "from": "8e5bbd0ffb78",
     "title": "105. there are approximately 93 thousand steps up the ladder of success",
     "funcs": [
+     "thequeenisdead.receives",
+     "lai.interactwith",
+     "daddy.set",
+     "omaylt.receives",
+     "learn.give",
+     "adaora.interactwith",
      "adaora.receives",
      "women.interactwith",
      "name.receives",
      "god.set",
      "adaora.give",
+     "god.interactwith",
      "investor.give"
     ]
    }
@@ -72698,6 +73476,7 @@
     "from": "07a0ed55bc3c",
     "title": "621. the world stage",
     "funcs": [
+     "god.set",
      "kazeem.bet",
      "teo.sit"
     ]
@@ -73332,11 +74111,18 @@
   "run-2716": {
    "safe": "8e5bbd0ffb78",
    "funcs": [
+    "god.interactwith",
     "adaora.give",
     "god.set",
     "name.receives",
     "women.interactwith",
-    "adaora.receives"
+    "adaora.receives",
+    "adaora.interactwith",
+    "learn.give",
+    "omaylt.receives",
+    "daddy.set",
+    "lai.interactwith",
+    "thequeenisdead.receives"
    ]
   },
   "run-2eb42d": {
@@ -74170,7 +74956,8 @@
    "title": "621. the world stage",
    "funcs": [
     "teo.sit",
-    "kazeem.bet"
+    "kazeem.bet",
+    "god.set"
    ],
    "runs": []
   },
@@ -74351,7 +75138,8 @@
   "0d1e8045251b": {
    "title": "918. the magician",
    "funcs": [
-    "road.air"
+    "road.air",
+    "god.set"
    ],
    "runs": []
   },
@@ -74473,6 +75261,13 @@
    "title": "315. set for life",
    "funcs": [
     "lehgeet.ni"
+   ],
+   "runs": []
+  },
+  "176ec7d1e8bb": {
+   "title": "114. only computers should work",
+   "funcs": [
+    "lai.interactwith"
    ],
    "runs": []
   },
@@ -75837,11 +76632,18 @@
    "title": "105. there are approximately 93 thousand steps up the ladder of success",
    "funcs": [
     "investor.give",
+    "god.interactwith",
     "adaora.give",
     "god.set",
     "name.receives",
     "women.interactwith",
-    "adaora.receives"
+    "adaora.receives",
+    "adaora.interactwith",
+    "learn.give",
+    "omaylt.receives",
+    "daddy.set",
+    "lai.interactwith",
+    "thequeenisdead.receives"
    ],
    "runs": [
     "run-2716"
@@ -76076,7 +76878,8 @@
   "9aa1737aecfa": {
    "title": "830. everybody in the industry",
    "funcs": [
-    "teo.know"
+    "teo.know",
+    "daddy.set"
    ],
    "runs": []
   },
@@ -76506,6 +77309,13 @@
    ],
    "runs": []
   },
+  "bbf83ddf246b": {
+   "title": "1101. sugar",
+   "funcs": [
+    "omaylt.receives"
+   ],
+   "runs": []
+  },
   "bc3061143970": {
    "title": "1228. anything is possible",
    "funcs": [
@@ -76822,7 +77632,8 @@
   "d886e4c0a26a": {
    "title": "wonderwake",
    "funcs": [
-    "sinzling.juniorboys"
+    "sinzling.juniorboys",
+    "adaora.give"
    ],
    "runs": []
   },
@@ -77605,6 +78416,9 @@
   "1*OJJ3XPI9PNeWbd6859-kLg.jpeg": [
    "cbe16f5b4efa"
   ],
+  "1*JXbfRR-AtmsuukLH1FOC3g.gif": [
+   "bbf83ddf246b"
+  ],
   "1*ubGNThBbHFM_0OLyVAfKYw.gif": [
    "935c0e919db3"
   ],
@@ -78354,6 +79168,9 @@
   ],
   "1*WrFSJNCz11JO3t2O2D_Y-w.gif": [
    "f7873beb34b8"
+  ],
+  "1*O5sRWVYHjkmnfQd8xRaBfg.gif": [
+   "176ec7d1e8bb"
   ],
   "1*P0EaCb-xVsqEG2B7phogZg.png": [
    "c7bca6239b82"
@@ -79430,6 +80247,12 @@
     "23b40a853b41"
    ]
   },
+  "1*JXbfRR-AtmsuukLH1FOC3g.gif": {
+   "runs": [],
+   "safes": [
+    "bbf83ddf246b"
+   ]
+  },
   "1*JQOZZk0Ge-U0wXYZPFvm-Q.gif": {
    "runs": [],
    "safes": [
@@ -79756,7 +80579,8 @@
    "adaora.note",
    "adaora.cap",
    "adaora.give",
-   "adaora.receives"
+   "adaora.receives",
+   "adaora.interactwith"
   ],
   "agboro": [
    "agboro.lan"
@@ -79948,7 +80772,8 @@
    "crime.know"
   ],
   "daddy": [
-   "daddy.freeze"
+   "daddy.freeze",
+   "daddy.set"
   ],
   "das": [
    "das.right"
@@ -80336,12 +81161,18 @@
   "lagbara": [
    "lagbara.on"
   ],
+  "lai": [
+   "lai.interactwith"
+  ],
   "lateef": [
    "lateef.teach",
    "lateef.hide"
   ],
   "lb": [
    "lb.includes"
+  ],
+  "learn": [
+   "learn.give"
   ],
   "lehgeet": [
    "lehgeet.ni"
@@ -80518,6 +81349,9 @@
   ],
   "old": [
    "old.people"
+  ],
+  "omaylt": [
+   "omaylt.receives"
   ],
   "omo": [
    "omo.fold"
@@ -80865,6 +81699,9 @@
    "then.say",
    "then.wanted",
    "then.asked"
+  ],
+  "thequeenisdead": [
+   "thequeenisdead.receives"
   ],
   "there": [
    "there.line"
@@ -81527,6 +82364,10 @@
   "ibhb": [],
   "name": [],
   "women": [],
+  "learn": [],
+  "omaylt": [],
+  "lai": [],
+  "thequeenisdead": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -81975,8 +82816,13 @@
   ],
   "run-2716": [
    "adaora",
+   "daddy",
    "god",
+   "lai",
+   "learn",
    "name",
+   "omaylt",
+   "thequeenisdead",
    "women"
   ]
  },
@@ -81996,5 +82842,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T14:17:18-05:00"
+ "updated": "2026-11-30T16:17:50-05:00"
 }
