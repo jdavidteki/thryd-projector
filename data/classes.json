@@ -81,7 +81,7 @@
     "write",
     "follow"
    ],
-   "instances": 17,
+   "instances": 19,
    "arg_instances": 12,
    "parent": "Thing",
    "chain": [
@@ -1698,7 +1698,8 @@
    "first_job": "j5",
    "source": "typed",
    "runs": [
-    "run-f73e23"
+    "run-f73e23",
+    "run-606ed7"
    ],
    "tweets": []
   },
@@ -5539,7 +5540,8 @@
    "first_job": "j13",
    "source": "pick",
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-606ed7"
    ],
    "tweets": [
     {
@@ -6690,6 +6692,17 @@
     }
    ]
   },
+  "office": {
+   "class": "Place",
+   "cue": "word",
+   "first_run": "run-606ed7",
+   "first_job": "j23",
+   "source": "typed",
+   "runs": [
+    "run-606ed7"
+   ],
+   "tweets": []
+  },
   "oldmaster": {
    "class": "Thing",
    "cue": "default",
@@ -7285,6 +7298,7 @@
    "runs": [
     "run-g1-B",
     "run-5a58c4",
+    "run-606ed7",
     "run-2eb42d"
    ],
    "tweets": [
@@ -8859,6 +8873,17 @@
    "source": "pick",
    "runs": [
     "run-cf203b"
+   ],
+   "tweets": []
+  },
+  "street": {
+   "class": "Place",
+   "cue": "word",
+   "first_run": "run-606ed7",
+   "first_job": "j23",
+   "source": "typed",
+   "runs": [
+    "run-606ed7"
    ],
    "tweets": []
   },
@@ -13423,12 +13448,6 @@
     "pick"
    ],
    [
-    "match",
-    "Thing",
-    "j18",
-    "pick"
-   ],
-   [
     "hip",
     "Thing",
     "j18",
@@ -13471,12 +13490,6 @@
     "pick"
    ],
    [
-    "matchcare",
-    "Thing",
-    "j21",
-    "pick"
-   ],
-   [
     "future",
     "Thing",
     "j21",
@@ -13510,6 +13523,30 @@
     "football",
     "Thing",
     "j22",
+    "pick"
+   ],
+   [
+    "longing",
+    "Thing",
+    "j23",
+    "pick"
+   ],
+   [
+    "match",
+    "Thing",
+    "j23",
+    "pick"
+   ],
+   [
+    "precision",
+    "Quantity",
+    "j23",
+    "pick"
+   ],
+   [
+    "matchcare",
+    "Thing",
+    "j23",
     "pick"
    ],
    [
@@ -13576,6 +13613,24 @@
     "nigeria",
     "Thing",
     "j21",
+    "typed"
+   ],
+   [
+    "street",
+    "Place",
+    "j23",
+    "typed"
+   ],
+   [
+    "church",
+    "Place",
+    "j23",
+    "typed"
+   ],
+   [
+    "office",
+    "Place",
+    "j23",
     "typed"
    ]
   ],
@@ -16563,6 +16618,8 @@
   "world.interactwith": "interactwith(what: Thing)",
   "football.love": "love(what: Thing)",
   "god.interactwith": "interactwith(what: Thing)",
+  "hpr.set": "set(amount: Quantity)",
+  "ibhb.receives": "receives(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -17333,6 +17390,8 @@
    "grok",
    "heat",
    "home",
+   "hpr",
+   "ibhb",
    "match",
    "mummy",
    "namco",
@@ -17423,5 +17482,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-11-30T02:28:35-05:00"
+ "updated": "2026-11-30T02:50:30-05:00"
 }
