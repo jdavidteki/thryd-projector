@@ -753,16 +753,6 @@
 ],
 "club_terrace_admiralty": [
 {
-"id": "wf_df1e06c4d0",
-"kind": "memory",
-"text": "11:05am, Wednesday 28 October 2026: The driver in the club cap sets down the zobo cooler, twelve bottles, ₦18,000 on the receipt.",
-"code": "club_terrace_admiralty.remembers('driver');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": null
-},
-{
 "id": "wf_c8dd6702aa",
 "kind": "memory",
 "text": "11:05am, Wednesday 28 October 2026: Kunle climbs the steps with jump leads over one shoulder, the car still dead at the kerb, and Dapo's message lands: the doorbell camera has Mrs Daramola and Hon. The club terrace admiralty keeps it on file.",
@@ -791,6 +781,26 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "car"
+},
+{
+"id": "wf_65ef52f0f5",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up inside the jump leads at the club terrace admiralty, and Kunle reads the name twice.",
+"code": "death.interactwith(club_terrace_admiralty){ club_terrace_admiralty.receives(death.number); … }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w7",
+"other": "death"
+},
+{
+"id": "wf_700437a934",
+"kind": "consequence",
+"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the jump leads at the club terrace admiralty, and Kunle reads the name twice.",
+"code": "zobo.interactwith(club_terrace_admiralty){ club_terrace_admiralty.receives(zobo.leads); … }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "zobo"
 }
 ],
 "pure_water_cooler": [
@@ -3659,16 +3669,6 @@
 ],
 "dapo": [
 {
-"id": "wt_3615d2cdc6",
-"kind": "consequence",
-"text": "The lamp dips; the line stays unfinished and his stool is found empty.",
-"code": "dapo.interactwith(the_lamp){ dapo.set('dapo_asks_the_shed_lamp_for', 'no: The lamp dips; the line stays unfinished and his stool is found empty.'); }",
-"author": "cos",
-"run": "run-175d",
-"card": "p2",
-"other": "lamp"
-},
-{
 "id": "wf_dad5160e51",
 "kind": "consequence",
 "text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3707,6 +3707,16 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "fip"
+},
+{
+"id": "wf_983384c46e",
+"kind": "consequence",
+"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "death.interactwith(dapo){ dapo.receives(death.number); dapo.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w7",
+"other": "death"
 }
 ],
 "might_rich_but": [
@@ -8965,6 +8975,26 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "ikorodu_marina"
+},
+{
+"id": "wt_a77249554f",
+"kind": "func_call",
+"text": "Someone at the projector saw the yaba arrives at the club terrace admiralty.",
+"code": "yaba.arrivesat(club_terrace_admiralty);",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w14",
+"other": null
+},
+{
+"id": "wf_4841a6586c",
+"kind": "consequence",
+"text": "The yaba leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "club_terrace_admiralty.interactwith(yaba){ yaba.receives(club_terrace_admiralty.leads); yaba.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "club_terrace_admiralty"
 }
 ],
 "from_anambra": [
@@ -17714,50 +17744,6 @@
 },
 "consequences": [
 {
-"id": "wf_ad03cd3312",
-"ts": "2026-11-30T18:44:22-0500",
-"a": "club_terrace_admiralty",
-"b": "fear",
-"code": "club_terrace_admiralty.interactwith(fear){ fear.receives(club_terrace_admiralty.leads); fear.remembers(kunle, 'jump leads'); }",
-"text": "The fear leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_eaa7330a02",
-"ts": "2026-11-30T18:45:16-0500",
-"a": "marker_b",
-"b": "fire_escape_outside",
-"code": "marker_b.interactwith(fire_escape_outside){ fire_escape_outside.receives(marker_b.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the fire escape outside, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6"
-},
-{
-"id": "wf_b7836ab6ca",
-"ts": "2026-11-30T18:46:10-0500",
-"a": "club_terrace_admiralty",
-"b": "trvotn",
-"code": "club_terrace_admiralty.interactwith(trvotn){ trvotn.receives(club_terrace_admiralty.leads); trvotn.remembers(kunle, 'jump leads'); }",
-"text": "The trvotn leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_2a4d640bde",
-"ts": "2026-11-30T18:47:04-0500",
-"a": "ejiro",
-"b": "light",
-"code": "ejiro.interactwith(light){ light.receives(ejiro.leads); light.remembers(kunle, 'jump leads'); }",
-"text": "The light leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
 "id": "wf_97073bb970",
 "ts": "2026-11-30T18:49:39-0500",
 "a": "notnotnotnotyn_jan",
@@ -18152,6 +18138,50 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j6"
+},
+{
+"id": "wf_4841a6586c",
+"ts": "2026-11-30T22:18:07-0500",
+"a": "club_terrace_admiralty",
+"b": "yaba",
+"code": "club_terrace_admiralty.interactwith(yaba){ yaba.receives(club_terrace_admiralty.leads); yaba.remembers(kunle, 'jump leads'); }",
+"text": "The yaba leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
+},
+{
+"id": "wf_983384c46e",
+"ts": "2026-11-30T22:19:00-0500",
+"a": "death",
+"b": "dapo",
+"code": "death.interactwith(dapo){ dapo.receives(death.number); dapo.remembers(kunle, 'scorched container number'); }",
+"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w7"
+},
+{
+"id": "wf_65ef52f0f5",
+"ts": "2026-11-30T22:19:53-0500",
+"a": "death",
+"b": "club_terrace_admiralty",
+"code": "death.interactwith(club_terrace_admiralty){ club_terrace_admiralty.receives(death.number); … }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up inside the jump leads at the club terrace admiralty, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w7"
+},
+{
+"id": "wf_700437a934",
+"ts": "2026-11-30T22:21:37-0500",
+"a": "zobo",
+"b": "club_terrace_admiralty",
+"code": "zobo.interactwith(club_terrace_admiralty){ club_terrace_admiralty.receives(zobo.leads); … }",
+"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the jump leads at the club terrace admiralty, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
 }
 ],
 "memories": [
@@ -18255,5 +18285,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T22:13:50-0500"
+"updated": "2026-11-30T22:21:37-0500"
 }
