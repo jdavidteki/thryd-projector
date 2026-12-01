@@ -11343,16 +11343,6 @@
 ],
 "no_palmgrove_close": [
 {
-"id": "wf_4f22de4ae4",
-"kind": "consequence",
-"text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_mar.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(notnotnotnotyn_mar.envelope); no_palmgrove_close.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j6",
-"other": "notnotnotnotyn_mar"
-},
-{
 "id": "wt_dcd819e02f",
 "kind": "func_call",
 "text": "Someone at the projector saw the no palmgrove close gets tangled up with the notnotnotnotyn may figure.",
@@ -11391,6 +11381,16 @@
 "run": "run-606ed7",
 "card": "w24",
 "other": null
+},
+{
+"id": "wf_531ff08ba1",
+"kind": "consequence",
+"text": "The no palmgrove close now remembers the yaba: Someone at the projector saw the yaba meets the bus.",
+"code": "yaba.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(yaba.something); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w16",
+"other": "yaba"
 }
 ],
 "cake_by_ocean_figure": [
@@ -18152,17 +18152,6 @@
 },
 "consequences": [
 {
-"id": "wt_68ff527a10",
-"ts": "2026-12-01T01:15:29-0500",
-"a": null,
-"b": "elites",
-"code": "elites.receives(thryd.life); elites.set('life', 'will tekye');",
-"text": "ripple: elites.receives(thryd.life); elites.set('life', 'will tekye');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j15"
-},
-{
 "id": "wt_feadcc4b41",
 "ts": "2026-12-01T01:15:29-0500",
 "a": null,
@@ -18590,6 +18579,17 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j6"
+},
+{
+"id": "wf_531ff08ba1",
+"ts": "2026-12-01T02:32:10-0500",
+"a": "yaba",
+"b": "no_palmgrove_close",
+"code": "yaba.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(yaba.something); }",
+"text": "The no palmgrove close now remembers the yaba: Someone at the projector saw the yaba meets the bus.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w16"
 }
 ],
 "memories": [
@@ -18693,5 +18693,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T02:31:17-0500"
+"updated": "2026-12-01T02:32:10-0500"
 }
