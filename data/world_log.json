@@ -33603,7 +33603,7 @@
   },
   "run-10dc": {
    "forked_from": "safe:ee265b66263b",
-   "head": "6f6f8eaa94",
+   "head": "419c40dca3",
    "commits": [
     {
      "id": "2de4020292",
@@ -34669,7 +34669,7 @@
      }
     },
     {
-     "id": "032d50f4b5",
+     "id": "a72c071d75",
      "parent": "e3abc6abd5",
      "branch": "run-10dc",
      "job": "j14",
@@ -34685,16 +34685,112 @@
         "code": "talk_woman_subject.arrivesat(cooler);",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_d723e4658e",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.hope(last);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_907c49ec87",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(seniorboys.last); freak.set('blue', 'i\\'m going to defend you. seniorboys, you would have broken that line');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1b4ee88623",
+        "object": "broken",
+        "kind": "consequence",
+        "code": "broken.receives(freak.blue); broken.set('blue', 'i\\'m going to defend you. seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ad62947144",
+        "object": "nigeria",
+        "kind": "consequence",
+        "code": "nigeria.receives(broken.blue); nigeria.set('blue', 'i\\'m going to defend you. seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_de47f57d18",
+        "object": "god",
+        "kind": "state",
+        "code": "god.set('omaylt', 'can help now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_63b7cbc87c",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(god.omaylt); freak.set('blue', 'can help now, you would have broken that line');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d5f83970d7",
+        "object": "complexes",
+        "kind": "consequence",
+        "code": "complexes.receives(freak.blue); complexes.set('blue', 'can help now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b85086cbac",
+        "object": "finally",
+        "kind": "consequence",
+        "code": "finally.receives(complexes.blue); finally.set('blue', 'can help now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_76166608fd",
+        "object": "nigeria",
+        "kind": "state",
+        "code": "nigeria.interactwith(freak);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_36aaaab80b",
+        "object": "bombay",
+        "kind": "consequence",
+        "code": "bombay.receives(nigeria.hook); bombay.set('negative', 'i’m coming back from night prep');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_695d0a179a",
+        "object": "mummy",
+        "kind": "state",
+        "code": "mummy.receives(nigeria.broken);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1c9cdcd687",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(mummy.regarded); freak.set('blue', 'me to stop reading his tweets, you would have broken that line');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
+      "facts_total": 13,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "6f6f8eaa94",
-     "parent": "032d50f4b5",
+     "id": "419c40dca3",
+     "parent": "a72c071d75",
      "branch": "run-10dc",
      "job": "j24",
      "at": "2026-12-01T07:02:29-0500",
@@ -34750,8 +34846,8 @@
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "27dde42280",
   "run-606ed7": "682ddc27b0",
-  "run-10dc": "6f6f8eaa94"
+  "run-10dc": "419c40dca3"
  },
  "commits": 324,
- "updated": "2026-12-01T17:52:48-05:00"
+ "updated": "2026-12-01T17:55:20-05:00"
 }

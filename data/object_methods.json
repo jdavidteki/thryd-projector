@@ -41763,7 +41763,8 @@
     "life"
    ],
    "runs": [
-    "run-2716"
+    "run-2716",
+    "run-10dc"
    ],
    "defined": {
     "run": "run-2716",
@@ -41773,8 +41774,34 @@
     "emoji": "🪬",
     "at": "2026-11-30T12:58:06-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "god.set(omaylt)",
+     "emoji": "🧯",
+     "arg": "omaylt",
+     "run": "run-10dc",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "[[omaylt]] - only god can help him now",
+       "year": "2026"
+      }
+     ],
+     "consequence": "The lines that landed: \"Because on the last day, i'm going to defend you.#seniorboys\", \"[[omaylt]] - only god can help him now\", \"i see him always touching you when i’m coming back from night prep.\" and \"#juniorgirls - my mummy told me to s",
+     "consequence_job": "j15",
+     "resolved": "god.set(what=omaylt:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "omaylt",
+       "from_run": "run-10dc",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.set(life)",
      "emoji": "🥥",
@@ -41897,6 +41924,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "life.set",
+     "title": "life.set(ideas)",
+     "run": "run-2716",
+     "job": "j17",
+     "at": "2026-11-30T18:09:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(life)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
      "id": "yorubbbygehinny.set",
      "title": "yorubbbygehinny.set(tin)",
      "run": "run-2716",
@@ -41910,22 +41953,6 @@
      "run": "run-2716",
      "job": "j14",
      "at": "2026-11-30T16:49:51-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.set",
-     "title": "god.set(tin)",
-     "run": "run-2716",
-     "job": "j13",
-     "at": "2026-11-30T16:17:47-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "daddy.set",
-     "title": "daddy.set(omaylt)",
-     "run": "run-2716",
-     "job": "j12",
-     "at": "2026-11-30T16:17:46-05:00",
      "why": "same method"
     }
    ],
@@ -47109,7 +47136,8 @@
    "object": "seniorboys",
    "method": "hope",
    "args": [
-    "broken"
+    "broken",
+    "last"
    ],
    "runs": [
     "run-10dc"
@@ -47122,8 +47150,29 @@
     "emoji": "🧭",
     "at": "2026-12-01T17:33:27-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorboys.hope(last)",
+     "emoji": "🪸",
+     "arg": "last",
+     "run": "run-10dc",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"#seniorboys - but you would have broken that line\".",
+     "consequence_job": "j15",
+     "resolved": "seniorboys.hope(what=omaylt:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "omaylt",
+       "from_run": "run-10dc",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.hope(broken)",
      "emoji": "🧭",
@@ -47163,6 +47212,14 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "seniorboys.hope",
+     "title": "seniorboys.hope(broken)",
+     "run": "run-10dc",
+     "job": "j13",
+     "at": "2026-12-01T17:33:27-05:00",
+     "why": "same method"
+    },
+    {
      "id": "juniorboys.hope",
      "title": "juniorboys.hope(select)",
      "run": "run-10dc",
@@ -47189,6 +47246,203 @@
    ],
    "faded": false,
    "last_run": "run-10dc"
+  },
+  "mummy.receives": {
+   "object": "mummy",
+   "method": "receives",
+   "args": [
+    "nigeria.broken"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j14",
+    "card": "w14",
+    "title": "mummy.receives(nigeria.broken)",
+    "emoji": "🪩",
+    "at": "2026-12-01T17:55:11-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "mummy.receives(nigeria.broken)",
+     "emoji": "🪩",
+     "arg": "nigeria.broken",
+     "run": "run-10dc",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "#juniorgirls - my mummy told me to stop reading his tweets",
+       "year": "2024",
+       "id": "1822437551631729076"
+      }
+     ],
+     "consequence": "The lines that landed: \"Because on the last day, i'm going to defend you.#seniorboys\", \"[[omaylt]] - only god can help him now\", \"i see him always touching you when i’m coming back from night prep.\" and \"#juniorgirls - my mummy told me to s",
+     "consequence_job": "j15",
+     "resolved": "mummy.receives(what=nigeriabroken:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeriabroken",
+       "from_run": "run-10dc",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "nigeriabroken",
+      "first_run": "run-10dc",
+      "first_job": "j14"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "evidence.receives",
+     "title": "evidence.receives(god.light)",
+     "run": "run-2716",
+     "job": "j17",
+     "at": "2026-11-30T18:09:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lie.receives",
+     "title": "lie.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "key.receives",
+     "title": "key.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j15",
+     "at": "2026-11-30T17:09:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.receives",
+     "title": "god.receives(a_clerk.omaylt)",
+     "run": "run-2716",
+     "job": "j14",
+     "at": "2026-11-30T16:49:51-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "nigeria.interactwith": {
+   "object": "nigeria",
+   "method": "interactwith",
+   "args": [
+    "freak"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j14",
+    "card": "w14",
+    "title": "nigeria.interactwith(freak)",
+    "emoji": "🫧",
+    "at": "2026-12-01T17:55:11-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "nigeria.interactwith(freak)",
+     "emoji": "🫧",
+     "arg": "freak",
+     "run": "run-10dc",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "i see him always touching you when i’m coming back from night prep.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"#seniorboys - but you would have broken that line\".",
+     "consequence_job": "j15",
+     "resolved": "nigeria.interactwith(what=freak:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "freak",
+       "from_run": "run-10dc",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "freak",
+      "first_run": "run-10dc",
+      "first_job": "j14"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "men.interactwith",
+     "title": "men.interactwith(elites)",
+     "run": "run-9780ba",
+     "job": "j15",
+     "at": "2026-12-01T01:15:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(a_clerk)",
+     "run": "run-2716",
+     "job": "j17",
+     "at": "2026-11-30T18:09:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "a_clerk.interactwith",
+     "title": "a_clerk.interactwith(god)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lai.interactwith",
+     "title": "lai.interactwith(god)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -52886,7 +53140,8 @@
   ],
   "mummy": [
    "mummy.set",
-   "mummy.give"
+   "mummy.give",
+   "mummy.receives"
   ],
   "namco": [
    "namco.nawa",
@@ -52933,6 +53188,7 @@
   "nigeria": [
    "nigeria.give",
    "nigeria.break",
+   "nigeria.interactwith",
    "nigeria.setpresident"
   ],
   "nigerian": [
@@ -64823,6 +65079,8 @@
     "from": "ee265b66263b",
     "title": "hope",
     "funcs": [
+     "nigeria.interactwith",
+     "mummy.receives",
      "seniorboys.hope",
      "juniorboys.cry",
      "ashc.give",
@@ -64840,7 +65098,8 @@
      "daddy.hope",
      "lie.fall",
      "god.ask",
-     "glass.whisper"
+     "glass.whisper",
+     "god.set"
     ]
    }
   ],
@@ -80807,6 +81066,7 @@
   "run-10dc": {
    "safe": "ee265b66263b",
    "funcs": [
+    "god.set",
     "glass.whisper",
     "god.ask",
     "lie.fall",
@@ -80824,7 +81084,9 @@
     "tnbt.break",
     "ashc.give",
     "juniorboys.cry",
-    "seniorboys.hope"
+    "seniorboys.hope",
+    "mummy.receives",
+    "nigeria.interactwith"
    ]
   },
   "run-2716": {
@@ -84724,6 +84986,7 @@
   "ee265b66263b": {
    "title": "hope",
    "funcs": [
+    "god.set",
     "glass.whisper",
     "god.ask",
     "lie.fall",
@@ -84741,7 +85004,9 @@
     "tnbt.break",
     "ashc.give",
     "juniorboys.cry",
-    "seniorboys.hope"
+    "seniorboys.hope",
+    "mummy.receives",
+    "nigeria.interactwith"
    ],
    "runs": [
     "run-10dc"
@@ -84837,7 +85102,8 @@
     "god.give",
     "baba.hears",
     "child.hide",
-    "care.receives"
+    "care.receives",
+    "nigeria.interactwith"
    ],
    "runs": []
   },
@@ -88358,7 +88624,8 @@
   ],
   "mummy": [
    "mummy.set",
-   "mummy.give"
+   "mummy.give",
+   "mummy.receives"
   ],
   "namco": [
    "namco.nawa",
@@ -88393,6 +88660,7 @@
   "nigeria": [
    "nigeria.give",
    "nigeria.break",
+   "nigeria.interactwith",
    "nigeria.setpresident"
   ],
   "nigerian": [
@@ -90003,5 +90271,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-01T17:34:54-05:00"
+ "updated": "2026-12-01T17:55:21-05:00"
 }
