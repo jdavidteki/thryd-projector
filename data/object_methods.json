@@ -44384,7 +44384,8 @@
    "method": "hide",
    "args": [
     "elites",
-    "open"
+    "open",
+    "reach"
    ],
    "runs": [
     "run-9780ba"
@@ -44397,8 +44398,35 @@
     "emoji": "🧱",
     "at": "2026-11-30T21:23:35-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "thryd.hide(reach)",
+     "emoji": "🪜",
+     "arg": "reach",
+     "run": "run-9780ba",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "[[d.js]] - e wan reach this line for here? #thryd [[wt]] - we go see!",
+       "year": "2026",
+       "id": "2024978949655146615"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[d.js]] - e wan reach this line for here?",
+     "consequence_job": "j16",
+     "resolved": "thryd.hide(what=elites:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "elites",
+       "from_run": "run-9780ba",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.hide(open)",
      "emoji": "🎲",
@@ -44439,12 +44467,12 @@
      ],
      "consequence": "The lines that landed: \"#thryd - ok, i see this line eez\", \"Story Impact: God don do bad thing??\", \"#thryd — i’ll explain in juss a second\" and \"everybody wan go heaven but nobody wan die!",
      "consequence_job": "j13",
-     "resolved": "thryd.hide(what=elites:Thing) from j12",
+     "resolved": "thryd.hide(what=heaven:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "elites",
+       "instance": "heaven",
        "from_run": "run-9780ba",
        "from_job": "j12",
        "source": "pick"
@@ -44469,6 +44497,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "thryd.hide",
+     "title": "thryd.hide(open)",
+     "run": "run-9780ba",
+     "job": "j14",
+     "at": "2026-12-01T01:04:18-05:00",
+     "why": "same method"
+    },
+    {
      "id": "lamp.hide",
      "title": "lamp.hide(thryd)",
      "run": "run-9780ba",
@@ -44490,14 +44526,6 @@
      "run": "run-606ed7",
      "job": "j6",
      "at": "2026-11-29T12:45:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "parents.hide",
-     "title": "parents.hide(hard)",
-     "run": "run-606ed7",
-     "job": "j5",
-     "at": "2026-11-29T02:58:23-05:00",
      "why": "same method"
     }
    ],
@@ -44820,12 +44848,12 @@
      ],
      "consequence": "The lines that landed: \"#thryd -- the lamp go juss dey off by eesef\", \"e pain me[[jwvbs]] - na small pikin been dey do am\", \"[[isl]] - imagine a world where nobody is allowed to laff\" and \"#thryd - call it end of discussion\".",
      "consequence_job": "j14",
-     "resolved": "world.give(what=isl:Thing) from j13",
+     "resolved": "world.give(what=thryd:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "isl",
+       "instance": "thryd",
        "from_run": "run-9780ba",
        "from_job": "j13",
        "source": "pick"
@@ -44913,12 +44941,12 @@
      "tweets": [],
      "consequence": "The lines that landed: \"#thryd — the line is open\", \"#seniorgehs -- eez like eez bad but i can't stop staring\", \"But life doesn’t end when you die, eez a bad habit!#seniorboys\" and \"You: All good, executable now, originality top tier.\".",
      "consequence_job": "j15",
-     "resolved": "seniorboys.die(what=life:Thing) from j14",
+     "resolved": "seniorboys.die(what=open:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "life",
+       "instance": "open",
        "from_run": "run-9780ba",
        "from_job": "j14",
        "source": "pick"
@@ -45016,6 +45044,238 @@
     "text": "remembers(what: Thing)"
    },
    "receiver_class": "Place",
+   "prior": [],
+   "faded": false,
+   "last_run": "run-9780ba"
+  },
+  "discussion.remembers": {
+   "object": "discussion",
+   "method": "remembers",
+   "args": [
+    "life"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j15",
+    "card": "w15",
+    "title": "discussion.remembers(life)",
+    "emoji": "🪩",
+    "at": "2026-12-01T01:15:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "discussion.remembers(life)",
+     "emoji": "🪩",
+     "arg": "life",
+     "run": "run-9780ba",
+     "job": "j15",
+     "tweets": [],
+     "consequence": "#thryd [[wt]] - we go see!\", \"many men you see [[here]] dya destiny have been\", \"The back end of life, who will tekye\" and \"Like, we know what’s good now!\".",
+     "consequence_job": "j16",
+     "resolved": "discussion.remembers(what=life:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "life",
+       "from_run": "run-9780ba",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "life",
+      "first_run": "run-888ea9",
+      "first_job": "j7"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "world.remembers",
+     "title": "world.remembers(executable)",
+     "run": "run-9780ba",
+     "job": "j14",
+     "at": "2026-12-01T01:04:18-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-9780ba"
+  },
+  "men.interactwith": {
+   "object": "men",
+   "method": "interactwith",
+   "args": [
+    "elites"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j15",
+    "card": "w15",
+    "title": "men.interactwith(elites)",
+    "emoji": "🧯",
+    "at": "2026-12-01T01:15:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "men.interactwith(elites)",
+     "emoji": "🧯",
+     "arg": "elites",
+     "run": "run-9780ba",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- many men you see [[here]] dya destiny have been",
+       "year": "2025"
+      }
+     ],
+     "consequence": "#thryd [[wt]] - we go see!\", \"many men you see [[here]] dya destiny have been\", \"The back end of life, who will tekye\" and \"Like, we know what’s good now!\".",
+     "consequence_job": "j16",
+     "resolved": "men.interactwith(what=elites:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "elites",
+       "from_run": "run-9780ba",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "elites",
+      "first_run": "run-9780ba",
+      "first_job": "j12"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(a_clerk)",
+     "run": "run-2716",
+     "job": "j17",
+     "at": "2026-11-30T18:09:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "a_clerk.interactwith",
+     "title": "a_clerk.interactwith(god)",
+     "run": "run-2716",
+     "job": "j16",
+     "at": "2026-11-30T17:24:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lai.interactwith",
+     "title": "lai.interactwith(god)",
+     "run": "run-2716",
+     "job": "j13",
+     "at": "2026-11-30T16:17:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(adaora)",
+     "run": "run-2716",
+     "job": "j12",
+     "at": "2026-11-30T16:17:46-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-9780ba"
+  },
+  "surulere.meets": {
+   "object": "surulere",
+   "method": "meets",
+   "args": [
+    "isl"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j15",
+    "card": "w15",
+    "title": "surulere.meets(isl)",
+    "emoji": "🪣",
+    "at": "2026-12-01T01:15:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "surulere.meets(isl)",
+     "emoji": "🪣",
+     "arg": "isl",
+     "run": "run-9780ba",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "Like, we know what’s good now!",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"You: All good, executable now, originality top tier.\".",
+     "consequence_job": "j16",
+     "resolved": "surulere.meets(what=isl:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "isl",
+       "from_run": "run-9780ba",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "isl",
+      "first_run": "run-9780ba",
+      "first_job": "j13"
+     }
+    ],
+    "text": "meets(what: Thing)"
+   },
+   "receiver_class": "Thing",
    "prior": [],
    "faded": false,
    "last_run": "run-9780ba"
@@ -49846,6 +50106,9 @@
   "dirty_youtube_figure": [
    "person.rest"
   ],
+  "discussion": [
+   "discussion.remembers"
+  ],
   "disgusting": [
    "disgusting.like"
   ],
@@ -50644,7 +50907,8 @@
    "person.rest"
   ],
   "men": [
-   "men.accept"
+   "men.accept",
+   "men.interactwith"
   ],
   "miami_subject_2_third": [
    "person.rest"
@@ -51307,6 +51571,9 @@
   ],
   "sure": [
    "sure.idts"
+  ],
+  "surulere": [
+   "surulere.meets"
   ],
   "suya_figure": [
    "person.rest"
@@ -52507,6 +52774,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -53874,6 +54144,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -53996,6 +54269,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54019,6 +54295,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54042,6 +54321,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54065,6 +54347,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54088,6 +54373,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54111,6 +54399,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54134,6 +54425,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54652,6 +54946,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54873,6 +55170,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -54995,6 +55295,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55018,6 +55321,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55338,6 +55644,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55361,6 +55670,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55582,6 +55894,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55704,6 +56019,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55727,6 +56045,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55849,6 +56170,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -55971,6 +56295,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -56006,6 +56333,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -57024,6 +57354,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -57047,6 +57380,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -57080,6 +57416,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58041,6 +58380,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58064,6 +58406,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58087,6 +58432,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58110,6 +58458,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58133,6 +58484,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58156,6 +58510,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58179,6 +58536,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58202,6 +58562,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -58225,6 +58588,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -59281,6 +59647,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -59324,6 +59693,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -59466,6 +59838,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -59965,6 +60340,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -60016,6 +60394,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -60047,6 +60428,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -60267,6 +60651,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -60448,6 +60835,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -60499,6 +60889,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -61434,6 +61827,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -61590,6 +61986,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -62313,6 +62712,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -62633,6 +63035,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -62862,6 +63267,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -64223,6 +64631,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -64650,6 +65061,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -65107,6 +65521,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -65644,6 +66061,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -65667,6 +66087,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -69367,6 +69790,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -69390,6 +69816,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -69556,6 +69985,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -70599,6 +71031,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -70680,6 +71115,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -70925,6 +71363,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -71218,6 +71659,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -71241,6 +71685,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -73511,6 +73958,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -76342,6 +76792,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -76690,6 +77143,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -76800,6 +77256,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -77357,6 +77816,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -77378,6 +77840,14 @@
   "woman_big_nyash_figure": [
    {
     "scope": "safe",
+    "from": "1e4b704c595d",
+    "title": "1212. a woman with big nyash for taste",
+    "funcs": [
+     "men.interactwith"
+    ]
+   },
+   {
+    "scope": "safe",
     "from": "af47cc8c368e",
     "title": "1219. promiscuity",
     "funcs": [
@@ -77391,6 +77861,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -77776,6 +78249,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -78089,6 +78565,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -78112,6 +78591,9 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "surulere.meets",
+     "men.interactwith",
+     "discussion.remembers",
      "world.remembers",
      "seniorboys.die",
      "world.give",
@@ -78577,7 +79059,10 @@
     "thryd.call",
     "world.give",
     "seniorboys.die",
-    "world.remembers"
+    "world.remembers",
+    "discussion.remembers",
+    "men.interactwith",
+    "surulere.meets"
    ]
   },
   "run-9e59ca": {
@@ -79448,6 +79933,13 @@
    ],
    "runs": []
   },
+  "1e4b704c595d": {
+   "title": "1212. a woman with big nyash for taste",
+   "funcs": [
+    "men.interactwith"
+   ],
+   "runs": []
+  },
   "1eb61f9a5956": {
    "title": "827. europe is my own motherland",
    "funcs": [
@@ -80016,7 +80508,10 @@
     "thryd.call",
     "world.give",
     "seniorboys.die",
-    "world.remembers"
+    "world.remembers",
+    "discussion.remembers",
+    "men.interactwith",
+    "surulere.meets"
    ],
    "runs": [
     "run-9780ba"
@@ -81494,7 +81989,8 @@
   "be0339c040dd": {
    "title": "the mission of the nigerian millennial, a white paper",
    "funcs": [
-    "there.line"
+    "there.line",
+    "surulere.meets"
    ],
    "runs": []
   },
@@ -82374,6 +82870,7 @@
    "143851839774"
   ],
   "1*UbhGr5g1c4gl-qZlGwDkgw.gif": [
+   "1e4b704c595d",
    "af47cc8c368e"
   ],
   "1*z6frToRs3rAs_p7nhPE0Ng.gif": [
@@ -84713,6 +85210,7 @@
   "1*UbhGr5g1c4gl-qZlGwDkgw.gif": {
    "runs": [],
    "safes": [
+    "1e4b704c595d",
     "af47cc8c368e"
    ]
   },
@@ -85072,6 +85570,9 @@
   ],
   "dignity": [
    "dignity.hustle"
+  ],
+  "discussion": [
+   "discussion.remembers"
   ],
   "disgusting": [
    "disgusting.like"
@@ -85536,7 +86037,8 @@
    "media.all"
   ],
   "men": [
-   "men.accept"
+   "men.accept",
+   "men.interactwith"
   ],
   "modafokas": [
    "modafokas.owe"
@@ -85918,6 +86420,9 @@
   ],
   "sure": [
    "sure.idts"
+  ],
+  "surulere": [
+   "surulere.meets"
   ],
   "take": [
    "take.left"
@@ -86654,6 +87159,8 @@
   "lamp": [
    "Foldable"
   ],
+  "discussion": [],
+  "surulere": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -86704,6 +87211,7 @@
  "casts": {
   "run-9780ba": [
    "dapo",
+   "discussion",
    "ejiro",
    "elites",
    "impact",
@@ -86715,6 +87223,7 @@
    "mrsmorenikedaramolafictional",
    "seniorboys",
    "seniorgehs",
+   "surulere",
    "thryd",
    "world"
   ],
@@ -87149,5 +87658,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-01T01:05:50-05:00"
+ "updated": "2026-12-01T01:17:09-05:00"
 }

@@ -146,7 +146,7 @@
   },
   "run-9780ba": {
    "forked_from": "safe:4d2434e1b7a7",
-   "head": "481b5d7518",
+   "head": "6ca66957dd",
    "commits": [
     {
      "id": "aa348a4163",
@@ -984,10 +984,6 @@
        [
         "ill",
         "Thing"
-       ],
-       [
-        "elites",
-        "Thing"
        ]
       ]
      }
@@ -1069,10 +1065,6 @@
        ],
        [
         "discussion",
-        "Thing"
-       ],
-       [
-        "isl",
         "Thing"
        ]
       ]
@@ -1258,11 +1250,157 @@
         "Thing"
        ],
        [
+        "executable",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "6ca66957dd",
+     "parent": "481b5d7518",
+     "branch": "run-9780ba",
+     "job": "j15",
+     "at": "2026-12-01T01:15:29-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_b4205adf94",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.hide(reach);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_47001bc6ae",
+        "object": "elites",
+        "kind": "consequence",
+        "code": "elites.receives(thryd.reach); elites.set('reach', 'here? thryd - we go see');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f0e6d77861",
+        "object": "men",
+        "kind": "state",
+        "code": "men.interactwith(elites);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4414466069",
+        "object": "emotions",
+        "kind": "consequence",
+        "code": "emotions.receives(men.state); emotions.set('state', 'you see dya destiny have been');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bb460dedf7",
+        "object": "discussion",
+        "kind": "state",
+        "code": "discussion.set('life', 'will tekye');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a51a958b6c",
+        "object": "save",
+        "kind": "consequence",
+        "code": "save.receives(discussion.life); save.set('life', 'will tekye');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bb49d17677",
+        "object": "thryd",
+        "kind": "consequence",
+        "code": "thryd.receives(save.life); thryd.set('life', 'will tekye');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_68ff527a10",
+        "object": "elites",
+        "kind": "consequence",
+        "code": "elites.receives(thryd.life); elites.set('life', 'will tekye');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_52e15178da",
+        "object": "surulere",
+        "kind": "state",
+        "code": "surulere.meets(isl);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_feadcc4b41",
+        "object": "notnotnotnotyn_nov",
+        "kind": "consequence",
+        "code": "notnotnotnotyn_nov.receives(surulere.isl); notnotnotnotyn_nov.set('isl', 'know what’s good now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8d76afacfb",
+        "object": "notnotnotnotyn_nov_figure",
+        "kind": "consequence",
+        "code": "notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.isl); notnotnotnotyn_nov_figure.set('isl', 'know what’s good now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4245390d70",
+        "object": "world",
+        "kind": "consequence",
+        "code": "world.receives(notnotnotnotyn_nov_figure.isl); world.set('isl', 'know what’s good now');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 12,
+      "functions": [
+       {
+        "func": "thryd.hide",
+        "title": "thryd.hide(reach)",
+        "op": "call"
+       },
+       {
+        "func": "discussion.remembers",
+        "title": "discussion.remembers(life)",
+        "op": "define"
+       },
+       {
+        "func": "men.interactwith",
+        "title": "men.interactwith(elites)",
+        "op": "define"
+       },
+       {
+        "func": "surulere.meets",
+        "title": "surulere.meets(isl)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "reach",
+        "Thing"
+       ],
+       [
         "life",
         "Thing"
        ],
        [
-        "executable",
+        "elites",
+        "Thing"
+       ],
+       [
+        "isl",
         "Thing"
        ]
       ]
@@ -32745,7 +32883,7 @@
  },
  "heads": {
   "run-9e3e84": "0c56470f1e",
-  "run-9780ba": "481b5d7518",
+  "run-9780ba": "6ca66957dd",
   "run-b9b963": "32f016232b",
   "run-0bd7c0": "e6eb58a5be",
   "run-ff3591": "5949d8df2a",
@@ -32775,6 +32913,6 @@
   "run-93d6ff": "27dde42280",
   "run-606ed7": "e6082f8bed"
  },
- "commits": 310,
- "updated": "2026-12-01T01:14:35-05:00"
+ "commits": 311,
+ "updated": "2026-12-01T01:17:09-05:00"
 }
