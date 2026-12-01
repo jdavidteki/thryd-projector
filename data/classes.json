@@ -106,12 +106,12 @@
   "Thing": {
    "param": "what",
    "methods": [
+    "give",
     "interactwith",
-    "receives",
-    "give"
+    "receives"
    ],
-   "instances": 638,
-   "arg_instances": 284,
+   "instances": 645,
+   "arg_instances": 291,
    "parent": null,
    "chain": [
     "Thing"
@@ -179,8 +179,8 @@
     "back",
     "give"
    ],
-   "instances": 36,
-   "arg_instances": 34,
+   "instances": 37,
+   "arg_instances": 35,
    "parent": "Thing",
    "chain": [
     "Action",
@@ -1340,6 +1340,17 @@
      "year": "2025"
     }
    ]
+  },
+  "bombay": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j10",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": []
   },
   "bookingcom": {
    "class": "Thing",
@@ -2823,6 +2834,17 @@
     }
    ]
   },
+  "dyewas": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j9",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": []
+  },
   "eddiemurphy": {
    "class": "Thing",
    "cue": "default",
@@ -4027,6 +4049,17 @@
    ],
    "tweets": []
   },
+  "grief": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j8",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": []
+  },
   "guardamunicipalofficerlapa": {
    "class": "Person",
    "cue": "on stage: character",
@@ -4710,6 +4743,23 @@
    ],
    "tweets": []
   },
+  "impressions": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j9",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "- 1m impressions in the last week",
+     "year": "2025",
+     "id": "1945848062355632627"
+    }
+   ]
+  },
   "inception": {
    "class": "Thing",
    "cue": "default",
@@ -5130,6 +5180,7 @@
    "source": "pick",
    "runs": [
     "run-cb805f",
+    "run-10dc",
     "run-b9b963",
     "run-9e3e84"
    ],
@@ -5137,6 +5188,11 @@
     {
      "text": "#juniorboys - but bobo is bigger than m.i.t nau!",
      "year": "2024"
+    },
+    {
+     "text": "and God has finally heard their cries #juniorboys",
+     "year": "2023",
+     "id": "1635764412714713088"
     }
    ]
   },
@@ -6924,6 +6980,26 @@
    ],
    "tweets": []
   },
+  "nnb": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j9",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "#nnb - things where going negative negative blank",
+     "year": "2024"
+    },
+    {
+     "text": "#nnb - so no bug? noooo! dyeriz bug o!",
+     "year": "2024"
+    }
+   ]
+  },
   "noanh": {
    "class": "Thing",
    "cue": "default",
@@ -8218,6 +8294,22 @@
    ],
    "tweets": []
   },
+  "resolving": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j9",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "these daddy issues he had no hope of resolving.",
+     "year": "2022"
+    }
+   ]
+  },
   "respect": {
    "class": "Feeling",
    "cue": "word",
@@ -8601,6 +8693,23 @@
    ],
    "tweets": []
   },
+  "sea": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j8",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "#thryd - whispers of sea glass",
+     "year": "2025",
+     "id": "1957865029463617727"
+    }
+   ]
+  },
   "sealed": {
    "class": "Thing",
    "cue": "default",
@@ -8685,6 +8794,22 @@
    "tweets": [
     {
      "text": "- only select lines you believe in",
+     "year": "2024"
+    }
+   ]
+  },
+  "send": {
+   "class": "Action",
+   "cue": "tweet: to/will ...",
+   "first_run": "run-10dc",
+   "first_job": "j8",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "[[god]] - are you going to ask me to send down faya?",
      "year": "2024"
     }
    ]
@@ -10068,7 +10193,8 @@
    "first_job": "j13",
    "source": "pick",
    "runs": [
-    "run-606ed7"
+    "run-606ed7",
+    "run-10dc"
    ],
    "tweets": [
     {
@@ -14565,6 +14691,68 @@
     "stage"
    ]
   ],
+  "run-10dc": [
+   [
+    "sea",
+    "Thing",
+    "j8",
+    "pick"
+   ],
+   [
+    "send",
+    "Action",
+    "j8",
+    "pick"
+   ],
+   [
+    "grief",
+    "Thing",
+    "j8",
+    "pick"
+   ],
+   [
+    "resolving",
+    "Thing",
+    "j9",
+    "pick"
+   ],
+   [
+    "impressions",
+    "Thing",
+    "j9",
+    "pick"
+   ],
+   [
+    "dyewas",
+    "Thing",
+    "j9",
+    "pick"
+   ],
+   [
+    "nnb",
+    "Thing",
+    "j10",
+    "pick"
+   ],
+   [
+    "juniorboys",
+    "Person",
+    "j10",
+    "pick"
+   ],
+   [
+    "tnbt",
+    "Thing",
+    "j10",
+    "pick"
+   ],
+   [
+    "bombay",
+    "Thing",
+    "j10",
+    "pick"
+   ]
+  ],
   "run-f73e23": [
    [
     "delayall",
@@ -17521,6 +17709,16 @@
   "surulere.meets": "meets(what: Thing)",
   "endsars.remembers": "remembers(what: Thing)",
   "jol.break": "break(what: Thing)",
+  "glass.whisper": "whisper(what: Thing)",
+  "god.ask": "ask(act: Action)",
+  "lie.fall": "fall(what: Thing)",
+  "daddy.hope": "hope(what: Thing)",
+  "freak.hide": "hide(what: Thing)",
+  "freak.tell": "tell(what: Thing)",
+  "nigeria.give": "give(what: Thing)",
+  "god.cry": "cry(who: Person)",
+  "mummy.give": "give(what: Thing)",
+  "nigeria.break": "break(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -17765,6 +17963,7 @@
     "dez",
     "family",
     "football",
+    "freak",
     "god",
     "home",
     "lamp",
@@ -18347,6 +18546,15 @@
    "thequeenisdead",
    "women",
    "yorubbbygehinny"
+  ],
+  "run-10dc": [
+   "daddy",
+   "freak",
+   "glass",
+   "god",
+   "lie",
+   "mummy",
+   "nigeria"
   ]
  },
  "genre_types": {
@@ -18421,5 +18629,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-01T02:34:49-05:00"
+ "updated": "2026-12-01T13:46:31-05:00"
 }

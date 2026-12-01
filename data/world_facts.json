@@ -4441,16 +4441,6 @@
 ],
 "sessy": [
 {
-"id": "wf_a5724ecd93",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sessy, and Bisola reads the name twice.",
-"code": "wsr.interactwith(sessy){ sessy.receives(wsr.envelope); sessy.remembers(bisola, 'brown envelope'); sessy.tucks(wsr, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "wsr"
-},
-{
 "id": "wf_1f404dabad",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sessy, and Bisola reads the name twice.",
@@ -4488,6 +4478,16 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j7",
+"other": null
+},
+{
+"id": "wt_a56ec49a58",
+"kind": "state",
+"text": "Sessy keep nigeria: should keep going",
+"code": "sessy.keep(nigeria);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j8",
 "other": null
 }
 ],
@@ -6503,26 +6503,6 @@
 ],
 "god": [
 {
-"id": "wt_b081f08baf",
-"kind": "state",
-"text": "God sets life: god life can",
-"code": "god.set('life', 'god life can, lifeless body find');",
-"author": "cos",
-"run": "run-2716",
-"card": "j16",
-"other": null
-},
-{
-"id": "wt_59e4b89b8e",
-"kind": "state",
-"text": "God give life: know",
-"code": "god.give(life);",
-"author": "cos",
-"run": "run-2716",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_e2ca529271",
 "kind": "consequence",
 "text": "ripple: god.receives(a_clerk.clerk_asks_god_for_one_minute); god.set('light', 'was creating them i told him, longer, nigeria is the first and last, these ideas clash?- conflict textyng seniorgehs');",
@@ -6550,6 +6530,26 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_e3b5e3d514",
+"kind": "state",
+"text": "God ask send: ask me to send down faya",
+"code": "god.ask(send);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j8",
+"other": null
+},
+{
+"id": "wt_84b992a503",
+"kind": "state",
+"text": "God cry juniorboys: has finally heard their cries juniorboys",
+"code": "god.cry(juniorboys);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j10",
 "other": null
 }
 ],
@@ -8075,16 +8075,6 @@
 ],
 "lie": [
 {
-"id": "wt_c956eb39a7",
-"kind": "func_call",
-"text": "The customer typed [[lie]] on run-cf203b j14.",
-"code": "[[lie]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_15ca37f44b",
 "kind": "func_call",
 "text": "The customer typed [[lie]] on run-cf203b j36.",
@@ -8122,6 +8112,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_391f352c74",
+"kind": "state",
+"text": "Lie fall grief: i say na lie",
+"code": "lie.fall(grief);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j8",
 "other": null
 }
 ],
@@ -17313,6 +17313,16 @@
 "run": "run-606ed7",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_b79db610e8",
+"kind": "state",
+"text": "Mummy give tnbt: where is the next mummy are",
+"code": "mummy.give(tnbt);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j10",
+"other": null
 }
 ],
 "production": [
@@ -17590,6 +17600,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_684aa3ffcb",
+"kind": "state",
+"text": "Daddy hope resolving: he had no hope of resolving",
+"code": "daddy.hope(resolving);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j9",
 "other": null
 }
 ],
@@ -18230,6 +18250,72 @@
 "card": "w8",
 "other": null
 }
+],
+"glass": [
+{
+"id": "wt_c61e1d0445",
+"kind": "state",
+"text": "Glass whisper sea: whispers sea glass",
+"code": "glass.whisper(sea);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j8",
+"other": null
+}
+],
+"freak": [
+{
+"id": "wt_1794edab12",
+"kind": "state",
+"text": "Freak tell dyewas: — doctor told him dyewas no",
+"code": "freak.tell(dyewas);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_8611873723",
+"kind": "state",
+"text": "Freak hide impressions: impressions last week",
+"code": "freak.hide(impressions);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_94784a419e",
+"kind": "state",
+"text": "Freak hide nnb: no bug? noooo! dyeriz bug o",
+"code": "freak.hide(nnb);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j10",
+"other": null
+}
+],
+"nigeria": [
+{
+"id": "wt_39994a54ca",
+"kind": "state",
+"text": "Nigeria give nnb: things where going negative negative blank",
+"code": "nigeria.give(nnb);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_7a720098cf",
+"kind": "state",
+"text": "Nigeria break bombay: bombay",
+"code": "nigeria.break(bombay);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j10",
+"other": null
+}
 ]
 },
 "consequences": [
@@ -18775,5 +18861,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T07:03:25-0500"
+"updated": "2026-12-01T13:46:28-0500"
 }
