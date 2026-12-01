@@ -45,6 +45,14 @@ function loadExtras(opts){
   const audioPlays = [];
   const audios = [];
   const fetches = [];
+  const timers = [];
+  let timerId = 0;
+  const flushTimers = (upto) => {
+    const due = timers.filter(t => !t.cleared && !t.fired && (t.ms||0) <= upto);
+    for(const t of due){ t.fired = true; t.cleared = true; try{ t.fn && t.fn(); }catch(e){} }
+  };
+  const noOgg = !!(opts && opts.noOgg);
+  const canPlay = (opts && opts.canPlayType) || (type => (noOgg && /ogg/i.test(String(type||'')) ? '' : 'maybe'));
   const ls = {
     getItem(k){ return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
     setItem(k, v){ store[k] = String(v); },
@@ -64,8 +72,8 @@ function loadExtras(opts){
   const ctx = {
     console, Date, Math, JSON, Promise, Object, Array, String, Number, Boolean, Error, TypeError,
     // Do not schedule real timers: extras starts a speech loop that would keep the test process alive.
-    setTimeout(){ return 0; },
-    clearTimeout(){},
+    setTimeout(fn, ms){ const id=++timerId; timers.push({id, fn, ms: ms||0, cleared:false, fired:false}); return id; },
+    clearTimeout(id){ const t=timers.find(x=>x.id===id); if(t) t.cleared=true; },
     setInterval(){ return 0; },
     clearInterval(){},
     queueMicrotask(){},
@@ -73,7 +81,7 @@ function loadExtras(opts){
     location: { search: (opts && opts.search) || '' },
     document: {
       getElementById(id){ return ids[id] || null; },
-      createElement(name){ return el('', name); },
+      createElement(name){ const n=el('', name); if(name==='audio') n.canPlayType=canPlay; return n; },
       body,
       hidden: !!(opts && opts.hidden),
     },
@@ -88,12 +96,14 @@ function loadExtras(opts){
     },
     SpeechSynthesisUtterance: class { constructor(t){ this.text = t; this.volume = 1; this.lang = ''; this.rate = 1; this.pitch = 1; } },
     Audio: class { constructor(src){ this.src = src || ''; this.paused = true; this.ev = {}; this.currentTime = 0; this.duration = 180; this.readyState = 4; this.volume = 1; this.loop = false; this.preload = ''; audios.push(this); }
+      canPlayType(type){ return canPlay(type); }
       play(){ audioPlays.push(this.src); if(opts && opts.block){ const e = new Error('blocked'); e.name = 'NotAllowedError'; return Promise.reject(e); } this.paused = false; return Promise.resolve(); }
       pause(){ this.paused = true; } load(){} setAttribute(){} removeAttribute(k){ if(k === 'src') this.src = ''; } addEventListener(t, f){ this.ev[t] = f; } },
     fetch: async (u) => { fetches.push(String(u));
       const catalog = /yoki_catalog\.json(?:\?|$)|\/songs\.json(?:\?|$)|songs\.json$/.test(String(u));
       const fail = opts && opts.failFirst && (/yoki_catalog\.json/.test(String(u)) || (opts.failHost && String(u).includes(opts.failHost)));
       if(/people_talking/.test(String(u))){
+        if(opts && opts.talkClips) return { ok: true, json: async () => ({ v: 1, clips: opts.talkClips }), text: async () => '' };
         const raw = fs.readFileSync(path.join(root, 'data/people_talking.json'), 'utf8');
         return { ok: true, json: async () => JSON.parse(raw), text: async () => raw };
       }
@@ -119,7 +129,7 @@ function loadExtras(opts){
   ctx.window = ctx;
   ctx.globalThis = ctx;
   vm.runInNewContext(extrasSrc, ctx, { filename: 'extras.js' });
-  return { ids, body, store, listeners, spoken, audioPlays, audios, fetches, ctx, contexts: (opts && opts.contexts) || [] };
+  return { ids, body, store, listeners, spoken, audioPlays, audios, fetches, ctx, timers, flushTimers, contexts: (opts && opts.contexts) || [] };
 }
 
 function fire(listeners, type, ev){
@@ -419,4 +429,61 @@ test('switching from people talking to lofi plays the ABM stream', async () => {
   assert.equal(L.audioPlays[L.audioPlays.length - 1], STREAM);
   const credit = L.body.children.find(c => c.id === 'lofi_credit');
   assert.equal(credit.textContent, 'ABM Lofi · CC-licensed');
+});
+
+const tinyTalk = (n=3) => Array.from({length:n}, (_,i)=>({
+  id: 't'+i, title: 'Clip '+i, place: 'place '+i, creator: 'rec '+i, license: 'CC0',
+  url: 'https://example.com/crowd-'+i+'.mp3', length: 30, details: 'https://example.com/t'+i
+}));
+
+test('startup watchdog auto-skips to the next clip when currentTime does not advance', async () => {
+  const clips = tinyTalk(3);
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: clips });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const first = L.audioPlays[0];
+  assert.ok(clips.some(c => c.url === first), first);
+  assert.equal(L.audios[0].currentTime, 0);
+  const n = L.audioPlays.length;
+  L.flushTimers(6000); await tick(8);
+  assert.ok(L.audioPlays.length > n, 'watchdog starts another clip');
+  const next = L.audioPlays[L.audioPlays.length-1];
+  assert.notEqual(next, first, 'skipped the silent clip');
+  assert.ok(clips.some(c => c.url === next));
+  assert.ok(L.ctx.thrydSound.state().bad >= 1, 'silent clip is marked bad');
+});
+
+test('failed clip is blacklisted and not re-picked on the next skip', async () => {
+  const clips = tinyTalk(3);
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: clips });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const first = L.audioPlays[0];
+  if(L.audios[0].ev.error) L.audios[0].ev.error();
+  else L.flushTimers(6000);
+  await tick(8);
+  assert.ok(L.ctx.thrydSound.state().bad >= 1);
+  const after = L.audioPlays.slice(1);
+  assert.ok(after.length >= 1, 'skipped ahead');
+  assert.ok(after.every(u => u !== first), 'blacklisted url is not re-picked: '+after.join(','));
+  // another skip (ended or watchdog) still avoids the first url
+  const player = L.audios[0];
+  if(player.ev.ended) player.ev.ended();
+  await tick(8);
+  L.flushTimers(6000); await tick(8);
+  assert.ok(L.audioPlays.slice(1).every(u => u !== first), 'still skipped after later picks');
+});
+
+test('ogg clip is skipped when canPlayType(audio/ogg) returns empty', async () => {
+  const clips = [
+    { id:'ogg1', title:'Ogg cafe', place:'cafe', creator:'x', license:'CC0', url:'https://example.com/cafe.ogg', length:30, details:'https://example.com/ogg' },
+    { id:'mp31', title:'Mp3 street', place:'street', creator:'y', license:'CC0', url:'https://example.com/street.mp3', length:30, details:'https://example.com/mp3' },
+    { id:'oga1', title:'Oga bar', place:'bar', creator:'z', license:'CC0', url:'https://example.com/bar.oga', length:30, details:'https://example.com/oga' },
+  ];
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: clips, noOgg: true });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  assert.equal(L.audioPlays[0], 'https://example.com/street.mp3', 'only the mp3 is playable');
+  assert.equal(L.ctx.thrydSound.state().clip && L.ctx.thrydSound.state().clip.id, 'mp31');
+  if(L.audios[0].ev.ended) L.audios[0].ev.ended();
+  await tick(8);
+  L.flushTimers(6000); await tick(8);
+  assert.ok(L.audioPlays.every(u => !/\.og[ga](\?|#|$)/i.test(u)), 'ogg/oga never played');
 });
