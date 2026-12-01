@@ -3659,16 +3659,6 @@
 ],
 "dapo": [
 {
-"id": "wt_6f0229e82e",
-"kind": "func_call",
-"text": "The dapo hears it (because folake.draw(what=lines:Thing) from j11).",
-"code": "dapo.hears(laptop, 'draw');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w57",
-"other": null
-},
-{
 "id": "wt_3615d2cdc6",
 "kind": "consequence",
 "text": "The lamp dips; the line stays unfinished and his stool is found empty.",
@@ -3707,6 +3697,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "foc_me"
+},
+{
+"id": "wf_097d4b9826",
+"kind": "consequence",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "fip.interactwith(dapo){ dapo.receives(fip.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "fip"
 }
 ],
 "might_rich_but": [
@@ -11877,6 +11877,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "woms"
+},
+{
+"id": "wf_1f786def13",
+"kind": "consequence",
+"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "foc_me.interactwith(uwsaas){ uwsaas.receives(foc_me.leads); uwsaas.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "foc_me"
 }
 ],
 "contol": [
@@ -12071,6 +12081,16 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_27ae344836",
+"kind": "consequence",
+"text": "The ailwy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ejiro.interactwith(ailwy){ ailwy.receives(ejiro.envelope); ailwy.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "ejiro"
 }
 ],
 "kp": [
@@ -13609,6 +13629,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "club_terrace_admiralty"
+},
+{
+"id": "wf_97da8eec86",
+"kind": "consequence",
+"text": "The gad leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "fip.interactwith(gad){ gad.receives(fip.envelope); gad.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "fip"
 }
 ],
 "biyuiu": [
@@ -17668,64 +17698,21 @@
 "card": "j5",
 "other": "club_terrace_admiralty"
 }
+],
+"sin": [
+{
+"id": "wf_65874805a5",
+"kind": "consequence",
+"text": "The sin leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "club_terrace_admiralty.interactwith(sin){ sin.receives(club_terrace_admiralty.leads); sin.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "club_terrace_admiralty"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_b756bba795",
-"ts": "2026-11-30T18:34:44-0500",
-"a": "ejiro",
-"b": "uwsaas",
-"code": "ejiro.interactwith(uwsaas){ uwsaas.receives(ejiro.leads); uwsaas.remembers(kunle, 'jump leads'); }",
-"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_3d0a09853c",
-"ts": "2026-11-30T18:35:38-0500",
-"a": "ejiro",
-"b": "htwao",
-"code": "ejiro.interactwith(htwao){ htwao.receives(ejiro.leads); htwao.remembers(kunle, 'jump leads'); }",
-"text": "The htwao leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_2c27996079",
-"ts": "2026-11-30T18:36:32-0500",
-"a": "woms",
-"b": "uwsaas",
-"code": "woms.interactwith(uwsaas){ uwsaas.receives(woms.leads); uwsaas.remembers(kunle, 'jump leads'); }",
-"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_29b28996a4",
-"ts": "2026-11-30T18:41:41-0500",
-"a": "club_terrace_admiralty",
-"b": "jokes",
-"code": "club_terrace_admiralty.interactwith(jokes){ jokes.receives(club_terrace_admiralty.leads); jokes.remembers(kunle, 'jump leads'); }",
-"text": "The jokes leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_dad5160e51",
-"ts": "2026-11-30T18:43:28-0500",
-"a": "tie",
-"b": "dapo",
-"code": "tie.interactwith(dapo){ dapo.receives(tie.envelope); dapo.remembers(bisola, 'brown envelope'); }",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6"
-},
 {
 "id": "wf_ad03cd3312",
 "ts": "2026-11-30T18:44:22-0500",
@@ -18110,6 +18097,61 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j6"
+},
+{
+"id": "wf_27ae344836",
+"ts": "2026-11-30T22:07:46-0500",
+"a": "ejiro",
+"b": "ailwy",
+"code": "ejiro.interactwith(ailwy){ ailwy.receives(ejiro.envelope); ailwy.remembers(bisola, 'brown envelope'); }",
+"text": "The ailwy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
+},
+{
+"id": "wf_65874805a5",
+"ts": "2026-11-30T22:08:39-0500",
+"a": "club_terrace_admiralty",
+"b": "sin",
+"code": "club_terrace_admiralty.interactwith(sin){ sin.receives(club_terrace_admiralty.leads); sin.remembers(kunle, 'jump leads'); }",
+"text": "The sin leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
+},
+{
+"id": "wf_1f786def13",
+"ts": "2026-11-30T22:10:23-0500",
+"a": "foc_me",
+"b": "uwsaas",
+"code": "foc_me.interactwith(uwsaas){ uwsaas.receives(foc_me.leads); uwsaas.remembers(kunle, 'jump leads'); }",
+"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
+},
+{
+"id": "wf_097d4b9826",
+"ts": "2026-11-30T22:12:06-0500",
+"a": "fip",
+"b": "dapo",
+"code": "fip.interactwith(dapo){ dapo.receives(fip.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
+},
+{
+"id": "wf_97da8eec86",
+"ts": "2026-11-30T22:13:50-0500",
+"a": "fip",
+"b": "gad",
+"code": "fip.interactwith(gad){ gad.receives(fip.envelope); gad.remembers(bisola, 'brown envelope'); }",
+"text": "The gad leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -18213,5 +18255,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T22:05:08-0500"
+"updated": "2026-11-30T22:13:50-0500"
 }
