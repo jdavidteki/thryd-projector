@@ -7499,16 +7499,6 @@
 ],
 "lagos": [
 {
-"id": "wt_fa6c35251b",
-"kind": "func_call",
-"text": "Someone at the projector saw the lagos get tangled up with the people scene figure.",
-"code": "lagos.interactwith(people_scene_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wf_44f9212151",
 "kind": "consequence",
 "text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -7547,6 +7537,16 @@
 "run": "run-10dc",
 "card": "w11",
 "other": null
+},
+{
+"id": "wf_df02abcd3f",
+"kind": "consequence",
+"text": "The lagos now remembers the cup: Someone at the projector saw the cup arrives at the cooler.",
+"code": "cup.interactwith(lagos){ lagos.receives(cup.something); }",
+"author": "cos",
+"run": "run-788e05",
+"card": "w20",
+"other": "cup"
 }
 ],
 "oke_ayo_bus": [
@@ -18680,17 +18680,6 @@
 },
 "consequences": [
 {
-"id": "wf_b9a5eed4bc",
-"ts": "2026-12-01T02:25:07-0500",
-"a": "bird",
-"b": "uwsaas",
-"code": "bird.interactwith(uwsaas){ uwsaas.receives(bird.something); }",
-"text": "The uwsaas now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "w14"
-},
-{
 "id": "wf_76e2a21cc6",
 "ts": "2026-12-01T02:29:25-0500",
 "a": "marker_c",
@@ -19118,6 +19107,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "j6"
+},
+{
+"id": "wf_df02abcd3f",
+"ts": "2026-12-01T17:35:43-0500",
+"a": "cup",
+"b": "lagos",
+"code": "cup.interactwith(lagos){ lagos.receives(cup.something); }",
+"text": "The lagos now remembers the cup: Someone at the projector saw the cup arrives at the cooler.",
+"author": "cos",
+"run": "run-788e05",
+"card": "w20"
 }
 ],
 "memories": [
@@ -19221,5 +19221,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T17:34:49-0500"
+"updated": "2026-12-01T17:35:43-0500"
 }
