@@ -1859,16 +1859,6 @@
 ],
 "bicycle": [
 {
-"id": "wf_68f7677905",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
-"code": "divine.interactwith(bicycle){ bicycle.receives(divine.envelope); … }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "divine"
-},
-{
 "id": "wf_29c2624097",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
@@ -1907,6 +1897,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "god"
+},
+{
+"id": "wf_64f0f80623",
+"kind": "consequence",
+"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
+"code": "marker.interactwith(bicycle){ bicycle.receives(marker.sign); bicycle.remembers(kunle, 'nice day sign'); bicycle.tucks(marker, 'marker note into the brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j3",
+"other": "marker"
 }
 ],
 "ronke": [
@@ -1963,16 +1963,6 @@
 ],
 "bird": [
 {
-"id": "wf_fc85052688",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the envelope corner at the bird, and Bisola reads the name twice.",
-"code": "marisol.interactwith(bird){ bird.receives(marisol.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marisol"
-},
-{
 "id": "wf_5626049f3f",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the envelope corner at the bird, and Bisola reads the name twice.",
@@ -1990,6 +1980,16 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_19868960a2",
+"kind": "func_call",
+"text": "Someone at the projector saw the bird arrives at the club terrace admiralty.",
+"code": "bird.arrivesat(club_terrace_admiralty);",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w11",
 "other": null
 },
 {
@@ -7315,6 +7315,16 @@
 "other": "people_scene"
 },
 {
+"id": "wt_9cdc5a12ec",
+"kind": "func_call",
+"text": "Someone at the projector saw the surulere gets tangled up with the notnotnotnotyn nov figure.",
+"code": "surulere.interactwith(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w11",
+"other": null
+},
+{
 "id": "wf_706ccb50d2",
 "kind": "consequence",
 "text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -9607,16 +9617,6 @@
 ],
 "nobody": [
 {
-"id": "wt_b8cb3b730c",
-"kind": "func_call",
-"text": "The nobody hears it (because mamaronke.claim(what=lid:Thing) from j18).",
-"code": "nobody.hears(computer_village_subject, 'claim');",
-"author": "projector",
-"run": "run-2eb42d",
-"card": "w18",
-"other": null
-},
-{
 "id": "wt_20c54af0df",
 "kind": "func_call",
 "text": "The nobody hears it (because hear.setWord(what=lid:Thing) from j18).",
@@ -9654,6 +9654,16 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_fb4ac55473",
+"kind": "func_call",
+"text": "Someone at the projector tapped the chair and called nobody.rename(what=longing:Thing) from j23 from its safe, first seated in run-g1-B j10.",
+"code": "nobody.rename('longing');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "w10",
 "other": null
 }
 ],
@@ -9937,13 +9947,13 @@
 ],
 "boat": [
 {
-"id": "wt_896c177990",
+"id": "wt_a29e666ac0",
 "kind": "func_call",
-"text": "The boat hears it (because yorubbbygehinny.getAgenda()).",
-"code": "boat.hears(mama_ronke, 'getAgenda');",
+"text": "Someone at the projector tapped the bird and called boat.lift(what=longing:Thing) from j23 from its safe, first seated in run-2eb42d j36.",
+"code": "boat.lift('longing');",
 "author": "projector",
-"run": "run-cf203b",
-"card": "w42",
+"run": "run-9780ba",
+"card": "w11",
 "other": null
 },
 {
@@ -11169,16 +11179,6 @@
 ],
 "person": [
 {
-"id": "wt_3474fa62c9",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-93d6ff",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_fbb285bfdb",
 "kind": "func_call",
 "text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=longing:Thing) from j23, first seated in run-788e05 j4.",
@@ -11212,6 +11212,16 @@
 "id": "wt_daf732bacb",
 "kind": "func_call",
 "text": "Someone at the projector tapped the his head not subject and called person.rest(what=longing:Thing) from j23, first seated in run-788e05 j4.",
+"code": "person.rest('longing');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_2efebc07ea",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=longing:Thing) from j23, first seated in run-788e05 j4.",
 "code": "person.rest('longing');",
 "author": "projector",
 "run": "run-788e05",
@@ -15455,36 +15465,6 @@
 ],
 "baba": [
 {
-"id": "wt_799ef4f3f0",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=longing:Thing) from j23).",
-"code": "baba.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-93d6ff",
-"card": "w12",
-"other": null
-},
-{
-"id": "wt_0d5af777b5",
-"kind": "func_call",
-"text": "The baba hears it (because nobody.rename(what=longing:Thing) from j23).",
-"code": "baba.hears(chair, 'rename');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_0a90efc157",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=longing:Thing) from j23).",
-"code": "baba.hears(bird, 'rest');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_f42ca2ecc3",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
@@ -15502,6 +15482,36 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
+"other": null
+},
+{
+"id": "wt_33b391558c",
+"kind": "func_call",
+"text": "The baba hears it (because nobody.rename(what=longing:Thing) from j23).",
+"code": "baba.hears(chair, 'rename');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "w10",
+"other": null
+},
+{
+"id": "wt_d558b5e230",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=longing:Thing) from j23).",
+"code": "baba.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_ae0fdb7deb",
+"kind": "func_call",
+"text": "The baba hears it (because boat.lift(what=longing:Thing) from j23).",
+"code": "baba.hears(bird, 'lift');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w11",
 "other": null
 }
 ],
@@ -16079,26 +16089,6 @@
 ],
 "notnotnotnotyn_mar_figure": [
 {
-"id": "wt_450226c414",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the true love figure.",
-"code": "notnotnotnotyn_mar_figure.passes(true_love_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
-"id": "wt_9afa2e69af",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn mar figure gets tangled up with the chair.",
-"code": "notnotnotnotyn_mar_figure.interactwith(chair);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_3dc07dc6f8",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn mar figure passes over the clock.",
@@ -16126,6 +16116,26 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_708616ea8d",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn mar figure meets the notnotnotnotyn nov figure.",
+"code": "notnotnotnotyn_mar_figure.meets(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_43de814507",
+"kind": "func_call",
+"text": "The notnotnotnotyn mar figure hears it (because boat.lift(what=longing:Thing) from j23).",
+"code": "notnotnotnotyn_mar_figure.hears(bird, 'lift');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w11",
 "other": null
 }
 ],
@@ -16889,16 +16899,6 @@
 ],
 "care": [
 {
-"id": "wt_4625fc1239",
-"kind": "func_call",
-"text": "The care hears it (because person.rest(what=football:Thing) from j14).",
-"code": "care.hears(notnotnotnotyn_mar_figure, 'rest');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_17ccc3c2e0",
 "kind": "func_call",
 "text": "The care hears it (because dicey.call(what=football:Thing) from j14).",
@@ -16933,6 +16933,16 @@
 "kind": "func_call",
 "text": "The care hears it (because person.rest(what=longing:Thing) from j23).",
 "code": "care.hears(his_head_not_subject, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_cdda24a61b",
+"kind": "func_call",
+"text": "The care hears it (because person.rest(what=longing:Thing) from j23).",
+"code": "care.hears(notnotnotnotyn_nov_figure, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -17031,36 +17041,6 @@
 ],
 "cake": [
 {
-"id": "wt_bfdc8d0e3a",
-"kind": "state",
-"text": "Cake sets ljimbf: now eez time to build cake.js",
-"code": "cake.set('ljimbf', 'now eez time to build cake.js');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_74dd73ee8e",
-"kind": "func_call",
-"text": "The cake hears it (because person.rest(what=longing:Thing) from j23).",
-"code": "cake.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-93d6ff",
-"card": "w12",
-"other": null
-},
-{
-"id": "wt_48159e9b52",
-"kind": "func_call",
-"text": "The cake hears it (because nobody.rename(what=longing:Thing) from j23).",
-"code": "cake.hears(chair, 'rename');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_9c61d6ac6e",
 "kind": "func_call",
 "text": "The cake hears it (because person.rest(what=longing:Thing) from j23).",
@@ -17078,6 +17058,36 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
+"other": null
+},
+{
+"id": "wt_598ae08bec",
+"kind": "func_call",
+"text": "The cake hears it (because nobody.rename(what=longing:Thing) from j23).",
+"code": "cake.hears(chair, 'rename');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "w10",
+"other": null
+},
+{
+"id": "wt_54bdf3f9f8",
+"kind": "func_call",
+"text": "The cake hears it (because person.rest(what=longing:Thing) from j23).",
+"code": "cake.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_e5e60342ff",
+"kind": "func_call",
+"text": "The cake hears it (because boat.lift(what=longing:Thing) from j23).",
+"code": "cake.hears(bird, 'lift');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w11",
 "other": null
 }
 ],
@@ -17194,6 +17204,16 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_bec21bd8e8",
+"kind": "func_call",
+"text": "The risk figure hears it (because nobody.rename(what=longing:Thing) from j23).",
+"code": "risk_figure.hears(chair, 'rename');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "w10",
 "other": null
 }
 ],
@@ -17535,17 +17555,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_a0ff802942",
-"ts": "2026-11-30T17:09:03-0500",
-"a": null,
-"b": "god",
-"code": "god.receives(key.omaylt); god.set('light', 'better have faith (with key), nigeria is the first and last');",
-"text": "ripple: god.receives(key.omaylt); god.set('light', 'better have faith (with key), nigeria is the first and last');",
-"author": "cos",
-"run": "run-2716",
-"card": "j15"
-},
 {
 "id": "wt_5fc09cbb0c",
 "ts": "2026-11-30T17:09:03-0500",
@@ -17974,6 +17983,17 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j6"
+},
+{
+"id": "wf_64f0f80623",
+"ts": "2026-11-30T21:25:18-0500",
+"a": "marker",
+"b": "bicycle",
+"code": "marker.interactwith(bicycle){ bicycle.receives(marker.sign); bicycle.remembers(kunle, 'nice day sign'); bicycle.tucks(marker, 'marker note into the brown envelope'); }",
+"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j3"
 }
 ],
 "memories": [
@@ -18077,5 +18097,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T21:23:37-0500"
+"updated": "2026-11-30T21:25:19-0500"
 }
