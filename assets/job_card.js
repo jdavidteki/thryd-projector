@@ -896,6 +896,17 @@ function stripTweetUrls(s){
       const lk = document.createElement('div'); lk.className = 'aiclock'; lk.setAttribute('role', 'status');
       const b = document.createElement('b'); b.textContent = '\ud83d\udd12 Locked \u00b7 ' + (m.lines || 0) + '/' + (m.next_lock_at_lines || m.lines || 0); lk.appendChild(b);
       wrap.appendChild(lk);
+      // 12-01 (Jesuye "whhhyyy!"): a locked agenda with no open card shows its lock menu IN the panel body,
+      // ⏩ Continue first, wrapped so no button is ever pushed off the edge
+      const lkm = (c && c.menus && c.menus.lock) || [];
+      if(lkm.length && !(c && c.open)){
+        const isJ = o => /jump ahead/i.test(String(o.value || o.label || ''));
+        const ord = withPublish(lkm).slice().sort((x, y) => (isJ(y) ? 1 : 0) - (isJ(x) ? 1 : 0));
+        const g = document.createElement('div'); g.className = 'aiclockmenu'; g.setAttribute('aria-label', 'lock menu');
+        g.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px;max-width:100%';
+        ord.forEach(o => { const bt = menuBtn(o); bt.style.flex = '1 1 auto'; bt.style.maxWidth = '100%'; bt.style.whiteSpace = 'normal'; g.appendChild(bt); });
+        wrap.appendChild(g);
+      }
     }
     const ls = m && m.last_seat;
     if(m && m.run && ls && ls.job && (ls.lines || []).length){
