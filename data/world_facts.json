@@ -5575,16 +5575,6 @@
 ],
 "florida": [
 {
-"id": "wf_8f0a8e9b34",
-"kind": "consequence",
-"text": "The florida leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "wser.interactwith(florida){ florida.receives(wser.envelope); florida.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "wser"
-},
-{
 "id": "wf_967f830cdb",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the florida, and Bisola reads the name twice.",
@@ -5623,6 +5613,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "love"
+},
+{
+"id": "wf_3ccc01a2c5",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the florida, and Bisola reads the name twice.",
+"code": "plot.interactwith(florida){ florida.receives(plot.envelope); … }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "plot"
 }
 ],
 "htpto": [
@@ -7369,6 +7369,16 @@
 "run": "run-2eb42d",
 "card": "j6",
 "other": "ikeja"
+},
+{
+"id": "wt_37162607ce",
+"kind": "func_call",
+"text": "Someone at the projector saw the mount mercy gets tangled up with the yaba.",
+"code": "mount_mercy.interactwith(yaba);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
 }
 ],
 "ikeja": [
@@ -7410,6 +7420,16 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w6",
+"other": null
+},
+{
+"id": "wt_49e94e16f6",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikeja gets tangled up with the notnotnotnotyn nov figure.",
+"code": "ikeja.interactwith(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
 "other": null
 }
 ],
@@ -7479,16 +7499,6 @@
 ],
 "lagos": [
 {
-"id": "wt_b1c50e8575",
-"kind": "func_call",
-"text": "Someone at the projector saw the lagos arrive at the cooler.",
-"code": "lagos.arrivesat(cooler);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_fa6c35251b",
 "kind": "func_call",
 "text": "Someone at the projector saw the lagos get tangled up with the people scene figure.",
@@ -7526,6 +7536,16 @@
 "author": "projector",
 "run": "run-9780ba",
 "card": "w14",
+"other": null
+},
+{
+"id": "wt_edacc22eb5",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos meet the notnotnotnotyn apr figure.",
+"code": "lagos.meets(notnotnotnotyn_apr_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
 "other": null
 }
 ],
@@ -7583,16 +7603,6 @@
 ],
 "abeokuta_parlour": [
 {
-"id": "wt_c515627df4",
-"kind": "func_call",
-"text": "Someone at the projector saw the abeokuta parlour passes over the yaba.",
-"code": "abeokuta_parlour.passes(yaba);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w11",
-"other": null
-},
-{
 "id": "wf_e0ea6e4bb5",
 "kind": "consequence",
 "text": "The abeokuta parlour leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -7631,6 +7641,16 @@
 "run": "run-606ed7",
 "card": "j6",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wt_9f5a152d71",
+"kind": "func_call",
+"text": "Someone at the projector saw the abeokuta parlour meets the ice way figure.",
+"code": "abeokuta_parlour.meets(ice_way_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
 }
 ],
 "uch": [
@@ -11249,6 +11269,16 @@
 "run": "run-10dc",
 "card": "j1",
 "other": "cooler"
+},
+{
+"id": "wt_69ce3240c9",
+"kind": "func_call",
+"text": "Someone at the projector saw the wynwood arrives at the cooler.",
+"code": "wynwood.arrivesat(cooler);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
 }
 ],
 "notnotnotnotyn_jan_figure": [
@@ -11359,49 +11389,49 @@
 ],
 "person": [
 {
-"id": "wt_bb3fc81425",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_388b8f0bc8",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=open:Thing) from j14, first seated in run-788e05 j4.",
-"code": "person.rest('open');",
-"author": "projector",
-"run": "run-9780ba",
-"card": "w14",
-"other": null
-},
-{
-"id": "wt_91791c68dc",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_cba6698ea8",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn oct figure and called person.rest(what=debby:Thing) from j16, first seated in run-788e05 j4.",
-"code": "person.rest('debby');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_b5fcd42716",
+"id": "wt_438ab58a49",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_11865c57c7",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=spoke:Thing) from j13, first seated in run-788e05 j4.",
+"code": "person.rest('spoke');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_7af22ab9a8",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_03ea1c5a39",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=spoke:Thing) from j13, first seated in run-788e05 j4.",
+"code": "person.rest('spoke');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_e8312bfe78",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('voice');",
 "author": "projector",
 "run": "run-788e05",
@@ -11879,26 +11909,6 @@
 ],
 "ikorodu": [
 {
-"id": "wt_80ec69880b",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu passes over the lagos.",
-"code": "ikorodu.passes(lagos);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
-"id": "wt_769d9a5c39",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu passes over the notnotnotnotyn nov figure.",
-"code": "ikorodu.passes(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_abeb9ad61d",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu meets the people scene figure.",
@@ -11927,6 +11937,26 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "marker_d"
+},
+{
+"id": "wt_af41b1d2cc",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu meets the notnotnotnotyn mar figure.",
+"code": "ikorodu.meets(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_916dcad520",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu passes over the notnotnotnotyn nov figure.",
+"code": "ikorodu.passes(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
 }
 ],
 "ngozi": [
@@ -12191,26 +12221,6 @@
 ],
 "cooler_subject_second": [
 {
-"id": "wt_45ddf30a31",
-"kind": "call",
-"text": "Someone at the projector tapped the cooler subject second and made it glow.",
-"code": "cooler_subject_second.glow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w46",
-"other": null
-},
-{
-"id": "wt_fae8c51fec",
-"kind": "call",
-"text": "Someone at the projector tapped the cooler subject second and made it glow.",
-"code": "cooler_subject_second.glow();",
-"author": "projector",
-"run": "run-888ea9",
-"card": "w11",
-"other": null
-},
-{
 "id": "wt_212b1afdbd",
 "kind": "func_call",
 "text": "The cooler subject second hears it (because person.rest(what=god:Thing) from j10).",
@@ -12238,6 +12248,26 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w8",
+"other": null
+},
+{
+"id": "wt_c04a53a13c",
+"kind": "func_call",
+"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_a77c68b4c2",
+"kind": "func_call",
+"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
 "other": null
 }
 ],
@@ -13529,16 +13559,6 @@
 ],
 "cooler_subject_third": [
 {
-"id": "wt_2ccaa05df0",
-"kind": "call",
-"text": "Someone at the projector tapped the cooler subject third and made it glow.",
-"code": "cooler_subject_third.glow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_7a5f24a8f8",
 "kind": "call",
 "text": "Someone at the projector tapped the cooler subject third and made it glow.",
@@ -13576,6 +13596,16 @@
 "author": "projector",
 "run": "run-cf203b",
 "card": "w65",
+"other": null
+},
+{
+"id": "wt_5ef8935099",
+"kind": "func_call",
+"text": "The cooler subject third hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_third.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
 "other": null
 }
 ],
@@ -15497,6 +15527,36 @@
 "run": "run-10dc",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_dfb6c40e22",
+"kind": "func_call",
+"text": "The ashc hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "ashc.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_868346b634",
+"kind": "func_call",
+"text": "The ashc hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "ashc.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_abfc2001ec",
+"kind": "func_call",
+"text": "The ashc hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "ashc.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 }
 ],
 "eskebetiolelele": [
@@ -15699,50 +15759,50 @@
 ],
 "anyway": [
 {
-"id": "wt_d6134b3eeb",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-93d6ff",
-"card": "w12",
-"other": null
-},
-{
-"id": "wt_4b9afad6be",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_f3b2268f35",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_1ec5f97c17",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_d06854a30b",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "anyway.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_47e03b93cb",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_ceec3a56db",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_05bdeceb01",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_ebf855ff6c",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -15785,50 +15845,50 @@
 ],
 "baba": [
 {
-"id": "wt_d558b5e230",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=longing:Thing) from j23).",
-"code": "baba.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_ae0fdb7deb",
-"kind": "func_call",
-"text": "The baba hears it (because boat.lift(what=longing:Thing) from j23).",
-"code": "baba.hears(bird, 'lift');",
-"author": "projector",
-"run": "run-9780ba",
-"card": "w11",
-"other": null
-},
-{
-"id": "wt_7f93b7475e",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_412bb97ab9",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_60ec357bca",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "baba.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_eff0992ff9",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_fe55c4de58",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_cafa3052d1",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_d330627ee3",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -15860,16 +15920,6 @@
 }
 ],
 "because": [
-{
-"id": "wt_48efd6a152",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-93d6ff",
-"card": "w12",
-"other": null
-},
 {
 "id": "wt_e28a5332f5",
 "kind": "func_call",
@@ -15905,6 +15955,16 @@
 "kind": "func_call",
 "text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "because.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_593d501583",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -16815,6 +16875,26 @@
 "run": "run-9780ba",
 "card": "j15",
 "other": null
+},
+{
+"id": "wt_4ecafcb505",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure arrives at the cooler.",
+"code": "notnotnotnotyn_nov_figure.arrivesat(cooler);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_b55c397e8b",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure meets the pure water cooler.",
+"code": "notnotnotnotyn_nov_figure.meets(pure_water_cooler);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
 }
 ],
 "pocolee": [
@@ -17643,26 +17723,6 @@
 ],
 "daddy": [
 {
-"id": "wt_af47ae607f",
-"kind": "state",
-"text": "Daddy sets omaylt: daddy tyn want",
-"code": "daddy.set('omaylt', 'daddy tyn want');",
-"author": "cos",
-"run": "run-2716",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_1d8dce7cb0",
-"kind": "consequence",
-"text": "ripple: daddy.receives(bimbo.free); daddy.set('omaylt', '— oda tyn - oda tin, daddy tyn want');",
-"code": "daddy.receives(bimbo.free); daddy.set('omaylt', '— oda tyn - oda tin, daddy tyn want');",
-"author": "cos",
-"run": "run-2716",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_684aa3ffcb",
 "kind": "state",
 "text": "Daddy hope resolving: he had no hope of resolving",
@@ -17670,6 +17730,46 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j9",
+"other": null
+},
+{
+"id": "wt_9fe9afd5e4",
+"kind": "func_call",
+"text": "The daddy hears it (because person.rest(what=nnb:Thing) from j10).",
+"code": "daddy.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_77706f93b7",
+"kind": "func_call",
+"text": "The daddy hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "daddy.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_443513095f",
+"kind": "func_call",
+"text": "The daddy hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "daddy.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_67f3eebb8f",
+"kind": "func_call",
+"text": "The daddy hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "daddy.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
 "other": null
 }
 ],
@@ -18321,49 +18421,19 @@
 "run": "run-10dc",
 "card": "j8",
 "other": null
+},
+{
+"id": "wt_55ec6b8497",
+"kind": "func_call",
+"text": "The glass hears it (because person.rest(what=nnb:Thing) from j10).",
+"code": "glass.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
 }
 ],
 "freak": [
-{
-"id": "wt_8b4251df77",
-"kind": "consequence",
-"text": "ripple: freak.receives(send.finally); freak.set('finally', 'don finally ham');",
-"code": "freak.receives(send.finally); freak.set('finally', 'don finally ham');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_bcc34be842",
-"kind": "consequence",
-"text": "ripple: freak.receives(god.inside); freak.set('inside', 'inside bombay. juniorboys');",
-"code": "freak.receives(god.inside); freak.set('inside', 'inside bombay. juniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13",
-"other": null
-},
-{
-"id": "wt_9b533b2eb6",
-"kind": "state",
-"text": "Freak hide spoke: spoke to him last week o",
-"code": "freak.hide(spoke);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13",
-"other": null
-},
-{
-"id": "wt_a20e1d957c",
-"kind": "consequence",
-"text": "ripple: freak.receives(ashc.next); freak.set('next', 'am to true by next week');",
-"code": "freak.receives(ashc.next); freak.set('next', 'am to true by next week');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13",
-"other": null
-},
 {
 "id": "wt_041177664b",
 "kind": "consequence",
@@ -18372,6 +18442,46 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_60337b78b1",
+"kind": "func_call",
+"text": "The freak hears it (because person.rest(what=nnb:Thing) from j10).",
+"code": "freak.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_e7c8c3d062",
+"kind": "func_call",
+"text": "The freak hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "freak.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+},
+{
+"id": "wt_b70e57a983",
+"kind": "func_call",
+"text": "The freak hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "freak.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_3c3dcdeb98",
+"kind": "func_call",
+"text": "The freak hears it (because person.rest(what=spoke:Thing) from j13).",
+"code": "freak.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
 "other": null
 }
 ],
@@ -18530,20 +18640,45 @@
 "card": "j13",
 "other": null
 }
+],
+"spending_figure": [
+{
+"id": "wt_b0fa3658d7",
+"kind": "func_call",
+"text": "Someone at the projector saw the spending figure passes over the bicycle scene figure.",
+"code": "spending_figure.passes(bicycle_scene_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+}
+],
+"notnotnotnotyn_may_figure": [
+{
+"id": "wt_c8ca6fcf0a",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn may figure meets the know youre trying.",
+"code": "notnotnotnotyn_may_figure.meets(know_youre_trying);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+}
+],
+"json_life_subject": [
+{
+"id": "wt_4f89f37c61",
+"kind": "func_call",
+"text": "Someone at the projector saw the json life subject gets tangled up with Calla.",
+"code": "json_life_subject.interactwith(calla);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w11",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_2c23ed4ba0",
-"ts": "2026-12-01T02:24:14-0500",
-"a": "woms",
-"b": "htwao",
-"code": "woms.interactwith(htwao){ htwao.receives(woms.leads); htwao.remembers(kunle, 'jump leads'); }",
-"text": "The htwao leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
 {
 "id": "wf_b9a5eed4bc",
 "ts": "2026-12-01T02:25:07-0500",
@@ -18972,6 +19107,17 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j6"
+},
+{
+"id": "wf_3ccc01a2c5",
+"ts": "2026-12-01T17:34:49-0500",
+"a": "plot",
+"b": "florida",
+"code": "plot.interactwith(florida){ florida.receives(plot.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the florida, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
 }
 ],
 "memories": [
@@ -19075,5 +19221,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T17:33:53-0500"
+"updated": "2026-12-01T17:34:49-0500"
 }
