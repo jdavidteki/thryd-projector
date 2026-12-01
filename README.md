@@ -15,6 +15,9 @@ Click the page or press **F** to go fullscreen.
 ## Audio
 Every 40–90s it speaks one exact archive line with speechSynthesis and shows that line as a bubble. Audio starts off on every page load, even if a saved device setting says otherwise. The sound button turns it on for that session and still saves the preference. `?audio=0` also keeps it off. If `data/audio.json` is ever added, its clips are used as an override. Until then the browser shows one harmless 404 when it checks for that file.
 
+The sound dropdown has a **people talking** option: it shuffles a curated pool of Internet Archive / radio aporee field recordings of markets, crowds and people talking (CC0, Public Domain Mark, CC BY or CC BY-SA only — see `data/people_talking.json`). A credit line under the stage names the current clip. Attribution is in `assets/audio/CREDITS.md`.
+
+
 ## Add GIF
 Use the button or drag and drop a GIF to add a labeled sprite. Sprites are stored in **IndexedDB in this browser only**. They are never uploaded and won't appear on other devices or on the Pages site for anyone else.
 

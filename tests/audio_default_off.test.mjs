@@ -17,7 +17,8 @@ function el(id, name){
       remove(c){ classes.delete(c); node.className = [...classes].join(' '); },
       contains(c){ return classes.has(c); },
     },
-    appendChild(c){ node.children.push(c); c.parent = node; return c; },
+    appendChild(c){ node.children.push(c); c.parent = node; c.parentNode = node; return c; },
+    insertBefore(c, ref){ const i = ref ? node.children.indexOf(ref) : -1; if(i>=0) node.children.splice(i,0,c); else node.children.push(c); c.parent = node; c.parentNode = node; return c; },
     addEventListener(){},
     onclick: null,
     onchange: null,
@@ -37,6 +38,8 @@ function loadExtras(opts){
     run: el('run', 'div'),
   };
   const body = el('', 'body');
+  ids.mute.parentNode = body;
+  if(!body.children.includes(ids.mute)) body.children.push(ids.mute);
   const listeners = {};
   const spoken = [];
   const audioPlays = [];
@@ -84,12 +87,16 @@ function loadExtras(opts){
       addEventListener(){},
     },
     SpeechSynthesisUtterance: class { constructor(t){ this.text = t; this.volume = 1; this.lang = ''; this.rate = 1; this.pitch = 1; } },
-    Audio: class { constructor(src){ this.src = src || ''; this.paused = true; this.ev = {}; this.currentTime = 0; audios.push(this); }
+    Audio: class { constructor(src){ this.src = src || ''; this.paused = true; this.ev = {}; this.currentTime = 0; this.duration = 180; this.readyState = 4; this.volume = 1; this.loop = false; this.preload = ''; audios.push(this); }
       play(){ audioPlays.push(this.src); if(opts && opts.block){ const e = new Error('blocked'); e.name = 'NotAllowedError'; return Promise.reject(e); } this.paused = false; return Promise.resolve(); }
       pause(){ this.paused = true; } load(){} setAttribute(){} removeAttribute(k){ if(k === 'src') this.src = ''; } addEventListener(t, f){ this.ev[t] = f; } },
     fetch: async (u) => { fetches.push(String(u));
       const catalog = /yoki_catalog\.json(?:\?|$)|\/songs\.json(?:\?|$)|songs\.json$/.test(String(u));
       const fail = opts && opts.failFirst && (/yoki_catalog\.json/.test(String(u)) || (opts.failHost && String(u).includes(opts.failHost)));
+      if(/people_talking/.test(String(u))){
+        const raw = fs.readFileSync(path.join(root, 'data/people_talking.json'), 'utf8');
+        return { ok: true, json: async () => JSON.parse(raw), text: async () => raw };
+      }
       if(opts && opts.songs && catalog && !fail) return { ok: true, json: async () => ({ songs: opts.songs }) };
       if(opts && opts.songs && /\.lrc$/.test(String(u))) return { ok: true, text: async () => '[00:00.00]first line\n[00:01.00]second line\n' };
       return { ok: false, json: async () => null, text: async () => '' }; },
@@ -345,4 +352,71 @@ test('a pagehide while yoki plays stores the current song and time', async () =>
   const pos = JSON.parse(raw);
   assert.equal(pos.id, L.ctx.thrydSound.state().song.id);
   assert.equal(pos.t, 17);
+});
+
+// ---------- people talking (Internet Archive / radio aporee pool; no local file)
+const talkPool = () => JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking.json'), 'utf8')).clips;
+const talkUrls = () => talkPool().map(c => c.url);
+
+test('dropdown lists a people talking option', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await tick();
+  const sound = sel(L);
+  assert.ok(sound, 'sound dropdown is present');
+  const opts = sound.children || [];
+  const talking = opts.find(o => o.value === 'talking');
+  assert.ok(talking, 'talking option exists');
+  assert.equal(talking.textContent, '🗣️ people talking');
+  assert.ok(opts.some(o => o.value === 'off') && opts.some(o => o.value === 'lofi'));
+});
+
+test('picking people talking plays a shuffled pool clip and shows title · creator · license', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const urls = talkUrls();
+  assert.ok(urls.includes(L.audioPlays[0]), 'plays a clip from the Internet Archive pool: ' + L.audioPlays[0]);
+  assert.ok(!/market_crowd\.mp3/.test(L.audioPlays[0] || ''), 'does not use a local Gombe loop');
+  const st = L.ctx.thrydSound.state();
+  assert.equal(st.mode, 'talking');
+  assert.equal(st.clips, talkPool().length);
+  assert.ok(st.clip && st.clip.id && st.clip.title);
+  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  const clip = talkPool().find(c => c.url === L.audioPlays[0]);
+  assert.ok(clip, 'played url is in the pool');
+  assert.equal(credit.textContent, [clip.title, clip.creator, clip.license].join(' · '));
+  assert.equal(credit.href, clip.details);
+  assert.equal(L.store.thryd_sound, 'talking');
+});
+
+test('saved market is treated as people talking', async () => {
+  const L = loadExtras({ store: { thryd_sound: 'market' } });
+  await tick(8);
+  assert.equal(L.ctx.thrydSound.state().mode, 'talking');
+  assert.ok(talkUrls().includes(L.audioPlays[0]), 'resumes a pool stream, not a local file');
+});
+
+test('when a people talking clip ended, a different pool clip starts', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const first = L.audioPlays[0];
+  assert.ok(talkUrls().includes(first));
+  const player = L.audios[0];
+  assert.equal(player.src, first);
+  player.ev.ended(); await tick(8);
+  assert.ok(L.audioPlays.length >= 2, 'a new clip starts after ended');
+  const next = L.audioPlays[L.audioPlays.length - 1];
+  assert.ok(talkUrls().includes(next), 'next clip is still from the pool');
+  assert.notEqual(next, first, 'ended starts a different recording');
+  assert.equal(L.audios[0].src, next, 'the player src swaps to the new clip');
+});
+
+test('switching from people talking to lofi plays the ABM stream', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  assert.ok(talkUrls().includes(L.audioPlays[0]));
+  await L.ctx.thrydSound.set('lofi'); await tick(8);
+  assert.equal(L.ctx.thrydSound.state().mode, 'lofi');
+  assert.equal(L.audioPlays[L.audioPlays.length - 1], STREAM);
+  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  assert.equal(credit.textContent, 'ABM Lofi · CC-licensed');
 });
