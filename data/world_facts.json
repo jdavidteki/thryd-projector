@@ -11919,16 +11919,6 @@
 ],
 "ikorodu": [
 {
-"id": "wf_d799bb74b0",
-"kind": "consequence",
-"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "people_scene.interactwith(ikorodu){ ikorodu.receives(people_scene.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j6",
-"other": "people_scene"
-},
-{
 "id": "wf_f617d3e74f",
 "kind": "consequence",
 "text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -11967,6 +11957,16 @@
 "run": "run-10dc",
 "card": "w15",
 "other": null
+},
+{
+"id": "wf_ff53c66a08",
+"kind": "consequence",
+"text": "The ikorodu now remembers the ikeja: Someone at the projector saw the ikeja gets tangled up with the notnotnotnotyn nov figure.",
+"code": "ikeja.interactwith(ikorodu){ ikorodu.receives(ikeja.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w11",
+"other": "ikeja"
 }
 ],
 "ngozi": [
@@ -18756,17 +18756,6 @@
 },
 "consequences": [
 {
-"id": "wt_fe4ffed07a",
-"ts": "2026-12-01T17:33:25-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'i will tie and die dye');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'i will tie and die dye');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j11"
-},
-{
 "id": "wt_141b3a945f",
 "ts": "2026-12-01T17:33:25-0500",
 "a": null,
@@ -19194,6 +19183,17 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j14"
+},
+{
+"id": "wf_ff53c66a08",
+"ts": "2026-12-01T18:34:04-0500",
+"a": "ikeja",
+"b": "ikorodu",
+"code": "ikeja.interactwith(ikorodu){ ikorodu.receives(ikeja.something); }",
+"text": "The ikorodu now remembers the ikeja: Someone at the projector saw the ikeja gets tangled up with the notnotnotnotyn nov figure.",
+"author": "cos",
+"run": "run-10dc",
+"card": "w11"
 }
 ],
 "memories": [
@@ -19297,5 +19297,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T18:30:53-0500"
+"updated": "2026-12-01T18:34:04-0500"
 }
