@@ -2101,16 +2101,6 @@
 ],
 "tie": [
 {
-"id": "wf_9ec0a9eb24",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
-"code": "dez.interactwith(tie){ tie.receives(dez.envelope); tie.remembers(bisola, 'brown envelope'); tie.tucks(dez, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "dez"
-},
-{
 "id": "wf_3ffdb37cd3",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
@@ -2149,6 +2139,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "hon_ibinabo_kemefa"
+},
+{
+"id": "wf_ef3994c27e",
+"kind": "consequence",
+"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
+"code": "marker.interactwith(tie){ tie.receives(marker.sign); tie.remembers(kunle, 'nice day sign'); tie.tucks(marker, 'marker note into the brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j3",
+"other": "marker"
 }
 ],
 "laptop": [
@@ -3679,16 +3679,6 @@
 ],
 "dapo": [
 {
-"id": "wt_3f86ebf08d",
-"kind": "func_call",
-"text": "The dapo hears it (because person.rest(what=open:Thing) from j14).",
-"code": "dapo.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-9780ba",
-"card": "w14",
-"other": null
-},
-{
 "id": "wf_83f6456d0a",
 "kind": "consequence",
 "text": "The dapo leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
@@ -3727,6 +3717,16 @@
 "run": "run-788e05",
 "card": "w4",
 "other": null
+},
+{
+"id": "wf_5e3448ac58",
+"kind": "consequence",
+"text": "The dapo now remembers the gad: The customer typed [[gad]] on run-606ed7 j4.",
+"code": "gad.interactwith(dapo){ dapo.receives(gad.something); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j4",
+"other": "gad"
 }
 ],
 "might_rich_but": [
@@ -13729,6 +13729,16 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "fip"
+},
+{
+"id": "wf_1cba3824a8",
+"kind": "consequence",
+"text": "The gad leaves with a Marker note with Kunle's name and 'nice day sign' on it.",
+"code": "light.interactwith(gad){ gad.receives(light.sign); gad.remembers(kunle, 'nice day sign'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j3",
+"other": "light"
 }
 ],
 "biyuiu": [
@@ -17689,16 +17699,6 @@
 ],
 "ejiro": [
 {
-"id": "wf_f58fd5cd1a",
-"kind": "consequence",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the juju code at the ejiro, and Ejiro reads the name twice.",
-"code": "trvotn.interactwith(ejiro){ ejiro.receives(trvotn.leads); ejiro.remembers(kunle, 'jump leads'); ejiro.tucks(trvotn, 'club terrace admiralty bill into the juju code'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "trvotn"
-},
-{
 "id": "wf_c0e0c85988",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the jump leads at the ejiro, and Kunle reads the name twice.",
@@ -17737,6 +17737,16 @@
 "run": "run-788e05",
 "card": "w4",
 "other": null
+},
+{
+"id": "wf_a89ee8e60f",
+"kind": "consequence",
+"text": "The ejiro leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(ejiro){ ejiro.receives(sports_ball.envelope); ejiro.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "trvotn": [
@@ -18079,50 +18089,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_3201a084b2",
-"ts": "2026-12-01T01:04:19-0500",
-"a": null,
-"b": "elites",
-"code": "elites.receives(seniorgehs.stop); elites.set('stop', 'bad but i can\\'t stop staring');",
-"text": "ripple: elites.receives(seniorgehs.stop); elites.set('stop', 'bad but i can\\'t stop staring');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j14"
-},
-{
-"id": "wt_3899b32c7e",
-"ts": "2026-12-01T01:04:19-0500",
-"a": null,
-"b": "save",
-"code": "save.receives(seniorboys.life); save.set('life', 'eez a bad habit! seniorboys');",
-"text": "ripple: save.receives(seniorboys.life); save.set('life', 'eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j14"
-},
-{
-"id": "wt_810022310a",
-"ts": "2026-12-01T01:04:19-0500",
-"a": null,
-"b": "elites",
-"code": "elites.receives(save.life); elites.set('life', 'eez a bad habit! seniorboys');",
-"text": "ripple: elites.receives(save.life); elites.set('life', 'eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j14"
-},
-{
-"id": "wt_cf935cf273",
-"ts": "2026-12-01T01:04:19-0500",
-"a": null,
-"b": "isl",
-"code": "isl.receives(world.executable); isl.set('executable', 'originality top tier');",
-"text": "ripple: isl.receives(world.executable); isl.set('executable', 'originality top tier');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j14"
-},
 {
 "id": "wt_da8a07d875",
 "ts": "2026-12-01T01:04:19-0500",
@@ -18518,6 +18484,50 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_1cba3824a8",
+"ts": "2026-12-01T01:58:19-0500",
+"a": "light",
+"b": "gad",
+"code": "light.interactwith(gad){ gad.receives(light.sign); gad.remembers(kunle, 'nice day sign'); }",
+"text": "The gad leaves with a Marker note with Kunle's name and 'nice day sign' on it.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j3"
+},
+{
+"id": "wf_ef3994c27e",
+"ts": "2026-12-01T02:00:03-0500",
+"a": "marker",
+"b": "tie",
+"code": "marker.interactwith(tie){ tie.receives(marker.sign); tie.remembers(kunle, 'nice day sign'); tie.tucks(marker, 'marker note into the brown envelope'); }",
+"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j3"
+},
+{
+"id": "wf_5e3448ac58",
+"ts": "2026-12-01T02:02:39-0500",
+"a": "gad",
+"b": "dapo",
+"code": "gad.interactwith(dapo){ dapo.receives(gad.something); }",
+"text": "The dapo now remembers the gad: The customer typed [[gad]] on run-606ed7 j4.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j4"
+},
+{
+"id": "wf_a89ee8e60f",
+"ts": "2026-12-01T02:04:23-0500",
+"a": "sports_ball",
+"b": "ejiro",
+"code": "sports_ball.interactwith(ejiro){ ejiro.receives(sports_ball.envelope); ejiro.remembers(bisola, 'brown envelope'); }",
+"text": "The ejiro leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -18621,5 +18631,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T01:55:42-0500"
+"updated": "2026-12-01T02:04:23-0500"
 }
