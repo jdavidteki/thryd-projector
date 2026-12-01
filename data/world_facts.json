@@ -6061,6 +6061,16 @@
 "run": "run-5a58c4",
 "card": "j2",
 "other": "mbtij"
+},
+{
+"id": "wf_864c668df5",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the thoughts marisol, and Bisola reads the name twice.",
+"code": "prior_reality.interactwith(thoughts_marisol){ thoughts_marisol.receives(prior_reality.envelope); … }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "prior_reality"
 }
 ],
 "scam_likey": [
@@ -11909,16 +11919,6 @@
 ],
 "uwsaas": [
 {
-"id": "wt_5404156db4",
-"kind": "func_call",
-"text": "The customer typed [[uwsaas]] on run-cf203b j10.",
-"code": "[[uwsaas]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j10",
-"other": null
-},
-{
 "id": "wf_b756bba795",
 "kind": "consequence",
 "text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
@@ -11957,6 +11957,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "club_terrace_admiralty"
+},
+{
+"id": "wf_e6305aae97",
+"kind": "consequence",
+"text": "The uwsaas leaves with a Marker note with Kunle's name and 'nice day sign' on it.",
+"code": "light.interactwith(uwsaas){ uwsaas.receives(light.sign); uwsaas.remembers(kunle, 'nice day sign'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j3",
+"other": "light"
 }
 ],
 "contol": [
@@ -17669,16 +17679,6 @@
 ],
 "ejiro": [
 {
-"id": "wf_160c74daed",
-"kind": "consequence",
-"text": "The ejiro leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"code": "club_terrace_admiralty.interactwith(ejiro){ ejiro.receives(club_terrace_admiralty.leads); ejiro.remembers(kunle, 'jump leads'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "club_terrace_admiralty"
-},
-{
 "id": "wf_ee45d61918",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the jump leads at the ejiro, and Kunle reads the name twice.",
@@ -17717,6 +17717,16 @@
 "run": "run-9780ba",
 "card": "w14",
 "other": null
+},
+{
+"id": "wf_d0f331f32f",
+"kind": "consequence",
+"text": "The ejiro now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
+"code": "laptop.interactwith(ejiro){ ejiro.receives(laptop.something); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w6",
+"other": "laptop"
 }
 ],
 "trvotn": [
@@ -18049,39 +18059,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_1f786def13",
-"ts": "2026-11-30T22:10:23-0500",
-"a": "foc_me",
-"b": "uwsaas",
-"code": "foc_me.interactwith(uwsaas){ uwsaas.receives(foc_me.leads); uwsaas.remembers(kunle, 'jump leads'); }",
-"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_097d4b9826",
-"ts": "2026-11-30T22:12:06-0500",
-"a": "fip",
-"b": "dapo",
-"code": "fip.interactwith(dapo){ dapo.receives(fip.envelope); dapo.remembers(bisola, 'brown envelope'); }",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6"
-},
-{
-"id": "wf_97da8eec86",
-"ts": "2026-11-30T22:13:50-0500",
-"a": "fip",
-"b": "gad",
-"code": "fip.interactwith(gad){ gad.receives(fip.envelope); gad.remembers(bisola, 'brown envelope'); }",
-"text": "The gad leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6"
-},
 {
 "id": "wf_4841a6586c",
 "ts": "2026-11-30T22:18:07-0500",
@@ -18488,6 +18465,39 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_864c668df5",
+"ts": "2026-12-01T01:34:12-0500",
+"a": "prior_reality",
+"b": "thoughts_marisol",
+"code": "prior_reality.interactwith(thoughts_marisol){ thoughts_marisol.receives(prior_reality.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the thoughts marisol, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wf_e6305aae97",
+"ts": "2026-12-01T01:36:49-0500",
+"a": "light",
+"b": "uwsaas",
+"code": "light.interactwith(uwsaas){ uwsaas.receives(light.sign); uwsaas.remembers(kunle, 'nice day sign'); }",
+"text": "The uwsaas leaves with a Marker note with Kunle's name and 'nice day sign' on it.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j3"
+},
+{
+"id": "wf_d0f331f32f",
+"ts": "2026-12-01T01:39:23-0500",
+"a": "laptop",
+"b": "ejiro",
+"code": "laptop.interactwith(ejiro){ ejiro.receives(laptop.something); }",
+"text": "The ejiro now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w6"
 }
 ],
 "memories": [
@@ -18591,5 +18601,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T01:30:48-0500"
+"updated": "2026-12-01T01:39:23-0500"
 }
