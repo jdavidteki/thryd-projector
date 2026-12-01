@@ -34453,10 +34453,12 @@
    "object": "seniorgehs",
    "method": "give",
    "args": [
-    "god"
+    "god",
+    "stop"
    ],
    "runs": [
-    "run-788e05"
+    "run-788e05",
+    "run-9780ba"
    ],
    "defined": {
     "run": "run-788e05",
@@ -34466,8 +34468,34 @@
     "emoji": "🌾",
     "at": "2026-11-28T14:14:58-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorgehs.give(stop)",
+     "emoji": "🦋",
+     "arg": "stop",
+     "run": "run-9780ba",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "#seniorgehs -- eez like eez bad but i can't stop staring",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"#thryd — the line is open\", \"#seniorgehs -- eez like eez bad but i can't stop staring\", \"But life doesn’t end when you die, eez a bad habit!#seniorboys\" and \"You: All good, executable now, originality top tier.\".",
+     "consequence_job": "j15",
+     "resolved": "seniorgehs.give(what=open:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "open",
+       "from_run": "run-9780ba",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.give(god)",
      "emoji": "🌾",
@@ -34513,40 +34541,40 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "seniorboys.give",
-     "title": "seniorboys.give(ami)",
-     "run": "run-788e05",
-     "job": "j16",
-     "at": "2026-11-28T13:22:52-05:00",
+     "id": "world.give",
+     "title": "world.give(isl)",
+     "run": "run-9780ba",
+     "job": "j13",
+     "at": "2026-11-30T21:23:36-05:00",
      "why": "same method"
     },
     {
-     "id": "lola.give",
-     "title": "lola.give(pride)",
-     "run": "run-788e05",
+     "id": "impact.give",
+     "title": "impact.give(god)",
+     "run": "run-9780ba",
+     "job": "j12",
+     "at": "2026-11-30T21:23:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.give",
+     "title": "god.give(life)",
+     "run": "run-2716",
+     "job": "j17",
+     "at": "2026-11-30T18:09:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.give",
+     "title": "god.give(apun)",
+     "run": "run-2716",
      "job": "j15",
-     "at": "2026-11-28T12:31:46-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "life.give",
-     "title": "life.give(joy)",
-     "run": "run-788e05",
-     "job": "j14",
-     "at": "2026-11-28T12:29:03-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "teo.give",
-     "title": "teo.give(precisions)",
-     "run": "run-5a58c4",
-     "job": "j43",
-     "at": "2026-11-24T01:36:54-05:00",
+     "at": "2026-11-30T17:09:02-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-788e05"
+   "faded": false,
+   "last_run": "run-9780ba"
   },
   "shaqs.break": {
    "object": "shaqs",
@@ -44355,7 +44383,8 @@
    "object": "thryd",
    "method": "hide",
    "args": [
-    "elites"
+    "elites",
+    "open"
    ],
    "runs": [
     "run-9780ba"
@@ -44368,8 +44397,34 @@
     "emoji": "🧱",
     "at": "2026-11-30T21:23:35-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "thryd.hide(open)",
+     "emoji": "🎲",
+     "arg": "open",
+     "run": "run-9780ba",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "#thryd — the line is open",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"#thryd - call it end of discussion\".",
+     "consequence_job": "j15",
+     "resolved": "thryd.hide(what=open:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "open",
+       "from_run": "run-9780ba",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.hide(elites)",
      "emoji": "🧱",
@@ -44414,6 +44469,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "lamp.hide",
+     "title": "lamp.hide(thryd)",
+     "run": "run-9780ba",
+     "job": "j13",
+     "at": "2026-11-30T21:23:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.hide",
+     "title": "thryd.hide(elites)",
+     "run": "run-9780ba",
+     "job": "j12",
+     "at": "2026-11-30T21:23:35-05:00",
+     "why": "same method"
+    },
+    {
      "id": "home.hide",
      "title": "home.hide(baba)",
      "run": "run-606ed7",
@@ -44427,22 +44498,6 @@
      "run": "run-606ed7",
      "job": "j5",
      "at": "2026-11-29T02:58:23-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "child.hide",
-     "title": "child.hide(check)",
-     "run": "run-606ed7",
-     "job": "j4",
-     "at": "2026-11-29T02:45:56-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "football.hide",
-     "title": "football.hide(bits)",
-     "run": "run-606ed7",
-     "job": "j3",
-     "at": "2026-11-29T02:24:34-05:00",
      "why": "same method"
     }
    ],
@@ -44827,6 +44882,141 @@
      "why": "same method"
     }
    ],
+   "faded": false,
+   "last_run": "run-9780ba"
+  },
+  "seniorboys.die": {
+   "object": "seniorboys",
+   "method": "die",
+   "args": [
+    "life"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j14",
+    "card": "w14",
+    "title": "seniorboys.die(life)",
+    "emoji": "🧭",
+    "at": "2026-12-01T01:04:18-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.die(life)",
+     "emoji": "🧭",
+     "arg": "life",
+     "run": "run-9780ba",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "The lines that landed: \"#thryd — the line is open\", \"#seniorgehs -- eez like eez bad but i can't stop staring\", \"But life doesn’t end when you die, eez a bad habit!#seniorboys\" and \"You: All good, executable now, originality top tier.\".",
+     "consequence_job": "j15",
+     "resolved": "seniorboys.die(what=life:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "life",
+       "from_run": "run-9780ba",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "life",
+      "first_run": "run-888ea9",
+      "first_job": "j7"
+     }
+    ],
+    "text": "die(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "elites.die",
+     "title": "elites.die(heaven)",
+     "run": "run-9780ba",
+     "job": "j12",
+     "at": "2026-11-30T21:23:35-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-9780ba"
+  },
+  "world.remembers": {
+   "object": "world",
+   "method": "remembers",
+   "args": [
+    "executable"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j14",
+    "card": "w14",
+    "title": "world.remembers(executable)",
+    "emoji": "🪷",
+    "at": "2026-12-01T01:04:18-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "world.remembers(executable)",
+     "emoji": "🪷",
+     "arg": "executable",
+     "run": "run-9780ba",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "You: All good, executable now, originality top tier.",
+       "year": "2026",
+       "id": "2027077610384118083"
+      }
+     ],
+     "consequence": "The lines that landed: \"#thryd — the line is open\", \"#seniorgehs -- eez like eez bad but i can't stop staring\", \"But life doesn’t end when you die, eez a bad habit!#seniorboys\" and \"You: All good, executable now, originality top tier.\".",
+     "consequence_job": "j15",
+     "resolved": "world.remembers(what=executable:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "executable",
+       "from_run": "run-9780ba",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "executable",
+      "first_run": "run-9780ba",
+      "first_job": "j14"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [],
    "faded": false,
    "last_run": "run-9780ba"
   },
@@ -50971,7 +51161,8 @@
    "seniorboys.break",
    "seniorboys.interactwith",
    "seniorboys.set",
-   "seniorboys.receives"
+   "seniorboys.receives",
+   "seniorboys.die"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -51500,7 +51691,8 @@
   ],
   "world": [
    "world.interactwith",
-   "world.give"
+   "world.give",
+   "world.remembers"
   ],
   "world_has_finished_figure": [
    "person.rest"
@@ -52315,6 +52507,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -52326,7 +52520,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53679,6 +53874,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53690,7 +53887,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53798,6 +53996,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53809,7 +54009,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53818,6 +54019,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53829,7 +54032,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53838,6 +54042,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53849,7 +54055,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53858,6 +54065,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53869,7 +54078,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53878,6 +54088,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53889,7 +54101,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53898,6 +54111,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53909,7 +54124,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -53918,6 +54134,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -53929,7 +54147,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -54433,6 +54652,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -54444,7 +54665,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -54651,6 +54873,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -54662,7 +54886,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -54770,6 +54995,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -54781,7 +55008,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -54790,6 +55018,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -54801,7 +55031,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55107,6 +55338,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55118,7 +55351,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55127,6 +55361,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55138,7 +55374,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55345,6 +55582,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55356,7 +55595,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55464,6 +55704,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55475,7 +55717,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55484,6 +55727,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55495,7 +55740,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55603,6 +55849,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55614,7 +55862,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55722,6 +55971,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55733,7 +55984,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -55754,6 +56006,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -55765,7 +56019,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -56769,6 +57024,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -56780,7 +57037,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -56789,6 +57047,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -56800,7 +57060,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -56819,6 +57080,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -56830,7 +57093,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57777,6 +58041,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57788,7 +58054,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57797,6 +58064,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57808,7 +58077,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57817,6 +58087,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57828,7 +58100,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57837,6 +58110,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57848,7 +58123,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57857,6 +58133,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57868,7 +58146,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57877,6 +58156,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57888,7 +58169,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57897,6 +58179,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57908,7 +58192,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57917,6 +58202,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57928,7 +58215,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -57937,6 +58225,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -57948,7 +58238,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -58990,6 +59281,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59001,7 +59294,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    },
    {
@@ -59030,6 +59324,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59041,7 +59337,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -59169,6 +59466,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59180,7 +59479,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -59665,6 +59965,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59676,7 +59978,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -59713,6 +60016,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59724,7 +60029,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    },
    {
@@ -59741,6 +60047,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59752,7 +60060,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -59958,6 +60267,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -59969,7 +60280,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -60136,6 +60448,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -60147,7 +60461,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -60184,6 +60499,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -60195,7 +60512,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -61116,6 +61434,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -61127,7 +61447,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -61269,6 +61590,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -61280,7 +61603,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -61418,6 +61742,14 @@
    }
   ],
   "golden_ticket_figure": [
+   {
+    "scope": "safe",
+    "from": "1c18cb7cfe4a",
+    "title": "704. the golden ticket",
+    "funcs": [
+     "thryd.hide"
+    ]
+   },
    {
     "scope": "safe",
     "from": "4e0767672981",
@@ -61981,6 +62313,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -61992,7 +62326,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -62298,6 +62633,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -62309,7 +62646,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    },
    {
@@ -62524,6 +62862,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -62535,7 +62875,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -63882,6 +64223,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -63893,7 +64236,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -64306,6 +64650,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -64317,7 +64663,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -64760,6 +65107,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -64771,7 +65120,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -65294,6 +65644,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -65305,7 +65657,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -65314,6 +65667,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -65325,7 +65680,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -69011,6 +69367,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -69022,7 +69380,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -69031,6 +69390,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -69042,7 +69403,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -69194,6 +69556,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -69205,7 +69569,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -70234,6 +70599,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -70245,7 +70612,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    },
    {
@@ -70312,6 +70680,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -70323,7 +70693,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    },
    {
@@ -70554,6 +70925,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -70565,7 +70938,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    },
    {
@@ -70844,6 +71218,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -70855,7 +71231,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -70864,6 +71241,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -70875,7 +71254,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -73131,6 +73511,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -73142,7 +73524,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -75959,6 +76342,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -75970,7 +76355,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -76304,6 +76690,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -76315,7 +76703,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -76411,6 +76800,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -76422,7 +76813,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -76799,6 +77191,7 @@
     "from": "db02d908b461",
     "title": "823. your wife will understand",
     "funcs": [
+     "seniorgehs.give",
      "eez.like",
      "yuwa.best",
      "boze.watch",
@@ -76964,6 +77357,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -76975,7 +77370,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -76995,6 +77391,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -77006,7 +77404,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -77377,6 +77776,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -77388,7 +77789,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -77687,6 +78089,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -77698,7 +78102,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -77707,6 +78112,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "world.remembers",
+     "seniorboys.die",
      "world.give",
      "thryd.call",
      "lamp.hide",
@@ -77718,7 +78125,8 @@
      "thryd.open",
      "men.accept",
      "mama.ask",
-     "life.dance"
+     "life.dance",
+     "seniorgehs.give"
     ]
    }
   ]
@@ -78155,6 +78563,7 @@
   "run-9780ba": {
    "safe": "4d2434e1b7a7",
    "funcs": [
+    "seniorgehs.give",
     "life.dance",
     "mama.ask",
     "men.accept",
@@ -78166,7 +78575,9 @@
     "jwvbs.break",
     "lamp.hide",
     "thryd.call",
-    "world.give"
+    "world.give",
+    "seniorboys.die",
+    "world.remembers"
    ]
   },
   "run-9e59ca": {
@@ -78986,6 +79397,13 @@
    ],
    "runs": []
   },
+  "1c18cb7cfe4a": {
+   "title": "704. the golden ticket",
+   "funcs": [
+    "thryd.hide"
+   ],
+   "runs": []
+  },
   "1c61078f1d2f": {
    "title": "921. content and purpose",
    "funcs": [
@@ -79584,6 +80002,7 @@
   "4d2434e1b7a7": {
    "title": "1104. to: gwagwalada",
    "funcs": [
+    "seniorgehs.give",
     "life.dance",
     "mama.ask",
     "men.accept",
@@ -79595,7 +80014,9 @@
     "jwvbs.break",
     "lamp.hide",
     "thryd.call",
-    "world.give"
+    "world.give",
+    "seniorboys.die",
+    "world.remembers"
    ],
    "runs": [
     "run-9780ba"
@@ -81401,7 +81822,8 @@
     "calla.stare",
     "boze.watch",
     "yuwa.best",
-    "eez.like"
+    "eez.like",
+    "seniorgehs.give"
    ],
    "runs": []
   },
@@ -82145,7 +82567,11 @@
    "d4cfac9fb526"
   ],
   "1*eh9Cdh5jbOmh_ESv0nIwyQ.gif": [
+   "1c18cb7cfe4a",
    "4e0767672981"
+  ],
+  "1*Ws-qoiIKMOXtMyTlBDMPYg.jpeg": [
+   "1c18cb7cfe4a"
   ],
   "1*qJUuYpZI_yQTd-nzb8SYRA.gif": [
    "ea4f0d9823e8"
@@ -84195,6 +84621,7 @@
   "1*eh9Cdh5jbOmh_ESv0nIwyQ.gif": {
    "runs": [],
    "safes": [
+    "1c18cb7cfe4a",
     "4e0767672981"
    ]
   },
@@ -85390,7 +85817,8 @@
    "seniorboys.break",
    "seniorboys.interactwith",
    "seniorboys.set",
-   "seniorboys.receives"
+   "seniorboys.receives",
+   "seniorboys.die"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -85710,7 +86138,8 @@
   ],
   "world": [
    "world.interactwith",
-   "world.give"
+   "world.give",
+   "world.remembers"
   ],
   "worry": [
    "worry.have"
@@ -86284,6 +86713,8 @@
    "mama",
    "men",
    "mrsmorenikedaramolafictional",
+   "seniorboys",
+   "seniorgehs",
    "thryd",
    "world"
   ],
@@ -86718,5 +87149,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-11-30T21:25:24-05:00"
+ "updated": "2026-12-01T01:05:50-05:00"
 }

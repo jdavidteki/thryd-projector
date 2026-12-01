@@ -1431,16 +1431,6 @@
 ],
 "isl": [
 {
-"id": "wt_9cdc53436e",
-"kind": "func_call",
-"text": "The customer typed [[isl]] on run-cf203b j63.",
-"code": "[[isl]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j63",
-"other": null
-},
-{
 "id": "wt_925273c200",
 "kind": "func_call",
 "text": "The customer typed [[isl]] on run-cf203b j70.",
@@ -1468,6 +1458,16 @@
 "author": "customer",
 "run": "run-606ed7",
 "card": "j1",
+"other": null
+},
+{
+"id": "wt_cf935cf273",
+"kind": "consequence",
+"text": "ripple: isl.receives(world.executable); isl.set('executable', 'originality top tier');",
+"code": "isl.receives(world.executable); isl.set('executable', 'originality top tier');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
 "other": null
 },
 {
@@ -1983,16 +1983,6 @@
 ],
 "bird": [
 {
-"id": "wf_5626049f3f",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the envelope corner at the bird, and Bisola reads the name twice.",
-"code": "marker_b.interactwith(bird){ bird.receives(marker_b.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_b"
-},
-{
 "id": "wt_87e5ffbc2b",
 "kind": "func_call",
 "text": "The bird hears it (because person.rest(what=football:Thing) from j14).",
@@ -2011,6 +2001,16 @@
 "run": "run-9780ba",
 "card": "w11",
 "other": null
+},
+{
+"id": "wf_7e2bb17636",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(bird){ bird.receives(notnotnotnotyn_nov.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -3283,16 +3283,6 @@
 ],
 "wser": [
 {
-"id": "wf_64e840c486",
-"kind": "consequence",
-"text": "The wser leaves with a Bird note with Taiwo's name and 'lamp soot' on it.",
-"code": "plot.interactwith(wser){ wser.receives(plot.soot); wser.remembers(taiwo, 'lamp soot'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j7",
-"other": "plot"
-},
-{
 "id": "wf_fd9a4b64cb",
 "kind": "consequence",
 "text": "The wser leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3331,6 +3321,16 @@
 "run": "run-cf203b",
 "card": "j30",
 "other": null
+},
+{
+"id": "wf_3c98a6dc7a",
+"kind": "consequence",
+"text": "The wser leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "prior_reality.interactwith(wser){ wser.receives(prior_reality.envelope); wser.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "prior_reality"
 }
 ],
 "blessings_subject": [
@@ -7369,16 +7369,6 @@
 ],
 "lagos": [
 {
-"id": "wt_1cfc90083a",
-"kind": "func_call",
-"text": "Someone at the projector saw the lagos meet the notnotnotnotyn nov figure.",
-"code": "lagos.meets(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_b1c50e8575",
 "kind": "func_call",
 "text": "Someone at the projector saw the lagos arrive at the cooler.",
@@ -7417,6 +7407,16 @@
 "run": "run-788e05",
 "card": "j21",
 "other": "quilox"
+},
+{
+"id": "wt_6a39790b7c",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos get tangled up with the risk figure.",
+"code": "lagos.interactwith(risk_figure);",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w14",
+"other": null
 }
 ],
 "oke_ayo_bus": [
@@ -8151,16 +8151,6 @@
 ],
 "thryd": [
 {
-"id": "wt_2ddc2e78ce",
-"kind": "state",
-"text": "Thryd open engine: open the engine to see kilon",
-"code": "thryd.open(engine);",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_35290fdace",
 "kind": "state",
 "text": "Thryd hide elites: i see this line eez",
@@ -8188,6 +8178,16 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_0237513b28",
+"kind": "state",
+"text": "Thryd hide open: thryd line open",
+"code": "thryd.hide(open);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
 "other": null
 },
 {
@@ -8667,16 +8667,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_5881a86c85",
-"kind": "state",
-"text": "Seniorgehs win love: love it big and mighty! 🤣🤣🤣",
-"code": "seniorgehs.win(love);",
-"author": "cos",
-"run": "run-788e05",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_8baf2d5e7b",
 "kind": "state",
 "text": "Seniorgehs win longing: know. seniorgehs",
@@ -8714,6 +8704,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_bf02e7fa04",
+"kind": "state",
+"text": "Seniorgehs give stop: bad but i can't stop staring",
+"code": "seniorgehs.give(stop);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
 "other": null
 }
 ],
@@ -16137,16 +16137,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_c965e4b23f",
-"kind": "state",
-"text": "Seniorboys sets hip: hip hop seniorboys",
-"code": "seniorboys.set('hip', 'hip hop seniorboys');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_adf3ad434d",
 "kind": "state",
 "text": "Seniorboys receives match.care.",
@@ -16184,6 +16174,16 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j23",
+"other": null
+},
+{
+"id": "wt_41820af12d",
+"kind": "state",
+"text": "Seniorboys die life: eez a bad habit! seniorboys",
+"code": "seniorboys.die(life);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
 "other": null
 }
 ],
@@ -17257,6 +17257,16 @@
 "run": "run-9780ba",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_2335325ae0",
+"kind": "state",
+"text": "World remembers executable: originality top tier",
+"code": "world.set('executable', 'originality top tier');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
+"other": null
 }
 ],
 "does_mean": [
@@ -17667,6 +17677,46 @@
 "run": "run-9780ba",
 "card": "j12",
 "other": null
+},
+{
+"id": "wt_bfab4efc6b",
+"kind": "consequence",
+"text": "ripple: elites.receives(thryd.open); elites.set('open', 'thryd line open');",
+"code": "elites.receives(thryd.open); elites.set('open', 'thryd line open');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_3201a084b2",
+"kind": "consequence",
+"text": "ripple: elites.receives(seniorgehs.stop); elites.set('stop', 'bad but i can\\'t stop staring');",
+"code": "elites.receives(seniorgehs.stop); elites.set('stop', 'bad but i can\\'t stop staring');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_810022310a",
+"kind": "consequence",
+"text": "ripple: elites.receives(save.life); elites.set('life', 'eez a bad habit! seniorboys');",
+"code": "elites.receives(save.life); elites.set('life', 'eez a bad habit! seniorboys');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_da8a07d875",
+"kind": "consequence",
+"text": "ripple: elites.receives(isl.executable); elites.set('executable', 'originality top tier');",
+"code": "elites.receives(isl.executable); elites.set('executable', 'originality top tier');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
+"other": null
 }
 ],
 "lamp": [
@@ -17740,97 +17790,21 @@
 "card": "j5",
 "other": "club_terrace_admiralty"
 }
+],
+"save": [
+{
+"id": "wt_3899b32c7e",
+"kind": "consequence",
+"text": "ripple: save.receives(seniorboys.life); save.set('life', 'eez a bad habit! seniorboys');",
+"code": "save.receives(seniorboys.life); save.set('life', 'eez a bad habit! seniorboys');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_97073bb970",
-"ts": "2026-11-30T18:49:39-0500",
-"a": "notnotnotnotyn_jan",
-"b": "apapa_container_yard",
-"code": "notnotnotnotyn_jan.interactwith(apapa_container_yard){ apapa_container_yard.receives(notnotnotnotyn_jan.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the apapa container yard, and Taiwo reads the name twice.",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j6"
-},
-{
-"id": "wf_c3785b711d",
-"ts": "2026-11-30T18:53:07-0500",
-"a": "club_terrace_admiralty",
-"b": "foc_me",
-"code": "club_terrace_admiralty.interactwith(foc_me){ foc_me.receives(club_terrace_admiralty.leads); foc_me.remembers(kunle, 'jump leads'); }",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up beside the something at the foc me.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_58b2b82bc3",
-"ts": "2026-11-30T18:54:01-0500",
-"a": "foc_me",
-"b": "faith",
-"code": "foc_me.interactwith(faith){ faith.receives(foc_me.leads); faith.remembers(kunle, 'jump leads'); }",
-"text": "The faith leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_58937f3b25",
-"ts": "2026-11-30T18:54:54-0500",
-"a": "club_terrace_admiralty",
-"b": "gad",
-"code": "club_terrace_admiralty.interactwith(gad){ gad.receives(club_terrace_admiralty.leads); gad.remembers(kunle, 'jump leads'); }",
-"text": "The gad leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_a588729bc8",
-"ts": "2026-11-30T18:57:30-0500",
-"a": "mrs_morenike_daramola",
-"b": "club_terrace_admiralty",
-"code": "mrs_morenike_daramola.interactwith(club_terrace_admiralty){ club_terrace_admiralty.receives(mrs_morenike_daramola.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the jump leads at the club terrace admiralty, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6"
-},
-{
-"id": "wf_430b7c1fec",
-"ts": "2026-11-30T19:00:57-0500",
-"a": "miami",
-"b": "tbp",
-"code": "miami.interactwith(tbp){ tbp.receives(miami.phone); }",
-"text": "The tbp now remembers the miami: 11:45pm, Monday 2 November 2026: A phone on the counter starts the off-key chorus, then.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j29"
-},
-{
-"id": "wf_3a76dabcac",
-"ts": "2026-11-30T19:02:43-0500",
-"a": "ejiro",
-"b": "dyatsg",
-"code": "ejiro.interactwith(dyatsg){ dyatsg.receives(ejiro.leads); dyatsg.remembers(kunle, 'jump leads'); dyatsg.tucks(ejiro, 'club terrace admiralty bill into the jump leads'); }",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the jump leads at the dyatsg, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_315f475672",
-"ts": "2026-11-30T19:05:20-0500",
-"a": "ejiro",
-"b": "bed",
-"code": "ejiro.interactwith(bed){ bed.receives(ejiro.leads); bed.remembers(kunle, 'jump leads'); bed.tucks(ejiro, 'club terrace admiralty bill into the egbe note'); }",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
 {
 "id": "wf_275230c797",
 "ts": "2026-11-30T19:06:15-0500",
@@ -18182,6 +18156,94 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_3c98a6dc7a",
+"ts": "2026-11-30T22:22:30-0500",
+"a": "prior_reality",
+"b": "wser",
+"code": "prior_reality.interactwith(wser){ wser.receives(prior_reality.envelope); wser.remembers(bisola, 'brown envelope'); }",
+"text": "The wser leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wt_bfab4efc6b",
+"ts": "2026-12-01T01:04:19-0500",
+"a": null,
+"b": "elites",
+"code": "elites.receives(thryd.open); elites.set('open', 'thryd line open');",
+"text": "ripple: elites.receives(thryd.open); elites.set('open', 'thryd line open');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14"
+},
+{
+"id": "wt_3201a084b2",
+"ts": "2026-12-01T01:04:19-0500",
+"a": null,
+"b": "elites",
+"code": "elites.receives(seniorgehs.stop); elites.set('stop', 'bad but i can\\'t stop staring');",
+"text": "ripple: elites.receives(seniorgehs.stop); elites.set('stop', 'bad but i can\\'t stop staring');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14"
+},
+{
+"id": "wt_3899b32c7e",
+"ts": "2026-12-01T01:04:19-0500",
+"a": null,
+"b": "save",
+"code": "save.receives(seniorboys.life); save.set('life', 'eez a bad habit! seniorboys');",
+"text": "ripple: save.receives(seniorboys.life); save.set('life', 'eez a bad habit! seniorboys');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14"
+},
+{
+"id": "wt_810022310a",
+"ts": "2026-12-01T01:04:19-0500",
+"a": null,
+"b": "elites",
+"code": "elites.receives(save.life); elites.set('life', 'eez a bad habit! seniorboys');",
+"text": "ripple: elites.receives(save.life); elites.set('life', 'eez a bad habit! seniorboys');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14"
+},
+{
+"id": "wt_cf935cf273",
+"ts": "2026-12-01T01:04:19-0500",
+"a": null,
+"b": "isl",
+"code": "isl.receives(world.executable); isl.set('executable', 'originality top tier');",
+"text": "ripple: isl.receives(world.executable); isl.set('executable', 'originality top tier');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14"
+},
+{
+"id": "wt_da8a07d875",
+"ts": "2026-12-01T01:04:19-0500",
+"a": null,
+"b": "elites",
+"code": "elites.receives(isl.executable); elites.set('executable', 'originality top tier');",
+"text": "ripple: elites.receives(isl.executable); elites.set('executable', 'originality top tier');",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j14"
+},
+{
+"id": "wf_7e2bb17636",
+"ts": "2026-12-01T01:04:52-0500",
+"a": "notnotnotnotyn_nov",
+"b": "bird",
+"code": "notnotnotnotyn_nov.interactwith(bird){ bird.receives(notnotnotnotyn_nov.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -18285,5 +18347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T22:21:37-0500"
+"updated": "2026-12-01T01:04:52-0500"
 }
