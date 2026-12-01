@@ -1318,7 +1318,14 @@ function stripTweetUrls(s){
       .finally(() => clearTimeout(t));
   }
   function waitingOnNext(){
-    return !!(pendingSend || (card && card.open && wasSent(card.job)));
+    // Fast-poll origin raw every FAST_POLL_MS while a pick is unconfirmed or a bank is still filling,
+    // so confirmations and the topped-up 6-deep bank land in seconds (not after a Pages CDN lag).
+    if(pendingSend || (card && card.open && wasSent(card.job)) || (card && card.saving)) return true;
+    const j = meta;
+    if(j && j.run){
+      try{ if(qList(j).length) return true; }catch(e){}
+    }
+    return false;
   }
   let fastPollId = 0;
   function stopFastPoll(){
@@ -1405,6 +1412,7 @@ function stripTweetUrls(s){
       if(advanceView()){
         sending = false; pendingSend = null; status = {job: null, text: '', kind: ''};
         log({event: 'send_queued', job, id: r.ntfyId, event_id: eid, preview: isPreview});
+        startFastPoll();
         awaitReply(body, t0, r, RECEIPT_MS).then(m => m || awaitReply(body, t0, r, 0, [5000, 10000, 15000, 15000, 15000]))
           .then(m => quietReceipt(ps, m)).catch(() => {});
         return;
@@ -1508,15 +1516,15 @@ function stripTweetUrls(s){
   }
 
   // v663 queue (Jesuye 12:29 AM "discretion!", #thryd's idea): while the box sleeps the customer keeps picking on the
-  // banked cards the box published (open_card.json `banked`, at most 2 ahead). A pick that ntfy has accepted is kept
+  // banked cards the box published (open_card.json `banked`, up to 6 ahead). A pick that ntfy has accepted is kept
   // here in order; the box seats the queue strictly in order when it wakes. The preview is replaced by the live card
-  // the moment it arrives. After 2 queued picks ahead (or at the lock) the panel quietly says 'saving your picks'.
-  const QSTORE = 'thryd_queue_v663', SEQ_STORE = 'thryd_seq_v663', Q_AHEAD = 2, Q_TTL = 12 * 3600 * 1000;
+  // the moment it arrives. After the last published banked card (or at the lock) the panel quietly says 'saving your picks'.
+  const QSTORE = 'thryd_queue_v663', SEQ_STORE = 'thryd_seq_v663', Q_AHEAD = 6, Q_TTL = 12 * 3600 * 1000;
   const QDONE = {seated: 1, done: 1, needs_repick: 1, cancelled: 1, declined: 1, rejected: 1, too_late: 1};
   let bankCache = {};                 // 'run|jK' -> banked card (kept while the box is asleep)
   function nextSeq(){ let n = 0; try{ n = (+localStorage.getItem(SEQ_STORE) || 0) + 1; localStorage.setItem(SEQ_STORE, String(n)); }catch(e){ n = Date.now(); } return n; }
   function qAll(){ try{ const a = JSON.parse(localStorage.getItem(QSTORE) || '[]'); return Array.isArray(a) ? a.filter(e => e && e.event_id && Date.now() - (+e.sent_at || 0) < Q_TTL) : []; }catch(e){ return []; } }
-  function qSave(a){ try{ localStorage.setItem(QSTORE, JSON.stringify(a.slice(-8))); }catch(e){} }
+  function qSave(a){ try{ localStorage.setItem(QSTORE, JSON.stringify(a.slice(-16))); }catch(e){} }
   function qAdd(e){ const a = qAll().filter(x => x.event_id !== e.event_id && !(x.run === e.run && x.job === e.job)); a.push(Object.assign({sent_at: Date.now()}, e)); qSave(a); }
   function qDrop(eid){ qSave(qAll().filter(x => x.event_id !== eid)); }
   function liveN(j){ return j ? (j.open ? jn(j.job) : jn(j.seated_job)) : 0; }
