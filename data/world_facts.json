@@ -2955,16 +2955,6 @@
 ],
 "bed": [
 {
-"id": "wf_fc190c81b7",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
-"code": "icsh.interactwith(bed){ bed.receives(icsh.shirt); bed.remembers(bisola, 'green shirt'); bed.tucks(icsh, 'ikeja laundromat receipt into the egbe note'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j8",
-"other": "icsh"
-},
-{
 "id": "wf_753bf501d1",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
@@ -2993,6 +2983,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "marker_b"
+},
+{
+"id": "wf_315f475672",
+"kind": "consequence",
+"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
+"code": "ejiro.interactwith(bed){ bed.receives(ejiro.leads); bed.remembers(kunle, 'jump leads'); bed.tucks(ejiro, 'club terrace admiralty bill into the egbe note'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "ejiro"
 },
 {
 "id": "wt_740c0937a2",
@@ -3649,16 +3649,6 @@
 ],
 "dapo": [
 {
-"id": "wf_32c16e6198",
-"kind": "consequence",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
-"code": "yaba_bookshop.interactwith(dapo){ dapo.receives(yaba_bookshop.bead); dapo.remembers(bisola, 'blue glass bead'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j5",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_54e9b2476b",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the dapo, and Bisola reads the name twice.",
@@ -3697,6 +3687,16 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "tie"
+},
+{
+"id": "wf_dcf1712600",
+"kind": "consequence",
+"text": "The dapo leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "wwgbtaycbmba.interactwith(dapo){ dapo.receives(wwgbtaycbmba.code); dapo.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j2",
+"other": "wwgbtaycbmba"
 }
 ],
 "might_rich_but": [
@@ -7313,6 +7313,16 @@
 "run": "run-606ed7",
 "card": "j6",
 "other": "people_scene"
+},
+{
+"id": "wf_706ccb50d2",
+"kind": "consequence",
+"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(surulere){ surulere.receives(notnotnotnotyn_nov.envelope); surulere.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 }
 ],
 "against_all_odds": [
@@ -8111,43 +8121,43 @@
 ],
 "thryd": [
 {
-"id": "wt_87951c0a86",
+"id": "wt_2ddc2e78ce",
 "kind": "state",
-"text": "Thryd receives match.first.",
-"code": "thryd.receives(match.first);",
+"text": "Thryd open engine: open the engine to see kilon",
+"code": "thryd.open(engine);",
 "author": "cos",
-"run": "run-606ed7",
+"run": "run-9780ba",
+"card": "j11",
+"other": null
+},
+{
+"id": "wt_35290fdace",
+"kind": "state",
+"text": "Thryd hide elites: i see this line eez",
+"code": "thryd.hide(elites);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_036e69d9ec",
+"kind": "state",
+"text": "Thryd break ill: i’ll explain in juss a second",
+"code": "thryd.break(ill);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_44526b2a4e",
+"kind": "state",
+"text": "Thryd call discussion: - call it end of discussion",
+"code": "thryd.call(discussion);",
+"author": "cos",
+"run": "run-9780ba",
 "card": "j13",
-"other": null
-},
-{
-"id": "wt_02a63c76ba",
-"kind": "state",
-"text": "Thryd receives football.first.",
-"code": "thryd.receives(football.first);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_df4a47a8d8",
-"kind": "state",
-"text": "Thryd receives match.first.",
-"code": "thryd.receives(match.first);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j17",
-"other": null
-},
-{
-"id": "wt_1abd9cfaa3",
-"kind": "state",
-"text": "Thryd receives football.care.",
-"code": "thryd.receives(football.care);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j19",
 "other": null
 },
 {
@@ -10334,6 +10344,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_3ac4ef82df",
+"kind": "state",
+"text": "Life dance save: can't dance to save her life",
+"code": "life.dance(save);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j11",
 "other": null
 }
 ],
@@ -15737,6 +15757,16 @@
 "run": "run-0e8c",
 "card": "p5",
 "other": "pastor_obi"
+},
+{
+"id": "wt_319dcef335",
+"kind": "state",
+"text": "Mama ask blue: ask can see",
+"code": "mama.ask(blue);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j11",
+"other": null
 }
 ],
 "hawkers": [
@@ -17097,6 +17127,16 @@
 "run": "run-606ed7",
 "card": "j20",
 "other": null
+},
+{
+"id": "wt_9518860ef1",
+"kind": "state",
+"text": "World give isl: where nobody is allowed to laff",
+"code": "world.give(isl);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j13",
+"other": null
 }
 ],
 "does_mean": [
@@ -17373,6 +17413,16 @@
 "run": "run-9780ba",
 "card": "j12",
 "other": "faith"
+},
+{
+"id": "wf_275230c797",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the something at the death.",
+"code": "sheep.interactwith(death){ death.receives(sheep.number); death.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "woms": [
@@ -17422,53 +17472,69 @@
 "card": "j5",
 "other": "ejiro"
 }
+],
+"men": [
+{
+"id": "wt_efa37cd60e",
+"kind": "state",
+"text": "Men accept emotions: mentalhealth",
+"code": "men.accept(emotions);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j11",
+"other": null
+}
+],
+"impact": [
+{
+"id": "wt_03b89de7b5",
+"kind": "state",
+"text": "Impact give god: god don do bad thing",
+"code": "impact.give(god);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j12",
+"other": null
+}
+],
+"elites": [
+{
+"id": "wt_1ecd565e07",
+"kind": "state",
+"text": "Elites die heaven: heaven but nobody wan die! lol",
+"code": "elites.die(heaven);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j12",
+"other": null
+}
+],
+"lamp": [
+{
+"id": "wt_a561fbde9d",
+"kind": "state",
+"text": "Lamp hide thryd: go juss dey off by eesef",
+"code": "lamp.hide(thryd);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j13",
+"other": null
+}
+],
+"jwvbs": [
+{
+"id": "wt_1b1b36d216",
+"kind": "state",
+"text": "Jwvbs break pain: small pikin been dey do am",
+"code": "jwvbs.break(pain);",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j13",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_8f3cbf863e",
-"ts": "2026-11-30T16:49:52-0500",
-"a": null,
-"b": "clerk",
-"code": "a_clerk.receives(textyng.happens); a_clerk.set('clerk_asks_god_for_one_minute', 'these ideas clash?- conflict textyng seniorgehs, said look at him');",
-"text": "ripple: a_clerk.receives(textyng.happens); a_clerk.set('clerk_asks_god_for_one_minute', 'these ideas clash?- conflict textyng seniorgehs, said look at him');",
-"author": "cos",
-"run": "run-2716",
-"card": "j14"
-},
-{
-"id": "wt_e3f8d36826",
-"ts": "2026-11-30T16:49:52-0500",
-"a": null,
-"b": "omaylt",
-"code": "omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'kasala burst wild');",
-"text": "ripple: omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'kasala burst wild');",
-"author": "cos",
-"run": "run-2716",
-"card": "j14"
-},
-{
-"id": "wt_024808a2b5",
-"ts": "2026-11-30T16:49:52-0500",
-"a": null,
-"b": "god",
-"code": "god.receives(lai.life); god.set('light', 'longer, nigeria is the first and last');",
-"text": "ripple: god.receives(lai.life); god.set('light', 'longer, nigeria is the first and last');",
-"author": "cos",
-"run": "run-2716",
-"card": "j14"
-},
-{
-"id": "wt_f21c73f37a",
-"ts": "2026-11-30T17:09:03-0500",
-"a": null,
-"b": "clerk",
-"code": "a_clerk.receives(yorubbbygehinny.tin); a_clerk.set('clerk_asks_god_for_one_minute', 'tin in nigeria? yorubbbygehinny - hmmmm, i now done bad tin');",
-"text": "ripple: a_clerk.receives(yorubbbygehinny.tin); a_clerk.set('clerk_asks_god_for_one_minute', 'tin in nigeria? yorubbbygehinny - hmmmm, i now done bad tin');",
-"author": "cos",
-"run": "run-2716",
-"card": "j15"
-},
 {
 "id": "wt_a0ff802942",
 "ts": "2026-11-30T17:09:03-0500",
@@ -17864,6 +17930,50 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_315f475672",
+"ts": "2026-11-30T19:05:20-0500",
+"a": "ejiro",
+"b": "bed",
+"code": "ejiro.interactwith(bed){ bed.receives(ejiro.leads); bed.remembers(kunle, 'jump leads'); bed.tucks(ejiro, 'club terrace admiralty bill into the egbe note'); }",
+"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
+},
+{
+"id": "wf_275230c797",
+"ts": "2026-11-30T19:06:15-0500",
+"a": "sheep",
+"b": "death",
+"code": "sheep.interactwith(death){ death.receives(sheep.number); death.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the something at the death.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "w7"
+},
+{
+"id": "wf_dcf1712600",
+"ts": "2026-11-30T19:08:52-0500",
+"a": "wwgbtaycbmba",
+"b": "dapo",
+"code": "wwgbtaycbmba.interactwith(dapo){ dapo.receives(wwgbtaycbmba.code); dapo.remembers(ejiro, 'juju code'); }",
+"text": "The dapo leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j2"
+},
+{
+"id": "wf_706ccb50d2",
+"ts": "2026-11-30T21:23:37-0500",
+"a": "notnotnotnotyn_nov",
+"b": "surulere",
+"code": "notnotnotnotyn_nov.interactwith(surulere){ surulere.receives(notnotnotnotyn_nov.envelope); surulere.remembers(bisola, 'brown envelope'); }",
+"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -17967,5 +18077,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T19:02:43-0500"
+"updated": "2026-11-30T21:23:37-0500"
 }
