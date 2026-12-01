@@ -3679,16 +3679,6 @@
 ],
 "dapo": [
 {
-"id": "wf_444e056ef8",
-"kind": "consequence",
-"text": "The dapo leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"code": "foc_me.interactwith(dapo){ dapo.receives(foc_me.leads); dapo.remembers(kunle, 'jump leads'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "foc_me"
-},
-{
 "id": "wf_097d4b9826",
 "kind": "consequence",
 "text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3727,6 +3717,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "club_terrace_admiralty"
+},
+{
+"id": "wf_d72cf5f08d",
+"kind": "consequence",
+"text": "The dapo now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
+"code": "laakl.interactwith(dapo){ dapo.receives(laakl.something); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j4",
+"other": "laakl"
 }
 ],
 "might_rich_but": [
@@ -8967,16 +8967,6 @@
 ],
 "yaba": [
 {
-"id": "wf_50299f6dad",
-"kind": "consequence",
-"text": "The yaba now remembers the miami: 11:45pm, Monday 2 November 2026: A phone on the counter starts the off-key chorus, then.",
-"code": "miami.interactwith(yaba){ yaba.receives(miami.phone); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j29",
-"other": "miami"
-},
-{
 "id": "wf_c09788cf4d",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the yaba.",
@@ -9005,6 +8995,26 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "club_terrace_admiralty"
+},
+{
+"id": "wt_5b8513cefa",
+"kind": "func_call",
+"text": "Someone at the projector saw the yaba meets the bus.",
+"code": "yaba.meets(bus);",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w16",
+"other": null
+},
+{
+"id": "wf_bf09fc2512",
+"kind": "consequence",
+"text": "The yaba leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bus.interactwith(yaba){ yaba.receives(bus.envelope); yaba.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "bus"
 }
 ],
 "from_anambra": [
@@ -17910,28 +17920,6 @@
 },
 "consequences": [
 {
-"id": "wf_2cc9f89a37",
-"ts": "2026-11-30T21:48:39-0500",
-"a": "sports_ball",
-"b": "ailwy",
-"code": "sports_ball.interactwith(ailwy){ ailwy.receives(sports_ball.envelope); ailwy.remembers(bisola, 'brown envelope'); }",
-"text": "The ailwy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6"
-},
-{
-"id": "wf_79b78d4653",
-"ts": "2026-11-30T21:52:55-0500",
-"a": "club_terrace_admiralty",
-"b": "faith",
-"code": "club_terrace_admiralty.interactwith(faith){ faith.receives(club_terrace_admiralty.leads); faith.remembers(kunle, 'jump leads'); }",
-"text": "The faith leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
 "id": "wf_c0e0c85988",
 "ts": "2026-11-30T21:57:12-0500",
 "a": "mrs_morenike_daramola",
@@ -18348,6 +18336,28 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j15"
+},
+{
+"id": "wf_d72cf5f08d",
+"ts": "2026-12-01T01:19:32-0500",
+"a": "laakl",
+"b": "dapo",
+"code": "laakl.interactwith(dapo){ dapo.receives(laakl.something); }",
+"text": "The dapo now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j4"
+},
+{
+"id": "wf_bf09fc2512",
+"ts": "2026-12-01T01:23:48-0500",
+"a": "bus",
+"b": "yaba",
+"code": "bus.interactwith(yaba){ yaba.receives(bus.envelope); yaba.remembers(bisola, 'brown envelope'); }",
+"text": "The yaba leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -18451,5 +18461,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T01:16:15-0500"
+"updated": "2026-12-01T01:23:48-0500"
 }

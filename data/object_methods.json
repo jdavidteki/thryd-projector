@@ -34973,11 +34973,13 @@
     "praise",
     "play",
     "apun",
-    "life"
+    "life",
+    "debby"
    ],
    "runs": [
     "run-788e05",
-    "run-2716"
+    "run-2716",
+    "run-9780ba"
    ],
    "defined": {
     "run": "run-788e05",
@@ -34987,8 +34989,34 @@
     "emoji": "🌈",
     "at": "2026-11-28T16:08:57-05:00"
    },
-   "calls": 5,
+   "calls": 6,
    "titles": [
+    {
+     "title": "god.give(debby)",
+     "emoji": "🪸",
+     "arg": "debby",
+     "run": "run-9780ba",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "debby: but see, that child of god thing is a lie.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "[[yes]] : [[jwvbs]] - eez dat [[god]]?\", \"Good day people!!!",
+     "consequence_job": "j17",
+     "resolved": "god.give(what=debby:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "debby",
+       "from_run": "run-9780ba",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.give(life)",
      "emoji": "📯",
@@ -35155,35 +35183,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "god.give",
-     "title": "god.give(apun)",
-     "run": "run-2716",
-     "job": "j15",
-     "at": "2026-11-30T17:09:02-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "lai.give",
-     "title": "lai.give(life)",
-     "run": "run-2716",
+     "id": "seniorgehs.give",
+     "title": "seniorgehs.give(stop)",
+     "run": "run-9780ba",
      "job": "j14",
-     "at": "2026-11-30T16:49:51-05:00",
+     "at": "2026-12-01T01:04:18-05:00",
      "why": "same method"
     },
     {
-     "id": "adaora.give",
-     "title": "adaora.give(pls)",
-     "run": "run-2716",
+     "id": "world.give",
+     "title": "world.give(isl)",
+     "run": "run-9780ba",
      "job": "j13",
-     "at": "2026-11-30T16:17:47-05:00",
+     "at": "2026-11-30T21:23:36-05:00",
      "why": "same method"
     },
     {
-     "id": "adaora.give",
-     "title": "adaora.give(juju)",
-     "run": "run-2716",
+     "id": "impact.give",
+     "title": "impact.give(god)",
+     "run": "run-9780ba",
      "job": "j12",
-     "at": "2026-11-30T16:17:46-05:00",
+     "at": "2026-11-30T21:23:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.give",
+     "title": "god.give(life)",
+     "run": "run-2716",
+     "job": "j17",
+     "at": "2026-11-30T18:09:36-05:00",
      "why": "same method"
     }
    ],
@@ -44216,12 +44244,12 @@
      "tweets": [],
      "consequence": "The lines that landed: \"#thryd - ok, i see this line eez\", \"Story Impact: God don do bad thing??\", \"#thryd — i’ll explain in juss a second\" and \"everybody wan go heaven but nobody wan die!",
      "consequence_job": "j13",
-     "resolved": "impact.give(what=god:Thing) from j12",
+     "resolved": "impact.give(what=heaven:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "god",
+       "instance": "heaven",
        "from_run": "run-9780ba",
        "from_job": "j12",
        "source": "pick"
@@ -45279,6 +45307,187 @@
    "prior": [],
    "faded": false,
    "last_run": "run-9780ba"
+  },
+  "endsars.remembers": {
+   "object": "endsars",
+   "method": "remembers",
+   "args": [
+    "presssuuurrreeee"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j16",
+    "card": "w16",
+    "title": "endsars.remembers(presssuuurrreeee)",
+    "emoji": "🐌",
+    "at": "2026-12-01T01:24:43-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "endsars.remembers(presssuuurrreeee)",
+     "emoji": "🐌",
+     "arg": "presssuuurrreeee",
+     "run": "run-9780ba",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "Good day people!!! Have you applied presssuuurrreeee today??? #EndSARS",
+       "year": "2020",
+       "id": "1326538425885888514"
+      }
+     ],
+     "consequence": "Have you applied presssuuurrreeee today???",
+     "consequence_job": "j17",
+     "resolved": "endsars.remembers(what=presssuuurrreeee:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "presssuuurrreeee",
+       "from_run": "run-9780ba",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "presssuuurrreeee",
+      "first_run": "run-9780ba",
+      "first_job": "j16"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "discussion.remembers",
+     "title": "discussion.remembers(life)",
+     "run": "run-9780ba",
+     "job": "j15",
+     "at": "2026-12-01T01:15:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "world.remembers",
+     "title": "world.remembers(executable)",
+     "run": "run-9780ba",
+     "job": "j14",
+     "at": "2026-12-01T01:04:18-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "jol.break": {
+   "object": "jol",
+   "method": "break",
+   "args": [
+    "god"
+   ],
+   "runs": [
+    "run-9780ba"
+   ],
+   "defined": {
+    "run": "run-9780ba",
+    "job": "j16",
+    "card": "w16",
+    "title": "jol.break(god)",
+    "emoji": "🦀",
+    "at": "2026-12-01T01:24:43-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "jol.break(god)",
+     "emoji": "🦀",
+     "arg": "god",
+     "run": "run-9780ba",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "[[jol]] ? [[yes]] : [[jwvbs]] - eez dat [[god]]?",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[jol]] ?",
+     "consequence_job": "j17",
+     "resolved": "jol.break(what=god:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "god",
+       "from_run": "run-9780ba",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "god",
+      "first_run": "run-5a58c4",
+      "first_job": "j40"
+     }
+    ],
+    "text": "break(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "jwvbs.break",
+     "title": "jwvbs.break(pain)",
+     "run": "run-9780ba",
+     "job": "j13",
+     "at": "2026-11-30T21:23:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.break",
+     "title": "thryd.break(ill)",
+     "run": "run-9780ba",
+     "job": "j12",
+     "at": "2026-11-30T21:23:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.break",
+     "title": "god.break(timayatimaya)",
+     "run": "run-606ed7",
+     "job": "j8",
+     "at": "2026-11-29T13:46:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "heat.break",
+     "title": "heat.break(play)",
+     "run": "run-606ed7",
+     "job": "j6",
+     "at": "2026-11-29T12:45:52-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -50168,6 +50377,9 @@
   "end_world_poverty_figure": [
    "person.rest"
   ],
+  "endsars": [
+   "endsars.remembers"
+  ],
   "energy_conversion_figure": [
    "person.rest"
   ],
@@ -50624,6 +50836,9 @@
   ],
   "jetty_south_pointe_subject_2_second": [
    "person.rest"
+  ],
+  "jol": [
+   "jol.break"
   ],
   "json_life_subject": [
    "object.look"
@@ -52774,6 +52989,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -52791,6 +53008,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54144,6 +54362,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54161,6 +54381,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54269,6 +54490,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54286,6 +54509,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54295,6 +54519,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54312,6 +54538,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54321,6 +54548,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54338,6 +54567,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54347,6 +54577,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54364,6 +54596,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54373,6 +54606,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54390,6 +54625,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54399,6 +54635,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54416,6 +54654,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54425,6 +54664,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54442,6 +54683,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -54946,6 +55188,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -54963,6 +55207,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -55170,6 +55415,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -55187,6 +55434,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -55295,6 +55543,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -55312,6 +55562,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -55321,6 +55572,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -55338,6 +55591,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -55644,6 +55898,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -55661,6 +55917,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -55670,6 +55927,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -55687,6 +55946,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -55894,6 +56154,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -55911,6 +56173,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -56019,6 +56282,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -56036,6 +56301,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -56045,6 +56311,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -56062,6 +56330,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -56170,6 +56439,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -56187,6 +56458,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -56295,6 +56567,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -56312,6 +56586,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -56333,6 +56608,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -56350,6 +56627,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -57354,6 +57632,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -57371,6 +57651,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -57380,6 +57661,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -57397,6 +57680,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -57416,6 +57700,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -57433,6 +57719,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58380,6 +58667,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58397,6 +58686,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58406,6 +58696,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58423,6 +58715,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58432,6 +58725,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58449,6 +58744,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58458,6 +58754,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58475,6 +58773,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58484,6 +58783,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58501,6 +58802,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58510,6 +58812,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58527,6 +58831,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58536,6 +58841,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58553,6 +58860,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58562,6 +58870,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58579,6 +58889,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -58588,6 +58899,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -58605,6 +58918,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -59647,6 +59961,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -59664,6 +59980,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    },
@@ -59693,6 +60010,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -59710,6 +60029,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -59838,6 +60158,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -59855,6 +60177,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -60340,6 +60663,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -60357,6 +60682,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -60394,6 +60720,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -60411,6 +60739,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    },
@@ -60428,6 +60757,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -60445,6 +60776,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -60651,6 +60983,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -60668,6 +61002,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -60835,6 +61170,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -60852,6 +61189,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -60889,6 +61227,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -60906,6 +61246,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -61827,6 +62168,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -61844,6 +62187,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -61986,6 +62330,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -62003,6 +62349,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -62712,6 +63059,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -62729,6 +63078,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -63035,6 +63385,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -63052,6 +63404,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    },
@@ -63267,6 +63620,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -63284,6 +63639,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -64631,6 +64987,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -64648,6 +65006,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -65061,6 +65420,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -65078,6 +65439,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -65521,6 +65883,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -65538,6 +65902,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -66061,6 +66426,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -66078,6 +66445,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -66087,6 +66455,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -66104,6 +66474,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -69790,6 +70161,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -69807,6 +70180,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -69816,6 +70190,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -69833,6 +70209,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -69985,6 +70362,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -70002,6 +70381,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -71031,6 +71411,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -71048,6 +71430,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    },
@@ -71115,6 +71498,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -71132,6 +71517,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    },
@@ -71363,6 +71749,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -71380,6 +71768,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    },
@@ -71659,6 +72048,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -71676,6 +72067,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -71685,6 +72077,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -71702,6 +72096,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -73958,6 +74353,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -73975,6 +74372,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -75614,6 +76012,7 @@
     "from": "1d08b133d292",
     "title": "918. and then the yoruba christians",
     "funcs": [
+     "jol.break",
      "home.receives",
      "home.hide",
      "eez.good",
@@ -76792,6 +77191,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -76809,6 +77210,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -77143,6 +77545,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -77160,6 +77564,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -77256,6 +77661,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -77273,6 +77680,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -77816,6 +78224,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -77833,6 +78243,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -77861,6 +78272,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -77878,6 +78291,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -78249,6 +78663,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -78266,6 +78682,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -78565,6 +78982,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -78582,6 +79001,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -78591,6 +79011,8 @@
     "scope": "run",
     "from": "run-9780ba",
     "funcs": [
+     "jol.break",
+     "endsars.remembers",
      "surulere.meets",
      "men.interactwith",
      "discussion.remembers",
@@ -78608,6 +79030,7 @@
      "men.accept",
      "mama.ask",
      "life.dance",
+     "god.give",
      "seniorgehs.give"
     ]
    }
@@ -79046,6 +79469,7 @@
    "safe": "4d2434e1b7a7",
    "funcs": [
     "seniorgehs.give",
+    "god.give",
     "life.dance",
     "mama.ask",
     "men.accept",
@@ -79062,7 +79486,9 @@
     "world.remembers",
     "discussion.remembers",
     "men.interactwith",
-    "surulere.meets"
+    "surulere.meets",
+    "endsars.remembers",
+    "jol.break"
    ]
   },
   "run-9e59ca": {
@@ -79909,7 +80335,8 @@
     "art.look",
     "eez.good",
     "home.hide",
-    "home.receives"
+    "home.receives",
+    "jol.break"
    ],
    "runs": []
   },
@@ -80495,6 +80922,7 @@
    "title": "1104. to: gwagwalada",
    "funcs": [
     "seniorgehs.give",
+    "god.give",
     "life.dance",
     "mama.ask",
     "men.accept",
@@ -80511,7 +80939,9 @@
     "world.remembers",
     "discussion.remembers",
     "men.interactwith",
-    "surulere.meets"
+    "surulere.meets",
+    "endsars.remembers",
+    "jol.break"
    ],
    "runs": [
     "run-9780ba"
@@ -82578,6 +83008,7 @@
    "title": "**child of god",
    "funcs": [
     "debby.see",
+    "god.give",
     "baba.hears",
     "child.hide",
     "care.receives"
@@ -85618,6 +86049,9 @@
   "end": [
    "end.rope"
   ],
+  "endsars": [
+   "endsars.remembers"
+  ],
   "even": [
    "even.feels",
    "even.ask",
@@ -85847,6 +86281,9 @@
   ],
   "jesse": [
    "jesse.jaayne"
+  ],
+  "jol": [
+   "jol.break"
   ],
   "jwvbs": [
    "jwvbs.open",
@@ -87161,6 +87598,8 @@
   ],
   "discussion": [],
   "surulere": [],
+  "endsars": [],
+  "jol": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -87214,7 +87653,10 @@
    "discussion",
    "ejiro",
    "elites",
+   "endsars",
+   "god",
    "impact",
+   "jol",
    "jwvbs",
    "lamp",
    "life",
@@ -87658,5 +88100,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-01T01:17:09-05:00"
+ "updated": "2026-12-01T01:24:47-05:00"
 }
