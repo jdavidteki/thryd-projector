@@ -2,9 +2,6 @@
 "v": 1,
 "note": "World memory: each object's facts and the newest consequences of meetings (shared store /workspace/thryd-projector/data/world_facts.jsonl, tools/world_memory.py). The stage shows a consequence code line when the same pair meets again, and now and then on its own; #thryd memories show now and then too.",
 "alias": {
-"club_terrace_admiralty_subject": "club_terrace_admiralty",
-"club_terrace_admiralty_subject_second": "club_terrace_admiralty",
-"club_terrace_admiralty_subject_third": "club_terrace_admiralty",
 "cooler_subject": "cooler",
 "cooler_subject_second": "cooler",
 "cooler_subject_third": "cooler",
@@ -80,6 +77,9 @@
 "lekki_rooftop_subject_second": "lekki_rooftop",
 "lekki_rooftop_subject_third": "lekki_rooftop",
 "lekki_rooftop_figure": "lekki_rooftop",
+"club_terrace_admiralty_subject": "club_terrace_admiralty",
+"club_terrace_admiralty_subject_second": "club_terrace_admiralty",
+"club_terrace_admiralty_subject_third": "club_terrace_admiralty",
 "kano_wedding_tent_subject": "kano_wedding_tent",
 "kano_wedding_tent_subject_second": "kano_wedding_tent",
 "kano_wedding_tent_subject_third": "kano_wedding_tent",
@@ -3283,16 +3283,6 @@
 ],
 "wser": [
 {
-"id": "wf_fd9a4b64cb",
-"kind": "consequence",
-"text": "The wser leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "heat.interactwith(wser){ wser.receives(heat.envelope); wser.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "heat"
-},
-{
 "id": "wt_93d291c3c9",
 "kind": "func_call",
 "text": "The customer typed [[wser]] on run-cf203b j16.",
@@ -3331,6 +3321,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "prior_reality"
+},
+{
+"id": "wf_76e2a21cc6",
+"kind": "consequence",
+"text": "The wser leaves with an Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am.",
+"code": "marker_c.interactwith(wser){ wser.receives(marker_c.shirt); wser.remembers(bisola, 'green shirt'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j8",
+"other": "marker_c"
 }
 ],
 "blessings_subject": [
@@ -11343,16 +11343,6 @@
 ],
 "no_palmgrove_close": [
 {
-"id": "wt_c734a58687",
-"kind": "func_call",
-"text": "Someone at the projector saw the no palmgrove close passes over the notnotnotnotyn mar figure.",
-"code": "no_palmgrove_close.passes(notnotnotnotyn_mar_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w23",
-"other": null
-},
-{
 "id": "wf_4f22de4ae4",
 "kind": "consequence",
 "text": "The no palmgrove close leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -11387,6 +11377,16 @@
 "kind": "func_call",
 "text": "Someone at the projector saw the no palmgrove close passes over the notnotnotnotyn mar figure.",
 "code": "no_palmgrove_close.passes(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_21269b00c9",
+"kind": "func_call",
+"text": "Someone at the projector saw the no palmgrove close meets the yaba.",
+"code": "no_palmgrove_close.meets(yaba);",
 "author": "projector",
 "run": "run-606ed7",
 "card": "w24",
@@ -18142,17 +18142,6 @@
 },
 "consequences": [
 {
-"id": "wt_4414466069",
-"ts": "2026-12-01T01:15:29-0500",
-"a": null,
-"b": "emotions",
-"code": "emotions.receives(men.state); emotions.set('state', 'you see dya destiny have been');",
-"text": "ripple: emotions.receives(men.state); emotions.set('state', 'you see dya destiny have been');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j15"
-},
-{
 "id": "wt_a51a958b6c",
 "ts": "2026-12-01T01:15:29-0500",
 "a": null,
@@ -18580,6 +18569,17 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "w14"
+},
+{
+"id": "wf_76e2a21cc6",
+"ts": "2026-12-01T02:29:25-0500",
+"a": "marker_c",
+"b": "wser",
+"code": "marker_c.interactwith(wser){ wser.receives(marker_c.shirt); wser.remembers(bisola, 'green shirt'); }",
+"text": "The wser leaves with an Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j8"
 }
 ],
 "memories": [
@@ -18683,5 +18683,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T02:25:07-0500"
+"updated": "2026-12-01T02:29:25-0500"
 }
