@@ -2153,16 +2153,6 @@
 ],
 "laptop": [
 {
-"id": "wf_da0c45a1a8",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the lamp soot at the laptop, and Taiwo reads the name twice.",
-"code": "marker_b.interactwith(laptop){ laptop.receives(marker_b.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_b"
-},
-{
 "id": "wt_036c79f4b1",
 "kind": "func_call",
 "text": "Someone at the projector saw the laptop gets tangled up with Kunle.",
@@ -2171,6 +2161,16 @@
 "run": "run-606ed7",
 "card": "w6",
 "other": null
+},
+{
+"id": "wf_a5161ada1d",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "mrs_morenike_daramola.interactwith(laptop){ laptop.receives(mrs_morenike_daramola.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "mrs_morenike_daramola"
 },
 {
 "id": "wt_00586a397c",
@@ -18152,17 +18152,6 @@
 },
 "consequences": [
 {
-"id": "wt_bb49d17677",
-"ts": "2026-12-01T01:15:29-0500",
-"a": null,
-"b": "thryd",
-"code": "thryd.receives(save.life); thryd.set('life', 'will tekye');",
-"text": "ripple: thryd.receives(save.life); thryd.set('life', 'will tekye');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j15"
-},
-{
 "id": "wt_68ff527a10",
 "ts": "2026-12-01T01:15:29-0500",
 "a": null,
@@ -18590,6 +18579,17 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_a5161ada1d",
+"ts": "2026-12-01T02:31:17-0500",
+"a": "mrs_morenike_daramola",
+"b": "laptop",
+"code": "mrs_morenike_daramola.interactwith(laptop){ laptop.receives(mrs_morenike_daramola.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -18693,5 +18693,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T02:30:24-0500"
+"updated": "2026-12-01T02:31:17-0500"
 }
