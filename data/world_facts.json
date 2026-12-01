@@ -2669,16 +2669,6 @@
 ],
 "chair": [
 {
-"id": "wf_e0377353ba",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
-"code": "move.interactwith(chair){ chair.receives(move.envelope); chair.remembers(bisola, 'brown envelope'); chair.tucks(move, 'yaba bookshop receipt into the 11:20pm'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "move"
-},
-{
 "id": "wf_6b1c88a3ca",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
@@ -2707,6 +2697,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "heat"
+},
+{
+"id": "wf_4625cbda17",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
+"code": "texts_marisol.interactwith(chair){ chair.receives(texts_marisol.code); chair.remembers(ejiro, 'juju code'); chair.tucks(texts_marisol, 'ttb note into the 11:20pm'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j2",
+"other": "texts_marisol"
 },
 {
 "id": "wt_d7412f0d94",
@@ -5961,16 +5961,6 @@
 ],
 "teo": [
 {
-"id": "wt_5c0a0f6890",
-"kind": "func_call",
-"text": "Someone at the projector tapped the person and called teo.respond(what=bank:Thing) from j59 from its agenda run-5a58c4, first seated in run-5a58c4 j33.",
-"code": "teo.respond('bank');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
 "id": "wt_8026cafe72",
 "kind": "func_call",
 "text": "Someone at the projector tapped the person and called teo.respond(what=bank:Thing) from j59 from its agenda run-5a58c4, first seated in run-5a58c4 j33.",
@@ -5999,6 +5989,16 @@
 "run": "run-cf203b",
 "card": "w12",
 "other": null
+},
+{
+"id": "wf_05d80a0863",
+"kind": "consequence",
+"text": "The teo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "amnhagc.interactwith(teo){ teo.receives(amnhagc.envelope); teo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "amnhagc"
 },
 {
 "id": "wt_183d3cde12",
@@ -6403,16 +6403,6 @@
 ],
 "god": [
 {
-"id": "wt_6d5948a80b",
-"kind": "state",
-"text": "God give apun: apun said",
-"code": "god.give(apun);",
-"author": "cos",
-"run": "run-2716",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_196cba132d",
 "kind": "consequence",
 "text": "ripple: god.receives(lie.omaylt); god.set('light', 'spirit of god said don’t lie, nigeria is the first and last');",
@@ -6451,6 +6441,16 @@
 "run": "run-2716",
 "card": "j17",
 "other": null
+},
+{
+"id": "wf_8076a71bea",
+"kind": "consequence",
+"text": "The god now remembers the miami: 11:45pm, Monday 2 November 2026: A phone on the counter starts the off-key chorus, then.",
+"code": "miami.interactwith(god){ god.receives(miami.phone); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j29",
+"other": "miami"
 }
 ],
 "tnw": [
@@ -11815,6 +11815,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "foc_me"
+},
+{
+"id": "wf_9f7139a74e",
+"kind": "consequence",
+"text": "The faith leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "zobo.interactwith(faith){ faith.receives(zobo.leads); faith.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "zobo"
 }
 ],
 "uwsaas": [
@@ -16533,6 +16543,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "club_terrace_admiralty"
+},
+{
+"id": "wf_04633dea67",
+"kind": "consequence",
+"text": "The jokes leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "wwgbtaycbmba.interactwith(jokes){ jokes.receives(wwgbtaycbmba.code); jokes.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j2",
+"other": "wwgbtaycbmba"
 }
 ],
 "jwhbdf": [
@@ -17467,6 +17487,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "club_terrace_admiralty"
+},
+{
+"id": "wf_ee45d61918",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the jump leads at the ejiro, and Kunle reads the name twice.",
+"code": "wwgbtaycbmba.interactwith(ejiro){ ejiro.receives(wwgbtaycbmba.code); ejiro.remembers(ejiro, 'juju code'); ejiro.tucks(wwgbtaycbmba, 'ttb note into the jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j2",
+"other": "wwgbtaycbmba"
 }
 ],
 "trvotn": [
@@ -17564,86 +17594,21 @@
 "card": "j5",
 "other": "dyatsg"
 }
+],
+"car": [
+{
+"id": "wf_7f3a65afd9",
+"kind": "consequence",
+"text": "The car leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(car){ car.receives(sports_ball.envelope); car.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6",
+"other": "sports_ball"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_c665ef7b92",
-"ts": "2026-11-30T17:09:03-0500",
-"a": null,
-"b": "omaylt",
-"code": "omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'want bad');",
-"text": "ripple: omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'want bad');",
-"author": "cos",
-"run": "run-2716",
-"card": "j15"
-},
-{
-"id": "wt_1d8dce7cb0",
-"ts": "2026-11-30T17:24:50-0500",
-"a": null,
-"b": "daddy",
-"code": "daddy.receives(bimbo.free); daddy.set('omaylt', '— oda tyn - oda tin, daddy tyn want');",
-"text": "ripple: daddy.receives(bimbo.free); daddy.set('omaylt', '— oda tyn - oda tin, daddy tyn want');",
-"author": "cos",
-"run": "run-2716",
-"card": "j16"
-},
-{
-"id": "wt_196cba132d",
-"ts": "2026-11-30T17:24:50-0500",
-"a": null,
-"b": "god",
-"code": "god.receives(lie.omaylt); god.set('light', 'spirit of god said don’t lie, nigeria is the first and last');",
-"text": "ripple: god.receives(lie.omaylt); god.set('light', 'spirit of god said don’t lie, nigeria is the first and last');",
-"author": "cos",
-"run": "run-2716",
-"card": "j16"
-},
-{
-"id": "wt_b311c2e72e",
-"ts": "2026-11-30T17:24:50-0500",
-"a": null,
-"b": "omaylt",
-"code": "omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'people are not better than you');",
-"text": "ripple: omaylt.receives(a_clerk.clerk_asks_god_for_one_minute); omaylt.set('clerk_asks_god_for_one_minute', 'people are not better than you');",
-"author": "cos",
-"run": "run-2716",
-"card": "j16"
-},
-{
-"id": "wt_63d788c2df",
-"ts": "2026-11-30T17:24:50-0500",
-"a": null,
-"b": "clerk",
-"code": "a_clerk.receives(god.life); a_clerk.set('clerk_asks_god_for_one_minute', 'god life can, said look at him');",
-"text": "ripple: a_clerk.receives(god.life); a_clerk.set('clerk_asks_god_for_one_minute', 'god life can, said look at him');",
-"author": "cos",
-"run": "run-2716",
-"card": "j16"
-},
-{
-"id": "wt_22375f8347",
-"ts": "2026-11-30T18:09:38-0500",
-"a": null,
-"b": "clerk",
-"code": "a_clerk.receives(god.omaylt); a_clerk.set('clerk_asks_god_for_one_minute', 'know, these ideas clash?- conflict textyng seniorgehs');",
-"text": "ripple: a_clerk.receives(god.omaylt); a_clerk.set('clerk_asks_god_for_one_minute', 'know, these ideas clash?- conflict textyng seniorgehs');",
-"author": "cos",
-"run": "run-2716",
-"card": "j17"
-},
-{
-"id": "wt_c0447e8276",
-"ts": "2026-11-30T18:09:38-0500",
-"a": null,
-"b": "clerk",
-"code": "a_clerk.receives(evidence.light); a_clerk.set('light', 'taya no evidence!!!- so good! abeokutakodes, these ideas clash?- conflict textyng seniorgehs');",
-"text": "ripple: a_clerk.receives(evidence.light); a_clerk.set('light', 'taya no evidence!!!- so good! abeokutakodes, these ideas clash?- conflict textyng seniorgehs');",
-"author": "cos",
-"run": "run-2716",
-"card": "j17"
-},
 {
 "id": "wt_e2ca529271",
 "ts": "2026-11-30T18:09:38-0500",
@@ -18006,6 +17971,83 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_ee45d61918",
+"ts": "2026-11-30T21:31:20-0500",
+"a": "wwgbtaycbmba",
+"b": "ejiro",
+"code": "wwgbtaycbmba.interactwith(ejiro){ ejiro.receives(wwgbtaycbmba.code); ejiro.remembers(ejiro, 'juju code'); ejiro.tucks(wwgbtaycbmba, 'ttb note into the jump leads'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the jump leads at the ejiro, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j2"
+},
+{
+"id": "wf_8076a71bea",
+"ts": "2026-11-30T21:33:04-0500",
+"a": "miami",
+"b": "god",
+"code": "miami.interactwith(god){ god.receives(miami.phone); }",
+"text": "The god now remembers the miami: 11:45pm, Monday 2 November 2026: A phone on the counter starts the off-key chorus, then.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j29"
+},
+{
+"id": "wf_05d80a0863",
+"ts": "2026-11-30T21:34:47-0500",
+"a": "amnhagc",
+"b": "teo",
+"code": "amnhagc.interactwith(teo){ teo.receives(amnhagc.envelope); teo.remembers(bisola, 'brown envelope'); }",
+"text": "The teo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wf_9f7139a74e",
+"ts": "2026-11-30T21:35:43-0500",
+"a": "zobo",
+"b": "faith",
+"code": "zobo.interactwith(faith){ faith.receives(zobo.leads); faith.remembers(kunle, 'jump leads'); }",
+"text": "The faith leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
+},
+{
+"id": "wf_04633dea67",
+"ts": "2026-11-30T21:39:08-0500",
+"a": "wwgbtaycbmba",
+"b": "jokes",
+"code": "wwgbtaycbmba.interactwith(jokes){ jokes.receives(wwgbtaycbmba.code); jokes.remembers(ejiro, 'juju code'); }",
+"text": "The jokes leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j2"
+},
+{
+"id": "wf_4625cbda17",
+"ts": "2026-11-30T21:41:43-0500",
+"a": "texts_marisol",
+"b": "chair",
+"code": "texts_marisol.interactwith(chair){ chair.receives(texts_marisol.code); chair.remembers(ejiro, 'juju code'); chair.tucks(texts_marisol, 'ttb note into the 11:20pm'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j2"
+},
+{
+"id": "wf_7f3a65afd9",
+"ts": "2026-11-30T21:44:17-0500",
+"a": "sports_ball",
+"b": "car",
+"code": "sports_ball.interactwith(car){ car.receives(sports_ball.envelope); car.remembers(bisola, 'brown envelope'); }",
+"text": "The car leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j6"
 }
 ],
 "memories": [
@@ -18109,5 +18151,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-11-30T21:27:03-0500"
+"updated": "2026-11-30T21:44:17-0500"
 }
