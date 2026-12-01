@@ -11919,16 +11919,6 @@
 ],
 "uwsaas": [
 {
-"id": "wf_b756bba795",
-"kind": "consequence",
-"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"code": "ejiro.interactwith(uwsaas){ uwsaas.receives(ejiro.leads); uwsaas.remembers(kunle, 'jump leads'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "ejiro"
-},
-{
 "id": "wf_2c27996079",
 "kind": "consequence",
 "text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
@@ -11967,6 +11957,16 @@
 "run": "run-9780ba",
 "card": "j3",
 "other": "light"
+},
+{
+"id": "wf_ccda0b10f3",
+"kind": "consequence",
+"text": "The uwsaas now remembers the fear: The customer typed [[fear]] on run-606ed7 j4.",
+"code": "fear.interactwith(uwsaas){ uwsaas.receives(fear.something); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j4",
+"other": "fear"
 }
 ],
 "contol": [
@@ -13995,16 +13995,6 @@
 ],
 "htwao": [
 {
-"id": "wt_1de92541f7",
-"kind": "func_call",
-"text": "The customer typed [[htwao]] on run-cf203b j54.",
-"code": "[[htwao]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j54",
-"other": null
-},
-{
 "id": "wt_454c3b9fd4",
 "kind": "func_call",
 "text": "The customer typed [[htwao]] on run-888ea9 j11.",
@@ -14043,6 +14033,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "ejiro"
+},
+{
+"id": "wf_57b9df42e5",
+"kind": "consequence",
+"text": "The htwao leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "club_terrace_admiralty.interactwith(htwao){ htwao.receives(club_terrace_admiralty.leads); htwao.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "club_terrace_admiralty"
 }
 ],
 "wwyst": [
@@ -18060,28 +18060,6 @@
 },
 "consequences": [
 {
-"id": "wf_4841a6586c",
-"ts": "2026-11-30T22:18:07-0500",
-"a": "club_terrace_admiralty",
-"b": "yaba",
-"code": "club_terrace_admiralty.interactwith(yaba){ yaba.receives(club_terrace_admiralty.leads); yaba.remembers(kunle, 'jump leads'); }",
-"text": "The yaba leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
-{
-"id": "wf_983384c46e",
-"ts": "2026-11-30T22:19:00-0500",
-"a": "death",
-"b": "dapo",
-"code": "death.interactwith(dapo){ dapo.receives(death.number); dapo.remembers(kunle, 'scorched container number'); }",
-"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "w7"
-},
-{
 "id": "wf_65ef52f0f5",
 "ts": "2026-11-30T22:19:53-0500",
 "a": "death",
@@ -18498,6 +18476,28 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "w6"
+},
+{
+"id": "wf_ccda0b10f3",
+"ts": "2026-12-01T01:42:48-0500",
+"a": "fear",
+"b": "uwsaas",
+"code": "fear.interactwith(uwsaas){ uwsaas.receives(fear.something); }",
+"text": "The uwsaas now remembers the fear: The customer typed [[fear]] on run-606ed7 j4.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j4"
+},
+{
+"id": "wf_57b9df42e5",
+"ts": "2026-12-01T01:44:31-0500",
+"a": "club_terrace_admiralty",
+"b": "htwao",
+"code": "club_terrace_admiralty.interactwith(htwao){ htwao.receives(club_terrace_admiralty.leads); htwao.remembers(kunle, 'jump leads'); }",
+"text": "The htwao leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
 }
 ],
 "memories": [
@@ -18601,5 +18601,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T01:39:23-0500"
+"updated": "2026-12-01T01:44:31-0500"
 }
