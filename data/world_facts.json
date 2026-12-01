@@ -3509,6 +3509,16 @@
 "run": "run-606ed7",
 "card": "w15",
 "other": null
+},
+{
+"id": "wf_109ee5c2e8",
+"kind": "consequence",
+"text": "The bowl now remembers the clock: The clock hears it (because titi.listen(where=image:Place) from j14).",
+"code": "clock.interactwith(bowl){ bowl.receives(clock.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w24",
+"other": "clock"
 }
 ],
 "omo_mummy": [
@@ -11169,6 +11179,26 @@
 "run": "run-2eb42d",
 "card": "j6",
 "other": "uch"
+},
+{
+"id": "wt_138e47bbef",
+"kind": "func_call",
+"text": "Someone at the projector saw the wynwood arrives at the cooler.",
+"code": "wynwood.arrivesat(cooler);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w8",
+"other": null
+},
+{
+"id": "wf_5c5c390040",
+"kind": "consequence",
+"text": "The wynwood now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(wynwood){ wynwood.receives(cooler.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j1",
+"other": "cooler"
 }
 ],
 "notnotnotnotyn_jan_figure": [
@@ -18152,28 +18182,6 @@
 },
 "consequences": [
 {
-"id": "wt_feadcc4b41",
-"ts": "2026-12-01T01:15:29-0500",
-"a": null,
-"b": "notnotnotnotyn_nov",
-"code": "notnotnotnotyn_nov.receives(surulere.isl); notnotnotnotyn_nov.set('isl', 'know what’s good now');",
-"text": "ripple: notnotnotnotyn_nov.receives(surulere.isl); notnotnotnotyn_nov.set('isl', 'know what’s good now');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j15"
-},
-{
-"id": "wt_8d76afacfb",
-"ts": "2026-12-01T01:15:29-0500",
-"a": null,
-"b": "notnotnotnotyn_nov_figure",
-"code": "notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.isl); notnotnotnotyn_nov_figure.set('isl', 'know what’s good now');",
-"text": "ripple: notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.isl); notnotnotnotyn_nov_figure.set('isl', 'know what’s good now');",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j15"
-},
-{
 "id": "wt_4245390d70",
 "ts": "2026-12-01T01:15:29-0500",
 "a": null,
@@ -18590,6 +18598,28 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "w16"
+},
+{
+"id": "wf_5c5c390040",
+"ts": "2026-12-01T02:42:30-0500",
+"a": "cooler",
+"b": "wynwood",
+"code": "cooler.interactwith(wynwood){ wynwood.receives(cooler.something); }",
+"text": "The wynwood now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j1"
+},
+{
+"id": "wf_109ee5c2e8",
+"ts": "2026-12-01T07:02:29-0500",
+"a": "clock",
+"b": "bowl",
+"code": "clock.interactwith(bowl){ bowl.receives(clock.something); }",
+"text": "The bowl now remembers the clock: The clock hears it (because titi.listen(where=image:Place) from j14).",
+"author": "cos",
+"run": "run-10dc",
+"card": "w24"
 }
 ],
 "memories": [
@@ -18693,5 +18723,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T02:32:10-0500"
+"updated": "2026-12-01T07:02:29-0500"
 }
