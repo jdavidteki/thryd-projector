@@ -34,7 +34,7 @@ const YOKI={apis:['data/yoki_catalog.json','https://www.africariyoki.com/api/son
   site:'https://www.africariyoki.com/', vol:.3};
 const BROWN={vol:.32, duck:.12, fade:1.5, lp:520, swellHz:.045, swellDepth:.16};
 const TALK={vol:.28, duck:.10, fade:1.2, minHold:60, maxHold:120, recentN:5, listUrl:'data/people_talking.json',
-  search:'https://archive.org/advancedsearch.php?q='+encodeURIComponent('(collection:radioaporee OR identifier:aporee_*) AND (market OR souk OR bazaar OR crowd OR traders OR "people talking")')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&rows=40&output=json'};
+  search:'https://archive.org/advancedsearch.php?q='+encodeURIComponent('(collection:radioaporee OR identifier:aporee_*) AND (market OR souk OR bazaar OR crowd OR traders OR "people talking" OR cafe OR restaurant OR bar OR pub OR street OR plaza OR square OR station OR chatter OR conversation OR voices OR park OR mall OR lobby OR festival OR beach OR campus OR terrace)')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&rows=40&output=json'};
 const MODES=['off','lofi','yoki','brown','talking'], LABEL={off:'🔇 sound off', lofi:'🎧 lofi', yoki:'🎤 yoki', brown:'🟤 brown noise', talking:'🗣️ people talking'};
 const bedVol=()=>mode==='yoki'?YOKI.vol:mode==='talking'?TALK.vol:LOFI.vol;
 const bedDuck=()=>mode==='talking'?TALK.duck:LOFI.duck;
