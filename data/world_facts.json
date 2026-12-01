@@ -11947,6 +11947,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "foc_me"
+},
+{
+"id": "wf_bd81e8e213",
+"kind": "consequence",
+"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "club_terrace_admiralty.interactwith(uwsaas){ uwsaas.receives(club_terrace_admiralty.leads); uwsaas.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "club_terrace_admiralty"
 }
 ],
 "contol": [
@@ -17731,6 +17741,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "ejiro"
+},
+{
+"id": "wf_d769a0b3e8",
+"kind": "consequence",
+"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the jump leads at the light, and Kunle reads the name twice.",
+"code": "house.interactwith(light){ light.receives(house.sign); light.remembers(kunle, 'nice day sign'); light.tucks(house, 'marker note into the jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j3",
+"other": "house"
 }
 ],
 "men": [
@@ -17752,6 +17772,16 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_cb70d52822",
+"kind": "func_call",
+"text": "Someone at the projector tapped the club terrace admiralty subject sixth and called men.interactwith(what=politician:Thing) from its agenda run-9780ba, first seated in run-9780ba j15.",
+"code": "men.interactwith('politician');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w15",
 "other": null
 }
 ],
@@ -17980,31 +18010,45 @@
 "card": "j16",
 "other": null
 }
+],
+"club_terrace_admiralty_subject_another": [
+{
+"id": "wt_1a8b414bf4",
+"kind": "func_call",
+"text": "The club terrace admiralty subject another hears it (because men.interactwith(what=politician:Thing)).",
+"code": "club_terrace_admiralty_subject_another.hears(club_terrace_admiralty_subject_sixth, 'interactwith');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w15",
+"other": null
+}
+],
+"club_terrace_admiralty_subject_eighth": [
+{
+"id": "wt_bfe2550007",
+"kind": "func_call",
+"text": "The club terrace admiralty subject eighth hears it (because men.interactwith(what=politician:Thing)).",
+"code": "club_terrace_admiralty_subject_eighth.hears(club_terrace_admiralty_subject_sixth, 'interactwith');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w15",
+"other": null
+}
+],
+"club_terrace_admiralty_subject_fifth": [
+{
+"id": "wt_d14d07197c",
+"kind": "func_call",
+"text": "The club terrace admiralty subject fifth hears it (because men.interactwith(what=politician:Thing)).",
+"code": "club_terrace_admiralty_subject_fifth.hears(club_terrace_admiralty_subject_sixth, 'interactwith');",
+"author": "projector",
+"run": "run-9780ba",
+"card": "w15",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_27ae344836",
-"ts": "2026-11-30T22:07:46-0500",
-"a": "ejiro",
-"b": "ailwy",
-"code": "ejiro.interactwith(ailwy){ ailwy.receives(ejiro.envelope); ailwy.remembers(bisola, 'brown envelope'); }",
-"text": "The ailwy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6"
-},
-{
-"id": "wf_65874805a5",
-"ts": "2026-11-30T22:08:39-0500",
-"a": "club_terrace_admiralty",
-"b": "sin",
-"code": "club_terrace_admiralty.interactwith(sin){ sin.receives(club_terrace_admiralty.leads); sin.remembers(kunle, 'jump leads'); }",
-"text": "The sin leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5"
-},
 {
 "id": "wf_1f786def13",
 "ts": "2026-11-30T22:10:23-0500",
@@ -18422,6 +18466,28 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_d769a0b3e8",
+"ts": "2026-12-01T01:26:31-0500",
+"a": "house",
+"b": "light",
+"code": "house.interactwith(light){ light.receives(house.sign); light.remembers(kunle, 'nice day sign'); light.tucks(house, 'marker note into the jump leads'); }",
+"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the jump leads at the light, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j3"
+},
+{
+"id": "wf_bd81e8e213",
+"ts": "2026-12-01T01:30:48-0500",
+"a": "club_terrace_admiralty",
+"b": "uwsaas",
+"code": "club_terrace_admiralty.interactwith(uwsaas){ uwsaas.receives(club_terrace_admiralty.leads); uwsaas.remembers(kunle, 'jump leads'); }",
+"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
 }
 ],
 "memories": [
@@ -18525,5 +18591,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T01:25:38-0500"
+"updated": "2026-12-01T01:30:48-0500"
 }
