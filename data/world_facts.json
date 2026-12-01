@@ -13721,16 +13721,6 @@
 ],
 "gad": [
 {
-"id": "wt_2abc6177a6",
-"kind": "func_call",
-"text": "The customer typed [[gad]] on run-cf203b j51.",
-"code": "[[gad]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j51",
-"other": null
-},
-{
 "id": "wt_83d50af5b4",
 "kind": "func_call",
 "text": "The customer typed [[gad]] on run-606ed7 j4.",
@@ -13769,6 +13759,16 @@
 "run": "run-9780ba",
 "card": "j3",
 "other": "light"
+},
+{
+"id": "wf_8c58d8f02f",
+"kind": "consequence",
+"text": "The gad leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"code": "sin.interactwith(gad){ gad.receives(sin.leads); gad.remembers(kunle, 'jump leads'); }",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5",
+"other": "sin"
 }
 ],
 "biyuiu": [
@@ -18142,17 +18142,6 @@
 },
 "consequences": [
 {
-"id": "wf_1559240d3f",
-"ts": "2026-12-01T01:12:46-0500",
-"a": "quiet_stretch_sand",
-"b": "tsis",
-"code": "quiet_stretch_sand.interactwith(tsis){ tsis.receives(quiet_stretch_sand.morning); }",
-"text": "The tsis now remembers the quiet stretch sand: 5:50pm, Tuesday 3 November 2026: The morning at the ramp is behind them.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j31"
-},
-{
 "id": "wf_83f6456d0a",
 "ts": "2026-12-01T01:14:31-0500",
 "a": "club_terrace_admiralty",
@@ -18580,6 +18569,17 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j5"
+},
+{
+"id": "wf_8c58d8f02f",
+"ts": "2026-12-01T02:19:08-0500",
+"a": "sin",
+"b": "gad",
+"code": "sin.interactwith(gad){ gad.receives(sin.leads); gad.remembers(kunle, 'jump leads'); }",
+"text": "The gad leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
+"author": "cos",
+"run": "run-9780ba",
+"card": "j5"
 }
 ],
 "memories": [
@@ -18683,5 +18683,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T02:16:32-0500"
+"updated": "2026-12-01T02:19:08-0500"
 }
