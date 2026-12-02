@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wt_dfcda85813",
-"kind": "consequence",
-"text": "Because the tap runs again, the plastic sheet comes off the cooler and it gets rinsed and refilled from the tap.",
-"code": "pure_water_cooler.interactwith(hall_tap){ pure_water_cooler.receives(hall_tap, 'water'); … }",
-"author": "cos",
-"run": "story-4b1689",
-"card": "j171",
-"other": "hall_tap"
-},
-{
 "id": "wt_7aec0dae63",
 "kind": "consequence",
 "text": "Back at the hall Ronke drops the first coins of the new àjọ round into the cooler's empty tin, paid from her orange money.",
@@ -843,6 +833,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "notnotnotnotyn_nov"
+},
+{
+"id": "wt_b56a16bae5",
+"kind": "state",
+"text": "Pure water cooler interacts with cooler.",
+"code": "pure_water_cooler.interactwith(cooler);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
 },
 {
 "id": "wt_61e16c7796",
@@ -3401,16 +3401,6 @@
 ],
 "notnotnotnotyn_nov": [
 {
-"id": "wf_10d6112892",
-"kind": "consequence",
-"text": "The notnotnotnotyn nov leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "people_scene.interactwith(notnotnotnotyn_nov){ notnotnotnotyn_nov.receives(people_scene.code); notnotnotnotyn_nov.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "people_scene"
-},
-{
 "id": "wf_c9c00ffdf4",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the juju code at the notnotnotnotyn nov, and Ejiro reads the name twice.",
@@ -3438,6 +3428,26 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_10bf2882c3",
+"kind": "consequence",
+"text": "ripple: notnotnotnotyn_nov.receives(pure_water_cooler.state); notnotnotnotyn_nov.set('state', 'happened');",
+"code": "notnotnotnotyn_nov.receives(pure_water_cooler.state); notnotnotnotyn_nov.set('state', 'happened');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_439c57d84d",
+"kind": "consequence",
+"text": "ripple: notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"code": "notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
 "other": null
 }
 ],
@@ -9479,16 +9489,6 @@
 ],
 "cooler": [
 {
-"id": "wt_18e936c1f2",
-"kind": "func_call",
-"text": "The customer typed cooler.clilive567mdh8en() on run-2eb42d j26. It came back: Cooler clilive567mdh8en. Implementation: function clilive567mdh8en(){\n  COOLER_CLILIVE567MDH8EN_COUNT += 1;\n  this.lastClilive567mdh8en = \"Cooler clilive567mdh8en\";\n  return \"Cooler clilive567mdh8en\";\n}. cooler now has cooler.clilive567mdh8en as a method on this agenda, and it can be called again.",
-"code": "cooler.clilive567mdh8en();",
-"author": "customer",
-"run": "run-2eb42d",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_72c67b2954",
 "kind": "func_call",
 "text": "The customer typed cooler.clilive567mdkxvp() on run-2eb42d j27. It came back: Cooler clilive567mdkxvp. Implementation: function clilive567mdkxvp(){\n  COOLER_CLILIVE567MDKXVP_COUNT += 1;\n  this.lastClilive567mdkxvp = \"Cooler clilive567mdkxvp\";\n  return \"Cooler clilive567mdkxvp\";\n}. cooler now has cooler.clilive567mdkxvp as a method on this agenda, and it can be called again.",
@@ -9527,6 +9527,16 @@
 "run": "run-10dc",
 "card": "j5",
 "other": "talk_woman"
+},
+{
+"id": "wt_1807beb6f9",
+"kind": "consequence",
+"text": "ripple: cooler.receives(wynwood.hugging); cooler.set('hugging', 'see him always hugging you…touching you');",
+"code": "cooler.receives(wynwood.hugging); cooler.set('hugging', 'see him always hugging you…touching you');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
 }
 ],
 "teach": [
@@ -11298,6 +11308,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w11",
+"other": null
+},
+{
+"id": "wt_d3128cd216",
+"kind": "state",
+"text": "Wynwood arrivesat hugging: see him always hugging you…touching you",
+"code": "wynwood.arrivesat(hugging);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
 "other": null
 }
 ],
@@ -16467,26 +16487,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_333af19c6f",
-"kind": "state",
-"text": "Seniorboys give longing: make sure she doesn't",
-"code": "seniorboys.give(longing);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j23",
-"other": null
-},
-{
-"id": "wt_41820af12d",
-"kind": "state",
-"text": "Seniorboys die life: eez a bad habit! seniorboys",
-"code": "seniorboys.die(life);",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_182c92656c",
 "kind": "state",
 "text": "Seniorboys hope broken: you would have broken that line",
@@ -16514,6 +16514,26 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_ae1fc7d589",
+"kind": "state",
+"text": "Seniorboys sets last: dem go come true tomorrow! seniorboys",
+"code": "seniorboys.set('last', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_044de3834a",
+"kind": "state",
+"text": "Seniorboys meets pure_water_cooler.",
+"code": "seniorboys.meets(pure_water_cooler);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
 "other": null
 }
 ],
@@ -16887,16 +16907,6 @@
 ],
 "notnotnotnotyn_nov_figure": [
 {
-"id": "wt_d4099944ce",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn nov figure passes over the true love figure.",
-"code": "notnotnotnotyn_nov_figure.passes(true_love_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_350e4098c7",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn nov figure passes over the people scene figure.",
@@ -16934,6 +16944,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w11",
+"other": null
+},
+{
+"id": "wt_84e137af07",
+"kind": "consequence",
+"text": "ripple: notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.state); notnotnotnotyn_nov_figure.set('state', 'happened');",
+"code": "notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.state); notnotnotnotyn_nov_figure.set('state', 'happened');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
 "other": null
 }
 ],
@@ -18459,6 +18479,16 @@
 "run": "run-10dc",
 "card": "w8",
 "other": null
+},
+{
+"id": "wt_e585e1dd9a",
+"kind": "consequence",
+"text": "ripple: carbohydrates_maggi_figure.receives(notnotnotnotyn_nov_figure.state); carbohydrates_maggi_figure.set('state', 'happened');",
+"code": "carbohydrates_maggi_figure.receives(notnotnotnotyn_nov_figure.state); carbohydrates_maggi_figure.set('state', 'happened');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
 }
 ],
 "glass": [
@@ -18485,36 +18515,6 @@
 ],
 "freak": [
 {
-"id": "wt_6bbbded5b3",
-"kind": "consequence",
-"text": "ripple: freak.receives(thryd.broken); freak.set('blue', '- so these two ideas collide, you would have broken that line');",
-"code": "freak.receives(thryd.broken); freak.set('blue', '- so these two ideas collide, you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_af22f8c793",
-"kind": "consequence",
-"text": "ripple: freak.receives(nigeria.wahala); freak.set('broken', 'say something, you would have broken that line');",
-"code": "freak.receives(nigeria.wahala); freak.set('broken', 'say something, you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_22e5b22d5c",
-"kind": "consequence",
-"text": "ripple: freak.receives(seniorboys.ttb); freak.set('blue', 'housing, you would have broken that line');",
-"code": "freak.receives(seniorboys.ttb); freak.set('blue', 'housing, you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_5e0064dd71",
 "kind": "consequence",
 "text": "ripple: freak.receives(juniorboys.complexes); freak.set('blue', 'jesus is alive inside them. seniorboys, you would have broken that line');",
@@ -18533,29 +18533,39 @@
 "run": "run-10dc",
 "card": "j16",
 "other": null
+},
+{
+"id": "wt_29deef0d4d",
+"kind": "consequence",
+"text": "ripple: freak.receives(seniorboys.last); freak.set('blue', 'dem go come true tomorrow! seniorboys');",
+"code": "freak.receives(seniorboys.last); freak.set('blue', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_c2c1d181dd",
+"kind": "consequence",
+"text": "ripple: freak.receives(cooler.hugging); freak.set('blue', 'see him always hugging you…touching you');",
+"code": "freak.receives(cooler.hugging); freak.set('blue', 'see him always hugging you…touching you');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_c2120cf35b",
+"kind": "consequence",
+"text": "ripple: freak.receives(seniorboys.pure_water_cooler); freak.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"code": "freak.receives(seniorboys.pure_water_cooler); freak.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
 }
 ],
 "nigeria": [
-{
-"id": "wt_43a20e7072",
-"kind": "consequence",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'politician happened tomorrow, you would have broken that line');",
-"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'politician happened tomorrow, you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_699da1165c",
-"kind": "state",
-"text": "Nigeria give wahala: say something",
-"code": "nigeria.give(wahala);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j15",
-"other": null
-},
 {
 "id": "wt_b5fcb8ada0",
 "kind": "state",
@@ -18584,6 +18594,26 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_0e0ee74316",
+"kind": "consequence",
+"text": "ripple: nigeria.receives(broken.blue); nigeria.set('blue', 'dem go come true tomorrow! seniorboys');",
+"code": "nigeria.receives(broken.blue); nigeria.set('blue', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_b0ab56eeae",
+"kind": "consequence",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'see him always hugging you…touching you');",
+"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'see him always hugging you…touching you');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
 "other": null
 }
 ],
@@ -18767,6 +18797,26 @@
 "run": "run-10dc",
 "card": "j16",
 "other": null
+},
+{
+"id": "wt_a7f10354ab",
+"kind": "consequence",
+"text": "ripple: broken.receives(freak.blue); broken.set('blue', 'dem go come true tomorrow! seniorboys');",
+"code": "broken.receives(freak.blue); broken.set('blue', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_faf154973b",
+"kind": "consequence",
+"text": "ripple: broken.receives(freak.blue); broken.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"code": "broken.receives(freak.blue); broken.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17",
+"other": null
 }
 ],
 "complexes": [
@@ -18843,138 +18893,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_52e9e7e1ef",
-"ts": "2026-12-01T17:33:26-0500",
-"a": null,
-"b": "send",
-"code": "send.receives(juniorboys.finally); send.set('finally', 'don finally ham');",
-"text": "ripple: send.receives(juniorboys.finally); send.set('finally', 'don finally ham');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j12"
-},
-{
-"id": "wt_8b4251df77",
-"ts": "2026-12-01T17:33:26-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(send.finally); freak.set('finally', 'don finally ham');",
-"text": "ripple: freak.receives(send.finally); freak.set('finally', 'don finally ham');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j12"
-},
-{
-"id": "wt_572875fe6d",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "god",
-"code": "god.receives(juniorboys.inside); god.set('inside', 'inside bombay. juniorboys');",
-"text": "ripple: god.receives(juniorboys.inside); god.set('inside', 'inside bombay. juniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_bcc34be842",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(god.inside); freak.set('inside', 'inside bombay. juniorboys');",
-"text": "ripple: freak.receives(god.inside); freak.set('inside', 'inside bombay. juniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_8c366c7f5a",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.inside); nigeria.set('inside', 'inside bombay. juniorboys');",
-"text": "ripple: nigeria.receives(freak.inside); nigeria.set('inside', 'inside bombay. juniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_3414dfcbff",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "dyewas",
-"code": "dyewas.receives(freak.spoke); dyewas.set('spoke', 'spoke to him last week o');",
-"text": "ripple: dyewas.receives(freak.spoke); dyewas.set('spoke', 'spoke to him last week o');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_82bb30d8ee",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "impressions",
-"code": "impressions.receives(dyewas.spoke); impressions.set('spoke', 'spoke to him last week o');",
-"text": "ripple: impressions.receives(dyewas.spoke); impressions.set('spoke', 'spoke to him last week o');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_5fbce1fda4",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "nnb",
-"code": "nnb.receives(impressions.spoke); nnb.set('spoke', 'spoke to him last week o');",
-"text": "ripple: nnb.receives(impressions.spoke); nnb.set('spoke', 'spoke to him last week o');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_a20e1d957c",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(ashc.next); freak.set('next', 'am to true by next week');",
-"text": "ripple: freak.receives(ashc.next); freak.set('next', 'am to true by next week');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_3960bc3ad0",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.next); nigeria.set('next', 'am to true by next week');",
-"text": "ripple: nigeria.receives(freak.next); nigeria.set('next', 'am to true by next week');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_041177664b",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(seniorboys.broken); freak.set('broken', 'you would have broken that line');",
-"text": "ripple: freak.receives(seniorboys.broken); freak.set('broken', 'you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
-{
-"id": "wt_cb35d5c0bb",
-"ts": "2026-12-01T17:33:27-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.broken); nigeria.set('broken', 'you would have broken that line');",
-"text": "ripple: nigeria.receives(freak.broken); nigeria.set('broken', 'you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j13"
-},
 {
 "id": "wf_0a9060027e",
 "ts": "2026-12-01T17:33:53-0500",
@@ -19282,6 +19200,138 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "w17"
+},
+{
+"id": "wt_29deef0d4d",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "freak",
+"code": "freak.receives(seniorboys.last); freak.set('blue', 'dem go come true tomorrow! seniorboys');",
+"text": "ripple: freak.receives(seniorboys.last); freak.set('blue', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_a7f10354ab",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "broken",
+"code": "broken.receives(freak.blue); broken.set('blue', 'dem go come true tomorrow! seniorboys');",
+"text": "ripple: broken.receives(freak.blue); broken.set('blue', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_0e0ee74316",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(broken.blue); nigeria.set('blue', 'dem go come true tomorrow! seniorboys');",
+"text": "ripple: nigeria.receives(broken.blue); nigeria.set('blue', 'dem go come true tomorrow! seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_1807beb6f9",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(wynwood.hugging); cooler.set('hugging', 'see him always hugging you…touching you');",
+"text": "ripple: cooler.receives(wynwood.hugging); cooler.set('hugging', 'see him always hugging you…touching you');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_c2c1d181dd",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "freak",
+"code": "freak.receives(cooler.hugging); freak.set('blue', 'see him always hugging you…touching you');",
+"text": "ripple: freak.receives(cooler.hugging); freak.set('blue', 'see him always hugging you…touching you');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_b0ab56eeae",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'see him always hugging you…touching you');",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'see him always hugging you…touching you');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_10bf2882c3",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "notnotnotnotyn_nov",
+"code": "notnotnotnotyn_nov.receives(pure_water_cooler.state); notnotnotnotyn_nov.set('state', 'happened');",
+"text": "ripple: notnotnotnotyn_nov.receives(pure_water_cooler.state); notnotnotnotyn_nov.set('state', 'happened');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_84e137af07",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "notnotnotnotyn_nov_figure",
+"code": "notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.state); notnotnotnotyn_nov_figure.set('state', 'happened');",
+"text": "ripple: notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.state); notnotnotnotyn_nov_figure.set('state', 'happened');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_e585e1dd9a",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "carbohydrates_maggi_figure",
+"code": "carbohydrates_maggi_figure.receives(notnotnotnotyn_nov_figure.state); carbohydrates_maggi_figure.set('state', 'happened');",
+"text": "ripple: carbohydrates_maggi_figure.receives(notnotnotnotyn_nov_figure.state); carbohydrates_maggi_figure.set('state', 'happened');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_c2120cf35b",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "freak",
+"code": "freak.receives(seniorboys.pure_water_cooler); freak.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"text": "ripple: freak.receives(seniorboys.pure_water_cooler); freak.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_faf154973b",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "broken",
+"code": "broken.receives(freak.blue); broken.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"text": "ripple: broken.receives(freak.blue); broken.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
+},
+{
+"id": "wt_439c57d84d",
+"ts": "2026-12-01T19:46:29-0500",
+"a": null,
+"b": "notnotnotnotyn_nov",
+"code": "notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"text": "ripple: notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j17"
 }
 ],
 "memories": [
@@ -19385,5 +19435,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T19:41:57-0500"
+"updated": "2026-12-01T19:47:05-0500"
 }
