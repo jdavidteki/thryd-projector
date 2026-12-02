@@ -33667,7 +33667,7 @@
   },
   "run-10dc": {
    "forked_from": "safe:ee265b66263b",
-   "head": "12ab75ca0c",
+   "head": "d20bfefe75",
    "commits": [
     {
      "id": "aff014aff1",
@@ -35765,7 +35765,7 @@
      }
     },
     {
-     "id": "e39de231bb",
+     "id": "895700083d",
      "parent": "53e004aea5",
      "branch": "run-10dc",
      "job": "j20",
@@ -35861,16 +35861,144 @@
         "code": "wynwood.arrivesat(cooler);",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_0cb5feb41b",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.interactwith(cooler);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5b48646f4f",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(seniorboys.state); freak.set('blue', 'i\\'m living them seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bd143e4919",
+        "object": "broken",
+        "kind": "consequence",
+        "code": "broken.receives(freak.blue); broken.set('blue', 'i\\'m living them seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d126238fd1",
+        "object": "carbohydrates_maggi_figure",
+        "kind": "consequence",
+        "code": "carbohydrates_maggi_figure.receives(broken.blue); carbohydrates_maggi_figure.set('blue', 'i\\'m living them seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_65bfa292e0",
+        "object": "production",
+        "kind": "state",
+        "code": "production.meets(pure_water_cooler);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ea1c15d485",
+        "object": "notnotnotnotyn_nov",
+        "kind": "consequence",
+        "code": "notnotnotnotyn_nov.receives(production.pure_water_cooler); notnotnotnotyn_nov.set('pure_water_cooler', 'bug ttb - what happened there');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dfeb258248",
+        "object": "notnotnotnotyn_nov_figure",
+        "kind": "consequence",
+        "code": "notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.pure_water_cooler); notnotnotnotyn_nov_figure.set('pure_water_cooler', 'bug ttb - what",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_052a301d14",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(notnotnotnotyn_nov_figure.pure_water_cooler); freak.set('blue', 'bug ttb - what happened there');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_accb8f42dc",
+        "object": "wynwood",
+        "kind": "state",
+        "code": "wynwood.passes(calla);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f4441ea76a",
+        "object": "cooler",
+        "kind": "consequence",
+        "code": "cooler.receives(wynwood.calla); cooler.set('calla', 'see bits and pieces of reality');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ff9bf7bb20",
+        "object": "json_life_subject",
+        "kind": "consequence",
+        "code": "json_life_subject.receives(cooler.calla); json_life_subject.set('calla', 'see bits and pieces of reality');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f2cbb48028",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(json_life_subject.calla); freak.set('broken', 'see bits and pieces of reality');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_406ddad977",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.arrivesat(juniorboys);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_93791c10e6",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "freak.receives(thryd.juniorboys); freak.set('complexes', 'less see now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1e30da224d",
+        "object": "culture",
+        "kind": "consequence",
+        "code": "culture.receives(freak.complexes); culture.set('complexes', 'less see now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_6539228161",
+        "object": "god",
+        "kind": "consequence",
+        "code": "god.receives(culture.complexes); god.set('inside', 'less see now');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 11,
+      "facts_total": 27,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "ebcd287ad4",
-     "parent": "e39de231bb",
+     "id": "20e332a724",
+     "parent": "895700083d",
      "branch": "run-10dc",
      "job": "j24",
      "at": "2026-12-01T07:02:29-0500",
@@ -35893,8 +36021,8 @@
      }
     },
     {
-     "id": "12ab75ca0c",
-     "parent": "ebcd287ad4",
+     "id": "d20bfefe75",
+     "parent": "20e332a724",
      "branch": "run-10dc",
      "job": "j38",
      "at": "2026-12-01T22:28:06-0500",
@@ -35950,8 +36078,8 @@
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "27dde42280",
   "run-606ed7": "682ddc27b0",
-  "run-10dc": "12ab75ca0c"
+  "run-10dc": "d20bfefe75"
  },
  "commits": 331,
- "updated": "2026-12-01T22:29:52-05:00"
+ "updated": "2026-12-01T22:41:45-05:00"
 }
