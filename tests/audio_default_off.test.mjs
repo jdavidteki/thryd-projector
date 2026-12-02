@@ -107,6 +107,11 @@ function loadExtras(opts){
         const raw = fs.readFileSync(path.join(root, 'data/people_talking.json'), 'utf8');
         return { ok: true, json: async () => JSON.parse(raw), text: async () => raw };
       }
+      if(/rain_roof/.test(String(u))){
+        if(opts && opts.rainClips) return { ok: true, json: async () => ({ v: 1, clips: opts.rainClips }), text: async () => '' };
+        const raw = fs.readFileSync(path.join(root, 'data/rain_roof.json'), 'utf8');
+        return { ok: true, json: async () => JSON.parse(raw), text: async () => raw };
+      }
       if(opts && opts.songs && catalog && !fail) return { ok: true, json: async () => ({ songs: opts.songs }) };
       if(opts && opts.songs && /\.lrc$/.test(String(u))) return { ok: true, text: async () => '[00:00.00]first line\n[00:01.00]second line\n' };
       return { ok: false, json: async () => null, text: async () => '' }; },
@@ -486,4 +491,42 @@ test('ogg clip is skipped when canPlayType(audio/ogg) returns empty', async () =
   await tick(8);
   L.flushTimers(6000); await tick(8);
   assert.ok(L.audioPlays.every(u => !/\.og[ga](\?|#|$)/i.test(u)), 'ogg/oga never played');
+});
+
+
+const rainPool = () => JSON.parse(fs.readFileSync(path.join(root, 'data/rain_roof.json'), 'utf8')).clips;
+const rainUrls = () => rainPool().map(c => c.url);
+
+test('dropdown lists rain on a roof directly below people talking', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await tick();
+  const opts = sel(L).children || [];
+  const iTalk = opts.findIndex(o => o.value === 'talking');
+  const iRain = opts.findIndex(o => o.value === 'rain');
+  assert.ok(iTalk >= 0 && iRain === iTalk + 1, 'rain sits immediately after talking');
+  assert.equal(opts[iRain].textContent, '🌧️ rain on a roof');
+});
+
+test('picking rain on a roof plays a shuffled rain pool clip and shows title · creator · license', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('rain'); await tick(8);
+  const urls = rainUrls();
+  assert.ok(urls.length >= 20, 'rain pool has verified streams');
+  assert.ok(urls.includes(L.audioPlays[0]), 'plays a clip from rain_roof.json: ' + L.audioPlays[0]);
+  const st = L.ctx.thrydSound.state();
+  assert.equal(st.mode, 'rain');
+  assert.equal(st.clips, urls.length);
+  const clip = rainPool().find(c => c.url === L.audioPlays[0]);
+  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  assert.equal(credit.textContent, [clip.title, clip.creator, clip.license].join(' · '));
+  assert.equal(credit.href, clip.details);
+  assert.equal(L.store.thryd_sound, 'rain');
+});
+
+test('switching between people talking and rain keeps their pools separate', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  assert.ok(talkUrls().includes(L.audioPlays[0]));
+  await L.ctx.thrydSound.set('rain'); await tick(8);
+  assert.ok(rainUrls().includes(L.audioPlays[L.audioPlays.length - 1]));
 });
