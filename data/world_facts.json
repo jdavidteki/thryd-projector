@@ -3531,16 +3531,6 @@
 ],
 "bowl": [
 {
-"id": "wf_9129d729b8",
-"kind": "consequence",
-"text": "The bowl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bird.interactwith(bowl){ bowl.receives(bird.envelope); bowl.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "bird"
-},
-{
 "id": "wt_fc14682da2",
 "kind": "func_call",
 "text": "The bowl hears it (because person.rest(what=football:Thing) from j14).",
@@ -3579,6 +3569,16 @@
 "run": "run-10dc",
 "card": "w24",
 "other": "clock"
+},
+{
+"id": "wt_27970b51d2",
+"kind": "func_call",
+"text": "Someone at the projector saw the bowl meets the ubkd.",
+"code": "bowl.meets(ubkd);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w20",
+"other": null
 }
 ],
 "omo_mummy": [
@@ -5585,16 +5585,6 @@
 ],
 "florida": [
 {
-"id": "wf_967f830cdb",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the florida, and Bisola reads the name twice.",
-"code": "marker_c.interactwith(florida){ florida.receives(marker_c.shirt); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j8",
-"other": "marker_c"
-},
-{
 "id": "wf_408047b1c1",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the florida, and Bisola reads the name twice.",
@@ -5633,6 +5623,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "plot"
+},
+{
+"id": "wf_cd8c9367b3",
+"kind": "consequence",
+"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the florida, and Bisola reads the name twice.",
+"code": "carbohydrates_maggi.interactwith(florida){ florida.receives(carbohydrates_maggi.joke); … }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j1",
+"other": "carbohydrates_maggi"
 }
 ],
 "htpto": [
@@ -18988,31 +18988,21 @@
 "card": "j19",
 "other": null
 }
+],
+"ubkd": [
+{
+"id": "wf_bbd39c59a3",
+"kind": "consequence",
+"text": "The ubkd now remembers the bowl: Someone at the projector saw the bowl meets the ubkd.",
+"code": "bowl.interactwith(ubkd){ ubkd.receives(bowl.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w20",
+"other": "bowl"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_92ead21e79",
-"ts": "2026-12-01T19:38:14-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'jesus is alive inside them. seniorboys, you would have broken that line');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'jesus is alive inside them. seniorboys, you would have broken that line');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j16"
-},
-{
-"id": "wt_19d9960adb",
-"ts": "2026-12-01T19:38:14-0500",
-"a": null,
-"b": "bombay",
-"code": "bombay.receives(freak.hook); bombay.set('negative', 'know');",
-"text": "ripple: bombay.receives(freak.hook); bombay.set('negative', 'know');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j16"
-},
 {
 "id": "wf_af6d04edcc",
 "ts": "2026-12-01T19:38:37-0500",
@@ -19430,6 +19420,28 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j19"
+},
+{
+"id": "wf_bbd39c59a3",
+"ts": "2026-12-01T20:37:28-0500",
+"a": "bowl",
+"b": "ubkd",
+"code": "bowl.interactwith(ubkd){ ubkd.receives(bowl.something); }",
+"text": "The ubkd now remembers the bowl: Someone at the projector saw the bowl meets the ubkd.",
+"author": "cos",
+"run": "run-10dc",
+"card": "w20"
+},
+{
+"id": "wf_cd8c9367b3",
+"ts": "2026-12-01T22:25:18-0500",
+"a": "carbohydrates_maggi",
+"b": "florida",
+"code": "carbohydrates_maggi.interactwith(florida){ florida.receives(carbohydrates_maggi.joke); … }",
+"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the florida, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j1"
 }
 ],
 "memories": [
@@ -19533,5 +19545,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-01T20:03:21-0500"
+"updated": "2026-12-01T22:25:18-0500"
 }
