@@ -7381,26 +7381,6 @@
 ],
 "mount_mercy": [
 {
-"id": "wf_fdfc2c242c",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the mount mercy, and Bisola reads the name twice.",
-"code": "ikeja.interactwith(mount_mercy){ mount_mercy.receives(ikeja.envelope); … }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "ikeja"
-},
-{
-"id": "wt_37162607ce",
-"kind": "func_call",
-"text": "Someone at the projector saw the mount mercy gets tangled up with the yaba.",
-"code": "mount_mercy.interactwith(yaba);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w11",
-"other": null
-},
-{
 "id": "wt_7dc9c81b57",
 "kind": "func_call",
 "text": "Someone at the projector saw the mount mercy passes over the bus.",
@@ -7429,6 +7409,26 @@
 "run": "run-10dc",
 "card": "w27",
 "other": null
+},
+{
+"id": "wt_5e5418d2df",
+"kind": "func_call",
+"text": "Someone at the projector saw the mount mercy meets the bus.",
+"code": "mount_mercy.meets(bus);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w28",
+"other": null
+},
+{
+"id": "wf_53ccc3927e",
+"kind": "consequence",
+"text": "The mount mercy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bus.interactwith(mount_mercy){ mount_mercy.receives(bus.envelope); mount_mercy.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "bus"
 }
 ],
 "ikeja": [
@@ -11489,26 +11489,6 @@
 ],
 "person": [
 {
-"id": "wt_3234258790",
-"kind": "func_call",
-"text": "Someone at the projector tapped the oh pls shaaatttaaapppp figure and called person.rest(what=money:Thing) from j26, first seated in run-788e05 j4.",
-"code": "person.rest('money');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_5b904ab848",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject fourth and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_ffe69bb779",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
@@ -11533,6 +11513,26 @@
 "kind": "func_call",
 "text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_72c46cefd5",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_d41ff889b7",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=thryd:Thing) from j27, first seated in run-788e05 j4.",
+"code": "person.rest('thryd');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -15639,16 +15639,6 @@
 ],
 "ashc": [
 {
-"id": "wt_1543437740",
-"kind": "func_call",
-"text": "The ashc hears it (because person.rest(what=brokenblue:Thing) from j24).",
-"code": "ashc.hears(notnotnotnotyn_apr_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_7111500285",
 "kind": "consequence",
 "text": "ripple: ashc.receives(freak.hook); ashc.set('hook', 'left the shores of our tongues');",
@@ -15680,6 +15670,16 @@
 },
 {
 "id": "wt_af0b1cd1d8",
+"kind": "func_call",
+"text": "The ashc hears it (because person.rest(what=thryd:Thing) from j27).",
+"code": "ashc.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_172de13ddc",
 "kind": "func_call",
 "text": "The ashc hears it (because person.rest(what=thryd:Thing) from j27).",
 "code": "ashc.hears(notnotnotnotyn_nov_figure, 'rest');",
@@ -15889,16 +15889,6 @@
 ],
 "anyway": [
 {
-"id": "wt_36bc784a38",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_0fe0c4df82",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
@@ -15933,6 +15923,16 @@
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "anyway.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_60cc110200",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -15975,26 +15975,6 @@
 ],
 "baba": [
 {
-"id": "wt_5494516d58",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_90e5eedba8",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=money:Thing) from j26).",
-"code": "baba.hears(oh_pls_shaaatttaaapppp_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_3240c7c5b8",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
@@ -16019,6 +15999,26 @@
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "baba.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_71cb33736e",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_a09f7b927e",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=thryd:Thing) from j27).",
+"code": "baba.hears(notnotnotnotyn_nov_figure, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -16050,16 +16050,6 @@
 }
 ],
 "because": [
-{
-"id": "wt_287186f4b7",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
 {
 "id": "wt_0ed51f7966",
 "kind": "func_call",
@@ -16095,6 +16085,16 @@
 "kind": "func_call",
 "text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "because.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_33f248d232",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -18929,16 +18929,6 @@
 ],
 "broken": [
 {
-"id": "wt_ac6ec9e843",
-"kind": "state",
-"text": "Broken interacts with freak.",
-"code": "broken.interactwith(freak);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_5252933ab2",
 "kind": "func_call",
 "text": "The broken hears it (because person.rest(what=brokenblue:Thing) from j24).",
@@ -18970,6 +18960,16 @@
 },
 {
 "id": "wt_4732211d21",
+"kind": "func_call",
+"text": "The broken hears it (because person.rest(what=thryd:Thing) from j27).",
+"code": "broken.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_23a18e34b2",
 "kind": "func_call",
 "text": "The broken hears it (because person.rest(what=thryd:Thing) from j27).",
 "code": "broken.hears(notnotnotnotyn_nov_figure, 'rest');",
@@ -19296,31 +19296,21 @@
 "card": "w4",
 "other": null
 }
+],
+"know_youre_trying": [
+{
+"id": "wf_cb5ee472bc",
+"kind": "consequence",
+"text": "The know youre trying leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_may.interactwith(know_youre_trying){ know_youre_trying.receives(notnotnotnotyn_may.envelope); know_youre_trying.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "notnotnotnotyn_may"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_1a46ef299e",
-"ts": "2026-12-02T01:16:00-0500",
-"a": null,
-"b": "bombay",
-"code": "bombay.receives(nigeria.hook); bombay.set('negative', 'ideas would look something like this');",
-"text": "ripple: bombay.receives(nigeria.hook); bombay.set('negative', 'ideas would look something like this');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j22"
-},
-{
-"id": "wt_5f141a14bb",
-"ts": "2026-12-02T01:16:02-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(life.seniorboys); freak.set('blue', 'run and then life goes on, jesus is alive inside them. seniorboys');",
-"text": "ripple: freak.receives(life.seniorboys); freak.set('blue', 'run and then life goes on, jesus is alive inside them. seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j23"
-},
 {
 "id": "wt_60e7a738b4",
 "ts": "2026-12-02T01:16:02-0500",
@@ -19738,6 +19728,28 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j6"
+},
+{
+"id": "wf_cb5ee472bc",
+"ts": "2026-12-02T05:35:48-0500",
+"a": "notnotnotnotyn_may",
+"b": "know_youre_trying",
+"code": "notnotnotnotyn_may.interactwith(know_youre_trying){ know_youre_trying.receives(notnotnotnotyn_may.envelope); know_youre_trying.remembers(bisola, 'brown envelope'); }",
+"text": "The know youre trying leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
+},
+{
+"id": "wf_53ccc3927e",
+"ts": "2026-12-02T05:38:01-0500",
+"a": "bus",
+"b": "mount_mercy",
+"code": "bus.interactwith(mount_mercy){ mount_mercy.receives(bus.envelope); mount_mercy.remembers(bisola, 'brown envelope'); }",
+"text": "The mount mercy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -19841,5 +19853,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-02T05:17:54-0500"
+"updated": "2026-12-02T05:38:01-0500"
 }
