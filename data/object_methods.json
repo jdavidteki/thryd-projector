@@ -41063,7 +41063,8 @@
    "method": "receives",
    "args": [
     "match.care",
-    "broken.blue"
+    "broken.blue",
+    "freak.blue"
    ],
    "runs": [
     "run-606ed7",
@@ -41077,8 +41078,34 @@
     "emoji": "🐆",
     "at": "2026-11-30T02:26:31-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "seniorboys.receives(freak.blue)",
+     "emoji": "☔",
+     "arg": "freak.blue",
+     "run": "run-10dc",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "#seniorboys - true love isn't [[necessary]]ly good love",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"he is [[sbk]] alive.",
+     "consequence_job": "j25",
+     "resolved": "seniorboys.receives(what=freakblue:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "freakblue",
+       "from_run": "run-10dc",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.receives(broken.blue)",
      "emoji": "⭐",
@@ -41144,6 +41171,14 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(broken.blue)",
+     "run": "run-10dc",
+     "job": "j24",
+     "at": "2026-12-02T01:16:03-05:00",
+     "why": "same method"
+    },
+    {
      "id": "god.receives",
      "title": "god.receives(nigeria.broken)",
      "run": "run-10dc",
@@ -41165,14 +41200,6 @@
      "run": "run-10dc",
      "job": "j21",
      "at": "2026-12-01T23:16:55-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "nigeria.receives",
-     "title": "nigeria.receives(freak.broken)",
-     "run": "run-10dc",
-     "job": "j16",
-     "at": "2026-12-01T19:38:13-05:00",
      "why": "same method"
     }
    ],
@@ -47840,8 +47867,35 @@
     "emoji": "🥁",
     "at": "2026-12-01T19:38:13-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "freak.interactwith(nigeria)",
+     "emoji": "🌈",
+     "arg": "nigeria",
+     "run": "run-10dc",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "where do words go after they've left the shores of our tongues?",
+       "year": "2022",
+       "id": "1542693334803775489"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"he is [[sbk]] alive.",
+     "consequence_job": "j25",
+     "resolved": "freak.interactwith(what=nigeria:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeria",
+       "from_run": "run-10dc",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "freak.interactwith(nigeria)",
      "emoji": "🧪",
@@ -47856,12 +47910,12 @@
      ],
      "consequence": "What just happened: The last card asked for the next line, the one that answers \"i immediately knew something had happened\".",
      "consequence_job": "j23",
-     "resolved": "freak.interactwith(what=freakblue:Thing) from j22",
+     "resolved": "freak.interactwith(what=waz:Thing) from j22",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "freakblue",
+       "instance": "waz",
        "from_run": "run-10dc",
        "from_job": "j22",
        "source": "pick"
@@ -47907,6 +47961,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "broken.interactwith",
+     "title": "broken.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j24",
+     "at": "2026-12-02T01:16:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "sbk.interactwith",
+     "title": "sbk.interactwith(nigeria)",
+     "run": "run-10dc",
+     "job": "j23",
+     "at": "2026-12-02T01:16:01-05:00",
+     "why": "same method"
+    },
+    {
      "id": "god.interactwith",
      "title": "god.interactwith(freak)",
      "run": "run-10dc",
@@ -47920,22 +47990,6 @@
      "run": "run-10dc",
      "job": "j20",
      "at": "2026-12-01T22:41:01-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "wynwood.interactwith",
-     "title": "wynwood.interactwith(cooler)",
-     "run": "run-10dc",
-     "job": "j19",
-     "at": "2026-12-01T20:02:49-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "pure_water_cooler.interactwith",
-     "title": "pure_water_cooler.interactwith(cooler)",
-     "run": "run-10dc",
-     "job": "j17",
-     "at": "2026-12-01T19:46:29-05:00",
      "why": "same method"
     }
    ],
@@ -48103,12 +48157,12 @@
      ],
      "consequence": "What just happened: The last card asked for the next line, the one that answers \"i immediately knew something had happened\".",
      "consequence_job": "j23",
-     "resolved": "nigeria.receives(what=freakblue:Thing) from j22",
+     "resolved": "nigeria.receives(what=waz:Thing) from j22",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "freakblue",
+       "instance": "waz",
        "from_run": "run-10dc",
        "from_job": "j22",
        "source": "pick"
@@ -49696,12 +49750,12 @@
      "tweets": [],
      "consequence": "The lines that landed: \"then that line go run and then #life goes on\", \"so what happens when these ideas clash?- conflict #textyng #seniorgehs\", \"pastor: God is in control of your future\" and \"he is [[sbk]] alive!!!",
      "consequence_job": "j24",
-     "resolved": "sbk.interactwith(what=nigeria:Thing) from j23",
+     "resolved": "sbk.interactwith(what=nigeriabroken:Thing) from j23",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "nigeria",
+       "instance": "nigeriabroken",
        "from_run": "run-10dc",
        "from_job": "j23",
        "source": "pick"
@@ -49957,6 +50011,197 @@
    ],
    "faded": false,
    "last_run": "run-10dc"
+  },
+  "lie.set": {
+   "object": "lie",
+   "method": "set",
+   "args": [
+    "wwhm"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j25",
+    "card": "w25",
+    "title": "lie.set(wwhm)",
+    "emoji": "🦚",
+    "at": "2026-12-02T01:56:26-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "lie.set(wwhm)",
+     "emoji": "🦚",
+     "arg": "wwhm",
+     "run": "run-10dc",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "#thryd[[wwhm]] - i [[lie]]d",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"he is [[sbk]] alive.",
+     "consequence_job": "j25",
+     "resolved": "lie.set(what=wwhm:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "wwhm",
+       "from_run": "run-10dc",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "wwhm",
+      "first_run": "run-10dc",
+      "first_job": "j25"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "inside.set",
+     "title": "inside.set(hot)",
+     "run": "run-10dc",
+     "job": "j24",
+     "at": "2026-12-02T01:16:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "textyng.set",
+     "title": "textyng.set(happens)",
+     "run": "run-10dc",
+     "job": "j23",
+     "at": "2026-12-02T01:16:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jesus.set",
+     "title": "jesus.set(waz)",
+     "run": "run-10dc",
+     "job": "j22",
+     "at": "2026-12-02T01:15:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(two)",
+     "run": "run-10dc",
+     "job": "j21",
+     "at": "2026-12-01T23:16:55-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "wynwood.love": {
+   "object": "wynwood",
+   "method": "love",
+   "args": [
+    "love"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j25",
+    "card": "w25",
+    "title": "wynwood.love(love)",
+    "emoji": "🦩",
+    "at": "2026-12-02T01:56:26-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "wynwood.love(love)",
+     "emoji": "🦩",
+     "arg": "love",
+     "run": "run-10dc",
+     "job": "j25",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"he is [[sbk]] alive.",
+     "consequence_job": "j25",
+     "resolved": "wynwood.love(feeling=love:Feeling) from j25",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "love",
+       "from_run": "run-10dc",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "feeling",
+      "class": "Feeling",
+      "default": "love",
+      "first_run": "run-5a58c4",
+      "first_job": "j58"
+     }
+    ],
+    "text": "love(feeling: Feeling)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "football.love",
+     "title": "football.love(first)",
+     "run": "run-606ed7",
+     "job": "j21",
+     "at": "2026-11-30T02:28:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "textyng.love",
+     "title": "textyng.love(seniorgehs)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.love",
+     "title": "match.love(love)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.love",
+     "title": "oyinboman.love(first)",
+     "run": "run-606ed7",
+     "job": "j7",
+     "at": "2026-11-29T12:50:48-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -55483,7 +55728,8 @@
    "lie.truth",
    "lie.need",
    "lie.receives",
-   "lie.fall"
+   "lie.fall",
+   "lie.set"
   ],
   "lie_figure": [
    "person.rest"
@@ -56727,7 +56973,8 @@
   "wynwood": [
    "wynwood.arrivesat",
    "wynwood.interactwith",
-   "wynwood.passes"
+   "wynwood.passes",
+   "wynwood.love"
   ],
   "y": [
    "y.np"
@@ -57684,6 +57931,16 @@
     "title": "829. a day in the life of god",
     "funcs": [
      "[nau,god].map"
+    ]
+   }
+  ],
+  "anirban_ghosh": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -64060,6 +64317,16 @@
     ]
    }
   ],
+  "cyrus_beene": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "d1": [
    {
     "scope": "safe",
@@ -64303,6 +64570,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "daichi_kaneshiro": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -66209,6 +66486,16 @@
     ]
    }
   ],
+  "fitzgerald_grant": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "flexes_figure": [
    {
     "scope": "safe",
@@ -66866,6 +67153,26 @@
     ]
    }
   ],
+  "fumiko_nishi": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "fumiko_onishi": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "future_figure": [
    {
     "scope": "safe",
@@ -67056,6 +67363,16 @@
     ]
    }
   ],
+  "gopal_das": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "grok_aunty_figure": [
    {
     "scope": "safe",
@@ -67074,6 +67391,16 @@
     "title": "1210. growth",
     "funcs": [
      "calla.scroll"
+    ]
+   }
+  ],
+  "guarda_municipal_officer_lapa": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -67218,6 +67545,16 @@
     "title": "829. a day in the life of god",
     "funcs": [
      "[nau,god].map"
+    ]
+   }
+  ],
+  "haruka_tanimoto": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -67640,6 +67977,8 @@
     "from": "ee265b66263b",
     "title": "hope",
     "funcs": [
+     "wynwood.love",
+     "lie.set",
      "freak.meets",
      "broken.interactwith",
      "sbk.interactwith",
@@ -68762,6 +69101,16 @@
     ]
    }
   ],
+  "isamu_hayashida": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "itmoai": [
    {
     "scope": "run",
@@ -69771,6 +70120,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "kenta_morishita": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -73301,6 +73660,16 @@
     ]
    }
   ],
+  "mellie_grant": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "mfjpm_subject": [
    {
     "scope": "safe",
@@ -74539,6 +74908,16 @@
     "funcs": [
      "part.smell",
      "kazeem.smell"
+    ]
+   }
+  ],
+  "mitali_sen": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -75806,6 +76185,16 @@
     ]
    }
   ],
+  "olivia_pope": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "one_want_tiffany_figure": [
    {
     "scope": "safe",
@@ -76642,6 +77031,16 @@
     ]
    }
   ],
+  "pm_officer_copacabana": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "poetry_figure": [
    {
     "scope": "safe",
@@ -76670,6 +77069,16 @@
     "funcs": [
      "daddy.set",
      "teo.know"
+    ]
+   }
+  ],
+  "pol_cia_militar_officer_copacabana_blit": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -76841,6 +77250,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "president_fitzgerald_grant_iii_fitz": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -78514,6 +78933,26 @@
     ]
    }
   ],
+  "ry_suke_nishi": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "ryosuke_onishi": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "sandal": [
    {
     "scope": "run",
@@ -78977,6 +79416,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "shyamoli_chatterjee": [
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -81072,6 +81521,14 @@
    },
    {
     "scope": "safe",
+    "from": "2e517b554974",
+    "title": "911. social security and good marriages",
+    "funcs": [
+     "lie.set"
+    ]
+   },
+   {
+    "scope": "safe",
     "from": "bec58eab522c",
     "title": "807. you know africans nau",
     "funcs": [
@@ -81817,6 +82274,14 @@
      "calla.want",
      "dez.bow",
      "blender.line"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "957766944d23",
+    "title": "403. true love",
+    "funcs": [
+     "seniorboys.receives"
     ]
    }
   ],
@@ -83728,7 +84193,9 @@
     "life.run",
     "sbk.interactwith",
     "broken.interactwith",
-    "freak.meets"
+    "freak.meets",
+    "lie.set",
+    "wynwood.love"
    ]
   },
   "run-2716": {
@@ -84487,6 +84954,14 @@
    "safe": "ef623c79ddb7",
    "funcs": []
   },
+  "run-febe": {
+   "safe": "957766944d23",
+   "funcs": []
+  },
+  "run-g1-A": {
+   "safe": "957766944d23",
+   "funcs": []
+  },
   "run-g1-B": {
    "safe": "e164727d4c98",
    "funcs": [
@@ -84521,6 +84996,10 @@
   },
   "run-merge-church": {
    "safe": "ef623c79ddb7",
+   "funcs": []
+  },
+  "run-merge-m1": {
+   "safe": "957766944d23",
    "funcs": []
   },
   "story-4b1689": {
@@ -85224,6 +85703,13 @@
    "title": "lost lately",
    "funcs": [
     "wynwood.interactwith"
+   ],
+   "runs": []
+  },
+  "2e517b554974": {
+   "title": "911. social security and good marriages",
+   "funcs": [
+    "lie.set"
    ],
    "runs": []
   },
@@ -86604,6 +87090,17 @@
     "run-2eb42d"
    ]
   },
+  "957766944d23": {
+   "title": "403. true love",
+   "funcs": [
+    "seniorboys.receives"
+   ],
+   "runs": [
+    "run-febe",
+    "run-g1-A",
+    "run-merge-m1"
+   ]
+  },
   "95c536f4481b": {
    "title": "615. when you know you should drink water but coca-cola is life",
    "funcs": [
@@ -87717,7 +88214,9 @@
     "life.run",
     "sbk.interactwith",
     "broken.interactwith",
-    "freak.meets"
+    "freak.meets",
+    "lie.set",
+    "wynwood.love"
    ],
    "runs": [
     "run-10dc"
@@ -88670,6 +89169,7 @@
    "5a58c4d9b35f"
   ],
   "1*MPbkmimVouS6PjL30EIDOA.gif": [
+   "957766944d23",
    "1dde946f3407"
   ],
   "1*nO_c5Fhrmc182GE_F0zVwQ.gif": [
@@ -88889,6 +89389,7 @@
    "ba87d1a4bdd9"
   ],
   "1*sWCpMztfLG_hphViMfsiZQ.gif": [
+   "2e517b554974",
    "bec58eab522c",
    "1eb61f9a5956"
   ],
@@ -89845,6 +90346,7 @@
   "1*MPbkmimVouS6PjL30EIDOA.gif": {
    "runs": [],
    "safes": [
+    "957766944d23",
     "1dde946f3407"
    ]
   },
@@ -89952,6 +90454,7 @@
   "1*sWCpMztfLG_hphViMfsiZQ.gif": {
    "runs": [],
    "safes": [
+    "2e517b554974",
     "bec58eab522c",
     "1eb61f9a5956"
    ]
@@ -91281,7 +91784,8 @@
    "lie.truth",
    "lie.need",
    "lie.receives",
-   "lie.fall"
+   "lie.fall",
+   "lie.set"
   ],
   "life": [
    "life.give",
@@ -92027,7 +92531,8 @@
   "wynwood": [
    "wynwood.arrivesat",
    "wynwood.interactwith",
-   "wynwood.passes"
+   "wynwood.passes",
+   "wynwood.love"
   ],
   "y": [
    "y.np"
@@ -93078,5 +93583,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-02T01:17:30-05:00"
+ "updated": "2026-12-02T01:56:50-05:00"
 }
