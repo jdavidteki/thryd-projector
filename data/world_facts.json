@@ -7029,16 +7029,6 @@
 ],
 "quiet_stretch_sand": [
 {
-"id": "wf_9a4ce30914",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the morning at the quiet stretch sand.",
-"code": "marker_b.interactwith(quiet_stretch_sand){ quiet_stretch_sand.receives(marker_b.envelope); quiet_stretch_sand.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_b"
-},
-{
 "id": "wf_b6ef76feb0",
 "kind": "consequence",
 "text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up beside the morning at the quiet stretch sand.",
@@ -7077,6 +7067,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "matbaotstaili"
+},
+{
+"id": "wf_61477a269c",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the morning at the quiet stretch sand.",
+"code": "sandal.interactwith(quiet_stretch_sand){ quiet_stretch_sand.receives(sandal.envelope); quiet_stretch_sand.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "sandal"
 }
 ],
 "teoloveletter": [
@@ -7581,16 +7581,6 @@
 ],
 "oke_ayo_bus": [
 {
-"id": "wf_31b70cf7e8",
-"kind": "consequence",
-"text": "The oke ayo bus now remembers the clock: The clock hears it (because titi.let(what=finish:Thing) from j13).",
-"code": "clock.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(clock.something); }",
-"author": "cos",
-"run": "run-788e05",
-"card": "j13",
-"other": "clock"
-},
-{
 "id": "wt_595fee1528",
 "kind": "func_call",
 "text": "Someone at the projector saw the oke ayo bus pass over the cup.",
@@ -7628,6 +7618,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_fc7e8c43f0",
+"kind": "func_call",
+"text": "Someone at the projector saw the oke ayo bus get tangled up with the clock.",
+"code": "oke_ayo_bus.interactwith(clock);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w27",
 "other": null
 }
 ],
@@ -19226,17 +19226,6 @@
 },
 "consequences": [
 {
-"id": "wt_d1f54db4dc",
-"ts": "2026-12-01T23:16:56-0500",
-"a": null,
-"b": "broken",
-"code": "broken.receives(freak.blue); broken.set('blue', 'eez a bad habit! seniorboys, i\\\\\\'m going to defend you. seniorboys, me to stop reading his tweets');",
-"text": "ripple: broken.receives(freak.blue); broken.set('blue', 'eez a bad habit! seniorboys, i\\\\\\'m going to defend you. seniorboys, me to stop reading his tweets');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j21"
-},
-{
 "id": "wt_7b0021e3ab",
 "ts": "2026-12-01T23:16:56-0500",
 "a": null,
@@ -19664,6 +19653,17 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j1"
+},
+{
+"id": "wf_61477a269c",
+"ts": "2026-12-02T03:25:21-0500",
+"a": "sandal",
+"b": "quiet_stretch_sand",
+"code": "sandal.interactwith(quiet_stretch_sand){ quiet_stretch_sand.receives(sandal.envelope); quiet_stretch_sand.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the morning at the quiet stretch sand.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
 }
 ],
 "memories": [
@@ -19767,5 +19767,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-02T02:54:43-0500"
+"updated": "2026-12-02T03:25:21-0500"
 }
