@@ -46329,9 +46329,9 @@
        "param": "who",
        "class": "Person",
        "instance": "juniorboys",
-       "from_run": "run-10dc",
+       "from_run": "run-cb805f",
        "from_job": "j10",
-       "source": "pick"
+       "source": "original"
       }
      ]
     },
@@ -46355,9 +46355,9 @@
        "param": "who",
        "class": "Person",
        "instance": "juniorboys",
-       "from_run": "run-10dc",
+       "from_run": "run-cb805f",
        "from_job": "j10",
-       "source": "pick"
+       "source": "original"
       }
      ]
     },
@@ -46382,9 +46382,9 @@
        "param": "who",
        "class": "Person",
        "instance": "juniorboys",
-       "from_run": "run-10dc",
+       "from_run": "run-cb805f",
        "from_job": "j10",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -47995,12 +47995,12 @@
      ],
      "consequence": "Where things stand: Everyone is where the last card left them.",
      "consequence_job": "j18",
-     "resolved": "pure_water_cooler.interactwith(what=cooler:Thing) from j17",
+     "resolved": "pure_water_cooler.interactwith(what=last:Thing) from j17",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "cooler",
+       "instance": "last",
        "from_run": "run-10dc",
        "from_job": "j17",
        "source": "pick"
@@ -48077,8 +48077,35 @@
     "emoji": "🪗",
     "at": "2026-12-01T19:46:29-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorboys.meets(pure_water_cooler)",
+     "emoji": "🔮",
+     "arg": "pure_water_cooler",
+     "run": "run-10dc",
+     "job": "j18",
+     "tweets": [
+      {
+       "text": "- family go betray you. na only Jesus fit keep you safe#seniorboys",
+       "year": "2023",
+       "id": "1736220528422105313"
+      }
+     ],
+     "consequence": "na only Jesus fit keep you safe#seniorboys\", \"Generations ripple, [[tiwwn]]!",
+     "consequence_job": "j19",
+     "resolved": "seniorboys.meets(what=purewatercooler:Thing) from j18",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "purewatercooler",
+       "from_run": "run-10dc",
+       "from_job": "j18",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.meets(pure_water_cooler)",
      "emoji": "🪗",
@@ -48094,12 +48121,12 @@
      ],
      "consequence": "The lines that landed: \"last week, dem go come true tomorrow!#seniorboys\", \"i see him always hugging you…touching you.\", \"what happened?\" and \"there is always room for redemption.",
      "consequence_job": "j18",
-     "resolved": "seniorboys.meets(what=purewatercooler:Thing) from j17",
+     "resolved": "seniorboys.meets(what=last:Thing) from j17",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "purewatercooler",
+       "instance": "last",
        "from_run": "run-10dc",
        "from_job": "j17",
        "source": "pick"
@@ -48199,6 +48226,271 @@
    "prior": [],
    "faded": false,
    "last_run": "run-10dc"
+  },
+  "baba.set": {
+   "object": "baba",
+   "method": "set",
+   "args": [
+    "generations"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j18",
+    "card": "w18",
+    "title": "baba.set(generations)",
+    "emoji": "🎐",
+    "at": "2026-12-01T19:53:43-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "baba.set(generations)",
+     "emoji": "🎐",
+     "arg": "generations",
+     "run": "run-10dc",
+     "job": "j18",
+     "tweets": [],
+     "consequence": "na only Jesus fit keep you safe#seniorboys\", \"Generations ripple, [[tiwwn]]!",
+     "consequence_job": "j19",
+     "resolved": "baba.set(what=generations:Thing) from j18",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "generations",
+       "from_run": "run-10dc",
+       "from_job": "j18",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "generations",
+      "first_run": "run-10dc",
+      "first_job": "j18"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(last)",
+     "run": "run-10dc",
+     "job": "j17",
+     "at": "2026-12-01T19:46:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "inside.set",
+     "title": "inside.set(alive)",
+     "run": "run-10dc",
+     "job": "j16",
+     "at": "2026-12-01T19:38:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tsc.set",
+     "title": "tsc.set(politician)",
+     "run": "run-10dc",
+     "job": "j15",
+     "at": "2026-12-01T19:38:11-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(omaylt)",
+     "run": "run-10dc",
+     "job": "j14",
+     "at": "2026-12-01T17:55:11-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "thryd.arrivesat": {
+   "object": "thryd",
+   "method": "arrivesat",
+   "args": [
+    "juniorboys"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j18",
+    "card": "w18",
+    "title": "thryd.arrivesat(juniorboys)",
+    "emoji": "🪄",
+    "at": "2026-12-01T19:53:43-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.arrivesat(juniorboys)",
+     "emoji": "🪄",
+     "arg": "juniorboys",
+     "run": "run-10dc",
+     "job": "j18",
+     "tweets": [
+      {
+       "text": "#thryd - ok, i see this line eez",
+       "year": "2024"
+      }
+     ],
+     "consequence": "baba ibeji!\", \"#thryd - ok, i see this line eez\" and \"what happened to this type of love???\".",
+     "consequence_job": "j19",
+     "resolved": "thryd.arrivesat(who=juniorboys:Person) from j18",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "juniorboys",
+       "from_run": "run-10dc",
+       "from_job": "j18",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "juniorboys",
+      "first_run": "run-cb805f",
+      "first_job": "j10"
+     }
+    ],
+    "text": "arrivesat(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "wynwood.arrivesat",
+     "title": "wynwood.arrivesat(hugging)",
+     "run": "run-10dc",
+     "job": "j17",
+     "at": "2026-12-01T19:46:29-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "wynwood.interactwith": {
+   "object": "wynwood",
+   "method": "interactwith",
+   "args": [
+    "cooler"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j18",
+    "card": "w18",
+    "title": "wynwood.interactwith(cooler)",
+    "emoji": "🧿",
+    "at": "2026-12-01T19:53:43-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "wynwood.interactwith(cooler)",
+     "emoji": "🧿",
+     "arg": "cooler",
+     "run": "run-10dc",
+     "job": "j18",
+     "tweets": [
+      {
+       "text": "what happened to this type of love???",
+       "year": "2021"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"there is always room for redemption.",
+     "consequence_job": "j19",
+     "resolved": "wynwood.interactwith(what=cooler:Thing) from j18",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "cooler",
+       "from_run": "run-10dc",
+       "from_job": "j18",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "cooler",
+      "first_run": "run-2eb42d",
+      "first_job": "j18"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "pure_water_cooler.interactwith",
+     "title": "pure_water_cooler.interactwith(cooler)",
+     "run": "run-10dc",
+     "job": "j17",
+     "at": "2026-12-01T19:46:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.interactwith",
+     "title": "freak.interactwith(nigeria)",
+     "run": "run-10dc",
+     "job": "j16",
+     "at": "2026-12-01T19:38:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.interactwith",
+     "title": "god.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j15",
+     "at": "2026-12-01T19:38:11-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.interactwith",
+     "title": "nigeria.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j14",
+     "at": "2026-12-01T17:55:11-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -52582,7 +52874,8 @@
    "baba.hears",
    "baba.give",
    "baba.receives",
-   "baba.bring"
+   "baba.bring",
+   "baba.set"
   ],
   "back_row_chemistry_subject_third": [
    "person.rest"
@@ -54673,6 +54966,7 @@
    "thryd.hide",
    "thryd.call",
    "thryd.keep",
+   "thryd.arrivesat",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -54945,7 +55239,8 @@
    "wym.dont"
   ],
   "wynwood": [
-   "wynwood.arrivesat"
+   "wynwood.arrivesat",
+   "wynwood.interactwith"
   ],
   "y": [
    "y.np"
@@ -65848,6 +66143,9 @@
     "from": "ee265b66263b",
     "title": "hope",
     "funcs": [
+     "wynwood.interactwith",
+     "thryd.arrivesat",
+     "baba.set",
      "wynwood.arrivesat",
      "seniorboys.meets",
      "pure_water_cooler.interactwith",
@@ -81883,7 +82181,10 @@
     "nigeria.receives",
     "pure_water_cooler.interactwith",
     "seniorboys.meets",
-    "wynwood.arrivesat"
+    "wynwood.arrivesat",
+    "baba.set",
+    "thryd.arrivesat",
+    "wynwood.interactwith"
    ]
   },
   "run-2716": {
@@ -83709,7 +84010,8 @@
    "title": "that type of love",
    "funcs": [
     "friends.grow",
-    "pure_water_cooler.interactwith"
+    "pure_water_cooler.interactwith",
+    "wynwood.interactwith"
    ],
    "runs": []
   },
@@ -84056,7 +84358,8 @@
     "can.slap",
     "thryd.return",
     "thryd.receives",
-    "thryd.hide"
+    "thryd.hide",
+    "thryd.arrivesat"
    ],
    "runs": []
   },
@@ -85823,7 +86126,10 @@
     "nigeria.receives",
     "pure_water_cooler.interactwith",
     "seniorboys.meets",
-    "wynwood.arrivesat"
+    "wynwood.arrivesat",
+    "baba.set",
+    "thryd.arrivesat",
+    "wynwood.interactwith"
    ],
    "runs": [
     "run-10dc"
@@ -88740,7 +89046,8 @@
    "baba.hears",
    "baba.give",
    "baba.receives",
-   "baba.bring"
+   "baba.bring",
+   "baba.set"
   ],
   "beat": [
    "beat.out"
@@ -89902,6 +90209,7 @@
    "thryd.hide",
    "thryd.call",
    "thryd.keep",
+   "thryd.arrivesat",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -90078,7 +90386,8 @@
    "wym.dont"
   ],
   "wynwood": [
-   "wynwood.arrivesat"
+   "wynwood.arrivesat",
+   "wynwood.interactwith"
   ],
   "y": [
    "y.np"
@@ -91080,6 +91389,7 @@
   ],
   "run-10dc": [
    "ashc",
+   "baba",
    "daddy",
    "freak",
    "glass",
@@ -91117,5 +91427,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-01T19:48:00-05:00"
+ "updated": "2026-12-01T19:54:01-05:00"
 }
