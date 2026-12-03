@@ -3015,16 +3015,6 @@
 ],
 "bed": [
 {
-"id": "wf_3bbe2b5519",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
-"code": "marker_b.interactwith(bed){ bed.receives(marker_b.envelope); bed.remembers(bisola, 'brown envelope'); bed.tucks(marker_b, 'yaba bookshop receipt into the egbe note'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_b"
-},
-{
 "id": "wf_315f475672",
 "kind": "consequence",
 "text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
@@ -3053,6 +3043,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "tie"
+},
+{
+"id": "wt_485343960e",
+"kind": "func_call",
+"text": "Someone at the projector saw the bed meets the bicycle scene figure.",
+"code": "bed.meets(bicycle_scene_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
+"other": null
 },
 {
 "id": "wt_740c0937a2",
@@ -7653,16 +7653,6 @@
 ],
 "abeokuta_parlour": [
 {
-"id": "wt_d524f8c2c4",
-"kind": "consequence",
-"text": "In the Abeokuta parlour the radio sermon about God needing our praise is turned down and the women under the dryers go quiet, the same gist now said in two places.",
-"code": "abeokuta_parlour.receives(no_palmgrove_close.gist); abeokuta_parlour.set('radio', 'turned down when the sermon says god needs our praise, the dryers go quiet');",
-"author": "cos",
-"run": "run-788e05",
-"card": "j10",
-"other": "no_palmgrove_close"
-},
-{
 "id": "wt_70ec402565",
 "kind": "func_call",
 "text": "Someone at the projector saw the abeokuta parlour gets tangled up with the notnotnotnotyn mar figure.",
@@ -7701,6 +7691,16 @@
 "run": "run-10dc",
 "card": "w28",
 "other": null
+},
+{
+"id": "wf_922dc735a8",
+"kind": "consequence",
+"text": "The abeokuta parlour now remembers the surulere party hall: Someone at the projector saw the surulere party hall gets tangled up with the.",
+"code": "surulere_party_hall.interactwith(abeokuta_parlour){ abeokuta_parlour.receives(surulere_party_hall.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w17",
+"other": "surulere_party_hall"
 }
 ],
 "uch": [
@@ -7713,6 +7713,16 @@
 "run": "run-g1-B",
 "card": "j6",
 "other": "mrs_morenike_daramola"
+},
+{
+"id": "wt_67ca30c094",
+"kind": "func_call",
+"text": "Someone at the projector saw the uch gets tangled up with the notnotnotnotyn mar figure.",
+"code": "uch.interactwith(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
+"other": null
 }
 ],
 "surulere_party_hall": [
@@ -19584,17 +19594,6 @@
 },
 "consequences": [
 {
-"id": "wt_32f2fe949a",
-"ts": "2026-12-02T23:36:38-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.hook); freak.set('blue', 'niggas! and you no be star, but always cold inside your room, ttb bulb');",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('blue', 'niggas! and you no be star, but always cold inside your room, ttb bulb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j31"
-},
-{
 "id": "wt_ae011a882b",
 "ts": "2026-12-02T23:36:38-0500",
 "a": null,
@@ -20022,6 +20021,17 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j6"
+},
+{
+"id": "wf_922dc735a8",
+"ts": "2026-12-03T10:28:56-0500",
+"a": "surulere_party_hall",
+"b": "abeokuta_parlour",
+"code": "surulere_party_hall.interactwith(abeokuta_parlour){ abeokuta_parlour.receives(surulere_party_hall.something); }",
+"text": "The abeokuta parlour now remembers the surulere party hall: Someone at the projector saw the surulere party hall gets tangled up with the.",
+"author": "cos",
+"run": "run-10dc",
+"card": "w17"
 }
 ],
 "memories": [
@@ -20125,5 +20135,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-03T10:27:56-0500"
+"updated": "2026-12-03T10:28:57-0500"
 }
