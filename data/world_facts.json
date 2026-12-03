@@ -16647,16 +16647,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_3dcf168977",
-"kind": "state",
-"text": "Seniorboys sets money: look at him and see money",
-"code": "seniorboys.set('money', 'look at him and see money');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_2ab76ac898",
 "kind": "consequence",
 "text": "ripple: seniorboys.receives(broken.blue); seniorboys.set('last', 'tv is over. am ur last, eez a bad habit! seniorboys');",
@@ -16695,6 +16685,16 @@
 "run": "run-10dc",
 "card": "j37",
 "other": null
+},
+{
+"id": "wt_d781d80a76",
+"kind": "consequence",
+"text": "Kazeem says money is the last thing on his mind, so the senior boys let him pick up the bill, and the scene they remember is Kazeem paying for the round.",
+"code": "kazeem.interactwith(seniorboys){ kazeem.set('money','the last thing on his mind'); … }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j37",
+"other": "kazeem"
 }
 ],
 "notnotnotnotyn_mar_figure": [
@@ -18775,16 +18775,6 @@
 ],
 "freak": [
 {
-"id": "wt_7805036062",
-"kind": "state",
-"text": "Freak run late: future’s uncertain",
-"code": "freak.run(late);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j36",
-"other": null
-},
-{
 "id": "wt_eefaa237d2",
 "kind": "consequence",
 "text": "ripple: freak.receives(god.wen); freak.set('blue', 'do ywa own o! seniorgehs 🤣🤣🤣, i dey go? thank god!\\\\\\' ttb');",
@@ -18823,19 +18813,19 @@
 "run": "run-10dc",
 "card": "j37",
 "other": null
+},
+{
+"id": "wt_7494eb9360",
+"kind": "consequence",
+"text": "The woman who cut in hands Freak her evidence, and Freak's hope turns into a second opinion from another doctor.",
+"code": "woman.interactwith(freak){ freak.receives(woman.evidence); freak.set('hope','a second opinion from another doctor'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j37",
+"other": "woman"
 }
 ],
 "nigeria": [
-{
-"id": "wt_8e21eee2b7",
-"kind": "consequence",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'do ywa own o! seniorgehs 🤣🤣🤣, i dey go? thank god!\\\\\\' ttb');",
-"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'do ywa own o! seniorgehs 🤣🤣🤣, i dey go? thank god!\\\\\\' ttb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j36",
-"other": null
-},
 {
 "id": "wt_4d91f0a685",
 "kind": "consequence",
@@ -18875,6 +18865,16 @@
 "run": "run-10dc",
 "card": "j37",
 "other": null
+},
+{
+"id": "wt_95e5334d7c",
+"kind": "consequence",
+"text": "The second opinion travels the wire from Cincinnati through Rubochi to Bombay, and it becomes the hook the whole story hangs on.",
+"code": "freak.interactwith(nigeria){ nigeria.receives(freak.hope); nigeria.set('hook','a second opinion carried from Cincinnati to Bombay'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j37",
+"other": "freak"
 }
 ],
 "uncle": [
@@ -19590,75 +19590,45 @@
 "card": "j25",
 "other": "wynwood"
 }
+],
+"uncle_dele": [
+{
+"id": "wt_88810b6736",
+"kind": "consequence",
+"text": "After the line 'say that. because see now', Uncle Dele sits offended in the Surulere sitting room with his arms folded.",
+"code": "uncle_dele.set('mood','offended');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j35",
+"other": "surulere_sitting_room"
+}
+],
+"mama_blue": [
+{
+"id": "wt_1be6a4a0ac",
+"kind": "consequence",
+"text": "Mama Blue reads that Uncle Dele is offended and plans to calm him with hot pepper soup.",
+"code": "mama_blue.interactwith(uncle_dele){ mama_blue.receives(uncle_dele.mood); mama_blue.set('plan','serve him hot pepper soup'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j35",
+"other": "uncle_dele"
+}
+],
+"lekki_tollgate": [
+{
+"id": "wt_d01db84100",
+"kind": "consequence",
+"text": "Uncle Dele pushes the soup away, drives off still offended and argues about his change at the Lekki tollgate, so the queue behind him moves slowly.",
+"code": "uncle_dele.interactwith(lekki_tollgate){ lekki_tollgate.receives(uncle_dele.mood); lekki_tollgate.set('queue','slow'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j35",
+"other": "uncle_dele"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_ae011a882b",
-"ts": "2026-12-02T23:36:38-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(god.select); nigeria.set('broken', 'complexes that were not true because, future of africa is sure. seniorboys');",
-"text": "ripple: nigeria.receives(god.select); nigeria.set('broken', 'complexes that were not true because, future of africa is sure. seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j31"
-},
-{
-"id": "wt_ea0e50d76c",
-"ts": "2026-12-02T23:36:38-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.hook); freak.set('broken', 'from and where it is going, but always cold inside your room, ttb bulb');",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('broken', 'from and where it is going, but always cold inside your room, ttb bulb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j31"
-},
-{
-"id": "wt_5a2cbb87bd",
-"ts": "2026-12-02T23:45:29-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(tmiwil.shoot); freak.set('blue', 'gut! @jollz - one hot slap');",
-"text": "ripple: freak.receives(tmiwil.shoot); freak.set('blue', 'gut! @jollz - one hot slap');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32"
-},
-{
-"id": "wt_1b9a312543",
-"ts": "2026-12-02T23:45:29-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'gut! @jollz - one hot slap, true love isn\\\\\\'t ly good love');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'gut! @jollz - one hot slap, true love isn\\\\\\'t ly good love');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32"
-},
-{
-"id": "wt_163e0f3c92",
-"ts": "2026-12-02T23:45:29-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(endsars.broken); freak.set('blue', 'posting are not evidence? sigh endsars');",
-"text": "ripple: freak.receives(endsars.broken); freak.set('blue', 'posting are not evidence? sigh endsars');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32"
-},
-{
-"id": "wt_40a034cbd6",
-"ts": "2026-12-02T23:45:29-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.hook); freak.set('broken', 'make sure you draw your lines, thryd, i see this line eez');",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('broken', 'make sure you draw your lines, thryd, i see this line eez');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32"
-},
 {
 "id": "wt_9fa3933d72",
 "ts": "2026-12-02T23:45:29-0500",
@@ -20032,6 +20002,72 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "w17"
+},
+{
+"id": "wt_88810b6736",
+"ts": "2026-12-03T10:33:42-0500",
+"a": "surulere_sitting_room",
+"b": "uncle_dele",
+"code": "uncle_dele.set('mood','offended');",
+"text": "After the line 'say that. because see now', Uncle Dele sits offended in the Surulere sitting room with his arms folded.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j35"
+},
+{
+"id": "wt_1be6a4a0ac",
+"ts": "2026-12-03T10:33:42-0500",
+"a": "uncle_dele",
+"b": "mama_blue",
+"code": "mama_blue.interactwith(uncle_dele){ mama_blue.receives(uncle_dele.mood); mama_blue.set('plan','serve him hot pepper soup'); }",
+"text": "Mama Blue reads that Uncle Dele is offended and plans to calm him with hot pepper soup.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j35"
+},
+{
+"id": "wt_d01db84100",
+"ts": "2026-12-03T10:33:42-0500",
+"a": "uncle_dele",
+"b": "lekki_tollgate",
+"code": "uncle_dele.interactwith(lekki_tollgate){ lekki_tollgate.receives(uncle_dele.mood); lekki_tollgate.set('queue','slow'); }",
+"text": "Uncle Dele pushes the soup away, drives off still offended and argues about his change at the Lekki tollgate, so the queue behind him moves slowly.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j35"
+},
+{
+"id": "wt_d781d80a76",
+"ts": "2026-12-03T10:33:42-0500",
+"a": "kazeem",
+"b": "seniorboys",
+"code": "kazeem.interactwith(seniorboys){ kazeem.set('money','the last thing on his mind'); … }",
+"text": "Kazeem says money is the last thing on his mind, so the senior boys let him pick up the bill, and the scene they remember is Kazeem paying for the round.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j37"
+},
+{
+"id": "wt_7494eb9360",
+"ts": "2026-12-03T10:33:42-0500",
+"a": "woman",
+"b": "freak",
+"code": "woman.interactwith(freak){ freak.receives(woman.evidence); freak.set('hope','a second opinion from another doctor'); }",
+"text": "The woman who cut in hands Freak her evidence, and Freak's hope turns into a second opinion from another doctor.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j37"
+},
+{
+"id": "wt_95e5334d7c",
+"ts": "2026-12-03T10:33:42-0500",
+"a": "freak",
+"b": "nigeria",
+"code": "freak.interactwith(nigeria){ nigeria.receives(freak.hope); nigeria.set('hook','a second opinion carried from Cincinnati to Bombay'); }",
+"text": "The second opinion travels the wire from Cincinnati through Rubochi to Bombay, and it becomes the hook the whole story hangs on.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j37"
 }
 ],
 "memories": [
@@ -20135,5 +20171,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-03T10:28:57-0500"
+"updated": "2026-12-03T10:34:18-0500"
 }

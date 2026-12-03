@@ -33828,7 +33828,7 @@
   },
   "run-10dc": {
    "forked_from": "safe:ee265b66263b",
-   "head": "6aa67dcb7a",
+   "head": "1a3cbfca9d",
    "commits": [
     {
      "id": "5685711e74",
@@ -38559,7 +38559,7 @@
      }
     },
     {
-     "id": "6bde07d1fc",
+     "id": "810718a780",
      "parent": "8372a45ecc",
      "branch": "run-10dc",
      "job": "j35",
@@ -38647,9 +38647,33 @@
         "code": null,
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_88810b6736",
+        "object": "uncle_dele",
+        "kind": "consequence",
+        "code": "uncle_dele.set('mood','offended');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1be6a4a0ac",
+        "object": "mama_blue",
+        "kind": "consequence",
+        "code": "mama_blue.interactwith(uncle_dele){ mama_blue.receives(uncle_dele.mood); mama_blue.set('plan','serve him hot pepper soup'); }",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d01db84100",
+        "object": "lekki_tollgate",
+        "kind": "consequence",
+        "code": "uncle_dele.interactwith(lekki_tollgate){ lekki_tollgate.receives(uncle_dele.mood); lekki_tollgate.set('queue','slow'); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 10,
+      "facts_total": 13,
       "functions": [
        {
         "func": "thryd.receives",
@@ -38689,8 +38713,8 @@
      }
     },
     {
-     "id": "f20d6d4993",
-     "parent": "6bde07d1fc",
+     "id": "940e00270d",
+     "parent": "810718a780",
      "branch": "run-10dc",
      "job": "j36",
      "at": "2026-12-03T01:55:19-05:00",
@@ -38811,8 +38835,8 @@
      }
     },
     {
-     "id": "37b877ce4f",
-     "parent": "f20d6d4993",
+     "id": "1a95a241c8",
+     "parent": "940e00270d",
      "branch": "run-10dc",
      "job": "j37",
      "at": "2026-12-03T02:12:06-05:00",
@@ -38891,9 +38915,33 @@
         "code": "nigeria.receives(freak.blue); nigeria.set('hook', 'so much happened in this scene, - how we go do now, seniorgehs god, but always cold insid",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_d781d80a76",
+        "object": "seniorboys",
+        "kind": "consequence",
+        "code": "kazeem.interactwith(seniorboys){ kazeem.set('money','the last thing on his mind'); seniorboys.receives(kazeem.money); seniorboys.set('scene'",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7494eb9360",
+        "object": "freak",
+        "kind": "consequence",
+        "code": "woman.interactwith(freak){ freak.receives(woman.evidence); freak.set('hope','a second opinion from another doctor'); }",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_95e5334d7c",
+        "object": "nigeria",
+        "kind": "consequence",
+        "code": "freak.interactwith(nigeria){ nigeria.receives(freak.hope); nigeria.set('hook','a second opinion carried from Cincinnati to Bombay'); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 9,
+      "facts_total": 12,
       "functions": [
        {
         "func": "seniorboys.set",
@@ -38937,8 +38985,8 @@
      }
     },
     {
-     "id": "6aa67dcb7a",
-     "parent": "37b877ce4f",
+     "id": "1a3cbfca9d",
+     "parent": "1a95a241c8",
      "branch": "run-10dc",
      "job": "j38",
      "at": "2026-12-01T22:28:06-0500",
@@ -39066,8 +39114,8 @@
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "27dde42280",
   "run-606ed7": "682ddc27b0",
-  "run-10dc": "6aa67dcb7a"
+  "run-10dc": "1a3cbfca9d"
  },
  "commits": 348,
- "updated": "2026-12-03T10:29:03-05:00"
+ "updated": "2026-12-03T10:34:21-05:00"
 }
