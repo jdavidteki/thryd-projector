@@ -170,7 +170,13 @@
     try{ const S = ST(); if(S && S.markQueued) S.markQueued(line, 'queued\u2026'); }catch(e){}
     try{ if(msg) msg.textContent = 'queued\u2026'; }catch(e){}
   }
+  // v666: wake ping. Fire-and-forget POST to the Vercel wake proxy (signs server-side; no secret in the browser) so Chief of Staff's box wakes after an idle pause. 60 s client throttle.
+  if(!root.__thrydWakePing){ root.__thrydWakePing = function(action, run){
+    try{ const n = Date.now(); if(n - (root.__thrydLastWakeTs || 0) < 60000) return; root.__thrydLastWakeTs = n;
+      fetch('https://thryd-projector-wake.vercel.app/api/wake', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: String(action || 'thryd_button'), run: String(run || '')}), keepalive: true}).catch(() => {});
+    }catch(e){} }; }
   function submitNow(ev, how){
+    try{ root.__thrydWakePing('typeline_send', (ST().currentRun && ST().currentRun()) || ''); }catch(e){}
     if(ev){ ev.preventDefault(); ev.stopPropagation(); }
     const now = Date.now();
     if(now - lastSub < 400) return;

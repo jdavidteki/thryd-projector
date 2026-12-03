@@ -1401,7 +1401,13 @@ function stripTweetUrls(s){
   }
 
 
+  // v666: wake ping. Fire-and-forget POST to the Vercel wake proxy (signs server-side; no secret in the browser) so Chief of Staff's box wakes after an idle pause. 60 s client throttle.
+  if(!root.__thrydWakePing){ root.__thrydWakePing = function(action, run){
+    try{ const n = Date.now(); if(n - (root.__thrydLastWakeTs || 0) < 60000) return; root.__thrydLastWakeTs = n;
+      fetch('https://thryd-projector-wake.vercel.app/api/wake', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: String(action || 'thryd_button'), run: String(run || '')}), keepalive: true}).catch(() => {});
+    }catch(e){} }; }
   async function sendCard(btn){
+    try{ root.__thrydWakePing('card_send', currentRun() || ''); }catch(e){}
     if(sending){ setStatus('still sending\u2026', 'busy'); return; }
     if(!card || !card.open){ setStatus('This card is closed \u2014 there is no open job right now.', 'err'); return; }
     if(wasSent(card.job)){ setStatus('Already sent for ' + card.job + ' \u2014 next job coming.', 'ok'); return; }
