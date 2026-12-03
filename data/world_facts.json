@@ -6753,16 +6753,6 @@
 ],
 "jetty_south_pointe": [
 {
-"id": "wf_0cf64fabc7",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the jetty south pointe, and Bisola reads the name twice.",
-"code": "surulere_party_hall.interactwith(jetty_south_pointe){ jetty_south_pointe.receives(surulere_party_hall.envelope); … }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "surulere_party_hall"
-},
-{
 "id": "wf_a75f321ad2",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the jetty south pointe, and Bisola reads the name twice.",
@@ -6801,6 +6791,16 @@
 "run": "run-5a58c4",
 "card": "j8",
 "other": "prior_reality"
+},
+{
+"id": "wf_61f714d274",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the jetty south pointe, and Bisola reads the name twice.",
+"code": "amnhagc.interactwith(jetty_south_pointe){ jetty_south_pointe.receives(amnhagc.envelope); … }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "amnhagc"
 }
 ],
 "plot": [
@@ -7549,26 +7549,6 @@
 ],
 "lagos": [
 {
-"id": "wf_df02abcd3f",
-"kind": "consequence",
-"text": "The lagos now remembers the cup: Someone at the projector saw the cup arrives at the cooler.",
-"code": "cup.interactwith(lagos){ lagos.receives(cup.something); }",
-"author": "cos",
-"run": "run-788e05",
-"card": "w20",
-"other": "cup"
-},
-{
-"id": "wt_e41ae2a7a4",
-"kind": "func_call",
-"text": "Someone at the projector saw the lagos get tangled up with the agenda scene figure.",
-"code": "lagos.interactwith(agenda_scene_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w22",
-"other": null
-},
-{
 "id": "wt_af7e2ff4cd",
 "kind": "func_call",
 "text": "Someone at the projector saw the lagos pass over the bowl.",
@@ -7597,6 +7577,26 @@
 "run": "run-10dc",
 "card": "w26",
 "other": null
+},
+{
+"id": "wt_989c5d34b3",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos meet the notnotnotnotyn nov figure.",
+"code": "lagos.meets(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
+"other": null
+},
+{
+"id": "wf_a48afc7fd2",
+"kind": "consequence",
+"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(lagos){ lagos.receives(notnotnotnotyn_nov.envelope); lagos.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 }
 ],
 "oke_ayo_bus": [
@@ -11341,16 +11341,6 @@
 ],
 "wynwood": [
 {
-"id": "wt_053ab4f94a",
-"kind": "state",
-"text": "Wynwood interacts with cooler.",
-"code": "wynwood.interactwith(cooler);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j19",
-"other": null
-},
-{
 "id": "wt_6be71580b8",
 "kind": "func_call",
 "text": "Someone at the projector saw the wynwood arrives at the cooler.",
@@ -11388,6 +11378,16 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_c6b0857bad",
+"kind": "func_call",
+"text": "Someone at the projector saw the wynwood meets the internet fraudster figure.",
+"code": "wynwood.meets(internet_fraudster_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
 "other": null
 }
 ],
@@ -11499,16 +11499,6 @@
 ],
 "person": [
 {
-"id": "wt_a8587634bf",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_eaf9ad6966",
 "kind": "func_call",
 "text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=lineage:Thing) from j32, first seated in run-788e05 j4.",
@@ -11546,6 +11536,16 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
+"other": null
+},
+{
+"id": "wt_2ebc3b4c6d",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
 "other": null
 }
 ],
@@ -15959,16 +15959,6 @@
 ],
 "anyway": [
 {
-"id": "wt_c3c417bb1c",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_20d5b3b73e",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
@@ -16006,6 +15996,16 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
+"other": null
+},
+{
+"id": "wt_b73f574165",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
 "other": null
 }
 ],
@@ -16045,16 +16045,6 @@
 ],
 "baba": [
 {
-"id": "wt_a86200ac5d",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_6ef9370258",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=lineage:Thing) from j32).",
@@ -16093,6 +16083,16 @@
 "run": "run-788e05",
 "card": "w4",
 "other": null
+},
+{
+"id": "wt_5d6e3420bd",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
+"other": null
 }
 ],
 "ojuelegba_bus_stop_subject_second": [
@@ -16120,16 +16120,6 @@
 }
 ],
 "because": [
-{
-"id": "wt_069d9d1972",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
 {
 "id": "wt_959c0584bd",
 "kind": "func_call",
@@ -16168,6 +16158,16 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
+"other": null
+},
+{
+"id": "wt_be7521dbd3",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-10dc",
+"card": "w38",
 "other": null
 }
 ],
@@ -19558,42 +19558,21 @@
 "card": "w46",
 "other": null
 }
+],
+"internet_fraudster": [
+{
+"id": "wf_6c4771b43a",
+"kind": "consequence",
+"text": "The internet fraudster now remembers the wynwood: Wynwood love love: i love him.",
+"code": "wynwood.interactwith(internet_fraudster){ internet_fraudster.receives(wynwood.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j25",
+"other": "wynwood"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_0ab48225a1",
-"ts": "2026-12-02T23:26:12-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.hook); freak.set('blue', 'seniorgehs god, but always cold inside your room, ttb bulb');",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('blue', 'seniorgehs god, but always cold inside your room, ttb bulb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j30"
-},
-{
-"id": "wt_83a92c05d7",
-"ts": "2026-12-02T23:26:12-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.future); freak.set('broken', 'have to deal with cors? ttb, future of africa is sure. seniorboys');",
-"text": "ripple: freak.receives(nigeria.future); freak.set('broken', 'have to deal with cors? ttb, future of africa is sure. seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j30"
-},
-{
-"id": "wt_1b7dbb1da7",
-"ts": "2026-12-02T23:36:38-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(att.grok); freak.set('blue', 'and it is now top priority, but always cold inside your room');",
-"text": "ripple: freak.receives(att.grok); freak.set('blue', 'and it is now top priority, but always cold inside your room');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j31"
-},
 {
 "id": "wt_98bf0654ee",
 "ts": "2026-12-02T23:36:38-0500",
@@ -20000,6 +19979,39 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j37"
+},
+{
+"id": "wf_61f714d274",
+"ts": "2026-12-03T06:19:55-0500",
+"a": "amnhagc",
+"b": "jetty_south_pointe",
+"code": "amnhagc.interactwith(jetty_south_pointe){ jetty_south_pointe.receives(amnhagc.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the jetty south pointe, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wf_6c4771b43a",
+"ts": "2026-12-03T06:20:50-0500",
+"a": "wynwood",
+"b": "internet_fraudster",
+"code": "wynwood.interactwith(internet_fraudster){ internet_fraudster.receives(wynwood.something); }",
+"text": "The internet fraudster now remembers the wynwood: Wynwood love love: i love him.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j25"
+},
+{
+"id": "wf_a48afc7fd2",
+"ts": "2026-12-03T06:22:35-0500",
+"a": "notnotnotnotyn_nov",
+"b": "lagos",
+"code": "notnotnotnotyn_nov.interactwith(lagos){ lagos.receives(notnotnotnotyn_nov.envelope); lagos.remembers(bisola, 'brown envelope'); }",
+"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -20103,5 +20115,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-03T05:32:44-0500"
+"updated": "2026-12-03T06:22:35-0500"
 }
