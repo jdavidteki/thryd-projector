@@ -1,7 +1,6 @@
 {
-  "transport": "ntfy",
+  "transport": "worker",
   "public": true,
-  "endpoint": "https://ntfy.sh/thryd-projector-box-wake",
-  "poll": "https://ntfy.sh/thryd-projector-box-wake/json?poll=1&since=10m",
-  "note": "Public wake-only topic. The panel posts a lightweight {v:1,type:box_wake,reason:bank_dry|menu,run,job?,action?,ts} ping when the published card bank runs dry after a pick, or when a lock/menu action needs the box immediately. No secrets and no pick payloads. Existing pick delivery stays on the drag intake topic."
+  "endpoint": "https://thryd-projector-wake.thryd-projector.workers.dev",
+  "note": "Public wake relay (Cloudflare Worker thryd-projector-wake; source in tools/wake_worker/worker.js). The panel POSTs {v:1,type:box_wake,reason:bank_dry|menu,run,job?,action?,ts} when the published card bank runs dry after a pick or a lock/menu action needs the box; the Worker validates it and forwards it to the box-wake webhook using encrypted Worker secrets WEBHOOK_URL / WEBHOOK_KEY. No secrets here or in the page. Pick delivery stays on the drag intake ntfy topic."
 }

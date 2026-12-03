@@ -1345,10 +1345,10 @@ function stripTweetUrls(s){
   }
 
 
-  // Public wake-only ntfy topic (no secrets, no pick payloads). Pinged when the published
-  // bank runs dry after a pick, or when a lock/menu action needs the box immediately, so a
-  // cloud poll routine can wake the box. Existing pick delivery (thrydNtfyPost) is unchanged.
-  const WAKE_URL = 'https://ntfy.sh/thryd-projector-box-wake';
+  // Wake ping (no secrets, no pick payloads) to the thryd-projector-wake Cloudflare Worker, which holds the box-wake webhook
+  // key as an encrypted secret. Sent when the published bank runs dry after a pick, or when a lock/menu action needs the box
+  // immediately. Existing pick delivery (thrydNtfyPost / ntfy) is unchanged.
+  const WAKE_URL = 'https://thryd-projector-wake.thryd-projector.workers.dev';
   function bankLeftAfter(run, job){
     const n = jn(job);
     if(!run || !n) return false;
@@ -1373,7 +1373,7 @@ function stripTweetUrls(s){
       if(!body.job) delete body.job;
       if(!body.action) delete body.action;
       if(!body.run) delete body.run;
-      fetch(WAKE_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}).catch(()=>{});
+      fetch(WAKE_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), keepalive:true}).catch(()=>{});
       try{ log({event:'wake_ping', reason:body.reason, run:body.run, job:body.job, action:body.action}); }catch(e){}
     }catch(e){}
   }

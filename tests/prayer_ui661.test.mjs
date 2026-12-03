@@ -21,6 +21,6 @@ test('v661: send-all and pager share one row on short screens; page is kept acro
   assert.match(js, /const id = 'prayers';/);
 });
 test('v661: loader and version', () => {
-  assert.match(html, /job_card\.js\?v=29/);
+  assert.match(html, /job_card\.js\?v=30/);
   assert.match(html, /var VER=663/);
 });
