@@ -449,12 +449,12 @@ test('startup watchdog auto-skips to the next clip when currentTime does not adv
   assert.ok(clips.some(c => c.url === first), first);
   assert.equal(L.audios[0].currentTime, 0);
   const n = L.audioPlays.length;
-  L.flushTimers(6000); await tick(8);
+  L.flushTimers(10000); await tick(8); // v669: dead-man window is 9 s (+1 s pre-play watch), was 6 s
   assert.ok(L.audioPlays.length > n, 'watchdog starts another clip');
   const next = L.audioPlays[L.audioPlays.length-1];
   assert.notEqual(next, first, 'skipped the silent clip');
   assert.ok(clips.some(c => c.url === next));
-  assert.ok(L.ctx.thrydSound.state().bad >= 1, 'silent clip is marked bad');
+  { const st=L.ctx.thrydSound.state(); assert.ok(st.bad + st.slow >= 1, 'silent clip is rested/marked (slow = 10 min cooldown, not a permanent ban)'); }
 });
 
 test('failed clip is blacklisted and not re-picked on the next skip', async () => {
@@ -529,4 +529,42 @@ test('switching between people talking and rain keeps their pools separate', asy
   assert.ok(talkUrls().includes(L.audioPlays[0]));
   await L.ctx.thrydSound.set('rain'); await tick(8);
   assert.ok(rainUrls().includes(L.audioPlays[L.audioPlays.length - 1]));
+});
+
+test('v669 audio-output watchdog: frozen currentTime for 9 s skips to a fresh clip and reports on window.__thrydAudioWatchdog', async () => {
+  const clips = tinyTalk(4);
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: clips });
+  let fake = Date.now(); const RealDate = Date;
+  L.ctx.Date = class extends RealDate { static now(){ return fake; } };
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const wd = L.ctx.__thrydAudioWatchdog;
+  assert.ok(wd && typeof wd.tick === 'function', 'status object exposed');
+  const first = L.audioPlays[0]; const n = L.audioPlays.length;
+  wd.tick(); fake += 3000; wd.tick(); // first sight of the element starts its clock
+  fake += 6000; wd.tick();
+  assert.equal(wd.recoveries, 0, 'not yet (6 s frozen)');
+  fake += 3500; wd.tick(); await tick(8); // 9.5 s frozen
+  assert.equal(wd.recoveries, 1);
+  assert.match(wd.lastReason, /frozen|buffering|paused/);
+  assert.ok(L.audioPlays.length > n, 'advanced to another clip');
+  assert.notEqual(L.audioPlays[L.audioPlays.length-1], first);
+  assert.equal(wd.mode, 'talking');
+});
+
+test('v669 audio-output watchdog: audio that keeps advancing is left alone; off never recovers', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: tinyTalk(3) });
+  let fake = Date.now(); const RealDate = Date;
+  L.ctx.Date = class extends RealDate { static now(){ return fake; } };
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const wd = L.ctx.__thrydAudioWatchdog; wd.tick();
+  for(let i=0;i<6;i++){ fake += 3000; L.audios[L.audios.length-1].currentTime += 3; wd.tick(); }
+  assert.equal(wd.recoveries, 0); assert.equal(wd.playing, true);
+  await L.ctx.thrydSound.set('off'); fake += 60000; wd.tick();
+  assert.equal(wd.recoveries, 0); assert.equal(wd.playing, false);
+});
+
+test('v669 fades never depend on requestAnimationFrame (lowheat pauses rAF in a hidden tab, leaving clips at volume 0)', () => {
+  const i = extrasSrc.indexOf('function talkFade('), j = extrasSrc.indexOf('function talkBindDead');
+  assert.ok(i > 0 && j > i);
+  assert.ok(!/requestAnimationFrame/.test(extrasSrc.slice(i, j)));
 });
