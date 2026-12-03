@@ -1345,39 +1345,6 @@ function stripTweetUrls(s){
   }
 
 
-  // Wake ping (no secrets, no pick payloads) to the thryd-projector-wake Cloudflare Worker, which holds the box-wake webhook
-  // key as an encrypted secret. Sent when the published bank runs dry after a pick, or when a lock/menu action needs the box
-  // immediately. Existing pick delivery (thrydNtfyPost / ntfy) is unchanged.
-  const WAKE_URL = 'https://thryd-projector-wake.thryd-projector.workers.dev';
-  function bankLeftAfter(run, job){
-    const n = jn(job);
-    if(!run || !n) return false;
-    return Object.keys(bankCache).some(k => { const [r, jb] = k.split('|'); return r === run && jn(jb) > n; });
-  }
-  function needsBoxWake(action){
-    const a = String(action || '').trim();
-    if(!a || isPrayerAns(a)) return false;
-    if(isPrayerSendAll(a)) return true;
-    if(/^(lock:\s*)?(souvenir|tweets|publish!?|jump ahead|lock now)$/i.test(a)) return true;
-    if(/^(?:menu:\s*)?(?:seed an agenda|draw a story|draw an agenda)$/i.test(a)) return true;
-    if(/^minutes:\s*\d+/i.test(a)) return true;
-    if(/^live_view/i.test(a.replace(/-/g, '_'))) return true;
-    if(/scene so far|30s\s*scene/i.test(a)) return true;
-    if(/^menu:/i.test(a)) return true;
-    return false;
-  }
-  function pingWake(info){
-    try{
-      const body = {v:1, type:'box_wake', reason:String((info && info.reason) || ''), run:(info && info.run) || undefined,
-        job:(info && info.job) || undefined, action:(info && info.action) || undefined, ts:new Date().toISOString()};
-      if(!body.job) delete body.job;
-      if(!body.action) delete body.action;
-      if(!body.run) delete body.run;
-      fetch(WAKE_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), keepalive:true}).catch(()=>{});
-      try{ log({event:'wake_ping', reason:body.reason, run:body.run, job:body.job, action:body.action}); }catch(e){}
-    }catch(e){}
-  }
-
   async function sendCard(btn){
     if(sending){ setStatus('still sending\u2026', 'busy'); return; }
     if(!card || !card.open){ setStatus('This card is closed \u2014 there is no open job right now.', 'err'); return; }
@@ -1436,7 +1403,6 @@ function stripTweetUrls(s){
       setStatus('Not sent \u2014 ' + friendly(r ? 'HTTP ' + r.status : '') + '. Your pick is kept; tap #thryd again in a moment (same send, no double pick).', 'err'); return;
     }
     ps.r = r;
-    if(!bankLeftAfter(body.run, job)) pingWake({reason:'bank_dry', run:body.run, job});
     markSent(job, card);   // holds the card while the receipt is pending (no second pick)
     logSent({kind: 'pick', run: body.run, job, label: labels.join(', ').slice(0, 80), event_id: eid});
     // v663: ntfy holds the pick now, so the queue keeps it and the next banked card (if any) shows at once.
@@ -1533,7 +1499,6 @@ function stripTweetUrls(s){
     post(body, onRetry).then(async r => {
       if(!(r && r.ok)) return fail(r ? 'HTTP ' + r.status : '');
       pm.r = r;
-      if(needsBoxWake(o.value)) pingWake({reason:'menu', run, job:body.job, action:o.value});
       btn.disabled = false;
       // v661: a prayer Yes / Maybe / No is only held on the box (no wait, no pill); the card moves at once. Send all is a normal waiting tap.
       if(isPrayerAns(o.value)){ if(pendingMenu[o.value] === pm) delete pendingMenu[o.value]; prayerLocal(o); menuNote(o.label + ' held \u2713', 'ok'); try{ render(); }catch(e){} return; }

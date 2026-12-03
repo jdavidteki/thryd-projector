@@ -9,7 +9,7 @@ const st = readFileSync(new URL('assets/stage.js', here), 'utf8');
 
 // pull the floor helpers out of stage.js and run them against a fake stage
 function floorKit(){
-  const a = st.indexOf('const LIVE_FLOOR = 10;');
+  const a = st.indexOf('const LIVE_FLOOR = 24;');
   const b = st.indexOf('S.LIVE_FLOOR = LIVE_FLOOR;');
   assert.ok(a > 0 && b > a, 'floor block present');
   const src = st.slice(a, b);
@@ -31,18 +31,18 @@ test('dwell: animated groups 3.5x a plain still, live views 4x (were 1x/2x and 2
   assert.match(st, /row\.live_view \? LIVE_DWELL_K : \(\(L\.hasAnim \|\| L\.animated\) \? ANIM_DWELL_K : 1\)/);
 });
 
-test('floor is 10 animated cuts; a group holds only if leaving drops the stage under 10', ()=>{
+test('floor is 24 animated cuts; a group holds only if leaving drops the stage under 24', ()=>{
   const {S, k} = floorKit();
-  assert.equal(k.LIVE_FLOOR, 10);
+  assert.equal(k.LIVE_FLOOR, 24);
   const A = group(4, 1), B = group(4, 0), C = group(3, 2), P = group(0, 5);
   S.cuts = [A, B, C, P].flatMap(g => g.cuts);
   assert.equal(k.liveCutsOn(), 11);
   assert.equal(k.floorHolds(P), false, 'a still-only group never holds');
-  assert.equal(k.floorHolds(A), true, '11 - 4 = 7 < 10');
-  const D = group(6, 0); S.cuts = S.cuts.concat(D.cuts);
-  assert.equal(k.liveCutsOn(), 17);
-  assert.equal(k.floorHolds(A), false, '17 - 4 = 13 >= 10, may leave');
-  assert.equal(k.floorHolds(D), false, '17 - 6 = 11 >= 10, may leave');
+  assert.equal(k.floorHolds(A), true, '11 - 4 = 7 < 24');
+  const D = group(20, 0); S.cuts = S.cuts.concat(D.cuts);
+  assert.equal(k.liveCutsOn(), 31);
+  assert.equal(k.floorHolds(A), false, '31 - 4 = 27 >= 24, may leave');
+  assert.equal(k.floorHolds(D), true, '31 - 20 = 11 < 24, holds');
 });
 
 test('fewer than 10 animated cuts in total: every animated group stays', ()=>{
@@ -88,14 +88,14 @@ test('v651: still siblings in an animated group do not close their bitmap or bre
 });
 
 test('v662: cap is 56; Hugging Face catalog groups are never evicted to make room; floor and dwell stay', ()=>{
-  assert.match(st, /const CAP_DEFAULT = 56;/);
+  assert.match(st, /const CAP_DEFAULT = 76;/);
   assert.match(st, /const SOFT_CAP = CAP;/);
   assert.match(st, /function isHfGroup\(g\)/);
   assert.match(st, /S\.isHfGroup = isHfGroup/);
   assert.match(st, /function evictable\(g\)\{[^\n]*!isCatalogAnim\(g\) && !isHfGroup\(g\)\)/);
   assert.match(st, /isCatalogAnim\(g\) \|\| isHfGroup\(g\) \|\| floorHolds\(g\)/);
   assert.match(st, /if\(floorHolds\(g\) \|\| isCatalogAnim\(g\) \|\| isHfGroup\(g\)\) g\.life \+= 20000;/);
-  assert.match(st, /const LIVE_FLOOR = 10;/);
+  assert.match(st, /const LIVE_FLOOR = 24;/);
   assert.match(st, /const ANIM_DWELL_K = 3\.5;/);
   assert.match(st, /const LIVE_DWELL_K = 4;/);
   assert.match(st, /exitGroup\(g, false, 'anim-retry'\)/);

@@ -65,7 +65,7 @@
   // stage at once; older groups walk off and new ones rotate in. Pins do not count. Change CAP_DEFAULT to retune;
   // ?cap=N overrides for QA (e.g. ?cap=20 or ?cap=56). v610 had set this at 36 (desktop 72→36, same as phone).
   // v662 (Jesuye 28 Nov 2026 2:29 PM ET "increase from 36 to 56 and leave the hugging face objects there"): CAP_DEFAULT 36→56.
-  const CAP_DEFAULT = 56;
+  const CAP_DEFAULT = 76;
   const CAP = (function(){ try{ const n = +(new URLSearchParams(location.search).get('cap')); if(n >= 1 && n <= 200) return Math.floor(n); }catch(e){} return CAP_DEFAULT; })();
   // v618 (Jesuye 26 Nov 2026 1:46 AM ET): hold 10 picture objects most of the time. SOFT_CAP equals CAP, so
   // the oldest is evicted only to make room for an incoming group (not early at 8). MAX_GROUPS is large enough
@@ -93,7 +93,7 @@
   // a floor of LIVE_FLOOR animated cuts (cuts with more than one frame: Medium GIF cuts, anim-manifest cuts, live-view cuts).
   // A group whose leaving would drop the stage under the floor does not leave on 'life' or get evicted for room; while under
   // the floor the deck prefers GIFs and stills with an anim. With fewer than LIVE_FLOOR animated cuts available, all of them stay.
-  const LIVE_FLOOR = 10;
+  const LIVE_FLOOR = 24;
   const isLiveCut = c => !!(c && !c.map && !isLeaving(c) && c.frames && c.frames.length > 1);
   const liveCutsOn = ()=> S.cuts.filter(isLiveCut).length;
   const groupLiveCuts = g => (g && g.cuts ? g.cuts.filter(isLiveCut).length : 0);
