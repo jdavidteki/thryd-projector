@@ -78,11 +78,11 @@
    "param": "where",
    "methods": [
     "give",
-    "write",
-    "cry"
+    "set",
+    "write"
    ],
-   "instances": 19,
-   "arg_instances": 12,
+   "instances": 20,
+   "arg_instances": 13,
    "parent": "Thing",
    "chain": [
     "Place",
@@ -110,7 +110,7 @@
     "receives",
     "set"
    ],
-   "instances": 680,
+   "instances": 682,
    "arg_instances": 326,
    "parent": null,
    "chain": [
@@ -152,8 +152,8 @@
     "hide",
     "break"
    ],
-   "instances": 10,
-   "arg_instances": 10,
+   "instances": 11,
+   "arg_instances": 11,
    "parent": "Thing",
    "chain": [
     "Feeling",
@@ -444,6 +444,17 @@
    "cue": "default",
    "first_run": "run-10dc",
    "first_job": "j23",
+   "source": "typed",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": []
+  },
+  "actionfilmbymi": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j37",
    "source": "typed",
    "runs": [
     "run-10dc"
@@ -1496,8 +1507,8 @@
    ],
    "tweets": [
     {
-     "text": "#ttb — bulb",
-     "year": "2024"
+     "text": "#seniorboys - but you would have broken that line",
+     "year": "2026"
     }
    ]
   },
@@ -2956,6 +2967,10 @@
     "run-10dc"
    ],
    "tweets": [
+    {
+     "text": "— na true o — doctor told him dyewas no [[hope]]",
+     "year": "2026"
+    },
     {
      "text": "-- cc @travisgreenetv - doctor told him dyewas no [[hope]]",
      "year": "2026",
@@ -4694,6 +4709,22 @@
     }
    ]
   },
+  "hope": {
+   "class": "Feeling",
+   "cue": "word",
+   "first_run": "run-10dc",
+   "first_job": "j37",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "- we cant [[hope]] him in with [[mi]]",
+     "year": "2024"
+    }
+   ]
+  },
   "hose": {
    "class": "Thing",
    "cue": "default",
@@ -5331,6 +5362,17 @@
    ],
    "tweets": []
   },
+  "jcole": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-10dc",
+   "first_job": "j37",
+   "source": "typed",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": []
+  },
   "jenniferaniston": {
    "class": "Thing",
    "cue": "default",
@@ -5914,6 +5956,10 @@
     {
      "text": "#oyinboman — money becomes the last thing on your mind",
      "year": "2025"
+    },
+    {
+     "text": "- last week, dem go come true tomorrow!#seniorboys",
+     "year": "2026"
     },
     {
      "text": "[[lait]] - lez face it, tv is over. am ur last [[hope]]",
@@ -9201,6 +9247,23 @@
     "run-merge-m1"
    ],
    "tweets": []
+  },
+  "scene": {
+   "class": "Place",
+   "cue": "tweet: in/at the ...",
+   "first_run": "run-10dc",
+   "first_job": "j37",
+   "source": "pick",
+   "runs": [
+    "run-10dc"
+   ],
+   "tweets": [
+    {
+     "text": "#seniorboys - so much happened in this scene",
+     "year": "2025",
+     "id": "1956721050777256136"
+    }
+   ]
   },
   "school": {
    "class": "Place",
@@ -15671,12 +15734,6 @@
     "pick"
    ],
    [
-    "freakblue",
-    "Thing",
-    "j34",
-    "pick"
-   ],
-   [
     "nigeriaculture",
     "Thing",
     "j35",
@@ -15701,12 +15758,6 @@
     "pick"
    ],
    [
-    "freak",
-    "Thing",
-    "j36",
-    "pick"
-   ],
-   [
     "late",
     "Thing",
     "j36",
@@ -15716,6 +15767,30 @@
     "nigeriablue",
     "Thing",
     "j36",
+    "pick"
+   ],
+   [
+    "scene",
+    "Place",
+    "j37",
+    "pick"
+   ],
+   [
+    "freakblue",
+    "Thing",
+    "j37",
+    "pick"
+   ],
+   [
+    "hope",
+    "Feeling",
+    "j37",
+    "pick"
+   ],
+   [
+    "freak",
+    "Thing",
+    "j37",
     "pick"
    ],
    [
@@ -15740,6 +15815,18 @@
     "iwytfm",
     "Thing",
     "j29",
+    "typed"
+   ],
+   [
+    "actionfilmbymi",
+    "Thing",
+    "j37",
+    "typed"
+   ],
+   [
+    "jcole",
+    "Thing",
+    "j37",
     "typed"
    ]
   ],
@@ -18761,6 +18848,8 @@
   "oyinboman.set": "set(what: Thing)",
   "freak.run": "run(what: Thing)",
   "inside.receives": "receives(what: Thing)",
+  "freak.hope": "hope(feeling: Feeling)",
+  "woman.interactwith": "interactwith(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -19623,6 +19712,7 @@
    "tnbt",
    "tsc",
    "uncle",
+   "woman",
    "wynwood"
   ]
  },
@@ -19698,5 +19788,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-03T01:56:01-05:00"
+ "updated": "2026-12-03T02:12:27-05:00"
 }
