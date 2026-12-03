@@ -2689,16 +2689,6 @@
 ],
 "chair": [
 {
-"id": "wf_838266b3ff",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
-"code": "heat.interactwith(chair){ chair.receives(heat.envelope); chair.remembers(bisola, 'brown envelope'); chair.tucks(heat, 'yaba bookshop receipt into the 11:20pm'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "heat"
-},
-{
 "id": "wf_4625cbda17",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
@@ -2727,6 +2717,16 @@
 "run": "run-9780ba",
 "card": "j5",
 "other": "zobo"
+},
+{
+"id": "wt_d2c1e7bc10",
+"kind": "func_call",
+"text": "The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "chair.hears(risk_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 },
 {
 "id": "wt_d7412f0d94",
@@ -6563,16 +6563,6 @@
 ],
 "god": [
 {
-"id": "wt_b5568e5234",
-"kind": "state",
-"text": "God receives nigeria.broken.",
-"code": "god.receives(nigeria.broken);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j23",
-"other": null
-},
-{
 "id": "wt_4d61bcbfe0",
 "kind": "state",
 "text": "God arrivesat seniorgehs: - am the real number wan",
@@ -6610,6 +6600,16 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j31",
+"other": null
+},
+{
+"id": "wt_eb91d975f9",
+"kind": "state",
+"text": "God sets omaylt: can help now",
+"code": "god.set('omaylt', 'can help now');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34",
 "other": null
 }
 ],
@@ -7381,16 +7381,6 @@
 ],
 "mount_mercy": [
 {
-"id": "wt_7dc9c81b57",
-"kind": "func_call",
-"text": "Someone at the projector saw the mount mercy passes over the bus.",
-"code": "mount_mercy.passes(bus);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w27",
-"other": null
-},
-{
 "id": "wt_2456020af5",
 "kind": "func_call",
 "text": "Someone at the projector saw the mount mercy meets the bus.",
@@ -7429,6 +7419,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "bus"
+},
+{
+"id": "wt_3879de1e06",
+"kind": "func_call",
+"text": "Someone at the projector saw the mount mercy meets the bowl.",
+"code": "mount_mercy.meets(bowl);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w13",
+"other": null
 }
 ],
 "ikeja": [
@@ -7769,16 +7769,6 @@
 ],
 "ikorodu_marina": [
 {
-"id": "wf_785fbe3453",
-"kind": "consequence",
-"text": "The ikorodu marina leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uch.interactwith(ikorodu_marina){ ikorodu_marina.receives(uch.envelope); ikorodu_marina.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-g1-B",
-"card": "j6",
-"other": "uch"
-},
-{
 "id": "wt_c6f6c25977",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu to marina arrives at the cooler.",
@@ -7807,6 +7797,26 @@
 "run": "run-10dc",
 "card": "w27",
 "other": null
+},
+{
+"id": "wt_7a60687a20",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu to marina passes over the chair.",
+"code": "ikorodu_to_marina.passes(chair);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w13",
+"other": null
+},
+{
+"id": "wf_7de9bc3d55",
+"kind": "consequence",
+"text": "The ikorodu marina now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "chair.interactwith(ikorodu_marina){ ikorodu_marina.receives(chair.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w4",
+"other": "chair"
 }
 ],
 "fayago": [
@@ -11489,49 +11499,49 @@
 ],
 "person": [
 {
-"id": "wt_3ab11bd4aa",
+"id": "wt_a8587634bf",
 "kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('voice');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_d767b718ad",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_a05be929fb",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn jan figure and called person.rest(what=sbk:Thing) from j29, first seated in run-788e05 j4.",
-"code": "person.rest('sbk');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
 "other": null
 },
 {
-"id": "wt_14e00a579a",
+"id": "wt_eaf9ad6966",
 "kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn oct figure and called person.rest(what=sbk:Thing) from j29, first seated in run-788e05 j4.",
-"code": "person.rest('sbk');",
+"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=lineage:Thing) from j32, first seated in run-788e05 j4.",
+"code": "person.rest('lineage');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
 "other": null
 },
 {
-"id": "wt_f04c350b75",
+"id": "wt_a39b085d2e",
 "kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_04879e1697",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_0288d8fd3e",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject third and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('voice');",
 "author": "projector",
 "run": "run-788e05",
@@ -12341,47 +12351,47 @@
 ],
 "cooler_subject_second": [
 {
-"id": "wt_b308907abe",
-"kind": "func_call",
-"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w27",
-"other": null
-},
-{
-"id": "wt_b3750799df",
-"kind": "func_call",
-"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_d0f5715927",
-"kind": "func_call",
-"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_a0897553b3",
-"kind": "func_call",
-"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_2b2645191e",
+"kind": "func_call",
+"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_0863635a89",
+"kind": "func_call",
+"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_1cb7302d12",
+"kind": "func_call",
+"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_2525267f08",
+"kind": "func_call",
+"text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_b0dc635f58",
 "kind": "func_call",
 "text": "The cooler subject second hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
@@ -13719,16 +13729,6 @@
 ],
 "cooler_subject_third": [
 {
-"id": "wt_b3b03fe94b",
-"kind": "call",
-"text": "Someone at the projector tapped the cooler subject third and made it glow.",
-"code": "cooler_subject_third.glow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w54",
-"other": null
-},
-{
 "id": "wt_f7acbcdcce",
 "kind": "call",
 "text": "Someone at the projector tapped the cooler subject third and made it glow.",
@@ -13766,6 +13766,16 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j18",
+"other": null
+},
+{
+"id": "wt_a04fdf0540",
+"kind": "state",
+"text": "Cooler subject third hears freak.",
+"code": "cooler_subject_third.hears(freak);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34",
 "other": null
 }
 ],
@@ -15679,50 +15689,50 @@
 ],
 "ashc": [
 {
-"id": "wt_08af366407",
+"id": "wt_568bf9248f",
 "kind": "func_call",
-"text": "The ashc hears it (because person.rest(what=two:Thing) from j28).",
-"code": "ashc.hears(notnotnotnotyn_oct_figure, 'rest');",
+"text": "The ashc hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "ashc.hears(risk_figure, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
 "other": null
 },
 {
-"id": "wt_699a715cfd",
-"kind": "func_call",
-"text": "The ashc hears it (because evidence.receives(what=two:Thing) from j28).",
-"code": "ashc.hears(mfjpm_subject, 'receives');",
-"author": "projector",
-"run": "run-2716",
-"card": "w17",
-"other": null
-},
-{
-"id": "wt_a2ff58d3e7",
+"id": "wt_a5fc52de1b",
 "kind": "consequence",
-"text": "ripple: ashc.receives(freak.hook); ashc.set('hook', 'ideas become reality');",
-"code": "ashc.receives(freak.hook); ashc.set('hook', 'ideas become reality');",
+"text": "ripple: ashc.receives(nigeria.hook); ashc.set('hook', 'and see everything that is wrong, next generation of african leaders 👏🏿👏🏿👏🏿');",
+"code": "ashc.receives(nigeria.hook); ashc.set('hook', 'and see everything that is wrong, next generation of african leaders 👏🏿👏🏿👏🏿');",
 "author": "cos",
 "run": "run-10dc",
-"card": "j29",
+"card": "j34",
 "other": null
 },
 {
-"id": "wt_955acdf671",
+"id": "wt_5cd5b0c641",
 "kind": "func_call",
-"text": "The ashc hears it (because person.rest(what=sbk:Thing) from j29).",
-"code": "ashc.hears(notnotnotnotyn_jan_figure, 'rest');",
+"text": "The ashc hears it (because even.sef()).",
+"code": "ashc.hears(african_genzs_better_subject, 'sef');",
+"author": "projector",
+"run": "run-cf203b",
+"card": "w46",
+"other": null
+},
+{
+"id": "wt_a01dddf1da",
+"kind": "func_call",
+"text": "The ashc hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "ashc.hears(people_scene_figure, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
 "other": null
 },
 {
-"id": "wt_778b9d046a",
+"id": "wt_33beb2b3c6",
 "kind": "func_call",
-"text": "The ashc hears it (because person.rest(what=sbk:Thing) from j29).",
-"code": "ashc.hears(notnotnotnotyn_oct_figure, 'rest');",
+"text": "The ashc hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "ashc.hears(notnotnotnotyn_nov_figure, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -15939,17 +15949,7 @@
 ],
 "anyway": [
 {
-"id": "wt_e043ad0fb1",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_7f4135ca32",
+"id": "wt_c3c417bb1c",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "anyway.hears(cooler_subject, 'rest');",
@@ -15959,30 +15959,40 @@
 "other": null
 },
 {
-"id": "wt_7fef84337e",
+"id": "wt_20d5b3b73e",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
+"code": "anyway.hears(cooler_subject_third, 'rest');",
 "author": "projector",
-"run": "run-10dc",
-"card": "w29",
+"run": "run-788e05",
+"card": "w4",
 "other": null
 },
 {
-"id": "wt_899541142b",
+"id": "wt_17d33d69b9",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
+"code": "anyway.hears(cooler_subject_third, 'rest');",
 "author": "projector",
-"run": "run-10dc",
-"card": "w29",
+"run": "run-788e05",
+"card": "w4",
 "other": null
 },
 {
-"id": "wt_7aecbce0cd",
+"id": "wt_ceb43879ed",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
+"code": "anyway.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_558261981c",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -16025,50 +16035,50 @@
 ],
 "baba": [
 {
-"id": "wt_f95c3698e6",
+"id": "wt_a86200ac5d",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_56e7136061",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_7bdc38e6b7",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=sbk:Thing) from j29).",
-"code": "baba.hears(notnotnotnotyn_jan_figure, 'rest');",
+"code": "baba.hears(cooler_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
 "other": null
 },
 {
-"id": "wt_e6486baff1",
+"id": "wt_6ef9370258",
 "kind": "func_call",
-"text": "The baba hears it (because person.rest(what=sbk:Thing) from j29).",
-"code": "baba.hears(notnotnotnotyn_oct_figure, 'rest');",
+"text": "The baba hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "baba.hears(notnotnotnotyn_nov_figure, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
 "other": null
 },
 {
-"id": "wt_c1c0460f55",
+"id": "wt_2239544294",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject_second, 'rest');",
+"code": "baba.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_b5b10593f1",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_8717133d15",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -16101,7 +16111,7 @@
 ],
 "because": [
 {
-"id": "wt_69b8815c8f",
+"id": "wt_069d9d1972",
 "kind": "func_call",
 "text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "because.hears(cooler_subject_second, 'rest');",
@@ -16111,40 +16121,40 @@
 "other": null
 },
 {
-"id": "wt_89ae888108",
+"id": "wt_959c0584bd",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_a8f9351ac4",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_dc24a1042b",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject_second, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_e569dd38ae",
 "kind": "func_call",
 "text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
 "code": "because.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_70f9f248fc",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_ffe9a422eb",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_3e5feb6664",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(cooler_subject_second, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -16607,26 +16617,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_ffeaffbb26",
-"kind": "state",
-"text": "Seniorboys sets two: eez a bad habit! seniorboys",
-"code": "seniorboys.set('two', 'eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_41b06249ac",
-"kind": "state",
-"text": "Seniorboys receives broken.blue.",
-"code": "seniorboys.receives(broken.blue);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_1ef79e2d3b",
 "kind": "state",
 "text": "Seniorboys receives freak.blue.",
@@ -16654,6 +16644,26 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_ba956f3fde",
+"kind": "state",
+"text": "Seniorboys break broken: you would have broken that line",
+"code": "seniorboys.break(broken);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33",
+"other": null
+},
+{
+"id": "wt_881c048e4c",
+"kind": "state",
+"text": "Seniorboys sets money: after you make your money",
+"code": "seniorboys.set('money', 'after you make your money, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33",
 "other": null
 }
 ],
@@ -17027,16 +17037,6 @@
 ],
 "notnotnotnotyn_nov_figure": [
 {
-"id": "wt_fc3675e23a",
-"kind": "consequence",
-"text": "ripple: notnotnotnotyn_nov_figure.receives(carbohydrates_maggi_figure.state); notnotnotnotyn_nov_figure.set('state', 'happened to this type of love');",
-"code": "notnotnotnotyn_nov_figure.receives(carbohydrates_maggi_figure.state); notnotnotnotyn_nov_figure.set('state', 'happened to this type of love');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_5e210ca623",
 "kind": "consequence",
 "text": "ripple: notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.blue); notnotnotnotyn_nov_figure.set('blue', 'us to praise him. lol! seniorboys');",
@@ -17074,6 +17074,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w33",
+"other": null
+},
+{
+"id": "wt_54431961ff",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure meets the man striped shirt.",
+"code": "notnotnotnotyn_nov_figure.meets(man_striped_shirt);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w13",
 "other": null
 }
 ],
@@ -18577,6 +18587,26 @@
 "run": "run-10dc",
 "card": "j32",
 "other": null
+},
+{
+"id": "wt_ab786f9ec0",
+"kind": "state",
+"text": "Endsars interacts with freak.",
+"code": "endsars.interactwith(freak);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33",
+"other": null
+},
+{
+"id": "wt_db3d63bb0f",
+"kind": "state",
+"text": "Endsars receives freak.blue.",
+"code": "endsars.receives(freak.blue);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33",
+"other": null
 }
 ],
 "safe": [
@@ -18715,46 +18745,6 @@
 ],
 "freak": [
 {
-"id": "wt_ea0e50d76c",
-"kind": "consequence",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('broken', 'from and where it is going, but always cold inside your room, ttb bulb');",
-"code": "freak.receives(nigeria.hook); freak.set('broken', 'from and where it is going, but always cold inside your room, ttb bulb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j31",
-"other": null
-},
-{
-"id": "wt_5a2cbb87bd",
-"kind": "consequence",
-"text": "ripple: freak.receives(tmiwil.shoot); freak.set('blue', 'gut! @jollz - one hot slap');",
-"code": "freak.receives(tmiwil.shoot); freak.set('blue', 'gut! @jollz - one hot slap');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32",
-"other": null
-},
-{
-"id": "wt_163e0f3c92",
-"kind": "consequence",
-"text": "ripple: freak.receives(endsars.broken); freak.set('blue', 'posting are not evidence? sigh endsars');",
-"code": "freak.receives(endsars.broken); freak.set('blue', 'posting are not evidence? sigh endsars');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32",
-"other": null
-},
-{
-"id": "wt_40a034cbd6",
-"kind": "consequence",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('broken', 'make sure you draw your lines, thryd, i see this line eez');",
-"code": "freak.receives(nigeria.hook); freak.set('broken', 'make sure you draw your lines, thryd, i see this line eez');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32",
-"other": null
-},
-{
 "id": "wt_9fa3933d72",
 "kind": "consequence",
 "text": "ripple: freak.receives(nigeria.lineage); freak.set('complexes', 'always regarded as beneath him');",
@@ -18763,57 +18753,97 @@
 "run": "run-10dc",
 "card": "j32",
 "other": null
+},
+{
+"id": "wt_66c0cac62e",
+"kind": "consequence",
+"text": "ripple: freak.receives(seniorboys.last); freak.set('blue', 'you would have broken that line, look at him and see money');",
+"code": "freak.receives(seniorboys.last); freak.set('blue', 'you would have broken that line, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33",
+"other": null
+},
+{
+"id": "wt_e555ce7467",
+"kind": "consequence",
+"text": "ripple: freak.receives(seniorboys.money); freak.set('blue', 'after you make your money, look at him and see money');",
+"code": "freak.receives(seniorboys.money); freak.set('blue', 'after you make your money, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33",
+"other": null
+},
+{
+"id": "wt_8acb6442a8",
+"kind": "state",
+"text": "Freak interacts with god.",
+"code": "freak.interactwith(god);",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_4e3ecf79ec",
+"kind": "consequence",
+"text": "ripple: freak.receives(god.omaylt); freak.set('blue', 'can help now, - am the real number wan');",
+"code": "freak.receives(god.omaylt); freak.set('blue', 'can help now, - am the real number wan');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34",
+"other": null
 }
 ],
 "nigeria": [
 {
-"id": "wt_98bf0654ee",
+"id": "wt_7102f7f324",
 "kind": "consequence",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'and it is now top priority, ttb bulb, but always cold inside your room');",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'and it is now top priority, ttb bulb, but always cold inside your room');",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('hook', 'after you make your money, look at him and see money');",
+"code": "nigeria.receives(freak.blue); nigeria.set('hook', 'after you make your money, look at him and see money');",
 "author": "cos",
 "run": "run-10dc",
-"card": "j31",
+"card": "j33",
 "other": null
 },
 {
-"id": "wt_ae011a882b",
+"id": "wt_b023363af8",
 "kind": "consequence",
-"text": "ripple: nigeria.receives(god.select); nigeria.set('broken', 'complexes that were not true because, future of africa is sure. seniorboys');",
-"code": "nigeria.receives(god.select); nigeria.set('broken', 'complexes that were not true because, future of africa is sure. seniorboys');",
+"text": "ripple: nigeria.receives(freak.hook); nigeria.set('blue', 'beings vs things, next generation of african leaders 👏🏿👏🏿👏🏿');",
+"code": "nigeria.receives(freak.hook); nigeria.set('blue', 'beings vs things, next generation of african leaders 👏🏿👏🏿👏🏿');",
 "author": "cos",
 "run": "run-10dc",
-"card": "j31",
+"card": "j34",
 "other": null
 },
 {
-"id": "wt_7ac4cd9167",
+"id": "wt_3bb49f5283",
+"kind": "consequence",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'can help now, next generation of african leaders 👏🏿👏🏿👏🏿, - am the real number wan');",
+"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'can help now, next generation of african leaders 👏🏿👏🏿👏🏿, - am the real number wan');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_87ea1ab695",
+"kind": "consequence",
+"text": "ripple: nigeria.receives(cooler_subject_third.generations); nigeria.set('culture', 'take freedoms - where are they, - am the real number wan');",
+"code": "nigeria.receives(cooler_subject_third.generations); nigeria.set('culture', 'take freedoms - where are they, - am the real number wan');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_5637fc01ed",
 "kind": "state",
-"text": "Nigeria arrive seniorboys: from and where it is going",
-"code": "nigeria.arrive(seniorboys);",
+"text": "Nigeria receives freak.blue.",
+"code": "nigeria.receives(freak.blue);",
 "author": "cos",
 "run": "run-10dc",
-"card": "j31",
-"other": null
-},
-{
-"id": "wt_1b9a312543",
-"kind": "consequence",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'gut! @jollz - one hot slap, true love isn\\\\\\'t ly good love');",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'gut! @jollz - one hot slap, true love isn\\\\\\'t ly good love');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32",
-"other": null
-},
-{
-"id": "wt_813301116a",
-"kind": "state",
-"text": "Nigeria give lineage: always regarded as beneath him",
-"code": "nigeria.give(lineage);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j32",
+"card": "j34",
 "other": null
 }
 ],
@@ -19443,6 +19473,46 @@
 "run": "run-10dc",
 "card": "j31",
 "other": null
+},
+{
+"id": "wt_9aaf08d389",
+"kind": "func_call",
+"text": "The att hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "att.hears(risk_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_448d48ee6f",
+"kind": "func_call",
+"text": "The att hears it (because even.sef()).",
+"code": "att.hears(african_genzs_better_subject, 'sef');",
+"author": "projector",
+"run": "run-cf203b",
+"card": "w46",
+"other": null
+},
+{
+"id": "wt_8d67c80bcf",
+"kind": "func_call",
+"text": "The att hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "att.hears(people_scene_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_31f1b808fb",
+"kind": "func_call",
+"text": "The att hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "att.hears(notnotnotnotyn_nov_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 }
 ],
 "tmiwil": [
@@ -19456,141 +19526,21 @@
 "card": "j32",
 "other": null
 }
+],
+"even": [
+{
+"id": "wt_7e6ad41b1e",
+"kind": "func_call",
+"text": "Someone at the projector tapped the african genzs better subject and called even.sef() from its safe, first seated in run-cf203b j46.",
+"code": "even.sef();",
+"author": "projector",
+"run": "run-cf203b",
+"card": "w46",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_2fad10dedc",
-"ts": "2026-12-02T04:53:21-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.hook); nigeria.set('broken', 'a ttb - tech bra');",
-"text": "ripple: nigeria.receives(freak.hook); nigeria.set('broken', 'a ttb - tech bra');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j27"
-},
-{
-"id": "wt_b0f3cc9efc",
-"ts": "2026-12-02T04:53:21-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(god.seniorgehs); freak.set('blue', '- am the real number wan, less see now');",
-"text": "ripple: freak.receives(god.seniorgehs); freak.set('blue', '- am the real number wan, less see now');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j27"
-},
-{
-"id": "wt_53fba7ff89",
-"ts": "2026-12-02T04:53:21-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('culture', '- am the real number wan');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('culture', '- am the real number wan');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j27"
-},
-{
-"id": "wt_af55817339",
-"ts": "2026-12-02T04:53:21-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(generation.complexes); nigeria.set('hook', 'next generation of african leaders 👏🏿👏🏿👏🏿');",
-"text": "ripple: nigeria.receives(generation.complexes); nigeria.set('hook', 'next generation of african leaders 👏🏿👏🏿👏🏿');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j27"
-},
-{
-"id": "wf_ce81b30e91",
-"ts": "2026-12-02T04:53:46-0500",
-"a": "notnotnotnotyn_jan",
-"b": "cooler",
-"code": "notnotnotnotyn_jan.interactwith(cooler){ cooler.receives(notnotnotnotyn_jan.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wf_cb5ee472bc",
-"ts": "2026-12-02T05:35:48-0500",
-"a": "notnotnotnotyn_may",
-"b": "know_youre_trying",
-"code": "notnotnotnotyn_may.interactwith(know_youre_trying){ know_youre_trying.receives(notnotnotnotyn_may.envelope); know_youre_trying.remembers(bisola, 'brown envelope'); }",
-"text": "The know youre trying leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wf_53ccc3927e",
-"ts": "2026-12-02T05:38:01-0500",
-"a": "bus",
-"b": "mount_mercy",
-"code": "bus.interactwith(mount_mercy){ mount_mercy.receives(bus.envelope); mount_mercy.remembers(bisola, 'brown envelope'); }",
-"text": "The mount mercy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wt_4f09f93b75",
-"ts": "2026-12-02T06:58:20-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(juniorboys.two); freak.set('blue', 'boys kissing in bombay. lol juniorboys, eez a bad habit! seniorboys');",
-"text": "ripple: freak.receives(juniorboys.two); freak.set('blue', 'boys kissing in bombay. lol juniorboys, eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j28"
-},
-{
-"id": "wt_bfe4105507",
-"ts": "2026-12-02T06:58:20-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'boys kissing in bombay. lol juniorboys, refund? but i already paid nau, eez a bad habit! seniorboys');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'boys kissing in bombay. lol juniorboys, refund? but i already paid nau, eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j28"
-},
-{
-"id": "wt_c2e74dd683",
-"ts": "2026-12-02T06:58:20-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(seniorgehs.blue); freak.set('blue', '- ensuring he does due diligence, eez a bad habit! seniorboys');",
-"text": "ripple: freak.receives(seniorgehs.blue); freak.set('blue', '- ensuring he does due diligence, eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j28"
-},
-{
-"id": "wt_9c0821fbd3",
-"ts": "2026-12-02T06:58:20-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('broken', '- ensuring he does due diligence, knew something happened, eez a bad habit! seniorboys');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', '- ensuring he does due diligence, knew something happened, eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j28"
-},
-{
-"id": "wt_a1a812a2f5",
-"ts": "2026-12-02T06:58:20-0500",
-"a": null,
-"b": "broken",
-"code": "broken.receives(last.blue); broken.set('blue', 'tv is over. am ur last, eez a bad habit! seniorboys');",
-"text": "ripple: broken.receives(last.blue); broken.set('blue', 'tv is over. am ur last, eez a bad habit! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j28"
-},
 {
 "id": "wt_2ab76ac898",
 "ts": "2026-12-02T06:58:20-0500",
@@ -19898,6 +19848,138 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j32"
+},
+{
+"id": "wt_66c0cac62e",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "freak",
+"code": "freak.receives(seniorboys.last); freak.set('blue', 'you would have broken that line, look at him and see money');",
+"text": "ripple: freak.receives(seniorboys.last); freak.set('blue', 'you would have broken that line, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33"
+},
+{
+"id": "wt_fdbf1211a9",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'you would have broken that line, all eez enemis, look at him and see money');",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'you would have broken that line, all eez enemis, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33"
+},
+{
+"id": "wt_85aed91024",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(freak.hook); nigeria.set('broken', 'applied presssuuurrreeee today??? endsars');",
+"text": "ripple: nigeria.receives(freak.hook); nigeria.set('broken', 'applied presssuuurrreeee today??? endsars');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33"
+},
+{
+"id": "wt_1387d54261",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(endsars.blue); nigeria.set('culture', 'same story! endsars endsarsmemorial');",
+"text": "ripple: nigeria.receives(endsars.blue); nigeria.set('culture', 'same story! endsars endsarsmemorial');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33"
+},
+{
+"id": "wt_e555ce7467",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "freak",
+"code": "freak.receives(seniorboys.money); freak.set('blue', 'after you make your money, look at him and see money');",
+"text": "ripple: freak.receives(seniorboys.money); freak.set('blue', 'after you make your money, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33"
+},
+{
+"id": "wt_7102f7f324",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(freak.blue); nigeria.set('hook', 'after you make your money, look at him and see money');",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('hook', 'after you make your money, look at him and see money');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j33"
+},
+{
+"id": "wt_b023363af8",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(freak.hook); nigeria.set('blue', 'beings vs things, next generation of african leaders 👏🏿👏🏿👏🏿');",
+"text": "ripple: nigeria.receives(freak.hook); nigeria.set('blue', 'beings vs things, next generation of african leaders 👏🏿👏🏿👏🏿');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34"
+},
+{
+"id": "wt_4e3ecf79ec",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "freak",
+"code": "freak.receives(god.omaylt); freak.set('blue', 'can help now, - am the real number wan');",
+"text": "ripple: freak.receives(god.omaylt); freak.set('blue', 'can help now, - am the real number wan');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34"
+},
+{
+"id": "wt_3bb49f5283",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'can help now, next generation of african leaders 👏🏿👏🏿👏🏿, - am the real number wan');",
+"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'can help now, next generation of african leaders 👏🏿👏🏿👏🏿, - am the real number wan');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34"
+},
+{
+"id": "wt_87ea1ab695",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "nigeria",
+"code": "nigeria.receives(cooler_subject_third.generations); nigeria.set('culture', 'take freedoms - where are they, - am the real number wan');",
+"text": "ripple: nigeria.receives(cooler_subject_third.generations); nigeria.set('culture', 'take freedoms - where are they, - am the real number wan');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34"
+},
+{
+"id": "wt_a5fc52de1b",
+"ts": "2026-12-03T01:16:42-0500",
+"a": null,
+"b": "ashc",
+"code": "ashc.receives(nigeria.hook); ashc.set('hook', 'and see everything that is wrong, next generation of african leaders 👏🏿👏🏿👏🏿');",
+"text": "ripple: ashc.receives(nigeria.hook); ashc.set('hook', 'and see everything that is wrong, next generation of african leaders 👏🏿👏🏿👏🏿');",
+"author": "cos",
+"run": "run-10dc",
+"card": "j34"
+},
+{
+"id": "wf_7de9bc3d55",
+"ts": "2026-12-03T01:17:06-0500",
+"a": "chair",
+"b": "ikorodu_marina",
+"code": "chair.interactwith(ikorodu_marina){ ikorodu_marina.receives(chair.something); }",
+"text": "The ikorodu marina now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"author": "cos",
+"run": "run-10dc",
+"card": "w4"
 }
 ],
 "memories": [
@@ -20001,5 +20083,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-03T00:22:15-0500"
+"updated": "2026-12-03T01:18:45-0500"
 }
