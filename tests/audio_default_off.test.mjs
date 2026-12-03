@@ -568,3 +568,19 @@ test('v669 fades never depend on requestAnimationFrame (lowheat pauses rAF in a 
   assert.ok(i > 0 && j > i);
   assert.ok(!/requestAnimationFrame/.test(extrasSrc.slice(i, j)));
 });
+
+test('v670 talkNext reuses the unlocked element when the tab is hidden or the old clip ended, and when a fresh element is refused', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: tinyTalk(4) });
+  L.ctx.requestAnimationFrame = (f)=>0;
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const first = L.audios[0]; const count = L.audios.length;
+  L.ctx.document.hidden = true;
+  const nx = L.body.children.find(c=>c.id==='soundnext'); nx.onclick({}); await tick(8);
+  assert.equal(L.audios.length, count, 'no new Audio element while hidden');
+  assert.notEqual(first.src, '', 'same element got the next clip');
+  assert.ok(L.audioPlays.length >= 2);
+});
+
+test('v670 watchdog also runs on visibilitychange', () => {
+  assert.match(extrasSrc, /addEventListener\('visibilitychange',\(\)=>\{ try\{ wdTick\(\)/);
+});

@@ -280,16 +280,18 @@ function talkNext(hard){ if(!want||!isClipMode()) return; const tok=++talkTok; t
   const clip=talkPick();
   if(!clip){ return talkSearchFallback().then(()=>{ if(want&&isClipMode()) return talkNext(hard); }).catch(()=>retry()); } // v669: was `hard?retry():null`, so a non-hard skip with a failed fallback search went silent for good
   talkClearHold();
-  const incoming=new Audio(); incoming.preload='auto'; wdTrackEl(incoming); incoming.src=clip.url; incoming.volume=0;
   const applyOff=el=>{ const t=talkOffset(clip,el); if(t>0){ try{el.currentTime=t;}catch(e){} } };
+  let incoming=null;
   const adoptSame=()=>{ if(tok!==talkTok||!want||!isClipMode()) return;
-    talkCur=clip; const a=au||mkAudio(); a.loop=false; a.src=incoming.src||clip.url; a.volume=bedVol();
+    talkCur=clip; const a=au||mkAudio(); a.loop=false; a.src=clip.url; a.volume=bedVol();
     if(a.readyState>=1) applyOff(a); else if(a.addEventListener) a.addEventListener('loadedmetadata',()=>applyOff(a),{once:true});
     wdTrackEl(a); a._wdPlaying=false; talkArmPlayWatch(clip,a,tok);
     let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
     return Promise.resolve(p).then(()=>{ if(tok!==talkTok) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); })
       .catch(e=>{ if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,a); return talkHandleErr(e,hard); }); };
-  if(typeof requestAnimationFrame!=='function') return adoptSame();
+  // v670: nothing to crossfade out of (hidden tab: timers are throttled and a second element may be refused; or the old clip already ended) -> reuse the user-unlocked `au` directly
+  if(typeof requestAnimationFrame!=='function'||document.hidden||(au&&au.ended)) return adoptSame();
+  incoming=new Audio(); incoming.preload='auto'; wdTrackEl(incoming); incoming.src=clip.url; incoming.volume=0;
   if(incoming.addEventListener) incoming.addEventListener('loadedmetadata',()=>applyOff(incoming),{once:true});
   talkBindDead(incoming, clip); talkArmPlayWatch(clip,incoming,tok);
   let p; try{p=incoming.play();}catch(e){p=Promise.reject(e);}
@@ -297,7 +299,8 @@ function talkNext(hard){ if(!want||!isClipMode()) return; const tok=++talkTok; t
     talkCur=clip; talkPrev=au; talkFade(incoming, bedVol(), clipCfg().fade, ()=>{
       if(tok!==talkTok) return; if(talkPrev&&talkPrev!==incoming){ try{talkPrev.pause(); if(talkPrev.removeAttribute) talkPrev.removeAttribute('src');}catch(e){} }
       au=talkWire(incoming); talkPrev=null; show(); setCredit(); setSession(); talkArmStartWatch(clip,incoming,tok); });
-  }).catch(e=>{ if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,incoming); return talkHandleErr(e,hard); }); }
+  }).catch(e=>{ if(e&&e.name==='NotAllowedError'){ try{incoming.pause();}catch(x){} if(au&&tok===talkTok) return adoptSame(); return played(e,true); } // v670: a fresh element was refused: the unlocked one is tried before any tap-to-resume gate
+    talkMarkBad(clip,incoming); return talkHandleErr(e,hard); }); }
 
 function played(e,fromTap){ if(e&&e.name==='NotAllowedError'){ waitTap=true; muted=true; show(); setCredit();
     gate.textContent=fromTap?'🔊 Tap again to start the music':'🔊 Tap anywhere to resume the music'; gate.classList.remove('off'); return; }
@@ -449,6 +452,7 @@ function wdTick(){ const t=Date.now(); wd.ticks++; wd.mode=mode; wd.waitTap=wait
   if(src&&a.networkState===3) return wdRecover('NETWORK_NO_SOURCE', true);
   if(t-wd.lastAdvanceAt>limit) return wdRecover(a.paused?(a.ended?'ended without next':'paused'):(a.readyState<2?'buffering stalled (readyState '+a.readyState+')':'currentTime frozen'), true); }
 (window.LH?LH.keep:setInterval)(wdTick, WD.tickMs);
+try{ addEventListener('visibilitychange',()=>{ try{ wdTick(); }catch(e){} },{passive:true}); }catch(e){} // v670: coming back to the tab (or leaving it) checks the audio at once
 window.__thrydAudioWatchdog.tick=wdTick;
 // level(): RMS of the brown-noise output right now (for QA; creates one analyser on first use)
 function brownLevel(){ if(!BN.ctx||!BN.master) return 0; if(!BN.an){ BN.an=BN.ctx.createAnalyser(); BN.an.fftSize=2048; BN.master.connect(BN.an); }
