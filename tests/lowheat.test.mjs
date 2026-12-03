@@ -44,5 +44,5 @@ test('decorative loops use LH.deco; slideshow, live GIF, audio and persistence o
   assert.match(rd('assets/story_card.js'), /LH\.deco:requestAnimationFrame\)\(mframe\)/);
   const p = rd('assets/projector.js'); assert.match(p, /bgTimer=\(window\.LH\?LH\.slide:setInterval\)\(tick/); assert.match(p, /slideT=\(window\.LH\?LH\.slide/);
   assert.match(p, /LH\.keep:setInterval\)\(\(\)=>\{if\(mine\(\)\|\|take\(\)\)write\(\);\},1000\)/);
-  assert.equal((rd('assets/extras.js').match(/LH\.keep:setInterval/g) || []).length, 4); // speech x2, v669 watchdog, v669 timer fade
+  assert.equal((rd('assets/extras.js').match(/LH\.keep:setInterval/g) || []).length, 6); // speech x2, v669 watchdog, v669 timer fade, v671 YouTube volume fade + shadow fade-down
 });

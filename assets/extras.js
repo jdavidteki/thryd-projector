@@ -17,6 +17,11 @@
 //         (data/people_talking.json; CC0, Public Domain Mark, CC BY or CC BY-SA only).
 //         A random clip, random in-point, fade in; after 60-120s or ended, crossfade to another (avoids the last few).
 //         Credit: title · creator · license, linking the item page. Errors skip ahead. Gentle volume.
+//         v671 (Jesuye 3 Dec 2026 "find and add more people talking options. even YouTube apis"): the pool also has Wikimedia Commons
+//         recordings and live talk radio (Radio Browser; live:true = never seeked, rotated after the hold). While the tab is visible a
+//         rotation may pick a YouTube ambience stream (data/people_talking_yt.json) played through the YouTube IFrame Player API in a
+//         hidden 1x1 offscreen box; the direct <audio> keeps playing MUTED underneath as a shadow bed, so when the tab is hidden
+//         (browsers pause background iframes) it is simply unmuted and YouTube is paused: the sound never dies. window.__thrydTalkYt.
 //   rain (rain on a roof): shuffled Internet Archive / radio aporee rain-on-roof field recordings
 //         (data/rain_roof.json; CC0, Public Domain, CC BY or CC BY-SA only), with live IA fallback.
 // Spoken lines (speechSynthesis) are opt-in with ?audio=speech and duck the music; ?audio=clips still plays data/audio.json clips.
@@ -40,6 +45,9 @@ const TALK={vol:.28, duck:.10, fade:1.2, minHold:60, maxHold:120, recentN:5, dea
 const RAIN={vol:.30, duck:.10, fade:1.2, minHold:90, maxHold:180, recentN:5, deadMs:9000, burst:12, burstPause:6000, listUrl:'data/rain_roof.json',
   search:'https://archive.org/advancedsearch.php?q='+encodeURIComponent('(collection:radioaporee OR identifier:aporee_* OR mediatype:audio) AND ("rain on a roof" OR "rain on roof" OR "rain on tin roof" OR "rain on metal roof" OR (rain AND (roof OR tin OR storm OR porch OR window)))')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&rows=40&output=json'};
 const isClipMode=(m=mode)=>m==='talking'||m==='rain';
+const TYT={listUrl:'data/people_talking_yt.json', chance:.28, skipChance:.4, list:null, listP:null, apiP:null, player:null, box:null, cur:null, shadow:null, on:false, pending:null,
+  pref:null, fails:0, bad:new Set(), recent:[], lastT:0, lastAdvAt:0, fadeId:0, plays:0};
+try{ const p=localStorage.getItem('thryd_talk_yt'); if(p==='yt'||p==='audio') TYT.pref=p; }catch(e){}
 const clipCfg=(m=mode)=>m==='rain'?RAIN:TALK;
 const MODES=['off','lofi','yoki','brown','talking','rain'], LABEL={off:'🔇 sound off', lofi:'🎧 lofi', yoki:'🎤 yoki', brown:'🟤 brown noise', talking:'🗣️ people talking', rain:'🌧️ rain on a roof'};
 const bedVol=()=>mode==='yoki'?YOKI.vol:isClipMode()?clipCfg().vol:LOFI.vol;
@@ -77,8 +85,8 @@ function setCredit(){ const c=mkCredit();
 function mkAudio(){ if(au) return au; au=new Audio(); au.id='lofi'; au.preload='none'; au.volume=LOFI.vol; try{au.setAttribute('data-src',lofiSt().urls[0]);}catch(e){}
   if(au.addEventListener){
     au.addEventListener('playing',()=>{tries=0; yfail=0; if(isClipMode()){talkFails=0; talkBurst=0;} if(want){muted=false; show(); setCredit();}});
-    au.addEventListener('ended',()=>{ if(!want||waitTap) return; if(mode==='yoki') nextSong(); else if(isClipMode()) talkNext(false); else retry(); });
-    au.addEventListener('error',()=>{ if(!want||waitTap) return; if(!(au.src||(au.getAttribute&&au.getAttribute('src')))) return; if(mode==='yoki'){ yfail++; if(yfail<4) setTimeout(()=>{ if(want&&mode==='yoki') nextSong(); },800); else retry(); } else if(isClipMode()){ talkMarkBad(talkCur,au); talkNext(true);} else retry(); });
+    au.addEventListener('ended',()=>{ if(!want||waitTap) return; if(TYT.on&&isClipMode()) return ytShadowNext(); if(mode==='yoki') nextSong(); else if(isClipMode()) talkNext(false); else retry(); });
+    au.addEventListener('error',()=>{ if(!want||waitTap) return; if(!(au.src||(au.getAttribute&&au.getAttribute('src')))) return; if(mode==='yoki'){ yfail++; if(yfail<4) setTimeout(()=>{ if(want&&mode==='yoki') nextSong(); },800); else retry(); } else if(isClipMode()){ if(TYT.on){ talkMarkBad(TYT.shadow,au); return ytShadowNext(); } talkMarkBad(talkCur,au); talkNext(true);} else retry(); });
     au.addEventListener('stalled',()=>{ if(isClipMode()&&want&&!waitTap) talkArmStallWatch(talkCur,au,talkTok); });
     au.addEventListener('waiting',()=>{ if(isClipMode()&&want&&!waitTap) talkArmStallWatch(talkCur,au,talkTok); });
     au.addEventListener('abort',()=>{ if(isClipMode()&&want&&!waitTap) talkArmStallWatch(talkCur,au,talkTok); }); // v669: abort also fires when we set a new src; never mark the new clip bad, let the watch/watchdog judge
@@ -122,12 +130,12 @@ function setSession(){ try{ const ms=typeof navigator!=='undefined'&&navigator.m
     if(mode==='yoki'&&ysong){ title=ysong.title||'yoki'; artist=ysong.artist||'africariyoki'; }
     else if(mode==='lofi'){ const st=lofiSt(); title=st.name; artist='lofi'; }
     else if(mode==='brown'){ title='brown noise'; artist='thryd projector'; }
-    else if(isClipMode()&&talkCur){ title=talkCur.title||(mode==='rain'?'rain on a roof':'people talking'); artist=talkCur.creator||'Internet Archive'; }
+    else if(isClipMode()&&talkCur){ title=talkCur.title||(mode==='rain'?'rain on a roof':'people talking'); artist=talkCur.creator||(talkCur.yt?'YouTube':'Internet Archive'); }
     if(typeof MediaMetadata==='function') ms.metadata=new MediaMetadata({title:title, artist:artist, album:'#thryd projector'});
     const playing=mode==='brown'?!!BN.on: !!(au&&!au.paused);
     try{ ms.playbackState=playing?'playing':'paused'; }catch(e){}
-    if(ms.setActionHandler){ ms.setActionHandler('play', ()=>{ wdUserPause=false; if(mode==='brown') brownStart(true); else if(au){ const p=au.play(); if(p&&p.catch)p.catch(()=>{}); } });
-      ms.setActionHandler('pause', ()=>{ wdUserPause=true; if(mode==='brown') brownStop(); else if(au) try{au.pause();}catch(e){} });
+    if(ms.setActionHandler){ ms.setActionHandler('play', ()=>{ wdUserPause=false; if(TYT.on&&TYT.player){ try{ TYT.player.playVideo(); }catch(e){} } if(mode==='brown') brownStart(true); else if(au){ const p=au.play(); if(p&&p.catch)p.catch(()=>{}); } });
+      ms.setActionHandler('pause', ()=>{ wdUserPause=true; if(TYT.on&&TYT.player){ try{ TYT.player.pauseVideo(); }catch(e){} } if(mode==='brown') brownStop(); else if(au) try{au.pause();}catch(e){} });
       ms.setActionHandler('nexttrack', ()=>{ nextSound(); });
       ms.setActionHandler('previoustrack', ()=>{ if(au&&mode==='yoki'){ try{au.currentTime=0; const p=au.play(); if(p&&p.catch)p.catch(()=>{}); }catch(e){} } }); }
   }catch(e){} }
@@ -206,17 +214,17 @@ function talkOffset(clip, audio){ const len=+(clip&&clip.length)||+(audio&&audio
 function talkClearHold(){ if(talkHold){clearTimeout(talkHold); talkHold=0;} }
 function talkClearWatch(){ if(talkWatch){clearTimeout(talkWatch); talkWatch=0;} }
 function talkArmHold(){ talkClearHold(); const tok=talkTok;
-  const ms=(clipCfg().minHold+Math.random()*(clipCfg().maxHold-clipCfg().minHold))*1000;
+  const ms=(clipCfg().minHold+Math.random()*(clipCfg().maxHold-clipCfg().minHold))*1000*(TYT.on?3:1);
   talkHold=setTimeout(()=>{talkHold=0; if(tok===talkTok&&want&&isClipMode()) talkNext(false);}, ms); }
 function talkMarkSlow(clip, a){ const u=(clip&&clip.url)||(a&&a.src)||''; if(u) talkSlow[u]=Date.now()+10*60*1000; talkFails++; talkBurst++; } // slow/hung (not 404): rest the clip for 10 min instead of banning it
 function talkMarkBad(clip, a){ const u=(clip&&clip.url)||(a&&a.src)||''; if(u) talkBad.add(u); talkFails++; talkBurst++; }
 function talkOnHeard(el){ if(!isClipMode()||!el) return; talkFails=0; talkBurst=0; talkClearWatch(); if(!talkHold) talkArmHold(); }
-function talkArmStartWatch(clip, a, tok){ talkClearWatch(); const el=a||au; const t0=+(el&&el.currentTime)||0;
+function talkArmStartWatch(clip, a, tok){ if(TYT.on) return; talkClearWatch(); const el=a||au; const t0=+(el&&el.currentTime)||0;
   talkWatch=setTimeout(()=>{ talkWatch=0; if(tok!==talkTok||!want||!isClipMode()) return;
     const x=el||au; const moved=x&&((x.currentTime||0)>t0+0.05); const live=x&&x.readyState>=2&&!x.paused&&moved;
     if(moved||live){ talkOnHeard(x); return; }
     talkMarkSlow(clip,x); talkNext(true); }, clipCfg().deadMs||9000); }
-function talkArmStallWatch(clip, a, tok){ talkClearWatch(); const el=a||au; const t0=+(el&&el.currentTime)||0;
+function talkArmStallWatch(clip, a, tok){ if(TYT.on) return; talkClearWatch(); const el=a||au; const t0=+(el&&el.currentTime)||0;
   talkWatch=setTimeout(()=>{ talkWatch=0; if(tok!==talkTok||!want||!isClipMode()) return;
     const x=el||au; if(x&&((x.currentTime||0)>t0+0.05)){ talkOnHeard(x); return; }
     talkMarkSlow(clip,x); talkNext(true); }, clipCfg().deadMs||9000); }
@@ -246,8 +254,8 @@ function talkBindDead(a, clip){ if(!a||!a.addEventListener||a._talkDead) return 
 function talkWire(a){ if(!a||a._talkWired) return a; a._talkWired=true; a.id='lofi';
   if(a.addEventListener){
     a.addEventListener('playing',()=>{tries=0; talkFails=0; talkBurst=0; if(want){muted=false; show(); setCredit();}});
-    a.addEventListener('ended',()=>{ if(!want||waitTap) return; if(isClipMode()) talkNext(false); });
-    a.addEventListener('error',()=>{ if(!want||waitTap) return; if(isClipMode()){ talkMarkBad(talkCur,a); talkNext(true);} });
+    a.addEventListener('ended',()=>{ if(!want||waitTap) return; if(TYT.on&&a===au&&isClipMode()) return ytShadowNext(); if(isClipMode()) talkNext(false); });
+    a.addEventListener('error',()=>{ if(!want||waitTap) return; if(TYT.on&&a===au&&isClipMode()){ talkMarkBad(TYT.shadow,a); return ytShadowNext(); } if(isClipMode()){ talkMarkBad(talkCur,a); talkNext(true);} });
     a.addEventListener('playing',()=>{ setSession(); });
     a.addEventListener('pause',()=>{ setSession(); });
   }
@@ -275,8 +283,10 @@ function talkPlay(fromTap){ const tok=++talkTok; const go=()=>{ const clip=talkP
       if(e&&e.name==='NotAllowedError') return played(e,fromTap);
       talkMarkBad(clip,a); return talkNext(true); }); };
   return go(); }
-function talkNext(hard){ if(!want||!isClipMode()) return; const tok=++talkTok; talkClearWatch();
+function talkNext(hard, noYt){ if(!want||!isClipMode()) return; const tok=++talkTok; talkClearWatch();
   if(talkBurst>=(clipCfg().burst||12)) return talkAfterBurst(()=>{ if(tok===talkTok||true) return talkNext(hard); });
+  if(!noYt&&ytWant(hard)) return ytStart(tok, hard); // v671: visible tab only; falls back to direct audio on any failure
+  if(TYT.on||TYT.pending){ if(TYT.on&&au){ try{ au.volume=0; }catch(e){} } ytStop(); } // leaving YouTube: the shadow is unmuted at 0 and faded out by the crossfade below
   const clip=talkPick();
   if(!clip){ return talkSearchFallback().then(()=>{ if(want&&isClipMode()) return talkNext(hard); }).catch(()=>retry()); } // v669: was `hard?retry():null`, so a non-hard skip with a failed fallback search went silent for good
   talkClearHold();
@@ -301,6 +311,99 @@ function talkNext(hard){ if(!want||!isClipMode()) return; const tok=++talkTok; t
       au=talkWire(incoming); talkPrev=null; show(); setCredit(); setSession(); talkArmStartWatch(clip,incoming,tok); });
   }).catch(e=>{ if(e&&e.name==='NotAllowedError'){ try{incoming.pause();}catch(x){} if(au&&tok===talkTok) return adoptSame(); return played(e,true); } // v670: a fresh element was refused: the unlocked one is tried before any tap-to-resume gate
     talkMarkBad(clip,incoming); return talkHandleErr(e,hard); }); }
+
+// ---------- v671 YouTube people talking (IFrame Player API). Only while the tab is visible; never on the first start (that one is direct
+// audio, so a user-unlocked <audio> is always playing underneath). While a YouTube stream is audible the direct clip keeps playing muted
+// (the "shadow"); a hidden tab unmutes it and pauses YouTube, so background audio never depends on the iframe.
+function ytAllowed(){ let proto=''; try{ proto=String((location&&location.protocol)||''); }catch(e){}
+  return /^https?:$/.test(proto)&&!document.hidden&&Q.get('talkyt')!=='0'&&TYT.pref!=='audio'&&mode==='talking'&&TYT.fails<5; }
+function ytWant(hard){ if(!ytAllowed()) return false; if(!au||!(au.src||(au.getAttribute&&au.getAttribute('src')))) return false;
+  if(TYT.pref==='yt'||Q.get('talkyt')==='1') return true; return Math.random()<(hard?TYT.skipChance:TYT.chance); }
+function ytLoadList(){ if(TYT.list&&TYT.list.length) return Promise.resolve(TYT.list); if(TYT.listP) return TYT.listP;
+  TYT.listP=fetch(TYT.listUrl,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('no yt list'))).then(d=>{
+    const l=((d&&d.streams)||[]).filter(x=>x&&/^[\w-]{11}$/.test(String(x.yt||''))); if(!l.length) throw new Error('empty yt list'); TYT.list=l; TYT.listP=null; return l; })
+    .catch(e=>{ TYT.listP=null; throw e; }); return TYT.listP; }
+function ytApi(){ if(window.YT&&window.YT.Player) return Promise.resolve(window.YT); if(TYT.apiP) return TYT.apiP;
+  TYT.apiP=new Promise((res,rej)=>{ const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{ try{ if(typeof prev==='function') prev(); }catch(e){} res(window.YT); };
+    const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.async=true;
+    sc.onerror=()=>{ TYT.apiP=null; rej(new Error('yt api failed')); };
+    (document.head||document.body).appendChild(sc);
+    setTimeout(()=>{ if(!(window.YT&&window.YT.Player)){ TYT.apiP=null; rej(new Error('yt api timeout')); } },10000); });
+  return TYT.apiP; }
+function ytBox(){ if(TYT.box) return TYT.box; const b=document.createElement('div'); b.id='talk_yt'; try{ b.setAttribute('aria-hidden','true'); }catch(e){}
+  b.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1';
+  const inner=document.createElement('div'); inner.id='talk_yt_player'; b.appendChild(inner); document.body.appendChild(b); TYT.box=b; return b; }
+function ytPick(list){ const pool0=list.filter(x=>!TYT.bad.has(x.yt)); const pool1=pool0.filter(x=>TYT.recent.indexOf(x.yt)<0&&!(TYT.cur&&TYT.cur.yt===x.yt));
+  const pool=pool1.length?pool1:pool0; if(!pool.length) return null; const s=pool[Math.floor(Math.random()*pool.length)];
+  TYT.recent.push(s.yt); if(TYT.recent.length>8) TYT.recent=TYT.recent.slice(-8); return s; }
+function ytFade(to, secs, done){ if(TYT.fadeId){ clearInterval(TYT.fadeId); TYT.fadeId=0; } const p=TYT.player; if(!p) return done&&done();
+  let from=0; try{ from=+p.getVolume()||0; }catch(e){} const t0=Date.now(), target=Math.round(to*100);
+  const step=()=>{ const k=Math.min(1,(Date.now()-t0)/((secs||1)*1000)); try{ p.setVolume(Math.round(from+(target-from)*k)); }catch(e){}
+    if(k>=1){ if(TYT.fadeId){ clearInterval(TYT.fadeId); TYT.fadeId=0; } if(done) done(); } };
+  TYT.fadeId=(window.LH?LH.keep:setInterval)(step,100); step(); }
+function ytStart(tok, hard){
+  if(TYT.on){ const sh=TYT.shadow; TYT.on=false; if(TYT.fadeId){ clearInterval(TYT.fadeId); TYT.fadeId=0; } // YouTube -> YouTube: the shadow carries the sound while the next stream loads
+    try{ au.muted=false; au.volume=bedVol(); }catch(e){} if(sh) talkCur=sh; show(); setCredit(); }
+  return Promise.all([ytLoadList(), ytApi()]).then(r=>{
+    if(tok!==talkTok||!want||mode!=='talking'||document.hidden) throw new Error('stale');
+    const s=ytPick(r[0]); if(!s) throw new Error('no yt stream'); return ytPlayStream(s, tok);
+  }).catch(e=>{ if(tok!==talkTok||!want||mode!=='talking') return; TYT.fails++; TYT.pending=null; try{ console.info('people talking: youtube skipped ('+((e&&e.message)||e)+'), direct audio'); }catch(x){}
+    if(e&&e.message==='hidden'&&au&&!au.paused&&!au.muted){ talkClearHold(); talkArmHold(); return; } // tab hidden while YouTube loaded: the direct clip already playing just keeps going
+    return talkNext(hard, true); }); }
+function ytPlayStream(s, tok){ return new Promise((res,rej)=>{ let done=false;
+  const to=setTimeout(()=>fin(false,new Error('yt start timeout')),12000);
+  function fin(ok,err){ if(done) return; done=true; clearTimeout(to); if(TYT.pending&&TYT.pending.tok===tok) TYT.pending=null; if(ok) res(); else { if(err&&err.message!=='hidden') TYT.bad.add(s.yt); try{ if(TYT.player&&!TYT.on) TYT.player.stopVideo(); }catch(e){} rej(err); } }
+  TYT.pending={tok:tok, s:s, fin:fin, seeked:false};
+  try{
+    if(!TYT.player){ ytBox(); const pv={autoplay:1,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,iv_load_policy:3,modestbranding:1};
+      try{ if(location.origin) pv.origin=location.origin; }catch(e){}
+      TYT.player=new window.YT.Player('talk_yt_player',{width:200,height:200,videoId:s.yt,playerVars:pv,
+        events:{onReady:e=>{ try{ e.target.setVolume(0); e.target.playVideo(); }catch(x){} }, onStateChange:ytState, onError:ytErr}}); }
+    else { TYT.player.setVolume(0); TYT.player.loadVideoById({videoId:s.yt, startSeconds:0}); }
+  }catch(e){ fin(false,e); } }); }
+function ytState(e){ const YS=(window.YT&&window.YT.PlayerState)||{ENDED:0,PLAYING:1,PAUSED:2}; const st=e&&e.data, p=TYT.player, pend=TYT.pending;
+  if(st===YS.PLAYING&&pend){
+    if(pend.tok!==talkTok||!want||mode!=='talking'){ try{ p.stopVideo(); }catch(x){} return pend.fin(false,new Error('stale')); }
+    if(!pend.seeked){ pend.seeked=true; let d=0; try{ d=+p.getDuration()||0; }catch(x){} // random in-point, like the direct clips
+      if(d>300){ try{ p.seekTo(60+Math.random()*(d-300), true); }catch(x){} } }
+    if(document.hidden) return pend.fin(false,new Error('hidden'));
+    TYT.shadow=talkCur; TYT.cur=pend.s; TYT.on=true; TYT.fails=0; TYT.plays++; TYT.lastT=0; TYT.lastAdvAt=Date.now();
+    talkCur={id:pend.s.id, title:pend.s.title, creator:pend.s.creator, license:pend.s.license||'YouTube', details:pend.s.details, yt:pend.s.yt};
+    const a=au; ytFade(bedVol(), clipCfg().fade);
+    if(a){ if(a.paused||!(a.src||(a.getAttribute&&a.getAttribute('src')))) ytShadowNext(); else { const v0=+a.volume||0, t0=Date.now();
+      const id=(window.LH?LH.keep:setInterval)(()=>{ const k=Math.min(1,(Date.now()-t0)/(clipCfg().fade*1000||1)); if(!TYT.on){ clearInterval(id); return; }
+        try{ a.volume=v0*(1-k); }catch(x){} if(k>=1){ clearInterval(id); try{ a.muted=true; a.volume=bedVol(); }catch(x){} } },100); } }
+    waitTap=false; muted=false; show(); setCredit(); setSession(); talkClearHold(); talkArmHold(); return pend.fin(true); }
+  if(st===YS.ENDED&&TYT.on){ return talkNext(false); }
+  if(st===YS.PAUSED&&TYT.on&&!document.hidden&&!wdUserPause){ try{ p.playVideo(); }catch(x){} } }
+function ytErr(e){ const code=e&&e.data; const pend=TYT.pending; if(pend) return pend.fin(false,new Error('yt error '+code));
+  if(TYT.on){ if(TYT.cur) TYT.bad.add(TYT.cur.yt); ytStop(); return talkNext(true,true); } }
+// the muted direct clip under a YouTube stream; it is what a hidden tab falls back to
+function ytShadowNext(){ if(!want||!isClipMode()) return; const clip=talkPick(); const a=au||mkAudio(); if(!clip) return;
+  TYT.shadow=clip; try{ a.muted=TYT.on; a.loop=false; a.src=clip.url; a.volume=bedVol(); }catch(e){}
+  const off=()=>{ const t=talkOffset(clip,a); if(t>0){ try{ a.currentTime=t; }catch(e){} } };
+  if(a.readyState>=1) off(); else if(a.addEventListener) a.addEventListener('loadedmetadata',off,{once:true});
+  try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+function ytStop(){ const was=TYT.on; TYT.on=false; if(TYT.fadeId){ clearInterval(TYT.fadeId); TYT.fadeId=0; }
+  if(TYT.pending){ const f=TYT.pending.fin; TYT.pending=null; try{ f(false,new Error('hidden')); }catch(e){} }
+  try{ if(TYT.player) TYT.player.stopVideo(); }catch(e){} if(au){ try{ au.muted=false; }catch(e){} } return was; }
+// hidden tab: YouTube iframes get paused, so hand the sound to the muted direct clip at once (no new element, no timer gap)
+function ytHandoff(why){ if(!TYT.on&&!TYT.pending) return; const wasOn=TYT.on; const shadow=TYT.shadow; ytStop();
+  if(!wasOn||!want||!isClipMode()) return; const a=au;
+  if(a&&(a.src||(a.getAttribute&&a.getAttribute('src')))){ try{ a.muted=false; a.volume=bedVol(); }catch(e){}
+    if(shadow) talkCur=shadow; if(a.paused){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>talkNext(true,true)); }catch(e){ talkNext(true,true); } }
+    talkTok++; talkClearHold(); talkArmHold(); show(); setCredit(); setSession(); try{ console.info('people talking: '+why+' -> direct audio'); }catch(e){} return; }
+  talkNext(true,true); }
+try{ addEventListener('visibilitychange',()=>{ if(document.hidden&&(TYT.on||TYT.pending)) ytHandoff('tab hidden'); },{passive:true}); }catch(e){}
+function ytPrefSet(p){ TYT.pref=(p==='yt'||p==='audio')?p:null; try{ if(TYT.pref) localStorage.setItem('thryd_talk_yt',TYT.pref); else localStorage.removeItem('thryd_talk_yt'); }catch(e){}
+  if(TYT.pref==='audio'&&TYT.on&&mode==='talking'&&want) talkNext(true,true); return TYT.pref; }
+window.__thrydTalkYt={prefer:p=>ytPrefSet(p), // 'yt' = always YouTube while visible, 'audio' = never, null = mix (~28%, ~40% on ⏭)
+  next:()=>{ if(mode!=='talking'||!want) return false; const keep=TYT.pref; TYT.pref='yt'; TYT.fails=0; try{ talkNext(true); } finally { TYT.pref=keep; } return true; },
+  audio:()=>{ if(mode==='talking'&&want) talkNext(true,true); },
+  state:()=>({on:TYT.on, pending:!!TYT.pending, stream:TYT.cur&&{id:TYT.cur.yt,title:TYT.cur.title}, shadow:TYT.shadow&&TYT.shadow.id, pref:TYT.pref, chance:TYT.chance, streams:TYT.list?TYT.list.length:null, bad:TYT.bad.size, fails:TYT.fails, plays:TYT.plays,
+    t:(()=>{ try{ return TYT.player?+TYT.player.getCurrentTime():0; }catch(e){ return 0; } })(), state:(()=>{ try{ return TYT.player?TYT.player.getPlayerState():null; }catch(e){ return null; } })()}),
+  setChance:c=>{ c=+c; if(c>=0&&c<=1) TYT.chance=c; return TYT.chance; }};
 
 function played(e,fromTap){ if(e&&e.name==='NotAllowedError'){ waitTap=true; muted=true; show(); setCredit();
     gate.textContent=fromTap?'🔊 Tap again to start the music':'🔊 Tap anywhere to resume the music'; gate.classList.remove('off'); return; }
@@ -361,7 +464,7 @@ function start(fromTap){ want=true; wdUserPause=false; if(mode==='brown'){ if(re
   const st=lofiSt(); a.src=st.urls[tries%st.urls.length]+(tries?('?r='+Date.now()):''); a.volume=(window.speechSynthesis&&speechSynthesis.speaking)?LOFI.duck:LOFI.vol;
   let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
   return Promise.resolve(p).then(()=>{waitTap=false; muted=false; show(); setCredit();}).catch(e=>played(e,fromTap)); }
-function stop(){ want=false; waitTap=false; tries=0; yfail=0; talkTok++; talkCur=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
+function stop(){ want=false; waitTap=false; tries=0; yfail=0; talkTok++; talkCur=null; if(TYT.on||TYT.pending||TYT.player) ytStop(); TYT.shadow=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
   muted=true; ylrc=[]; yreq++; ytok++; try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(false); }catch(e){} if(credit) credit.className='off'; if(lyr){lyr.className='off'; lyr.textContent='';} setSession(); }
 function setMode(m, fromTap){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; stop(); mode=m; save(m); show();
   if(m==='off'){ if(window.speechSynthesis) speechSynthesis.cancel(); gate.classList.add('off'); return Promise.resolve(); }
@@ -402,7 +505,8 @@ function speakOnce(){
 const lo=+(Q.get('audiomin')||15), hi=+(Q.get('audiomax')||30);
 if(SPEECH)(function loop(){setTimeout(()=>{try{speakOnce();}catch(e){} loop();},(lo+Math.random()*(hi-lo))*1000);})();
 // duck the music while a line is spoken (only with ?audio=speech)
-if(SPEECH&&'speechSynthesis' in window)(window.LH?LH.keep:setInterval)(()=>{if(au&&want&&!au.paused)au.volume=speechSynthesis.speaking?bedDuck():bedVol();
+if(SPEECH&&'speechSynthesis' in window)(window.LH?LH.keep:setInterval)(()=>{if(au&&want&&!au.paused&&!au.muted)au.volume=speechSynthesis.speaking?bedDuck():bedVol();
+  if(TYT.on&&TYT.player&&!TYT.fadeId){ try{ TYT.player.setVolume(Math.round((speechSynthesis.speaking?bedDuck():bedVol())*100)); }catch(e){} }
   if(BN.on&&BN.master){ const v=brownVol(); if(BN.duckV!==v){ BN.duckV=v; brownTo(v,.5); } }},500);
 // a reload with a saved mode: try to resume the same song and spot; if the browser says no, wait for the next tap
 { const m0=savedMode(); if(m0!=='off'){ mode=m0; show(); want=true; waitTap=true; start(false); } }
@@ -433,6 +537,7 @@ function wdTick(){ const t=Date.now(); wd.ticks++; wd.mode=mode; wd.waitTap=wait
     if(wd.playing||waitTap){ wdBrownAt=0; if(wd.playing) wd.lastAdvanceAt=t; return; }
     if(!wdBrownAt) wdBrownAt=t; if(t-wdBrownAt<WD.brownMs) return; wdBrownAt=0; wdNote('brown noise not running (context '+wd.ctx+')');
     try{ if(ctx&&ctx.state==='suspended') ctx.resume().catch(()=>{}); }catch(e){} return brownStart(false); }
+  if(isClipMode()&&TYT.on) return ytWdTick(t);
   const a=au; wd.ctx=BN.ctx?BN.ctx.state:null;
   if(waitTap){ wd.playing=false; wd.lastReason=wd.lastReason||'waiting for a tap'; // the browser held back autoplay: re-try quietly, a gesture still resumes it
     if(a&&(a.src||(a.getAttribute&&a.getAttribute('src')))){ try{ const p=a.play(); if(p&&p.then) p.then(()=>{ if(!want||!waitTap) return; waitTap=false; muted=false; show(); setCredit(); setSession(); try{gate.classList.add('off');}catch(e){} }).catch(()=>{}); }catch(e){} }
@@ -451,13 +556,22 @@ function wdTick(){ const t=Date.now(); wd.ticks++; wd.mode=mode; wd.waitTap=wait
   if(a.error) return wdRecover('media error '+a.error.code, false);
   if(src&&a.networkState===3) return wdRecover('NETWORK_NO_SOURCE', true);
   if(t-wd.lastAdvanceAt>limit) return wdRecover(a.paused?(a.ended?'ended without next':'paused'):(a.readyState<2?'buffering stalled (readyState '+a.readyState+')':'currentTime frozen'), true); }
+// v671: while a YouTube stream is audible the watchdog follows the iframe player (getCurrentTime advancing); the muted shadow clip is kept
+// alive quietly (ended/error -> another shadow, paused -> play). A YouTube stream frozen for 15 s -> note + direct audio.
+function ytWdTick(t){ const p=TYT.player; let ct=0, st=-1; try{ ct=+p.getCurrentTime()||0; st=p.getPlayerState(); }catch(e){}
+  wd.yt={id:TYT.cur&&TYT.cur.yt, state:st, t:ct}; wd.currentTime=ct;
+  if(ct>TYT.lastT+0.05){ TYT.lastT=ct; TYT.lastAdvAt=t; wd.playing=true; wd.lastAdvanceAt=t; }
+  else { wd.playing=false; if(st===2&&!document.hidden){ try{ p.playVideo(); }catch(e){} } }
+  const a=au; if(a){ if(a.ended||a.error||(a.networkState===3&&(a.src||''))) ytShadowNext(); else if(a.paused){ try{ const q=a.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} } }
+  if(document.hidden) return ytHandoff('watchdog: tab hidden');
+  if(t-TYT.lastAdvAt>WD.otherMs){ wdNote('youtube stream stalled (state '+st+')'); if(TYT.cur) TYT.bad.add(TYT.cur.yt); ytStop(); return talkNext(true,true); } }
 (window.LH?LH.keep:setInterval)(wdTick, WD.tickMs);
 try{ addEventListener('visibilitychange',()=>{ try{ wdTick(); }catch(e){} },{passive:true}); }catch(e){} // v670: coming back to the tab (or leaving it) checks the audio at once
 window.__thrydAudioWatchdog.tick=wdTick;
 // level(): RMS of the brown-noise output right now (for QA; creates one analyser on first use)
 function brownLevel(){ if(!BN.ctx||!BN.master) return 0; if(!BN.an){ BN.an=BN.ctx.createAnalyser(); BN.an.fftSize=2048; BN.master.connect(BN.an); }
   const d=new Float32Array(BN.an.fftSize); BN.an.getFloatTimeDomainData(d); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/d.length); }
-window.thrydLofi=window.thrydSound={level:brownLevel,set:m=>setMode(m,true),start:()=>start(true),stop:()=>setMode('off'),state:()=>({mode,want,waitTap,muted,tries,src:au&&au.src,paused:au?au.paused:true,t:au?au.currentTime:0,song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},songs:ylist?ylist.length:0,lrc:ylrc.length,station:mode==='lofi'&&lofiSt().name,clip:talkCur&&{id:talkCur.id,title:talkCur.title,creator:talkCur.creator,license:talkCur.license},clips:(talkLists[mode==='rain'?'rain':'talking']||[]).length,bad:talkBad.size,slow:Object.keys(talkSlow).length,
+window.thrydLofi=window.thrydSound={level:brownLevel,set:m=>setMode(m,true),start:()=>start(true),stop:()=>setMode('off'),state:()=>({mode,want,waitTap,muted,tries,src:au&&au.src,paused:au?au.paused:true,t:au?au.currentTime:0,song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},songs:ylist?ylist.length:0,lrc:ylrc.length,station:mode==='lofi'&&lofiSt().name,clip:talkCur&&{id:talkCur.id,title:talkCur.title,creator:talkCur.creator,license:talkCur.license,yt:talkCur.yt||null},yt:TYT.on?(TYT.cur&&TYT.cur.yt):null,clips:(talkLists[mode==='rain'?'rain':'talking']||[]).length,bad:talkBad.size,slow:Object.keys(talkSlow).length,
   brown:BN.ctx?{ctx:BN.ctx.state,on:BN.on,worklet:BN.worklet,gain:BN.master?+BN.master.gain.value.toFixed(3):0}:null})};
 // ---------- Add GIF
 const DB=new Promise((res,rej)=>{const r=indexedDB.open('thryd-projector',1);r.onupgradeneeded=()=>r.result.createObjectStore('gifs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});

@@ -78,7 +78,7 @@ function loadExtras(opts){
     clearInterval(){},
     queueMicrotask(){},
     URLSearchParams, URL,
-    location: { search: (opts && opts.search) || '' },
+    location: { search: (opts && opts.search) || '', protocol: (opts && opts.protocol) || undefined, origin: (opts && opts.protocol) ? 'https://jdavidteki.github.io' : undefined },
     document: {
       getElementById(id){ return ids[id] || null; },
       createElement(name){ const n=el('', name); if(name==='audio') n.canPlayType=canPlay; return n; },
@@ -102,6 +102,10 @@ function loadExtras(opts){
     fetch: async (u) => { fetches.push(String(u));
       const catalog = /yoki_catalog\.json(?:\?|$)|\/songs\.json(?:\?|$)|songs\.json$/.test(String(u));
       const fail = opts && opts.failFirst && (/yoki_catalog\.json/.test(String(u)) || (opts.failHost && String(u).includes(opts.failHost)));
+      if(/people_talking_yt/.test(String(u))){
+        const raw = fs.readFileSync(path.join(root, 'data/people_talking_yt.json'), 'utf8');
+        return { ok: true, json: async () => JSON.parse(raw), text: async () => raw };
+      }
       if(/people_talking/.test(String(u))){
         if(opts && opts.talkClips) return { ok: true, json: async () => ({ v: 1, clips: opts.talkClips }), text: async () => '' };
         const raw = fs.readFileSync(path.join(root, 'data/people_talking.json'), 'utf8');
@@ -583,4 +587,81 @@ test('v670 talkNext reuses the unlocked element when the tab is hidden or the ol
 
 test('v670 watchdog also runs on visibilitychange', () => {
   assert.match(extrasSrc, /addEventListener\('visibilitychange',\(\)=>\{ try\{ wdTick\(\)/);
+});
+
+// ---------- v671: more people talking (Commons + live talk radio) and YouTube IFrame streams with a hidden-tab handoff
+test('v671 pool: 600+ direct clips (Archive.org, Wikimedia Commons, live talk radio) and a verified YouTube pool', () => {
+  const pool = talkPool();
+  assert.ok(pool.length >= 600, 'pool grew: ' + pool.length);
+  assert.equal(new Set(pool.map(c => c.url)).size, pool.length, 'no duplicate urls');
+  assert.ok(pool.every(c => c.id && c.url && /^https:\/\//.test(c.url) && c.title && c.creator && c.license && c.details));
+  assert.ok(pool.filter(c => /upload\.wikimedia\.org/.test(c.url)).length >= 30);
+  const live = pool.filter(c => c.live);
+  assert.ok(live.length >= 20 && live.every(c => !(c.length > 50)), 'live streams are never seeked');
+  const yt = JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking_yt.json'), 'utf8')).streams;
+  assert.ok(yt.length >= 25 && yt.length <= 40 && yt.every(x => /^[\w-]{11}$/.test(x.yt) && x.title));
+  assert.ok(yt.some(x => x.yt === 'YX1Mn-JAKEg') && yt.some(x => x.yt === 'RkmVbsaZDmM'));
+});
+
+function fakeYT(ctx, log){
+  class Player { constructor(id, o){ this.o = o; this.vol = 100; this.t = 0; this.st = -1; this.vid = o.videoId; log.push(['new', o.videoId]); Player.last = this;
+      Promise.resolve().then(() => { o.events.onReady({ target: this }); }); }
+    playVideo(){ this.st = 1; log.push(['play', this.vid]); Promise.resolve().then(() => this.o.events.onStateChange({ data: 1, target: this })); }
+    pauseVideo(){ this.st = 2; log.push(['pause', this.vid]); }
+    stopVideo(){ this.st = 5; log.push(['stop', this.vid]); }
+    loadVideoById(x){ this.vid = x.videoId; this.playVideo(); }
+    setVolume(v){ this.vol = v; } getVolume(){ return this.vol; } getDuration(){ return 36000; } seekTo(t){ this.t = t; log.push(['seek', Math.round(t)]); }
+    getCurrentTime(){ return this.t; } getPlayerState(){ return this.st; } }
+  ctx.YT = { Player, PlayerState: { ENDED: 0, PLAYING: 1, PAUSED: 2 } };
+  return Player;
+}
+
+test('v671 YouTube: never on the first start or off-https; when picked it plays muted-shadow and a hidden tab hands back to direct audio', async () => {
+  const L0 = loadExtras({ store: { thryd_mute: '1', thryd_talk_yt: 'yt' } }); // no http(s) location (tests / file://): direct audio only
+  await L0.ctx.thrydSound.set('talking'); await tick(8);
+  L0.audios[0].ev.ended(); await tick(8);
+  assert.ok(!L0.fetches.some(u => /people_talking_yt/.test(u)), 'no YouTube off http(s)');
+
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const first = L.audioPlays[0];
+  assert.ok(talkUrls().includes(first), 'first start is always a direct clip');
+  assert.equal(log.length, 0);
+  assert.ok(L.ctx.__thrydTalkYt.next(), 'helper forces a YouTube stream');
+  await tick(20);
+  const st = L.ctx.__thrydTalkYt.state();
+  assert.equal(st.on, true, 'youtube stream is audible');
+  assert.ok(st.stream && /^[\w-]{11}$/.test(st.stream.id));
+  assert.ok(log.some(x => x[0] === 'seek' && x[1] >= 60), 'random in-point');
+  const box = L.body.children.find(c => c.id === 'talk_yt');
+  assert.ok(box && /left:-9999px/.test(box.style.cssText) && /pointer-events:none/.test(box.style.cssText) && /opacity:0/.test(box.style.cssText));
+  const au = L.audios[0];
+  assert.equal(au.paused, false, 'direct shadow keeps playing under YouTube');
+  assert.equal(L.ctx.thrydSound.state().yt, st.stream.id);
+  // leave the tab: YouTube is paused/stopped and the shadow is unmuted at once
+  L.ctx.document.hidden = true; fire(L.listeners, 'visibilitychange', {}); await tick(4);
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false);
+  assert.equal(au.muted, false, 'direct audio audible in the background');
+  assert.equal(au.paused, false);
+  assert.ok(log.some(x => x[0] === 'stop' || x[0] === 'pause'));
+  assert.ok(!L.ctx.thrydSound.state().yt);
+  // hidden: rotations never pick YouTube
+  const n = log.filter(x => x[0] === 'play').length;
+  au.ev.ended(); await tick(8);
+  assert.equal(log.filter(x => x[0] === 'play').length, n, 'no YouTube while hidden');
+  assert.ok(talkUrls().includes(L.audioPlays[L.audioPlays.length - 1]));
+});
+
+test('v671 YouTube errors and the audio preference fall back to direct audio', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; const P = fakeYT(L.ctx, log);
+  P.prototype.playVideo = function(){ log.push(['play', this.vid]); Promise.resolve().then(() => this.o.events.onError({ data: 150 })); };
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const n = L.audioPlays.length;
+  L.ctx.__thrydTalkYt.next(); await tick(20);
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false);
+  assert.ok(L.audioPlays.length > n, 'an embed error skips to a direct clip');
+  assert.equal(L.ctx.__thrydTalkYt.prefer('audio'), 'audio');
+  assert.equal(L.store.thryd_talk_yt, 'audio');
 });
