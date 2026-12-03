@@ -608,10 +608,25 @@
     if(!collected.length) throw new Error('anim_empty');
     const step = Math.max(1, Math.ceil(collected.length / MAXF));
     const frames = [], delays = [];
+    const tw = dw || collected[0].w, th = dh || collected[0].h;
+    const fitBox = (sw, sh) => {
+      if(!dw || !dh || Math.abs((sw / sh) - (tw / th)) < 0.04) return null;
+      const sc = Math.min(tw / sw, th / sh), rw = Math.max(1, Math.round(sw * sc)), rh = Math.max(1, Math.round(sh * sc));
+      return {rw, rh, ox: Math.round((tw - rw) / 2), oy: Math.round((th - rh) / 2)};
+    };
     for(let i = 0; i < collected.length; i += step){
       const x = collected[i];
       const img = new ImageData(x.rgba instanceof Uint8ClampedArray ? x.rgba : new Uint8ClampedArray(x.rgba), x.w, x.h);
-      frames.push(await bitmapOf(img, dw || x.w, dh || x.h));
+      const box = fitBox(x.w, x.h);
+      if(box){
+        const c1 = document.createElement('canvas'); c1.width = x.w; c1.height = x.h; c1.getContext('2d').putImageData(img, 0, 0);
+        const c2 = document.createElement('canvas'); c2.width = tw; c2.height = th;
+        c2.getContext('2d').drawImage(c1, box.ox, box.oy, box.rw, box.rh);
+        c1.width = 0;
+        frames.push(typeof createImageBitmap === 'function' ? await createImageBitmap(c2).catch(()=> c2) : c2);
+      }else{
+        frames.push(await bitmapOf(img, tw, th));
+      }
       let acc = 0; for(let k = i; k < i + step && k < collected.length; k++) acc += collected[k].ms;
       delays.push(Math.max(40, acc));
     }
