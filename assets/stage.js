@@ -542,8 +542,9 @@
   }
 
   // v636: a cut may name an animated GIF in data/anim_cuts.json (or object.anim). Missing/failed files fall back to the still.
-  const ANIM = S.animCuts = {v: 0, dwell_k: 3.5, by: new Map(), at: 0};
+  const ANIM = S.animCuts = {v: 0, dwell_k: 3.5, by: new Map(), byObj: new Map(), at: 0};
   function animKey(mid, label){ return String(mid || '') + '\t' + String(label || ''); }
+  function animObjKey(obj){ return String(obj || '').trim().toLowerCase(); }
   function animMids(){ const m = new Set(); ANIM.by.forEach(c => m.add(c.medium_image_id)); return m; }
   // v650: catalog image-to-video cuts (data/anim_cuts.json) get a reserved lane so live views cannot crowd them out
   function isCatalogAnim(g){ return !!(g && !g.gone && !g.map && ANIM.by.size && animMids().has(g.mid) && (g.hasAnim || groupLiveCuts(g) > 0)); }
@@ -558,8 +559,18 @@
   function loadAnimCatalog(){
     fetch('data/anim_cuts.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
       if(!d) return;
-      ANIM.v = d.v || 1; ANIM.dwell_k = +d.dwell_k || 3.5; ANIM.at = Date.now(); ANIM.by.clear();
-      (d.cuts || []).forEach(c => { if(c && c.medium_image_id && (c.anim || c.webp)) ANIM.by.set(animKey(c.medium_image_id, c.cut || c.label), c); });
+      ANIM.v = d.v || 1; ANIM.dwell_k = +d.dwell_k || 3.5; ANIM.at = Date.now(); ANIM.by.clear(); ANIM.byObj.clear();
+      const addObjUrls = c => {
+        if(!c) return;
+        const ok = animObjKey(c.object); if(!ok) return;
+        let list = ANIM.byObj.get(ok); if(!list){ list = []; ANIM.byObj.set(ok, list); }
+        const pushU = u => { if(u && typeof u === 'string' && !list.includes(u)) list.push(u); };
+        if(Array.isArray(c.anims)) c.anims.forEach(pushU);
+        if(c.prev_anim) pushU(c.prev_anim);
+        pushU(c.anim || c.webp);
+      };
+      (d.library || []).forEach(addObjUrls);
+      (d.cuts || []).forEach(c => { if(c && c.medium_image_id && (c.anim || c.webp)){ ANIM.by.set(animKey(c.medium_image_id, c.cut || c.label), c); addObjUrls(c); } });
       // v641: only swap a still when a *new* anim url actually exists; never redraw stills on an empty or unchanged catalog (that flicker was visible on phones)
       try{ if(S.applyLiveAnim && ANIM.by.size) applyCatalogToStage(); }catch(e){}
     }).catch(()=>{});
@@ -568,6 +579,19 @@
   function animRec(mid, label, obj){
     return ANIM.by.get(animKey(mid, label)) || (obj && (obj.anim || obj.anim_url) ? {anim: obj.anim || obj.anim_url} : null);
   }
+  // v667: when an object has multiple HF animations (re-rolls, state re-anims, or multiple HF cuts for the same object),
+  // collect them in order so they decode and play back-to-back as one merged animation.
+  function animUrlsFor(rec){
+    if(!rec) return [];
+    const urls = [], pushU = u => { if(u && typeof u === 'string' && !urls.includes(u)) urls.push(u); };
+    if(Array.isArray(rec.anims)) rec.anims.forEach(pushU);
+    if(rec.prev_anim) pushU(rec.prev_anim);
+    pushU(rec.anim || rec.webp);
+    const ok = animObjKey(rec.object);
+    if(ok && ANIM.byObj.has(ok)) ANIM.byObj.get(ok).forEach(pushU);
+    return urls.slice(0, 6);
+  }
+  S.animUrlsFor = animUrlsFor;
   async function decodeAnimUrl(url, proto){
     const dw = proto && proto.width || 0, dh = proto && proto.height || 0;
     const res = await fetch(url, {cache: 'no-store'});
@@ -593,16 +617,31 @@
     }
     return {frames, delays};
   }
+  async function decodeAnimUrls(urls, proto){
+    if(!urls || !urls.length) return null;
+    if(urls.length === 1) return decodeAnimUrl(urls[0], proto);
+    const frames = [], delays = [];
+    for(const u of urls){
+      try{
+        const r = await decodeAnimUrl(u, proto);
+        if(r && r.frames && r.frames.length){
+          for(let i = 0; i < r.frames.length; i++){ frames.push(r.frames[i]); delays.push(r.delays[i] || 100); }
+        }
+      }catch(e){ /* skip one broken clip in a merged chain */ }
+    }
+    if(!frames.length) throw new Error('anim_merged_empty');
+    return {frames, delays};
+  }
   async function applyAnim(row, L){
     if(!L || !L.objs || !L.frames) return L;
     const mid = row && row.medium_image_id;
     let any = false, delays = null;
     for(let j = 0; j < L.objs.length; j++){
       const rec = animRec(mid, (L.objs[j].o && (L.objs[j].o.label || L.objs[j].o.cut)) || ('cut' + (j + 1)), L.objs[j].o);
-      const url = rec && (rec.anim || rec.webp);
-      if(!url) continue;
+      const urls = animUrlsFor(rec);
+      if(!urls.length) continue;
       try{
-        const frs = await decodeAnimUrl(url, L.frames[j] && L.frames[j][0]);
+        const frs = await decodeAnimUrls(urls, L.frames[j] && L.frames[j][0]);
         if(frs && frs.frames && frs.frames.length){
           L.frames[j] = frs.frames; delays = frs.delays; any = true;
         }
@@ -753,7 +792,11 @@
       }catch(e){}
     });
     const g = hits[0] && hits[0].g;
-    if(g){ g.hasAnim = true; g.life = Math.max(g.life || 0, (PHONE ? 40 : 55) * 1000 * ANIM_DWELL_K); animate(g, delays && delays.length ? delays : new Array(frames.length).fill(120)); }
+    if(g){
+      g.hasAnim = true; g.life = Math.max(g.life || 0, (PHONE ? 40 : 55) * 1000 * ANIM_DWELL_K);
+      for(const A of anims){ if(A.g === g) anims.delete(A); }
+      animate(g, delays && delays.length ? delays : new Array(frames.length).fill(120));
+    }
     return n;
   }
   S.applyLiveAnim = applyLiveAnim;
@@ -764,14 +807,15 @@
     S.cuts.forEach(cut => {
       if(!cut || !cut.g || cut.g.gone) return;
       const rec = animRec(cut.g.mid, cut.label, null);
-      const url = rec && (rec.anim || rec.webp);
-      if(!url) return;
-      if(cut._animUrl === url && cut.frames && cut.frames.length > 1) return; // already showing this anim
-      if(!cut.frames || cut.frames.length < 2){
-        jobs.push(decodeAnimUrl(url, {width: cut.el.width, height: cut.el.height}).then(frs => {
+      const urls = animUrlsFor(rec);
+      const key = urls.join('|');
+      if(!urls.length) return;
+      if(cut._animUrl === key && cut.frames && cut.frames.length > 1) return; // already showing this merged anim
+      if(!cut.frames || cut.frames.length < 2 || cut._animUrl !== key){
+        jobs.push(decodeAnimUrls(urls, {width: cut.el.width, height: cut.el.height}).then(frs => {
           if(frs && frs.frames && frs.frames.length > 1){
             const n = applyLiveAnim(cut.g.mid, cut.label, frs.frames, frs.delays);
-            if(n) cut._animUrl = url;
+            if(n) cut._animUrl = key;
           }
         }).catch(()=>{}));
       }
