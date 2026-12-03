@@ -35,6 +35,13 @@
     '#aicard .aicprompt p.tap{font:italic 400 12.5px/1.45 ThrydRead,Georgia,serif;color:#a59f91}',
     '#aicard .aichelt{color:#8a8476;font:400 11px/1.45 ui-sans-serif,system-ui,sans-serif;padding-top:2px;border-top:1px dashed rgba(255,255,255,.08)}',
     '#aicard .aicopts{display:flex;flex-direction:column;gap:6px}',
+    '#aicard .aiccollab{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.38;color:rgba(244,244,248,.86)}',
+    '#aicard .aiccollab .cc-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:#9fe6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#aicard .aiccollab .cc-grav{color:#f5d58c}',
+    '#aicard .aiccollab .cc-hunch{color:rgba(244,244,248,.92)}',
+    '#aicard .aiccollab .cc-steer{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}',
+    '#aicard .aiccollab .cc-steer button{font:11px/1.2 "JetBrains Mono",ui-monospace,monospace;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#eef;cursor:pointer}',
+    '#aicard .aiccollab .cc-steer button:hover{background:rgba(143,227,161,.18);border-color:#8fe3a1}',
     '#aicard .aicopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;box-sizing:border-box;text-align:left;color:#fff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:8px 11px 8px 34px;cursor:pointer;min-height:40px;position:relative;transition:background .12s,border-color .12s;-webkit-tap-highlight-color:transparent}',
     "#aicard .aicopt::before{content:'';position:absolute;left:11px;top:11px;width:13px;height:13px;border-radius:4px;border:1.5px solid rgba(255,255,255,.35);box-sizing:border-box}",
     '#aicard .aicopt .ol{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#f3efe6}',
@@ -1118,6 +1125,53 @@ function stripTweetUrls(s){
     return box;
   }
 
+  // v665: four-way collaboration strip (code hunch + archive gravity + working hunch + steer chips) & #code stage trace
+  let lastCollabTraceJob = null;
+  function flashCollabTrace(tr){
+    if(!tr || !tr.job || tr.job === lastCollabTraceJob) return;
+    lastCollabTraceJob = tr.job;
+    try{ window.dispatchEvent(new CustomEvent('thryd:collab-trace', {detail: tr})); }catch(e){}
+    try{
+      const codeCol = document.getElementById('code');
+      if(!codeCol) return;
+      const line = document.createElement('div');
+      line.className = 'd collab-trace';
+      const bits = [tr.pick, tr.code, tr.archive, tr.stage].filter(Boolean);
+      line.textContent = '// 4-way [' + tr.job + ']: ' + bits.join(' → ');
+      codeCol.appendChild(line);
+      while(codeCol.children.length > 48) codeCol.removeChild(codeCol.firstChild);
+    }catch(e){}
+  }
+  function collabEl(col, locked){
+    const box = document.createElement('div'); box.className = 'aiccollab';
+    if(col.code_line){
+      const d = document.createElement('div'); d.className = 'cc-code'; d.textContent = '⚡ ' + col.code_line; box.appendChild(d);
+    }
+    if(col.hunch){
+      const d = document.createElement('div'); d.className = 'cc-hunch'; d.textContent = '🧭 ' + col.hunch; box.appendChild(d);
+    }
+    if(col.archive_gravity){
+      const d = document.createElement('div'); d.className = 'cc-grav'; d.textContent = '📚 ' + col.archive_gravity; box.appendChild(d);
+    }
+    const chips = Array.isArray(col.steer) ? col.steer : [];
+    if(chips.length && !locked){
+      const row = document.createElement('div'); row.className = 'cc-steer';
+      chips.slice(0, 3).forEach(ch => {
+        if(!ch || !ch.label || !ch.text) return;
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = ch.label;
+        tapOnce(b, () => {
+          const cur = (sel.text || '').trim();
+          sel.text = cur ? (cur.includes(ch.text) ? cur : cur + '; ' + ch.text) : ch.text;
+          const inp = document.querySelector('#aicard .aicfree');
+          if(inp){ inp.value = sel.text; try{ inp.focus(); }catch(e){} }
+        });
+        row.appendChild(b);
+      });
+      if(row.children.length) box.appendChild(row);
+    }
+    return box.children.length ? box : null;
+  }
+
   function render(){
     const els = mount(); if(!els) return;
     const {jobEl, menuEl} = els;
@@ -1151,6 +1205,8 @@ function stripTweetUrls(s){
       const locked = wasSent(c.job);
       if(c.prompt) body.appendChild(promptEl(c.prompt));
       if(c.helpText){ const h = document.createElement('div'); h.className = 'aichelt'; h.textContent = stripTweetUrls(stripTownhallEcho(c.helpText)); body.appendChild(h); }
+      const col = (meta && meta.collab) || c.collab;
+      if(col){ const cel = collabEl(col, locked); if(cel) body.appendChild(cel); if(col.trace) flashCollabTrace(col.trace); }
       const opts = document.createElement('div'); opts.className = 'aicopts';
       // v659: 🎥 Live stays on the menu pill only; job cards list the 4 line options.
       (c.options || []).filter(o => !isLiveOpt(o)).forEach(o => {
