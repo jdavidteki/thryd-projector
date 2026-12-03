@@ -589,15 +589,15 @@ test('v670 watchdog also runs on visibilitychange', () => {
   assert.match(extrasSrc, /addEventListener\('visibilitychange',\(\)=>\{ try\{ wdTick\(\)/);
 });
 
-// ---------- v671: more people talking (Commons + live talk radio) and YouTube IFrame streams with a hidden-tab handoff
-test('v671 pool: 600+ direct clips (Archive.org, Wikimedia Commons, live talk radio) and a verified YouTube pool', () => {
+// ---------- v672: people talking is real-life field recordings only (no radio stations)
+test('v672 pool: real-life field recordings only (no live radio) and a verified YouTube pool', () => {
   const pool = talkPool();
-  assert.ok(pool.length >= 600, 'pool grew: ' + pool.length);
+  assert.ok(pool.length >= 590, 'field-recording pool: ' + pool.length);
   assert.equal(new Set(pool.map(c => c.url)).size, pool.length, 'no duplicate urls');
   assert.ok(pool.every(c => c.id && c.url && /^https:\/\//.test(c.url) && c.title && c.creator && c.license && c.details));
   assert.ok(pool.filter(c => /upload\.wikimedia\.org/.test(c.url)).length >= 30);
-  const live = pool.filter(c => c.live);
-  assert.ok(live.length >= 20 && live.every(c => !(c.length > 50)), 'live streams are never seeked');
+  assert.equal(pool.filter(c => c.live).length, 0, 'no live radio streams');
+  assert.ok(pool.every(c => (c.source || '') !== 'radio-browser.info' && (c.license || '') !== 'live radio stream'));
   const yt = JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking_yt.json'), 'utf8')).streams;
   assert.ok(yt.length >= 25 && yt.length <= 40 && yt.every(x => /^[\w-]{11}$/.test(x.yt) && x.title));
   assert.ok(yt.some(x => x.yt === 'YX1Mn-JAKEg') && yt.some(x => x.yt === 'RkmVbsaZDmM'));
