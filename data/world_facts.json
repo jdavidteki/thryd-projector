@@ -2101,16 +2101,6 @@
 ],
 "tie": [
 {
-"id": "wf_3ffdb37cd3",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
-"code": "mbtij.interactwith(tie){ tie.receives(mbtij.code); tie.remembers(ejiro, 'juju code'); tie.tucks(mbtij, 'ttb note into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j2",
-"other": "mbtij"
-},
-{
 "id": "wf_f35ca85778",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
@@ -2149,6 +2139,16 @@
 "run": "run-5a58c4",
 "card": "j3",
 "other": "marker"
+},
+{
+"id": "wt_1b49a32951",
+"kind": "func_call",
+"text": "Someone at the projector saw the tie passes over the bed.",
+"code": "tie.passes(bed);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
+"other": null
 }
 ],
 "laptop": [
@@ -2741,16 +2741,6 @@
 ],
 "cell_phone": [
 {
-"id": "wf_9af47956a4",
-"kind": "consequence",
-"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the cell phone, and Bisola reads the name twice.",
-"code": "marker.interactwith(cell_phone){ cell_phone.receives(marker.sign); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j3",
-"other": "marker"
-},
-{
 "id": "wf_6881f0ab7a",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the cell phone, and Bisola reads the name twice.",
@@ -2779,6 +2769,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "marker_b"
+},
+{
+"id": "wt_53382b5236",
+"kind": "func_call",
+"text": "Someone at the projector saw the cell phone gets tangled up with the always take forever.",
+"code": "cell_phone.interactwith(always_take_forever);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
+"other": null
 },
 {
 "id": "wt_775c701ecb",
@@ -7433,36 +7433,6 @@
 ],
 "ikeja": [
 {
-"id": "wf_12910e51d7",
-"kind": "consequence",
-"text": "The ikeja leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
-"code": "saturday_october.interactwith(ikeja){ ikeja.receives(saturday_october.bead); ikeja.remembers(bisola, 'blue glass bead'); }",
-"author": "cos",
-"run": "run-g1-B",
-"card": "j5",
-"other": "saturday_october"
-},
-{
-"id": "wf_7625b5a238",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the ikeja, and Bisola reads the name twice.",
-"code": "lagos.interactwith(ikeja){ ikeja.receives(lagos.envelope); … }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "lagos"
-},
-{
-"id": "wt_4955fd57da",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikeja meets the mount mercy.",
-"code": "ikeja.meets(mount_mercy);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w65",
-"other": null
-},
-{
 "id": "wt_fbaa82e872",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikeja meets the people scene figure.",
@@ -7480,6 +7450,36 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w11",
+"other": null
+},
+{
+"id": "wt_1127ca4e92",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikeja passes over the lagos.",
+"code": "ikeja.passes(lagos);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
+"other": null
+},
+{
+"id": "wt_5ae62ef11e",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikeja meets the notnotnotnotyn mar figure.",
+"code": "ikeja.meets(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
+"other": null
+},
+{
+"id": "wt_c30cb4b2d6",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikeja meets the always take forever.",
+"code": "ikeja.meets(always_take_forever);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
 "other": null
 }
 ],
@@ -10009,36 +10009,6 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_73e2bb319e",
-"kind": "call",
-"text": "Someone at the projector tapped the people scene figure and made it grow.",
-"code": "people_scene_figure.grow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w12",
-"other": null
-},
-{
-"id": "wt_214510b834",
-"kind": "call",
-"text": "Someone at the projector tapped the people scene figure and made it grow.",
-"code": "people_scene_figure.grow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w12",
-"other": null
-},
-{
-"id": "wt_fe7933d8c9",
-"kind": "call",
-"text": "Someone at the projector tapped the people scene figure and made it grow.",
-"code": "people_scene_figure.grow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_1b3cc02659",
 "kind": "func_call",
 "text": "Someone at the projector saw the people scene figure passes over the notnotnotnotyn nov figure.",
@@ -10056,6 +10026,36 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w6",
+"other": null
+},
+{
+"id": "wt_22bd7911e0",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure meets the notnotnotnotyn jan figure.",
+"code": "people_scene_figure.meets(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
+"other": null
+},
+{
+"id": "wt_31171be1bf",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure gets tangled up with the notnotnotnotyn mar figure.",
+"code": "people_scene_figure.interactwith(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
+"other": null
+},
+{
+"id": "wt_fbf1b7c184",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure passes over the notnotnotnotyn jan figure.",
+"code": "people_scene_figure.passes(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-10dc",
+"card": "w29",
 "other": null
 }
 ],
@@ -19957,5 +19957,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-02T19:50:25-0500"
+"updated": "2026-12-02T19:51:20-0500"
 }
