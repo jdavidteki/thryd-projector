@@ -89,12 +89,57 @@ const show=()=>{ sel.value=mode; if(nxt){ nxt.style.display=(mode==='lofi'||mode
 function mkCredit(){ if(credit) return credit; credit=document.createElement('a'); credit.id='lofi_credit'; credit.target='_blank'; credit.rel='noopener';
   credit.onclick=e=>e.stopPropagation(); credit.className='off'; document.body.appendChild(credit);
   lyr=document.createElement('div'); lyr.id='yoki_line'; lyr.className='off'; document.body.appendChild(lyr); return credit; }
+// v676 (Jesuye 3 Dec 2026 11:36 PM EST): clip-mode credit is just "people talking" or "rain on a roof" plus 3–5 emojis
+// that describe the latest tweets popping up on the projector. Everyday keyword → emoji, deterministic, no random.
+// The full title · creator · license stays in the tooltip; the link still goes to the recording.
+const TWEET_EMOJI=[
+  [/palm\s*wine|\bwine\b/i,'🍷'],[/end\s*sars|\bendsars\b/i,'✊'],[/bad\s*governance/i,'✊'],
+  [/thunder|lightning|thunderstorm/i,'⛈️'],[/\brain\b|\brainy\b|\bdrizzle\b|\bdownpour\b|\bstorm\b/i,'🌧️'],[/\broof\b|\broofs\b/i,'🏠'],
+  [/\bpolice\b|\bofficers?\b|\bcops?\b|\bsars\b/i,'🚨'],
+  [/\bmusic\b|\bsongs?\b|\bsing(?:ing|er)?s?\b|\bbeat\b|\bdrums?\b|\bdj\b/i,'🎵'],
+  [/\bnigeria\b|\bnigerian\b|\bnaija\b/i,'🇳🇬'],[/\bafrica\b|\bafrican\b/i,'🌍'],
+  [/\bpresident|\bpresidency|\belections?\b|\bvot(?:e|ing|es|ed)\b|\bgovernment\b/i,'🏛️'],
+  [/\byouth\b|\bteenage|\bteens\b/i,'🧑'],[/\bears?\b|\blisten(?:ing)?\b/i,'👂'],
+  [/\blove\b|\bhearts?\b|\bkiss(?:es|ing)?\b/i,'❤️'],
+  [/\bgod\b|\bpray(?:er|ing|ers)?\b|\bamen\b|\bchurch\b|\bpastor\b|\bheaven\b|\bbible\b/i,'🙏'],
+  [/\bpeople\b|\bcrowd\b|\beverybody\b/i,'👥'],[/\btalk(?:ing|s)?\b|\bspeaking\b|\bvoices?\b/i,'🗣️'],
+  [/\btime\b|\bclock\b|\bhour\b|\bminutes?\b/i,'⏰'],[/\blife\b|\balive\b|\bliving\b/i,'🌱'],
+  [/\bnight\b|\bmidnight\b|\bevening\b/i,'🌙'],[/\bmorning\b|\bdawn\b|\bsunrise\b/i,'🌅'],[/\bsun\b|\bsunny\b|\bdaylight\b|\bafternoon\b/i,'☀️'],
+  [/\bmoon\b|\bstars?\b/i,'⭐'],[/\bfire\b|\bflames?\b/i,'🔥'],[/\bwater\b|\briver\b|\bocean\b|\bsea\b/i,'💧'],
+  [/\bfood\b|\beat(?:ing|s)?\b|\bhungry\b|\bjollof\b|\brice\b|\bcook(?:ing)?\b/i,'🍽️'],
+  [/\bbeer\b|\bdrink(?:ing|s)?\b/i,'🍺'],[/\bphone\b|\bcall(?:ing|ed)?\b|\btext(?:ing)?\b/i,'📱'],
+  [/\bcar\b|\bbus\b|\btraffic\b|\broad\b|\bokada\b/i,'🚗'],[/\bplane\b|\bflight\b|\bairport\b/i,'✈️'],
+  [/\bhouse\b|\bhome\b|\bdoor\b|\bwindow\b/i,'🏠'],[/\bmoney\b|\bnaira\b|\bdollars?\b|\brich\b|\bpay\b/i,'💰'],
+  [/\bwork\b|\bjob\b|\boffice\b/i,'💼'],[/\bschool\b|\bstudent\b|\bteacher\b|\bexam\b/i,'📚'],
+  [/\bsleep(?:ing|s)?\b|\bdream(?:ing|s)?\b|\btired\b/i,'😴'],[/\bdance\b|\bdancing\b|\bparty\b/i,'💃'],
+  [/\blaugh|\blol\b|\blmao\b|\brofl\b|\bhaha/i,'😂'],[/\bcry(?:ing|s)?\b|\btears?\b|\bsad\b/i,'😢'],
+  [/\bbaby\b|\bchild\b|\bkids?\b|\bchildren\b/i,'👶'],[/\bmother\b|\bmum\b|\bmom\b|\bfather\b|\bdad\b/i,'👪'],
+  [/\bfootball\b|\bsoccer\b|\bball\b|\bgame\b/i,'⚽'],[/\bbook\b|\bread(?:ing)?\b|\bwrite\b|\bwriting\b/i,'📖'],
+  [/\bphoto\b|\bcamera\b|\bpicture\b|\bpics?\b/i,'📷'],[/\bmarket\b|\bshop\b|\bbuy\b|\bsell\b/i,'🛒'],
+  [/\bfriend(?:s|ship)?\b/i,'🤝'],[/\bcity\b|\blagos\b|\babuja\b|\bibadan\b|\babeokuta\b/i,'🏙️'],
+  [/\bwar\b|\bfight(?:ing|s)?\b|\bgun\b|\bsoldier\b|\barmy\b/i,'⚔️'],[/\bpeace\b/i,'☮️'],
+  [/\bhospital\b|\bdoctor\b|\bsick\b|\bmedicine\b/i,'🏥'],[/\bdeath\b|\bdied\b|\bdead\b|\bgrave\b/i,'💀'],
+  [/\bwedding\b|\bmarry\b|\bmarriage\b/i,'💍'],[/\bchristmas\b|\bbirthday\b/i,'🎉']
+];
+let recentTweetLines=[];
+function noteTweet(line){ line=String(line||'').trim(); if(!line) return recentTweetLines.slice();
+  if(recentTweetLines.length&&recentTweetLines[recentTweetLines.length-1]===line) return recentTweetLines.slice();
+  recentTweetLines.push(line); if(recentTweetLines.length>5) recentTweetLines=recentTweetLines.slice(-5);
+  if(isClipMode()&&want&&!muted) setCredit(); return recentTweetLines.slice(); }
+function tweetEmojis(){ const fb=mode==='rain'?'🌧️':'🗣️'; const seen=Object.create(null), out=[];
+  for(let i=recentTweetLines.length-1;i>=0&&out.length<5;i--){ const t=recentTweetLines[i];
+    for(let k=0;k<TWEET_EMOJI.length&&out.length<5;k++){ const re=TWEET_EMOJI[k][0], em=TWEET_EMOJI[k][1];
+      if(re.test(t)&&!seen[em]){ seen[em]=1; out.push(em); } } }
+  return out.length?out:[fb]; }
+function hookTweetPops(){ try{ if(window.ThrydTweet&&typeof ThrydTweet.onPop==='function') ThrydTweet.onPop(function(r){ noteTweet(r&&r.line); }); }catch(e){}
+  try{ if(window.ThrydTweet&&typeof ThrydTweet.recentPops==='function') ThrydTweet.recentPops().forEach(function(r){ noteTweet(r&&r.line); }); }catch(e){}
+  try{ document.addEventListener('thryd-tweet-pop', function(e){ noteTweet(e&&e.detail&&e.detail.line); }, {passive:true}); }catch(e){} }
 function setCredit(){ const c=mkCredit();
   if(mode==='lofi'){ const s=lofiSt(); c.href=s.credit; c.textContent=s.text; c.title=s.title; }
   else if(mode==='brown'){ if(c.removeAttribute) c.removeAttribute('href'); c.textContent='brown noise · generated live'; c.title='Brown noise generated in this browser (Web Audio); nothing is streamed'; }
   else if(isClipMode()&&talkCur){ if(talkCur.details) c.href=talkCur.details; else if(c.removeAttribute) c.removeAttribute('href');
-    c.textContent=[talkCur.title, talkCur.creator, talkCur.license].filter(Boolean).join(' · ');
-    c.title=talkCur.place||talkCur.title||(mode==='rain'?'rain on a roof':'people talking'); }
+    c.title=[talkCur.title, talkCur.creator, talkCur.license].filter(Boolean).join(' · ');
+    c.textContent=(mode==='rain'?'rain on a roof':'people talking')+' '+tweetEmojis().join(' '); }
   else if(mode==='yoki'&&ysong){ c.href=YOKI.site; c.textContent=(ysong.title||'song')+' · '+(ysong.artist||'')+' · africariyoki'; c.title='Song via africariyoki.com'; }
   c.className=(mode==='off'||muted)?'off':''; if(lyr&&(mode!=='yoki'||muted)){lyr.className='off'; lyr.textContent='';}
   try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(mode==='yoki'&&!muted&&want); }catch(e){} }
@@ -682,8 +727,10 @@ window.__thrydAudioWatchdog.tick=wdTick;
 // level(): RMS of the brown-noise output right now (for QA; creates one analyser on first use)
 function brownLevel(){ if(!BN.ctx||!BN.master) return 0; if(!BN.an){ BN.an=BN.ctx.createAnalyser(); BN.an.fftSize=2048; BN.master.connect(BN.an); }
   const d=new Float32Array(BN.an.fftSize); BN.an.getFloatTimeDomainData(d); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/d.length); }
+hookTweetPops();
 window.thrydLofi=window.thrydSound={level:brownLevel,set:m=>setMode(m,true),start:()=>start(true),stop:()=>setMode('off'),state:()=>({mode,want,waitTap,muted,tries,src:au&&au.src,paused:au?au.paused:true,t:au?au.currentTime:0,song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},songs:ylist?ylist.length:0,lrc:ylrc.length,station:mode==='lofi'&&lofiSt().name,clip:talkCur&&{id:talkCur.id,title:talkCur.title,creator:talkCur.creator,license:talkCur.license,yt:talkCur.yt||null},yt:TYT.on?(TYT.cur&&TYT.cur.yt):null,clips:(talkLists[mode==='rain'?'rain':'talking']||[]).length,bad:talkBad.size,slow:Object.keys(talkSlow).length,
   brown:BN.ctx?{ctx:BN.ctx.state,on:BN.on,worklet:BN.worklet,gain:BN.master?+BN.master.gain.value.toFixed(3):0}:null})};
+window.thrydSound.noteTweet=noteTweet; window.thrydSound.tweetEmojis=tweetEmojis; window.thrydSound.recentTweets=()=>recentTweetLines.slice();
 // ---------- Add GIF
 const DB=new Promise((res,rej)=>{const r=indexedDB.open('thryd-projector',1);r.onupgradeneeded=()=>r.result.createObjectStore('gifs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 const tx=async(mode,f)=>{const db=await DB;return new Promise((res,rej)=>{const t=db.transaction('gifs',mode);const r=f(t.objectStore('gifs'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);});};

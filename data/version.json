@@ -1,5 +1,5 @@
 {
- "v": 675,
- "at": "2026-12-03T22:12:23-05:00",
- "note": "v675 (follows v674): leaving the page no longer stops rain. Root cause: Chrome for Android pauses any media element whose effective volume is exactly 0 (muted counts) the moment the page is hidden, and the YouTube-primary design kept the direct 'shadow' <audio> muted, so the handoff unmuted an element that was already paused and its play() was refused. Now the shadow is never muted or at 0: it idles at 0.01 so the hidden-tab handoff only raises the volume on the same element, synchronously. Touch phones (pointer:coarse) play rain as direct audio only (YouTube stays desktop-first); hidden tabs and phones use only 9 bundled same-origin CC0 clips (19 MB in assets/rain/); visibilitychange/pagehide/freeze/resume/pageshow keep the element audible and playing, finish a running crossfade at once, and refresh Media Session. Shuffle/offsets/YouTube-first-on-desktop unchanged. extras.js?v=67."
+ "v": 676,
+ "at": "2026-12-03T23:40:57-05:00",
+ "note": "v676 (follows v675): the people talking / rain on a roof credit is no longer the long recording title. It now reads just \"people talking\" or \"rain on a roof\" plus 3\u20135 emojis that describe the latest tweets popping up on the projector (deterministic everyday keyword map; \ud83d\udde3\ufe0f or \ud83c\udf27\ufe0f if nothing matches). The link still goes to the recording, and the full title \u00b7 creator \u00b7 license sits in the tooltip. extras.js?v=68, tweet_embed.js?v=2."
 }

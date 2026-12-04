@@ -188,6 +188,7 @@
         host.classList.add('on');
         setChrome(host, false);
         arm(host, readMs, my);
+        try{ notePop(item, 'embed'); }catch(e){}
         return {ok: true, reason: 'embed'};
       }
       var timed = new Promise(function(resolve){
@@ -223,7 +224,23 @@
     return {mount: mount, dismiss: dismiss, loadCount: function(){ return loads; }, loads: function(){ return loads; }};
   }
 
-  var api = {create: create, statusId: statusId, postUrl: postUrl, deckRow: deckRow, HANDLE: HANDLE, WIDGETS: WIDGETS, EMBED_WIDTH: EMBED_WIDTH};
+  // v676: tell the sound credit (and anyone else) when a tweet actually pops on the projector.
+  var popListeners = [];
+  var recentPops = [];
+  function notePop(item, reason){
+    var rec = {id: statusId(item && item.id) || '', line: String((item && item.line) || ''), at: Date.now(), reason: reason || 'embed'};
+    if(!rec.line && !rec.id) return rec;
+    if(recentPops.length && recentPops[recentPops.length-1].id === rec.id && recentPops[recentPops.length-1].line === rec.line) return rec;
+    recentPops.push(rec);
+    if(recentPops.length > 8) recentPops = recentPops.slice(-8);
+    for(var i = 0; i < popListeners.length; i++){ try{ popListeners[i](rec); }catch(e){} }
+    try{ if(typeof CustomEvent === 'function' && typeof document !== 'undefined' && document.dispatchEvent) document.dispatchEvent(new CustomEvent('thryd-tweet-pop', {detail: rec})); }catch(e){}
+    return rec;
+  }
+  var api = {create: create, statusId: statusId, postUrl: postUrl, deckRow: deckRow, HANDLE: HANDLE, WIDGETS: WIDGETS, EMBED_WIDTH: EMBED_WIDTH,
+    onPop: function(fn){ if(typeof fn === 'function') popListeners.push(fn); return function(){ popListeners = popListeners.filter(function(f){ return f !== fn; }); }; },
+    recentPops: function(){ return recentPops.slice(); },
+    notePop: notePop};
   if(typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ThrydTweet = api;
   if(typeof document !== 'undefined'){

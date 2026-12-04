@@ -394,7 +394,7 @@ test('dropdown lists a people talking option', async () => {
   assert.ok(opts.some(o => o.value === 'off') && opts.some(o => o.value === 'lofi'));
 });
 
-test('picking people talking plays a shuffled pool clip and shows title · creator · license', async () => {
+test('picking people talking plays a shuffled pool clip and shows people talking plus tweet emojis (full credit in the tooltip)', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' } });
   await L.ctx.thrydSound.set('talking'); await tick(8);
   const urls = talkUrls();
@@ -407,7 +407,8 @@ test('picking people talking plays a shuffled pool clip and shows title · creat
   const credit = L.body.children.find(c => c.id === 'lofi_credit');
   const clip = talkPool().find(c => c.url === L.audioPlays[0]);
   assert.ok(clip, 'played url is in the pool');
-  assert.equal(credit.textContent, [clip.title, clip.creator, clip.license].join(' · '));
+  assert.equal(credit.textContent, 'people talking 🗣️');
+  assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
   assert.equal(credit.href, clip.details);
   assert.equal(L.store.thryd_sound, 'talking');
 });
@@ -516,7 +517,7 @@ test('dropdown lists rain on a roof directly below people talking', async () => 
   assert.equal(opts[iRain].textContent, '🌧️ rain on a roof');
 });
 
-test('picking rain on a roof plays a shuffled rain pool clip and shows title · creator · license', async () => {
+test('picking rain on a roof plays a shuffled rain pool clip and shows rain on a roof plus tweet emojis (full credit in the tooltip)', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' } });
   await L.ctx.thrydSound.set('rain'); await tick(8);
   const urls = rainUrls();
@@ -527,7 +528,8 @@ test('picking rain on a roof plays a shuffled rain pool clip and shows title · 
   assert.equal(st.clips, urls.length);
   const clip = rainPool().find(c => c.url === L.audioPlays[0]);
   const credit = L.body.children.find(c => c.id === 'lofi_credit');
-  assert.equal(credit.textContent, [clip.title, clip.creator, clip.license].join(' · '));
+  assert.equal(credit.textContent, 'rain on a roof 🌧️');
+  assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
   assert.equal(credit.href, clip.details);
   assert.equal(L.store.thryd_sound, 'rain');
 });
@@ -982,4 +984,59 @@ test('v673 rain: background-tab safety (timer-based fades, watchdog covers rain,
   assert.match(extrasSrc, /const ep=mode==='rain'/);
   assert.match(extrasSrc, /function wdRecover\(reason, clipSlow\)\{[^]*?isClipMode\(\)/);
   assert.match(extrasSrc, /function rcWant\(\)\{ return RAIN\.bridge&&want&&mode==='rain'&&!waitTap&&!wdUserPause; \}/);
+});
+
+// ---------- v676: clip-mode credit is the short label + emojis from the latest popped tweets
+test('v676 people talking / rain credit is the short label plus tweet emojis; full credit stays in the tooltip; emojis update when a tweet pops', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  const clip = talkPool().find(c => c.url === L.audioPlays[0]);
+  assert.equal(credit.textContent, 'people talking 🗣️', 'no tweets yet: fallback 🗣️');
+  assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
+  assert.equal(credit.href, clip.details);
+  // latest tweets that would pop on the projector (archive lines, in order)
+  L.ctx.thrydSound.noteTweet('but y police go dey behave like tout like this na #seniorboys');
+  L.ctx.thrydSound.noteTweet("it's the background music for me 🤣🤣🤣");
+  L.ctx.thrydSound.noteTweet('palm wine music 3. yes yes.');
+  L.ctx.thrydSound.noteTweet('the way the owners of nigeria are benefitting from the youth of nigeria not being conscious ehn. bro!');
+  L.ctx.thrydSound.noteTweet('music to my ears #EndSARS #EndBadGovernanceinNIGERIA #solvingafrica');
+  const em = L.ctx.thrydSound.tweetEmojis();
+  assert.ok(em.length >= 3 && em.length <= 5, 'about 3–5 emojis: ' + em.join(' '));
+  assert.equal(em.join(' '), '✊ 🎵 👂 🇳🇬 🧑'); // newest first, map order: EndSARS, music, ears; then nigeria, youth from the tweet before
+  assert.equal(credit.textContent, 'people talking ' + em.join(' '));
+  assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '), 'tooltip still has the recording credit');
+  assert.equal(credit.href, clip.details, 'href still points at the recording');
+  // deterministic: same lines, same emojis
+  const L2 = loadExtras({ store: { thryd_mute: '1' } });
+  await L2.ctx.thrydSound.set('talking'); await tick(8);
+  for (const line of L.ctx.thrydSound.recentTweets()) L2.ctx.thrydSound.noteTweet(line);
+  assert.equal(L2.ctx.thrydSound.tweetEmojis().join(' '), em.join(' '));
+  // a new pop updates the label
+  L.ctx.thrydSound.noteTweet('good night, go to sleep under the rain on the roof');
+  const em2 = L.ctx.thrydSound.tweetEmojis();
+  assert.ok(em2.includes('🌙') && em2.includes('😴') && em2.includes('🌧️') && em2.includes('🏠'), 'new tweet leads: ' + em2.join(' '));
+  assert.notEqual(em2.join(' '), em.join(' '));
+  assert.equal(credit.textContent, 'people talking ' + em2.join(' '));
+  // rain uses the same map, different label and fallback
+  const R = loadExtras({ store: { thryd_mute: '1' } });
+  await R.ctx.thrydSound.set('rain'); await tick(8);
+  const rc = R.body.children.find(c => c.id === 'lofi_credit');
+  const rclip = rainPool().find(c => c.url === R.audioPlays[0]);
+  assert.equal(rc.textContent, 'rain on a roof 🌧️');
+  assert.equal(rc.title, [rclip.title, rclip.creator, rclip.license].join(' · '));
+  R.ctx.thrydSound.noteTweet('palm wine music 3. yes yes.');
+  assert.equal(rc.textContent, 'rain on a roof 🍷 🎵');
+  assert.equal(rc.title, [rclip.title, rclip.creator, rclip.license].join(' · '));
+  // a tweet with no mapped words keeps the fallback
+  const R2 = loadExtras({ store: { thryd_mute: '1' } });
+  await R2.ctx.thrydSound.set('rain'); await tick(8);
+  R2.ctx.thrydSound.noteTweet('hmm okay ehn');
+  assert.equal(R2.body.children.find(c => c.id === 'lofi_credit').textContent, 'rain on a roof 🌧️');
+  // lofi is untouched
+  const F = loadExtras({ store: { thryd_mute: '1' } });
+  await F.ctx.thrydSound.set('lofi'); await tick(8);
+  const fc = F.body.children.find(c => c.id === 'lofi_credit');
+  assert.match(fc.textContent, /ABM Lofi|Frekvenci|Code Radio/);
+  assert.doesNotMatch(fc.textContent, /people talking|rain on a roof/);
 });
