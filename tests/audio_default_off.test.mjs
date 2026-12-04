@@ -85,6 +85,7 @@ function loadExtras(opts){
       body,
       hidden: !!(opts && opts.hidden),
     },
+    matchMedia: (opts && opts.coarse) ? (q => ({ matches: /pointer:\s*coarse/.test(String(q)) })) : undefined,
     localStorage: ls,
     speechSynthesis: {
       speaking: false,
@@ -687,9 +688,9 @@ test('v674 rain direct pool: Freesound CC0 roof-rain recordings, ZERO archive.or
   assert.ok(pool.every(c => c.length >= 40), 'every clip is at least 40 s');
   assert.ok(pool.every(c => c.gain >= 0.12 && c.gain <= 3.3), 'per-clip gain trim in range');
   const local = pool.filter(c => /^assets\//.test(c.url));
-  assert.ok(local.length >= 3 && local.length <= 12, 'a handful of bundled clips: ' + local.length);
+  assert.ok(local.length >= 6 && local.length <= 14, 'bundled clips: ' + local.length);
   let bytes = 0; for (const c of local) { const f = path.join(root, c.url); assert.ok(fs.existsSync(f), 'bundled file exists ' + c.url); bytes += fs.statSync(f).size; }
-  assert.ok(bytes > 3e6 && bytes < 12e6, 'bundled rain is 3-12 MB: ' + bytes);
+  assert.ok(bytes > 8e6 && bytes < 21e6, 'bundled rain is 8-21 MB: ' + bytes);
   assert.ok(fs.existsSync(path.join(root, 'assets/rain/README.md')), 'credits file next to the bundled clips');
   const bad = /radio|music|song|podcast|orchestra|voices|children|kids|siren|church/i;
   assert.deepEqual(pool.filter(c => bad.test(c.title)).map(c => c.id), [], 'no off-topic clips');
@@ -782,7 +783,7 @@ test('v673 rain cushion without Web Audio, or when the context is refused, never
   assert.equal(L.ctx.__thrydRain.state().built, false);
 });
 
-test('v674 rain is YouTube 100% of the time while visible (first start, rotation, skip), direct clip is only a muted shadow, and hands back when hidden', async () => {
+test('v674 rain is YouTube 100% of the time while visible (first start, rotation, skip), direct clip is only a near-silent shadow, and hands back when hidden', async () => {
   for (let run = 0; run < 6; run++) {
     const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
     const log = []; fakeYT(L.ctx, log);
@@ -793,7 +794,7 @@ test('v674 rain is YouTube 100% of the time while visible (first start, rotation
     const st = L.ctx.__thrydTalkYt.state();
     assert.equal(st.on, true); assert.equal(st.mode, 'rain');
     assert.ok(rainYt().some(x => x.yt === st.stream.id), 'stream comes from the rain list');
-    const au = L.audios[0]; assert.equal(au.paused, false, 'shadow still playing under YouTube'); assert.equal(au.muted, true, 'and silent');
+    const au = L.audios[0]; assert.equal(au.paused, false, 'shadow still playing under YouTube'); assert.notEqual(au.muted, true, 'v675: never muted'); assert.ok(au.volume > 0 && au.volume <= 0.05, 'but near-silent: ' + au.volume);
     // skip: still YouTube, never a direct clip
     const plays = L.audioPlays.length;
     for (let k = 0; k < 4; k++) { L.ctx.__thrydTalkYt.next(); await tick(30); assert.equal(L.ctx.__thrydTalkYt.state().on, true, 'skip stays on YouTube'); }
@@ -815,7 +816,7 @@ test('v674 rain with ?talkyt=0 or a failed YouTube load plays the direct Freesou
   assert.equal(log.length, 0); assert.equal(L.audios[0].muted, false); assert.ok(rainUrls().includes(L.audioPlays[0]));
   const L2 = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' }); L2.ctx.YT = { Player: class { constructor(){ throw new Error('blocked'); } }, PlayerState: { ENDED: 0, PLAYING: 1, PAUSED: 2 } }; // YouTube blocked
   await L2.ctx.thrydSound.set('rain'); await tick(40);
-  assert.equal(L2.audios[0].muted, false, 'YouTube unavailable -> shadow unmuted');
+  assert.equal(L2.audios[0].muted, false, 'YouTube unavailable -> shadow unmuted'); assert.ok(L2.audios[0].volume > 0.05, 'and audible: ' + L2.audios[0].volume);
 });
 
 test('v674 rain shuffle: Fisher-Yates deck with crypto RNG, uniform (no length bias), no repeats until the pool cycles, fresh order every start, random start offsets', async () => {
@@ -857,6 +858,122 @@ test('v674 rain YouTube shuffle: fresh deck per start, every stream once before 
   assert.equal(new Set(picks).size, picks.length, '21 consecutive streams, none repeated: ' + picks.length);
   assert.ok(L.ctx.__thrydRain.decks().yt <= N - 20 + 1);
   assert.match(extrasSrc, /if\(mode==='rain'\)\{ if\(d>900\)\{ try\{ p\.seekTo\(60\+rnd\(\)\*\(d-600-60\), true\)/);
+});
+
+// ---------- v675: leaving the page must not stop rain (Android Chrome pauses muted / volume-0 media the moment the page is hidden)
+// Model of that browser rule: on hide, any element whose effective volume is 0 (muted counts) is paused, and a script play() on it is refused.
+function androidHide(L){
+  L.ctx.document.hidden = true;
+  for (const a of L.audios) if (!a.paused && (a.muted === true || a.volume === 0)) { a.paused = true; a.bgPaused = true; a.play = () => { const e = new Error('refused in background'); e.name = 'NotAllowedError'; return Promise.reject(e); }; }
+  fire(L.listeners, 'visibilitychange', {});
+}
+const isLocalUrl = u => !/^https?:/i.test(u) || /^https:\/\/jdavidteki/.test(u);
+const localRainPaths = () => rainPool().filter(c => /^assets\//.test(c.url)).map(c => c.url);
+
+test('v675 root cause: the shadow under YouTube is never muted and never volume 0 (so Android cannot pause it), the first clip is a bundled same-origin one', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('rain'); await tick(40);
+  assert.equal(L.ctx.__thrydTalkYt.state().on, true);
+  const a = L.audios[0];
+  assert.equal(a.paused, false); assert.notEqual(a.muted, true); assert.ok(a.volume >= 0.01 && a.volume <= 0.05, 'idles at 0.01: ' + a.volume);
+  assert.ok(localRainPaths().some(u => L.audioPlays[0].endsWith(u)), 'first clip is bundled: ' + L.audioPlays[0]);
+  // a YouTube rotation keeps it that way
+  for (let k = 0; k < 3; k++) { L.ctx.__thrydTalkYt.next(); await tick(30); assert.notEqual(L.audios[0].muted, true); assert.ok(L.audios[0].volume >= 0.01); assert.equal(L.audios[0].paused, false); }
+  // the speech-ducking supervisor never lifts the shadow
+  assert.match(extrasSrc, /!au\.muted&&!au\._shadow\)au\.volume=speechSynthesis/);
+});
+
+test('v675 hiding the page while rain plays on YouTube: the SAME element is unmuted, playing and audible synchronously, no new Audio, no rAF, no await', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; fakeYT(L.ctx, log);
+  L.ctx.requestAnimationFrame = undefined;
+  await L.ctx.thrydSound.set('rain'); await tick(40);
+  assert.equal(L.ctx.__thrydTalkYt.state().on, true);
+  const a = L.audios[0], count = L.audios.length, plays = L.audioPlays.length;
+  androidHide(L);                                  // <- nothing awaited from here on
+  assert.equal(a.bgPaused, undefined, 'the Android rule found nothing to pause (never muted, never 0)');
+  assert.equal(a.paused, false, 'still playing right after the hide event'); assert.equal(a.muted, false);
+  assert.ok(a.volume > 0.05, 'audible: ' + a.volume);
+  assert.ok(Math.abs(a.volume - 0.30 * rainPool().find(c => L.audioPlays[0].endsWith(c.url.split('/').pop())).gain) < 1e-9, 'same level as the rain heard before leaving (vol*gain)');
+  assert.equal(L.audios.length, count, 'no new Audio element'); assert.equal(L.audioPlays.length, plays, 'no extra play() needed');
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false, 'YouTube handed back');
+  assert.ok(log.some(x => x[0] === 'stop'), 'YouTube stopped');
+  await tick(10); assert.equal(a.paused, false); assert.ok(a.volume > 0.05);
+});
+
+test('v675 a muted shadow (the v674 design) WOULD have been paused and refused: model sanity check', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await L.ctx.thrydSound.set('rain'); await tick(8);
+  const a = L.audios[0]; a.muted = true; androidHide(L);
+  assert.equal(a.bgPaused, true); assert.equal(a.paused, true);
+});
+
+test('v675 clip ending while hidden: next bundled clip on the same element (adoptSame), no new Audio, still audible; returning to visible: no double audio, no silence', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('rain'); await tick(40);
+  const a = L.audios[0], count = L.audios.length;
+  androidHide(L);
+  const before = L.audioPlays.length;
+  for (let k = 0; k < 4; k++) {
+    a.ev.ended(); await tick(8);
+    assert.equal(a.paused, false, 'ended #' + k + ' -> playing the next clip'); assert.ok(a.volume > 0.05); assert.equal(a.muted, false);
+    assert.ok(localRainPaths().some(u => a.src.endsWith(u)), 'hidden playback only uses bundled same-origin clips: ' + a.src);
+  }
+  assert.equal(L.audios.length, count, 'same element all the way'); assert.equal(L.audioPlays.length, before + 4);
+  const srcs = L.audioPlays.slice(before); assert.equal(new Set(srcs).size, 4, 'shuffled: no repeats');
+  // back to the page
+  L.ctx.document.hidden = false; fire(L.listeners, 'visibilitychange', {}); await tick(20);
+  assert.equal(a.paused, false); assert.equal(a.muted, false); assert.ok(a.volume > 0.05, 'direct keeps playing, seamless');
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false, 'YouTube is not layered on top (no double audio)');
+  assert.equal(L.audios.length, count);
+});
+
+test('v675 pagehide / freeze / resume: the unlocked element is kept audible and playing; a frozen mid-crossfade finishes at once', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('rain'); await tick(40);
+  const a = L.audios[0];
+  fire(L.listeners, 'freeze', {}); assert.equal(L.ctx.__thrydTalkYt.state().on, false); assert.ok(a.volume > 0.05); assert.equal(a.paused, false);
+  // pause coming from the browser, then resume
+  a.paused = true; L.ctx.document.hidden = false; fire(L.listeners, 'resume', {}); await tick(4); assert.equal(a.paused, false, 'resume restarts the element');
+  a.paused = true; fire(L.listeners, 'pageshow', {}); await tick(4); assert.equal(a.paused, false);
+  assert.match(extrasSrc, /addEventListener\('pagehide',\(\)=>bgKeep\('pagehide'\)/);
+  assert.match(extrasSrc, /addEventListener\('freeze',\(\)=>bgKeep\('freeze'\)/);
+});
+
+test('v675 touch phones (pointer:coarse): rain is direct bundled audio only, YouTube is never started, leaving the page keeps it playing', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:', coarse: true });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('rain'); await tick(40);
+  assert.equal(log.length, 0, 'no YouTube player on a phone'); assert.ok(!L.fetches.some(u => /rain_roof_yt/.test(u)));
+  const a = L.audios[0];
+  assert.ok(localRainPaths().some(u => a.src.endsWith(u)), 'bundled clip: ' + a.src);
+  assert.equal(a.paused, false); assert.notEqual(a.muted, true); assert.ok(a.volume >= 0.01);
+  for (let k = 0; k < 6; k++) { L.ctx.__thrydTalkYt.next(); await tick(30); assert.equal(log.length, 0); const cur = L.audios[L.audios.length - 1]; assert.ok(localRainPaths().some(u => L.audioPlays[L.audioPlays.length - 1].endsWith(u)), 'skip stays on bundled clips'); }
+  const n = L.audios.length; androidHide(L);
+  const cur = L.ctx.thrydSound.state(); assert.equal(cur.paused, false);
+  assert.ok(L.audios.every(x => !x.bgPaused || x.paused), 'nothing playing was caught by the Android rule');
+  assert.equal(L.audios.length, n);
+  // desktop (fine pointer) still starts YouTube first
+  const D = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' }); const dl = []; fakeYT(D.ctx, dl);
+  await D.ctx.thrydSound.set('rain'); await tick(40); assert.ok(dl.length >= 1, 'desktop: YouTube first');
+  // ?talkyt=1 forces YouTube even on a phone
+  const F = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:', coarse: true, search: '?talkyt=1' }); const fl = []; fakeYT(F.ctx, fl);
+  await F.ctx.thrydSound.set('rain'); await tick(40); assert.ok(fl.length >= 1);
+});
+
+test('v675 rain keeps the v674 behaviour: crypto Fisher-Yates decks, random offsets, no archive, volume never starts at exactly 0', async () => {
+  assert.match(extrasSrc, /function shuffled\(arr\)/); assert.match(extrasSrc, /crypto\.getRandomValues/);
+  assert.match(extrasSrc, /const QUIET=0\.01;/);
+  assert.match(extrasSrc, /\(mode==='rain'\?QUIET:0\)/, 'rain fade-in starts at 0.01, not 0');
+  assert.match(extrasSrc, /incoming\.volume=mode==='rain'\?QUIET:0/);
+  assert.ok(!/archive\.org/.test(fs.readFileSync(path.join(root, 'data/rain_roof.json'), 'utf8')));
+  const L = loadExtras({ store: { thryd_mute: '1' } }); L.ctx.requestAnimationFrame = () => 0;
+  await L.ctx.thrydSound.set('rain'); await tick(8);
+  assert.ok(L.audios[0].volume > 0, 'first fade-in element never sits at volume 0: ' + L.audios[0].volume);
+  assert.ok(L.ctx.__thrydRain.decks().direct + L.ctx.__thrydRain.decks().local > 0);
 });
 
 test('v673 rain: background-tab safety (timer-based fades, watchdog covers rain, equal-power crossfade only for rain)', () => {

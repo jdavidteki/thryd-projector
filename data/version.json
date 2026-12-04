@@ -1,5 +1,5 @@
 {
- "v": 674,
- "at": "2026-12-03T19:31:55-05:00",
- "note": "v674 (follows v673): Internet Archive removed from rain on a roof for good (0 archive.org URLs, live IA search deleted for rain). While the tab is visible rain is YouTube 100% (50 embed-verified, audio-probed rain-on-roof streams from 41 channels, random seek 1 min..duration-10 min); the direct layer is 23 CC0 Freesound roof-rain recordings (5 bundled in assets/rain/, 18 on cdn.freesound.org) that is the muted shadow, then the sound in a background tab or if YouTube is blocked. True shuffle: fresh Fisher-Yates deck (crypto.getRandomValues) on every rain start/reload/off->rain, rotation and skip, equal odds for every track (length weighting removed), no repeat until the deck is spent, random in-point inside every direct clip. extras.js?v=66."
+ "v": 675,
+ "at": "2026-12-03T22:12:23-05:00",
+ "note": "v675 (follows v674): leaving the page no longer stops rain. Root cause: Chrome for Android pauses any media element whose effective volume is exactly 0 (muted counts) the moment the page is hidden, and the YouTube-primary design kept the direct 'shadow' <audio> muted, so the handoff unmuted an element that was already paused and its play() was refused. Now the shadow is never muted or at 0: it idles at 0.01 so the hidden-tab handoff only raises the volume on the same element, synchronously. Touch phones (pointer:coarse) play rain as direct audio only (YouTube stays desktop-first); hidden tabs and phones use only 9 bundled same-origin CC0 clips (19 MB in assets/rain/); visibilitychange/pagehide/freeze/resume/pageshow keep the element audible and playing, finish a running crossfade at once, and refresh Media Session. Shuffle/offsets/YouTube-first-on-desktop unchanged. extras.js?v=67."
 }
