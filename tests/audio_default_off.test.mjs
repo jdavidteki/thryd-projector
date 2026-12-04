@@ -674,32 +674,38 @@ test('v671 YouTube errors and the audio preference fall back to direct audio', a
 // ---------- v673: rain on a roof "fixed to perfection"
 const rainYt = () => JSON.parse(fs.readFileSync(path.join(root, 'data/rain_roof_yt.json'), 'utf8')).streams;
 
-test('v673 rain pool: only genuine, verified rain-on-roof recordings (no radio, music, speech, street shops, dead or short clips)', () => {
+test('v674 rain direct pool: Freesound CC0 roof-rain recordings, ZERO archive.org, bundled + CDN, verified rain only', () => {
   const pool = rainPool();
-  assert.ok(pool.length >= 60, 'healthy curated pool: ' + pool.length);
+  const raw = fs.readFileSync(path.join(root, 'data/rain_roof.json'), 'utf8');
+  assert.equal((raw.match(/archive\.org/gi) || []).length, 0, 'no archive.org anywhere in rain_roof.json');
+  assert.ok(pool.length >= 20, 'healthy non-Archive pool: ' + pool.length);
   assert.equal(new Set(pool.map(c => c.url)).size, pool.length, 'no duplicate urls');
   assert.equal(new Set(pool.map(c => c.id)).size, pool.length, 'no duplicate ids');
-  assert.ok(pool.every(c => c.id && /^https:\/\/archive\.org\/download\//.test(c.url) && c.title && c.place && c.license && c.details), 'complete rows');
-  assert.ok(pool.every(c => /\.(mp3|m4a)$/i.test(c.url)), 'mp3/m4a only, so it plays on iOS/Android/desktop (no ogg)');
-  assert.ok(pool.every(c => /^(CC0|Public Domain|CC BY|CC BY-SA)$/.test(c.license)), 'open licences only (no NC/ND)');
-  assert.ok(pool.every(c => c.length >= 60), 'every clip is at least 60 s');
+  assert.ok(pool.every(c => c.id && c.title && c.place && c.creator && c.license && c.details), 'complete rows');
+  assert.ok(pool.every(c => /^(https:\/\/cdn\.freesound\.org\/previews\/[\w\/-]+-hq\.mp3|assets\/rain\/[\w-]+\.mp3)$/.test(c.url)), 'only local assets/rain mp3 or cdn.freesound.org hq mp3');
+  assert.ok(pool.every(c => c.license === 'CC0'), 'CC0 only');
+  assert.ok(pool.every(c => c.length >= 40), 'every clip is at least 40 s');
   assert.ok(pool.every(c => c.gain >= 0.12 && c.gain <= 3.3), 'per-clip gain trim in range');
-  const bad = /radio|music|song|podcast|orchestra|public toilet|water butt|after the rain|hesitates|kofta|imbiss|second hand|trödler|church bell|churchbell|gospel|siren|children|kids|cafetiera|wind and|voices|kennel radio/i;
-  assert.deepEqual(pool.filter(c => bad.test(c.title + ' ' + c.place)).map(c => c.id), [], 'no off-topic clips');
-  const rainy = /rain|pluie|regen|storm|thunder|shower|monsoon|symphony|concerto|downpour/i;
-  assert.ok(pool.every(c => rainy.test(c.title + ' ' + c.place)), 'every title is about rain');
-  assert.ok(pool.filter(c => c.length >= 300).length >= 20, 'plenty of long recordings for 5-12 min holds');
-  assert.ok(!pool.some(c => c.id === 'Red_Library_Nature_Rain'), 'wind + rain mix purged');
+  const local = pool.filter(c => /^assets\//.test(c.url));
+  assert.ok(local.length >= 3 && local.length <= 12, 'a handful of bundled clips: ' + local.length);
+  let bytes = 0; for (const c of local) { const f = path.join(root, c.url); assert.ok(fs.existsSync(f), 'bundled file exists ' + c.url); bytes += fs.statSync(f).size; }
+  assert.ok(bytes > 3e6 && bytes < 12e6, 'bundled rain is 3-12 MB: ' + bytes);
+  assert.ok(fs.existsSync(path.join(root, 'assets/rain/README.md')), 'credits file next to the bundled clips');
+  const bad = /radio|music|song|podcast|orchestra|voices|children|kids|siren|church/i;
+  assert.deepEqual(pool.filter(c => bad.test(c.title)).map(c => c.id), [], 'no off-topic clips');
+  assert.ok(pool.every(c => /rain|storm|shower|drizzle/i.test(c.title)), 'every title is about rain');
+  assert.ok(!/archive\.org|radioaporee|aporee/i.test(extrasSrc.split('\n').filter(l => /RAIN=|rain_roof/.test(l)).join('\n')), 'rain config has no Internet Archive search');
 });
 
-test('v673 rain YouTube pool: embed-verified rain-on-roof ambience, no music/radio/talking', () => {
+test('v674 rain YouTube pool (primary channel): embed-verified rain-on-roof ambience, no music/radio/talking', () => {
   const yt = rainYt();
-  assert.ok(yt.length >= 25 && yt.length <= 40, 'count ' + yt.length);
+  assert.ok(yt.length >= 50 && yt.length <= 90, 'count ' + yt.length);
   assert.equal(new Set(yt.map(x => x.yt)).size, yt.length);
   assert.ok(yt.every(x => /^[\w-]{11}$/.test(x.yt) && x.id === 'yt_' + x.yt && x.title && x.creator && x.details === 'https://www.youtube.com/watch?v=' + x.yt));
-  assert.ok(yt.every(x => /roof|shed|porch|skylight|cabin/i.test(x.title)), 'every title says roof/shed/porch/skylight/cabin');
+  assert.ok(yt.every(x => /roof|shed|porch|skylight|cabin|attic/i.test(x.title)), 'every title says roof/shed/porch/skylight/cabin/attic');
   assert.deepEqual(yt.filter(x => /music|lofi|lo-fi|radio|podcast|piano|jazz|guitar|story|fire|beat/i.test(x.title)).map(x => x.yt), []);
-  for(const id of ['XBXpJOvhpZI', 'Jxjio7vMCx8', '06rtCBybsxg']) assert.ok(yt.some(x => x.yt === id), 'starter ' + id);
+  assert.ok(yt.some(x => x.yt === 'XBXpJOvhpZI'), 'starter XBXpJOvhpZI');
+  assert.ok(new Set(yt.map(x => x.creator)).size >= 30, 'many different channels');
   for(const id of ['xU5IDxpxXdc', 'PgiqkcjxeF4']) assert.ok(!yt.some(x => x.yt === id), 'oEmbed 404: ' + id + ' is not embeddable');
 });
 
@@ -776,27 +782,81 @@ test('v673 rain cushion without Web Audio, or when the context is refused, never
   assert.equal(L.ctx.__thrydRain.state().built, false);
 });
 
-test('v673 rain uses data/rain_roof_yt.json while visible, with the muted direct shadow underneath, and hands back to direct audio when hidden', async () => {
+test('v674 rain is YouTube 100% of the time while visible (first start, rotation, skip), direct clip is only a muted shadow, and hands back when hidden', async () => {
+  for (let run = 0; run < 6; run++) {
+    const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+    const log = []; fakeYT(L.ctx, log);
+    await L.ctx.thrydSound.set('rain'); await tick(30);
+    assert.ok(rainUrls().includes(L.audioPlays[0]), 'direct shadow clip comes from rain_roof.json');
+    assert.ok(log.length >= 1, 'YouTube started straight away on the first start (run ' + run + ')');
+    assert.ok(L.fetches.some(u => /rain_roof_yt\.json/.test(u)) && !L.fetches.some(u => /people_talking_yt\.json/.test(u)), 'rain loads its own YouTube list');
+    const st = L.ctx.__thrydTalkYt.state();
+    assert.equal(st.on, true); assert.equal(st.mode, 'rain');
+    assert.ok(rainYt().some(x => x.yt === st.stream.id), 'stream comes from the rain list');
+    const au = L.audios[0]; assert.equal(au.paused, false, 'shadow still playing under YouTube'); assert.equal(au.muted, true, 'and silent');
+    // skip: still YouTube, never a direct clip
+    const plays = L.audioPlays.length;
+    for (let k = 0; k < 4; k++) { L.ctx.__thrydTalkYt.next(); await tick(30); assert.equal(L.ctx.__thrydTalkYt.state().on, true, 'skip stays on YouTube'); }
+    if (run === 0) {
+      L.ctx.document.hidden = true; fire(L.listeners, 'visibilitychange', {}); await tick(4);
+      assert.equal(L.ctx.__thrydTalkYt.state().on, false);
+      assert.equal(au.muted, false); assert.equal(au.paused, false, 'direct rain keeps playing in the background');
+      L.ctx.document.hidden = false;
+      await L.ctx.thrydSound.set('talking'); await tick(8);
+      assert.ok(talkUrls().includes(L.audioPlays[L.audioPlays.length - 1]));
+    }
+  }
+});
+
+test('v674 rain with ?talkyt=0 or a failed YouTube load plays the direct Freesound clip out loud (never silent)', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:', search: '?talkyt=0' });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('rain'); await tick(20);
+  assert.equal(log.length, 0); assert.equal(L.audios[0].muted, false); assert.ok(rainUrls().includes(L.audioPlays[0]));
+  const L2 = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' }); L2.ctx.YT = { Player: class { constructor(){ throw new Error('blocked'); } }, PlayerState: { ENDED: 0, PLAYING: 1, PAUSED: 2 } }; // YouTube blocked
+  await L2.ctx.thrydSound.set('rain'); await tick(40);
+  assert.equal(L2.audios[0].muted, false, 'YouTube unavailable -> shadow unmuted');
+});
+
+test('v674 rain shuffle: Fisher-Yates deck with crypto RNG, uniform (no length bias), no repeats until the pool cycles, fresh order every start, random start offsets', async () => {
+  assert.match(extrasSrc, /function shuffled\(arr\)\{ const a=arr\.slice\(\); for\(let i=a\.length-1;i>0;i--\)\{ const j=Math\.floor\(rnd\(\)\*\(i\+1\)\)/);
+  assert.match(extrasSrc, /crypto\.getRandomValues/);
+  assert.ok(!/\(\+c\.length\|\|120\)\/120/.test(extrasSrc), 'length-bias weighting removed');
+  const clips = []; for (let i = 0; i < 12; i++) clips.push({ id: 'r' + i, title: 'Rain on a tin roof ' + i, creator: 'x', license: 'CC0', url: 'https://cdn.freesound.org/previews/1/' + i + '_1-hq.mp3', length: i === 0 ? 3000 : 70, gain: 1, details: 'https://freesound.org/x' + i });
+  const orders = [];
+  for (let run = 0; run < 8; run++) {
+    const L = loadExtras({ store: { thryd_mute: '1' }, rainClips: clips });
+    await L.ctx.thrydSound.set('rain'); await tick(8);
+    for (let k = 0; k < 11; k++) { L.audios[0].ev.ended && L.audios[0].ev.ended(); await tick(6); }
+    const seq = L.audioPlays.slice(0, 12);
+    assert.equal(new Set(seq).size, seq.length, 'no repeat inside one deck: ' + seq.length + ' plays, ' + new Set(seq).size + ' unique');
+    orders.push(seq.join(','));
+  }
+  assert.ok(new Set(orders).size >= 6, 'a fresh random order each start: ' + new Set(orders).size + ' distinct of 8');
+  // uniform: the 3000 s clip is no more likely to lead than any other
+  const firsts = {}; for (const o of orders) { const f = o.split(',')[0]; firsts[f] = (firsts[f] || 0) + 1; }
+  assert.ok(Object.values(firsts).every(n => n <= 4), 'no clip dominates the first slot: ' + JSON.stringify(firsts));
+  // toggling off -> rain reshuffles
+  const L = loadExtras({ store: { thryd_mute: '1' }, rainClips: clips });
+  await L.ctx.thrydSound.set('rain'); await tick(8); const d1 = L.ctx.__thrydRain.decks();
+  await L.ctx.thrydSound.set('off'); await tick(4); await L.ctx.thrydSound.set('rain'); await tick(8);
+  assert.equal(L.ctx.__thrydRain.decks().direct, 11, 'fresh full deck after off -> rain'); assert.equal(d1.direct, 11);
+  // random start offsets inside the clip
+  const offs = new Set();
+  for (let run = 0; run < 6; run++) { const L3 = loadExtras({ store: { thryd_mute: '1' }, rainClips: [clips[0]] }); await L3.ctx.thrydSound.set('rain'); await tick(8); offs.add(Math.round(L3.audios[0].currentTime)); assert.ok(L3.audios[0].currentTime >= 4 && L3.audios[0].currentTime <= 3000 - 90); }
+  assert.ok(offs.size >= 4, 'random direct start offsets: ' + [...offs]);
+});
+
+test('v674 rain YouTube shuffle: fresh deck per start, every stream once before any repeat, random seek 60 s..(duration-600 s)', async () => {
+  const N = rainYt().length; const seen = [], seeks = [];
   const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
   const log = []; fakeYT(L.ctx, log);
-  await L.ctx.thrydSound.set('rain'); await tick(8);
-  assert.ok(rainUrls().includes(L.audioPlays[0]), 'first start is a direct clip');
-  assert.equal(log.length, 0);
-  assert.ok(L.ctx.__thrydTalkYt.next());
-  await tick(20);
-  assert.ok(L.fetches.some(u => /rain_roof_yt\.json/.test(u)) && !L.fetches.some(u => /people_talking_yt\.json/.test(u)), 'rain loads its own YouTube list');
-  const st = L.ctx.__thrydTalkYt.state();
-  assert.equal(st.on, true); assert.equal(st.mode, 'rain');
-  assert.ok(rainYt().some(x => x.yt === st.stream.id), 'stream comes from the rain list');
-  const au = L.audios[0]; assert.equal(au.paused, false, 'shadow still playing under YouTube');
-  L.ctx.document.hidden = true; fire(L.listeners, 'visibilitychange', {}); await tick(4);
-  assert.equal(L.ctx.__thrydTalkYt.state().on, false);
-  assert.equal(au.muted, false); assert.equal(au.paused, false);
-  assert.ok(rainUrls().includes(au.src) || au.src, 'direct rain keeps playing in the background');
-  // switching to people talking afterwards uses the talking list
-  L.ctx.document.hidden = false;
-  await L.ctx.thrydSound.set('talking'); await tick(8);
-  assert.ok(talkUrls().includes(L.audioPlays[L.audioPlays.length - 1]));
+  await L.ctx.thrydSound.set('rain'); await tick(30);
+  const picks = [L.ctx.__thrydTalkYt.state().stream.id];
+  for (let k = 0; k < 20; k++) { L.ctx.__thrydTalkYt.next(); await tick(30); picks.push(L.ctx.__thrydTalkYt.state().stream.id); }
+  assert.equal(new Set(picks).size, picks.length, '21 consecutive streams, none repeated: ' + picks.length);
+  assert.ok(L.ctx.__thrydRain.decks().yt <= N - 20 + 1);
+  assert.match(extrasSrc, /if\(mode==='rain'\)\{ if\(d>900\)\{ try\{ p\.seekTo\(60\+rnd\(\)\*\(d-600-60\), true\)/);
 });
 
 test('v673 rain: background-tab safety (timer-based fades, watchdog covers rain, equal-power crossfade only for rain)', () => {

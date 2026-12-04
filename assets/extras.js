@@ -22,8 +22,12 @@
 //         rotation may pick a YouTube ambience stream (data/people_talking_yt.json) played through the YouTube IFrame Player API in a
 //         hidden 1x1 offscreen box; the direct <audio> keeps playing MUTED underneath as a shadow bed, so when the tab is hidden
 //         (browsers pause background iframes) it is simply unmuted and YouTube is paused: the sound never dies. window.__thrydTalkYt.
-//   rain (rain on a roof): shuffled Internet Archive / radio aporee rain-on-roof field recordings
-//         (data/rain_roof.json; CC0, Public Domain, CC BY or CC BY-SA only), with live IA fallback.
+//   rain (rain on a roof): v674 (Jesuye 3 Dec 2026 "internet archive rain on roof isn't coming out well, find better channel and shuffle randomly
+//         every time"): NO Internet Archive any more (no archive.org clips, no live IA search). While the tab is visible rain is YouTube 100% of
+//         the time (data/rain_roof_yt.json, IFrame Player API, random start offset inside each long stream); the direct <audio> underneath is a muted
+//         shadow of CC0 Freesound rain-on-roof recordings (data/rain_roof.json: a few bundled in assets/rain/, the rest on cdn.freesound.org) that
+//         becomes audible the moment the tab is hidden or YouTube is unavailable. Every rain start, rotation and skip draws from a fresh
+//         Fisher-Yates deck (crypto.getRandomValues when present), every track equally likely, no repeat until the deck is spent.
 //         v673 (Jesuye 3 Dec 2026 "the rain on the roof should be fixed to perfection"): the pool is curated (every clip verified rain on a
 //         roof / tin / porch / window / tent / shed, 60 s or longer, per-clip `gain` loudness trim so drizzle and storm sit at one level);
 //         holds are 5-12 min with a slow 4.5 s equal-power crossfade that starts ~5 s BEFORE a clip ends (no seam); a clip starts ~4 s in
@@ -48,8 +52,7 @@ const YOKI={apis:['data/yoki_catalog.json','https://www.africariyoki.com/api/son
 const BROWN={vol:.32, duck:.12, fade:1.5, lp:520, swellHz:.045, swellDepth:.16};
 const TALK={vol:.28, duck:.10, fade:1.2, minHold:60, maxHold:120, recentN:5, deadMs:9000, burst:12, burstPause:6000, listUrl:'data/people_talking.json', ytUrl:'data/people_talking_yt.json',
   search:'https://archive.org/advancedsearch.php?q='+encodeURIComponent('(collection:radioaporee OR identifier:aporee_*) AND (market OR souk OR bazaar OR crowd OR traders OR "people talking" OR cafe OR restaurant OR bar OR pub OR street OR plaza OR square OR station OR chatter OR conversation OR voices OR park OR mall OR lobby OR festival OR beach OR campus OR terrace)')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&rows=40&output=json'};
-const RAIN={vol:.30, duck:.10, fade:4.5, firstFade:1.5, preEnd:5, intro:4, tail:90, minHold:300, maxHold:720, recentN:8, deadMs:12000, burst:12, burstPause:6000, listUrl:'data/rain_roof.json', ytUrl:'data/rain_roof_yt.json', ytChance:.5, ytSkipChance:.5, minLen:60, bridge:true, bridgeFade:1.5,
-  search:'https://archive.org/advancedsearch.php?q='+encodeURIComponent('(collection:radioaporee OR identifier:aporee_*) AND ("rain on a roof" OR "rain on roof" OR "rain on tin roof" OR "rain on metal roof" OR "tin roof" OR "metal roof" OR "corrugated" OR "skylight" OR "roof window" OR "rain on window" OR "rain on a window")')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&rows=40&output=json'};
+const RAIN={vol:.30, duck:.10, fade:4.5, firstFade:1.5, preEnd:5, intro:4, tail:90, minHold:300, maxHold:720, recentN:8, deadMs:12000, burst:12, burstPause:6000, listUrl:'data/rain_roof.json', ytUrl:'data/rain_roof_yt.json', ytChance:1, ytSkipChance:1, minLen:60, bridge:true, bridgeFade:1.5, noArchive:true};
 const isClipMode=(m=mode)=>m==='talking'||m==='rain';
 const TYT={listUrl:'data/people_talking_yt.json', chance:.28, skipChance:.4, list:null, listP:null, lists:{}, listPs:{}, apiP:null, player:null, box:null, cur:null, shadow:null, on:false, pending:null,
   pref:null, fails:0, bad:new Set(), recent:[], lastT:0, lastAdvAt:0, fadeId:0, plays:0};
@@ -181,6 +184,7 @@ function loadTalk(m=mode){ const key=m==='rain'?'rain':'talking', cfg=clipCfg(ke
     const list=(d&&Array.isArray(d.clips))?d.clips:(Array.isArray(d)?d:[]);
     const ok=list.filter(x=>x&&x.url&&x.id); if(!ok.length) throw new Error('empty'); talkLists[key]=ok; return ok; }); }
 function talkSearchFallback(m=mode){ const key=m==='rain'?'rain':'talking', cfg=clipCfg(key);
+  if(key==='rain') return Promise.reject(new Error('rain never uses the Internet Archive')); // v674
   return fetch(cfg.search,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('no search'))).then(d=>{
   const docs=(((d||{}).response)||{}).docs||[];
   const ids=[]; for(let i=0;i<docs.length;i++){ const x=docs[i]||{}, id=x.identifier||x.id; if(id&&okLicense(x.licenseurl||'', x.title||'')) ids.push(id); }
@@ -206,7 +210,22 @@ function talkOggOk(){ if(_oggOk!=null) return _oggOk; _oggOk=true;
   return _oggOk; }
 function talkIsOgg(u){ return /\.og[ga](?:\?|#|$)/i.test(String(u||'')); }
 function talkUsable(c){ const u=c&&c.url; if(!u) return false; if(talkBad.has(u)) return false; if((talkSlow[u]||0)>Date.now()) return false; if(talkIsOgg(u)&&!talkOggOk()) return false; return true; }
+// v674: true random shuffle for rain. A deck is a fresh Fisher-Yates shuffle (crypto.getRandomValues when available, Math.random otherwise) of the
+// whole verified list; every track is equally likely, draws pop the deck, and a spent deck is reshuffled (never starting with the track just played).
+// Decks are dropped every time rain is (re)started, so a reload / off -> rain / rotation / skip never replays an order.
+const RD={direct:null, yt:null};
+function rnd(){ try{ if(window.crypto&&crypto.getRandomValues){ const u=new Uint32Array(1); crypto.getRandomValues(u); return u[0]/4294967296; } }catch(e){} return Math.random(); }
+function shuffled(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function deckPick(name, list, idf, okf, avoid){
+  for(let pass=0;pass<2;pass++){
+    if(!RD[name]||!RD[name].length){ RD[name]=shuffled(list.filter(okf)); const d=RD[name];
+      if(avoid&&d.length>1&&idf(d[d.length-1])===avoid){ const j=Math.floor(rnd()*(d.length-1)); const t=d[d.length-1]; d[d.length-1]=d[j]; d[j]=t; } }
+    const d=RD[name]; while(d.length){ const x=d.pop(); if(okf(x)) return x; } RD[name]=null; }
+  return null; }
 function talkPick(){ const key=mode==='rain'?'rain':'talking', cfg=clipCfg(key), list=talkLists[key]||[]; if(!list.length) return null;
+  if(key==='rain'){ const cur=talkCur&&talkCur.id; let c=deckPick('direct',list,x=>x.id,talkUsable,cur);
+    if(!c&&(talkBad.size||Object.keys(talkSlow).length)){ talkBad.clear(); talkSlow={}; RD.direct=null; c=deckPick('direct',list,x=>x.id,talkUsable,cur); }
+    return c; }
   const rec=talkRecents[key]||(talkRecents[key]=[]);
   const usable=()=>{ const recent=rec.slice(-cfg.recentN); const cur=talkCur&&talkCur.id;
     let pool=list.filter(c=>talkUsable(c)&&recent.indexOf(c.id)<0&&c.id!==cur); if(!pool.length) pool=list.filter(c=>talkUsable(c)&&c.id!==cur);
@@ -215,12 +234,11 @@ function talkPick(){ const key=mode==='rain'?'rain':'talking', cfg=clipCfg(key),
   if(!pool.length&&(talkBad.size||Object.keys(talkSlow).length)){ talkBad.clear(); talkSlow={}; pool=usable(); }
   if(!pool.length) return null;
   let i=Math.floor(Math.random()*pool.length);
-  if(key==='rain'){ const w=pool.map(c=>Math.max(.5,Math.min(8,(+c.length||120)/120))); let tot=0; for(let k=0;k<w.length;k++) tot+=w[k]; let r=Math.random()*tot; for(i=0;i<w.length-1;i++){ r-=w[i]; if(r<=0) break; } } // v673: longer recordings are favoured so holds are long
   const clip=pool[i];
   rec.push(clip.id); if(rec.length>cfg.recentN) talkRecents[key]=rec.slice(-cfg.recentN);
   return clip; }
 function talkOffset(clip, audio){ const cfg=clipCfg(), intro=+cfg.intro||0, tail=+cfg.tail||50, len=+(clip&&clip.length)||+(audio&&audio.duration)||0; if(!(len>50)) return 0;
-  if(intro){ const hi=len-tail; if(hi>intro+30) return intro+Math.random()*(hi-intro); return len>intro+30?intro:0; } // v673 rain: always start past the quiet intro, leaving at least `tail` s to play
+  if(intro){ const hi=len-Math.min(tail,len*.5); if(hi>intro+10) return intro+rnd()*(hi-intro); return len>intro+30?intro:0; } // v674: random in-point inside every direct rain clip (crypto RNG), short clips keep >= half to play // v673 rain: always start past the quiet intro, leaving at least `tail` s to play
   const max=len-50; return max>0?Math.random()*max:0; }
 function talkClearHold(){ if(talkHold){clearTimeout(talkHold); talkHold=0;} }
 function talkClearWatch(){ if(talkWatch){clearTimeout(talkWatch); talkWatch=0;} }
@@ -289,6 +307,7 @@ function talkPlay(fromTap){ const tok=++talkTok; const go=()=>{ const clip=talkP
     if(!clip) return talkSearchFallback().then(()=>want&&isClipMode()?talkPlay(fromTap):null).catch(()=>retry());
     if(talkBurst>=(clipCfg().burst||12)) return talkAfterBurst(()=>talkPlay(fromTap));
     talkCur=clip; const a=mkAudio(); a.loop=false; wdTrackEl(a); a._wdPlaying=false; a.src=clip.url;
+    const ytFirst=mode==='rain'&&ytAllowed(); try{ a.muted=!!ytFirst; }catch(e){} // v674: visible tab -> the direct clip is only a muted shadow, YouTube is the voice
     const vol=(typeof requestAnimationFrame==='function')?0:bedVol(); a.volume=vol;
     const apply=()=>{ const t=talkOffset(clip,a); if(t>0){ try{a.currentTime=t;}catch(e){} } };
     if(a.readyState>=1) apply(); else if(a.addEventListener) a.addEventListener('loadedmetadata', apply, {once:true});
@@ -296,6 +315,8 @@ function talkPlay(fromTap){ const tok=++talkTok; const go=()=>{ const clip=talkP
     let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
     return Promise.resolve(p).then(()=>{ if(tok!==talkTok||!want||!isClipMode()) return; waitTap=false; muted=false; show(); setCredit(); setSession();
       talkArmStartWatch(clip,a,tok);
+      if(ytFirst&&mode==='rain'&&!document.hidden){ a.volume=bedVol(); return ytStart(tok,false); }
+      try{ a.muted=false; }catch(e){}
       if(typeof requestAnimationFrame==='function') talkFade(a, bedVol(), clipCfg().firstFade||clipCfg().fade); }).catch(e=>{
       if(e&&e.name==='NotAllowedError') return played(e,fromTap);
       talkMarkBad(clip,a); return talkNext(true); }); };
@@ -335,6 +356,7 @@ function talkNext(hard, noYt){ if(!want||!isClipMode()) return; const tok=++talk
 function ytAllowed(){ let proto=''; try{ proto=String((location&&location.protocol)||''); }catch(e){}
   return /^https?:$/.test(proto)&&!document.hidden&&Q.get('talkyt')!=='0'&&TYT.pref!=='audio'&&(mode==='talking'||mode==='rain')&&TYT.fails<5; }
 function ytWant(hard){ if(!ytAllowed()) return false; if(!au||!(au.src||(au.getAttribute&&au.getAttribute('src')))) return false;
+  if(mode==='rain') return true; // v674: rain is YouTube 100% of the time while visible (any rotation or skip)
   if(TYT.pref==='yt'||Q.get('talkyt')==='1') return true; const rn=mode==='rain'; return Math.random()<(hard?(rn?RAIN.ytSkipChance:TYT.skipChance):(rn?RAIN.ytChance:TYT.chance)); }
 function ytLoadList(){ const key=mode==='rain'?'rain':'talking', url=clipCfg(key).ytUrl||TYT.listUrl; // v673: one YouTube list per sound mode
   if(TYT.lists[key]&&TYT.lists[key].length){ TYT.list=TYT.lists[key]; return Promise.resolve(TYT.lists[key]); } if(TYT.listPs[key]) return TYT.listPs[key];
@@ -352,7 +374,8 @@ function ytApi(){ if(window.YT&&window.YT.Player) return Promise.resolve(window.
 function ytBox(){ if(TYT.box) return TYT.box; const b=document.createElement('div'); b.id='talk_yt'; try{ b.setAttribute('aria-hidden','true'); }catch(e){}
   b.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1';
   const inner=document.createElement('div'); inner.id='talk_yt_player'; b.appendChild(inner); document.body.appendChild(b); TYT.box=b; return b; }
-function ytPick(list){ const pool0=list.filter(x=>!TYT.bad.has(x.yt)); const pool1=pool0.filter(x=>TYT.recent.indexOf(x.yt)<0&&!(TYT.cur&&TYT.cur.yt===x.yt));
+function ytPick(list){ if(mode==='rain') return deckPick('yt',list,x=>x.yt,x=>!TYT.bad.has(x.yt),TYT.cur&&TYT.cur.yt); // v674: fresh Fisher-Yates deck, every stream equally likely
+  const pool0=list.filter(x=>!TYT.bad.has(x.yt)); const pool1=pool0.filter(x=>TYT.recent.indexOf(x.yt)<0&&!(TYT.cur&&TYT.cur.yt===x.yt));
   const pool=pool1.length?pool1:pool0; if(!pool.length) return null; const s=pool[Math.floor(Math.random()*pool.length)];
   TYT.recent.push(s.yt); if(TYT.recent.length>8) TYT.recent=TYT.recent.slice(-8); return s; }
 function ytFade(to, secs, done){ if(TYT.fadeId){ clearInterval(TYT.fadeId); TYT.fadeId=0; } const p=TYT.player; if(!p) return done&&done();
@@ -367,6 +390,7 @@ function ytStart(tok, hard){
     if(tok!==talkTok||!want||!isClipMode()||document.hidden) throw new Error('stale');
     const s=ytPick(r[0]); if(!s) throw new Error('no yt stream'); return ytPlayStream(s, tok);
   }).catch(e=>{ if(tok!==talkTok||!want||!isClipMode()) return; TYT.fails++; TYT.pending=null; try{ console.info(mode+': youtube skipped ('+((e&&e.message)||e)+'), direct audio'); }catch(x){}
+    if(au&&au.muted&&!TYT.on){ try{ au.muted=false; au.volume=(document.hidden||typeof requestAnimationFrame!=='function')?bedVol():0; }catch(x){} if(typeof requestAnimationFrame==='function'&&!document.hidden) talkFade(au, bedVol(), clipCfg().firstFade||clipCfg().fade); } // v674: YouTube failed -> the muted shadow becomes the sound
     if(e&&e.message==='hidden'&&au&&!au.paused&&!au.muted){ talkClearHold(); talkArmHold(); return; } // tab hidden while YouTube loaded: the direct clip already playing just keeps going
     return talkNext(hard, true); }); }
 function ytPlayStream(s, tok){ return new Promise((res,rej)=>{ let done=false;
@@ -384,7 +408,8 @@ function ytState(e){ const YS=(window.YT&&window.YT.PlayerState)||{ENDED:0,PLAYI
   if(st===YS.PLAYING&&pend){
     if(pend.tok!==talkTok||!want||!isClipMode()){ try{ p.stopVideo(); }catch(x){} return pend.fin(false,new Error('stale')); }
     if(!pend.seeked){ pend.seeked=true; let d=0; try{ d=+p.getDuration()||0; }catch(x){} // random in-point, like the direct clips
-      if(d>300){ try{ p.seekTo(60+Math.random()*(d-300), true); }catch(x){} } }
+      if(mode==='rain'){ if(d>900){ try{ p.seekTo(60+rnd()*(d-600-60), true); }catch(x){} } } // v674: rain starts anywhere from 1 min to 10 min before the end of a long stream, fresh every time
+      else if(d>300){ try{ p.seekTo(60+Math.random()*(d-300), true); }catch(x){} } }
     if(document.hidden) return pend.fin(false,new Error('hidden'));
     TYT.shadow=talkCur; TYT.cur=pend.s; TYT.on=true; TYT.fails=0; TYT.plays++; TYT.lastT=0; TYT.lastAdvAt=Date.now();
     talkCur={id:pend.s.id, title:pend.s.title, creator:pend.s.creator, license:pend.s.license||'YouTube', details:pend.s.details, yt:pend.s.yt};
@@ -456,7 +481,7 @@ function rcTo(v,secs){ RC.level=v; const g=RC.master&&RC.master.gain, t=RC.ctx&&
   try{ g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(v,t+Math.max(.05,secs)); }catch(e){ try{ g.value=v; }catch(x){} } }
 function rcTick(){ if(!rcWant()){ if(RC.level>0) rcTo(0,.35); if(mode!=='rain'||!want) rcHalt(); return; }
   const ctx=RC.ctx; if(!ctx||!RC.master) return; const real=rcReal(), now=Date.now();
-  if(real){ if(RC.level>0) rcTo(0,RAIN.bridgeFade); // the real rain arrived: ~1.5 s fade-out
+  if(real){ if(RC.level>0) rcTo(0,TYT.on?Math.min(RAIN.fade,3):RAIN.bridgeFade); // the real rain arrived: ~1.5 s fade-out
     else if(!RC.quietAt) RC.quietAt=now; else if(now-RC.quietAt>6000&&ctx.state==='running'){ try{ ctx.suspend().catch(()=>{}); }catch(e){} } // silent for good: stop burning CPU
     return; }
   RC.quietAt=0; if(ctx.state==='suspended'){ try{ ctx.resume().catch(()=>{}); }catch(e){} }
@@ -467,7 +492,7 @@ function rcStart(){ if(!rcWant()) return; if(RC.offT){ clearTimeout(RC.offT); RC
   try{ if(ctx.state==='running') return go(); const r=ctx.resume(); Promise.race([Promise.resolve(r), new Promise(res=>setTimeout(res,600))]).then(()=>{ if(ctx.state==='running') go(); }).catch(()=>{}); }catch(e){} }
 function rcHalt(){ if(RC.sup){ try{ clearInterval(RC.sup); }catch(e){} RC.sup=0; } }
 function rcStop(){ rcHalt(); if(!RC.master) return; rcTo(0,.3); if(RC.offT) clearTimeout(RC.offT); RC.offT=setTimeout(()=>{ RC.offT=0; try{ if(RC.level===0&&RC.ctx&&RC.ctx.state==='running') RC.ctx.suspend().catch(()=>{}); }catch(e){} },700); }
-window.__thrydRain={state:()=>({mode:mode, want:!!want, running:!!RC.sup, built:RC.built, ctx:RC.ctx?RC.ctx.state:null, level:RC.level, real:rcReal(), starts:RC.starts, hold:RAIN.minHold+'-'+RAIN.maxHold+' s', fade:RAIN.fade, gain:clipGain()}), tick:rcTick};
+window.__thrydRain={decks:()=>({direct:RD.direct?RD.direct.length:0, yt:RD.yt?RD.yt.length:0}), state:()=>({mode:mode, want:!!want, running:!!RC.sup, built:RC.built, ctx:RC.ctx?RC.ctx.state:null, level:RC.level, real:rcReal(), starts:RC.starts, hold:RAIN.minHold+'-'+RAIN.maxHold+' s', fade:RAIN.fade, gain:clipGain()}), tick:rcTick};
 // ---------- brown: generated noise (Web Audio). One context, reused; the graph is
 //   source (worklet or script processor) -> low-pass -> swell gain (base + slow LFO) -> master gain (fades, ducking) -> speakers
 const BN={ctx:null, src:null, lp:null, sw:null, lfo:null, master:null, worklet:false, on:false, offT:0};
@@ -526,7 +551,7 @@ function start(fromTap){ want=true; wdUserPause=false; if(mode==='brown'){ if(re
   return Promise.resolve(p).then(()=>{waitTap=false; muted=false; show(); setCredit();}).catch(e=>played(e,fromTap)); }
 function stop(){ want=false; waitTap=false; tries=0; yfail=0; talkTok++; talkCur=null; rcStop(); if(TYT.on||TYT.pending||TYT.player) ytStop(); TYT.shadow=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
   muted=true; ylrc=[]; yreq++; ytok++; try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(false); }catch(e){} if(credit) credit.className='off'; if(lyr){lyr.className='off'; lyr.textContent='';} setSession(); }
-function setMode(m, fromTap){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; stop(); TYT.fails=0; mode=m; save(m); show();
+function setMode(m, fromTap){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; stop(); TYT.fails=0; RD.direct=null; RD.yt=null; mode=m; save(m); show();
   if(m==='off'){ if(window.speechSynthesis) speechSynthesis.cancel(); gate.classList.add('off'); return Promise.resolve(); }
   unlocked=true; gate.classList.add('off'); si=0; return Promise.resolve(start(!!fromTap)).then(r=>{ setSession(); return r; }); }
 sel.onchange=e=>{ e&&e.stopPropagation&&e.stopPropagation(); setMode(sel.value, true); };
