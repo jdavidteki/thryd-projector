@@ -596,18 +596,39 @@ test('v670 watchdog also runs on visibilitychange', () => {
   assert.match(extrasSrc, /addEventListener\('visibilitychange',\(\)=>\{ try\{ wdTick\(\)/);
 });
 
-// ---------- v672: people talking is real-life field recordings only (no radio stations)
-test('v672 pool: real-life field recordings only (no live radio) and a verified YouTube pool', () => {
+// ---------- v677: people talking is group / crowd noise ONLY (Jesuye 4 Dec 2026: "I hear individual voices - i want only group or crowd noises")
+const SINGLE_VOICE_T = /interview|speech|speaker|\btalks?\b|\btalk(ed|er|ing)\b|conversation|podcast|sermon|lecture|narrat|vlog|\bstor(y|ies)\b|radio|announce|preach|monologue|audiobook|commentary|call(s|ing)? out|hawk|\bsays?\b|speaking/i;
+const CROWD_TALK_T = /\b(people|crowds?|everyone|voices|folks|persons|guests|diners)( are| were)? (talking|chatting)\b|\btalking and laughing\b|\bpeople talking\b/gi;
+const singleVoice = x => SINGLE_VOICE_T.test([x.title, x.place, x.creator].map(v => String(v || '').replace(CROWD_TALK_T, ' ')).join(' | '));
+test('v677 pool: group / crowd noise only (no interview, speech, talk, conversation, podcast, sermon, lecture, narration, vlog, story, radio) and a verified YouTube pool', () => {
   const pool = talkPool();
-  assert.ok(pool.length >= 590, 'field-recording pool: ' + pool.length);
+  assert.ok(pool.length >= 60, 'crowd pool: ' + pool.length);
   assert.equal(new Set(pool.map(c => c.url)).size, pool.length, 'no duplicate urls');
+  assert.equal(new Set(pool.map(c => c.id)).size, pool.length, 'no duplicate ids');
   assert.ok(pool.every(c => c.id && c.url && /^https:\/\//.test(c.url) && c.title && c.creator && c.license && c.details));
-  assert.ok(pool.filter(c => /upload\.wikimedia\.org/.test(c.url)).length >= 30);
+  assert.deepEqual(pool.filter(singleVoice).map(c => c.title), [], 'no single-voice keyword in a clip title / place / creator');
+  assert.deepEqual(pool.filter(c => /radio/i.test(c.url + ' ' + c.id + ' ' + c.details)).map(c => c.id), [], 'no radio');
+  assert.ok(pool.every(c => /^https:\/\/(cdn\.freesound\.org|archive\.org|upload\.wikimedia\.org)\//.test(c.url)), 'Freesound / Archive field recordings / Commons only');
+  assert.ok(pool.filter(c => /freesound/.test(c.url)).every(c => c.license === 'CC0'), 'every Freesound clip is CC0');
   assert.equal(pool.filter(c => c.live).length, 0, 'no live radio streams');
   assert.ok(pool.every(c => (c.source || '') !== 'radio-browser.info' && (c.license || '') !== 'live radio stream'));
-  const yt = JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking_yt.json'), 'utf8')).streams;
-  assert.ok(yt.length >= 25 && yt.length <= 40 && yt.every(x => /^[\w-]{11}$/.test(x.yt) && x.title));
-  assert.ok(yt.some(x => x.yt === 'YX1Mn-JAKEg') && yt.some(x => x.yt === 'RkmVbsaZDmM'));
+  const ytj = JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking_yt.json'), 'utf8'));
+  const yt = ytj.streams;
+  assert.ok(yt.length >= 15 && yt.every(x => /^[\w-]{11}$/.test(x.yt) && x.title), 'YouTube crowd streams: ' + yt.length);
+  assert.equal(new Set(yt.map(x => x.yt)).size, yt.length, 'unique YouTube ids');
+  assert.deepEqual(yt.filter(singleVoice).map(x => x.title), [], 'no single-voice keyword in a YouTube title / creator');
+  assert.ok(yt.every(x => /crowd|walla|chatter|ambien|market|bazaar|souk|caf[eé]|coffee|restaurant|food court|cafeteria|canteen|mall|pub|bar\b|stadium|arena|festival|party|people|voices|noise|hall|lobby|tavern|diner|convention|carnival|market/i.test(x.title)), 'every YouTube title names a crowd or ambience');
+  assert.ok(!yt.some(x => x.yt === 'ynpAxbyma5Q' || x.yt === 'I4fDG6keJ6c' || x.yt === 'RkmVbsaZDmM'), 'sellers-calling-out / diner-with-oldies streams stay out');
+  assert.match(String(ytj.note) + String(JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking.json'), 'utf8')).note), /crowd/i);
+});
+test('v677 runtime guard: crowdOnly drops single-voice titles for talking only, rain untouched', () => {
+  assert.match(extrasSrc, /function crowdOnly\(x\)/);
+  assert.match(extrasSrc, /\(key==='rain'\|\|crowdOnly\(x\)\)/g);
+  assert.match(extrasSrc, /no live search: only the curated/);
+  for (const bad of ['Interview with a vendor', 'Speech at the market', 'Two people in conversation', 'Podcast ambience', 'Sermon', 'Lecture hall', 'Narration', 'Travel vlog', 'Bedtime story', 'Talk radio', 'Vendor calling out'])
+    assert.ok(singleVoice({ title: bad }), bad);
+  for (const good of ['Busy market walla', 'People talking in a cafe', 'Crowd talking and laughing', 'Food court ambience', 'Stadium crowd'])
+    assert.ok(!singleVoice({ title: good }), good);
 });
 
 function fakeYT(ctx, log){

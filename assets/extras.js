@@ -13,7 +13,7 @@
 //   brown (Jesuye 15 Nov 2026 5:08 AM ET "find a good brown noise api and add it") brown noise generated live in the browser with
 //         Web Audio: leaky-integrated white noise (AudioWorklet, ScriptProcessor fallback), a gentle low-pass and a slow soft swell,
 //         1.5 s fade in / out, about Lofi's level, ducked like the music. No network, no external API.
-//   talking (people talking): shuffled Internet Archive / radio aporee crowd and market field recordings
+//   talking (people talking): v677 GROUP / CROWD NOISE ONLY (no single voice); shuffled Freesound CC0 / Internet Archive / Commons crowd, walla, market, cafe and food-court recordings
 //         (data/people_talking.json; CC0, Public Domain Mark, CC BY or CC BY-SA only).
 //         A random clip, random in-point, fade in; after 60-120s or ended, crossfade to another (avoids the last few).
 //         Credit: title · creator · license, linking the item page. Errors skip ahead. Gentle volume.
@@ -229,13 +229,21 @@ function talkPickMp3(md){ const files=(md&&md.files)||[]; let best=null;
     const size=+f.size||0, rec={name,len:isFinite(len)?len:0,size};
     if(!best||rec.len>best.len||(rec.len===best.len&&rec.size>best.size)) best=rec; }
   return best; }
+// v677 (Jesuye 4 Dec 2026 "I hear individual voices - i want only group or crowd noises"): people talking plays group / crowd noise ONLY.
+// Any entry whose title, place or creator names a single voice (interview, speech, talk, conversation, podcast, sermon, lecture,
+// narration, vlog, story, radio ...) is dropped at load time, in addition to the curated, audio-checked lists. "people talking" /
+// "crowd talking" phrasing is a crowd label and stays. Rain is untouched.
+const SINGLE_VOICE=/interview|speech|speaker|\btalks?\b|\btalk(ed|er|ing)\b|conversation|podcast|sermon|lecture|narrat|vlog|\bstor(y|ies)\b|radio|announce|preach|monologue|audiobook|commentary|call(s|ing)? out|hawk|\bsays?\b|speaking/i;
+const CROWD_TALK_OK=/\b(people|crowds?|everyone|voices|folks|persons|guests|diners)( are| were)? (talking|chatting)\b|\btalking and laughing\b|\bpeople talking\b/gi;
+function crowdOnly(x){ const t=[x&&x.title,x&&x.place,x&&x.creator].map(v=>String(v||'').replace(CROWD_TALK_OK,' ')).join(' | '); return !SINGLE_VOICE.test(t); }
 function loadTalk(m=mode){ const key=m==='rain'?'rain':'talking', cfg=clipCfg(key);
   if(talkLists[key]&&talkLists[key].length) return Promise.resolve(talkLists[key]);
   return fetch(cfg.listUrl,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('no list'))).then(d=>{
     const list=(d&&Array.isArray(d.clips))?d.clips:(Array.isArray(d)?d:[]);
-    const ok=list.filter(x=>x&&x.url&&x.id); if(!ok.length) throw new Error('empty'); talkLists[key]=ok; return ok; }); }
+    const ok=list.filter(x=>x&&x.url&&x.id&&(key==='rain'||crowdOnly(x))); if(!ok.length) throw new Error('empty'); talkLists[key]=ok; return ok; }); }
 function talkSearchFallback(m=mode){ const key=m==='rain'?'rain':'talking', cfg=clipCfg(key);
   if(key==='rain') return Promise.reject(new Error('rain never uses the Internet Archive')); // v674
+  return Promise.reject(new Error('no live search: only the curated, audio-checked crowd pool plays')); // v677: the live Internet Archive search could surface single voices
   return fetch(cfg.search,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('no search'))).then(d=>{
   const docs=(((d||{}).response)||{}).docs||[];
   const ids=[]; for(let i=0;i<docs.length;i++){ const x=docs[i]||{}, id=x.identifier||x.id; if(id&&okLicense(x.licenseurl||'', x.title||'')) ids.push(id); }
@@ -420,7 +428,7 @@ function ytWant(hard){ if(!ytAllowed()) return false; if(!au||!(au.src||(au.getA
 function ytLoadList(){ const key=mode==='rain'?'rain':'talking', url=clipCfg(key).ytUrl||TYT.listUrl; // v673: one YouTube list per sound mode
   if(TYT.lists[key]&&TYT.lists[key].length){ TYT.list=TYT.lists[key]; return Promise.resolve(TYT.lists[key]); } if(TYT.listPs[key]) return TYT.listPs[key];
   TYT.listPs[key]=fetch(url,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(new Error('no yt list'))).then(d=>{
-    const l=((d&&d.streams)||[]).filter(x=>x&&/^[\w-]{11}$/.test(String(x.yt||''))); if(!l.length) throw new Error('empty yt list'); TYT.lists[key]=l; TYT.list=l; TYT.listPs[key]=null; return l; })
+    const l=((d&&d.streams)||[]).filter(x=>x&&/^[\w-]{11}$/.test(String(x.yt||''))&&(key==='rain'||crowdOnly(x))); if(!l.length) throw new Error('empty yt list'); TYT.lists[key]=l; TYT.list=l; TYT.listPs[key]=null; return l; })
     .catch(e=>{ TYT.listPs[key]=null; throw e; }); return TYT.listPs[key]; }
 function ytApi(){ if(window.YT&&window.YT.Player) return Promise.resolve(window.YT); if(TYT.apiP) return TYT.apiP;
   TYT.apiP=new Promise((res,rej)=>{ const prev=window.onYouTubeIframeAPIReady;
