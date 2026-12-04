@@ -20880,7 +20880,7 @@
    },
    "receiver_class": "Thing",
    "prior": [],
-   "faded": true,
+   "faded": false,
    "last_run": "run-cf203b"
   },
   "guy.can": {
@@ -38344,10 +38344,12 @@
    "object": "wdidn",
    "method": "receives",
    "args": [
-    "match.hard"
+    "match.hard",
+    "freak.blue"
    ],
    "runs": [
-    "run-606ed7"
+    "run-606ed7",
+    "run-10dc"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -38357,8 +38359,34 @@
     "emoji": "🧿",
     "at": "2026-11-29T13:46:49-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "wdidn.receives(freak.blue)",
+     "emoji": "🦇",
+     "arg": "freak.blue",
+     "run": "run-10dc",
+     "job": "j43",
+     "tweets": [
+      {
+       "text": "[[wdidn?]] - by now! but look at awa love, still running!",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: Someone cries “wdidn?",
+     "consequence_job": "j44",
+     "resolved": "wdidn.receives(what=freakblue:Thing) from j43",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "freakblue",
+       "from_run": "run-10dc",
+       "from_job": "j43",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "wdidn.receives(match.hard)",
      "emoji": "🧿",
@@ -38403,11 +38431,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "parents.receives",
-     "title": "parents.receives(child.verdict)",
-     "run": "run-606ed7",
-     "job": "j7",
-     "at": "2026-11-29T12:50:48-05:00",
+     "id": "thryd.receives",
+     "title": "thryd.receives(nigeria.broken)",
+     "run": "run-10dc",
+     "job": "j42",
+     "at": "2026-12-04T03:18:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(freak.blue)",
+     "run": "run-10dc",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.receives",
+     "title": "nigeria.receives(freak.blue)",
+     "run": "run-10dc",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.receives",
+     "title": "freak.receives(nigeria.blue)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
      "why": "same method"
     }
    ],
@@ -38824,15 +38876,15 @@
      ],
      "consequence": "i'm still a woman, shey you get?\", \"we cant [[hope]] him in with [[mi]]\" and \"#seniorboys - so much happened in this scene\".",
      "consequence_job": "j38",
-     "resolved": "seniorboys.set(what=freakblue:Thing) from j37",
+     "resolved": "seniorboys.set(what=actionfilmbymi:Thing) from j37",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "freakblue",
+       "instance": "actionfilmbymi",
        "from_run": "run-10dc",
        "from_job": "j37",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -39080,8 +39132,34 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 7,
+   "calls": 8,
    "titles": [
+    {
+     "title": "thryd.receives(nigeria.broken)",
+     "emoji": "🦫",
+     "arg": "nigeria.broken",
+     "run": "run-10dc",
+     "job": "j42",
+     "tweets": [
+      {
+       "text": "#thryd - less see now!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: After the carousel, someone is told the person is resting and asks, “is there more?” #thryd answers “less see now!”, and a voice says it has been “more patient than an arsenal fan”, the kind of patience that has stopped ",
+     "consequence_job": "j43",
+     "resolved": "thryd.receives(what=nigeriabroken:Thing) from j42",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeriabroken",
+       "from_run": "run-10dc",
+       "from_job": "j42",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(freak.blue)",
      "emoji": "☘️",
@@ -39096,15 +39174,15 @@
      ],
      "consequence": "The lines that landed: \"#thryd - so [[when]] these two ideas collide\", \"authority turns me on.",
      "consequence_job": "j38",
-     "resolved": "thryd.receives(what=freakblue:Thing) from j37",
+     "resolved": "thryd.receives(what=actionfilmbymi:Thing) from j37",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "freakblue",
+       "instance": "actionfilmbymi",
        "from_run": "run-10dc",
        "from_job": "j37",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -39258,32 +39336,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "thryd.receives(football.care)",
-     "emoji": "🚲",
-     "arg": "football.care",
-     "run": "run-606ed7",
-     "job": "j10",
-     "tweets": [
-      {
-       "text": "#thryd - e con dey make sense now",
-       "year": "2024"
-      }
-     ],
-     "consequence": "The lines that landed: \"#seniorboys — people look at him and see money\", \"#thryd - e con dey make sense now\", \"because people love to take freedoms - and i love him!\" and \"what good is education as long as you can ball\".",
-     "consequence_job": "j11",
-     "resolved": "thryd.receives(what=thryd:Thing) from j10",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "thryd",
-       "from_run": "run-606ed7",
-       "from_job": "j10",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39303,35 +39355,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "inside.receives",
-     "title": "inside.receives(nigeria.blue)",
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(freak.blue)",
      "run": "run-10dc",
-     "job": "j36",
-     "at": "2026-12-03T01:55:19-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.receives",
-     "title": "thryd.receives(nigeria.culture)",
-     "run": "run-10dc",
-     "job": "j35",
-     "at": "2026-12-03T01:41:09-05:00",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
      "why": "same method"
     },
     {
      "id": "nigeria.receives",
      "title": "nigeria.receives(freak.blue)",
      "run": "run-10dc",
-     "job": "j34",
-     "at": "2026-12-03T01:16:42-05:00",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
      "why": "same method"
     },
     {
-     "id": "endsars.receives",
-     "title": "endsars.receives(freak.blue)",
+     "id": "freak.receives",
+     "title": "freak.receives(nigeria.blue)",
      "run": "run-10dc",
-     "job": "j33",
-     "at": "2026-12-03T01:16:41-05:00",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.receives",
+     "title": "god.receives(nigeria.broken)",
+     "run": "run-10dc",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
      "why": "same method"
     }
    ],
@@ -41287,8 +41339,35 @@
     "emoji": "🐆",
     "at": "2026-11-30T02:26:31-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "seniorboys.receives(freak.blue)",
+     "emoji": "🍆",
+     "arg": "freak.blue",
+     "run": "run-10dc",
+     "job": "j41",
+     "tweets": [
+      {
+       "text": "- the #seniorboys, he said God doesn't exist in nigeria - only devil",
+       "year": "2024",
+       "id": "1832583920560287892"
+      }
+     ],
+     "consequence": "#seniorboys\", \"the #seniorboys, he said God doesn't exist in nigeria - only devil\", \"Last in, first out?\" and \"They ended the day at the carousel, shey [[wser]] go\".",
+     "consequence_job": "j42",
+     "resolved": "seniorboys.receives(what=agenda:Thing) from j41",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agenda",
+       "from_run": "run-10dc",
+       "from_job": "j41",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.receives(freak.blue)",
      "emoji": "☔",
@@ -41380,35 +41459,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(broken.blue)",
+     "id": "nigeria.receives",
+     "title": "nigeria.receives(freak.blue)",
      "run": "run-10dc",
-     "job": "j24",
-     "at": "2026-12-02T01:16:03-05:00",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.receives",
+     "title": "freak.receives(nigeria.blue)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
      "why": "same method"
     },
     {
      "id": "god.receives",
      "title": "god.receives(nigeria.broken)",
      "run": "run-10dc",
-     "job": "j23",
-     "at": "2026-12-02T01:16:01-05:00",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
      "why": "same method"
     },
     {
-     "id": "nigeria.receives",
-     "title": "nigeria.receives(freak.blue)",
+     "id": "thryd.receives",
+     "title": "thryd.receives(freak.blue)",
      "run": "run-10dc",
-     "job": "j22",
-     "at": "2026-12-02T01:15:59-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "juniorboys.receives",
-     "title": "juniorboys.receives(freak.blue)",
-     "run": "run-10dc",
-     "job": "j21",
-     "at": "2026-12-01T23:16:55-05:00",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
      "why": "same method"
     }
    ],
@@ -42172,7 +42251,9 @@
     "tin",
     "life",
     "sbk",
-    "wen"
+    "wen",
+    "ppp",
+    "agenda"
    ],
    "runs": [
     "run-2716",
@@ -42186,8 +42267,62 @@
     "emoji": "🪬",
     "at": "2026-11-30T12:58:06-05:00"
    },
-   "calls": 7,
+   "calls": 9,
    "titles": [
+    {
+     "title": "god.set(agenda)",
+     "emoji": "🥬",
+     "arg": "agenda",
+     "run": "run-10dc",
+     "job": "j41",
+     "tweets": [
+      {
+       "text": "this false agenda that God needs us to praise him. lol! #seniorboys",
+       "year": "2023",
+       "id": "1650268959084539904"
+      }
+     ],
+     "consequence": "The lines that landed: \"this false agenda that God needs us to praise him.",
+     "consequence_job": "j42",
+     "resolved": "god.set(what=agenda:Thing) from j41",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agenda",
+       "from_run": "run-10dc",
+       "from_job": "j41",
+       "source": "pick"
+      }
+     ]
+    },
+    {
+     "title": "god.set(ppp)",
+     "emoji": "🐚",
+     "arg": "ppp",
+     "run": "run-10dc",
+     "job": "j39",
+     "tweets": [
+      {
+       "text": "[[god]] - dat god is not fair #thryd [[ppp]] - i nyali slap him mouth",
+       "year": "2026",
+       "id": "2025319549688533436"
+      }
+     ],
+     "consequence": "The lines that landed: \"so now, hope and despair.\", \"[[god]] - dat god is not fair #thryd [[ppp]] - i nyali slap him mouth\", \"i see him always touching you when i’m coming back from night prep.\" and \"[[hope]] - the next wan\".",
+     "consequence_job": "j40",
+     "resolved": "god.set(what=ppp:Thing) from j39",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ppp",
+       "from_run": "run-10dc",
+       "from_job": "j39",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.set(wen)",
      "emoji": "🐛",
@@ -42339,58 +42474,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "god.set(light)",
-     "emoji": "🧵",
-     "arg": "light",
-     "run": "run-2716",
-     "job": "j11",
-     "tweets": [
-      {
-       "text": "[[god]] -- let there be light",
-       "year": "2025"
-      }
-     ],
-     "consequence": "The lines that landed: \"love was the first real thing that happened to me\", \"ah yes, and i love him!\", \"[[omaylt]] - only the two [[tbota]] of [[us]]\" and \"[[god]] -- let there be light\".",
-     "consequence_job": "j12",
-     "resolved": "god.set(what=light:Thing) from j11",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "light",
-       "from_run": "run-2716",
-       "from_job": "j11",
-       "source": "pick"
-      }
-     ]
-    },
-    {
-     "title": "god.set(omaylt)",
-     "emoji": "🪬",
-     "arg": "omaylt",
-     "run": "run-2716",
-     "job": "j9",
-     "tweets": [
-      {
-       "text": "[[omaylt]] - only god can help him now",
-       "year": "2026"
-      }
-     ],
-     "consequence": "The lines that landed: \"[[omaylt]] - only god can help him now\", \"i said it!",
-     "consequence_job": "j10",
-     "resolved": "god.set(what=learn:Thing) from j9",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "learn",
-       "from_run": "run-2716",
-       "from_job": "j9",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -42410,35 +42493,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "oyinboman.set",
-     "title": "oyinboman.set(money)",
+     "id": "money.set",
+     "title": "money.set(obaja)",
      "run": "run-10dc",
-     "job": "j35",
-     "at": "2026-12-03T01:41:09-05:00",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
      "why": "same method"
     },
     {
      "id": "god.set",
-     "title": "god.set(omaylt)",
+     "title": "god.set(ppp)",
      "run": "run-10dc",
-     "job": "j34",
-     "at": "2026-12-03T01:16:42-05:00",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "world.set",
+     "title": "world.set(control)",
+     "run": "run-10dc",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
      "why": "same method"
     },
     {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(money)",
+     "title": "seniorboys.set(scene)",
      "run": "run-10dc",
-     "job": "j33",
-     "at": "2026-12-03T01:16:41-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "tmiwil.set",
-     "title": "tmiwil.set(shoot)",
-     "run": "run-10dc",
-     "job": "j32",
-     "at": "2026-12-02T23:45:28-05:00",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
      "why": "same method"
     }
    ],
@@ -43534,12 +43617,12 @@
      ],
      "consequence": "The lines that landed: \"#thryd — @grok, draw a line with 80% accuracy\", \"now [[when]] god don finally do ham\" and \"the lines [[control]] the world\".",
      "consequence_job": "j39",
-     "resolved": "god.receives(what=nigeriabroken:Thing) from j38",
+     "resolved": "god.receives(what=grok:Thing) from j38",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "nigeriabroken",
+       "instance": "grok",
        "from_run": "run-10dc",
        "from_job": "j38",
        "source": "pick"
@@ -46154,7 +46237,7 @@
        "instance": "sea",
        "from_run": "run-10dc",
        "from_job": "j8",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46228,7 +46311,7 @@
        "instance": "send",
        "from_run": "run-10dc",
        "from_job": "j8",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46313,15 +46396,15 @@
      "tweets": [],
      "consequence": "The lines that landed: \"#sessy - i should keep going?\", \"#thryd - whispers of sea glass\", \"if they fall down and die now, i say na lie\" and \"[[god]] - are you going to ask me to send down faya?\".",
      "consequence_job": "j9",
-     "resolved": "lie.fall(what=sea:Thing) from j8",
+     "resolved": "lie.fall(what=grief:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sea",
+       "instance": "grief",
        "from_run": "run-10dc",
        "from_job": "j8",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46386,7 +46469,7 @@
        "instance": "resolving",
        "from_run": "run-10dc",
        "from_job": "j9",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46471,15 +46554,15 @@
      ],
      "consequence": "The lines that landed: \"#nnb - so no bug?",
      "consequence_job": "j11",
-     "resolved": "freak.hide(what=nnb:Thing) from j10",
+     "resolved": "freak.hide(what=impressions:Thing) from j9",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "nnb",
+       "instance": "impressions",
        "from_run": "run-10dc",
-       "from_job": "j10",
-       "source": "pick"
+       "from_job": "j9",
+       "source": "original"
       }
      ]
     },
@@ -46506,7 +46589,7 @@
        "instance": "impressions",
        "from_run": "run-10dc",
        "from_job": "j9",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46596,15 +46679,15 @@
      ],
      "consequence": "The lines that landed: \"— na true o — doctor told him dyewas no [[hope]]\", \"these daddy issues he had no hope of resolving.\", \"#nnb - things where going negative negative blank\" and \"1m impressions in the last week\".",
      "consequence_job": "j10",
-     "resolved": "freak.tell(what=resolving:Thing) from j9",
+     "resolved": "freak.tell(what=dyewas:Thing) from j9",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "resolving",
+       "instance": "dyewas",
        "from_run": "run-10dc",
        "from_job": "j9",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46669,7 +46752,9 @@
     "negative",
     "wahala",
     "future",
-    "lineage"
+    "lineage",
+    "touching",
+    "last"
    ],
    "runs": [
     "run-10dc"
@@ -46682,8 +46767,60 @@
     "emoji": "🧾",
     "at": "2026-12-01T13:45:54-05:00"
    },
-   "calls": 4,
+   "calls": 6,
    "titles": [
+    {
+     "title": "nigeria.give(last)",
+     "emoji": "🥒",
+     "arg": "last",
+     "run": "run-10dc",
+     "job": "j41",
+     "tweets": [
+      {
+       "text": "Last in, first out?",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"#thryd - ok, i see this line eez\".",
+     "consequence_job": "j42",
+     "resolved": "nigeria.give(what=agenda:Thing) from j41",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agenda",
+       "from_run": "run-10dc",
+       "from_job": "j41",
+       "source": "pick"
+      }
+     ]
+    },
+    {
+     "title": "nigeria.give(touching)",
+     "emoji": "🫛",
+     "arg": "touching",
+     "run": "run-10dc",
+     "job": "j39",
+     "tweets": [
+      {
+       "text": "i see him always touching you when i’m coming back from night prep.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "The lines that landed: \"so now, hope and despair.\", \"[[god]] - dat god is not fair #thryd [[ppp]] - i nyali slap him mouth\", \"i see him always touching you when i’m coming back from night prep.\" and \"[[hope]] - the next wan\".",
+     "consequence_job": "j40",
+     "resolved": "nigeria.give(what=ppp:Thing) from j39",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ppp",
+       "from_run": "run-10dc",
+       "from_job": "j39",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "nigeria.give(lineage)",
      "emoji": "🐄",
@@ -46793,15 +46930,15 @@
      ],
      "consequence": "The lines that landed: \"— na true o — doctor told him dyewas no [[hope]]\", \"these daddy issues he had no hope of resolving.\", \"#nnb - things where going negative negative blank\" and \"1m impressions in the last week\".",
      "consequence_job": "j10",
-     "resolved": "nigeria.give(what=resolving:Thing) from j9",
+     "resolved": "nigeria.give(what=nnb:Thing) from j9",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "resolving",
+       "instance": "nnb",
        "from_run": "run-10dc",
        "from_job": "j9",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -46823,35 +46960,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "thryd.give",
+     "title": "thryd.give(god)",
+     "run": "run-10dc",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.give",
+     "title": "nigeria.give(touching)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.give",
+     "title": "nigeria.give(lineage)",
+     "run": "run-10dc",
+     "job": "j32",
+     "at": "2026-12-02T23:45:28-05:00",
+     "why": "same method"
+    },
+    {
      "id": "nigeria.give",
      "title": "nigeria.give(future)",
      "run": "run-10dc",
      "job": "j30",
      "at": "2026-12-02T23:26:12-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "freak.give",
-     "title": "freak.give(hand)",
-     "run": "run-10dc",
-     "job": "j26",
-     "at": "2026-12-02T02:21:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "freak.give",
-     "title": "freak.give(immediately)",
-     "run": "run-10dc",
-     "job": "j21",
-     "at": "2026-12-01T23:16:55-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "nigeria.give",
-     "title": "nigeria.give(wahala)",
-     "run": "run-10dc",
-     "job": "j15",
-     "at": "2026-12-01T19:38:11-05:00",
      "why": "same method"
     }
    ],
@@ -47029,15 +47166,15 @@
      ],
      "consequence": "dyeriz bug o!\", \"but you see, to bombay\", \"and God has finally heard their cries #juniorboys\" and \"[[tnbt]] - #juniorgirls - where is the next mummy are?\".",
      "consequence_job": "j11",
-     "resolved": "mummy.give(what=tnbt:Thing) from j10",
+     "resolved": "mummy.give(what=tnbt:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
        "instance": "tnbt",
-       "from_run": "run-10dc",
-       "from_job": "j10",
-       "source": "pick"
+       "from_run": "run-606ed7",
+       "from_job": "j13",
+       "source": "original"
       }
      ]
     }
@@ -47130,7 +47267,7 @@
        "instance": "bombay",
        "from_run": "run-10dc",
        "from_job": "j10",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -47625,7 +47762,8 @@
    "object": "ashc",
    "method": "give",
    "args": [
-    "next"
+    "next",
+    "peace"
    ],
    "runs": [
     "run-10dc"
@@ -47638,8 +47776,29 @@
     "emoji": "🔦",
     "at": "2026-12-01T17:33:27-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "ashc.give(peace)",
+     "emoji": "🐿️",
+     "arg": "peace",
+     "run": "run-10dc",
+     "job": "j42",
+     "tweets": [],
+     "consequence": "What just happened: After the carousel, someone is told the person is resting and asks, “is there more?” #thryd answers “less see now!”, and a voice says it has been “more patient than an arsenal fan”, the kind of patience that has stopped ",
+     "consequence_job": "j43",
+     "resolved": "ashc.give(what=nigeriabroken:Thing) from j42",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeriabroken",
+       "from_run": "run-10dc",
+       "from_job": "j42",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "ashc.give(next)",
      "emoji": "🔦",
@@ -47685,34 +47844,34 @@
    "prior": [
     {
      "id": "nigeria.give",
-     "title": "nigeria.give(negative)",
+     "title": "nigeria.give(last)",
      "run": "run-10dc",
-     "job": "j12",
-     "at": "2026-12-01T17:33:25-05:00",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
      "why": "same method"
     },
     {
-     "id": "uncle.give",
-     "title": "uncle.give(hook)",
+     "id": "thryd.give",
+     "title": "thryd.give(god)",
      "run": "run-10dc",
-     "job": "j11",
-     "at": "2026-12-01T17:33:24-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "mummy.give",
-     "title": "mummy.give(tnbt)",
-     "run": "run-10dc",
-     "job": "j10",
-     "at": "2026-12-01T13:45:55-05:00",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
      "why": "same method"
     },
     {
      "id": "nigeria.give",
-     "title": "nigeria.give(nnb)",
+     "title": "nigeria.give(touching)",
      "run": "run-10dc",
-     "job": "j9",
-     "at": "2026-12-01T13:45:54-05:00",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.give",
+     "title": "nigeria.give(lineage)",
+     "run": "run-10dc",
+     "job": "j32",
+     "at": "2026-12-02T23:45:28-05:00",
      "why": "same method"
     }
    ],
@@ -48340,8 +48499,35 @@
     "emoji": "🥁",
     "at": "2026-12-01T19:38:13-05:00"
    },
-   "calls": 5,
+   "calls": 6,
    "titles": [
+    {
+     "title": "freak.interactwith(nigeria)",
+     "emoji": "🍈",
+     "arg": "nigeria",
+     "run": "run-10dc",
+     "job": "j42",
+     "tweets": [
+      {
+       "text": "been more patient than an arsenal fan",
+       "year": "2022",
+       "id": "1564624804921184257"
+      }
+     ],
+     "consequence": "Then the same “because” that called Nigeria fiction back in j40 returns to say it: “this is the #thryd that owns nigeria now.” Nigeria, already marked broken in this seat's own code, is claimed out loud, with freak standing right beside it.",
+     "consequence_job": "j43",
+     "resolved": "freak.interactwith(what=nigeriabroken:Thing) from j42",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeriabroken",
+       "from_run": "run-10dc",
+       "from_job": "j42",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "freak.interactwith(god)",
      "emoji": "🦊",
@@ -48508,35 +48694,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "endsars.interactwith",
-     "title": "endsars.interactwith(freak)",
+     "id": "wser.interactwith",
+     "title": "wser.interactwith(freak)",
      "run": "run-10dc",
-     "job": "j33",
-     "at": "2026-12-03T01:16:41-05:00",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
      "why": "same method"
     },
     {
-     "id": "thryd.interactwith",
-     "title": "thryd.interactwith(nigeria)",
+     "id": "name.interactwith",
+     "title": "name.interactwith(freak)",
      "run": "run-10dc",
-     "job": "j32",
-     "at": "2026-12-02T23:45:28-05:00",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorgehs.interactwith",
-     "title": "seniorgehs.interactwith(nigeria)",
+     "id": "lineage.interactwith",
+     "title": "lineage.interactwith(freak)",
      "run": "run-10dc",
-     "job": "j31",
-     "at": "2026-12-02T23:36:37-05:00",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
      "why": "same method"
     },
     {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(nigeria)",
+     "id": "woman.interactwith",
+     "title": "woman.interactwith(freak)",
      "run": "run-10dc",
-     "job": "j29",
-     "at": "2026-12-02T19:49:51-05:00",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
      "why": "same method"
     }
    ],
@@ -48714,8 +48900,34 @@
     "emoji": "🥥",
     "at": "2026-12-01T19:38:13-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "nigeria.receives(freak.blue)",
+     "emoji": "🍉",
+     "arg": "freak.blue",
+     "run": "run-10dc",
+     "job": "j40",
+     "tweets": [
+      {
+       "text": "[[because]] - nigeria has always been fiction",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[because]] - nigeria has always been fiction\", \"when he starts calling you your first name more than 'baby' <<<<<<\", \"obaja is the highest man in the land; money is not everything.",
+     "consequence_job": "j41",
+     "resolved": "nigeria.receives(what=obaja:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "obaja",
+       "from_run": "run-10dc",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "nigeria.receives(freak.blue)",
      "emoji": "🦝",
@@ -48813,35 +49025,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "endsars.receives",
-     "title": "endsars.receives(freak.blue)",
+     "id": "freak.receives",
+     "title": "freak.receives(nigeria.blue)",
      "run": "run-10dc",
-     "job": "j33",
-     "at": "2026-12-03T01:16:41-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "endsars.receives",
-     "title": "endsars.receives(nigeria.broken)",
-     "run": "run-10dc",
-     "job": "j32",
-     "at": "2026-12-02T23:45:28-05:00",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
      "why": "same method"
     },
     {
      "id": "god.receives",
-     "title": "god.receives(freak.blue)",
+     "title": "god.receives(nigeria.broken)",
      "run": "run-10dc",
-     "job": "j31",
-     "at": "2026-12-02T23:36:37-05:00",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
      "why": "same method"
     },
     {
-     "id": "juniorboys.receives",
-     "title": "juniorboys.receives(freak.blue)",
+     "id": "thryd.receives",
+     "title": "thryd.receives(freak.blue)",
      "run": "run-10dc",
-     "job": "j30",
-     "at": "2026-12-02T23:26:12-05:00",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "inside.receives",
+     "title": "inside.receives(nigeria.blue)",
+     "run": "run-10dc",
+     "job": "j36",
+     "at": "2026-12-03T01:55:19-05:00",
      "why": "same method"
     }
    ],
@@ -51345,12 +51557,12 @@
      ],
      "consequence": "What just happened: The last card asked for the next line, the one that answers \"the next generation of african leaders 👏🏿👏🏿👏🏿\".",
      "consequence_job": "j29",
-     "resolved": "lait.interactwith(what=last:Thing) from j28",
+     "resolved": "lait.interactwith(what=two:Thing) from j28",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "last",
+       "instance": "two",
        "from_run": "run-10dc",
        "from_job": "j28",
        "source": "pick"
@@ -51935,12 +52147,12 @@
      ],
      "consequence": "Sigh #EndSARS\", \"#thryd - always make sure you draw your lines\" and \"a lineage that he has, until now, always regarded as beneath him!\".",
      "consequence_job": "j33",
-     "resolved": "thryd.interactwith(what=nigeria:Thing) from j32",
+     "resolved": "thryd.interactwith(what=lineage:Thing) from j32",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "nigeria",
+       "instance": "lineage",
        "from_run": "run-10dc",
        "from_job": "j32",
        "source": "pick"
@@ -52472,12 +52684,12 @@
      ],
      "consequence": "#seniorgehs 🤣🤣🤣\" and \"they are there, inside bombay.",
      "consequence_job": "j37",
-     "resolved": "inside.receives(what=nigeriablue:Thing) from j36",
+     "resolved": "inside.receives(what=wen:Thing) from j36",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "nigeriablue",
+       "instance": "wen",
        "from_run": "run-10dc",
        "from_job": "j36",
        "source": "pick"
@@ -52663,15 +52875,15 @@
      "tweets": [],
      "consequence": "i'm still a woman, shey you get?\", \"we cant [[hope]] him in with [[mi]]\" and \"#seniorboys - so much happened in this scene\".",
      "consequence_job": "j38",
-     "resolved": "woman.interactwith(what=freak:Thing) from j37",
+     "resolved": "woman.interactwith(what=actionfilmbymi:Thing) from j37",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "freak",
+       "instance": "actionfilmbymi",
        "from_run": "run-10dc",
        "from_job": "j37",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -52916,6 +53128,678 @@
    ],
    "faded": false,
    "last_run": "run-10dc"
+  },
+  "freak.receives": {
+   "object": "freak",
+   "method": "receives",
+   "args": [
+    "nigeria.blue"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j39",
+    "card": "w39",
+    "title": "freak.receives(nigeria.blue)",
+    "emoji": "🫚",
+    "at": "2026-12-03T18:24:27-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "freak.receives(nigeria.blue)",
+     "emoji": "🫚",
+     "arg": "nigeria.blue",
+     "run": "run-10dc",
+     "job": "j39",
+     "tweets": [
+      {
+       "text": "[[hope]] - the next wan",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"the lines [[control]] the world\".",
+     "consequence_job": "j40",
+     "resolved": "freak.receives(what=nigeriablue:Thing) from j39",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeriablue",
+       "from_run": "run-10dc",
+       "from_job": "j39",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "nigeriablue",
+      "first_run": "run-10dc",
+      "first_job": "j36"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.receives",
+     "title": "god.receives(nigeria.broken)",
+     "run": "run-10dc",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(freak.blue)",
+     "run": "run-10dc",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "inside.receives",
+     "title": "inside.receives(nigeria.blue)",
+     "run": "run-10dc",
+     "job": "j36",
+     "at": "2026-12-03T01:55:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(nigeria.culture)",
+     "run": "run-10dc",
+     "job": "j35",
+     "at": "2026-12-03T01:41:09-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "lineage.interactwith": {
+   "object": "lineage",
+   "method": "interactwith",
+   "args": [
+    "freak"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j39",
+    "card": "w39",
+    "title": "lineage.interactwith(freak)",
+    "emoji": "🍇",
+    "at": "2026-12-03T18:24:27-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "lineage.interactwith(freak)",
+     "emoji": "🍇",
+     "arg": "freak",
+     "run": "run-10dc",
+     "job": "j39",
+     "tweets": [],
+     "consequence": "What just happened: The last card asked for the next line, the one that answers \"the lines [[control]] the world\".",
+     "consequence_job": "j40",
+     "resolved": "lineage.interactwith(what=ppp:Thing) from j39",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ppp",
+       "from_run": "run-10dc",
+       "from_job": "j39",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "freak",
+      "first_run": "run-10dc",
+      "first_job": "j14"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "woman.interactwith",
+     "title": "woman.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.interactwith",
+     "title": "nigeria.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j36",
+     "at": "2026-12-03T01:55:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.interactwith",
+     "title": "freak.interactwith(god)",
+     "run": "run-10dc",
+     "job": "j34",
+     "at": "2026-12-03T01:16:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "endsars.interactwith",
+     "title": "endsars.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j33",
+     "at": "2026-12-03T01:16:41-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "money.set": {
+   "object": "money",
+   "method": "set",
+   "args": [
+    "obaja"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j40",
+    "card": "w40",
+    "title": "money.set(obaja)",
+    "emoji": "🍅",
+    "at": "2026-12-03T18:24:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "money.set(obaja)",
+     "emoji": "🍅",
+     "arg": "obaja",
+     "run": "run-10dc",
+     "job": "j40",
+     "tweets": [],
+     "consequence": "The lines that landed: \"[[because]] - nigeria has always been fiction\", \"when he starts calling you your first name more than 'baby' <<<<<<\", \"obaja is the highest man in the land; money is not everything.",
+     "consequence_job": "j41",
+     "resolved": "money.set(what=obaja:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "obaja",
+       "from_run": "run-10dc",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "obaja",
+      "first_run": "run-10dc",
+      "first_job": "j40"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.set",
+     "title": "god.set(ppp)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "world.set",
+     "title": "world.set(control)",
+     "run": "run-10dc",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(scene)",
+     "run": "run-10dc",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(wen)",
+     "run": "run-10dc",
+     "job": "j36",
+     "at": "2026-12-03T01:55:19-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "name.interactwith": {
+   "object": "name",
+   "method": "interactwith",
+   "args": [
+    "freak"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j40",
+    "card": "w40",
+    "title": "name.interactwith(freak)",
+    "emoji": "🍒",
+    "at": "2026-12-03T18:24:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "name.interactwith(freak)",
+     "emoji": "🍒",
+     "arg": "freak",
+     "run": "run-10dc",
+     "job": "j40",
+     "tweets": [
+      {
+       "text": "when he starts calling you your first name more than 'baby' <<<<<<",
+       "year": "2022",
+       "id": "1552673157055651840"
+      }
+     ],
+     "consequence": "The lines that landed: \"[[because]] - nigeria has always been fiction\", \"when he starts calling you your first name more than 'baby' <<<<<<\", \"obaja is the highest man in the land; money is not everything.",
+     "consequence_job": "j41",
+     "resolved": "name.interactwith(what=obaja:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "obaja",
+       "from_run": "run-10dc",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "freak",
+      "first_run": "run-10dc",
+      "first_job": "j14"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "lineage.interactwith",
+     "title": "lineage.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "woman.interactwith",
+     "title": "woman.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.interactwith",
+     "title": "nigeria.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j36",
+     "at": "2026-12-03T01:55:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.interactwith",
+     "title": "freak.interactwith(god)",
+     "run": "run-10dc",
+     "job": "j34",
+     "at": "2026-12-03T01:16:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "thryd.give": {
+   "object": "thryd",
+   "method": "give",
+   "args": [
+    "god"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j40",
+    "card": "w40",
+    "title": "thryd.give(god)",
+    "emoji": "🥝",
+    "at": "2026-12-03T18:24:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.give(god)",
+     "emoji": "🥝",
+     "arg": "god",
+     "run": "run-10dc",
+     "job": "j40",
+     "tweets": [
+      {
+       "text": "#thryd - ok, i see this line eez",
+       "year": "2024"
+      }
+     ],
+     "consequence": "$20m\" ($20m ≈ ₦27,233,562,720) and \"#thryd - ok, i see this line eez\".",
+     "consequence_job": "j41",
+     "resolved": "thryd.give(what=god:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "god",
+       "from_run": "run-10dc",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "god",
+      "first_run": "run-5a58c4",
+      "first_job": "j40"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "nigeria.give",
+     "title": "nigeria.give(touching)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.give",
+     "title": "nigeria.give(lineage)",
+     "run": "run-10dc",
+     "job": "j32",
+     "at": "2026-12-02T23:45:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.give",
+     "title": "nigeria.give(future)",
+     "run": "run-10dc",
+     "job": "j30",
+     "at": "2026-12-02T23:26:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.give",
+     "title": "freak.give(hand)",
+     "run": "run-10dc",
+     "job": "j26",
+     "at": "2026-12-02T02:21:52-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "wser.interactwith": {
+   "object": "wser",
+   "method": "interactwith",
+   "args": [
+    "freak"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j41",
+    "card": "w41",
+    "title": "wser.interactwith(freak)",
+    "emoji": "🥦",
+    "at": "2026-12-04T02:18:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "wser.interactwith(freak)",
+     "emoji": "🥦",
+     "arg": "freak",
+     "run": "run-10dc",
+     "job": "j41",
+     "tweets": [],
+     "consequence": "#seniorboys\", \"the #seniorboys, he said God doesn't exist in nigeria - only devil\", \"Last in, first out?\" and \"They ended the day at the carousel, shey [[wser]] go\".",
+     "consequence_job": "j42",
+     "resolved": "wser.interactwith(what=freak:Thing) from j41",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "freak",
+       "from_run": "run-10dc",
+       "from_job": "j41",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "freak",
+      "first_run": "run-10dc",
+      "first_job": "j14"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "name.interactwith",
+     "title": "name.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lineage.interactwith",
+     "title": "lineage.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "woman.interactwith",
+     "title": "woman.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j37",
+     "at": "2026-12-03T02:12:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.interactwith",
+     "title": "nigeria.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j36",
+     "at": "2026-12-03T01:55:19-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "nigeria.set": {
+   "object": "nigeria",
+   "method": "set",
+   "args": [
+    "owns"
+   ],
+   "runs": [
+    "run-10dc"
+   ],
+   "defined": {
+    "run": "run-10dc",
+    "job": "j42",
+    "card": "w42",
+    "title": "nigeria.set(owns)",
+    "emoji": "🫑",
+    "at": "2026-12-04T03:18:05-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "nigeria.set(owns)",
+     "emoji": "🫑",
+     "arg": "owns",
+     "run": "run-10dc",
+     "job": "j42",
+     "tweets": [
+      {
+       "text": "[[because]] - this is the #thryd that owns [[nigeria]] now",
+       "year": "2025"
+      }
+     ],
+     "consequence": "Then the same “because” that called Nigeria fiction back in j40 returns to say it: “this is the #thryd that owns nigeria now.” Nigeria, already marked broken in this seat's own code, is claimed out loud, with freak standing right beside it.",
+     "consequence_job": "j43",
+     "resolved": "nigeria.set(what=owns:Thing) from j42",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "owns",
+       "from_run": "run-10dc",
+       "from_job": "j42",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "owns",
+      "first_run": "run-10dc",
+      "first_job": "j42"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.set",
+     "title": "god.set(agenda)",
+     "run": "run-10dc",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "money.set",
+     "title": "money.set(obaja)",
+     "run": "run-10dc",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(ppp)",
+     "run": "run-10dc",
+     "job": "j39",
+     "at": "2026-12-03T18:24:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "world.set",
+     "title": "world.set(control)",
+     "run": "run-10dc",
+     "job": "j38",
+     "at": "2026-12-03T13:51:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -57617,8 +58501,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -57972,7 +58856,8 @@
    "freak.give",
    "freak.meets",
    "freak.run",
-   "freak.hope"
+   "freak.hope",
+   "freak.receives"
   ],
   "friend": [
    "friend.husband"
@@ -58480,6 +59365,9 @@
   "like": [
    "like.about"
   ],
+  "lineage": [
+   "lineage.interactwith"
+  ],
   "location": [
    "location.setnumberchairs"
   ],
@@ -58632,7 +59520,8 @@
    "person.rest"
   ],
   "money": [
-   "money.becomes"
+   "money.becomes",
+   "money.set"
   ],
   "monkey_movie_figure": [
    "person.rest"
@@ -58659,7 +59548,8 @@
    "namco.give"
   ],
   "name": [
-   "name.receives"
+   "name.receives",
+   "name.interactwith"
   ],
   "nd": [
    "nd.ireland"
@@ -58703,6 +59593,7 @@
    "nigeria.receives",
    "nigeria.tell",
    "nigeria.arrive",
+   "nigeria.set",
    "nigeria.setpresident"
   ],
   "nigerian": [
@@ -59438,6 +60329,7 @@
    "thryd.arrivesat",
    "thryd.interactwith",
    "thryd.draw",
+   "thryd.give",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -59707,6 +60599,9 @@
   ],
   "would": [
    "would.sadly"
+  ],
+  "wser": [
+   "wser.interactwith"
   ],
   "wye": [
    "wye.lagos"
@@ -65045,7 +65940,8 @@
     "from": "84ef653b238c",
     "title": "1223. can a model hear from god?",
     "funcs": [
-     "thryd.arrivesat"
+     "thryd.arrivesat",
+     "thryd.receives"
     ]
    }
   ],
@@ -66104,6 +67000,14 @@
     "funcs": [
      "share.minerals",
      "calla.return"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "fb58ad8aef97",
+    "title": "425. 7. inside the mind of an idea",
+    "funcs": [
+     "freak.receives"
     ]
    }
   ],
@@ -68728,6 +69632,14 @@
     "funcs": [
      "marisol.align"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "e11e462c320c",
+    "title": "515. picture perfect",
+    "funcs": [
+     "nigeria.set"
+    ]
    }
   ],
   "faya": [
@@ -70724,6 +71636,13 @@
     "from": "ee265b66263b",
     "title": "hope",
     "funcs": [
+     "nigeria.set",
+     "wser.interactwith",
+     "thryd.give",
+     "name.interactwith",
+     "money.set",
+     "lineage.interactwith",
+     "freak.receives",
      "world.set",
      "thryd.draw",
      "woman.interactwith",
@@ -70798,6 +71717,7 @@
      "seniorgehs.interactwith",
      "thryd.receives",
      "seniorboys.set",
+     "wdidn.receives",
      "thryd.set",
      "seniorboys.interactwith",
      "seniorboys.break"
@@ -73491,6 +74411,14 @@
     "funcs": [
      "share.minerals",
      "calla.return"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "fb58ad8aef97",
+    "title": "425. 7. inside the mind of an idea",
+    "funcs": [
+     "freak.receives"
     ]
    }
   ],
@@ -81601,6 +82529,16 @@
     ]
    }
   ],
+  "rise_therealseunkuti_figure": [
+   {
+    "scope": "safe",
+    "from": "4393c459791d",
+    "title": "816. the rise of @therealseunkuti",
+    "funcs": [
+     "nigeria.receives"
+    ]
+   }
+  ],
   "risk_figure": [
    {
     "scope": "safe",
@@ -86940,6 +87878,7 @@
     "seniorboys.break",
     "seniorboys.interactwith",
     "thryd.set",
+    "wdidn.receives",
     "seniorboys.set",
     "thryd.receives",
     "seniorgehs.interactwith",
@@ -87013,8 +87952,19 @@
     "freak.hope",
     "woman.interactwith",
     "thryd.draw",
-    "world.set"
+    "world.set",
+    "freak.receives",
+    "lineage.interactwith",
+    "money.set",
+    "name.interactwith",
+    "thryd.give",
+    "wser.interactwith",
+    "nigeria.set"
    ]
+  },
+  "run-175d": {
+   "safe": "fb58ad8aef97",
+   "funcs": []
   },
   "run-2716": {
    "safe": "8e5bbd0ffb78",
@@ -87810,6 +88760,10 @@
   },
   "run-g2-B": {
    "safe": "8fcf1dde28ef",
+   "funcs": []
+  },
+  "run-g3-B": {
+   "safe": "fb58ad8aef97",
    "funcs": []
   },
   "run-merge-church": {
@@ -88756,6 +89710,13 @@
    ],
    "runs": []
   },
+  "4393c459791d": {
+   "title": "816. the rise of @therealseunkuti",
+   "funcs": [
+    "nigeria.receives"
+   ],
+   "runs": []
+  },
   "43e6e657bcca": {
    "title": "1001. the fall off",
    "funcs": [
@@ -89236,7 +90197,8 @@
     "thryd.return",
     "thryd.receives",
     "thryd.hide",
-    "thryd.arrivesat"
+    "thryd.arrivesat",
+    "thryd.give"
    ],
    "runs": []
   },
@@ -89702,6 +90664,7 @@
   "84ef653b238c": {
    "title": "1223. can a model hear from god?",
    "funcs": [
+    "thryd.receives",
     "thryd.arrivesat"
    ],
    "runs": []
@@ -90620,6 +91583,7 @@
     "seniorboys.interactwith",
     "seniorboys.set",
     "god.interactwith",
+    "god.set",
     "god.receives",
     "freak.tell",
     "god.cry",
@@ -90921,6 +91885,13 @@
     "run-d9d5"
    ]
   },
+  "e11e462c320c": {
+   "title": "515. picture perfect",
+   "funcs": [
+    "nigeria.set"
+   ],
+   "runs": []
+  },
   "e1264231d388": {
    "title": "906. what do i do now?",
    "funcs": [
@@ -91030,6 +92001,13 @@
    ],
    "runs": []
   },
+  "ed5aabbb1a2c": {
+   "title": "feng shui",
+   "funcs": [
+    "nigeria.give"
+   ],
+   "runs": []
+  },
   "edabb8db520c": {
    "title": "818. [[just know]] [[that i am]] [[god]]",
    "funcs": [
@@ -91043,6 +92021,7 @@
     "seniorboys.break",
     "seniorboys.interactwith",
     "thryd.set",
+    "wdidn.receives",
     "seniorboys.set",
     "thryd.receives",
     "seniorgehs.interactwith",
@@ -91116,7 +92095,14 @@
     "freak.hope",
     "woman.interactwith",
     "thryd.draw",
-    "world.set"
+    "world.set",
+    "freak.receives",
+    "lineage.interactwith",
+    "money.set",
+    "name.interactwith",
+    "thryd.give",
+    "wser.interactwith",
+    "nigeria.set"
    ],
    "runs": [
     "run-10dc"
@@ -91213,6 +92199,7 @@
     "baba.hears",
     "child.hide",
     "care.receives",
+    "nigeria.give",
     "nigeria.interactwith",
     "wynwood.arrivesat"
    ],
@@ -91372,6 +92359,16 @@
    ],
    "runs": []
   },
+  "fb58ad8aef97": {
+   "title": "425. 7. inside the mind of an idea",
+   "funcs": [
+    "freak.receives"
+   ],
+   "runs": [
+    "run-g3-B",
+    "run-175d"
+   ]
+  },
   "fbb6af08827a": {
    "title": "1010. i might be rich, but i'm still igbo",
    "funcs": [
@@ -91493,6 +92490,9 @@
   ],
   "1*V424svc__y4gKC9x7yVJuQ.gif": [
    "c0f7f80fa091"
+  ],
+  "1*NUwg7fnpFsYnmLMJIGugkw.gif": [
+   "fb58ad8aef97"
   ],
   "1*bVjUefz6XxPnOn6EdQC1BQ.gif": [
    "9780ba78cde1"
@@ -91970,7 +92970,8 @@
   "1*cX-oMO9dfgwV-XbhHpgFUA.gif": [
    "65400f845eaf",
    "d3ca5101ef55",
-   "86b134cf492d"
+   "86b134cf492d",
+   "e11e462c320c"
   ],
   "1*guof_R97CRfy3EqokG8qaQ.gif": [
    "159c7b987c70"
@@ -92023,6 +93024,9 @@
   "1*BZpgiAgl2Isc_HVn8hvSaQ.gif": [
    "f213f25df069"
   ],
+  "1*yMnYog7N-yIfhlY7_hiFLA.png": [
+   "ed5aabbb1a2c"
+  ],
   "1*YZUNo5EzykCIS5g6pXH5mg.gif": [
    "9876ef803050"
   ],
@@ -92037,6 +93041,9 @@
   ],
   "1*ztiRH-kK8W6tboXeD7JINg.gif": [
    "4c8598384b72"
+  ],
+  "1*THIqgw9XkRunOb1OV6HKeg.gif": [
+   "4393c459791d"
   ],
   "1*miUFRJcn29-lfqOd2zmVjg.gif": [
    "a81bb2664da8"
@@ -93325,6 +94332,12 @@
     "18e7e8824901"
    ]
   },
+  "1*NUwg7fnpFsYnmLMJIGugkw.gif": {
+   "runs": [],
+   "safes": [
+    "fb58ad8aef97"
+   ]
+  },
   "1*KOfHcbZItSwnzB-Xt4fH3A.gif": {
    "runs": [],
    "safes": [
@@ -93746,6 +94759,12 @@
     "5ed6dbcf2273"
    ]
   },
+  "1*THIqgw9XkRunOb1OV6HKeg.gif": {
+   "runs": [],
+   "safes": [
+    "4393c459791d"
+   ]
+  },
   "1*ktc-31XEmwfq86At7oaJjA.gif": {
    "runs": [],
    "safes": [
@@ -93943,7 +94962,8 @@
    "safes": [
     "65400f845eaf",
     "d3ca5101ef55",
-    "86b134cf492d"
+    "86b134cf492d",
+    "e11e462c320c"
    ]
   },
   "1*ngEMMgnQfnlkXU_ETtFTbw.gif": {
@@ -94427,7 +95447,8 @@
    "freak.give",
    "freak.meets",
    "freak.run",
-   "freak.hope"
+   "freak.hope",
+   "freak.receives"
   ],
   "friend": [
    "friend.husband"
@@ -94742,6 +95763,9 @@
   "like": [
    "like.about"
   ],
+  "lineage": [
+   "lineage.interactwith"
+  ],
   "location": [
    "location.setnumberchairs"
   ],
@@ -94832,7 +95856,8 @@
    "model.con"
   ],
   "money": [
-   "money.becomes"
+   "money.becomes",
+   "money.set"
   ],
   "most": [
    "most.prolific"
@@ -94850,7 +95875,8 @@
    "namco.give"
   ],
   "name": [
-   "name.receives"
+   "name.receives",
+   "name.interactwith"
   ],
   "nd": [
    "nd.ireland"
@@ -94882,6 +95908,7 @@
    "nigeria.receives",
    "nigeria.tell",
    "nigeria.arrive",
+   "nigeria.set",
    "nigeria.setpresident"
   ],
   "nigerian": [
@@ -95304,6 +96331,7 @@
    "thryd.arrivesat",
    "thryd.interactwith",
    "thryd.draw",
+   "thryd.give",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -95477,6 +96505,9 @@
   ],
   "would": [
    "would.sadly"
+  ],
+  "wser": [
+   "wser.interactwith"
   ],
   "wye": [
    "wye.lagos"
@@ -96017,6 +97048,8 @@
   "tmiwil": [],
   "cooler_subject_third": [],
   "woman": [],
+  "lineage": [],
+  "wser": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -96515,9 +97548,12 @@
    "lait",
    "lie",
    "life",
+   "lineage",
    "mama",
+   "money",
    "msbr",
    "mummy",
+   "name",
    "nigeria",
    "oyinboman",
    "production",
@@ -96531,8 +97567,10 @@
    "tnbt",
    "tsc",
    "uncle",
+   "wdidn",
    "woman",
    "world",
+   "wser",
    "wynwood"
   ]
  },
@@ -96554,5 +97592,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-03T15:32:17-05:00"
+ "updated": "2026-12-04T10:27:04-05:00"
 }
