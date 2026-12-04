@@ -1,5 +1,5 @@
 {
- "v": 677,
- "at": "2026-12-04T00:58:33-05:00",
- "note": "v677 (follows v676; Jesuye 4 Dec 2026 \"I hear individual voices - i want only group or crowd noises\"): people talking now plays group / crowd noise ONLY. data/people_talking.json: 598 clips -> 186 audio-checked crowd, walla, market, cafe, food-court and mall recordings (Freesound CC0, Internet Archive field recordings, Wikimedia Commons; no radio). data/people_talking_yt.json: 40 -> 69 crowd / ambience streams, oEmbed-verified. extras.js drops any single-voice title (interview, speech, talk, conversation, podcast, sermon, lecture, narration, vlog, story, radio) at load time and no longer live-searches the Internet Archive for talking. Rain untouched. extras.js?v=69."
+ "v": 678,
+ "at": "2026-12-04T03:34:36-05:00",
+ "note": "v678 (follows v677; Jesuye 4 Dec 2026 \"fix the tap to reload bug\"): the \"tap to reload\" prompt kept coming back because index.html still had VER=665 while data/version.json was 677, and a tap did location.replace to the same ?v= which Android often served from cache. VER now always matches version.json \"v\". A tap cache-busts with a fresh ?r= (then strips it) and only the live Pages version.json can raise the prompt, so it cannot bounce back until a genuinely newer v exists. Data-only updates (open_card, news ticker) still do not bump \"v\" and refresh in place. extras.js cache unchanged."
 }

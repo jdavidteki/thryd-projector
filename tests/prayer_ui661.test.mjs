@@ -22,5 +22,6 @@ test('v661: send-all and pager share one row on short screens; page is kept acro
 });
 test('v661: loader and version', () => {
   assert.match(html, /job_card\.js\?v=32/);
-  assert.match(html, /var VER=665/);
+  const ver = JSON.parse(fs.readFileSync(new URL('../data/version.json', import.meta.url), 'utf8'));
+  assert.match(html, new RegExp('var VER=' + ver.v));
 });

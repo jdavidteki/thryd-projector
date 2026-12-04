@@ -540,7 +540,7 @@ test('v658 typelines use self-hosted JetBrains Mono at 15px; 40px dock height is
   assert.doesNotMatch(js, /#aicard \.aicfree\{[^}]*ThrydRead/);
   // story / card body stays on ThrydRead
   assert.match(js, /#aicard \.aicprompt\{[^}]*ThrydRead/);
-  assert.match(html, /var VER=665,/);
+  assert.match(html, new RegExp('var VER=' + JSON.parse(ver).v + ','));
   const v2 = JSON.parse(ver);
   assert.ok(v2.v >= 658);
 });
@@ -548,7 +548,7 @@ test('v658 typelines use self-hosted JetBrains Mono at 15px; 40px dock height is
 test('v659 tweet option descriptions never render x.com or twitter.com URLs; 🎥 is not a list option', ()=>{
   assert.match(js, /function stripTweetUrls\(s\)\{/);
   assert.match(html, /job_card\.js\?v=32/);
-  assert.match(html, /var VER=665,/);
+  assert.match(html, new RegExp('var VER=' + JSON.parse(ver).v + ','));
   const v = JSON.parse(ver);
   assert.ok(v.v >= 659);
   const src = js.slice(js.indexOf('function stripTweetUrls(s){'), js.indexOf('function render(){'));
@@ -604,11 +604,11 @@ test('v660 next card comes from origin raw without waiting for Pages; fast poll 
   assert.match(js, /if\(!waitingOnNext\(\)\) stopFastPoll\(\)/);
   assert.match(js, /ok\.sort\(\(a, b\) => atMs\(b\.at\) - atMs\(a\.at\)\)/);
   assert.match(js, /POLL_MS = 30000/);
-  assert.match(html, /var VER=665,/);
+  assert.match(html, new RegExp('var VER=' + JSON.parse(ver).v + ','));
   assert.match(html, /job_card\.js\?v=32/);
   assert.match(html, /raw\.githubusercontent\.com/);
   const v = JSON.parse(rd('data/version.json'));
-  assert.equal(v.v, 665);
+  assert.ok(v.v >= 665);
 });
 
 test('v663+ 6-deep banked queue and fast poll while unconfirmed picks wait', ()=>{
