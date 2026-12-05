@@ -2741,16 +2741,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_1536d71385",
-"kind": "consequence",
-"text": "ripple: cell_phone.receives(bed.state); cell_phone.set('state', 'lines don draw');",
-"code": "cell_phone.receives(bed.state); cell_phone.set('state', 'lines don draw');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_1ddb954586",
 "kind": "consequence",
 "text": "ripple: cell_phone.receives(bed.nigeria); cell_phone.set('missed_calls', 'nigeria happened');",
@@ -2779,6 +2769,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": null
+},
+{
+"id": "wf_fd66356d22",
+"kind": "consequence",
+"text": "The cell phone now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(cell_phone){ cell_phone.receives(cooler.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j1",
+"other": "cooler"
 },
 {
 "id": "wt_775c701ecb",
@@ -20482,17 +20482,6 @@
 },
 "consequences": [
 {
-"id": "wt_e24fd3ca59",
-"ts": "2026-12-05T02:35:16-0500",
-"a": null,
-"b": "awa",
-"code": "awa.receives(office.theres); awa.set('theres', 'a way we do awa own');",
-"text": "ripple: awa.receives(office.theres); awa.set('theres', 'a way we do awa own');",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j17"
-},
-{
 "id": "wt_0e81748d9a",
 "ts": "2026-12-05T02:35:16-0500",
 "a": null,
@@ -20920,6 +20909,17 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j6"
+},
+{
+"id": "wf_fd66356d22",
+"ts": "2026-12-05T18:05:15-0500",
+"a": "cooler",
+"b": "cell_phone",
+"code": "cooler.interactwith(cell_phone){ cell_phone.receives(cooler.something); }",
+"text": "The cell phone now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j1"
 }
 ],
 "memories": [
@@ -21023,5 +21023,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T18:04:22-0500"
+"updated": "2026-12-05T18:05:15-0500"
 }
