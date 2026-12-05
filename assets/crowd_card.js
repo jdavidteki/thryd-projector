@@ -1,14 +1,15 @@
-/* v689: crowd card (Jesuye 5 Dec 2026, staffroom: "I dont want the credits or any text under the video. just people moving").
+/* v691: crowd card (Jesuye 5 Dec 2026, staffroom: "add plenty more videos and randomize shuffling").
    A small floating card in the same frame as #videocard / #storycard (132 px, 100 px on phones, same float, drag and per-device position).
    Only the muted video shows: no caption, no credits link, no author or licence line, no other visible text.
-   It plays short real clips of people moving around in public (streets, markets, stations, plazas, beaches, carnival and club crowds), always muted:
+   It plays short real clips of people moving around in public (streets, markets, stations, plazas, beaches, malls, carnival and club crowds), always muted:
    `muted autoplay loop playsinline`, no controls, no volume control, the clips carry no audio track, and a volumechange guard re-mutes if anything ever touches it.
    Source: Wikimedia Commons video (public, keyless, freely licensed: CC0, public domain, CC BY, CC BY-SA). The Commons API runs on the box (tools/crowd_fetch.py), picks and cuts
    ~12 s excerpts, re-encodes them small (320x200 H.264, no audio) and writes crowd/crowd.json + crowd/media/*. The page only reads those static files, so there is no key or secret in this code.
    Attribution stays on crowd/index.html (author and licence per clip); the card does not link to it.
-   Place: the clip is chosen from the scene's place (data/live_time.json -> Lagos, club, beach, market, station, street). Tags: lagos, africa, club, beach, market, street, station.
-   Override for testing: ?crowd=beach or thrydCrowdCard.setPlace('Quilox'). ?crowd=0 turns the card off.
-   Plays on a loop (2 loops, then the next clip; an error, a stall or 'ended' also moves on). Shuffled with a recent-memory so a clip does not come straight back.
+   Shuffle: a fresh Fisher-Yates order of the whole pool on every page load. No repeats until every clip has played; then reshuffle, and the last clip is not allowed to play first.
+   Place (data/live_time.json, or ?crowd=beach / thrydCrowdCard.setPlace) is only a light nudge: about one clip in five, the next remaining clip that matches the place is pulled forward. ?crowd=0 turns the card off.
+   Tags: lagos, africa, club, beach, market, street, station, plaza, mall.
+   Plays on a loop (2 loops, then the next clip; an error, a stall or 'ended' also moves on).
    Pauses while the tab is hidden or the card is off-screen. prefers-reduced-motion: a still frame only, no playback. Position kept in localStorage (thryd_crowdcard_pos). */
 (function(){
   if(window.__thrydCrowdCard) return; window.__thrydCrowdCard=1;
@@ -44,6 +45,8 @@
     ['club',/quilox|club|lounge|disco|afterparty|after-party|nightlife|night\s?club|party|rave|dance|concert|festival|carnival|wedding|reception|owambe|bar\b|pub\b/i],
     ['beach',/beach|ibiza|elegushi|tarkwa|lagoon|waterfront|shore|coast|resort|seaside|lekki\s?beach|bar\s?beach|boardwalk|marina|island hotel|pool/i],
     ['market',/market|mile\s?12|oyingbo|balogun|alaba|computer village|shop|mall|bazaar|stall|trader|vendor|store|supermarket/i],
+    ['mall',/shopping mall|shopping centre|shopping center|the mall\b/i],
+    ['plaza',/\bplaza\b|town square|city square|public square/i],
     ['station',/station|terminal|airport|bus\s?stop|danfo|bus\b|brt|train|rail|metro|interchange|garage/i],
     ['lagos',/lagos|victoria island|ikoyi|ikeja|lekki|yaba|surulere|ikorodu|ajah|apapa|mushin|oshodi|maryland|ojota|festac|badagry|eko|nigeria|abuja|ibadan|port harcourt|kano|enugu|benin city|warri|kaduna|ogun|ondo|abeokuta/i]
   ];
@@ -54,29 +57,42 @@
     if(out.indexOf('lagos')>=0 && out.indexOf('africa')<0) out.push('africa');
     return out;
   }
-  var FALLBACK=['street','market','station'];
-
   /* ---- pool, shuffle ---- */
-  var pool=[], recent=[], cur=null, place='', manual=null, loops=0, lastT=0, stallN=0, stallLast=-1, errs=0;
+  var pool=[], deck=[], deckI=0, cur=null, place='', manual=null, loops=0, lastT=0, stallN=0, stallLast=-1, errs=0;
+  var NUDGE=0.2;
   try{ var q=/(?:^|[?&])crowd=([^&]+)/.exec(location.search); if(q&&q[1]!=='1') manual=decodeURIComponent(q[1]); }catch(e){}
   function rnd(n){ return Math.floor(Math.random()*n); }
+  function fy(arr){
+    var a=arr.slice(), i, j, t;
+    for(i=a.length-1;i>0;i--){ j=rnd(i+1); t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function reshuffle(avoidId){
+    deck=fy(pool); deckI=0;
+    if(avoidId && deck.length>1 && deck[0].id===avoidId){
+      var j=1+rnd(deck.length-1), t=deck[0]; deck[0]=deck[j]; deck[j]=t;
+    }
+  }
+  function wantTags(){ return tagsFor(manual!=null?manual:place); }
+  function matchesPlace(c){
+    var want=wantTags();
+    if(!want.length) return false;
+    return !!(c.tags && want.some(function(t){ return c.tags.indexOf(t)>=0; }));
+  }
   function pickNext(){
     if(!pool.length) return null;
-    var want=tagsFor(manual!=null?manual:place), cand=[];
-    /* a tier never excludes more recent clips than it can spare, so a small pool (beach, Lagos) still shuffles instead of running dry */
-    function tier(tags){
-      var all=pool.filter(function(c){ return c.tags&&tags.some(function(t){return c.tags.indexOf(t)>=0;}); });
-      var skip=recent.slice(-Math.max(0,Math.min(10,all.length-1)));
-      return all.filter(function(c){ return skip.indexOf(c.id)<0; });
+    if(!deck.length || deckI>=deck.length) reshuffle(cur && cur.id);
+    /* light nudge: sometimes pull the next remaining place-matching clip forward, without repeating */
+    if(Math.random()<NUDGE){
+      for(var i=deckI;i<deck.length;i++){
+        if(matchesPlace(deck[i])){
+          if(i!==deckI){ var t=deck[deckI]; deck[deckI]=deck[i]; deck[i]=t; }
+          break;
+        }
+      }
     }
-    var primary=want.length?tier(want.slice(0,2)):[];
-    var generic=tier(FALLBACK);
-    if(primary.length && (generic.length===0 || Math.random()<0.8)) cand=primary;
-    else cand=generic.length?generic:primary;
-    if(!cand.length) cand=pool.slice();
-    return cand[rnd(cand.length)];
+    return deck[deckI++];
   }
-  function remember(c){ recent.push(c.id); while(recent.length>10) recent.shift(); }
 
   /* ---- play control ---- */
   function onScreen(){
@@ -103,7 +119,7 @@
   function next(){
     var c=pickNext(); if(!c) return;
     if(cur && c.id===cur.id && pool.length>1){ c=pickNext()||c; }
-    remember(c); show(c);
+    show(c);
   }
   vid.addEventListener('ended',function(){ next(); });
   vid.addEventListener('error',function(){ errs++; if(errs>pool.length+2) return; next(); });
@@ -201,5 +217,7 @@
     setPlace:function(p){manual=(p==null||p==='')?null:String(p);next();},
     next:next, syncPlay:syncPlay,
     pool:function(){return pool.slice();},
+    order:function(){return deck.map(function(c){return c.id;});},
+    index:function(){return deckI;},
     video:function(){return {src:vid.currentSrc||vid.src,poster:vid.poster,muted:vid.muted,volume:vid.volume,loop:vid.loop,autoplay:vid.autoplay,controls:vid.controls,paused:vid.paused,time:vid.currentTime,ready:vid.readyState,clip:cur&&cur.id,tags:cur&&cur.tags,reduced:reduce,onScreen:onScreen()};}};
 })();

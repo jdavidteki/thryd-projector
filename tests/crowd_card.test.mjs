@@ -1,4 +1,4 @@
-// v689 crowd card: no visible text, muted public-crowd loop, Commons clips only, place-aware, no secrets muted public-crowd loop, Commons clips only, place-aware, no secrets
+// v691 crowd card: no visible text, muted public-crowd loop, Commons clips only, Fisher-Yates shuffle, light place nudge, no secrets
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -101,8 +101,8 @@ test('source: always muted, no controls, no unmute, no volume control, no secret
   assert.doesNotMatch(code, /volume\s*=\s*(?!0\b)[0-9.]+/);
   assert.doesNotMatch(code, /youtube|youtu\.be|googleapis|api[_-]?key|apikey|secret|token|pexels|pixabay/i);
   assert.match(src, /addEventListener\('volumechange'/);
-  assert.match(html, /'crowd_card\.js\?v=2'/);
-  assert.match(html, /var VER=690,/);
+  assert.match(html, /'crowd_card\.js\?v=3'/);
+  assert.match(html, /var VER=691,/);
 });
 
 test('card boots with a muted looping clip and no visible text or credits link', async () => {
@@ -145,20 +145,36 @@ test('place tags: Lagos, club, beach, market, station, generic', async () => {
   assert.equal(t('at home').length, 0);
 });
 
-test('selection follows the place: Lagos draws Lagos/Africa clips mostly, beach draws beach, no place stays on street/market/station', async () => {
-  const {card} = await load();
-  const has = (c, ...tags) => tags.some(g => c.tags.includes(g));
-  const run = (place, n = 300) => { card.setPlace(place); const out = []; for(let i = 0; i < n; i++){ card.setPlace(place); out.push(card.pool().find(c => c.file === card.video().src)); } return out; };
-  const lagos = run('Victoria Island'); assert.ok(lagos.filter(c => has(c, 'lagos', 'africa')).length / lagos.length > 0.6, 'lagos share');
-  const beach = run('Elegushi beach'); assert.ok(beach.filter(c => has(c, 'beach')).length / beach.length > 0.6, 'beach share');
-  const club = run('Quilox'); assert.ok(club.filter(c => has(c, 'club')).length / club.length > 0.6, 'club share');
-  const none = run('at home'); assert.ok(none.every(c => has(c, 'street', 'market', 'station')), 'generic only street/market/station');
+test('Fisher-Yates: a fresh order on each load, no repeats until the pool is exhausted, then reshuffle without repeating the last clip', async () => {
+  const a = await load();
+  const b = await load();
+  const orderA = a.card.order();
+  const orderB = b.card.order();
+  assert.equal(orderA.length, a.card.pool().length);
+  assert.equal(new Set(orderA).size, orderA.length, 'first cycle is a permutation');
+  assert.notDeepEqual(orderA, orderB, 'two loads shuffle differently');
+  const seen = new Set();
+  seen.add(a.card.video().clip);
+  const n = a.card.pool().length;
+  for(let i = 1; i < n; i++){
+    a.card.next();
+    const id = a.card.video().clip;
+    assert.ok(!seen.has(id), 'repeat before the pool was exhausted: ' + id);
+    seen.add(id);
+  }
+  assert.equal(seen.size, n);
+  const last = a.card.video().clip;
+  a.card.next();
+  const firstOfNext = a.card.video().clip;
+  assert.notEqual(firstOfNext, last, 'reshuffle must not start with the last clip');
+  assert.ok(a.card.pool().some(c => c.id === firstOfNext));
 });
 
-test('shuffle does not repeat a clip straight away', async () => {
+test('shuffle does not repeat a clip straight away, even across a reshuffle', async () => {
   const {card} = await load();
   let prev = card.video().src, repeats = 0;
-  for(let i = 0; i < 200; i++){ card.next(); const s = card.video().src; if(s === prev) repeats++; prev = s; }
+  const n = card.pool().length * 2 + 5;
+  for(let i = 0; i < n; i++){ card.next(); const s = card.video().src; if(s === prev) repeats++; prev = s; }
   assert.equal(repeats, 0);
 });
 
@@ -181,10 +197,14 @@ test('reduced motion: a still poster only, no playback', async () => {
   assert.equal(v.autoplay, false); assert.equal(v.paused, true);
 });
 
-test('?crowd=0 turns the card off and ?crowd=beach forces the beach pool', async () => {
+test('?crowd=0 turns the card off; ?crowd=beach and setPlace still set the place used for the light nudge', async () => {
   const off = await load({search: '?crowd=0'});
   assert.equal(off.card, undefined);
   const b = await load({search: '?crowd=beach'});
-  const picks = []; for(let i = 0; i < 60; i++){ b.card.next(); picks.push(b.card.pool().find(c => c.file === b.card.video().src)); }
-  assert.ok(picks.filter(c => c.tags.includes('beach')).length / picks.length > 0.6);
+  assert.ok(b.card.tagsFor('beach').includes('beach'));
+  assert.ok(b.card.order().length > 0);
+  const first = b.card.video().clip;
+  b.card.setPlace('Elegushi beach');
+  assert.notEqual(b.card.video().clip, first);
+  assert.ok(b.card.tagsFor('Elegushi beach').includes('beach'));
 });
