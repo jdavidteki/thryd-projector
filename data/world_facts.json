@@ -2153,16 +2153,6 @@
 ],
 "laptop": [
 {
-"id": "wf_a5161ada1d",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "mrs_morenike_daramola.interactwith(laptop){ laptop.receives(mrs_morenike_daramola.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6",
-"other": "mrs_morenike_daramola"
-},
-{
 "id": "wf_24cb9730c9",
 "kind": "consequence",
 "text": "The laptop leaves with a Danfo speaker note with Bisola's name and 'egbe note' on it.",
@@ -2171,6 +2161,16 @@
 "run": "run-ff3591",
 "card": "w",
 "other": "might_rich_but"
+},
+{
+"id": "wt_cd2815060d",
+"kind": "consequence",
+"text": "The call from brother shows as answered on the laptop screen.",
+"code": "brother.interactwith(laptop){ laptop.receives(brother.call); laptop.set('call','the call from brother shows answered on the screen'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12",
+"other": "brother"
 },
 {
 "id": "wt_00586a397c",
@@ -8913,6 +8913,16 @@
 "run": "run-10dc",
 "card": "w44",
 "other": null
+},
+{
+"id": "wt_a3348519a7",
+"kind": "consequence",
+"text": "At the ikorodu compound the bill is settled at the gate by the one who still gets money.",
+"code": "seniorboys.interactwith(ikorodu_compound){ ikorodu_compound.receives(seniorboys.bill); … }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12",
+"other": "seniorboys"
 }
 ],
 "seniorgehs": [
@@ -16737,26 +16747,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_d781d80a76",
-"kind": "consequence",
-"text": "Kazeem says money is the last thing on his mind, so the senior boys let him pick up the bill, and the scene they remember is Kazeem paying for the round.",
-"code": "kazeem.interactwith(seniorboys){ kazeem.set('money','the last thing on his mind'); … }",
-"author": "cos",
-"run": "run-10dc",
-"card": "j37",
-"other": "kazeem"
-},
-{
-"id": "wt_948a7eb7ef",
-"kind": "state",
-"text": "Seniorboys receives freak.blue.",
-"code": "seniorboys.receives(freak.blue);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j41",
-"other": null
-},
-{
 "id": "wt_75366b9e61",
 "kind": "state",
 "text": "Seniorboys break supasta: a supasta seniorboys - for longer",
@@ -16785,6 +16775,26 @@
 "run": "run-ff3591",
 "card": "j9",
 "other": null
+},
+{
+"id": "wt_6f208f79b2",
+"kind": "consequence",
+"text": "The senior boys hear that god still gets money, so they let him settle the bill.",
+"code": "god.interactwith(seniorboys){ seniorboys.receives(god.money); seniorboys.set('bill','god still gets money, so the senior boys let him settle the bill'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12",
+"other": "god"
+},
+{
+"id": "wt_74ee5fe938",
+"kind": "consequence",
+"text": "The senior boys now treat the generous one as the one they call first.",
+"code": "tnbt.interactwith(seniorboys){ seniorboys.receives(tnbt.regarded); seniorboys.set('become','a generous man, the one they call first'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12",
+"other": "tnbt"
 }
 ],
 "notnotnotnotyn_mar_figure": [
@@ -19145,6 +19155,16 @@
 "run": "run-3a15d2",
 "card": "w10",
 "other": null
+},
+{
+"id": "wt_44b730abe3",
+"kind": "consequence",
+"text": "Whoever settled the bill at the compound is regarded as generous.",
+"code": "ikorodu_compound.interactwith(tnbt){ tnbt.receives(ikorodu_compound.bill); tnbt.set('regarded','the one who settles the bill is regarded as generous'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12",
+"other": "ikorodu_compound"
 }
 ],
 "dyewas": [
@@ -20231,76 +20251,20 @@
 "run": "run-ff3591",
 "card": "j11",
 "other": null
+},
+{
+"id": "wt_dcbbf923d6",
+"kind": "consequence",
+"text": "Brother rings the one the senior boys call first, and he picks up.",
+"code": "seniorboys.interactwith(brother){ brother.receives(seniorboys.become); brother.set('call','rings the one they call first, who picks up'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12",
+"other": "seniorboys"
 }
 ]
 },
 "consequences": [
-{
-"id": "wf_3bbf919352",
-"ts": "2026-12-04T19:39:00-0500",
-"a": "sheep",
-"b": "dapo",
-"code": "sheep.interactwith(dapo){ dapo.receives(sheep.number); dapo.remembers(kunle, 'scorched container number'); }",
-"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w7"
-},
-{
-"id": "wf_fe89fb7c7b",
-"ts": "2026-12-04T19:45:23-0500",
-"a": "sports_ball",
-"b": "dapo",
-"code": "sports_ball.interactwith(dapo){ dapo.receives(sports_ball.envelope); dapo.remembers(bisola, 'brown envelope'); }",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j6"
-},
-{
-"id": "wf_422a619e98",
-"ts": "2026-12-04T19:50:42-0500",
-"a": "cooler",
-"b": "agbada",
-"code": "cooler.interactwith(agbada){ agbada.receives(cooler.something); }",
-"text": "The agbada now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j1"
-},
-{
-"id": "wf_f1ef8f72c2",
-"ts": "2026-12-04T19:56:50-0500",
-"a": "notnotnotnotyn_mar",
-"b": "ikeja",
-"code": "notnotnotnotyn_mar.interactwith(ikeja){ ikeja.receives(notnotnotnotyn_mar.envelope); ikeja.remembers(bisola, 'brown envelope'); }",
-"text": "The ikeja leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wf_d0a4af150f",
-"ts": "2026-12-04T20:03:00-0500",
-"a": "lagos",
-"b": "ikeja",
-"code": "lagos.interactwith(ikeja){ ikeja.receives(lagos.something); }",
-"text": "The ikeja now remembers the lagos: Someone at the projector saw the lagos pass over the people scene figure.",
-"author": "cos",
-"run": "run-10dc",
-"card": "w44"
-},
-{
-"id": "wf_ccc9f918ac",
-"ts": "2026-12-04T20:03:56-0500",
-"a": "wynwood",
-"b": "oke_ayo_bus",
-"code": "wynwood.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(wynwood.something); }",
-"text": "The oke ayo bus now remembers the wynwood: Wynwood love love: i love him.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j25"
-},
 {
 "id": "wf_cf9838f1b3",
 "ts": "2026-12-04T20:08:20-0500",
@@ -20674,6 +20638,72 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "w"
+},
+{
+"id": "wt_6f208f79b2",
+"ts": "2026-12-05T10:24:36-0500",
+"a": "god",
+"b": "seniorboys",
+"code": "god.interactwith(seniorboys){ seniorboys.receives(god.money); seniorboys.set('bill','god still gets money, so the senior boys let him settle the bill'); }",
+"text": "The senior boys hear that god still gets money, so they let him settle the bill.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12"
+},
+{
+"id": "wt_a3348519a7",
+"ts": "2026-12-05T10:24:36-0500",
+"a": "seniorboys",
+"b": "ikorodu_compound",
+"code": "seniorboys.interactwith(ikorodu_compound){ ikorodu_compound.receives(seniorboys.bill); … }",
+"text": "At the ikorodu compound the bill is settled at the gate by the one who still gets money.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12"
+},
+{
+"id": "wt_44b730abe3",
+"ts": "2026-12-05T10:24:36-0500",
+"a": "ikorodu_compound",
+"b": "tnbt",
+"code": "ikorodu_compound.interactwith(tnbt){ tnbt.receives(ikorodu_compound.bill); tnbt.set('regarded','the one who settles the bill is regarded as generous'); }",
+"text": "Whoever settled the bill at the compound is regarded as generous.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12"
+},
+{
+"id": "wt_74ee5fe938",
+"ts": "2026-12-05T10:24:36-0500",
+"a": "tnbt",
+"b": "seniorboys",
+"code": "tnbt.interactwith(seniorboys){ seniorboys.receives(tnbt.regarded); seniorboys.set('become','a generous man, the one they call first'); }",
+"text": "The senior boys now treat the generous one as the one they call first.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12"
+},
+{
+"id": "wt_dcbbf923d6",
+"ts": "2026-12-05T10:24:36-0500",
+"a": "seniorboys",
+"b": "brother",
+"code": "seniorboys.interactwith(brother){ brother.receives(seniorboys.become); brother.set('call','rings the one they call first, who picks up'); }",
+"text": "Brother rings the one the senior boys call first, and he picks up.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12"
+},
+{
+"id": "wt_cd2815060d",
+"ts": "2026-12-05T10:24:36-0500",
+"a": "brother",
+"b": "laptop",
+"code": "brother.interactwith(laptop){ laptop.receives(brother.call); laptop.set('call','the call from brother shows answered on the screen'); }",
+"text": "The call from brother shows as answered on the laptop screen.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w12"
 }
 ],
 "memories": [
@@ -20777,5 +20807,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T10:20:27-0500"
+"updated": "2026-12-05T10:25:10-0500"
 }
