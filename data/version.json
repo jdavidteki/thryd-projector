@@ -1,5 +1,5 @@
 {
- "v": 682,
- "at": "2026-12-05T01:01:37-05:00",
- "note": "v682 (follows v681; Jesuye 5 Dec 2026 12:51 AM EST \"why is the description not complete\"): on a short landscape screen the card body now shrinks and scrolls so the full milk-mode description, ⚡ code line and collab hunch stay reachable (the hunch was clipped at the typeline, and .cc-code no longer ellipsizes). A banked-card preview keeps the live card's What just happened / Now story instead of replacing it with a one-line stub. Sent-pick chips (\"box hasn't confirmed\" / \"waiting\") clear as soon as open_card.json resolved[] lists that event_id, or last_seat / the open job has moved past it (older picks clear even when last_seat only names the latest job, and a preview payload no longer hides resolved[]). job_card.js?v=34."
+ "v": 683,
+ "at": "2026-12-05T01:27:45-05:00",
+ "note": "v683 (follows v682; Jesuye 5 Dec 2026 1:18 AM EST \"people talking stops on next when i'm not on the page\"): while the projector tab is hidden, people talking (and rain) hand off on the SAME already-playing <audio> element \u2014 the next direct-audio clip is pre-picked as the current one starts, and a last timeupdate / ended / hold swaps src and calls play() synchronously. No new element, no YouTube or other embed (those cannot play hidden; the next source comes from the direct-audio pool), no awaited fetch, no seek to an in-point. Media Session stays playing through the handoff (play / pause / nexttrack). Visible tabs still crossfade. Rain while hidden still uses bundled same-origin clips. extras.js?v=73."
 }

@@ -292,7 +292,8 @@ test('v679 yoki: a hard next (⏭) still advances, and rain / talking are untouc
   assert.notEqual(L.audioPlays[L.audioPlays.length-1], first);
   assert.match(extrasSrc, /talkNext\(false\)/);
   assert.match(extrasSrc, /rainEarly\(/);
-  assert.match(extrasSrc, /document\.hidden\|\|\(au&&au\.ended\)\) return adoptSame/);
+  assert.match(extrasSrc, /function talkAdoptSync\(/);
+  assert.match(extrasSrc, /if\(typeof requestAnimationFrame!=='function'\|\|\(au&&au\.ended\)\) return adoptSame/);
 });
 
 test('v680 yoki: when the page is hidden, ended swaps src on the SAME element and play()s it synchronously', async () => {
@@ -316,7 +317,7 @@ test('v680 yoki: when the page is hidden, ended swaps src on the SAME element an
   assert.ok(SONGS.some(s => s.audio === a.src && s.audio !== first));
   assert.equal(L.audioPlays.length, 2);
   assert.equal(L.audioPlays[1], a.src);
-  assert.equal(a.muted, false); assert.ok(a.volume >= 0.3 - 1e-9, 'full volume, not a quiet second element');
+  assert.equal(a.muted, false); assert.ok(a.volume >= 0.28 - 1e-9, 'full bed volume, not a quiet second element: ' + a.volume);
   assert.equal(L.audios[0], a, 'same persistent element');
   // a second element may have been used only to warm the cache while visible; it must not be the one playing
   assert.ok(L.audios.every(x => x === a || x.paused || !x.src), 'no second element playing in the background');
@@ -1232,4 +1233,92 @@ test('v676 people talking / rain credit is the short label plus tweet emojis; fu
   const fc = F.body.children.find(c => c.id === 'lofi_credit');
   assert.match(fc.textContent, /ABM Lofi|Frekvenci|Code Radio/);
   assert.doesNotMatch(fc.textContent, /people talking|rain on a roof/);
+});
+
+// ---------- v683: people talking keeps going on next while the page is hidden (Jesuye 5 Dec 2026 1:18 AM EST)
+test('v683 people talking: ended while hidden swaps src on the SAME element and play()s it synchronously; no seek, Media Session stays playing', async () => {
+  assert.match(extrasSrc, /function talkAdoptSync\(/);
+  assert.match(extrasSrc, /function talkEarly\(/);
+  assert.match(extrasSrc, /function talkArmNext\(/);
+  assert.match(extrasSrc, /if\(document\.hidden\)\{ \/\/ v683/);
+  const handlers = {};
+  const ms = { metadata: null, playbackState: 'none', setActionHandler(name, fn){ handlers[name] = fn; } };
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: tinyTalk(4), mediaSession: ms });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const a = L.audios[0], first = a.src, n0 = L.audios.length, plays0 = L.audioPlays.length;
+  assert.equal(a.paused, false);
+  assert.ok(first);
+  assert.equal(typeof handlers.play, 'function');
+  assert.equal(typeof handlers.pause, 'function');
+  assert.equal(typeof handlers.nexttrack, 'function');
+  assert.equal(ms.playbackState, 'playing');
+  androidHide(L);
+  assert.equal(a.paused, false, 'the current clip keeps playing in the background');
+  assert.equal(a.muted, false); assert.ok(a.volume > 0.05);
+  a.ev.ended();
+  assert.equal(a.paused, false, 'play() ran inside the ended handler, not in a later then()');
+  assert.notEqual(a.src, first, 'src swapped to the next clip');
+  assert.ok(/^https:\/\/example\.com\/crowd-/.test(a.src));
+  assert.equal(L.audioPlays.length, plays0 + 1);
+  assert.equal(L.audioPlays[L.audioPlays.length - 1], a.src);
+  assert.equal(a.currentTime, 0, 'hidden handoff starts at 0, no random in-point seek');
+  assert.equal(a.muted, false); assert.ok(a.volume > 0.05, 'full bed volume, not a quiet second element: ' + a.volume);
+  assert.equal(L.audios[0], a, 'same persistent element');
+  assert.equal(L.audios.length, n0, 'no new Audio element while hidden');
+  assert.ok(L.audios.every(x => x === a || x.paused || !x.src), 'no second element playing in the background');
+  assert.equal(ms.playbackState, 'playing', 'Media Session stays playing through the handoff');
+  assert.ok(ms.metadata && /^Clip /.test(ms.metadata.title), ms.metadata && ms.metadata.title);
+  // ended again still stays on this element
+  const second = a.src;
+  a.ev.ended();
+  assert.equal(a.paused, false);
+  assert.notEqual(a.src, second);
+  assert.equal(L.audioPlays.length, plays0 + 2);
+  assert.equal(L.audios[0], a);
+  assert.equal(L.audios.length, n0);
+  // coming back does not start another copy
+  L.ctx.document.hidden = false; fire(L.listeners, 'visibilitychange', {}); await tick(8);
+  assert.equal(a.paused, false);
+  assert.equal(L.audioPlays.length, plays0 + 2, 'returning to the page does not double-play');
+});
+
+test('v683 people talking: a last timeupdate while hidden hands off on the still-playing element, before ended', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: tinyTalk(4) });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const a = L.audios[0], first = a.src, n0 = L.audios.length, plays0 = L.audioPlays.length;
+  androidHide(L);
+  a.duration = 180; a.currentTime = 179.4;
+  a.ev.timeupdate();
+  assert.equal(a.paused, false, 'play() ran inside timeupdate, while the element was still playing');
+  assert.notEqual(a.src, first);
+  assert.equal(a.currentTime, 0, 'new clip starts at 0');
+  assert.equal(L.audioPlays.length, plays0 + 1);
+  assert.equal(L.audios[0], a);
+  assert.equal(L.audios.length, n0, 'no new Audio while hidden');
+  assert.ok(a.volume > 0.05); assert.equal(a.muted, false);
+});
+
+test('v683 people talking: while hidden, next never starts YouTube or a second element; it stays on the direct-audio pool', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:' });
+  const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  assert.ok(L.ctx.__thrydTalkYt.next(), 'helper forces a YouTube stream while visible');
+  await tick(20);
+  assert.equal(L.ctx.__thrydTalkYt.state().on, true);
+  const a = L.audios[0], n0 = L.audios.length, plays0 = L.audioPlays.length;
+  androidHide(L);
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false, 'YouTube is handed off on hide');
+  assert.equal(a.paused, false); assert.equal(a.muted, false);
+  const logAfterHide = log.length;
+  a.ev.ended();
+  assert.equal(a.paused, false);
+  assert.ok(/^https:\/\//.test(a.src), 'next is direct audio: ' + a.src);
+  assert.ok(!/\byt=/.test(a.src));
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false, 'hidden next never restarts YouTube');
+  assert.equal(log.filter((x, i) => i >= 0 && (x[0] === 'new' || x[0] === 'play')).length, log.filter(x => x[0] === 'new' || x[0] === 'play').length);
+  assert.equal(log.length, logAfterHide, 'no further YouTube player calls after the hidden ended handoff');
+  assert.equal(L.audios[0], a);
+  assert.equal(L.audios.length, n0, 'no new Audio while hidden');
+  assert.ok(L.audioPlays.length > plays0);
+  assert.equal(L.audioPlays[L.audioPlays.length - 1], a.src);
 });

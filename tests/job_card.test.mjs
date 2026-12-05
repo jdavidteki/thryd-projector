@@ -639,8 +639,8 @@ test('v682: full description on short screens; preview keeps the story; chips cl
   assert.match(js, /e\.done_at \|\| sentResolved\(e, j\)/);
   assert.match(js, /previewPrompt\(j, nb\.job, q\.filter\(e => jn\(e\.job\) >= live\), nb\)/);
   assert.match(html, /job_card\.js\?v=34/);
-  assert.equal(JSON.parse(ver).v, 682);
-  assert.match(html, /var VER=682,/);
+  assert.equal(JSON.parse(ver).v, 683);
+  assert.match(html, /var VER=683,/);
 
   const p0 = js.indexOf('function previewPrompt(j, job, q, banked){');
   const p1 = js.indexOf('\n  }', p0) + 4;
