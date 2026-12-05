@@ -46,7 +46,15 @@ function loadExtras(opts){
   const audios = [];
   const fetches = [];
   const timers = [];
+  const intervals = [];
+  const playHolds = [];
+  const clock = { offset: 0 };
   let timerId = 0;
+  const dateNow = Date.now.bind(Date);
+  function FnDate(...args){ return args.length ? new Date(...args) : new Date(dateNow()+clock.offset); }
+  FnDate.now = () => dateNow()+clock.offset;
+  FnDate.parse = Date.parse;
+  FnDate.UTC = Date.UTC;
   const flushTimers = (upto) => {
     const due = timers.filter(t => !t.cleared && !t.fired && (t.ms||0) <= upto);
     for(const t of due){ t.fired = true; t.cleared = true; try{ t.fn && t.fn(); }catch(e){} }
@@ -74,8 +82,9 @@ function loadExtras(opts){
     // Do not schedule real timers: extras starts a speech loop that would keep the test process alive.
     setTimeout(fn, ms){ const id=++timerId; timers.push({id, fn, ms: ms||0, cleared:false, fired:false}); return id; },
     clearTimeout(id){ const t=timers.find(x=>x.id===id); if(t) t.cleared=true; },
-    setInterval(){ return 0; },
-    clearInterval(){},
+    setInterval(fn, ms){ const id=++timerId; intervals.push({id, fn, ms: ms||0, cleared:false}); return id; },
+    clearInterval(id){ const t=intervals.find(x=>x.id===id); if(t) t.cleared=true; },
+    Date: FnDate,
     queueMicrotask(){},
     URLSearchParams, URL,
     location: { search: (opts && opts.search) || '', protocol: (opts && opts.protocol) || undefined, origin: (opts && opts.protocol) ? 'https://jdavidteki.github.io' : undefined },
@@ -98,7 +107,12 @@ function loadExtras(opts){
     SpeechSynthesisUtterance: class { constructor(t){ this.text = t; this.volume = 1; this.lang = ''; this.rate = 1; this.pitch = 1; } },
     Audio: class { constructor(src){ this.src = src || ''; this.paused = true; this.ev = {}; this.currentTime = 0; this.duration = 180; this.readyState = 4; this.volume = 1; this.loop = false; this.preload = ''; audios.push(this); }
       canPlayType(type){ return canPlay(type); }
-      play(){ audioPlays.push(this.src); if(opts && opts.block){ const e = new Error('blocked'); e.name = 'NotAllowedError'; return Promise.reject(e); } this.paused = false; return Promise.resolve(); }
+      play(){ audioPlays.push(this.src); if(opts && opts.block){ const e = new Error('blocked'); e.name = 'NotAllowedError'; return Promise.reject(e); }
+        if(opts && opts.holdPlayAfter && audioPlays.length > (opts.holdPlayAfter||0)){
+          this.paused = true;
+          return new Promise((res, rej) => { playHolds.push({ el: this, res, rej }); });
+        }
+        this.paused = false; return Promise.resolve(); }
       pause(){ this.paused = true; } load(){} setAttribute(){} removeAttribute(k){ if(k === 'src') this.src = ''; } addEventListener(t, f){ this.ev[t] = f; } },
     fetch: async (u) => { fetches.push(String(u));
       const catalog = /yoki_catalog\.json(?:\?|$)|\/songs\.json(?:\?|$)|songs\.json$/.test(String(u));
@@ -143,7 +157,9 @@ function loadExtras(opts){
   ctx.window = ctx;
   ctx.globalThis = ctx;
   vm.runInNewContext(extrasSrc, ctx, { filename: 'extras.js' });
-  return { ids, body, store, listeners, spoken, audioPlays, audios, fetches, ctx, timers, flushTimers, contexts: (opts && opts.contexts) || [] };
+  const stepTime = (ms) => { clock.offset += ms; for(const t of intervals){ if(!t.cleared){ try{ t.fn(); }catch(e){} } } };
+  const releasePlays = () => { const held = playHolds.splice(0); for(const h of held){ h.el.paused = false; h.res(); } };
+  return { ids, body, store, listeners, spoken, audioPlays, audios, fetches, ctx, timers, flushTimers, intervals, clock, stepTime, playHolds, releasePlays, contexts: (opts && opts.contexts) || [] };
 }
 
 function fire(listeners, type, ev){
@@ -219,34 +235,39 @@ test('picking yoki shuffles africariyoki songs from the local catalog with a son
   assert.ok(SONGS.some(s => s.audio === L.audioPlays[1]));
 });
 
-test('v679 yoki: the next song is preloaded and songs bleed with an 8 s equal-power crossfade before ended', async () => {
-  assert.match(extrasSrc, /fade:8, preEnd:8, prep:22, skipFade:2/);
+test('v681 yoki: the next song is preloaded and songs bleed with a 12 s equal-power crossfade before ended', async () => {
+  assert.match(extrasSrc, /fade:12, preEnd:12, prep:28, skipFade:2, warm:3/);
   assert.match(extrasSrc, /function yokiEarly\(/);
   assert.match(extrasSrc, /function preloadNext\(/);
   assert.match(extrasSrc, /function commitNext\(/);
+  assert.match(extrasSrc, /function yokiBleed\(/);
   assert.match(extrasSrc, /const ep=mode==='rain'\|\|mode==='yoki'/);
   const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
   await L.ctx.thrydSound.set('yoki'); await tick(8);
   const a = L.audios[0];
   assert.equal(L.audioPlays.length, 1);
   assert.ok(a.ev.timeupdate, 'timeupdate is wired');
-  // 30 s left: too early to preload or fade
-  a.duration = 180; a.currentTime = 150; a.ev.timeupdate(); await tick(8);
-  assert.equal(L.audioPlays.length, 1, 'not yet: 30 s left');
-  // 20 s left: resolve + preload the next MP3, but do not start it
-  a.currentTime = 160; a.ev.timeupdate(); await tick(8);
-  assert.equal(L.audioPlays.length, 1, 'preload does not play yet');
-  assert.ok(L.audios.length >= 2, 'a second Audio is preloading the next song');
+  // 40 s left: too early to start the next song (preload may already have begun at start)
+  a.duration = 180; a.currentTime = 140; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 1, 'not yet: 40 s left');
+  assert.ok(L.audios.length >= 2, 'the next MP3 is preloaded as soon as the current song starts');
   assert.equal(L.audios[1].preload, 'auto');
   assert.ok(SONGS.some(s => s.audio === L.audios[1].src && s.audio !== L.audioPlays[0]));
-  // 8 s left: start the next song and fade
-  a.currentTime = 172; a.ev.timeupdate(); await tick(8);
-  assert.equal(L.audioPlays.length, 2, 'crossfade starts ~8 s before the end, no wait for ended');
+  // 20 s left: still only preloaded, not playing (warm starts ~15 s left)
+  a.currentTime = 160; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 1, 'preload does not play yet at 20 s left');
+  // 12 s left: start the next song and fade
+  const out0 = a.volume;
+  a.currentTime = 168; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 2, 'crossfade starts ~12 s before the end, no wait for ended');
   assert.notEqual(L.audioPlays[1], L.audioPlays[0]);
   const b = L.audios.find(x => x.src === L.audioPlays[1]);
   assert.ok(b && !b.paused, 'next song is already playing under the current one');
   assert.ok(b.volume > 0, 'next song is audible (not started muted/0)');
   assert.ok(a !== b && !a.paused, 'both songs overlap during the bleed');
+  L.stepTime(6000);
+  assert.ok(a.volume < out0 * 0.8, 'outgoing is fading out: ' + a.volume + ' from ' + out0);
+  assert.ok(b.volume > 0.1, 'incoming is fading in: ' + b.volume);
   a.ev.timeupdate(); await tick(4);
   assert.equal(L.audioPlays.length, 2, 'only one bleed per song');
   // ended on the outgoing song must not start a third
@@ -312,6 +333,63 @@ test('v680 yoki: when the page is hidden, ended swaps src on the SAME element an
   assert.equal(L.audioPlays.length, 3, 'returning to the page does not double-play');
 });
 
+
+test('v681 yoki: the outgoing song starts fading even if incoming.play() is still pending', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS, holdPlayAfter: 1 });
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const a = L.audios[0];
+  a.duration = 180; a.currentTime = 168; a.volume = 0.3;
+  const out0 = a.volume;
+  a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 2, 'play() was called on the next song');
+  const b = L.audios.find(x => x.src === L.audioPlays[1]);
+  assert.ok(b, 'incoming element exists');
+  assert.equal(b.paused, true, 'incoming play() is still pending');
+  L.stepTime(6000);
+  assert.ok(a.volume < out0 * 0.8, 'outgoing already fading while play() is held: ' + a.volume);
+  L.releasePlays(); await tick(4);
+  assert.equal(b.paused, false);
+});
+
+test('v681 yoki: hiding mid-bleed finishes the fade and keeps the incoming song', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const a = L.audios[0], first = a.src;
+  a.duration = 180; a.currentTime = 168; a.ev.timeupdate(); await tick(8);
+  const b = L.audios.find(x => x.src === L.audioPlays[1]);
+  assert.ok(b && !b.paused && a !== b);
+  androidHide(L);
+  await tick(4);
+  assert.equal(b.paused, false, 'incoming song is kept');
+  assert.ok(b.volume >= 0.3 - 1e-9, 'incoming snapped to full volume: ' + b.volume);
+  assert.ok(a.paused || !a.src, 'outgoing was dropped');
+  assert.notEqual(L.ctx.thrydSound.state().src, first);
+  assert.equal(L.audioPlays.length, 2, 'no extra play after the hide');
+});
+
+test('v681 yoki: unknown duration falls back to a visible fade-in on ended, hidden still swaps the same element', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const a = L.audios[0], first = a.src;
+  a.duration = Infinity; a.currentTime = 90;
+  a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 1, 'no early bleed without a known duration');
+  a.ev.ended(); await tick(8);
+  assert.equal(L.audioPlays.length, 2, 'ended starts the next song');
+  assert.notEqual(L.audioPlays[1], first);
+  const b = L.audios.find(x => x.src === L.audioPlays[1]);
+  assert.ok(b && b !== a, 'visible ended uses a second element so the new song can fade in');
+
+  const H = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
+  await H.ctx.thrydSound.set('yoki'); await tick(8);
+  const h = H.audios[0], hFirst = h.src;
+  androidHide(H);
+  h.duration = Infinity; h.ev.ended();
+  assert.equal(h.paused, false);
+  assert.notEqual(h.src, hFirst);
+  assert.equal(H.audioPlays[H.audioPlays.length-1], h.src);
+  assert.equal(H.audios[0], h, 'hidden ended still swaps src on the same element');
+});
 
 test('yoki falls back to the public songs API when the local catalog fails', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS, failFirst: true });

@@ -1,5 +1,5 @@
 {
- "v": 680,
- "at": "2026-12-04T19:25:06-05:00",
- "note": "v680 (follows v679; Jesuye 4 Dec 2026 \"yoki also stops playing when i leave the screen\"): the current yoki song already kept playing in the background; the next one did not start because the handoff used a new Audio (Android Chrome blocks play() on a second element while hidden) and/or awaited a DJ fetch after ended. The next song is now resolved as soon as the current one starts. While hidden, ended (or a last timeupdate) swaps src on the SAME already-playing element and calls play() synchronously. Visible tabs still 8s-crossfade. extras.js?v=71, phone extras.js?v=58."
+ "v": 681,
+ "at": "2026-12-04T23:13:24-05:00",
+ "note": "v681 (follows v680; Jesuye 4 Dec 2026 \"make the end of the yoki song fade out as the next one fades in\"): many africariyoki files already decay or sit silent in the last 2–5 s, and the v679 8 s bleed only started after incoming.play() resolved, so the outgoing often ended at full volume or faded silence. A 12 s equal-power crossfade now starts 12 s before the file end; the outgoing fades immediately, and the next MP3 is preloaded as soon as the current song starts, then warmed ~3 s before the bleed. Unknown or short durations fall back to a fade-in on ended. GCS MP3 GET responses have no Access-Control-Allow-Origin, so a Web Audio MediaElementSource graph is not used (it would be silent, or break playback if crossOrigin were set). Hidden tabs keep the v680 same-element handoff; a mid-bleed hide finishes the fade and keeps the incoming song. extras.js?v=72, phone extras.js?v=59."
 }

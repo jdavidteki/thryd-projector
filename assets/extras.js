@@ -5,14 +5,22 @@
 //   yoki  africariyoki songs that follow the story's pulse (assets/yoki_dj.js reads story/yoki_pulse.json; shuffle only as fallback), from the africariyoki songs API (www.africariyoki.com/api/songs.json; until that PR is
 //         merged, the PR branch's raw copy); a small credit shows song · artist · africariyoki, and the current LRC line faintly.
 //         v679 (Jesuye 4 Dec 2026 "why does it take so long between the current and next yoki? make the songs bleed into each other"):
-//         the next song is resolved and preloaded ~22 s before the current ends (so the DJ's pulse fetch and the GCS MP3 start
-//         during the current track, not after silence). An 8 s equal-power crossfade then starts ~8 s before the end. Every yoki
-//         source is a direct MP3 on an <audio> element (no YouTube/iframe). A ⏭ or mid-song shift uses a 2 s fade.
+//         the next song is resolved and preloaded during the current track, and an equal-power crossfade starts before the end.
+//         Every yoki source is a direct MP3 on an <audio> element (no YouTube/iframe). A ⏭ or mid-song shift uses a 2 s fade.
 //         v680 (Jesuye 4 Dec 2026 "yoki also stops playing when i leave the screen"): the current song already keeps playing
 //         in the background; the break was the handoff. Android Chrome blocks play() on a new/second element while hidden, and
 //         throttled timers never fire the bleed. The next song (including the pulse fetch) is resolved as soon as the current
 //         one starts. When the page is hidden, ended (or a last timeupdate) swaps src on the SAME already-playing element and
 //         calls play() synchronously — no second Audio, no awaited fetch. Visible tabs still crossfade.
+//         v681 (Jesuye 4 Dec 2026 "make the end of the yoki song fade out as the next one fades in"): many africariyoki
+//         files already decay or sit silent in the last 2–5 s, and the v679 bleed only started after incoming.play()
+//         resolved, so the outgoing often ended at full volume (or faded silence). A 12 s equal-power crossfade now
+//         starts 12 s before the file end; the outgoing fades immediately, and the next MP3 is preloaded as soon as the
+//         current one starts, then warmed (~3 s before the bleed) so both overlap. Unknown or short durations fall back
+//         to a fade-in on ended. GCS MP3 GET responses have no Access-Control-Allow-Origin (only the OPTIONS preflight
+//         does), so a Web Audio MediaElementSource graph would be silent or would break playback if crossOrigin were
+//         set — not used. Hidden tabs keep the v680 same-element handoff (no second play()); a mid-bleed hide finishes
+//         the fade and keeps the incoming song rather than reverting to the ending current track.
 // Audio starts only from a user gesture (autoplay rules). The choice is saved as thryd_sound (migrated from thryd_mute, '0' = lofi);
 // a reload with a saved mode tries to resume, and if the browser refuses it waits for the next tap anywhere. One audio element,
 // so the modes never overlap. The player is a plain HTMLAudioElement (never a <video>, never paused on visibilitychange/pagehide).
@@ -62,7 +70,7 @@ const LOFI={stations:[
 ], vol:.35, duck:.12};
 function lofiSt(){ return LOFI.stations[si%LOFI.stations.length]; }
 const YOKI={apis:['data/yoki_catalog.json','https://www.africariyoki.com/api/songs.json','https://raw.githubusercontent.com/jdavidteki/africariyoki/api-songs-json-pages/api/songs.json'],
-  site:'https://www.africariyoki.com/', vol:.3, fade:8, preEnd:8, prep:22, skipFade:2};
+  site:'https://www.africariyoki.com/', vol:.3, fade:12, preEnd:12, prep:28, skipFade:2, warm:3};
 const BROWN={vol:.32, duck:.12, fade:1.5, lp:520, swellHz:.045, swellDepth:.16};
 const TALK={vol:.28, duck:.10, fade:1.2, minHold:60, maxHold:120, recentN:5, deadMs:9000, burst:12, burstPause:6000, listUrl:'data/people_talking.json', ytUrl:'data/people_talking_yt.json',
   search:'https://archive.org/advancedsearch.php?q='+encodeURIComponent('(collection:radioaporee OR identifier:aporee_*) AND (market OR souk OR bazaar OR crowd OR traders OR "people talking" OR cafe OR restaurant OR bar OR pub OR street OR plaza OR square OR station OR chatter OR conversation OR voices OR park OR mall OR lobby OR festival OR beach OR campus OR terrace)')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=licenseurl&rows=40&output=json'};
@@ -155,7 +163,8 @@ function setCredit(){ const c=mkCredit();
 function wireMedia(a){ if(!a||a._wired||!a.addEventListener) return a; a._wired=true;
   a.addEventListener('playing',()=>{tries=0; yfail=0; if(isClipMode()){talkFails=0; talkBurst=0;} if(want){muted=false; show(); setCredit(); setSession();}});
   a.addEventListener('ended',()=>{ if(!want||waitTap) return; if(TYT.on&&isClipMode()) return ytShadowNext();
-    if(mode==='yoki'){ if(a!==au){ yokiDrop(a); return; } if(yFading) return; if(yokiAdoptSync()) return; nextSong(false); }
+    if(mode==='yoki'){ if(a!==au){ yokiDrop(a); return; } if(yFading) return;
+      if(document.hidden){ if(yokiAdoptSync()) return; nextSong(false); } else nextSong(false,{fadeIn:true}); }
     else if(isClipMode()) talkNext(false); else retry(); });
   a.addEventListener('error',()=>{ if(!want||waitTap) return; if(!(a.src||(a.getAttribute&&a.getAttribute('src')))) return;
     if(mode==='yoki'){ if(a!==au){ yokiDrop(a); return; } yfail++; if(yfail<4) setTimeout(()=>{ if(want&&mode==='yoki') nextSong(true); },800); else retry(); }
@@ -163,6 +172,8 @@ function wireMedia(a){ if(!a||a._wired||!a.addEventListener) return a; a._wired=
   a.addEventListener('stalled',()=>{ if(isClipMode()&&want&&!waitTap) talkArmStallWatch(talkCur,a,talkTok); });
   a.addEventListener('waiting',()=>{ if(isClipMode()&&want&&!waitTap) talkArmStallWatch(talkCur,a,talkTok); });
   a.addEventListener('abort',()=>{ if(isClipMode()&&want&&!waitTap) talkArmStallWatch(talkCur,a,talkTok); }); // v669: abort also fires when we set a new src; never mark the new clip bad, let the watch/watchdog judge
+  a.addEventListener('durationchange',()=>{ if(mode==='yoki'&&a===au) yokiEarly(a); });
+  a.addEventListener('loadedmetadata',()=>{ if(mode==='yoki'&&a===au) yokiEarly(a); });
   a.addEventListener('timeupdate',()=>{ if(isClipMode()) talkOnHeard(a);
     if(mode==='yoki'&&a===au){ if(!a._posAt||Date.now()-a._posAt>3000){ a._posAt=Date.now(); savePos(); } yokiEarly(a);
       if(ylrc.length&&lyr){ const t=a.currentTime; let cur=''; for(let i=0;i<ylrc.length&&ylrc[i][0]<=t+.2;i++) cur=ylrc[i][1]; if(lyr.textContent!==cur){ lyr.textContent=cur; lyr.className=cur?'':'off'; } } } });
@@ -226,7 +237,24 @@ function preloadNext(){ return resolveNext().then(r=>{ if(!r||!r.s||!want||mode!
     if(yNext&&yNext!==au) yokiDrop(yNext);
     const a=new Audio(); a.preload='auto'; a._yokiId=r.s.id; a.src=r.s.audio; a.volume=QUIET; try{ a.muted=false; a.load(); }catch(e){}
     yNext=wireMedia(a); if(document.body&&document.body.appendChild&&!a.parentNode) document.body.appendChild(a); return r; }); }
-function armNext(){ if(mode!=='yoki'||!want||yNextSong) return; resolveNext(); }
+function armNext(){ if(mode!=='yoki'||!want) return; if(yNextSong){ if(!yNext) preloadNext(); return; } resolveNext().then(()=>{ if(want&&mode==='yoki') preloadNext(); }); }
+function yokiFadeSecs(el, hard){ if(hard) return YOKI.skipFade;
+  const d=el&&isFinite(+el.duration)&&+el.duration>0?+el.duration:0;
+  const left=yokiLeft(el), cap=d>0?Math.max(YOKI.skipFade,Math.min(YOKI.fade,d*0.35)):YOKI.fade;
+  if(isFinite(left)&&left>0&&left<1e8) return Math.max(1.2, Math.min(cap, Math.max(0.8,left-0.05)));
+  return cap; }
+function warmNext(){ if(!yNext||!(yNext.src||(yNext.getAttribute&&yNext.getAttribute('src')))||!yNext.paused) return;
+  try{ yNext.muted=false; if(!(+yNext.volume>=QUIET)) yNext.volume=QUIET; }catch(e){}
+  try{ const p=yNext.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+// v681: equal-power bleed that starts the outgoing fade immediately, even if incoming.play() has not resolved yet
+function yokiBleed(old, incoming, to, secs, done){ const t0=Date.now(); const startOut=old?+(old.volume||0):0, startIn=+(incoming.volume||0);
+  let id=0, fin=false, force=false;
+  const step=()=>{ const k=force?1:Math.min(1,(Date.now()-t0)/(secs*1000||1)); const kin=Math.sin(k*Math.PI/2), kout=Math.cos(k*Math.PI/2);
+    try{ if(old&&old!==incoming) old.volume=Math.max(0,Math.min(1,startOut*kout)); }catch(e){}
+    try{ incoming.volume=Math.max(0,Math.min(1,startIn+(to-startIn)*kin)); }catch(e){}
+    if(k<1||fin) return; fin=true; if(talkFadeCur&&talkFadeCur.step===step) talkFadeCur=null; if(id){ clearInterval(id); id=0; } if(done) done(); };
+  talkFadeCur={step, finish:()=>{ if(fin) return; force=true; step(); }};
+  step(); if(fin) return; id=(window.LH?LH.keep:setInterval)(step,80); }
 function yokiAdoptSync(s, why){ // v680: same already-playing element, no second Audio, no awaited fetch — safe while hidden
   s=s||yNextSong; if(why===undefined) why=yNextWhy; if(!s||!s.audio||!want||mode!=='yoki') return false;
   const a=mkAudio(); yFading=false;
@@ -238,48 +266,56 @@ function yokiAdoptSync(s, why){ // v680: same already-playing element, no second
   catch(e){ played(e,false); return false; }
   waitTap=false; muted=false; show(); armNext(); return true; }
 function yokiOnHide(){ if(mode!=='yoki'||!want) return;
-  if(yFading&&yPrev&&(yPrev.src||(yPrev.getAttribute&&yPrev.getAttribute('src')))){
-    const incoming=au, old=yPrev; if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(e){} }
-    try{ if(incoming&&incoming!==old) incoming.pause(); }catch(e){}
-    au=old; yPrev=null; yFading=false;
-    if(old._yokiSong) ysong=old._yokiSong;
-    try{ au.muted=false; au.volume=YOKI.vol; }catch(e){}
-    if(au.paused&&!au.ended&&!wdUserPause){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
-    if(incoming&&incoming!==au) yokiDrop(incoming); setCredit(); setSession();
-  }
+  // v681: if a bleed is already running, finish it and KEEP the incoming song. Reverting to the ending current
+  // track (v680) made a mid-fade hide into a hard cut at ended. Do not start a second element while hidden.
+  if(yFading){ if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(e){} }
+    if(yPrev&&yPrev!==au) yokiDrop(yPrev); yPrev=null; yFading=false;
+    try{ if(au){ au.muted=false; au.volume=YOKI.vol; } }catch(e){}
+    if(au&&au.paused&&!au.ended&&!wdUserPause){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+    setCredit(); setSession(); }
   armNext(); }
 function yokiEarly(el){ if(mode!=='yoki'||!want||waitTap||yFading||!el||el!==au) return;
   armNext();
-  const left=yokiLeft(el); if(!(left<1e8)) return;
-  if(left<=YOKI.prep&&!document.hidden){ if(!yNextSong||!yNext) preloadNext(); }
+  const left=yokiLeft(el); const known=left<1e8;
+  if(known&&left<=YOKI.prep){ if(!yNextSong||!yNext) preloadNext();
+    if(!document.hidden&&yNext&&left<=YOKI.preEnd+(YOKI.warm||3)&&left>YOKI.preEnd+0.35) warmNext(); }
   if(document.hidden){ // v680: no second-element bleed while hidden; ended will swap src on this element
-    if(left<=0.35&&left>0&&yNextSong&&!el._early){ el._early=true; yokiAdoptSync(yNextSong, yNextWhy); }
+    if(known&&left<=0.35&&left>0&&yNextSong&&!el._early){ el._early=true; yokiAdoptSync(yNextSong, yNextWhy); }
     return; }
-  if(left<=YOKI.preEnd+0.25&&left>0.15){ if(el._early) return; el._early=true; commitNext(false); } }
-function commitNext(hard){ if(!ylist||!ylist.length) return start(false);
+  if(!known) return; // duration unknown (stream / no metadata): fade-in on ended instead
+  if(left<=YOKI.preEnd+0.35&&left>0.05){ if(el._early) return; el._early=true; commitNext(false); } }
+function commitNext(hard, opts){ if(!ylist||!ylist.length) return start(false);
   if(yFading&&!hard) return; if(hard&&yFading){ yokiClear(); yFading=false; }
-  const visible=!document.hidden, fade=(visible&&yokiPlaying())?(hard?YOKI.skipFade:YOKI.fade):0;
+  const visible=!document.hidden, playing=yokiPlaying(), fadeInOnly=!!(opts&&opts.fadeIn)&&!playing;
+  // only bleed when a song is already playing (or fade-in after ended). a fresh start must use the existing element.
+  const fade=visible&&(playing||fadeInOnly)?(hard?YOKI.skipFade:fadeInOnly?Math.min(4,YOKI.fade):yokiFadeSecs(au,hard)):0;
   if(!(fade>0)){ if(yNextSong&&yokiAdoptSync(yNextSong, yNextWhy)) return; return resolveNext().then(r=>{ if(!want||mode!=='yoki'||!r||!r.s) return; yokiAdoptSync(r.s, r.why); }); }
-  return resolveNext().then(r=>{ if(!want||mode!=='yoki'||!r||!r.s) return; return startIncoming(r.s, r.why, fade); }); }
-function startIncoming(s, why, fade){ if(!s) return;
+  return resolveNext().then(r=>{ if(!want||mode!=='yoki'||!r||!r.s) return; return startIncoming(r.s, r.why, fade, fadeInOnly); }); }
+function startIncoming(s, why, fade, fadeInOnly){ if(!s) return;
   const cut=()=>{ yFading=false; yPrev=null; return yokiAdoptSync(s, why)||playSong(s, why); };
-  if(!(fade>0)||!yokiPlaying()||document.hidden) return cut();
+  if(!(fade>0)||document.hidden) return cut();
+  if(!yokiPlaying()&&!fadeInOnly) return cut();
   let incoming=(yNext&&yNext._yokiId===s.id)?yNext:null;
   if(!incoming){ incoming=new Audio(); incoming.preload='auto'; incoming._yokiId=s.id; incoming.src=s.audio; }
-  incoming.volume=QUIET; try{ incoming.muted=false; }catch(e){}
+  if(!(+incoming.volume>0)) incoming.volume=QUIET; try{ incoming.muted=false; }catch(e){}
   wireMedia(incoming); if(document.body&&document.body.appendChild&&!incoming.parentNode) document.body.appendChild(incoming);
   const tok=++ytok; yFading=true;
+  const old=au; if(old) old._yokiSong=old._yokiSong||ysong;
+  ysong=s; yNextSong=null; yNext=null; yNextWhy=null; loadLrc(ysong); if(lyr){lyr.textContent=''; lyr.className='off';}
+  yPrev=(old&&old!==incoming)?old:null; au=incoming; au.id='lofi'; incoming._yokiSong=s; incoming._early=false;
+  setCredit(); setSession(); savePos(); waitTap=false; muted=false; show(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why);
+  // start the outgoing fade NOW — do not wait for incoming.play() (that wait was why the current song often ended cold)
+  yokiBleed((fadeInOnly||!old||old===incoming)?null:old, incoming, YOKI.vol, fade, ()=>{ if(tok!==ytok) return; yFading=false;
+    if(yPrev&&yPrev!==incoming){ yokiDrop(yPrev); } yPrev=null; setSession(); });
   let p; try{p=incoming.play();}catch(e){p=Promise.reject(e);}
   return Promise.resolve(p).then(()=>{ if(tok!==ytok||!want||mode!=='yoki'){ try{incoming.pause();}catch(e){} return; }
-    const old=au; old._yokiSong=old._yokiSong||ysong; ysong=s; yNextSong=null; yNext=null; yNextWhy=null; loadLrc(ysong); if(lyr){lyr.textContent=''; lyr.className='off';}
-    yPrev=old; au=incoming; au.id='lofi'; incoming._yokiSong=s; incoming._early=false; setCredit(); setSession(); savePos();
-    waitTap=false; muted=false; show(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why);
-    talkFade(incoming, YOKI.vol, fade, ()=>{ if(tok!==ytok) return; yFading=false;
-      if(yPrev&&yPrev!==incoming){ yokiDrop(yPrev); } yPrev=null; setSession(); });
-  }).catch(e=>{ yFading=false; if(incoming&&incoming!==au) yokiDrop(incoming);
+    waitTap=false; muted=false; show(); setCredit(); savePos(); setSession();
+  }).catch(e=>{ yFading=false; if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(x){} }
+    if(incoming&&incoming!==old) yokiDrop(incoming);
+    if(old) au=old; yPrev=null;
     if(e&&e.name==='NotAllowedError'){ if(au&&tok===ytok) return playSong(s, why); return played(e,false); }
     return playSong(s, why); }); }
-function nextSong(hard){ if(!ylist||!ylist.length) return start(false); return commitNext(!!hard); }
+function nextSong(hard, opts){ if(!ylist||!ylist.length) return start(false); return commitNext(!!hard, opts); }
 function playSong(s, why){ if(!s) return; ysong=s; yNextSong=null; yNextWhy=null; if(yNext&&yNext!==au) yokiDrop(yNext); yFading=false;
   loadLrc(ysong); if(lyr){lyr.textContent=''; lyr.className='off';}
   const a=mkAudio(); a.src=ysong.audio; a.volume=YOKI.vol; a._early=false; a._yokiSong=s; try{ a.muted=false; a.preload='auto'; }catch(e){} setCredit(); setSession();
