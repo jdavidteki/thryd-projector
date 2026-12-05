@@ -15,7 +15,7 @@ function autoSrc(){
 }
 
 test('v678: VER matches version.json; a tap cache-busts ?v= and does not use origin raw to decide', () => {
-  assert.equal(ver.v, 678);
+  assert.ok(ver.v >= 678);
   assert.match(html, new RegExp('var VER=' + ver.v + ','));
   assert.equal(html.includes('window.__thrydVer=VER'), true);
   const src = autoSrc();
@@ -84,8 +84,8 @@ function boot(opts = {}){
 }
 
 test('v678: when Pages is already this build, the prompt is not raised and nothing reloads', async () => {
-  const b = boot({ version: { v: 678 }, href: 'https://jdavidteki.github.io/thryd-projector/?mode=live&v=678' });
-  assert.equal(b.ctx.__thrydVer, 678);
+  const b = boot({ version: { v: ver.v }, href: 'https://jdavidteki.github.io/thryd-projector/?mode=live&v=' + ver.v });
+  assert.equal(b.ctx.__thrydVer, ver.v);
   await b.chk();
   assert.equal(b.ctx.__thrydUpdateReady || 0, 0);
   assert.equal(b.location.replaced, undefined);
@@ -94,29 +94,30 @@ test('v678: when Pages is already this build, the prompt is not raised and nothi
 });
 
 test('v678: a newer Pages version raises the prompt; tap rewrites ?v= and cache-busts with ?r=', async () => {
-  const b = boot({ version: { v: 679 }, href: 'https://jdavidteki.github.io/thryd-projector/?mode=live&v=678' });
+  const newer = ver.v + 1;
+  const b = boot({ version: { v: newer }, href: 'https://jdavidteki.github.io/thryd-projector/?mode=live&v=' + ver.v });
   await b.chk();
-  assert.equal(b.ctx.__thrydUpdateReady, 679);
+  assert.equal(b.ctx.__thrydUpdateReady, newer);
   assert.equal(b.location.replaced, undefined, 'not idle, so no auto-reload');
   b.ctx.thrydReloadNow();
   const u = new URL(b.location.replaced);
-  assert.equal(u.searchParams.get('v'), '679');
+  assert.equal(u.searchParams.get('v'), String(newer));
   assert.equal(u.searchParams.get('mode'), 'live');
   assert.match(u.searchParams.get('r') || '', /^\d+$/);
 });
 
 test('v678: a data-only payload (same v, new at/note) does not raise the prompt', async () => {
-  const b = boot({ version: { v: 678, at: '2026-12-04T99:00:00-05:00', note: 'open_card ticker' } });
+  const b = boot({ version: { v: ver.v, at: '2026-12-04T99:00:00-05:00', note: 'open_card ticker' } });
   await b.chk();
   assert.equal(b.ctx.__thrydUpdateReady || 0, 0);
   assert.equal(b.location.replaced, undefined);
 });
 
 test('v678: after a cache-busted load, ?r= is stripped so the URL keeps mode and v only', () => {
-  const b = boot({ version: { v: 678 }, href: 'https://jdavidteki.github.io/thryd-projector/?mode=live&v=678&r=1700000000000' });
+  const b = boot({ version: { v: ver.v }, href: 'https://jdavidteki.github.io/thryd-projector/?mode=live&v=' + ver.v + '&r=1700000000000' });
   assert.ok(b.ctx.stripped);
   const u = new URL(b.ctx.stripped, 'https://jdavidteki.github.io/thryd-projector/');
-  assert.equal(u.searchParams.get('v'), '678');
+  assert.equal(u.searchParams.get('v'), String(ver.v));
   assert.equal(u.searchParams.get('mode'), 'live');
   assert.equal(u.searchParams.has('r'), false);
 });

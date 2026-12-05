@@ -219,6 +219,61 @@ test('picking yoki shuffles africariyoki songs from the local catalog with a son
   assert.ok(SONGS.some(s => s.audio === L.audioPlays[1]));
 });
 
+test('v679 yoki: the next song is preloaded and songs bleed with an 8 s equal-power crossfade before ended', async () => {
+  assert.match(extrasSrc, /fade:8, preEnd:8, prep:22, skipFade:2/);
+  assert.match(extrasSrc, /function yokiEarly\(/);
+  assert.match(extrasSrc, /function preloadNext\(/);
+  assert.match(extrasSrc, /function commitNext\(/);
+  assert.match(extrasSrc, /const ep=mode==='rain'\|\|mode==='yoki'/);
+  const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const a = L.audios[0];
+  assert.equal(L.audioPlays.length, 1);
+  assert.ok(a.ev.timeupdate, 'timeupdate is wired');
+  // 30 s left: too early to preload or fade
+  a.duration = 180; a.currentTime = 150; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 1, 'not yet: 30 s left');
+  // 20 s left: resolve + preload the next MP3, but do not start it
+  a.currentTime = 160; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 1, 'preload does not play yet');
+  assert.ok(L.audios.length >= 2, 'a second Audio is preloading the next song');
+  assert.equal(L.audios[1].preload, 'auto');
+  assert.ok(SONGS.some(s => s.audio === L.audios[1].src && s.audio !== L.audioPlays[0]));
+  // 8 s left: start the next song and fade
+  a.currentTime = 172; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 2, 'crossfade starts ~8 s before the end, no wait for ended');
+  assert.notEqual(L.audioPlays[1], L.audioPlays[0]);
+  const b = L.audios.find(x => x.src === L.audioPlays[1]);
+  assert.ok(b && !b.paused, 'next song is already playing under the current one');
+  assert.ok(b.volume > 0, 'next song is audible (not started muted/0)');
+  assert.ok(a !== b && !a.paused, 'both songs overlap during the bleed');
+  a.ev.timeupdate(); await tick(4);
+  assert.equal(L.audioPlays.length, 2, 'only one bleed per song');
+  // ended on the outgoing song must not start a third
+  a.ev.ended(); await tick(8);
+  assert.equal(L.audioPlays.length, 2, 'ended during a fade does not skip ahead');
+});
+
+test('v679 yoki: a hard next (⏭) still advances, and rain / talking are untouched', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const first = L.audioPlays[0];
+  L.audios[0].currentTime = 30;
+  const buttons = [];
+  const walk = n => { if(!n) return; if(n.id==='soundnext') buttons.push(n); (n.children||[]).forEach(walk); if(n.parent && n.parent!==n) {} };
+  walk(L.body);
+  // mute's parent (body) also got the select and ⏭ as siblings of #mute
+  (L.body.children||[]).forEach(n => { if(n.id==='soundnext') buttons.push(n); });
+  assert.ok(buttons.length, 'next control exists');
+  buttons[0].onclick({ stopPropagation(){} });
+  await tick(8);
+  assert.ok(L.audioPlays.length >= 2, '⏭ starts the next song');
+  assert.notEqual(L.audioPlays[L.audioPlays.length-1], first);
+  assert.match(extrasSrc, /talkNext\(false\)/);
+  assert.match(extrasSrc, /rainEarly\(/);
+  assert.match(extrasSrc, /document\.hidden\|\|\(au&&au\.ended\)\) return adoptSame/);
+});
+
 test('yoki falls back to the public songs API when the local catalog fails', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS, failFirst: true });
   await L.ctx.thrydSound.set('yoki'); await tick(8);
