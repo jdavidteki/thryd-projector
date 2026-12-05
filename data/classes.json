@@ -27,10 +27,10 @@
    "methods": [
     "hide",
     "give",
-    "arrivesat"
+    "interactwith"
    ],
-   "instances": 64,
-   "arg_instances": 24,
+   "instances": 65,
+   "arg_instances": 25,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -110,8 +110,8 @@
     "receives",
     "set"
    ],
-   "instances": 727,
-   "arg_instances": 360,
+   "instances": 728,
+   "arg_instances": 361,
    "parent": null,
    "chain": [
     "Thing"
@@ -935,6 +935,7 @@
    "source": "pick",
    "runs": [
     "run-3a15d2",
+    "run-ff3591",
     "run-0ae93c"
    ],
    "tweets": [
@@ -945,6 +946,11 @@
     {
      "text": "— and eez noh a bad way to choose awa president",
      "year": "2025"
+    },
+    {
+     "text": "-- where did awa ancestors go wrong?!",
+     "year": "2026",
+     "id": "2027049142724260048"
     }
    ]
   },
@@ -1314,6 +1320,22 @@
     "run-ff3591"
    ],
    "tweets": []
+  },
+  "bedunanswered": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-ff3591",
+   "first_job": "j11",
+   "source": "pick",
+   "runs": [
+    "run-ff3591"
+   ],
+   "tweets": [
+    {
+     "text": "[[nh]] - e no go fit to #thryd dat line",
+     "year": "2025"
+    }
+   ]
   },
   "bench": {
    "class": "Thing",
@@ -6563,6 +6585,7 @@
     "run-2716",
     "run-9780ba",
     "run-3a15d2",
+    "run-ff3591",
     "run-65400f"
    ],
    "tweets": [
@@ -11422,6 +11445,22 @@
      "text": "- you want to do this kind of tin in nigeria? #yorubbbygehinny - hmmmm",
      "year": "2026",
      "id": "2018205741677486541"
+    }
+   ]
+  },
+  "titi": {
+   "class": "Person",
+   "cue": "word",
+   "first_run": "run-ff3591",
+   "first_job": "j11",
+   "source": "pick",
+   "runs": [
+    "run-ff3591"
+   ],
+   "tweets": [
+    {
+     "text": "-- every #time that line comes [[up]], they",
+     "year": "2024"
     }
    ]
   },
@@ -16898,6 +16937,30 @@
     "pick"
    ],
    [
+    "bedunanswered",
+    "Thing",
+    "j11",
+    "pick"
+   ],
+   [
+    "awa",
+    "Thing",
+    "j11",
+    "pick"
+   ],
+   [
+    "life",
+    "Thing",
+    "j11",
+    "pick"
+   ],
+   [
+    "titi",
+    "Person",
+    "j11",
+    "pick"
+   ],
+   [
     "bedroom",
     "Thing",
     "j9",
@@ -19889,6 +19952,9 @@
   "endbadgovernance.receives": "receives(what: Thing)",
   "taiwo.interactwith": "interactwith(what: Thing)",
   "thryd.remembers": "remembers(what: Thing)",
+  "ancestors.remembers": "remembers(what: Thing)",
+  "brother.set": "set(what: Thing)",
+  "red_white_cap.interactwith": "interactwith(who: Person)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -20782,9 +20848,12 @@
    "wynwood"
   ],
   "run-ff3591": [
+   "ancestors",
    "bed",
+   "brother",
    "egbe",
    "endbadgovernance",
+   "red_white_cap",
    "seniorboys",
    "seniorgehs",
    "taiwo",
@@ -20863,5 +20932,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-05T03:21:28-05:00"
+ "updated": "2026-12-05T07:06:23-05:00"
 }

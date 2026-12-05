@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_649dbcc13c",
-"kind": "consequence",
-"text": "A Laptop note with Taiwo's name and 'lamp soot' on it, turns up with the red and white cap, which is still worn.",
-"code": "tf_mom.interactwith(red_white_cap){ red_white_cap.receives(tf_mom.soot); red_white_cap.remembers(taiwo, 'lamp soot'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j7",
-"other": "tf_mom"
-},
-{
 "id": "wf_5fcdd5c34b",
 "kind": "consequence",
 "text": "The red white cap now remembers the thryd: A new theme carton lands on the table beside the leftover noodles, from the typed.",
@@ -1051,6 +1041,16 @@
 "run": "run-2eb42d",
 "card": "j8",
 "other": "ojuelegba_bus_stop"
+},
+{
+"id": "wt_248338eedb",
+"kind": "state",
+"text": "Red white cap interacts with titi.",
+"code": "red_white_cap.interactwith(titi);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
+"other": null
 },
 {
 "id": "wt_1115_2356_c",
@@ -2741,16 +2741,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_56475714ff",
-"kind": "consequence",
-"text": "ripple: cell_phone.receives(bed.state); cell_phone.set('state', 'always silent when i call');",
-"code": "cell_phone.receives(bed.state); cell_phone.set('state', 'always silent when i call');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_102a4d6a41",
 "kind": "consequence",
 "text": "ripple: cell_phone.receives(endbadgovernance.mid); cell_phone.set('missed_calls', 'kuku winning!!! endbadgovernance endsars');",
@@ -2778,6 +2768,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_086008c192",
+"kind": "consequence",
+"text": "ripple: cell_phone.receives(thryd.unanswered); cell_phone.set('missed_calls', 'go fit to thryd dat line');",
+"code": "cell_phone.receives(thryd.unanswered); cell_phone.set('missed_calls', 'go fit to thryd dat line');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
 "other": null
 },
 {
@@ -3015,26 +3015,6 @@
 ],
 "bed": [
 {
-"id": "wt_0a582989d7",
-"kind": "consequence",
-"text": "ripple: bed.receives(egbe.notyn); bed.set('notyn', 'we never see for this industry, unanswered call mid-take');",
-"code": "bed.receives(egbe.notyn); bed.set('notyn', 'we never see for this industry, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j9",
-"other": null
-},
-{
-"id": "wt_e851312067",
-"kind": "state",
-"text": "Bed interacts with taiwo.",
-"code": "bed.interactwith(taiwo);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_da89b6d4e7",
 "kind": "state",
 "text": "Bed sets dye: o",
@@ -3052,6 +3032,26 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_0043647a66",
+"kind": "consequence",
+"text": "ripple: bed.receives(ancestors.awa); bed.set('awa', 'awa ancestors go wrong, unanswered call mid-take');",
+"code": "bed.receives(ancestors.awa); bed.set('awa', 'awa ancestors go wrong, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
+"other": null
+},
+{
+"id": "wt_85abbb114b",
+"kind": "consequence",
+"text": "ripple: bed.receives(brother.life); bed.set('life', 'brother! lol transition, unanswered call mid-take');",
+"code": "bed.receives(brother.life); bed.set('life', 'brother! lol transition, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
 "other": null
 },
 {
@@ -4815,6 +4815,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "move"
+},
+{
+"id": "wt_72e5395596",
+"kind": "consequence",
+"text": "ripple: tea_bread_stall.receives(red_white_cap.brim); tea_bread_stall.set('brim', 'time line comes, egbe meeting time, empty');",
+"code": "tea_bread_stall.receives(red_white_cap.brim); tea_bread_stall.set('brim', 'time line comes, egbe meeting time, empty');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
+"other": null
 }
 ],
 "move": [
@@ -8381,16 +8391,6 @@
 ],
 "thryd": [
 {
-"id": "wt_ede59ea208",
-"kind": "state",
-"text": "Thryd draw grok: draw a line with 80% accuracy",
-"code": "thryd.draw(grok);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j38",
-"other": null
-},
-{
 "id": "wt_a9a98d8410",
 "kind": "state",
 "text": "Thryd give god: i see this line eez",
@@ -8418,6 +8418,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_7a80abfdee",
+"kind": "state",
+"text": "Thryd receives bed.unanswered.",
+"code": "thryd.receives(bed.unanswered);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
 "other": null
 },
 {
@@ -20198,53 +20208,33 @@
 "card": "j10",
 "other": null
 }
+],
+"ancestors": [
+{
+"id": "wt_39f66424f7",
+"kind": "state",
+"text": "Ancestors remembers awa: awa ancestors go wrong",
+"code": "ancestors.set('awa', 'awa ancestors go wrong');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
+"other": null
+}
+],
+"brother": [
+{
+"id": "wt_af4a33eac4",
+"kind": "state",
+"text": "Brother sets life: brother! lol transition",
+"code": "brother.set('life', 'brother! lol transition');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_992ca405a2",
-"ts": "2026-12-04T19:22:50-0500",
-"a": "dapo",
-"b": "front_step_house",
-"code": "dapo.interactwith(front_step_house){ front_step_house.receives(dapo.something); }",
-"text": "The front step house now remembers the dapo: The dapo hears it (because object.look(what=debby:Thing) from j16).",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w7"
-},
-{
-"id": "wf_851f062407",
-"ts": "2026-12-04T19:23:47-0500",
-"a": "dapo",
-"b": "lekki_rooftop",
-"code": "dapo.interactwith(lekki_rooftop){ lekki_rooftop.receives(dapo.something); }",
-"text": "The lekki rooftop now remembers the dapo: The dapo hears it (because object.look(what=debby:Thing) from j16).",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w7"
-},
-{
-"id": "wf_d44b4caa6d",
-"ts": "2026-12-04T19:29:11-0500",
-"a": "wser",
-"b": "calla",
-"code": "wser.interactwith(calla){ calla.receives(wser.something); }",
-"text": "The calla now remembers the wser: Wser interacts with freak.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j41"
-},
-{
-"id": "wf_db11415b58",
-"ts": "2026-12-04T19:33:34-0500",
-"a": "amnhagc",
-"b": "miami",
-"code": "amnhagc.interactwith(miami){ miami.receives(amnhagc.envelope); miami.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6"
-},
 {
 "id": "wf_5b62eeded9",
 "ts": "2026-12-04T19:34:30-0500",
@@ -20640,6 +20630,50 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j10"
+},
+{
+"id": "wt_0043647a66",
+"ts": "2026-12-05T03:36:16-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(ancestors.awa); bed.set('awa', 'awa ancestors go wrong, unanswered call mid-take');",
+"text": "ripple: bed.receives(ancestors.awa); bed.set('awa', 'awa ancestors go wrong, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11"
+},
+{
+"id": "wt_086008c192",
+"ts": "2026-12-05T03:36:16-0500",
+"a": null,
+"b": "cell_phone",
+"code": "cell_phone.receives(thryd.unanswered); cell_phone.set('missed_calls', 'go fit to thryd dat line');",
+"text": "ripple: cell_phone.receives(thryd.unanswered); cell_phone.set('missed_calls', 'go fit to thryd dat line');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11"
+},
+{
+"id": "wt_72e5395596",
+"ts": "2026-12-05T03:36:16-0500",
+"a": null,
+"b": "tea_bread_stall",
+"code": "tea_bread_stall.receives(red_white_cap.brim); tea_bread_stall.set('brim', 'time line comes, egbe meeting time, empty');",
+"text": "ripple: tea_bread_stall.receives(red_white_cap.brim); tea_bread_stall.set('brim', 'time line comes, egbe meeting time, empty');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11"
+},
+{
+"id": "wt_85abbb114b",
+"ts": "2026-12-05T03:36:16-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(brother.life); bed.set('life', 'brother! lol transition, unanswered call mid-take');",
+"text": "ripple: bed.receives(brother.life); bed.set('life', 'brother! lol transition, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j11"
 }
 ],
 "memories": [
@@ -20743,5 +20777,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T03:21:25-0500"
+"updated": "2026-12-05T07:06:20-0500"
 }
