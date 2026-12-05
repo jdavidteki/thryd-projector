@@ -3769,26 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wt_f8c0711e62",
-"kind": "func_call",
-"text": "The dapo hears it (because person.rest(what=debby:Thing) from j16).",
-"code": "dapo.hears(notnotnotnotyn_oct_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wf_5e3448ac58",
-"kind": "consequence",
-"text": "The dapo now remembers the gad: The customer typed [[gad]] on run-606ed7 j4.",
-"code": "gad.interactwith(dapo){ dapo.receives(gad.something); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j4",
-"other": "gad"
-},
-{
 "id": "wt_050aeceb29",
 "kind": "func_call",
 "text": "The dapo hears it (because object.look(what=debby:Thing) from j16).",
@@ -3817,6 +3797,26 @@
 "run": "run-3a15d2",
 "card": "w29",
 "other": "bird"
+},
+{
+"id": "wf_3bbf919352",
+"kind": "consequence",
+"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "sheep.interactwith(dapo){ dapo.receives(sheep.number); dapo.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w7",
+"other": "sheep"
+},
+{
+"id": "wf_fe89fb7c7b",
+"kind": "consequence",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(dapo){ dapo.receives(sports_ball.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "might_rich_but": [
@@ -19792,28 +19792,6 @@
 },
 "consequences": [
 {
-"id": "wt_43a38e9a09",
-"ts": "2026-12-03T13:51:32-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'draw a line with 80% accuracy, complexes that were not true because, and it is now top priority');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'draw a line with 80% accuracy, complexes that were not true because, and it is now top priority');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j38"
-},
-{
-"id": "wt_b6ec2e9149",
-"ts": "2026-12-03T13:51:32-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(god.select); freak.set('blue', 'don finally ham, and it is now top priority');",
-"text": "ripple: freak.receives(god.select); freak.set('blue', 'don finally ham, and it is now top priority');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j38"
-},
-{
 "id": "wt_2e1d9f0e26",
 "ts": "2026-12-03T13:51:32-0500",
 "a": null,
@@ -20230,6 +20208,28 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "w29"
+},
+{
+"id": "wf_3bbf919352",
+"ts": "2026-12-04T19:39:00-0500",
+"a": "sheep",
+"b": "dapo",
+"code": "sheep.interactwith(dapo){ dapo.receives(sheep.number); dapo.remembers(kunle, 'scorched container number'); }",
+"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w7"
+},
+{
+"id": "wf_fe89fb7c7b",
+"ts": "2026-12-04T19:45:23-0500",
+"a": "sports_ball",
+"b": "dapo",
+"code": "sports_ball.interactwith(dapo){ dapo.receives(sports_ball.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j6"
 }
 ],
 "memories": [
@@ -20333,5 +20333,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T19:36:18-0500"
+"updated": "2026-12-04T19:45:23-0500"
 }
