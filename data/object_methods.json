@@ -39208,7 +39208,8 @@
     "nigeria.broken",
     "nigeria.culture",
     "freak.blue",
-    "bed.unanswered"
+    "bed.unanswered",
+    "bed.mid"
    ],
    "runs": [
     "run-606ed7",
@@ -39223,8 +39224,34 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 9,
+   "calls": 10,
    "titles": [
+    {
+     "title": "thryd.receives(bed.mid)",
+     "emoji": "🫖",
+     "arg": "bed.mid",
+     "run": "run-ff3591",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "#thryd -- eez working",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: She talks until the room finally cools, and most of it is about home: how the country wore her father down year after year, how she watched it happen to him and promised herself it would never happen to you.",
+     "consequence_job": "j14",
+     "resolved": "thryd.receives(what=bedmid:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bedmid",
+       "from_run": "run-ff3591",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(bed.unanswered)",
      "emoji": "🔑",
@@ -39401,32 +39428,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "thryd.receives(football.first)",
-     "emoji": "🌙",
-     "arg": "football.first",
-     "run": "run-606ed7",
-     "job": "j14",
-     "tweets": [
-      {
-       "text": "#thryd — they’ve been waiting for these lines for a long time",
-       "year": "2025"
-      }
-     ],
-     "consequence": "The lines that landed: \"#thryd — they’ve been waiting for these lines for a long time\", \"We can now only see bits and pieces of reality.\", \"[[production]] -- that's a bug #ttb - what happened there?\" and \"Enchanted crack, awa you?",
-     "consequence_job": "j15",
-     "resolved": "thryd.receives(what=footballfirst:Thing) from j14",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "footballfirst",
-       "from_run": "run-606ed7",
-       "from_job": "j14",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39446,6 +39447,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(bed.unanswered)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(bed.unanswered)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
+     "why": "same method"
+    },
+    {
      "id": "endbadgovernance.receives",
      "title": "endbadgovernance.receives(bed.mid)",
      "run": "run-ff3591",
@@ -39459,22 +39476,6 @@
      "run": "run-ff3591",
      "job": "j9",
      "at": "2026-12-05T02:54:02-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorgehs.receives",
-     "title": "seniorgehs.receives(nigeria.hook)",
-     "run": "run-10dc",
-     "job": "j44",
-     "at": "2026-12-04T19:03:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "wdidn.receives",
-     "title": "wdidn.receives(freak.blue)",
-     "run": "run-10dc",
-     "job": "j43",
-     "at": "2026-12-04T04:32:36-05:00",
      "why": "same method"
     }
    ],
@@ -52365,10 +52366,12 @@
    "object": "thryd",
    "method": "interactwith",
    "args": [
-    "nigeria"
+    "nigeria",
+    "taiwo"
    ],
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-ff3591"
    ],
    "defined": {
     "run": "run-10dc",
@@ -52378,8 +52381,34 @@
     "emoji": "🐃",
     "at": "2026-12-02T23:45:28-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "thryd.interactwith(taiwo)",
+     "emoji": "🪷",
+     "arg": "taiwo",
+     "run": "run-ff3591",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "#thryd -- now, i don’t know where i am!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: She talks until the room finally cools, and most of it is about home: how the country wore her father down year after year, how she watched it happen to him and promised herself it would never happen to you.",
+     "consequence_job": "j14",
+     "resolved": "thryd.interactwith(what=nigeria:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nigeria",
+       "from_run": "run-ff3591",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.interactwith(nigeria)",
      "emoji": "🐃",
@@ -52424,40 +52453,40 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "seniorgehs.interactwith",
-     "title": "seniorgehs.interactwith(nigeria)",
-     "run": "run-10dc",
-     "job": "j31",
-     "at": "2026-12-02T23:36:37-05:00",
+     "id": "bed.interactwith",
+     "title": "bed.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
      "why": "same method"
     },
     {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(nigeria)",
-     "run": "run-10dc",
-     "job": "j29",
-     "at": "2026-12-02T19:49:51-05:00",
+     "id": "red_white_cap.interactwith",
+     "title": "red_white_cap.interactwith(titi)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
      "why": "same method"
     },
     {
-     "id": "lait.interactwith",
-     "title": "lait.interactwith(last)",
-     "run": "run-10dc",
-     "job": "j28",
-     "at": "2026-12-02T06:58:19-05:00",
+     "id": "taiwo.interactwith",
+     "title": "taiwo.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j10",
+     "at": "2026-12-05T03:20:54-05:00",
      "why": "same method"
     },
     {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(thryd)",
+     "id": "nigeria.interactwith",
+     "title": "nigeria.interactwith(freak)",
      "run": "run-10dc",
-     "job": "j27",
-     "at": "2026-12-02T04:53:20-05:00",
+     "job": "j44",
+     "at": "2026-12-04T19:03:52-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-10dc"
+   "faded": false,
+   "last_run": "run-ff3591"
   },
   "tmiwil.set": {
    "object": "tmiwil",
@@ -56500,14 +56529,14 @@
      ],
      "consequence": "What just happened: The bedroom is close to ninety degrees, the fan has given up, and your reach across the bed goes unanswered again, her back turned, her breathing too careful for sleep.",
      "consequence_job": "j13",
-     "resolved": "bed.interactwith(who=taiwo:Person) from j12",
+     "resolved": "bed.interactwith(who=titi:Person) from j11",
      "injected": [
       {
        "param": "who",
        "class": "Person",
-       "instance": "taiwo",
+       "instance": "titi",
        "from_run": "run-ff3591",
-       "from_job": "j12",
+       "from_job": "j11",
        "source": "pick"
       }
      ]
@@ -56779,7 +56808,8 @@
    "object": "bed",
    "method": "set",
    "args": [
-    "dye"
+    "dye",
+    "nigeria"
    ],
    "runs": [
     "run-ff3591"
@@ -56792,8 +56822,35 @@
     "emoji": "",
     "at": "2026-12-05T03:20:54-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "bed.set(nigeria)",
+     "emoji": "🎲",
+     "arg": "nigeria",
+     "run": "run-ff3591",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "- nigeria happened to him",
+       "year": "2026",
+       "id": "2026000704725233869"
+      }
+     ],
+     "consequence": "📖 Now: In the morning you cancel the investor call, and the two of you head out together to the new yam festival in her mother's town, phones left on the bedside table.",
+     "consequence_job": "j14",
+     "resolved": "bed.set(what=bedmid:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bedmid",
+       "from_run": "run-ff3591",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "bed.set(dye)",
      "emoji": "",
@@ -56839,35 +56896,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "life.set",
+     "title": "life.set(hard)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "brother.set",
+     "title": "brother.set(life)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.set",
+     "title": "bed.set(dye)",
+     "run": "run-ff3591",
+     "job": "j10",
+     "at": "2026-12-05T03:20:54-05:00",
+     "why": "same method"
+    },
+    {
      "id": "egbe.set",
      "title": "egbe.set(notyn)",
      "run": "run-ff3591",
      "job": "j9",
      "at": "2026-12-05T02:54:02-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.set",
-     "title": "god.set(money)",
-     "run": "run-10dc",
-     "job": "j44",
-     "at": "2026-12-04T19:03:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "nigeria.set",
-     "title": "nigeria.set(owns)",
-     "run": "run-10dc",
-     "job": "j42",
-     "at": "2026-12-04T03:18:05-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.set",
-     "title": "god.set(agenda)",
-     "run": "run-10dc",
-     "job": "j41",
-     "at": "2026-12-04T02:18:36-05:00",
      "why": "same method"
     }
    ],
@@ -56902,12 +56959,12 @@
      "tweets": [],
      "consequence": "#ENDBADGOVERNANCE #EndSARS”, then someone beside you cries “stand dye, no move o!”, then another voice says “i wish my hard work would turn into massive success more quickly”, and then one more voice says “#jbd - so now i have to #thryd thi",
      "consequence_job": "j11",
-     "resolved": "endbadgovernance.receives(what=bedmid:Thing) from j10",
+     "resolved": "endbadgovernance.receives(what=dye:Thing) from j10",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bedmid",
+       "instance": "dye",
        "from_run": "run-ff3591",
        "from_job": "j10",
        "source": "pick"
@@ -57474,6 +57531,99 @@
      "run": "run-10dc",
      "job": "j42",
      "at": "2026-12-04T03:18:05-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-ff3591"
+  },
+  "life.remembers": {
+   "object": "life",
+   "method": "remembers",
+   "args": [
+    "girl"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j13",
+    "card": "w13",
+    "title": "life.remembers(girl)",
+    "emoji": "🦋",
+    "at": "2026-12-05T17:48:42-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "life.remembers(girl)",
+     "emoji": "🦋",
+     "arg": "girl",
+     "run": "run-ff3591",
+     "job": "j13",
+     "tweets": [],
+     "consequence": "Somewhere in the telling she laughs and says she has lost track of where she even is anymore, between the old life and this new one with money in it.",
+     "consequence_job": "j14",
+     "resolved": "life.remembers(what=girl:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "girl",
+       "from_run": "run-ff3591",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "girl",
+      "first_run": "run-ff3591",
+      "first_job": "j13"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "thryd.remembers",
+     "title": "thryd.remembers(ami)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ancestors.remembers",
+     "title": "ancestors.remembers(awa)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.remembers",
+     "title": "thryd.remembers(jbd)",
+     "run": "run-ff3591",
+     "job": "j10",
+     "at": "2026-12-05T03:20:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.remembers",
+     "title": "seniorgehs.remembers(straight)",
+     "run": "run-ff3591",
+     "job": "j9",
+     "at": "2026-12-05T02:54:02-05:00",
      "why": "same method"
     }
    ],
@@ -63083,7 +63233,8 @@
    "life.return",
    "life.set",
    "life.dance",
-   "life.run"
+   "life.run",
+   "life.remembers"
   ],
   "life_works_heija_figure": [
    "person.rest"
@@ -83831,6 +83982,14 @@
     "funcs": [
      "know.change"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "aeb19bc06ada",
+    "title": "715. new culture",
+    "funcs": [
+     "thryd.receives"
+    ]
    }
   ],
   "news_figure": [
@@ -85864,6 +86023,16 @@
     ]
    }
   ],
+  "properties_line_figure": [
+   {
+    "scope": "safe",
+    "from": "5416883ba248",
+    "title": "827. the properties of a line",
+    "funcs": [
+     "thryd.interactwith"
+    ]
+   }
+  ],
   "ptsd_figure": [
    {
     "scope": "safe",
@@ -87656,6 +87825,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -87666,6 +87836,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -87677,6 +87848,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -87687,6 +87859,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -87698,6 +87871,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -87708,6 +87882,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -87719,6 +87894,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -87729,6 +87905,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -87740,6 +87917,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -87750,6 +87928,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -87761,6 +87940,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -87771,6 +87951,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89037,6 +89218,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89047,6 +89229,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89058,6 +89241,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89068,6 +89252,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89079,6 +89264,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89089,6 +89275,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89100,6 +89287,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89110,6 +89298,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89121,6 +89310,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89131,6 +89321,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89142,6 +89333,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89152,6 +89344,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -89163,6 +89356,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
      "ancestors.remembers",
@@ -89173,6 +89367,7 @@
      "seniorgehs.remembers",
      "egbe.set",
      "bed.interactwith",
+     "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
      "thryd.receives"
@@ -93943,6 +94138,7 @@
     "thryd.receives",
     "seniorboys.receives",
     "life.set",
+    "thryd.interactwith",
     "bed.interactwith",
     "egbe.set",
     "seniorgehs.remembers",
@@ -93952,7 +94148,8 @@
     "thryd.remembers",
     "ancestors.remembers",
     "brother.set",
-    "red_white_cap.interactwith"
+    "red_white_cap.interactwith",
+    "life.remembers"
    ]
   },
   "run-g1-A": {
@@ -95254,6 +95451,13 @@
    "title": "powerhouses1: ojuelegba",
    "funcs": [
     "well.loosely"
+   ],
+   "runs": []
+  },
+  "5416883ba248": {
+   "title": "827. the properties of a line",
+   "funcs": [
+    "thryd.interactwith"
    ],
    "runs": []
   },
@@ -96592,6 +96796,13 @@
     "run-44583f"
    ]
   },
+  "aeb19bc06ada": {
+   "title": "715. new culture",
+   "funcs": [
+    "thryd.receives"
+   ],
+   "runs": []
+  },
   "af47cc8c368e": {
    "title": "1219. promiscuity",
    "funcs": [
@@ -97284,6 +97495,7 @@
     "thryd.receives",
     "seniorboys.receives",
     "life.set",
+    "thryd.interactwith",
     "bed.interactwith",
     "egbe.set",
     "seniorgehs.remembers",
@@ -97293,7 +97505,8 @@
     "thryd.remembers",
     "ancestors.remembers",
     "brother.set",
-    "red_white_cap.interactwith"
+    "red_white_cap.interactwith",
+    "life.remembers"
    ],
    "runs": [
     "run-ff3591"
@@ -98523,7 +98736,8 @@
    "b02906d784b9"
   ],
   "1*oQ4TekiFK5_Po9GKLDmDKw.gif": [
-   "9f3dc89806c5"
+   "9f3dc89806c5",
+   "aeb19bc06ada"
   ],
   "1*H3ALorbzXYVmueNxa4R3bw.gif": [
    "77ac300cba05"
@@ -98620,6 +98834,9 @@
   ],
   "1*OH_gobwb3zcC715bRdm3lg.gif": [
    "5dd267d18a0c"
+  ],
+  "1*FxlPmmpigT0FYuVmdqp2ew.gif": [
+   "5416883ba248"
   ],
   "1*VwZzSGSc0bm9yx46cKg7Dg.gif": [
    "4087b0c6add2"
@@ -99842,7 +100059,8 @@
   "1*oQ4TekiFK5_Po9GKLDmDKw.gif": {
    "runs": [],
    "safes": [
-    "9f3dc89806c5"
+    "9f3dc89806c5",
+    "aeb19bc06ada"
    ]
   },
   "1*aihswOSkhxhlyUNdUJVa9w.gif": {
@@ -100091,6 +100309,12 @@
    "runs": [],
    "safes": [
     "290e162c303f"
+   ]
+  },
+  "1*FxlPmmpigT0FYuVmdqp2ew.gif": {
+   "runs": [],
+   "safes": [
+    "5416883ba248"
    ]
   },
   "1*iHNgPuPsQmiETkyo9kIgGw.gif": {
@@ -101240,7 +101464,8 @@
    "life.return",
    "life.set",
    "life.dance",
-   "life.run"
+   "life.run",
+   "life.remembers"
   ],
   "like": [
    "like.about"
@@ -103154,5 +103379,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T16:05:24-05:00"
+ "updated": "2026-12-05T17:51:38-05:00"
 }

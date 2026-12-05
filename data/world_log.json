@@ -6119,7 +6119,7 @@
   },
   "run-ff3591": {
    "forked_from": "safe:e5d714f5593c",
-   "head": "9f135ca952",
+   "head": "31e43fe028",
    "commits": [
     {
      "id": "e9987b5862",
@@ -6412,10 +6412,6 @@
       "instances": [
        [
         "dye",
-        "Thing"
-       ],
-       [
-        "bedmid",
         "Thing"
        ],
        [
@@ -6923,10 +6919,6 @@
         "Manner"
        ],
        [
-        "taiwo",
-        "Person"
-       ],
-       [
         "ami",
         "Thing"
        ]
@@ -6934,11 +6926,11 @@
      }
     },
     {
-     "id": "0053187288",
+     "id": "9b5ce03913",
      "parent": "c709458339",
      "branch": "run-ff3591",
      "job": "j13",
-     "at": "2026-12-05T08:50:41-0500",
+     "at": "2026-12-05T17:48:42-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -6950,6 +6942,132 @@
         "code": "mount_mercy.interactwith(ikorodu){ ikorodu.receives(mount_mercy.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_5c95984813",
+        "object": "bed",
+        "kind": "state",
+        "code": "bed.set('nigeria', 'nigeria happened, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1ddb954586",
+        "object": "cell_phone",
+        "kind": "consequence",
+        "code": "cell_phone.receives(bed.nigeria); cell_phone.set('missed_calls', 'nigeria happened');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dc692eb7b1",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.interactwith(taiwo);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d907ed527d",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(thryd.state); bed.set('state', 'i don’t know where i am, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5b2769cf3e",
+        "object": "life",
+        "kind": "state",
+        "code": "life.set('girl', 'girl of my dreams 🎤🎤🎤');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ad39304d16",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(life.girl); bed.set('girl', 'girl of my dreams 🎤🎤🎤, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bc660a7690",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.receives(bed.mid);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_17009d57d0",
+        "object": "cell_phone",
+        "kind": "consequence",
+        "code": "cell_phone.receives(thryd.mid); cell_phone.set('mid', 'thryd eez working');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 9,
+      "functions": [
+       {
+        "func": "thryd.receives",
+        "title": "thryd.receives(bed.mid)",
+        "op": "call"
+       },
+       {
+        "func": "thryd.interactwith",
+        "title": "thryd.interactwith(taiwo)",
+        "op": "call"
+       },
+       {
+        "func": "bed.set",
+        "title": "bed.set(nigeria)",
+        "op": "call"
+       },
+       {
+        "func": "life.remembers",
+        "title": "life.remembers(girl)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "bedmid",
+        "Thing"
+       ],
+       [
+        "taiwo",
+        "Person"
+       ],
+       [
+        "nigeria",
+        "Thing"
+       ],
+       [
+        "girl",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "3d211d5bff",
+     "parent": "9b5ce03913",
+     "branch": "run-ff3591",
+     "job": "j14",
+     "at": "2026-12-05T17:50:05-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_192d8a0d16",
+        "object": "new_yuwa_running",
+        "kind": "func_call",
+        "code": "new_yuwa_running.interactwith(flexes_figure);",
+        "scope": null,
+        "cause_id": null
        }
       ],
       "facts_total": 1,
@@ -6958,8 +7076,8 @@
      }
     },
     {
-     "id": "9f135ca952",
-     "parent": "0053187288",
+     "id": "31e43fe028",
+     "parent": "3d211d5bff",
      "branch": "run-ff3591",
      "job": "j20",
      "at": "2026-12-05T15:05:07-0500",
@@ -7208,7 +7326,7 @@
   },
   "run-5a58c4": {
    "forked_from": "safe:f81f21521253",
-   "head": "e7dcf9e93b",
+   "head": "98a1d231d4",
    "commits": [
     {
      "id": "f8dbb5df08",
@@ -7955,7 +8073,7 @@
      }
     },
     {
-     "id": "94bae7f1a5",
+     "id": "0bbd4a9aa6",
      "parent": "6a294b3aa9",
      "branch": "run-5a58c4",
      "job": "j6",
@@ -8445,14 +8563,14 @@
         "cause_id": null
        }
       ],
-      "facts_total": 156,
+      "facts_total": 157,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "9dbf0341a4",
-     "parent": "94bae7f1a5",
+     "id": "87365d7bc4",
+     "parent": "0bbd4a9aa6",
      "branch": "run-5a58c4",
      "job": "j7",
      "at": "2026-11-17T11:01:50-0500",
@@ -8619,8 +8737,8 @@
      }
     },
     {
-     "id": "ee974c25fe",
-     "parent": "9dbf0341a4",
+     "id": "437b842c21",
+     "parent": "87365d7bc4",
      "branch": "run-5a58c4",
      "job": "j8",
      "at": "2026-11-17T15:14:25-0500",
@@ -8747,8 +8865,8 @@
      }
     },
     {
-     "id": "063d53ce14",
-     "parent": "ee974c25fe",
+     "id": "2b281d5f29",
+     "parent": "437b842c21",
      "branch": "run-5a58c4",
      "job": "j12",
      "at": "2026-12-05T01:01:01-0500",
@@ -8771,8 +8889,8 @@
      }
     },
     {
-     "id": "c9b35f2c14",
-     "parent": "063d53ce14",
+     "id": "08edb02f92",
+     "parent": "2b281d5f29",
      "branch": "run-5a58c4",
      "job": "j22",
      "at": "2026-11-16T23:37:14-05:00",
@@ -8894,8 +9012,8 @@
      }
     },
     {
-     "id": "b1add42c64",
-     "parent": "c9b35f2c14",
+     "id": "65c265044b",
+     "parent": "08edb02f92",
      "branch": "run-5a58c4",
      "job": "j23",
      "at": "2026-11-16T23:50:03-05:00",
@@ -8920,8 +9038,8 @@
      }
     },
     {
-     "id": "08e39eb9d2",
-     "parent": "b1add42c64",
+     "id": "6059f8f271",
+     "parent": "65c265044b",
      "branch": "run-5a58c4",
      "job": "j24",
      "at": "2026-11-17T00:02:09-05:00",
@@ -8974,8 +9092,8 @@
      }
     },
     {
-     "id": "9652a1699b",
-     "parent": "08e39eb9d2",
+     "id": "8ea56f8318",
+     "parent": "6059f8f271",
      "branch": "run-5a58c4",
      "job": "j25",
      "at": "2026-11-17T10:35:56-05:00",
@@ -9110,8 +9228,8 @@
      }
     },
     {
-     "id": "330fd85b61",
-     "parent": "9652a1699b",
+     "id": "7f4b800245",
+     "parent": "8ea56f8318",
      "branch": "run-5a58c4",
      "job": "j26",
      "at": "2026-11-17T11:07:01-05:00",
@@ -9136,8 +9254,8 @@
      }
     },
     {
-     "id": "e0059d16d9",
-     "parent": "330fd85b61",
+     "id": "2b5eafbb2c",
+     "parent": "7f4b800245",
      "branch": "run-5a58c4",
      "job": "j27",
      "at": "2026-11-17T11:22:49-05:00",
@@ -9171,8 +9289,8 @@
      }
     },
     {
-     "id": "1e9d5b2c9a",
-     "parent": "e0059d16d9",
+     "id": "bca588af8a",
+     "parent": "2b5eafbb2c",
      "branch": "run-5a58c4",
      "job": "j28",
      "at": "2026-11-17T12:06:03-05:00",
@@ -9192,8 +9310,8 @@
      }
     },
     {
-     "id": "2434d1b7f2",
-     "parent": "1e9d5b2c9a",
+     "id": "b1af98ba10",
+     "parent": "bca588af8a",
      "branch": "run-5a58c4",
      "job": "j29",
      "at": "2026-11-17T12:30:30-05:00",
@@ -9302,8 +9420,8 @@
      }
     },
     {
-     "id": "fa86139856",
-     "parent": "2434d1b7f2",
+     "id": "0d8d259fc2",
+     "parent": "b1af98ba10",
      "branch": "run-5a58c4",
      "job": "j30",
      "at": "2026-11-17T14:49:47-05:00",
@@ -9361,8 +9479,8 @@
      }
     },
     {
-     "id": "8ec7f33c35",
-     "parent": "fa86139856",
+     "id": "dd40497222",
+     "parent": "0d8d259fc2",
      "branch": "run-5a58c4",
      "job": "j31",
      "at": "2026-11-17T15:19:01-05:00",
@@ -9425,8 +9543,8 @@
      }
     },
     {
-     "id": "a9b00f6f73",
-     "parent": "8ec7f33c35",
+     "id": "06813208cb",
+     "parent": "dd40497222",
      "branch": "run-5a58c4",
      "job": "j32",
      "at": "2026-11-17T15:46:37-05:00",
@@ -9494,8 +9612,8 @@
      }
     },
     {
-     "id": "8662622b6c",
-     "parent": "a9b00f6f73",
+     "id": "6f071a801b",
+     "parent": "06813208cb",
      "branch": "run-5a58c4",
      "job": "j33",
      "at": "2026-11-17T16:04:47-05:00",
@@ -9635,8 +9753,8 @@
      }
     },
     {
-     "id": "a229442f2e",
-     "parent": "8662622b6c",
+     "id": "6bb4d4d024",
+     "parent": "6f071a801b",
      "branch": "run-5a58c4",
      "job": "j34",
      "at": "2026-11-17T16:22:07-05:00",
@@ -9671,8 +9789,8 @@
      }
     },
     {
-     "id": "6c38ea6f6e",
-     "parent": "a229442f2e",
+     "id": "0e8be3edcd",
+     "parent": "6bb4d4d024",
      "branch": "run-5a58c4",
      "job": "j35",
      "at": "2026-11-17T16:53:36-05:00",
@@ -9702,8 +9820,8 @@
      }
     },
     {
-     "id": "f696aaa3c9",
-     "parent": "6c38ea6f6e",
+     "id": "d8ea49383f",
+     "parent": "0e8be3edcd",
      "branch": "run-5a58c4",
      "job": "j36",
      "at": "2026-11-23T23:51:56-05:00",
@@ -9728,8 +9846,8 @@
      }
     },
     {
-     "id": "0b54ed7f4f",
-     "parent": "f696aaa3c9",
+     "id": "dae8483960",
+     "parent": "d8ea49383f",
      "branch": "run-5a58c4",
      "job": "j37",
      "at": "2026-11-24T00:13:33-05:00",
@@ -9749,8 +9867,8 @@
      }
     },
     {
-     "id": "03fa0ccf17",
-     "parent": "0b54ed7f4f",
+     "id": "b35c8f0079",
+     "parent": "dae8483960",
      "branch": "run-5a58c4",
      "job": "j38",
      "at": "2026-11-24T00:34:37-05:00",
@@ -9770,8 +9888,8 @@
      }
     },
     {
-     "id": "1eba7113b8",
-     "parent": "03fa0ccf17",
+     "id": "dfabf5c233",
+     "parent": "b35c8f0079",
      "branch": "run-5a58c4",
      "job": "j39",
      "at": "2026-11-24T00:49:15-05:00",
@@ -9806,8 +9924,8 @@
      }
     },
     {
-     "id": "59a6500444",
-     "parent": "1eba7113b8",
+     "id": "cd3044a1c8",
+     "parent": "dfabf5c233",
      "branch": "run-5a58c4",
      "job": "j40",
      "at": "2026-11-24T00:57:57-05:00",
@@ -9827,8 +9945,8 @@
      }
     },
     {
-     "id": "71728a1794",
-     "parent": "59a6500444",
+     "id": "d7cfdf63dd",
+     "parent": "cd3044a1c8",
      "branch": "run-5a58c4",
      "job": "j41",
      "at": "2026-11-24T01:08:32-05:00",
@@ -9862,8 +9980,8 @@
      }
     },
     {
-     "id": "df7e20d005",
-     "parent": "71728a1794",
+     "id": "2205f7c299",
+     "parent": "d7cfdf63dd",
      "branch": "run-5a58c4",
      "job": "j42",
      "at": "2026-11-24T01:36:54-05:00",
@@ -9883,8 +10001,8 @@
      }
     },
     {
-     "id": "539ead06d3",
-     "parent": "df7e20d005",
+     "id": "67c67b7b95",
+     "parent": "2205f7c299",
      "branch": "run-5a58c4",
      "job": "j43",
      "at": "2026-11-24T01:36:54-05:00",
@@ -9904,8 +10022,8 @@
      }
     },
     {
-     "id": "a8578273a1",
-     "parent": "539ead06d3",
+     "id": "dd50a77f9b",
+     "parent": "67c67b7b95",
      "branch": "run-5a58c4",
      "job": "j44",
      "at": "2026-11-24T01:53:26-05:00",
@@ -9930,8 +10048,8 @@
      }
     },
     {
-     "id": "d51b12c955",
-     "parent": "a8578273a1",
+     "id": "98ff50d88a",
+     "parent": "dd50a77f9b",
      "branch": "run-5a58c4",
      "job": "j45",
      "at": "2026-11-24T01:59:41-05:00",
@@ -9961,8 +10079,8 @@
      }
     },
     {
-     "id": "2fbe13e84a",
-     "parent": "d51b12c955",
+     "id": "8027f076e0",
+     "parent": "98ff50d88a",
      "branch": "run-5a58c4",
      "job": "j46",
      "at": "2026-11-24T02:29:16-05:00",
@@ -9987,8 +10105,8 @@
      }
     },
     {
-     "id": "f44c7e9821",
-     "parent": "2fbe13e84a",
+     "id": "c1dc824962",
+     "parent": "8027f076e0",
      "branch": "run-5a58c4",
      "job": "j47",
      "at": "2026-11-24T13:57:15-05:00",
@@ -10022,8 +10140,8 @@
      }
     },
     {
-     "id": "cb59ff53e3",
-     "parent": "f44c7e9821",
+     "id": "3bb0cbfbd3",
+     "parent": "c1dc824962",
      "branch": "run-5a58c4",
      "job": "j48",
      "at": "2026-11-24T14:16:40-05:00",
@@ -10057,8 +10175,8 @@
      }
     },
     {
-     "id": "70387793e1",
-     "parent": "cb59ff53e3",
+     "id": "e7bdffde81",
+     "parent": "3bb0cbfbd3",
      "branch": "run-5a58c4",
      "job": "j50",
      "at": "2026-11-24T14:47:12-05:00",
@@ -10083,8 +10201,8 @@
      }
     },
     {
-     "id": "d1bf392537",
-     "parent": "70387793e1",
+     "id": "75ac2ed19e",
+     "parent": "e7bdffde81",
      "branch": "run-5a58c4",
      "job": "j51",
      "at": "2026-11-24T14:55:34-05:00",
@@ -10118,8 +10236,8 @@
      }
     },
     {
-     "id": "906e74c986",
-     "parent": "d1bf392537",
+     "id": "0e030fa1c5",
+     "parent": "75ac2ed19e",
      "branch": "run-5a58c4",
      "job": "j52",
      "at": "2026-11-24T15:12:14-05:00",
@@ -10153,8 +10271,8 @@
      }
     },
     {
-     "id": "308e5a6270",
-     "parent": "906e74c986",
+     "id": "67a84b0624",
+     "parent": "0e030fa1c5",
      "branch": "run-5a58c4",
      "job": "j53",
      "at": "2026-11-24T15:31:13-05:00",
@@ -10197,8 +10315,8 @@
      }
     },
     {
-     "id": "e91c25f443",
-     "parent": "308e5a6270",
+     "id": "b02841048d",
+     "parent": "67a84b0624",
      "branch": "run-5a58c4",
      "job": "j54",
      "at": "2026-11-24T16:23:43-05:00",
@@ -10232,8 +10350,8 @@
      }
     },
     {
-     "id": "05cbd1267c",
-     "parent": "e91c25f443",
+     "id": "857124460b",
+     "parent": "b02841048d",
      "branch": "run-5a58c4",
      "job": "j55",
      "at": "2026-11-24T18:10:30-05:00",
@@ -10263,8 +10381,8 @@
      }
     },
     {
-     "id": "23f814f3a5",
-     "parent": "05cbd1267c",
+     "id": "515e07dab6",
+     "parent": "857124460b",
      "branch": "run-5a58c4",
      "job": "j56",
      "at": "2026-11-24T18:26:04-05:00",
@@ -10289,8 +10407,8 @@
      }
     },
     {
-     "id": "5c6d828f84",
-     "parent": "23f814f3a5",
+     "id": "2bf848d425",
+     "parent": "515e07dab6",
      "branch": "run-5a58c4",
      "job": "j58",
      "at": "2026-11-24T18:36:39-05:00",
@@ -10324,8 +10442,8 @@
      }
     },
     {
-     "id": "d7f3565de0",
-     "parent": "5c6d828f84",
+     "id": "aba2255254",
+     "parent": "2bf848d425",
      "branch": "run-5a58c4",
      "job": "j59",
      "at": "2026-11-24T18:44:48-05:00",
@@ -10377,8 +10495,8 @@
      }
     },
     {
-     "id": "052bcfd5fc",
-     "parent": "d7f3565de0",
+     "id": "bcdb4d7800",
+     "parent": "aba2255254",
      "branch": "run-5a58c4",
      "job": "j62",
      "at": "2026-11-24T19:33:28-05:00",
@@ -10421,8 +10539,8 @@
      }
     },
     {
-     "id": "74d5dffdc3",
-     "parent": "052bcfd5fc",
+     "id": "9d22f46d0f",
+     "parent": "bcdb4d7800",
      "branch": "run-5a58c4",
      "job": "j63",
      "at": "2026-11-24T20:00:45-05:00",
@@ -10465,8 +10583,8 @@
      }
     },
     {
-     "id": "5408e6c243",
-     "parent": "74d5dffdc3",
+     "id": "bc98196575",
+     "parent": "9d22f46d0f",
      "branch": "run-5a58c4",
      "job": "j64",
      "at": "2026-11-24T20:14:19-05:00",
@@ -10500,8 +10618,8 @@
      }
     },
     {
-     "id": "21e270ccdf",
-     "parent": "5408e6c243",
+     "id": "f87f7181df",
+     "parent": "bc98196575",
      "branch": "run-5a58c4",
      "job": "j65",
      "at": "2026-11-24T21:42:09-05:00",
@@ -10526,8 +10644,8 @@
      }
     },
     {
-     "id": "e7dcf9e93b",
-     "parent": "21e270ccdf",
+     "id": "98a1d231d4",
+     "parent": "f87f7181df",
      "branch": "run-5a58c4",
      "job": "j66",
      "at": "2026-11-24T21:47:08-05:00",
@@ -42312,11 +42430,11 @@
   "run-9780ba": "feaff82f5b",
   "run-b9b963": "32f016232b",
   "run-0bd7c0": "13d5d72036",
-  "run-ff3591": "9f135ca952",
+  "run-ff3591": "31e43fe028",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
-  "run-5a58c4": "e7dcf9e93b",
+  "run-5a58c4": "98a1d231d4",
   "run-g1-B": "6a55d263b3",
   "run-2eb42d": "6f8db160ef",
   "run-qa": "e4b61114ec",
@@ -42340,6 +42458,6 @@
   "run-606ed7": "682ddc27b0",
   "run-10dc": "aa402341f0"
  },
- "commits": 377,
- "updated": "2026-12-05T15:32:19-05:00"
+ "commits": 378,
+ "updated": "2026-12-05T17:51:37-05:00"
 }
