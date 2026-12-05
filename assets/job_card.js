@@ -36,6 +36,13 @@
     '#aicard .aicprompt .lead{font:600 10.5px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#c9a95a;margin-right:6px;vertical-align:1px}',
     '#aicard .aicprompt p.now{padding:8px 10px;border-left:2px solid #ffd76a;background:rgba(255,215,106,.07);border-radius:0 8px 8px 0;color:#fff6df}',
     '#aicard .aicprompt p.tap{font:italic 400 12.5px/1.45 ThrydRead,Georgia,serif;color:#a59f91}',
+    /* v693: hold What/Now while a milk narration is pending; fade the real text in once. */
+    '#aicard .aicprompt.narrhold{min-height:5.2em;position:relative;overflow:hidden;border-radius:8px;background:rgba(255,215,106,.04)}',
+    '#aicard .aicprompt.narrhold .narrshimmer{flex:1 1 auto;min-height:5.2em;border-radius:8px;background:linear-gradient(90deg,rgba(255,215,106,0) 0%,rgba(255,215,106,.1) 42%,rgba(255,215,106,.2) 50%,rgba(255,215,106,.1) 58%,rgba(255,215,106,0) 100%);background-size:180% 100%;animation:thrydNarrShimmer 2.4s ease-in-out infinite}',
+    '@keyframes thrydNarrShimmer{0%{background-position:120% 0}100%{background-position:-20% 0}}',
+    '#aicard .aicprompt.narrfade{animation:thrydNarrFade .7s ease}',
+    '@keyframes thrydNarrFade{from{opacity:0}to{opacity:1}}',
+    '@media (prefers-reduced-motion:reduce){#aicard .aicprompt.narrhold .narrshimmer{animation:none;background:rgba(255,215,106,.08)}#aicard .aicprompt.narrfade{animation:none}}',
     '#aicard .aichelt{color:#8a8476;font:400 11px/1.45 ui-sans-serif,system-ui,sans-serif;padding-top:2px;border-top:1px dashed rgba(255,255,255,.08)}',
     '#aicard .aicopts{display:flex;flex-direction:column;gap:6px}',
     '#aicard .aiccollab{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.38;color:rgba(244,244,248,.86)}',
@@ -183,6 +190,9 @@
   // origin raw (and Pages) every 2 s so the next card appears without a GitHub Pages build.
   const FAST_POLL_MS = 2000;
   let card = null, cardSig = '', pollId = 0, userClose = false, sending = false;
+  // v693: once a job's What/Now has been shown, do not replace it, except the one pending-to-final fade.
+  const NARR_TIMEOUT_MS = 180000;
+  let shownNarr = null, narrTimer = 0;
   let meta = null; // v629: newest fetched payload (seat line / pending / lock), even while a sent card is kept
   // Selection lives in JS, not only in the DOM, so a poll / re-render never wipes a pick (v621).
   let sel = {job: null, values: new Set(), text: ''};
@@ -665,12 +675,22 @@
   }
 
   const LEADS = [/^(Where things stand:)\s*/i, /^(What just happened:)\s*/i, /^(\ud83d\udcd6 Now:)\s*/];
-  function promptEl(text){
+  function promptEl(text, hold, fade){
     const lines = stripTownhallEcho(String(text || '')).split('\n').map(x => x.trim()).filter(Boolean);
     const frag = document.createDocumentFragment();
-    if(!lines.length) return frag;
-    const t = document.createElement('div'); t.className = 'aictitle'; t.textContent = lines[0]; frag.appendChild(t);
-    const body = document.createElement('div'); body.className = 'aicprompt';
+    if(!lines.length && !hold) return frag;
+    const wrap = document.createElement('div'); wrap.className = 'aicnarr';
+    const t = document.createElement('div'); t.className = 'aictitle'; t.textContent = (lines[0] || ''); wrap.appendChild(t);
+    const body = document.createElement('div'); body.className = 'aicprompt' + (hold ? ' narrhold' : '') + (fade ? ' narrfade' : '');
+    if(hold){
+      const sh = document.createElement('div'); sh.className = 'narrshimmer';
+      sh.setAttribute('role', 'status');
+      sh.setAttribute('aria-label', 'the story is unfolding\u2026');
+      body.appendChild(sh);
+      wrap.appendChild(body);
+      frag.appendChild(wrap);
+      return frag;
+    }
     lines.slice(1).forEach(line => {
       const p = document.createElement('p');
       let lead = null;
@@ -681,7 +701,8 @@
       p.appendChild(document.createTextNode(line));
       body.appendChild(p);
     });
-    frag.appendChild(body);
+    wrap.appendChild(body);
+    frag.appendChild(wrap);
     return frag;
   }
 
@@ -1195,12 +1216,68 @@ function stripTweetUrls(s){
     return box.children.length ? box : null;
   }
 
+
+  function narrKey(j){ return (j && j.run && j.job) ? (j.run + '|' + j.job) : ''; }
+  function armNarrTimeout(){
+    if(narrTimer){ clearTimeout(narrTimer); narrTimer = 0; }
+    if(!shownNarr || shownNarr.state !== 'hold') return;
+    const start = shownNarr.requestedAt || shownNarr.since;
+    const wait = Math.max(0, NARR_TIMEOUT_MS - (Date.now() - start));
+    narrTimer = setTimeout(function(){
+      narrTimer = 0;
+      if(!shownNarr || shownNarr.state !== 'hold') return;
+      shownNarr.state = 'fallback';
+      shownNarr.text = shownNarr.fallback || (card && card.prompt) || '';
+      if(card && narrKey(card) === shownNarr.key){
+        card = Object.assign({}, card, {prompt: shownNarr.text, narration_pending: false, _narrHold: false, _narrFade: true});
+        cardSig = JSON.stringify(Object.assign({}, card, {at: null, _narrHold: null, _narrFade: null, narration_pending: null, narration_requested_at: null}));
+        if(box() && box().classList.contains('on')) render();
+      }
+    }, wait);
+  }
+  function holdNarration(j){
+    // Only milk cards with narration_pending (or one already held for this job) change What/Now behaviour.
+    // Bones, and milk cards that arrive already finished, stay as they are.
+    if(!j || !j.job || j.preview) return j;
+    const key = narrKey(j);
+    const pending = !!j.narration_pending;
+    const reqAt = (function(){ const n = Date.parse(j.narration_requested_at || ''); return isFinite(n) ? n : 0; })();
+    if(!shownNarr || shownNarr.key !== key){
+      if(!pending) return j;
+      shownNarr = {key: key, job: j.job, run: j.run, state: 'hold', since: Date.now(), requestedAt: reqAt || Date.now(), fallback: j.prompt, text: ''};
+      armNarrTimeout();
+      return Object.assign({}, j, {_narrHold: true});
+    }
+    if(shownNarr.state === 'final' || shownNarr.state === 'fallback'){
+      return Object.assign({}, j, {prompt: shownNarr.text, _narrHold: false, _narrFade: false});
+    }
+    // still in hold
+    const start = shownNarr.requestedAt || shownNarr.since;
+    if(pending && (Date.now() - start) < NARR_TIMEOUT_MS){
+      if(!shownNarr.fallback && j.prompt) shownNarr.fallback = j.prompt;
+      return Object.assign({}, j, {_narrHold: true});
+    }
+    if(pending || (Date.now() - start) >= NARR_TIMEOUT_MS){
+      shownNarr.state = 'fallback';
+      shownNarr.text = shownNarr.fallback || j.prompt;
+      if(narrTimer){ clearTimeout(narrTimer); narrTimer = 0; }
+      return Object.assign({}, j, {prompt: shownNarr.text, _narrHold: false, _narrFade: true});
+    }
+    // pending cleared: fade the real narration in once
+    shownNarr.state = 'final';
+    shownNarr.text = j.prompt;
+    if(narrTimer){ clearTimeout(narrTimer); narrTimer = 0; }
+    return Object.assign({}, j, {prompt: shownNarr.text, _narrHold: false, _narrFade: true});
+  }
+
   function render(){
     const els = mount(); if(!els) return;
     const {jobEl, menuEl} = els;
     const c = card;
     if(c && sel.job !== c.job){ sel = {job: c.job, values: new Set(), text: ''}; }
     const keepScroll = (jobEl.querySelector('.aicbody') || jobEl).scrollTop;
+    const keepHold = (c && c._narrHold) ? jobEl.querySelector('.aicnarr:has(.aicprompt.narrhold)') : null;
+    if(keepHold) keepHold.remove();
     // --- job card (options scroll; typeline docked above the menu) ---
     jobEl.textContent = '';
     const alert = jobAlertEl(); if(alert) jobEl.appendChild(alert);
@@ -1226,7 +1303,9 @@ function stripTweetUrls(s){
       }
     } else {
       const locked = wasSent(c.job);
-      if(c.prompt) body.appendChild(promptEl(c.prompt));
+      if(c._narrHold && keepHold) body.appendChild(keepHold);
+      else if(c._narrHold) body.appendChild(promptEl(c.prompt, true, false));
+      else if(c.prompt) body.appendChild(promptEl(c.prompt, false, !!c._narrFade));
       if(c.helpText){ const h = document.createElement('div'); h.className = 'aichelt'; h.textContent = stripTweetUrls(stripTownhallEcho(c.helpText)); body.appendChild(h); }
       const col = (meta && meta.collab) || c.collab;
       if(col){ const cel = collabEl(col, locked); if(cel) body.appendChild(cel); if(col.trace) flashCollabTrace(col.trace); }
@@ -1732,7 +1811,8 @@ function stripTweetUrls(s){
       menus: j.menus, lines: lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
   }
   function showView(v){
-    const sig = JSON.stringify(Object.assign({}, v, {at: null}));
+    if(v && v.open && !v.preview) v = holdNarration(v);
+    const sig = JSON.stringify(Object.assign({}, v, {at: null, _narrHold: null, _narrFade: null}));
     if(card && sig === cardSig) return;
     card = v; cardSig = sig;
     if(box() && box().classList.contains('on')) render(); else paintJobBadge();
@@ -1775,8 +1855,9 @@ function stripTweetUrls(s){
   }
   function applyLive(j, src){
     {
+      j = holdNarration(j);
       const settled = settleSent(j);
-      const sig = JSON.stringify(Object.assign({}, j, {at: null}));
+      const sig = JSON.stringify(Object.assign({}, j, {at: null, _narrHold: null, _narrFade: null}));
       // After Send we wait on this job ('sent — next job coming'). When the
       // published card moves to the next jN, swap it in automatically.
       const metaChanged = JSON.stringify(Object.assign({}, meta || {}, {at: null})) !== sig;
