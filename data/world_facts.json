@@ -20556,20 +20556,31 @@
 "card": "j15",
 "other": null
 }
+],
+"victoria_island": [
+{
+"id": "wt_ece5486a0e",
+"kind": "func_call",
+"text": "Someone at the projector saw the victoria island passes over the can model hear.",
+"code": "victoria_island.passes(can_model_hear);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w16",
+"other": null
+},
+{
+"id": "wf_c1bd6f52ef",
+"kind": "consequence",
+"text": "The victoria island leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "can_model_hear.interactwith(victoria_island){ victoria_island.receives(can_model_hear.code); victoria_island.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j2",
+"other": "can_model_hear"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_0043647a66",
-"ts": "2026-12-05T03:36:16-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(ancestors.awa); bed.set('awa', 'awa ancestors go wrong, unanswered call mid-take');",
-"text": "ripple: bed.receives(ancestors.awa); bed.set('awa', 'awa ancestors go wrong, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j11"
-},
 {
 "id": "wt_086008c192",
 "ts": "2026-12-05T03:36:16-0500",
@@ -20998,6 +21009,17 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j15"
+},
+{
+"id": "wf_c1bd6f52ef",
+"ts": "2026-12-05T18:58:57-0500",
+"a": "can_model_hear",
+"b": "victoria_island",
+"code": "can_model_hear.interactwith(victoria_island){ victoria_island.receives(can_model_hear.code); victoria_island.remembers(ejiro, 'juju code'); }",
+"text": "The victoria island leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j2"
 }
 ],
 "memories": [
@@ -21101,5 +21123,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T18:47:35-0500"
+"updated": "2026-12-05T18:58:57-0500"
 }
