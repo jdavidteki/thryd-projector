@@ -1277,6 +1277,7 @@ function stripTweetUrls(s){
       go.textContent = waitingReceipt ? 'sending\u2026' : (locked ? 'sent \u2713' : (resendFor(c) ? '#thryd again' : '#thryd')); go.disabled = locked;
       // v649 (Jesuye 5:28 PM "instead of 'send', that button on god should be '#thryd'"): same send, new name
       go.setAttribute('aria-label', '#thryd \u2014 send your pick'); go.title = '#thryd \u2014 send your pick (Enter)';
+      go.addEventListener('pointerdown', () => { try{ if(!go.disabled) root.__thrydWakePing('thryd_button', currentRun() || ''); }catch(e){} }, {passive: true});   // v685: the first touch wakes the box, before any tap filter
       tapOnce(go, () => sendCard(go));
       row.append(n, go);
       dock.appendChild(row);
@@ -1420,10 +1421,21 @@ function stripTweetUrls(s){
   }
 
 
-  // v666: wake ping. Fire-and-forget POST to the Vercel wake proxy (signs server-side; no secret in the browser) so Chief of Staff's box wakes after an idle pause. 60 s client throttle.
-  if(!root.__thrydWakePing){ root.__thrydWakePing = function(action, run){
-    try{ const n = Date.now(); if(n - (root.__thrydLastWakeTs || 0) < 60000) return; root.__thrydLastWakeTs = n;
-      fetch('https://thryd-projector-wake.vercel.app/api/wake', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: String(action || 'thryd_button'), run: String(run || '')}), keepalive: true}).catch(() => {});
+  // v685 wake ping (Jesuye 5 Dec 2026 2:40 AM EST "thryd button should be enough. why didn't it wake you?"). Fire-and-forget POST to the Vercel wake proxy
+  // (signs server-side; no secret in the browser). v666-v684 sent application/json (CORS preflight) behind a silent 60 s throttle that was set before the
+  // request succeeded and swallowed every error. Now: text/plain (a simple request, no preflight), keepalive, sendBeacon fallback, a 8 s debounce that is
+  // released when the send fails, and the last outcome kept on window.__thrydWakeState for QA. Called on pointerdown of #thryd and again inside the send.
+  if(!root.__thrydWakePing || root.__thrydWakePingV !== 2){ root.__thrydWakePingV = 2; root.__thrydWakeState = root.__thrydWakeState || {n: 0};
+    root.__thrydWakePing = function(action, run){
+    try{ const n = Date.now(); if(n - (root.__thrydLastWakeTs || 0) < 8000) return; root.__thrydLastWakeTs = n;
+      const st = root.__thrydWakeState; st.n++; st.at = n; st.action = String(action || 'thryd_button'); st.status = 'sending'; st.via = 'fetch';
+      const url = 'https://thryd-projector-wake.vercel.app/api/wake';
+      const body = JSON.stringify({action: st.action, run: String(run || ''), ts: n});
+      const beacon = () => { try{ const ok = !!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], {type: 'text/plain;charset=UTF-8'}))); st.via = 'beacon'; st.status = ok ? 'beacon queued' : 'beacon refused'; if(!ok) root.__thrydLastWakeTs = 0; return ok; }catch(e){ root.__thrydLastWakeTs = 0; return false; } };
+      let p = null;
+      try{ p = fetch(url, {method: 'POST', keepalive: true, cache: 'no-store', headers: {'Content-Type': 'text/plain;charset=UTF-8'}, body: body}); }catch(e){ p = null; }
+      if(p && p.then) p.then(r => { st.status = r && r.status; if(r && r.status >= 500) root.__thrydLastWakeTs = 0; }, () => { beacon(); });
+      else beacon();
     }catch(e){} }; }
   async function sendCard(btn){
     try{ root.__thrydWakePing('card_send', currentRun() || ''); }catch(e){}

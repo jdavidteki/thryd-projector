@@ -170,10 +170,21 @@
     try{ const S = ST(); if(S && S.markQueued) S.markQueued(line, 'queued\u2026'); }catch(e){}
     try{ if(msg) msg.textContent = 'queued\u2026'; }catch(e){}
   }
-  // v666: wake ping. Fire-and-forget POST to the Vercel wake proxy (signs server-side; no secret in the browser) so Chief of Staff's box wakes after an idle pause. 60 s client throttle.
-  if(!root.__thrydWakePing){ root.__thrydWakePing = function(action, run){
-    try{ const n = Date.now(); if(n - (root.__thrydLastWakeTs || 0) < 60000) return; root.__thrydLastWakeTs = n;
-      fetch('https://thryd-projector-wake.vercel.app/api/wake', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: String(action || 'thryd_button'), run: String(run || '')}), keepalive: true}).catch(() => {});
+  // v685 wake ping (Jesuye 5 Dec 2026 2:40 AM EST "thryd button should be enough. why didn't it wake you?"). Fire-and-forget POST to the Vercel wake proxy
+  // (signs server-side; no secret in the browser). v666-v684 sent application/json (CORS preflight) behind a silent 60 s throttle that was set before the
+  // request succeeded and swallowed every error. Now: text/plain (a simple request, no preflight), keepalive, sendBeacon fallback, a 8 s debounce that is
+  // released when the send fails, and the last outcome kept on window.__thrydWakeState for QA. Called on pointerdown of #thryd and again inside the send.
+  if(!root.__thrydWakePing || root.__thrydWakePingV !== 2){ root.__thrydWakePingV = 2; root.__thrydWakeState = root.__thrydWakeState || {n: 0};
+    root.__thrydWakePing = function(action, run){
+    try{ const n = Date.now(); if(n - (root.__thrydLastWakeTs || 0) < 8000) return; root.__thrydLastWakeTs = n;
+      const st = root.__thrydWakeState; st.n++; st.at = n; st.action = String(action || 'thryd_button'); st.status = 'sending'; st.via = 'fetch';
+      const url = 'https://thryd-projector-wake.vercel.app/api/wake';
+      const body = JSON.stringify({action: st.action, run: String(run || ''), ts: n});
+      const beacon = () => { try{ const ok = !!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], {type: 'text/plain;charset=UTF-8'}))); st.via = 'beacon'; st.status = ok ? 'beacon queued' : 'beacon refused'; if(!ok) root.__thrydLastWakeTs = 0; return ok; }catch(e){ root.__thrydLastWakeTs = 0; return false; } };
+      let p = null;
+      try{ p = fetch(url, {method: 'POST', keepalive: true, cache: 'no-store', headers: {'Content-Type': 'text/plain;charset=UTF-8'}, body: body}); }catch(e){ p = null; }
+      if(p && p.then) p.then(r => { st.status = r && r.status; if(r && r.status >= 500) root.__thrydLastWakeTs = 0; }, () => { beacon(); });
+      else beacon();
     }catch(e){} }; }
   function submitNow(ev, how){
     try{ root.__thrydWakePing('typeline_send', (ST().currentRun && ST().currentRun()) || ''); }catch(e){}
@@ -197,6 +208,7 @@
     sendBtn = document.createElement('button'); sendBtn.id = 'aisend'; sendBtn.type = 'button'; sendBtn.setAttribute('aria-label', '#thryd \u2014 send this call');
     sendBtn.title = '#thryd \u2014 send this call (Enter)'; sendBtn.textContent = '#thryd';   // v649 (Jesuye 5:28 PM): was \u27a4 / "Send"
     form.append(inp, sendBtn);
+    sendBtn.addEventListener('pointerdown', () => { try{ root.__thrydWakePing('thryd_button', (ST().currentRun && ST().currentRun()) || ''); }catch(e){} }, {passive: true});   // v685: first touch wakes the box
     msg = document.createElement('div'); msg.className = 'aim'; chips = document.createElement('div'); chips.className = 'aic';
     const head = document.createElement('div'); head.id = 'aihead'; head.textContent = '[[god]]';
     box.append(head, form, msg, chips); document.body.appendChild(box);
