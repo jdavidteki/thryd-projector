@@ -2101,16 +2101,6 @@
 ],
 "tie": [
 {
-"id": "wf_f35ca85778",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
-"code": "marker_c.interactwith(tie){ tie.receives(marker_c.shirt); tie.remembers(bisola, 'green shirt'); tie.tucks(marker_c, 'ikeja laundromat receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j8",
-"other": "marker_c"
-},
-{
 "id": "wf_02c9c39e10",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the tie, and Bisola reads the name twice.",
@@ -2148,6 +2138,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w29",
+"other": null
+},
+{
+"id": "wt_64f9c606b4",
+"kind": "func_call",
+"text": "Someone at the projector saw the tie meets the cardi king women.",
+"code": "tie.meets(cardi_king_women);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w14",
 "other": null
 }
 ],
@@ -6225,6 +6225,16 @@
 "run": "run-5a58c4",
 "card": "j5",
 "other": "inside_odunlade_brain"
+},
+{
+"id": "wf_b777c078f9",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the actual end boredom, and Bisola reads the name twice.",
+"code": "people_scene.interactwith(actual_end_boredom){ actual_end_boredom.receives(people_scene.envelope); … }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "clock": [
@@ -20386,53 +20396,69 @@
 "card": "w14",
 "other": "new_yuwa_running"
 }
+],
+"excuse_me": [
+{
+"id": "wf_5cc8143ae8",
+"kind": "consequence",
+"text": "The excuse me now remembers the bird: Someone at the projector saw the bird gets tangled up with the excuse me figure.",
+"code": "bird.interactwith(excuse_me){ excuse_me.receives(bird.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14",
+"other": "bird"
+}
+],
+"cardi_king_women": [
+{
+"id": "wf_0dff1eefc8",
+"kind": "consequence",
+"text": "The cardi king women now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"code": "tie.interactwith(cardi_king_women){ cardi_king_women.receives(tie.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14",
+"other": "tie"
+}
+],
+"old_men_see": [
+{
+"id": "wt_e4cc4b5a43",
+"kind": "func_call",
+"text": "Someone at the projector saw the old men see meets the sheep scene figure.",
+"code": "old_men_see.meets(sheep_scene_figure);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w14",
+"other": null
+}
+],
+"fantasy_liberty_figure": [
+{
+"id": "wt_0a76c75287",
+"kind": "func_call",
+"text": "Someone at the projector saw the fantasy liberty figure passes over the notnotnotnotyn jan figure.",
+"code": "fantasy_liberty_figure.passes(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w14",
+"other": null
+}
+],
+"sheep_scene": [
+{
+"id": "wf_e8dce12d96",
+"kind": "consequence",
+"text": "The sheep scene now remembers the old men see: Someone at the projector saw the old men see meets the sheep scene figure.",
+"code": "old_men_see.interactwith(sheep_scene){ sheep_scene.receives(old_men_see.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14",
+"other": "old_men_see"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_422d3b78b8",
-"ts": "2026-12-05T01:05:29-0500",
-"a": "cell_phone",
-"b": "dapo",
-"code": "cell_phone.interactwith(dapo){ dapo.receives(cell_phone.something); }",
-"text": "The dapo now remembers the cell phone: Someone at the projector saw the cell phone gets tangled up with the always take forever.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w29"
-},
-{
-"id": "wf_2249f4edd9",
-"ts": "2026-12-05T01:32:32-0500",
-"a": "ikeja",
-"b": "always_take_forever",
-"code": "ikeja.interactwith(always_take_forever){ always_take_forever.receives(ikeja.something); }",
-"text": "The always take forever now remembers the ikeja: Someone at the projector saw the ikeja meets the always take forever.",
-"author": "cos",
-"run": "run-10dc",
-"card": "w29"
-},
-{
-"id": "wf_26a9b59cf6",
-"ts": "2026-12-05T01:42:10-0500",
-"a": "cup",
-"b": "dapo",
-"code": "cup.interactwith(dapo){ dapo.receives(cup.something); }",
-"text": "The dapo now remembers the cup: Someone at the projector saw the cup arrives at the cooler.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w20"
-},
-{
-"id": "wt_7dd72d37b0",
-"ts": "2026-12-05T02:35:16-0500",
-"a": null,
-"b": "supasta",
-"code": "supasta.receives(seniorboys.become); supasta.set('become', 'become someone we no longer recognize');",
-"text": "ripple: supasta.receives(seniorboys.become); supasta.set('become', 'become someone we no longer recognize');",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j17"
-},
 {
 "id": "wt_9294af0225",
 "ts": "2026-12-05T02:35:16-0500",
@@ -20828,6 +20854,50 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j2"
+},
+{
+"id": "wf_5cc8143ae8",
+"ts": "2026-12-05T17:55:13-0500",
+"a": "bird",
+"b": "excuse_me",
+"code": "bird.interactwith(excuse_me){ excuse_me.receives(bird.something); }",
+"text": "The excuse me now remembers the bird: Someone at the projector saw the bird gets tangled up with the excuse me figure.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14"
+},
+{
+"id": "wf_b777c078f9",
+"ts": "2026-12-05T17:57:02-0500",
+"a": "people_scene",
+"b": "actual_end_boredom",
+"code": "people_scene.interactwith(actual_end_boredom){ actual_end_boredom.receives(people_scene.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the actual end boredom, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j6"
+},
+{
+"id": "wf_0dff1eefc8",
+"ts": "2026-12-05T17:57:59-0500",
+"a": "tie",
+"b": "cardi_king_women",
+"code": "tie.interactwith(cardi_king_women){ cardi_king_women.receives(tie.something); }",
+"text": "The cardi king women now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14"
+},
+{
+"id": "wf_e8dce12d96",
+"ts": "2026-12-05T18:00:42-0500",
+"a": "old_men_see",
+"b": "sheep_scene",
+"code": "old_men_see.interactwith(sheep_scene){ sheep_scene.receives(old_men_see.something); }",
+"text": "The sheep scene now remembers the old men see: Someone at the projector saw the old men see meets the sheep scene figure.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14"
 }
 ],
 "memories": [
@@ -20931,5 +21001,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T17:54:18-0500"
+"updated": "2026-12-05T18:00:42-0500"
 }
