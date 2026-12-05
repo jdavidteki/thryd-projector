@@ -3323,16 +3323,6 @@
 ],
 "wser": [
 {
-"id": "wt_e2155171bf",
-"kind": "func_call",
-"text": "The customer typed [[wser]] on run-cf203b j23.",
-"code": "[[wser]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j23",
-"other": null
-},
-{
 "id": "wt_d1d06b8449",
 "kind": "func_call",
 "text": "The customer typed [[wser]] on run-cf203b j30.",
@@ -3371,6 +3361,16 @@
 "run": "run-10dc",
 "card": "j41",
 "other": null
+},
+{
+"id": "wf_1871493b3f",
+"kind": "consequence",
+"text": "The wser now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
+"code": "bird.interactwith(wser){ wser.receives(bird.something); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "w29",
+"other": "bird"
 }
 ],
 "blessings_subject": [
@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_adbf6fc704",
-"kind": "consequence",
-"text": "The dapo leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"code": "woms.interactwith(dapo){ dapo.receives(woms.leads); dapo.remembers(kunle, 'jump leads'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "woms"
-},
-{
 "id": "wt_f8c0711e62",
 "kind": "func_call",
 "text": "The dapo hears it (because person.rest(what=debby:Thing) from j16).",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "j5",
 "other": "kano_wedding_tent"
+},
+{
+"id": "wf_5b62eeded9",
+"kind": "consequence",
+"text": "The dapo now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
+"code": "bird.interactwith(dapo){ dapo.receives(bird.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w29",
+"other": "bird"
 }
 ],
 "might_rich_but": [
@@ -5097,16 +5097,6 @@
 ],
 "calla": [
 {
-"id": "wt_66a81b9009",
-"kind": "func_call",
-"text": "The calla hears it (because teo.respond(what=bank:Thing) from j59).",
-"code": "calla.hears(person, 'respond');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_1eec57555d",
 "kind": "func_call",
 "text": "The calla hears it (because teo.respond(what=bank:Thing) from j59).",
@@ -5145,6 +5135,16 @@
 "run": "run-cf203b",
 "card": "w10",
 "other": null
+},
+{
+"id": "wf_d44b4caa6d",
+"kind": "consequence",
+"text": "The calla now remembers the wser: Wser interacts with freak.",
+"code": "wser.interactwith(calla){ calla.receives(wser.something); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j41",
+"other": "wser"
 }
 ],
 "as_poor_man": [
@@ -6049,16 +6049,6 @@
 ],
 "miami": [
 {
-"id": "wf_3553d58ec2",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
-"code": "hpr.interactwith(miami){ miami.receives(hpr.envelope); miami.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "hpr"
-},
-{
 "id": "wf_b554f0965b",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
@@ -6097,6 +6087,16 @@
 "run": "run-5a58c4",
 "card": "j6",
 "other": "plot"
+},
+{
+"id": "wf_db11415b58",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
+"code": "amnhagc.interactwith(miami){ miami.receives(amnhagc.envelope); miami.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "amnhagc"
 }
 ],
 "teo": [
@@ -19792,50 +19792,6 @@
 },
 "consequences": [
 {
-"id": "wt_d781d80a76",
-"ts": "2026-12-03T10:33:42-0500",
-"a": "kazeem",
-"b": "seniorboys",
-"code": "kazeem.interactwith(seniorboys){ kazeem.set('money','the last thing on his mind'); … }",
-"text": "Kazeem says money is the last thing on his mind, so the senior boys let him pick up the bill, and the scene they remember is Kazeem paying for the round.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j37"
-},
-{
-"id": "wt_7494eb9360",
-"ts": "2026-12-03T10:33:42-0500",
-"a": "woman",
-"b": "freak",
-"code": "woman.interactwith(freak){ freak.receives(woman.evidence); freak.set('hope','a second opinion from another doctor'); }",
-"text": "The woman who cut in hands Freak her evidence, and Freak's hope turns into a second opinion from another doctor.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j37"
-},
-{
-"id": "wt_95e5334d7c",
-"ts": "2026-12-03T10:33:42-0500",
-"a": "freak",
-"b": "nigeria",
-"code": "freak.interactwith(nigeria){ nigeria.receives(freak.hope); nigeria.set('hook','a second opinion carried from Cincinnati to Bombay'); }",
-"text": "The second opinion travels the wire from Cincinnati through Rubochi to Bombay, and it becomes the hook the whole story hangs on.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j37"
-},
-{
-"id": "wt_d454d05945",
-"ts": "2026-12-03T13:51:32-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(thryd.grok); freak.set('blue', 'draw a line with 80% accuracy, and it is now top priority');",
-"text": "ripple: freak.receives(thryd.grok); freak.set('blue', 'draw a line with 80% accuracy, and it is now top priority');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j38"
-},
-{
 "id": "wt_43a38e9a09",
 "ts": "2026-12-03T13:51:32-0500",
 "a": null,
@@ -20230,6 +20186,50 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "w7"
+},
+{
+"id": "wf_d44b4caa6d",
+"ts": "2026-12-04T19:29:11-0500",
+"a": "wser",
+"b": "calla",
+"code": "wser.interactwith(calla){ calla.receives(wser.something); }",
+"text": "The calla now remembers the wser: Wser interacts with freak.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j41"
+},
+{
+"id": "wf_db11415b58",
+"ts": "2026-12-04T19:33:34-0500",
+"a": "amnhagc",
+"b": "miami",
+"code": "amnhagc.interactwith(miami){ miami.receives(amnhagc.envelope); miami.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the phone at the miami.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
+},
+{
+"id": "wf_5b62eeded9",
+"ts": "2026-12-04T19:34:30-0500",
+"a": "bird",
+"b": "dapo",
+"code": "bird.interactwith(dapo){ dapo.receives(bird.something); }",
+"text": "The dapo now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w29"
+},
+{
+"id": "wf_1871493b3f",
+"ts": "2026-12-04T19:36:18-0500",
+"a": "bird",
+"b": "wser",
+"code": "bird.interactwith(wser){ wser.receives(bird.something); }",
+"text": "The wser now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "w29"
 }
 ],
 "memories": [
@@ -20333,5 +20333,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T19:23:48-0500"
+"updated": "2026-12-04T19:36:18-0500"
 }
