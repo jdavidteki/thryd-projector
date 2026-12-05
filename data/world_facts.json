@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_6f44dd0ca6",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the agbada, which is still worn by a stranger haggler.",
-"code": "b_md.interactwith(agbada){ agbada.receives(b_md.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "b_md"
-},
-{
 "id": "wf_999041a9c2",
 "kind": "consequence",
 "text": "The Mama Ronke ends up with the agbada, still present.",
@@ -905,6 +895,16 @@
 "run": "run-cf203b",
 "card": "w10",
 "other": null
+},
+{
+"id": "wf_422a619e98",
+"kind": "consequence",
+"text": "The agbada now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(agbada){ agbada.receives(cooler.something); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j1",
+"other": "cooler"
 }
 ],
 "danfo_speaker": [
@@ -7433,16 +7433,6 @@
 ],
 "ikeja": [
 {
-"id": "wt_fbaa82e872",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikeja meets the people scene figure.",
-"code": "ikeja.meets(people_scene_figure);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_49e94e16f6",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikeja gets tangled up with the notnotnotnotyn nov figure.",
@@ -7481,6 +7471,16 @@
 "run": "run-10dc",
 "card": "w29",
 "other": null
+},
+{
+"id": "wf_f1ef8f72c2",
+"kind": "consequence",
+"text": "The ikeja leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_mar.interactwith(ikeja){ ikeja.receives(notnotnotnotyn_mar.envelope); ikeja.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "notnotnotnotyn_mar"
 }
 ],
 "surulere": [
@@ -19792,28 +19792,6 @@
 },
 "consequences": [
 {
-"id": "wt_2e1d9f0e26",
-"ts": "2026-12-03T13:51:32-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(world.control); freak.set('broken', 'lines the world, from and where it is going');",
-"text": "ripple: freak.receives(world.control); freak.set('broken', 'lines the world, from and where it is going');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j38"
-},
-{
-"id": "wt_25d53b83ab",
-"ts": "2026-12-03T13:51:32-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.broken); nigeria.set('broken', 'lines the world, complexes that were not true because, from and where it is going');",
-"text": "ripple: nigeria.receives(freak.broken); nigeria.set('broken', 'lines the world, complexes that were not true because, from and where it is going');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j38"
-},
-{
 "id": "wt_cc54975e9e",
 "ts": "2026-12-03T18:24:28-0500",
 "a": null,
@@ -20230,6 +20208,28 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "j6"
+},
+{
+"id": "wf_422a619e98",
+"ts": "2026-12-04T19:50:42-0500",
+"a": "cooler",
+"b": "agbada",
+"code": "cooler.interactwith(agbada){ agbada.receives(cooler.something); }",
+"text": "The agbada now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j1"
+},
+{
+"id": "wf_f1ef8f72c2",
+"ts": "2026-12-04T19:56:50-0500",
+"a": "notnotnotnotyn_mar",
+"b": "ikeja",
+"code": "notnotnotnotyn_mar.interactwith(ikeja){ ikeja.receives(notnotnotnotyn_mar.envelope); ikeja.remembers(bisola, 'brown envelope'); }",
+"text": "The ikeja leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -20333,5 +20333,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T19:45:23-0500"
+"updated": "2026-12-04T19:56:50-0500"
 }
