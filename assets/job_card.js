@@ -36,7 +36,7 @@
     '#aicard .aichelt{color:#8a8476;font:400 11px/1.45 ui-sans-serif,system-ui,sans-serif;padding-top:2px;border-top:1px dashed rgba(255,255,255,.08)}',
     '#aicard .aicopts{display:flex;flex-direction:column;gap:6px}',
     '#aicard .aiccollab{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.38;color:rgba(244,244,248,.86)}',
-    '#aicard .aiccollab .cc-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:#9fe6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#aicard .aiccollab .cc-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:#9fe6b8;white-space:normal;overflow:visible;word-break:break-word}',
     '#aicard .aiccollab .cc-grav{color:#f5d58c}',
     '#aicard .aiccollab .cc-hunch{color:rgba(244,244,248,.92)}',
     '#aicard .aiccollab .cc-steer{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}',
@@ -165,7 +165,7 @@
        landscape screen the [[god]] panel uses nearly the full viewport, sitting just above the
        ticker; typeline + #thryd share one 40px row; the alert is a 24px line; both menu rows
        share one sideways-scrolling strip so the options list can show several tweet cards. */
-    '@media (max-height:600px){#aibox.cards-on,#aibox.cards-on:has(#aisheet),#aibox.cards-on:has(.aicopts),#aibox.cards-on:has(.aicseed),#aibox.cards-on:has(.aiclock){height:calc(100vh - 52px);height:calc(100dvh - 52px);max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);bottom:44px}#aicard{gap:4px;padding:4px 8px 2px;border-bottom:0}#aicard .aicbody{padding-bottom:4px;min-height:45%}#aicard .aicdock{padding:2px 0 0;gap:8px}#aicard .aicopt{padding:6px 10px 6px 32px}#aicard .aicopt .ot{max-height:5.5em;padding:3px 5px}#aimenu{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:2px 8px 4px;overflow-x:auto;overflow-y:hidden;max-height:44px;-webkit-overflow-scrolling:touch}#aimenu .aimrow{flex:0 0 auto;min-width:0}#aimenu .aimscroll{overflow:visible;max-height:none}#aimenu .aimnote{display:none}#aimenu .aimnote:not(:empty){display:none}}',
+    '@media (max-height:600px){#aibox.cards-on,#aibox.cards-on:has(#aisheet),#aibox.cards-on:has(.aicopts),#aibox.cards-on:has(.aicseed),#aibox.cards-on:has(.aiclock){height:calc(100vh - 52px);height:calc(100dvh - 52px);max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);bottom:44px}#aicard{gap:4px;padding:4px 8px 2px;border-bottom:0}#aicard .aicbody{padding-bottom:10px;min-height:0}#aicard .aicdock{padding:2px 0 0;gap:8px}#aicard .aicopt{padding:6px 10px 6px 32px}#aicard .aicopt .ot{max-height:5.5em;padding:3px 5px}#aimenu{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:2px 8px 4px;overflow-x:auto;overflow-y:hidden;max-height:44px;-webkit-overflow-scrolling:touch}#aimenu .aimrow{flex:0 0 auto;min-width:0}#aimenu .aimscroll{overflow:visible;max-height:none}#aimenu .aimnote{display:none}#aimenu .aimnote:not(:empty){display:none}}',
     /* v657: the dock typeline is the card typeline on every viewport; hide the command-row
        typeline while options are open so portrait does not show two inputs and two #thryd buttons. */
     '#aibox.cards-on:has(.aicopts) > form.airow,#aibox.cards-on:has(.aicdock) > form.airow{display:none}',
@@ -261,7 +261,7 @@
     const note = (res && res.note) || (pend && pend.note) || e.note || '';
     if(e.cancel === 'cancelled' || (res && res.status === 'cancelled')) return {text: '\u2715 ' + what + ' cancelled', cls: 'done', x: false};
     if(e.cancel === 'too_late') return {text: what + ' \u00b7 ' + (e.note || 'already done \u2014 can\u2019t cancel'), cls: 'done', x: false};
-    if(e.done_at) return {text: note ? (what + ' \u00b7 ' + note) : ('\u2713 ' + what + ' done'), cls: 'done', x: false};
+    if(e.done_at || sentResolved(e, j)) return {text: note ? (what + ' \u00b7 ' + note) : ('\u2713 ' + what + ' done'), cls: 'done', x: false};
     if(e.cancel === 'sending' && now - (+e.cancel_at || 0) < 45000) return {text: what + ' \u00b7 cancelling\u2026', cls: 'busy', x: false};
     if(e.cancel === 'sending' || e.cancel === 'unconfirmed') return {text: what + ' \u00b7 cancel not confirmed \u00b7 tap \u2715 to retry', cls: 'err', x: true};
     const tm = e.sent_at ? hhmm(new Date(+e.sent_at).toISOString()) : '';
@@ -376,25 +376,44 @@
   }
   function jn(j){ const m = /^j(\d+)$/i.exec(String(j || '')); return m ? +m[1] : 0; }
   function atMs(iso){ const t = Date.parse(iso || ''); return isNaN(t) ? 0 : t; }
+  // v682: event_id match tolerates a trailing -r (the reply id) so a pill still clears
+  function sameEventId(a, b){
+    a = String(a || ''); b = String(b || '');
+    if(!a || !b) return false;
+    if(a === b) return true;
+    const norm = s => s.replace(/-r$/i, '');
+    return norm(a) === norm(b);
+  }
+  function livePayload(j){
+    // a banked preview has no resolved[] / last_seat; always judge chips against the live payload
+    if(meta && !meta.preview && (meta.resolved || meta.last_seat || meta.job || meta.seated_job)) return meta;
+    return j;
+  }
   // is a sent entry finished, judged from an open_card payload?
   function sentResolved(e, j){
-    if(!e || !j) return false;
-    if((j.resolved || []).some(x => x && x.event_id === e.event_id)) return true;
+    if(!e) return false;
+    j = livePayload(j);
+    if(!j) return false;
+    if((j.resolved || []).some(x => x && sameEventId(x.event_id, e.event_id))) return true;
+    if(e.kind === 'pick' && e.job && (j.resolved || []).some(x => x && x.job === e.job && (x.status === 'seated' || x.status === 'done'))) return true;
     const p = j.pending || {};
-    const stillPending = (p.pick && p.pick.event_id === e.event_id) || (p.menu || []).some(x => x && x.event_id === e.event_id);
+    const stillPending = (p.pick && sameEventId(p.pick.event_id, e.event_id)) || (p.menu || []).some(x => x && sameEventId(x.event_id, e.event_id));
     if(stillPending) return false;
     if(j.run && e.run && j.run !== e.run) return true;
+    const seatedN = Math.max(jn(j.last_seat && j.last_seat.job), jn(j.seated_job));
+    const live = Math.max(jn(j.job), seatedN, liveN(j));
     if(e.kind === 'pick'){
-      if(j.last_seat && j.last_seat.job === e.job) return true;
-      if(j.open && jn(j.job) > jn(e.job)) return true;
+      if(jn(e.job) && seatedN >= jn(e.job)) return true;
+      if(jn(e.job) && live > jn(e.job)) return true;
       return false;
     }
     // menu / lock tap: the job moved on since it was sent
-    if(e.job && j.job && jn(j.job) > jn(e.job)) return true;
+    if(e.job && live > jn(e.job)) return true;
     if(!e.job && j.open && j.job && atMs(j.at) > (+e.sent_at || 0) + 15000) return true;
     return false;
   }
   function settleSent(j){
+    j = livePayload(j);
     const a = sentLog(); let changed = false;
     a.forEach(e => {
       if(e.kind === 'typed') return;
@@ -894,7 +913,7 @@ function stripTweetUrls(s){
     return w;
   }
   function seatStrip(){
-
+    try{ settleSent(meta || card); }catch(err){}
     const m = meta || card, c = card;
     const wrap = document.createElement('div'); wrap.id = 'aicfb';
     const jobs = (m && Array.isArray(m.async_jobs)) ? m.async_jobs : [];
@@ -1618,12 +1637,20 @@ function stripTweetUrls(s){
     Object.keys(bankCache).forEach(k => { const [r, jb] = k.split('|'); if(r !== j.run || jn(jb) <= live) delete bankCache[k]; });
     j.banked.forEach(c => { if(c && c.job && (c.options || []).length) bankCache[j.run + '|' + c.job] = c; });
   }
-  function previewPrompt(j, job, q){
-    const first = String((j && j.prompt) || '').split('\n')[0] || '';
+  function previewPrompt(j, job, q, banked){
+    const src = String((banked && banked.prompt) || (j && j.prompt) || '');
+    const parts = src.split('\n').map(x => x.trim()).filter(Boolean);
+    const first = parts[0] || '';
     const lines = (+j.lines || 0) + q.reduce((t, e) => t + (+e.n || 0), 0);
     const title = first ? first.replace(/^j\d+:/, job + ':').replace(/\b\d+ lines in\b/, lines + ' lines in') : job + ':';
     const last = q.length ? q[q.length - 1] : null;
-    return title + '\n\ud83d\udcd6 Now: Get the next line' + (last && last.line ? ', the one that answers \u201c' + last.line + '\u201d.' : '.');
+    const isNow = p => /^\ud83d\udcd6 Now:/i.test(p);
+    const body = parts.slice(1).filter(p => !isNow(p));
+    const oldNow = parts.find(isNow);
+    const nowLine = (last && last.line)
+      ? ('\ud83d\udcd6 Now: Get the next line, the one that answers \u201c' + last.line + '\u201d.')
+      : (oldNow || '\ud83d\udcd6 Now: Get the next line.');
+    return [title].concat(body, [nowLine]).join('\n');
   }
   // what the panel shows for live payload j: j itself, a banked preview, or the quiet saving state
   function viewFor(j){
@@ -1641,7 +1668,7 @@ function stripTweetUrls(s){
     const saving = {open: false, saving: true, run: j.run, job: null, menus: j.menus, lines: j.lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
     if(ahead >= Q_AHEAD || locked || !nb) return q.length ? saving : j;
     return {open: true, preview: true, run: j.run, job: nb.job, card: nb.card, kind: 'job', sig: nb.sig,
-      prompt: previewPrompt(j, nb.job, q.filter(e => jn(e.job) >= live)), helpText: j.helpText || '',
+      prompt: previewPrompt(j, nb.job, q.filter(e => jn(e.job) >= live), nb), helpText: (nb && nb.helpText) || j.helpText || '',
       options: nb.options, multiSelect: nb.multiSelect !== false, allowCustom: nb.allowCustom !== false,
       menus: j.menus, lines: lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
   }

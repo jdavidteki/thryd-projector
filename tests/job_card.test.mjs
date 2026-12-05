@@ -8,7 +8,7 @@ const js = rd('assets/job_card.js'), html = rd('index.html'), st = rd('assets/st
 
 test('job_card.js loads by default; ?cards=0 hides the panel', ()=>{
   assert.match(html, /cards=0/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   assert.match(js, /cards=0/);
   assert.match(html, /(?:if\(!|wantCard=!)\/\(\?:\^\|\[\?&\]\)cards=0/);
   assert.match(js, /if\(\/\(\?:\^\|\[\?&\]\)cards=0/);
@@ -181,7 +181,7 @@ test('v628: panel stays open after Send; waiting refresh keeps the sent card; ea
   assert.match(js, /border-radius:8px;white-space:normal/);
   assert.match(js, /max-height:15em;overflow-y:auto/);
   assert.match(js, /touch-action:pan-y/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   assert.match(html, /intent_ai\.js\?v=614/);
   const src = js.slice(js.indexOf('function stripTweetUrls(s){') >= 0 ? js.indexOf('function stripTweetUrls(s){') : js.indexOf('function safeText(o){'), js.indexOf('function render(){'));
   const f = new Function(src + '; return {safeRows, safeText};')();
@@ -268,7 +268,7 @@ test('v633: archive safe lines flow inline at a smaller font; title stays its ow
 
 test('v634: open async jobs render as persistent waiting-on-real-life pills; empty list shows nothing', ()=>{
   assert.match(html, /var VER=(6[4-9]\d),/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   const v = JSON.parse(ver);
   assert.ok(v.v >= 644);
   assert.match(js, /function asyncPills\(/);
@@ -314,7 +314,7 @@ test('v653: MENU and LOCK stay one nowrap row (v654: 40px targets, sideways scro
   assert.match(js, /sc\.appendChild\(menuBtn\(o\)\)/);
   assert.match(js, /Math\.abs\(\(ev\.clientX \|\| sx\) - sx\) > 14/);
   assert.match(html, /var VER=(6[4-9]\d),/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   const v = JSON.parse(ver);
   assert.ok(v.v >= 644);
 });
@@ -338,7 +338,7 @@ __t('v644: send_receipt: tick only on the box receipt; 20 s timeout offers Resen
   const html = __fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const ver = JSON.parse(__fs.readFileSync(new URL('../data/version.json', import.meta.url), 'utf8'));
   const pj = __fs.readFileSync(new URL('../assets/projector.js', import.meta.url), 'utf8');
-  __a.match(html, /var VER=(6[4-9]\d),/); __a.match(html, /job_card\.js\?v=32/); __a.match(html, /projector\.js\?v=578/);
+  __a.match(html, /var VER=(6[4-9]\d),/); __a.match(html, /job_card\.js\?v=34/); __a.match(html, /projector\.js\?v=578/);
   __a.ok(ver.v >= 645);
   __a.match(src, /const RECEIPT_MS = 20000;/);
   __a.match(src, /const eid = again \? again\.body\.event_id : uid\('pick-'\)/);          // resend reuses the event_id
@@ -369,12 +369,12 @@ __t('v645: pills read the box answer, say when unconfirmed, and a ✕ cancels by
   const html = __fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const pj = __fs.readFileSync(new URL('../assets/projector.js', import.meta.url), 'utf8');
   const ver = JSON.parse(__fs.readFileSync(new URL('../data/version.json', import.meta.url), 'utf8'));
-  __a.ok(ver.v >= 645); __a.match(html, /var VER=(6[4-9]\d),/); __a.match(html, /job_card\.js\?v=32/); __a.match(html, /projector\.js\?v=578/);
+  __a.ok(ver.v >= 645); __a.match(html, /var VER=(6[4-9]\d),/); __a.match(html, /job_card\.js\?v=34/); __a.match(html, /projector\.js\?v=578/);
   __a.match(html, /thryd-update-ready/); __a.match(html, /window\.thrydReloadNow=/);
   __a.match(src, /update ready \(v/);
   __a.match(pj, /accept\(r, dest\.name, dest\.ep\)/);                       // reply topic follows the topic that carried it
   const a = src.indexOf('  function pillWhat('), b = src.indexOf('  let pillT = 0;');
-  const mk = new Function('RECEIPT_MS', 'NOTE_MS', 'QUIET_MS', 'hhmm', src.slice(a, b) + '; return {pillState, pillWhat};');
+  const mk = new Function('RECEIPT_MS', 'NOTE_MS', 'QUIET_MS', 'hhmm', 'function sentResolved(){ return false; }\n' + src.slice(a, b) + '; return {pillState, pillWhat};');
   const {pillState} = mk(20000, 15000, 180000, () => '1:51 PM');
   const now = 1_000_000_000_000;
   const jump = {kind: 'menu', label: '⏩ Jump ahead', action: 'jump ahead', event_id: 'menu-b2fb10f1', sent_at: now - 5000};
@@ -426,7 +426,7 @@ test('v652 Prayer jobs shows about 5 cards; Show all agendas box has an x and Es
   assert.match(js, /cards\.slice\(lo, lo \+ PRAYER_PAGE\)/);
   assert.match(js, /if\(document\.getElementById\('aisheet'\)\)/);
   assert.match(js, /closeSheet\(\); return;/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   const v = JSON.parse(ver);
   assert.ok(v.v >= 652);
 });
@@ -515,7 +515,7 @@ test('v657 typeline and #thryd share one 40px row; alert is a slim 24px line; sh
   assert.match(js, /#aicard \.aicwait\.aicalert\{[^}]*height:24px/);
   assert.match(js, /@media \(max-height:600px\)\{[^}]*height:calc\(100dvh - 52px\)/);
   assert.match(js, /#aimenu\{flex-direction:row;flex-wrap:nowrap/);
-  assert.match(js, /min-height:45%/);
+  assert.match(js, /#aicard \.aicbody\{padding-bottom:10px;min-height:0\}/);
   assert.match(js, /bottom:44px/);
   assert.match(html, /var VER=(6[5-9]\d),/);
   const v = JSON.parse(ver);
@@ -547,7 +547,7 @@ test('v658 typelines use self-hosted JetBrains Mono at 15px; 40px dock height is
 
 test('v659 tweet option descriptions never render x.com or twitter.com URLs; 🎥 is not a list option', ()=>{
   assert.match(js, /function stripTweetUrls\(s\)\{/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   assert.match(html, new RegExp('var VER=' + JSON.parse(ver).v + ','));
   const v = JSON.parse(ver);
   assert.ok(v.v >= 659);
@@ -605,7 +605,7 @@ test('v660 next card comes from origin raw without waiting for Pages; fast poll 
   assert.match(js, /ok\.sort\(\(a, b\) => atMs\(b\.at\) - atMs\(a\.at\)\)/);
   assert.match(js, /POLL_MS = 30000/);
   assert.match(html, new RegExp('var VER=' + JSON.parse(ver).v + ','));
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
   assert.match(html, /raw\.githubusercontent\.com/);
   const v = JSON.parse(rd('data/version.json'));
   assert.ok(v.v >= 665);
@@ -619,7 +619,7 @@ test('v663+ 6-deep banked queue and fast poll while unconfirmed picks wait', ()=
   assert.match(js, /FAST_POLL_MS = 2000/);
   assert.match(js, /raw\.githubusercontent\.com/);
   assert.match(js, /function cardUrls\(\)/);
-  assert.match(html, /job_card\.js\?v=32/);
+  assert.match(html, /job_card\.js\?v=34/);
 });
 
 test('v665 four-way collaboration strip (code hunch, working hunch, archive gravity, steer chips, stage trace)', ()=>{
@@ -627,4 +627,63 @@ test('v665 four-way collaboration strip (code hunch, working hunch, archive grav
   assert.match(js, /function flashCollabTrace\(tr\)/);
   assert.match(js, /thryd:collab-trace/);
   assert.match(js, /cc-steer/);
+});
+
+test('v682: full description on short screens; preview keeps the story; chips clear once seated', ()=>{
+  assert.match(js, /#aicard \.aiccollab \.cc-code\{[^}]*white-space:normal/);
+  assert.doesNotMatch(js, /#aicard \.aiccollab \.cc-code\{[^}]*white-space:nowrap/);
+  assert.match(js, /#aicard \.aicbody\{padding-bottom:10px;min-height:0\}/);
+  assert.doesNotMatch(js, /min-height:45%/);
+  assert.match(js, /function sameEventId\(/);
+  assert.match(js, /seatedN >= jn\(e\.job\)/);
+  assert.match(js, /e\.done_at \|\| sentResolved\(e, j\)/);
+  assert.match(js, /previewPrompt\(j, nb\.job, q\.filter\(e => jn\(e\.job\) >= live\), nb\)/);
+  assert.match(html, /job_card\.js\?v=34/);
+  assert.equal(JSON.parse(ver).v, 682);
+  assert.match(html, /var VER=682,/);
+
+  const p0 = js.indexOf('function previewPrompt(j, job, q, banked){');
+  const p1 = js.indexOf('\n  }', p0) + 4;
+  const previewPrompt = new Function(js.slice(p0, p1) + '; return previewPrompt;')();
+  const live = 'j13: happy \u2192 gods \u00b7 46 lines in\nWhat just happened: You hear the question in the room.\n\ud83d\udcd6 Now: Everyone is waiting.';
+  const out = previewPrompt({prompt: live, lines: 46}, 'j14', [{job: 'j13', line: '- see ba, God don do bad thing??', n: 4}]);
+  assert.match(out, /^j14:/);
+  assert.match(out, /50 lines in/);
+  assert.match(out, /What just happened: You hear the question in the room\./);
+  assert.match(out, /\u201c- see ba, God don do bad thing\?\?\u201d/);
+  assert.ok(!out.startsWith('j13:'));
+
+  const jnStart = js.indexOf('function jn(j){');
+  const srEnd = js.indexOf('\n  function settleSent', js.indexOf('function sentResolved(e, j){'));
+  const api = new Function('let meta = null;\n' +
+    'function liveN(j){ return j ? (j.open ? jn(j.job) : jn(j.seated_job)) : 0; }\n' +
+    js.slice(jnStart, srEnd) +
+    '; return {sentResolved, sameEventId, setMeta(m){ meta = m; }};')();
+  const j12 = {kind: 'pick', job: 'j12', event_id: 'pick-e31746c8-f3b0-487c-a97b-8c03de2909e9', run: 'run-3a15d2'};
+  const j13 = {kind: 'pick', job: 'j13', event_id: 'pick-f058c55f-f743-424f-a46d-b078e56fd69d', run: 'run-3a15d2'};
+  const payload = {
+    open: true, job: 'j14', run: 'run-3a15d2',
+    last_seat: {job: 'j13'},
+    resolved: [
+      {event_id: 'pick-e31746c8-f3b0-487c-a97b-8c03de2909e9', type: 'card_pick', status: 'seated', job: 'j12'},
+      {event_id: 'pick-f058c55f-f743-424f-a46d-b078e56fd69d', type: 'card_pick', status: 'seated', job: 'j13'}
+    ]
+  };
+  assert.equal(api.sentResolved(j12, payload), true);
+  assert.equal(api.sentResolved(j13, payload), true);
+  // event_id with a trailing -r still matches
+  assert.equal(api.sentResolved(Object.assign({}, j12, {event_id: j12.event_id + '-r'}), payload), true);
+  // last_seat is only j13, but an older j12 still clears even without resolved[] and even if the card is not open
+  const waiting = {open: false, job: null, seated_job: 'j13', last_seat: {job: 'j13'}, run: 'run-3a15d2', resolved: []};
+  assert.equal(api.sentResolved(j12, waiting), true);
+  assert.equal(api.sentResolved(j13, waiting), true);
+  // a preview card has no resolved/last_seat; livePayload falls back to meta
+  api.setMeta(payload);
+  const preview = {open: true, preview: true, job: 'j14', run: 'run-3a15d2'};
+  assert.equal(api.sentResolved(j12, preview), true);
+  // still waiting: last seat is earlier, not in resolved
+  api.setMeta(null);
+  const earlier = {open: true, job: 'j12', last_seat: {job: 'j11'}, run: 'run-3a15d2', resolved: []};
+  assert.equal(api.sentResolved(j12, earlier), false);
+  assert.equal(api.sentResolved(j13, earlier), false);
 });

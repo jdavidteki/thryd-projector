@@ -1,5 +1,5 @@
 {
- "v": 681,
- "at": "2026-12-04T23:13:24-05:00",
- "note": "v681 (follows v680; Jesuye 4 Dec 2026 \"make the end of the yoki song fade out as the next one fades in\"): many africariyoki files already decay or sit silent in the last 2–5 s, and the v679 8 s bleed only started after incoming.play() resolved, so the outgoing often ended at full volume or faded silence. A 12 s equal-power crossfade now starts 12 s before the file end; the outgoing fades immediately, and the next MP3 is preloaded as soon as the current song starts, then warmed ~3 s before the bleed. Unknown or short durations fall back to a fade-in on ended. GCS MP3 GET responses have no Access-Control-Allow-Origin, so a Web Audio MediaElementSource graph is not used (it would be silent, or break playback if crossOrigin were set). Hidden tabs keep the v680 same-element handoff; a mid-bleed hide finishes the fade and keeps the incoming song. extras.js?v=72, phone extras.js?v=59."
+ "v": 682,
+ "at": "2026-12-05T01:01:37-05:00",
+ "note": "v682 (follows v681; Jesuye 5 Dec 2026 12:51 AM EST \"why is the description not complete\"): on a short landscape screen the card body now shrinks and scrolls so the full milk-mode description, ⚡ code line and collab hunch stay reachable (the hunch was clipped at the typeline, and .cc-code no longer ellipsizes). A banked-card preview keeps the live card's What just happened / Now story instead of replacing it with a one-line stub. Sent-pick chips (\"box hasn't confirmed\" / \"waiting\") clear as soon as open_card.json resolved[] lists that event_id, or last_seat / the open job has moved past it (older picks clear even when last_seat only names the latest job, and a preview payload no longer hides resolved[]). job_card.js?v=34."
 }
