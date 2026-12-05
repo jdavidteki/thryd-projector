@@ -246,20 +246,27 @@ body.cerebro #mcut,body.lovemap #mcut{display:none}
 @keyframes mcnotice{0%{transform:none}35%{transform:translateY(-4%) scale(1.04)}70%{transform:translateY(0) rotate(1.5deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#mcut .mcvisit{animation:none}}
 /* ABM Lofi credit (audio on only; Jesuye 14 Nov 2026 4:54 PM ET) */
-#lofi_credit{position:fixed;top:5.6vh;right:1.5vw;z-index:9;font-size:max(10px,1.25vh);color:inherit;opacity:.45;text-decoration:none;letter-spacing:.02em;transition:opacity .6s}
+#lofi_credit{position:fixed;top:calc(5.6vh + 2.15em);right:1.5vw;z-index:9;font-size:max(10px,1.25vh);color:inherit;opacity:.45;text-decoration:none;letter-spacing:.02em;transition:opacity .6s}
 #lofi_credit:hover{opacity:.9;text-decoration:underline}#lofi_credit.off{display:none}
 body.cerebro #lofi_credit,body.lovemap #lofi_credit{display:none!important}
 /* sound select + africariyoki lyric line (Jesuye 15 Nov 2026 1:55 AM ET) */
-#yoki_line{position:fixed;top:7.4vh;right:1.5vw;z-index:9;max-width:38vw;text-align:right;font-size:max(10px,1.3vh);font-style:italic;opacity:.35;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
+#yoki_line{position:fixed;top:calc(7.4vh + 2.15em);right:1.5vw;z-index:9;max-width:38vw;text-align:right;font-size:max(10px,1.3vh);font-style:italic;opacity:.35;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
 #yoki_line.off{display:none}#lofi_credit{max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.cerebro #sound,body.lovemap #sound,body.cerebro #soundnext,body.lovemap #soundnext,body.cerebro #yoki_line,body.lovemap #yoki_line,body.cerebro #moodstream,body.lovemap #moodstream{display:none!important}
+body.cerebro #sound,body.lovemap #sound,body.cerebro #soundnext,body.lovemap #soundnext,body.cerebro #yoki_line,body.lovemap #yoki_line,body.cerebro #moodstream,body.lovemap #moodstream,body.cerebro #life_row,body.lovemap #life_row{display:none!important}
 #soundnext{padding:.25em .5em;line-height:1}
-/* v692: 6-emoji mood stream, sits next to the people-talking sound control */
-#moodstream{box-sizing:border-box;height:30px;min-height:30px;max-width:9.2em;padding:0 .35em;display:inline-flex;align-items:center;overflow:hidden;background:#000a;color:var(--ink,#eee);border:1px solid #444;border-radius:.4em;font-size:max(13px,1.45vh);line-height:1;letter-spacing:.02em;cursor:default;user-select:none}
+/* v694: #life - pepu toking pill + 6-emoji mood stream, always visible at the
+   top-right now-playing spot (not in the control bar). One row, right-aligned,
+   so a phone landscape view does not drop into the #code column. The label
+   ellipsizes first; the strip stays intact. */
+#life_row{position:fixed;top:5.6vh;right:1.5vw;z-index:9;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:6px;max-width:min(56vw,440px);pointer-events:none}
+#life_pepu,#moodstream{pointer-events:auto;box-sizing:border-box;color:#111!important;background:rgba(255,255,255,.78);padding:3px 10px;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 0 2px rgba(255,255,255,.9),0 0 1px #fff;font-weight:600;font-size:max(10px,1.25vh);line-height:1.3;letter-spacing:.02em;text-decoration:none;white-space:nowrap;overflow:hidden;opacity:.85;cursor:default;user-select:none}
+#life_pepu{min-width:0;flex:1 1 auto;text-overflow:ellipsis}
+#life_pepu[href]{cursor:pointer}#life_pepu[href]:hover,#moodstream:hover{opacity:1}
+#moodstream{display:inline-flex;align-items:center;max-width:9.2em;padding:3px 8px;flex:0 0 auto}
 #moodstream .moodstream-track{display:flex;align-items:center;will-change:transform}
 #moodstream .moodstream-e{display:inline-flex;align-items:center;justify-content:center;width:1.35em;flex:0 0 1.35em;text-align:center}
 @media (prefers-reduced-motion:reduce){#moodstream .moodstream-track{transition:none!important}}
-@media (pointer:coarse){#moodstream{height:40px;min-height:40px}}
+body.stage-white #life_pepu,body.stage-white #moodstream{color:#111!important;background:rgba(255,255,255,.78)}
 
 /* control bar spacing + UX (Jesuye 17 Nov 2026 1:03 PM ET): 10px between controls, one height for all of them, wrap instead of overlap,
    bigger targets on touch, a visible keyboard focus ring, and the ? key hint */
@@ -276,7 +283,7 @@ body.cerebro #sound,body.lovemap #sound,body.cerebro #soundnext,body.lovemap #so
    africariyoki are hiding because of the white background"): dark text on a soft light pill, a faint light halo on the letters */
 #yoki_line,#lofi_credit,body.stage-white #yoki_line,body.stage-white #lofi_credit{color:#111!important;background:rgba(255,255,255,.78);padding:3px 10px;border-radius:999px;
   box-shadow:0 1px 6px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 0 2px rgba(255,255,255,.9),0 0 1px #fff;font-weight:600}
-#yoki_line{opacity:.95!important;top:calc(7.4vh + 6px);max-width:min(46vw,560px)}
+#yoki_line{opacity:.95!important;top:calc(7.4vh + 6px + 2.15em);max-width:min(46vw,560px)}
 #lofi_credit{opacity:.85!important}#lofi_credit:hover{opacity:1!important}
 #yoki_line.off,#lofi_credit.off{display:none!important}
 /* 🎙️ podcasts link (17 Nov 2026 3:19 PM ET): same box as the buttons, so the 10px gaps hold */
@@ -300,11 +307,11 @@ body.cerebro #sound,body.lovemap #sound,body.cerebro #soundnext,body.lovemap #so
   body.menu-open #modes{display:flex;pointer-events:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
     gap:6px;row-gap:0;max-width:calc(100vw - 52px);justify-content:flex-end}
   body.menu-open #modes::-webkit-scrollbar{display:none}
-  #modes button,#modes select,#modes input,#modes a#podlink,#modes a#vidlink,#moodstream{pointer-events:auto;height:28px;min-height:28px;min-width:28px;
+  #modes button,#modes select,#modes input,#modes a#podlink,#modes a#vidlink{pointer-events:auto;height:28px;min-height:28px;min-width:28px;
     padding:0 .5em;font-size:11px;line-height:1}
-  #moodstream{max-width:8.4em;padding:0 .3em;min-width:0}
   #bgmode{min-width:0!important}
-  #yoki_line,#lofi_credit{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px);max-width:min(70vw,420px)}
+  #life_row{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px);right:8px;max-width:min(58vw,380px)}
+  #yoki_line,#lofi_credit{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px + 2.15em);max-width:min(70vw,420px)}
   #zoomui{pointer-events:none;gap:4px;font-size:11px;bottom:max(8px,env(safe-area-inset-bottom,0px));right:8px}
   #zoomui button{pointer-events:auto;min-width:28px;min-height:28px;font-size:13px;padding:0 .35em}
   #zoomui span{min-width:2.4em;font-size:11px}

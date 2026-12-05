@@ -15,3 +15,20 @@ test('africariyoki lyric and credit are dark on a light pill in both stage colou
 test('the + GIF button and its handler are gone; saved GIFs still mount', () => {
   const x = read('assets/extras.js'); assert.ok(!/\$\('addgif'\)|\$\('gifin'\)/.test(x)); assert.match(x, /all\(\)\.then\(gs=>gs\.forEach\(mount\)\)/);
 });
+
+test('v694 mood stream sits beside the always-visible #life - pepu toking pill, not in the menu', () => {
+  const css = read('assets/projector.css');
+  assert.match(css, /#life_row\{position:fixed;top:5\.6vh;right:1\.5vw/);
+  assert.match(css, /#life_pepu,#moodstream\{pointer-events:auto/);
+  assert.doesNotMatch(css, /#modes a#vidlink,#moodstream\{/);
+  const html = read('index.html');
+  assert.match(html, /mood_stream\.js\?v=2/);
+  assert.match(html, /extras\.js\?v=76/);
+  assert.match(html, /projector\.css\?v=ux12/);
+  const ms = read('assets/mood_stream.js');
+  assert.match(ms, /getElementById\('life_row'\)/);
+  assert.doesNotMatch(ms, /getElementById\('soundnext'\)/);
+  const x = read('assets/extras.js');
+  assert.match(x, /const LIFE_PEPU='#life - pepu toking'/);
+  assert.match(x, /talking:'🗣️ people talking'/);
+});

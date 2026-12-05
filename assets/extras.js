@@ -93,7 +93,7 @@ const clipGain=()=>{ if(mode!=='rain'||!talkCur||talkCur.yt) return 1; const g=+
 const bedVol=()=>mode==='yoki'?YOKI.vol:isClipMode()?clipCfg().vol*clipGain():LOFI.vol;
 const bedDuck=()=>isClipMode()?clipCfg().duck:LOFI.duck;
 let wdUserPause=false; // v669: the lock-screen/media-key pause is respected by the watchdog, not fought
-let mode='off', au=null, want=false, waitTap=false, tries=0, si=0, retryT=0, credit=null, lyr=null;
+let mode='off', au=null, want=false, waitTap=false, tries=0, si=0, retryT=0, credit=null, lyr=null, lifeRow=null, lifePepu=null;
 let ylist=null, ybase='', ybag=[], ysong=null, yfail=0, ylrc=[], yreq=0;
 let talkFadeCur=null;
 let talkLists={talking:null, rain:null}, talkCur=null, talkRecents={talking:[], rain:[]}, talkHold=0, talkHoldUntil=0, talkTok=0, talkFails=0, talkPrev=null, talkWatch=0, talkBurst=0, talkBad=new Set(), talkSlow={}, talkFadeAt=0, _oggOk=null, talkNextClip=null, talkHanding=false, talkPre=null;
@@ -113,7 +113,34 @@ if(sel.parentNode&&sel.parentNode.insertBefore) sel.parentNode.insertBefore(nxt,
 const show=()=>{ sel.value=mode; if(nxt){ nxt.style.display=(mode==='lofi'||mode==='yoki'||isClipMode())?'':'none'; nxt.title=mode==='yoki'?'Next song':isClipMode()?'Next recording':'Next lofi station'; } if(btn) btn.textContent=muted?'🔇 audio off':'🔊 audio on'; };
 function mkCredit(){ if(credit) return credit; credit=document.createElement('a'); credit.id='lofi_credit'; credit.target='_blank'; credit.rel='noopener';
   credit.onclick=e=>e.stopPropagation(); credit.className='off'; document.body.appendChild(credit);
-  lyr=document.createElement('div'); lyr.id='yoki_line'; lyr.className='off'; document.body.appendChild(lyr); return credit; }
+  lyr=document.createElement('div'); lyr.id='yoki_line'; lyr.className='off'; document.body.appendChild(lyr); mkLifeRow(); return credit; }
+// v694 (Jesuye 5 Dec 2026 staffroom: "I meant the people talking at the top right not another item on the menu - change that to #life - pepu toking.").
+// The top-right pill is this always-visible #life_pepu label, not the sound dropdown. The flowing mood strip
+// mounts beside it. When talking is playing, the pill keeps its clip/tweet emojis, tooltip and link; when that
+// sound is off, the label and strip stay on screen. Other modes still use #lofi_credit, parked just below.
+const LIFE_PEPU='#life - pepu toking';
+function mkLifeRow(){
+  if(!lifeRow) lifeRow=document.getElementById('life_row');
+  if(!lifePepu) lifePepu=document.getElementById('life_pepu');
+  if(!lifeRow){ lifeRow=document.createElement('div'); lifeRow.id='life_row'; }
+  if(!lifePepu){
+    lifePepu=document.createElement('a'); lifePepu.id='life_pepu'; lifePepu.target='_blank'; lifePepu.rel='noopener';
+    lifePepu.onclick=e=>e.stopPropagation(); lifePepu.textContent=LIFE_PEPU; lifePepu.title=LIFE_PEPU;
+  }
+  if(lifePepu.parentNode!==lifeRow) lifeRow.appendChild(lifePepu);
+  if(document.body && lifeRow.parentNode!==document.body) document.body.appendChild(lifeRow);
+  return lifePepu; }
+function setLifePepu(playing){
+  const lab=mkLifeRow(); if(!lab) return;
+  if(playing && mode==='talking' && talkCur && !muted){
+    if(talkCur.details) lab.href=talkCur.details; else if(lab.removeAttribute) lab.removeAttribute('href');
+    lab.title=[talkCur.title, talkCur.creator, talkCur.license].filter(Boolean).join(' · ');
+    lab.textContent=LIFE_PEPU+' '+creditMarks().join(' ');
+  } else {
+    if(lab.removeAttribute) lab.removeAttribute('href');
+    try{ lab.href=''; }catch(e){}
+    lab.title=LIFE_PEPU; lab.textContent=LIFE_PEPU;
+  } }
 // v676 (Jesuye 3 Dec 2026 11:36 PM EST): clip-mode credit is just "people talking" or "rain on a roof" plus 3–5 emojis
 // that describe the latest tweets popping up on the projector. Everyday keyword → emoji, deterministic, no random.
 // The full title · creator · license stays in the tooltip; the link still goes to the recording.
@@ -174,14 +201,19 @@ function hookTweetPops(){ try{ if(window.ThrydTweet&&typeof ThrydTweet.onPop==='
   try{ if(window.ThrydTweet&&typeof ThrydTweet.recentPops==='function') ThrydTweet.recentPops().forEach(function(r){ noteTweet(r&&r.line); }); }catch(e){}
   try{ document.addEventListener('thryd-tweet-pop', function(e){ noteTweet(e&&e.detail&&e.detail.line); }, {passive:true}); }catch(e){} }
 function setCredit(){ const c=mkCredit();
+  const talkingOn=mode==='talking'&&talkCur&&!muted&&mode!=='off';
+  setLifePepu(talkingOn);
   if(mode==='lofi'){ const s=lofiSt(); c.href=s.credit; c.textContent=s.text; c.title=s.title; }
   else if(mode==='brown'){ if(c.removeAttribute) c.removeAttribute('href'); c.textContent='brown noise · generated live'; c.title='Brown noise generated in this browser (Web Audio); nothing is streamed'; }
+  else if(mode==='talking'&&talkCur){ if(c.removeAttribute) c.removeAttribute('href'); c.title=''; c.textContent=''; }
   else if(isClipMode()&&talkCur){ if(talkCur.details) c.href=talkCur.details; else if(c.removeAttribute) c.removeAttribute('href');
     c.title=[talkCur.title, talkCur.creator, talkCur.license].filter(Boolean).join(' · ');
-    c.textContent=(mode==='rain'?'rain on a roof':'people talking')+' '+creditMarks().join(' '); }
+    c.textContent='rain on a roof '+creditMarks().join(' '); }
   else if(mode==='yoki'&&ysong){ c.href=YOKI.site; c.textContent=(ysong.title||'song')+' · '+(ysong.artist||'')+' · africariyoki'; c.title='Song via africariyoki.com'; }
-  c.className=(mode==='off'||muted)?'off':''; if(lyr&&(mode!=='yoki'||muted)){lyr.className='off'; lyr.textContent='';}
+  c.className=(mode==='off'||muted||mode==='talking')?'off':''; if(lyr&&(mode!=='yoki'||muted)){lyr.className='off'; lyr.textContent='';}
   try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(mode==='yoki'&&!muted&&want); }catch(e){} }
+
+try{ mkLifeRow(); }catch(e){}
 function wireMedia(a){ if(!a||a._wired||!a.addEventListener) return a; a._wired=true;
   a.addEventListener('playing',()=>{tries=0; yfail=0; if(isClipMode()){talkFails=0; talkBurst=0;} if(want){muted=false; show(); setCredit(); setSession();}});
   a.addEventListener('ended',()=>{ if(!want||waitTap) return; if(TYT.on&&isClipMode()) return ytShadowNext();
@@ -823,7 +855,7 @@ function start(fromTap){ want=true; wdUserPause=false; if(mode==='brown'){ if(re
   let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
   return Promise.resolve(p).then(()=>{waitTap=false; muted=false; show(); setCredit();}).catch(e=>played(e,fromTap)); }
 function stop(){ want=false; waitTap=false; tries=0; yfail=0; yokiClear(); talkTok++; talkCur=null; talkNextClip=null; talkHanding=false; talkDropPre(); rcStop(); if(TYT.on||TYT.pending||TYT.player) ytStop(); TYT.shadow=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
-  muted=true; ylrc=[]; yreq++; ytok++; try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(false); }catch(e){} if(credit) credit.className='off'; if(lyr){lyr.className='off'; lyr.textContent='';} setSession(); }
+  muted=true; ylrc=[]; yreq++; ytok++; try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(false); }catch(e){} if(credit) credit.className='off'; if(lyr){lyr.className='off'; lyr.textContent='';} try{ setLifePepu(false); }catch(e){} setSession(); }
 function setMode(m, fromTap){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; stop(); TYT.fails=0; RD.direct=null; RD.yt=null; RD.local=null; mode=m; save(m); show();
   if(m==='off'){ if(window.speechSynthesis) speechSynthesis.cancel(); gate.classList.add('off'); return Promise.resolve(); }
   unlocked=true; gate.classList.add('off'); si=0; return Promise.resolve(start(!!fromTap)).then(r=>{ setSession(); return r; }); }

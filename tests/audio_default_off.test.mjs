@@ -171,6 +171,15 @@ const SONGS = [{ id: 'a1', title: 'Song A', artist: 'Artist A', audio: 'https://
                { id: 'b2', title: 'Song B', artist: 'Artist B', audio: 'https://storage.googleapis.com/x/music/b2.mp3', lrc: null }];
 const tick = async (n = 4) => { for(let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
 const sel = L => L.body.children.find(c => c.id === 'sound') || null;
+function findId(node, id){
+  if(!node) return null;
+  if(node.id===id) return node;
+  for(const c of (node.children||[])){ const h=findId(c, id); if(h) return h; }
+  return null;
+}
+const lifePepu = L => findId(L.body, 'life_pepu');
+const LIFE_PEPU = '#life - pepu toking';
+
 
 test('default is off: no saved choice, nothing plays, the old button is hidden', async () => {
   const L = loadExtras({ store: { thryd_mute: undefined } });
@@ -567,6 +576,26 @@ test('dropdown lists a people talking option', async () => {
   assert.ok(opts.some(o => o.value === 'off') && opts.some(o => o.value === 'lofi'));
 });
 
+test('v694 top-right pill always reads #life - pepu toking; the dropdown is unchanged; strip host is ready', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  await tick();
+  const pill = lifePepu(L);
+  const row = findId(L.body, 'life_row');
+  const sound = sel(L);
+  const talking = (sound.children || []).find(o => o.value === 'talking');
+  assert.ok(row && pill, 'the always-visible life row and pill are in the document while sound is off');
+  assert.equal(pill.textContent, LIFE_PEPU);
+  assert.equal(talking.textContent, '🗣️ people talking', 'dropdown option is not renamed');
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const clip = talkPool().find(c => c.url === L.audioPlays[0]);
+  assert.ok(clip && clip.emoji);
+  assert.equal(lifePepu(L).textContent, LIFE_PEPU + ' ' + clip.emoji);
+  await L.ctx.thrydSound.set('off'); await tick(4);
+  assert.equal(lifePepu(L).textContent, LIFE_PEPU, 'the label stays visible after talking is turned off');
+  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  assert.equal(credit.className, 'off');
+});
+
 test('picking people talking plays a shuffled pool clip and shows people talking plus tweet emojis (full credit in the tooltip)', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' } });
   await L.ctx.thrydSound.set('talking'); await tick(8);
@@ -577,12 +606,14 @@ test('picking people talking plays a shuffled pool clip and shows people talking
   assert.equal(st.mode, 'talking');
   assert.equal(st.clips, talkPool().length);
   assert.ok(st.clip && st.clip.id && st.clip.title);
-  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  const credit = lifePepu(L);
+  const hidden = L.body.children.find(c => c.id === 'lofi_credit');
   const clip = talkPool().find(c => c.url === L.audioPlays[0]);
   assert.ok(clip, 'played url is in the pool');
   assert.ok(clip.emoji, 'clip has an emoji field');
-  assert.equal(credit.textContent, 'people talking ' + clip.emoji, 'badge leads with the clip emoji');
-  assert.notEqual(credit.className, 'off', 'now-playing badge is visible');
+  assert.ok(credit, 'the #life - pepu toking pill is present');
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + clip.emoji, 'badge leads with the clip emoji');
+  assert.equal(hidden.className, 'off', 'the old lofi_credit pill is not also showing talking');
   assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
   assert.equal(credit.href, clip.details);
   assert.equal(L.store.thryd_sound, 'talking');
@@ -1189,11 +1220,10 @@ test('v673 rain: background-tab safety (timer-based fades, watchdog covers rain,
 test('v676 people talking / rain credit is the short label plus tweet emojis; full credit stays in the tooltip; emojis update when a tweet pops', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' } });
   await L.ctx.thrydSound.set('talking'); await tick(8);
-  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  const credit = lifePepu(L);
   const clip = talkPool().find(c => c.url === L.audioPlays[0]);
   assert.ok(clip.emoji, 'clip emoji');
-  assert.equal(credit.textContent, 'people talking ' + clip.emoji, 'no tweets yet: the clip emoji, not only a generic fallback');
-  assert.notEqual(credit.className, 'off');
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + clip.emoji, 'no tweets yet: the clip emoji, not only a generic fallback');
   assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
   assert.equal(credit.href, clip.details);
   // latest tweets that would pop on the projector (archive lines, in order)
@@ -1206,7 +1236,7 @@ test('v676 people talking / rain credit is the short label plus tweet emojis; fu
   assert.ok(em.length >= 3 && em.length <= 5, 'about 3–5 emojis: ' + em.join(' '));
   assert.equal(em.join(' '), '✊ 🎵 👂 🇳🇬 🧑'); // newest first, map order: EndSARS, music, ears; then nigeria, youth from the tweet before
   const marks = []; if(clip.emoji) marks.push(clip.emoji); for(const e of em) if(!marks.includes(e) && marks.length<5) marks.push(e);
-  assert.equal(credit.textContent, 'people talking ' + marks.join(' '), 'clip emoji leads, then tweet emojis');
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + marks.join(' '), 'clip emoji leads, then tweet emojis');
   assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '), 'tooltip still has the recording credit');
   assert.equal(credit.href, clip.details, 'href still points at the recording');
   // deterministic: same lines, same emojis
@@ -1220,7 +1250,7 @@ test('v676 people talking / rain credit is the short label plus tweet emojis; fu
   assert.ok(em2.includes('🌙') && em2.includes('😴') && em2.includes('🌧️') && em2.includes('🏠'), 'new tweet leads: ' + em2.join(' '));
   assert.notEqual(em2.join(' '), em.join(' '));
   const marks2 = []; if(clip.emoji) marks2.push(clip.emoji); for(const e of em2) if(!marks2.includes(e) && marks2.length<5) marks2.push(e);
-  assert.equal(credit.textContent, 'people talking ' + marks2.join(' '));
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + marks2.join(' '));
   // rain uses the same map, different label and fallback
   const R = loadExtras({ store: { thryd_mute: '1' } });
   await R.ctx.thrydSound.set('rain'); await tick(8);
@@ -1381,21 +1411,19 @@ test('v684 people talking: the now-playing badge shows the clip emoji, and a hid
   const ms = { metadata: null, playbackState: 'none', setActionHandler(name, fn){ handlers[name] = fn; } };
   const L = loadExtras({ store: { thryd_mute: '1' }, mediaSession: ms });
   await L.ctx.thrydSound.set('talking'); await tick(8);
-  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  const credit = lifePepu(L);
   const first = talkPool().find(c => c.url === L.audios[0].src);
   assert.ok(first && first.emoji);
-  assert.equal(credit.textContent, 'people talking ' + first.emoji);
-  assert.notEqual(credit.className, 'off', 'badge is visible while talking plays');
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + first.emoji);
+  assert.ok(credit, 'badge is visible while talking plays');
   assert.ok(ms.metadata && String(ms.metadata.title).startsWith(first.emoji), 'Media Session title leads with the clip emoji: ' + (ms.metadata && ms.metadata.title));
   androidHide(L);
   L.audios[0].ev.ended();
   const second = talkPool().find(c => c.url === L.audios[0].src);
   assert.ok(second && second.emoji);
   assert.notEqual(second.id, first.id);
-  assert.equal(credit.textContent, 'people talking ' + second.emoji, 'hidden handoff updates the badge');
-  assert.notEqual(credit.className, 'off', 'badge stays visible through the hidden next');
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + second.emoji, 'hidden handoff updates the badge');
   L.ctx.document.hidden = false; fire(L.listeners, 'visibilitychange', {}); await tick(8);
-  assert.equal(credit.textContent, 'people talking ' + second.emoji, 'coming back still shows the new clip emoji');
-  assert.notEqual(credit.className, 'off');
+  assert.equal(credit.textContent, LIFE_PEPU + ' ' + second.emoji, 'coming back still shows the new clip emoji');
   assert.ok(ms.metadata && String(ms.metadata.title).startsWith(second.emoji));
 });

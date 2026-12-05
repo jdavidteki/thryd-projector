@@ -1,5 +1,8 @@
 /* v692 (Jesuye 5 Dec 2026 staffroom: a flowing stream of 6 emojis next to
    "#life - people talking", from the whole screen, not just the latest tweets).
+   v694 (Jesuye 5 Dec 2026: "I meant the people talking at the top right not
+   another item on the menu - change that to #life - pepu toking"): the strip
+   sits beside the always-visible top-right pill, not in the control bar.
    Client-side only: a compact AFINN-style valence list plus a small emotion
    lexicon (joy, sadness, anger, fear, love, surprise, calm), including some
    Nigerian Pidgin / slang. No API key, no paid call, no Hugging Face Providers.
@@ -236,9 +239,23 @@
 
   function mount(){
     if(box && box.parentNode) return box;
-    var host = document.getElementById('soundnext') || document.getElementById('sound');
-    var modes = document.getElementById('modes');
-    if(!host && !modes) return null;
+    var row = document.getElementById('life_row');
+    if(!row){
+      row = document.createElement('div');
+      row.id = 'life_row';
+      if(document.body) document.body.appendChild(row);
+      else return null;
+    }
+    var lab = document.getElementById('life_pepu');
+    if(!lab){
+      lab = document.createElement('a');
+      lab.id = 'life_pepu';
+      lab.textContent = '#life - pepu toking';
+      lab.title = '#life - pepu toking';
+      lab.target = '_blank';
+      lab.rel = 'noopener';
+      row.insertBefore(lab, row.firstChild);
+    }
     box = document.createElement('div');
     box.id = 'moodstream';
     box.className = 'moodstream';
@@ -248,8 +265,7 @@
     track.className = 'moodstream-track';
     box.appendChild(track);
     faces.forEach(function(e){ track.appendChild(span(e)); });
-    if(host && host.parentNode) host.parentNode.insertBefore(box, host.nextSibling);
-    else modes.appendChild(box);
+    row.appendChild(box);
     return box;
   }
   function span(e){
