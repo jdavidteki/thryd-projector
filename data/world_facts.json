@@ -2153,16 +2153,6 @@
 ],
 "laptop": [
 {
-"id": "wt_036c79f4b1",
-"kind": "func_call",
-"text": "Someone at the projector saw the laptop gets tangled up with Kunle.",
-"code": "laptop.interactwith(kunle);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wf_a5161ada1d",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2171,6 +2161,16 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "mrs_morenike_daramola"
+},
+{
+"id": "wf_24cb9730c9",
+"kind": "consequence",
+"text": "The laptop leaves with a Danfo speaker note with Bisola's name and 'egbe note' on it.",
+"code": "might_rich_but.interactwith(laptop){ laptop.receives(might_rich_but.note); laptop.remembers(bisola, 'egbe note'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w",
+"other": "might_rich_but"
 },
 {
 "id": "wt_00586a397c",
@@ -7401,16 +7401,6 @@
 ],
 "mount_mercy": [
 {
-"id": "wt_2456020af5",
-"kind": "func_call",
-"text": "Someone at the projector saw the mount mercy meets the bus.",
-"code": "mount_mercy.meets(bus);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w27",
-"other": null
-},
-{
 "id": "wt_32ae6dd163",
 "kind": "func_call",
 "text": "Someone at the projector saw the mount mercy meets the bus.",
@@ -7448,6 +7438,16 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_6bb244dff5",
+"kind": "func_call",
+"text": "Someone at the projector saw the mount mercy meets the old men see.",
+"code": "mount_mercy.meets(old_men_see);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w12",
 "other": null
 }
 ],
@@ -12099,26 +12099,6 @@
 ],
 "ikorodu": [
 {
-"id": "wt_14bbfa56b1",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu meets the ikeja.",
-"code": "ikorodu.meets(ikeja);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w15",
-"other": null
-},
-{
-"id": "wf_ff53c66a08",
-"kind": "consequence",
-"text": "The ikorodu now remembers the ikeja: Someone at the projector saw the ikeja gets tangled up with the notnotnotnotyn nov figure.",
-"code": "ikeja.interactwith(ikorodu){ ikorodu.receives(ikeja.something); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "w11",
-"other": "ikeja"
-},
-{
 "id": "wt_4fb3432e9a",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu meets the ikeja.",
@@ -12147,6 +12127,26 @@
 "run": "run-10dc",
 "card": "w28",
 "other": null
+},
+{
+"id": "wt_acec539605",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu meets the mount mercy.",
+"code": "ikorodu.meets(mount_mercy);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w12",
+"other": null
+},
+{
+"id": "wf_65418c74b8",
+"kind": "consequence",
+"text": "The ikorodu now remembers the mount mercy: Someone at the projector saw the mount mercy meets the bowl.",
+"code": "mount_mercy.interactwith(ikorodu){ ikorodu.receives(mount_mercy.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w13",
+"other": "mount_mercy"
 }
 ],
 "ngozi": [
@@ -20236,28 +20236,6 @@
 },
 "consequences": [
 {
-"id": "wf_5b62eeded9",
-"ts": "2026-12-04T19:34:30-0500",
-"a": "bird",
-"b": "dapo",
-"code": "bird.interactwith(dapo){ dapo.receives(bird.something); }",
-"text": "The dapo now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w29"
-},
-{
-"id": "wf_1871493b3f",
-"ts": "2026-12-04T19:36:18-0500",
-"a": "bird",
-"b": "wser",
-"code": "bird.interactwith(wser){ wser.receives(bird.something); }",
-"text": "The wser now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "w29"
-},
-{
 "id": "wf_3bbf919352",
 "ts": "2026-12-04T19:39:00-0500",
 "a": "sheep",
@@ -20674,6 +20652,28 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j11"
+},
+{
+"id": "wf_65418c74b8",
+"ts": "2026-12-05T08:50:41-0500",
+"a": "mount_mercy",
+"b": "ikorodu",
+"code": "mount_mercy.interactwith(ikorodu){ ikorodu.receives(mount_mercy.something); }",
+"text": "The ikorodu now remembers the mount mercy: Someone at the projector saw the mount mercy meets the bowl.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w13"
+},
+{
+"id": "wf_24cb9730c9",
+"ts": "2026-12-05T10:20:27-0500",
+"a": "might_rich_but",
+"b": "laptop",
+"code": "might_rich_but.interactwith(laptop){ laptop.receives(might_rich_but.note); laptop.remembers(bisola, 'egbe note'); }",
+"text": "The laptop leaves with a Danfo speaker note with Bisola's name and 'egbe note' on it.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w"
 }
 ],
 "memories": [
@@ -20777,5 +20777,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T07:06:20-0500"
+"updated": "2026-12-05T10:20:27-0500"
 }
