@@ -102,7 +102,7 @@ test('source: always muted, no controls, no unmute, no volume control, no secret
   assert.doesNotMatch(code, /youtube|youtu\.be|googleapis|api[_-]?key|apikey|secret|token|pexels|pixabay/i);
   assert.match(src, /addEventListener\('volumechange'/);
   assert.match(html, /'crowd_card\.js\?v=2'/);
-  assert.match(html, /var VER=689,/);
+  assert.match(html, /var VER=690,/);
 });
 
 test('card boots with a muted looping clip and no visible text or credits link', async () => {

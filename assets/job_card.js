@@ -15,7 +15,10 @@
     "@font-face{font-family:'ThrydRead';src:url('assets/fonts/literata-420.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}",
     '#aibox.cards-on{width:min(94vw,660px);max-height:min(74vh,700px);max-height:min(74dvh,700px);overflow:hidden;bottom:9vh;padding:0;gap:0;border-radius:14px;background:rgba(16,15,13,.86);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);border:1px solid rgba(255,215,106,.22);box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}',
     '#aibox.cards-on #aihead{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:5px 10px 4px;font:700 12px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#ffd76a;background:rgba(255,215,106,.06);border-bottom:1px solid rgba(255,255,255,.07)}',
-    "#aibox.cards-on #aihead::after{content:'';flex:1 1 auto;height:4px;margin-left:6px;background:radial-gradient(circle,rgba(255,255,255,.28) 1.2px,transparent 1.6px) 0 0/7px 4px repeat-x;opacity:.8}",
+    "#aibox.cards-on #aihead::after{content:'';order:1;flex:1 1 auto;height:4px;margin-left:6px;background:radial-gradient(circle,rgba(255,255,255,.28) 1.2px,transparent 1.6px) 0 0/7px 4px repeat-x;opacity:.8}",
+    /* v690 (Jesuye 5 Dec 2026 "somewhere on the panel should show the #thryd mode"): milk/bones badge on the [[god]] header, right of the dotted fill, near the typeline #thryd button. No motion. */
+    '#aibox.cards-on #thryd-mode{order:2;flex:0 0 auto;margin-left:4px;padding:2px 7px 2px;border-radius:999px;border:1px solid rgba(255,215,106,.28);background:rgba(255,215,106,.08);color:#ffe9b0;font:600 10px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;white-space:nowrap}',
+    '@media (prefers-reduced-motion:reduce){#aibox.cards-on #thryd-mode{transition:none;animation:none}}',
     '#aibox.cards-on > form.airow{flex:0 0 auto;padding:5px 10px 0}',
     '#aibox.cards-on > .aim{flex:0 0 auto;padding:3px 12px 0;font:400 11px/1.3 ui-sans-serif,system-ui,sans-serif;color:#8f897c}',
     '#aibox.cards-on > .aic{flex:0 0 auto;padding:0 12px}',
@@ -657,6 +660,7 @@
       b.appendChild(menuEl);
     }
     armKeyboardLift();
+    try{ paintModeBadge(); }catch(e){}
     return {jobEl, menuEl};
   }
 
@@ -1379,6 +1383,49 @@ function stripTweetUrls(s){
     // Origin raw is current as soon as open_card_push lands; Pages can lag minutes.
     return base ? [base + 'data/open_card.json?t=' + t, local] : [local];
   }
+  // v690: #thryd mode badge (data/story_mode.json). Polls with the open card; origin raw wins when present.
+  const MODE_TIP = {milk: 'milk: the story is told to you', bones: 'bones: you assemble it'};
+  const MODE_EMOJI = {milk: '\u{1F95B}', bones: '\u{1F9B4}'};
+  let storyMode = {mode: '', since: ''};
+  function modeUrls(){
+    const t = Date.now();
+    const local = 'data/story_mode.json?t=' + t;
+    const base = rawBase();
+    return base ? [base + 'data/story_mode.json?t=' + t, local] : [local];
+  }
+  function paintModeBadge(){
+    const head = document.getElementById('aihead');
+    if(!head) return;
+    const mode = storyMode.mode;
+    let el = document.getElementById('thryd-mode');
+    if(mode !== 'milk' && mode !== 'bones'){
+      if(el) el.remove();
+      return;
+    }
+    if(!el){
+      el = document.createElement('span');
+      el.id = 'thryd-mode';
+      head.appendChild(el);
+    }
+    const label = MODE_EMOJI[mode] + ' ' + mode;
+    if(el.textContent !== label) el.textContent = label;
+    el.title = MODE_TIP[mode];
+    el.setAttribute('aria-label', MODE_TIP[mode]);
+  }
+  function fetchMode(){
+    const opts = {cache: 'no-store'};
+    return Promise.all(modeUrls().map(u => fetch(u, opts).then(r => r.ok ? r.json() : null).catch(() => null)))
+      .then(rows => {
+        const ok = rows.find(j => j && (j.mode === 'milk' || j.mode === 'bones'));
+        if(!ok) return;
+        const mode = ok.mode;
+        const since = String(ok.since || ok.set_at || '');
+        if(mode === storyMode.mode && since === storyMode.since){ paintModeBadge(); return; }
+        storyMode = {mode, since};
+        paintModeBadge();
+      })
+      .catch(()=>{});
+  }
   function fetchOpen(ms){
     const ac = typeof AbortController === 'function' ? new AbortController() : null;
     const t = setTimeout(() => { try{ ac && ac.abort(); }catch(e){} }, ms || 8000);
@@ -1713,6 +1760,7 @@ function stripTweetUrls(s){
   function fetchCard(){
     if(document.hidden) return Promise.resolve();
     // v656: still fetch when the panel is closed so the job alert / [[god]] badge can update
+    try{ fetchMode(); }catch(e){}
     return fetchOpen(10000).then(j => {
       if(!j || typeof j !== 'object') return;
       if(meta && atMs(j.at) && atMs(meta.at) > atMs(j.at)) return;   // v630: the lane already brought a newer card
