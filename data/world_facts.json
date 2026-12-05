@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_d72cf5f08d",
-"kind": "consequence",
-"text": "The dapo now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
-"code": "laakl.interactwith(dapo){ dapo.receives(laakl.something); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j4",
-"other": "laakl"
-},
-{
 "id": "wf_adbf6fc704",
 "kind": "consequence",
 "text": "The dapo leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
@@ -3817,6 +3807,16 @@
 "run": "run-888ea9",
 "card": "w7",
 "other": null
+},
+{
+"id": "wf_df197647a7",
+"kind": "consequence",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
+"code": "kano_wedding_tent.interactwith(dapo){ dapo.receives(kano_wedding_tent.bead); dapo.remembers(bisola, 'blue glass bead'); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j5",
+"other": "kano_wedding_tent"
 }
 ],
 "might_rich_but": [
@@ -19764,42 +19764,33 @@
 "card": "j6",
 "other": null
 }
+],
+"front_step_house": [
+{
+"id": "wf_992ca405a2",
+"kind": "consequence",
+"text": "The front step house now remembers the dapo: The dapo hears it (because object.look(what=debby:Thing) from j16).",
+"code": "dapo.interactwith(front_step_house){ front_step_house.receives(dapo.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w7",
+"other": "dapo"
+}
+],
+"lekki_rooftop": [
+{
+"id": "wf_851f062407",
+"kind": "consequence",
+"text": "The lekki rooftop now remembers the dapo: The dapo hears it (because object.look(what=debby:Thing) from j16).",
+"code": "dapo.interactwith(lekki_rooftop){ lekki_rooftop.receives(dapo.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w7",
+"other": "dapo"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_88810b6736",
-"ts": "2026-12-03T10:33:42-0500",
-"a": "surulere_sitting_room",
-"b": "uncle_dele",
-"code": "uncle_dele.set('mood','offended');",
-"text": "After the line 'say that. because see now', Uncle Dele sits offended in the Surulere sitting room with his arms folded.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j35"
-},
-{
-"id": "wt_1be6a4a0ac",
-"ts": "2026-12-03T10:33:42-0500",
-"a": "uncle_dele",
-"b": "mama_blue",
-"code": "mama_blue.interactwith(uncle_dele){ mama_blue.receives(uncle_dele.mood); mama_blue.set('plan','serve him hot pepper soup'); }",
-"text": "Mama Blue reads that Uncle Dele is offended and plans to calm him with hot pepper soup.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j35"
-},
-{
-"id": "wt_d01db84100",
-"ts": "2026-12-03T10:33:42-0500",
-"a": "uncle_dele",
-"b": "lekki_tollgate",
-"code": "uncle_dele.interactwith(lekki_tollgate){ lekki_tollgate.receives(uncle_dele.mood); lekki_tollgate.set('queue','slow'); }",
-"text": "Uncle Dele pushes the soup away, drives off still offended and argues about his change at the Lekki tollgate, so the queue behind him moves slowly.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j35"
-},
 {
 "id": "wt_d781d80a76",
 "ts": "2026-12-03T10:33:42-0500",
@@ -20206,6 +20197,39 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j44"
+},
+{
+"id": "wf_df197647a7",
+"ts": "2026-12-04T19:20:09-0500",
+"a": "kano_wedding_tent",
+"b": "dapo",
+"code": "kano_wedding_tent.interactwith(dapo){ dapo.receives(kano_wedding_tent.bead); dapo.remembers(bisola, 'blue glass bead'); }",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j5"
+},
+{
+"id": "wf_992ca405a2",
+"ts": "2026-12-04T19:22:50-0500",
+"a": "dapo",
+"b": "front_step_house",
+"code": "dapo.interactwith(front_step_house){ front_step_house.receives(dapo.something); }",
+"text": "The front step house now remembers the dapo: The dapo hears it (because object.look(what=debby:Thing) from j16).",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w7"
+},
+{
+"id": "wf_851f062407",
+"ts": "2026-12-04T19:23:47-0500",
+"a": "dapo",
+"b": "lekki_rooftop",
+"code": "dapo.interactwith(lekki_rooftop){ lekki_rooftop.receives(dapo.something); }",
+"text": "The lekki rooftop now remembers the dapo: The dapo hears it (because object.look(what=debby:Thing) from j16).",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w7"
 }
 ],
 "memories": [
@@ -20309,5 +20333,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T19:15:44-0500"
+"updated": "2026-12-04T19:23:48-0500"
 }
