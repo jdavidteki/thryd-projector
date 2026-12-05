@@ -1601,16 +1601,6 @@
 ],
 "people_scene": [
 {
-"id": "wf_e41a6055a1",
-"kind": "consequence",
-"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the juju code at the people scene, and Ejiro reads the name twice.",
-"code": "morir.interactwith(people_scene){ people_scene.receives(morir.number); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "morir"
-},
-{
 "id": "wf_d86ac9fe41",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the container number at the people scene, and Kunle reads the name twice.",
@@ -1649,6 +1639,16 @@
 "run": "run-788e05",
 "card": "j2",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wf_5f34e0e5ec",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the people scene, and Bisola reads the name twice.",
+"code": "notnotnotnotyn_oct.interactwith(people_scene){ people_scene.receives(notnotnotnotyn_oct.envelope); … }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "notnotnotnotyn_oct"
 }
 ],
 "ronke_tray": [
@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_5b62eeded9",
-"kind": "consequence",
-"text": "The dapo now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
-"code": "bird.interactwith(dapo){ dapo.receives(bird.something); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w29",
-"other": "bird"
-},
-{
 "id": "wf_3bbf919352",
 "kind": "consequence",
 "text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "w4",
 "other": "chair"
+},
+{
+"id": "wf_cf3d8dfd80",
+"kind": "consequence",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bicycle.interactwith(dapo){ dapo.receives(bicycle.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j6",
+"other": "bicycle"
 }
 ],
 "might_rich_but": [
@@ -19824,28 +19824,6 @@
 },
 "consequences": [
 {
-"id": "wt_bc866481a6",
-"ts": "2026-12-03T18:24:28-0500",
-"a": null,
-"b": "ashc",
-"code": "ashc.receives(freak.hook); ashc.set('hook', 'next wan');",
-"text": "ripple: ashc.receives(freak.hook); ashc.set('hook', 'next wan');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j39"
-},
-{
-"id": "wt_673a59a89e",
-"ts": "2026-12-03T18:24:29-0500",
-"a": null,
-"b": "ashc",
-"code": "ashc.receives(nigeria.hook); ashc.set('hook', 'nigeria always fiction, and see everything that is wrong');",
-"text": "ripple: ashc.receives(nigeria.hook); ashc.set('hook', 'nigeria always fiction, and see everything that is wrong');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j40"
-},
-{
 "id": "wt_31bf72463c",
 "ts": "2026-12-03T18:24:29-0500",
 "a": null,
@@ -20262,6 +20240,28 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "w4"
+},
+{
+"id": "wf_cf3d8dfd80",
+"ts": "2026-12-04T20:56:11-0500",
+"a": "bicycle",
+"b": "dapo",
+"code": "bicycle.interactwith(dapo){ dapo.receives(bicycle.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j6"
+},
+{
+"id": "wf_5f34e0e5ec",
+"ts": "2026-12-04T21:02:19-0500",
+"a": "notnotnotnotyn_oct",
+"b": "people_scene",
+"code": "notnotnotnotyn_oct.interactwith(people_scene){ people_scene.receives(notnotnotnotyn_oct.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the people scene, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -20365,5 +20365,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T20:22:29-0500"
+"updated": "2026-12-04T21:02:19-0500"
 }
