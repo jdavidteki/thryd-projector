@@ -117,6 +117,9 @@ function mkCredit(){ if(credit) return credit; credit=document.createElement('a'
 // v676 (Jesuye 3 Dec 2026 11:36 PM EST): clip-mode credit is just "people talking" or "rain on a roof" plus 3–5 emojis
 // that describe the latest tweets popping up on the projector. Everyday keyword → emoji, deterministic, no random.
 // The full title · creator · license stays in the tooltip; the link still goes to the recording.
+// v684 (Jesuye 5 Dec 2026 1:44 AM EST "how come no emojis are showing for people talking"): every talking clip
+// has its own emoji in data/people_talking.json (and the YouTube list). The now-playing badge always leads with
+// that clip emoji (visible and after a hidden-page handoff); tweet emojis still follow. Rain is unchanged.
 const TWEET_EMOJI=[
   [/palm\s*wine|\bwine\b/i,'🍷'],[/end\s*sars|\bendsars\b/i,'✊'],[/bad\s*governance/i,'✊'],
   [/thunder|lightning|thunderstorm/i,'⛈️'],[/\brain\b|\brainy\b|\bdrizzle\b|\bdownpour\b|\bstorm\b/i,'🌧️'],[/\broof\b|\broofs\b/i,'🏠'],
@@ -156,6 +159,17 @@ function tweetEmojis(){ const fb=mode==='rain'?'🌧️':'🗣️'; const seen=O
     for(let k=0;k<TWEET_EMOJI.length&&out.length<5;k++){ const re=TWEET_EMOJI[k][0], em=TWEET_EMOJI[k][1];
       if(re.test(t)&&!seen[em]){ seen[em]=1; out.push(em); } } }
   return out.length?out:[fb]; }
+function clipEmoji(c){ const e=c&&String(c.emoji||'').trim(); return e; }
+function creditMarks(){ // rain: tweet emojis (fallback 🌧️). talking: the clip's own emoji first, then tweet emojis
+  if(mode==='rain') return tweetEmojis();
+  const seen=Object.create(null), out=[];
+  const cur=(typeof TYT!=='undefined'&&TYT.on&&TYT.cur)||talkCur;
+  const ce=clipEmoji(cur); if(ce){ out.push(ce); seen[ce]=1; }
+  const tweets=tweetEmojis();
+  const noTweets=!recentTweetLines.length, onlyFb=noTweets&&tweets.length===1&&tweets[0]==='🗣️';
+  if(!(onlyFb&&ce)){ for(let i=0;i<tweets.length&&out.length<5;i++){ const em=tweets[i]; if(!seen[em]){ seen[em]=1; out.push(em); } } }
+  if(!out.length) out.push('🗣️');
+  return out; }
 function hookTweetPops(){ try{ if(window.ThrydTweet&&typeof ThrydTweet.onPop==='function') ThrydTweet.onPop(function(r){ noteTweet(r&&r.line); }); }catch(e){}
   try{ if(window.ThrydTweet&&typeof ThrydTweet.recentPops==='function') ThrydTweet.recentPops().forEach(function(r){ noteTweet(r&&r.line); }); }catch(e){}
   try{ document.addEventListener('thryd-tweet-pop', function(e){ noteTweet(e&&e.detail&&e.detail.line); }, {passive:true}); }catch(e){} }
@@ -164,7 +178,7 @@ function setCredit(){ const c=mkCredit();
   else if(mode==='brown'){ if(c.removeAttribute) c.removeAttribute('href'); c.textContent='brown noise · generated live'; c.title='Brown noise generated in this browser (Web Audio); nothing is streamed'; }
   else if(isClipMode()&&talkCur){ if(talkCur.details) c.href=talkCur.details; else if(c.removeAttribute) c.removeAttribute('href');
     c.title=[talkCur.title, talkCur.creator, talkCur.license].filter(Boolean).join(' · ');
-    c.textContent=(mode==='rain'?'rain on a roof':'people talking')+' '+tweetEmojis().join(' '); }
+    c.textContent=(mode==='rain'?'rain on a roof':'people talking')+' '+creditMarks().join(' '); }
   else if(mode==='yoki'&&ysong){ c.href=YOKI.site; c.textContent=(ysong.title||'song')+' · '+(ysong.artist||'')+' · africariyoki'; c.title='Song via africariyoki.com'; }
   c.className=(mode==='off'||muted)?'off':''; if(lyr&&(mode!=='yoki'||muted)){lyr.className='off'; lyr.textContent='';}
   try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(mode==='yoki'&&!muted&&want); }catch(e){} }
@@ -222,7 +236,8 @@ function setSession(){ try{ const ms=typeof navigator!=='undefined'&&navigator.m
     if(mode==='yoki'&&ysong){ title=ysong.title||'yoki'; artist=ysong.artist||'africariyoki'; }
     else if(mode==='lofi'){ const st=lofiSt(); title=st.name; artist='lofi'; }
     else if(mode==='brown'){ title='brown noise'; artist='thryd projector'; }
-    else if(isClipMode()&&talkCur){ title=talkCur.title||(mode==='rain'?'rain on a roof':'people talking'); artist=talkCur.creator||(talkCur.yt?'YouTube':(mode==='rain'?'Freesound':'Internet Archive')); }
+    else if(isClipMode()&&talkCur){ const em=clipEmoji((TYT.on&&TYT.cur)||talkCur);
+      title=(em&&mode==='talking'?em+' ':'')+(talkCur.title||(mode==='rain'?'rain on a roof':'people talking')); artist=talkCur.creator||(talkCur.yt?'YouTube':(mode==='rain'?'Freesound':'Internet Archive')); }
     if(typeof MediaMetadata==='function') ms.metadata=new MediaMetadata({title:title, artist:artist, album:'#thryd projector'});
     const playing=mode==='brown'?!!BN.on: !!(au&&!au.paused);
     try{ ms.playbackState=playing?'playing':'paused'; }catch(e){}
@@ -539,11 +554,11 @@ function talkAdoptSync(clip, why){ // v683: same already-playing element, no sec
   try{ a.currentTime=0; }catch(e){} // real browsers reset this on src change; the handoff must not seek to an in-point
   wdTrackEl(a); a._wdPlaying=true;
   try{ if(navigator.mediaSession) navigator.mediaSession.playbackState='playing'; }catch(e){}
-  setCredit(); setSession();
+  waitTap=false; muted=false; show(); setCredit(); setSession(); // v684: setCredit after muted=false so the badge is not left display:none
   let ok=true;
   try{ const p=a.play(); if(p&&p.then) p.then(()=>{ talkHanding=false; if(tok!==talkTok||!want||!isClipMode()) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); talkArmHold(); talkArmNext(); }).catch(e=>{ talkHanding=false; if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,a); }); }
   catch(e){ talkHanding=false; if(e&&e.name==='NotAllowedError') played(e,true); else talkMarkBad(clip,a); ok=false; }
-  waitTap=false; muted=false; show(); talkArmHold(); talkArmNext(); return ok; }
+  talkArmHold(); talkArmNext(); return ok; }
 function talkNext(hard, noYt){ if(!want||!isClipMode()) return;
   if(document.hidden){ // v683: same already-playing element; no YouTube, no second Audio, no awaited fetch, no seek
     if(TYT.on||TYT.pending) ytHandoff('hidden next');
@@ -678,9 +693,9 @@ function bgKeep(why){ if(!want) return;
     else if(a.paused&&!a.ended&&!wdUserPause){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
     else talkArmNext(); }
   try{ setSession(); }catch(e){} }
-try{ addEventListener('visibilitychange',()=>{ if(document.hidden) bgKeep('tab hidden'); else if(want&&isClipMode()){ if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ setSession(); }catch(e){} } },{passive:true}); }catch(e){}
+try{ addEventListener('visibilitychange',()=>{ if(document.hidden) bgKeep('tab hidden'); else if(want&&isClipMode()){ if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} } },{passive:true}); }catch(e){}
 try{ addEventListener('pagehide',()=>bgKeep('pagehide'),{passive:true}); addEventListener('freeze',()=>bgKeep('freeze'),{passive:true});
-  const back=()=>{ if(!want||!isClipMode()||document.hidden) return; if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ setSession(); }catch(e){} try{ wdTick(); }catch(e){} };
+  const back=()=>{ if(!want||!isClipMode()||document.hidden) return; if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} try{ wdTick(); }catch(e){} };
   addEventListener('resume',back,{passive:true}); addEventListener('pageshow',back,{passive:true});
   document.addEventListener('freeze',()=>bgKeep('freeze'),{passive:true}); document.addEventListener('resume',back,{passive:true}); }catch(e){}
 function ytPrefSet(p){ TYT.pref=(p==='yt'||p==='audio')?p:null; try{ if(TYT.pref) localStorage.setItem('thryd_talk_yt',TYT.pref); else localStorage.removeItem('thryd_talk_yt'); }catch(e){}
@@ -905,7 +920,7 @@ function brownLevel(){ if(!BN.ctx||!BN.master) return 0; if(!BN.an){ BN.an=BN.ct
 hookTweetPops();
 window.thrydLofi=window.thrydSound={level:brownLevel,set:m=>setMode(m,true),start:()=>start(true),stop:()=>setMode('off'),state:()=>({mode,want,waitTap,muted,tries,src:au&&au.src,paused:au?au.paused:true,t:au?au.currentTime:0,song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},songs:ylist?ylist.length:0,lrc:ylrc.length,station:mode==='lofi'&&lofiSt().name,clip:talkCur&&{id:talkCur.id,title:talkCur.title,creator:talkCur.creator,license:talkCur.license,yt:talkCur.yt||null},yt:TYT.on?(TYT.cur&&TYT.cur.yt):null,clips:(talkLists[mode==='rain'?'rain':'talking']||[]).length,bad:talkBad.size,slow:Object.keys(talkSlow).length,
   brown:BN.ctx?{ctx:BN.ctx.state,on:BN.on,worklet:BN.worklet,gain:BN.master?+BN.master.gain.value.toFixed(3):0}:null})};
-window.thrydSound.noteTweet=noteTweet; window.thrydSound.tweetEmojis=tweetEmojis; window.thrydSound.recentTweets=()=>recentTweetLines.slice();
+window.thrydSound.noteTweet=noteTweet; window.thrydSound.tweetEmojis=tweetEmojis; window.thrydSound.creditMarks=creditMarks; window.thrydSound.clipEmoji=clipEmoji; window.thrydSound.recentTweets=()=>recentTweetLines.slice();
 // ---------- Add GIF
 const DB=new Promise((res,rej)=>{const r=indexedDB.open('thryd-projector',1);r.onupgradeneeded=()=>r.result.createObjectStore('gifs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 const tx=async(mode,f)=>{const db=await DB;return new Promise((res,rej)=>{const t=db.transaction('gifs',mode);const r=f(t.objectStore('gifs'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);});};

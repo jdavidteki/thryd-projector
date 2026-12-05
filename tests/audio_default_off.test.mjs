@@ -580,7 +580,9 @@ test('picking people talking plays a shuffled pool clip and shows people talking
   const credit = L.body.children.find(c => c.id === 'lofi_credit');
   const clip = talkPool().find(c => c.url === L.audioPlays[0]);
   assert.ok(clip, 'played url is in the pool');
-  assert.equal(credit.textContent, 'people talking 🗣️');
+  assert.ok(clip.emoji, 'clip has an emoji field');
+  assert.equal(credit.textContent, 'people talking ' + clip.emoji, 'badge leads with the clip emoji');
+  assert.notEqual(credit.className, 'off', 'now-playing badge is visible');
   assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
   assert.equal(credit.href, clip.details);
   assert.equal(L.store.thryd_sound, 'talking');
@@ -779,6 +781,8 @@ test('v677 pool: group / crowd noise only (no interview, speech, talk, conversat
   assert.equal(new Set(pool.map(c => c.url)).size, pool.length, 'no duplicate urls');
   assert.equal(new Set(pool.map(c => c.id)).size, pool.length, 'no duplicate ids');
   assert.ok(pool.every(c => c.id && c.url && /^https:\/\//.test(c.url) && c.title && c.creator && c.license && c.details));
+  assert.ok(pool.every(c => c.emoji && /\S/u.test(c.emoji)), 'every talking clip has an emoji field');
+  assert.equal(pool.filter(c => /radio/i.test(c.emoji||'')).length, 0);
   assert.deepEqual(pool.filter(singleVoice).map(c => c.title), [], 'no single-voice keyword in a clip title / place / creator');
   assert.deepEqual(pool.filter(c => /radio/i.test(c.url + ' ' + c.id + ' ' + c.details)).map(c => c.id), [], 'no radio');
   assert.ok(pool.every(c => /^https:\/\/(cdn\.freesound\.org|archive\.org|upload\.wikimedia\.org)\//.test(c.url)), 'Freesound / Archive field recordings / Commons only');
@@ -788,6 +792,7 @@ test('v677 pool: group / crowd noise only (no interview, speech, talk, conversat
   const ytj = JSON.parse(fs.readFileSync(path.join(root, 'data/people_talking_yt.json'), 'utf8'));
   const yt = ytj.streams;
   assert.ok(yt.length >= 15 && yt.every(x => /^[\w-]{11}$/.test(x.yt) && x.title), 'YouTube crowd streams: ' + yt.length);
+  assert.ok(yt.every(x => x.emoji && /\S/u.test(x.emoji)), 'every YouTube stream has an emoji field');
   assert.equal(new Set(yt.map(x => x.yt)).size, yt.length, 'unique YouTube ids');
   assert.deepEqual(yt.filter(singleVoice).map(x => x.title), [], 'no single-voice keyword in a YouTube title / creator');
   assert.ok(yt.every(x => /crowd|walla|chatter|ambien|market|bazaar|souk|caf[eé]|coffee|restaurant|food court|cafeteria|canteen|mall|pub|bar\b|stadium|arena|festival|party|people|voices|noise|hall|lobby|tavern|diner|convention|carnival|market/i.test(x.title)), 'every YouTube title names a crowd or ambience');
@@ -1186,7 +1191,9 @@ test('v676 people talking / rain credit is the short label plus tweet emojis; fu
   await L.ctx.thrydSound.set('talking'); await tick(8);
   const credit = L.body.children.find(c => c.id === 'lofi_credit');
   const clip = talkPool().find(c => c.url === L.audioPlays[0]);
-  assert.equal(credit.textContent, 'people talking 🗣️', 'no tweets yet: fallback 🗣️');
+  assert.ok(clip.emoji, 'clip emoji');
+  assert.equal(credit.textContent, 'people talking ' + clip.emoji, 'no tweets yet: the clip emoji, not only a generic fallback');
+  assert.notEqual(credit.className, 'off');
   assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '));
   assert.equal(credit.href, clip.details);
   // latest tweets that would pop on the projector (archive lines, in order)
@@ -1198,7 +1205,8 @@ test('v676 people talking / rain credit is the short label plus tweet emojis; fu
   const em = L.ctx.thrydSound.tweetEmojis();
   assert.ok(em.length >= 3 && em.length <= 5, 'about 3–5 emojis: ' + em.join(' '));
   assert.equal(em.join(' '), '✊ 🎵 👂 🇳🇬 🧑'); // newest first, map order: EndSARS, music, ears; then nigeria, youth from the tweet before
-  assert.equal(credit.textContent, 'people talking ' + em.join(' '));
+  const marks = []; if(clip.emoji) marks.push(clip.emoji); for(const e of em) if(!marks.includes(e) && marks.length<5) marks.push(e);
+  assert.equal(credit.textContent, 'people talking ' + marks.join(' '), 'clip emoji leads, then tweet emojis');
   assert.equal(credit.title, [clip.title, clip.creator, clip.license].join(' · '), 'tooltip still has the recording credit');
   assert.equal(credit.href, clip.details, 'href still points at the recording');
   // deterministic: same lines, same emojis
@@ -1211,7 +1219,8 @@ test('v676 people talking / rain credit is the short label plus tweet emojis; fu
   const em2 = L.ctx.thrydSound.tweetEmojis();
   assert.ok(em2.includes('🌙') && em2.includes('😴') && em2.includes('🌧️') && em2.includes('🏠'), 'new tweet leads: ' + em2.join(' '));
   assert.notEqual(em2.join(' '), em.join(' '));
-  assert.equal(credit.textContent, 'people talking ' + em2.join(' '));
+  const marks2 = []; if(clip.emoji) marks2.push(clip.emoji); for(const e of em2) if(!marks2.includes(e) && marks2.length<5) marks2.push(e);
+  assert.equal(credit.textContent, 'people talking ' + marks2.join(' '));
   // rain uses the same map, different label and fallback
   const R = loadExtras({ store: { thryd_mute: '1' } });
   await R.ctx.thrydSound.set('rain'); await tick(8);
@@ -1321,4 +1330,32 @@ test('v683 people talking: while hidden, next never starts YouTube or a second e
   assert.equal(L.audios.length, n0, 'no new Audio while hidden');
   assert.ok(L.audioPlays.length > plays0);
   assert.equal(L.audioPlays[L.audioPlays.length - 1], a.src);
+});
+
+// ---------- v684: every people-talking clip shows its emoji (Jesuye 5 Dec 2026 1:44 AM EST)
+test('v684 people talking: the now-playing badge shows the clip emoji, and a hidden next still shows the new clip emoji when the page comes back', async () => {
+  assert.match(extrasSrc, /function clipEmoji\(/);
+  assert.match(extrasSrc, /function creditMarks\(/);
+  assert.match(extrasSrc, /setCredit after muted=false/);
+  const handlers = {};
+  const ms = { metadata: null, playbackState: 'none', setActionHandler(name, fn){ handlers[name] = fn; } };
+  const L = loadExtras({ store: { thryd_mute: '1' }, mediaSession: ms });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const credit = L.body.children.find(c => c.id === 'lofi_credit');
+  const first = talkPool().find(c => c.url === L.audios[0].src);
+  assert.ok(first && first.emoji);
+  assert.equal(credit.textContent, 'people talking ' + first.emoji);
+  assert.notEqual(credit.className, 'off', 'badge is visible while talking plays');
+  assert.ok(ms.metadata && String(ms.metadata.title).startsWith(first.emoji), 'Media Session title leads with the clip emoji: ' + (ms.metadata && ms.metadata.title));
+  androidHide(L);
+  L.audios[0].ev.ended();
+  const second = talkPool().find(c => c.url === L.audios[0].src);
+  assert.ok(second && second.emoji);
+  assert.notEqual(second.id, first.id);
+  assert.equal(credit.textContent, 'people talking ' + second.emoji, 'hidden handoff updates the badge');
+  assert.notEqual(credit.className, 'off', 'badge stays visible through the hidden next');
+  L.ctx.document.hidden = false; fire(L.listeners, 'visibilitychange', {}); await tick(8);
+  assert.equal(credit.textContent, 'people talking ' + second.emoji, 'coming back still shows the new clip emoji');
+  assert.notEqual(credit.className, 'off');
+  assert.ok(ms.metadata && String(ms.metadata.title).startsWith(second.emoji));
 });

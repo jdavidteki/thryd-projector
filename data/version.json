@@ -1,5 +1,5 @@
 {
- "v": 683,
- "at": "2026-12-05T01:27:45-05:00",
- "note": "v683 (follows v682; Jesuye 5 Dec 2026 1:18 AM EST \"people talking stops on next when i'm not on the page\"): while the projector tab is hidden, people talking (and rain) hand off on the SAME already-playing <audio> element \u2014 the next direct-audio clip is pre-picked as the current one starts, and a last timeupdate / ended / hold swaps src and calls play() synchronously. No new element, no YouTube or other embed (those cannot play hidden; the next source comes from the direct-audio pool), no awaited fetch, no seek to an in-point. Media Session stays playing through the handoff (play / pause / nexttrack). Visible tabs still crossfade. Rain while hidden still uses bundled same-origin clips. extras.js?v=73."
+ "v": 684,
+ "at": "2026-12-05T01:49:35-05:00",
+ "note": "v684 (follows v683; Jesuye 5 Dec 2026 1:44 AM EST \"how come no emojis are showing for people talking\"): every people-talking clip and YouTube crowd stream now has its own emoji in the source JSON (crowd scenes only, no radio). The now-playing badge always leads with that clip emoji, including after a hidden-page next and when the tab comes back (v683 called setCredit before muted=false, which could leave the badge on display:none; coming back now also refreshes it). Tweet emojis still follow. Rain is unchanged. extras.js?v=74."
 }
