@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_df197647a7",
-"kind": "consequence",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
-"code": "kano_wedding_tent.interactwith(dapo){ dapo.receives(kano_wedding_tent.bead); dapo.remembers(bisola, 'blue glass bead'); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j5",
-"other": "kano_wedding_tent"
-},
-{
 "id": "wf_5b62eeded9",
 "kind": "consequence",
 "text": "The dapo now remembers the bird: Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "w6",
 "other": "laptop"
+},
+{
+"id": "wf_4194ffbfc1",
+"kind": "consequence",
+"text": "The dapo now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "chair.interactwith(dapo){ dapo.receives(chair.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w4",
+"other": "chair"
 }
 ],
 "might_rich_but": [
@@ -19824,17 +19824,6 @@
 },
 "consequences": [
 {
-"id": "wt_8fbc83fd01",
-"ts": "2026-12-03T18:24:28-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.touching); freak.set('blue', 'i’m coming back from night prep, posting are not evidence? sigh endsars');",
-"text": "ripple: freak.receives(nigeria.touching); freak.set('blue', 'i’m coming back from night prep, posting are not evidence? sigh endsars');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j39"
-},
-{
 "id": "wt_bc866481a6",
 "ts": "2026-12-03T18:24:28-0500",
 "a": null,
@@ -20262,6 +20251,17 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "w6"
+},
+{
+"id": "wf_4194ffbfc1",
+"ts": "2026-12-04T20:22:29-0500",
+"a": "chair",
+"b": "dapo",
+"code": "chair.interactwith(dapo){ dapo.receives(chair.something); }",
+"text": "The dapo now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w4"
 }
 ],
 "memories": [
@@ -20365,5 +20365,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T20:09:18-0500"
+"updated": "2026-12-04T20:22:29-0500"
 }
