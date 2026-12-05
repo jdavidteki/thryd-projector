@@ -2,18 +2,12 @@
 "v": 1,
 "note": "World memory: each object's facts and the newest consequences of meetings (shared store /workspace/thryd-projector/data/world_facts.jsonl, tools/world_memory.py). The stage shows a consequence code line when the same pair meets again, and now and then on its own; #thryd memories show now and then too.",
 "alias": {
-"lekki_rooftop_subject": "lekki_rooftop",
-"lekki_rooftop_subject_second": "lekki_rooftop",
-"lekki_rooftop_subject_third": "lekki_rooftop",
-"lekki_rooftop_figure": "lekki_rooftop",
-"kano_wedding_tent_subject": "kano_wedding_tent",
-"kano_wedding_tent_subject_second": "kano_wedding_tent",
-"kano_wedding_tent_subject_third": "kano_wedding_tent",
-"kano_wedding_tent_figure": "kano_wedding_tent",
-"kano_wedding_tent_figure_second": "kano_wedding_tent",
-"front_step_house_subject": "front_step_house",
-"front_step_house_subject_second": "front_step_house",
-"front_step_house_subject_third": "front_step_house",
+"tea_bread_stall_subject": "tea_bread_stall",
+"tea_bread_stall_subject_second": "tea_bread_stall",
+"tea_bread_stall_subject_third": "tea_bread_stall",
+"sawmill_oko_baba_subject": "sawmill_oko_baba",
+"sawmill_oko_baba_subject_second": "sawmill_oko_baba",
+"sawmill_oko_baba_subject_third": "sawmill_oko_baba",
 "cooler_subject": "cooler",
 "cooler_subject_second": "cooler",
 "cooler_subject_third": "cooler",
@@ -53,12 +47,6 @@
 "danfo_stuck_halfway_subject": "danfo_stuck_halfway",
 "danfo_stuck_halfway_subject_second": "danfo_stuck_halfway",
 "danfo_stuck_halfway_subject_third": "danfo_stuck_halfway",
-"tea_bread_stall_subject": "tea_bread_stall",
-"tea_bread_stall_subject_second": "tea_bread_stall",
-"tea_bread_stall_subject_third": "tea_bread_stall",
-"sawmill_oko_baba_subject": "sawmill_oko_baba",
-"sawmill_oko_baba_subject_second": "sawmill_oko_baba",
-"sawmill_oko_baba_subject_third": "sawmill_oko_baba",
 "danfo_stuck_third_subject": "danfo_stuck_third",
 "danfo_stuck_third_subject_second": "danfo_stuck_third",
 "lekki_pharmacy_subject": "lekki_pharmacy",
@@ -85,9 +73,21 @@
 "top_deck_charter_subject": "top_deck_charter",
 "top_deck_charter_subject_second": "top_deck_charter",
 "top_deck_charter_subject_third": "top_deck_charter",
+"lekki_rooftop_subject": "lekki_rooftop",
+"lekki_rooftop_subject_second": "lekki_rooftop",
+"lekki_rooftop_subject_third": "lekki_rooftop",
+"lekki_rooftop_figure": "lekki_rooftop",
 "club_terrace_admiralty_subject": "club_terrace_admiralty",
 "club_terrace_admiralty_subject_second": "club_terrace_admiralty",
 "club_terrace_admiralty_subject_third": "club_terrace_admiralty",
+"kano_wedding_tent_subject": "kano_wedding_tent",
+"kano_wedding_tent_subject_second": "kano_wedding_tent",
+"kano_wedding_tent_subject_third": "kano_wedding_tent",
+"kano_wedding_tent_figure": "kano_wedding_tent",
+"kano_wedding_tent_figure_second": "kano_wedding_tent",
+"front_step_house_subject": "front_step_house",
+"front_step_house_subject_second": "front_step_house",
+"front_step_house_subject_third": "front_step_house",
 "igbo_man_talks_subject": "igbo_man_talks",
 "there_approximately_thousand_subject": "there_approximately_thousand",
 "stories_strong_subject": "stories_strong",
@@ -1495,16 +1495,6 @@
 ],
 "egbe": [
 {
-"id": "wf_0bb11c2f88",
-"kind": "consequence",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
-"code": "kerosene_lamp.interactwith(egbe){ egbe.receives(kerosene_lamp.change); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9",
-"other": "kerosene_lamp"
-},
-{
 "id": "wf_9b842b2c30",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
@@ -1533,6 +1523,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "laptop"
+},
+{
+"id": "wt_d4583bc3bd",
+"kind": "state",
+"text": "Egbe sets notyn: we never see for this industry",
+"code": "egbe.set('notyn', 'we never see for this industry');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
+"other": null
 },
 {
 "id": "wt_22a5a9b2e2",
@@ -2741,26 +2741,6 @@
 ],
 "cell_phone": [
 {
-"id": "wf_6881f0ab7a",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the cell phone, and Bisola reads the name twice.",
-"code": "marisol.interactwith(cell_phone){ cell_phone.receives(marisol.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marisol"
-},
-{
-"id": "wf_3842023b0f",
-"kind": "consequence",
-"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the cell phone, and Bisola reads the name twice.",
-"code": "house.interactwith(cell_phone){ cell_phone.receives(house.sign); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j3",
-"other": "house"
-},
-{
 "id": "wf_8ff018ed50",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the cell phone, and Bisola reads the name twice.",
@@ -2778,6 +2758,26 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w29",
+"other": null
+},
+{
+"id": "wt_a0ce6b3930",
+"kind": "consequence",
+"text": "ripple: cell_phone.receives(seniorboys.mid); cell_phone.set('missed_calls', 'daz not why');",
+"code": "cell_phone.receives(seniorboys.mid); cell_phone.set('missed_calls', 'daz not why');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_56475714ff",
+"kind": "consequence",
+"text": "ripple: cell_phone.receives(bed.state); cell_phone.set('state', 'always silent when i call');",
+"code": "cell_phone.receives(bed.state); cell_phone.set('state', 'always silent when i call');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
 "other": null
 },
 {
@@ -3015,36 +3015,6 @@
 ],
 "bed": [
 {
-"id": "wf_315f475672",
-"kind": "consequence",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
-"code": "ejiro.interactwith(bed){ bed.receives(ejiro.leads); bed.remembers(kunle, 'jump leads'); bed.tucks(ejiro, 'club terrace admiralty bill into the egbe note'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "ejiro"
-},
-{
-"id": "wf_965d77110b",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
-"code": "mrs_morenike_daramola.interactwith(bed){ bed.receives(mrs_morenike_daramola.envelope); … }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6",
-"other": "mrs_morenike_daramola"
-},
-{
-"id": "wf_953fef74a1",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the bed, and Taiwo reads the name twice.",
-"code": "tie.interactwith(bed){ bed.receives(tie.envelope); bed.remembers(bisola, 'brown envelope'); bed.tucks(tie, 'yaba bookshop receipt into the egbe note'); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6",
-"other": "tie"
-},
-{
 "id": "wt_485343960e",
 "kind": "func_call",
 "text": "Someone at the projector saw the bed meets the bicycle scene figure.",
@@ -3052,6 +3022,36 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w38",
+"other": null
+},
+{
+"id": "wt_71687999d2",
+"kind": "consequence",
+"text": "ripple: bed.receives(seniorgehs.straight); bed.set('straight', 'that\\'s a tool! juniorboys, unanswered call mid-take');",
+"code": "bed.receives(seniorgehs.straight); bed.set('straight', 'that\\'s a tool! juniorboys, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_0a582989d7",
+"kind": "consequence",
+"text": "ripple: bed.receives(egbe.notyn); bed.set('notyn', 'we never see for this industry, unanswered call mid-take');",
+"code": "bed.receives(egbe.notyn); bed.set('notyn', 'we never see for this industry, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_e851312067",
+"kind": "state",
+"text": "Bed interacts with taiwo.",
+"code": "bed.interactwith(taiwo);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
 "other": null
 },
 {
@@ -8907,16 +8907,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_bf02e7fa04",
-"kind": "state",
-"text": "Seniorgehs give stop: bad but i can't stop staring",
-"code": "seniorgehs.give(stop);",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_5a89446643",
 "kind": "state",
 "text": "Seniorgehs receives broken.blue.",
@@ -8954,6 +8944,16 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j44",
+"other": null
+},
+{
+"id": "wt_391f45e3fd",
+"kind": "state",
+"text": "Seniorgehs remembers straight: that's a tool! juniorboys",
+"code": "seniorgehs.set('straight', 'that\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
 "other": null
 }
 ],
@@ -16727,16 +16727,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_bfc80a80f7",
-"kind": "state",
-"text": "Seniorboys sets scene: so much happened in this scene",
-"code": "seniorboys.set('scene', 'so much happened in this scene');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j37",
-"other": null
-},
-{
 "id": "wt_d781d80a76",
 "kind": "consequence",
 "text": "Kazeem says money is the last thing on his mind, so the senior boys let him pick up the bill, and the scene they remember is Kazeem paying for the round.",
@@ -16774,6 +16764,16 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_f0b596126b",
+"kind": "state",
+"text": "Seniorboys receives bed.mid.",
+"code": "seniorboys.receives(bed.mid);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9",
 "other": null
 }
 ],
@@ -20178,50 +20178,6 @@
 },
 "consequences": [
 {
-"id": "wf_6269d6adf4",
-"ts": "2026-12-04T14:13:19-0500",
-"a": "chair",
-"b": "no_palmgrove_close",
-"code": "chair.interactwith(no_palmgrove_close){ no_palmgrove_close.receives(chair.something); }",
-"text": "The no palmgrove close now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
-"author": "cos",
-"run": "run-10dc",
-"card": "w4"
-},
-{
-"id": "wf_96bea570da",
-"ts": "2026-12-04T17:40:06-0500",
-"a": "ikorodu_compound",
-"b": "notnotnotnotyn_jan",
-"code": "ikorodu_compound.interactwith(notnotnotnotyn_jan){ notnotnotnotyn_jan.receives(ikorodu_compound.leads); … }",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the brown envelope at the notnotnotnotyn jan, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j5"
-},
-{
-"id": "wt_af071e370d",
-"ts": "2026-12-04T19:03:53-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(god.money); freak.set('blue', '- i go still get money, so much happened in this scene');",
-"text": "ripple: freak.receives(god.money); freak.set('blue', '- i go still get money, so much happened in this scene');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j44"
-},
-{
-"id": "wt_5ea02bff41",
-"ts": "2026-12-04T19:03:53-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', '- i go still get money, so much happened in this scene');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', '- i go still get money, so much happened in this scene');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j44"
-},
-{
 "id": "wt_1b21bd9969",
 "ts": "2026-12-04T19:03:53-0500",
 "a": null,
@@ -20616,6 +20572,50 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "w29"
+},
+{
+"id": "wt_71687999d2",
+"ts": "2026-12-05T02:54:03-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(seniorgehs.straight); bed.set('straight', 'that\\'s a tool! juniorboys, unanswered call mid-take');",
+"text": "ripple: bed.receives(seniorgehs.straight); bed.set('straight', 'that\\'s a tool! juniorboys, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9"
+},
+{
+"id": "wt_0a582989d7",
+"ts": "2026-12-05T02:54:03-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(egbe.notyn); bed.set('notyn', 'we never see for this industry, unanswered call mid-take');",
+"text": "ripple: bed.receives(egbe.notyn); bed.set('notyn', 'we never see for this industry, unanswered call mid-take');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9"
+},
+{
+"id": "wt_a0ce6b3930",
+"ts": "2026-12-05T02:54:03-0500",
+"a": null,
+"b": "cell_phone",
+"code": "cell_phone.receives(seniorboys.mid); cell_phone.set('missed_calls', 'daz not why');",
+"text": "ripple: cell_phone.receives(seniorboys.mid); cell_phone.set('missed_calls', 'daz not why');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9"
+},
+{
+"id": "wt_56475714ff",
+"ts": "2026-12-05T02:54:03-0500",
+"a": null,
+"b": "cell_phone",
+"code": "cell_phone.receives(bed.state); cell_phone.set('state', 'always silent when i call');",
+"text": "ripple: cell_phone.receives(bed.state); cell_phone.set('state', 'always silent when i call');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j9"
 }
 ],
 "memories": [
@@ -20719,5 +20719,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T02:35:18-0500"
+"updated": "2026-12-05T02:54:38-0500"
 }

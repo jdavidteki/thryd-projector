@@ -41414,11 +41414,13 @@
    "args": [
     "match.care",
     "broken.blue",
-    "freak.blue"
+    "freak.blue",
+    "bed.mid"
    ],
    "runs": [
     "run-606ed7",
-    "run-10dc"
+    "run-10dc",
+    "run-ff3591"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -41428,8 +41430,34 @@
     "emoji": "🐆",
     "at": "2026-11-30T02:26:31-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "seniorboys.receives(bed.mid)",
+     "emoji": "🪬",
+     "arg": "bed.mid",
+     "run": "run-ff3591",
+     "job": "j9",
+     "tweets": [
+      {
+       "text": "#seniorboys - no, daz not why",
+       "year": "2024"
+      }
+     ],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j10",
+     "resolved": "seniorboys.receives(what=bedmid:Thing) from j9",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bedmid",
+       "from_run": "run-ff3591",
+       "from_job": "j9",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.receives(freak.blue)",
      "emoji": "🍆",
@@ -41548,35 +41576,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "nigeria.receives",
-     "title": "nigeria.receives(freak.blue)",
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(nigeria.hook)",
      "run": "run-10dc",
-     "job": "j40",
-     "at": "2026-12-03T18:24:29-05:00",
+     "job": "j44",
+     "at": "2026-12-04T19:03:52-05:00",
      "why": "same method"
     },
     {
-     "id": "freak.receives",
-     "title": "freak.receives(nigeria.blue)",
+     "id": "wdidn.receives",
+     "title": "wdidn.receives(freak.blue)",
      "run": "run-10dc",
-     "job": "j39",
-     "at": "2026-12-03T18:24:27-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.receives",
-     "title": "god.receives(nigeria.broken)",
-     "run": "run-10dc",
-     "job": "j38",
-     "at": "2026-12-03T13:51:31-05:00",
+     "job": "j43",
+     "at": "2026-12-04T04:32:36-05:00",
      "why": "same method"
     },
     {
      "id": "thryd.receives",
-     "title": "thryd.receives(freak.blue)",
+     "title": "thryd.receives(nigeria.broken)",
      "run": "run-10dc",
-     "job": "j37",
-     "at": "2026-12-03T02:12:06-05:00",
+     "job": "j42",
+     "at": "2026-12-04T03:18:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(freak.blue)",
+     "run": "run-10dc",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
      "why": "same method"
     }
    ],
@@ -56386,6 +56414,288 @@
    "faded": false,
    "last_run": "run-3a15d2"
   },
+  "bed.interactwith": {
+   "object": "bed",
+   "method": "interactwith",
+   "args": [
+    "taiwo"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j9",
+    "card": "w9",
+    "title": "bed.interactwith(taiwo)",
+    "emoji": "🪞",
+    "at": "2026-12-05T02:54:02-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bed.interactwith(taiwo)",
+     "emoji": "🪞",
+     "arg": "taiwo",
+     "run": "run-ff3591",
+     "job": "j9",
+     "tweets": [
+      {
+       "text": "why is it always silent when i call?",
+       "year": "2022"
+      }
+     ],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j10",
+     "resolved": "bed.interactwith(who=taiwo:Person) from j9",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "taiwo",
+       "from_run": "run-ff3591",
+       "from_job": "j9",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "taiwo",
+      "first_run": "run-ff3591",
+      "first_job": "j9"
+     }
+    ],
+    "text": "interactwith(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "nigeria.interactwith",
+     "title": "nigeria.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j44",
+     "at": "2026-12-04T19:03:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.interactwith",
+     "title": "freak.interactwith(nigeria)",
+     "run": "run-10dc",
+     "job": "j42",
+     "at": "2026-12-04T03:18:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wser.interactwith",
+     "title": "wser.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "name.interactwith",
+     "title": "name.interactwith(freak)",
+     "run": "run-10dc",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "egbe.set": {
+   "object": "egbe",
+   "method": "set",
+   "args": [
+    "notyn"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j9",
+    "card": "w9",
+    "title": "egbe.set(notyn)",
+    "emoji": "🧊",
+    "at": "2026-12-05T02:54:02-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "egbe.set(notyn)",
+     "emoji": "🧊",
+     "arg": "notyn",
+     "run": "run-ff3591",
+     "job": "j9",
+     "tweets": [
+      {
+       "text": "[[egbe]] -- notyn we never see for this industry",
+       "year": "2026",
+       "id": "2016063246914990160"
+      }
+     ],
+     "consequence": "What just happened: You're standing close when the junior boys cry “Seniorgehs straight line, that's a tool!”, then someone beside you says “egbe -- notyn we never see for this industry”, then the senior boys say “no, daz not why”, and then",
+     "consequence_job": "j10",
+     "resolved": "egbe.set(what=notyn:Thing) from j9",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "notyn",
+       "from_run": "run-ff3591",
+       "from_job": "j9",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "notyn",
+      "first_run": "run-ff3591",
+      "first_job": "j9"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.set",
+     "title": "god.set(money)",
+     "run": "run-10dc",
+     "job": "j44",
+     "at": "2026-12-04T19:03:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.set",
+     "title": "nigeria.set(owns)",
+     "run": "run-10dc",
+     "job": "j42",
+     "at": "2026-12-04T03:18:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(agenda)",
+     "run": "run-10dc",
+     "job": "j41",
+     "at": "2026-12-04T02:18:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "money.set",
+     "title": "money.set(obaja)",
+     "run": "run-10dc",
+     "job": "j40",
+     "at": "2026-12-03T18:24:29-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "seniorgehs.remembers": {
+   "object": "seniorgehs",
+   "method": "remembers",
+   "args": [
+    "straight"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j9",
+    "card": "w9",
+    "title": "seniorgehs.remembers(straight)",
+    "emoji": "📋",
+    "at": "2026-12-05T02:54:02-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorgehs.remembers(straight)",
+     "emoji": "📋",
+     "arg": "straight",
+     "run": "run-ff3591",
+     "job": "j9",
+     "tweets": [],
+     "consequence": "What just happened: You're standing close when the junior boys cry “Seniorgehs straight line, that's a tool!”, then someone beside you says “egbe -- notyn we never see for this industry”, then the senior boys say “no, daz not why”, and then",
+     "consequence_job": "j10",
+     "resolved": "seniorgehs.remembers(what=straight:Thing) from j9",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "straight",
+       "from_run": "run-ff3591",
+       "from_job": "j9",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "straight",
+      "first_run": "run-ff3591",
+      "first_job": "j9"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "endsars.remembers",
+     "title": "endsars.remembers(presssuuurrreeee)",
+     "run": "run-9780ba",
+     "job": "j16",
+     "at": "2026-12-01T01:24:43-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "discussion.remembers",
+     "title": "discussion.remembers(life)",
+     "run": "run-9780ba",
+     "job": "j15",
+     "at": "2026-12-01T01:15:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "world.remembers",
+     "title": "world.remembers(executable)",
+     "run": "run-9780ba",
+     "job": "j14",
+     "at": "2026-12-01T01:04:18-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -60792,6 +61102,9 @@
    "because.last",
    "because.yuwa"
   ],
+  "bed": [
+   "bed.interactwith"
+  ],
   "beef_figure": [
    "person.rest"
   ],
@@ -61279,6 +61592,9 @@
    "eez.now",
    "eez.like",
    "eez.track"
+  ],
+  "egbe": [
+   "egbe.set"
   ],
   "ehen": [
    "ehen.serious"
@@ -62668,7 +62984,8 @@
    "seniorgehs.win",
    "seniorgehs.interactwith",
    "seniorgehs.set",
-   "seniorgehs.receives"
+   "seniorgehs.receives",
+   "seniorgehs.remembers"
   ],
   "shakespopi_figure": [
    "person.rest"
@@ -86521,6 +86838,78 @@
     ]
    }
   ],
+  "sawmill_oko_baba_subject": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "sawmill_oko_baba_subject_fifth": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "sawmill_oko_baba_subject_fourth": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "sawmill_oko_baba_subject_second": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "sawmill_oko_baba_subject_sixth": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "sawmill_oko_baba_subject_third": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
   "say_sorry_figure": [
    {
     "scope": "safe",
@@ -87773,6 +88162,90 @@
     "title": "725. tea and bread everyday",
     "funcs": [
      "dem.get"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject_fifth": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject_fourth": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject_second": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject_seventh": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject_sixth": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
+    ]
+   }
+  ],
+  "tea_bread_stall_subject_third": [
+   {
+    "scope": "run",
+    "from": "run-ff3591",
+    "funcs": [
+     "seniorgehs.remembers",
+     "egbe.set",
+     "bed.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -92533,6 +93006,15 @@
    "safe": "957766944d23",
    "funcs": []
   },
+  "run-ff3591": {
+   "safe": "e5d714f5593c",
+   "funcs": [
+    "seniorboys.receives",
+    "bed.interactwith",
+    "egbe.set",
+    "seniorgehs.remembers"
+   ]
+  },
   "run-g1-A": {
    "safe": "957766944d23",
    "funcs": []
@@ -94903,6 +95385,13 @@
    ],
    "runs": []
   },
+  "a156d8576d06": {
+   "title": "910. even michael jackson sef still dey learn work",
+   "funcs": [
+    "seniorboys.receives"
+   ],
+   "runs": []
+  },
   "a332680d2615": {
    "title": "702. happy",
    "funcs": [
@@ -95133,7 +95622,8 @@
   "ae3eb5c80ae": {
    "title": "504. out of place",
    "funcs": [
-    "god.give"
+    "god.give",
+    "bed.interactwith"
    ],
    "runs": []
   },
@@ -95823,6 +96313,18 @@
     "mamaronke.say"
    ],
    "runs": []
+  },
+  "e5d714f5593c": {
+   "title": "stronga",
+   "funcs": [
+    "seniorboys.receives",
+    "bed.interactwith",
+    "egbe.set",
+    "seniorgehs.remembers"
+   ],
+   "runs": [
+    "run-ff3591"
+   ]
   },
   "e5fe333bc6b4": {
    "title": "527. whatever happens to me, don't check my phone",
@@ -96872,6 +97374,9 @@
   "1*DTtXEqWGDRcc_OKyRxNLSA.gif": [
    "72e60399844f"
   ],
+  "1*N_PDi_w0-zfDgTuYPH2GYQ.gif": [
+   "e5d714f5593c"
+  ],
   "1*oEPKkFjXdTx-0U3be0nxNg.gif": [
    "7ed7d354059d"
   ],
@@ -97282,6 +97787,7 @@
    "01edf0335ce1"
   ],
   "1*r4OBHfBzrtH9iHqYaA8Zwg.gif": [
+   "a156d8576d06",
    "46985e3af2ae"
   ],
   "1*3RBno1MIDLv6YeAAeDHq8Q.gif": [
@@ -97534,6 +98040,22 @@
   ]
  },
  "scene_env": {
+  "live:run-ff3591:j5": {
+   "runs": [
+    "run-ff3591"
+   ],
+   "safes": [
+    "e5d714f5593c"
+   ]
+  },
+  "live:run-ff3591:j1": {
+   "runs": [
+    "run-ff3591"
+   ],
+   "safes": [
+    "e5d714f5593c"
+   ]
+  },
   "live:run-2eb42d:j22·3": {
    "runs": [
     "run-2eb42d"
@@ -99065,6 +99587,9 @@
    "because.last",
    "because.yuwa"
   ],
+  "bed": [
+   "bed.interactwith"
+  ],
   "believe": [
    "believe.can"
   ],
@@ -99306,6 +99831,9 @@
    "eez.now",
    "eez.like",
    "eez.track"
+  ],
+  "egbe": [
+   "egbe.set"
   ],
   "ehen": [
    "ehen.serious"
@@ -100136,7 +100664,8 @@
    "seniorgehs.win",
    "seniorgehs.interactwith",
    "seniorgehs.set",
-   "seniorgehs.receives"
+   "seniorgehs.receives",
+   "seniorgehs.remembers"
   ],
   "shapes": [
    "shapes.do"
@@ -101046,6 +101575,8 @@
   "wait": [
    "Foldable"
   ],
+  "bed": [],
+  "egbe": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -101585,6 +102116,12 @@
    "world",
    "wser",
    "wynwood"
+  ],
+  "run-ff3591": [
+   "bed",
+   "egbe",
+   "seniorboys",
+   "seniorgehs"
   ]
  },
  "gc": {
@@ -101606,5 +102143,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T02:53:50-05:00"
+ "updated": "2026-12-05T02:54:42-05:00"
 }
