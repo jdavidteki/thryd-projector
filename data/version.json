@@ -1,5 +1,5 @@
 {
- "v": 685,
- "at": "2026-12-05T02:55:00-05:00",
- "note": "v685 (follows v684; Jesuye 5 Dec 2026 2:40 AM EST \"thryd button should be enough. why didn't it wake you?\"): the #thryd button now wakes the box on first touch (pointerdown) and again on send. The wake ping is a text/plain keepalive POST (no CORS preflight) with a sendBeacon fallback and an 8 s debounce that is released if the send fails (v666-v684 used a JSON preflight behind a silent 60 s throttle that swallowed errors). The Vercel wake function now logs one line per tap, accepts text/plain, retries the webhook once and returns 502 if it does not accept. job_card.js?v=35, intent_ai.js?v=616."
+ "v": 686,
+ "at": "2026-12-05T03:05:00-05:00",
+ "note": "v686 (Jesuye 5 Dec 2026 2:43 AM EST \"people talking also stops when i leave the screen everytime\"): a hidden page no longer swaps people-talking clips (the new recording had to load from a third-party host with nothing audible, and Android Chrome froze the page); the playing clip loops while hidden and rotation resumes when the page is visible. Touch phones no longer start a YouTube iframe for people talking. Crowd-only, no-radio and the source lists are unchanged. extras.js?v=75."
 }

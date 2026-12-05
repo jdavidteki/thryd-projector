@@ -447,7 +447,7 @@ function talkClearWatch(){ if(talkWatch){clearTimeout(talkWatch); talkWatch=0;} 
 function talkArmHold(){ talkClearHold(); const tok=talkTok;
   const ms=(clipCfg().minHold+Math.random()*(clipCfg().maxHold-clipCfg().minHold))*1000*(TYT.on?3:1);
   talkHoldUntil=Date.now()+ms;
-  talkHold=setTimeout(()=>{talkHold=0; if(tok===talkTok&&want&&isClipMode()){ if(document.hidden) return talkAdoptSync(null,'hidden hold'); talkNext(false);} }, ms); }
+  talkHold=setTimeout(()=>{talkHold=0; if(tok===talkTok&&want&&isClipMode()){ if(document.hidden) return talkLoopHidden(); talkNext(false);} }, ms); }
 function talkMarkSlow(clip, a){ const u=(clip&&clip.url)||(a&&a.src)||''; if(u) talkSlow[u]=Date.now()+10*60*1000; talkFails++; talkBurst++; } // slow/hung (not 404): rest the clip for 10 min instead of banning it
 function talkMarkBad(clip, a){ const u=(clip&&clip.url)||(a&&a.src)||''; if(u) talkBad.add(u); talkFails++; talkBurst++; }
 function talkOnHeard(el){ if(!isClipMode()||!el) return; talkFails=0; talkBurst=0; RC.heardAt=Date.now(); talkClearWatch(); if(!talkHold) talkArmHold(); talkArmNext(); rainEarly(el); talkEarly(el); }
@@ -534,10 +534,22 @@ function talkPreload(){ /* v683: the next URL is pre-picked in talkArmNext; no s
 function talkEarly(el){ if(!isClipMode()||!want||waitTap||!el||el!==au||TYT.on||TYT.pending||el._early) return;
   talkArmNext();
   if(!document.hidden) return;
+  if(el.loop&&!(talkCur&&talkCur.live)) return; // v686: a hidden clip loops, it is never swapped on a timer
   const dur=+el.duration, ct=+el.currentTime||0, known=isFinite(dur)&&dur>0, left=known?dur-ct:Infinity;
   const holdDue=!!(talkHoldUntil&&Date.now()>=talkHoldUntil);
   if(!holdDue&&!(known&&left<=0.8&&left>0)) return;
   el._early=true; talkAdoptSync(null, holdDue?'hidden hold early':'hidden early'); }
+// v686 (Jesuye 5 Dec 2026 2:43 AM EST "people talking also stops when i leave the screen everytime"): ROOT CAUSE = every hidden rotation (the 60-120 s hold, a clip ending,
+// the watchdog) changed <audio>.src and had to fetch a NEW recording from a third-party CDN (freesound, archive.org, Commons) while the page was hidden. For a moment
+// nothing is audible, and Android Chrome then drops the page's background-audio priority and freezes it, so the new clip never starts (yoki survives because its next song is
+// pre-resolved on one fast host). Fix: a hidden page never swaps clips on its own; the playing element loops (gapless, no network), and the next clip starts only when the
+// page is visible again. Live streams are the exception (they cannot loop and never end). A media-key "next" still swaps on the same element.
+function talkLoopHidden(){ if(!want||!isClipMode()||!document.hidden) return false; const a=au; if(!a||!(a.src||(a.getAttribute&&a.getAttribute('src')))) return false;
+  if(talkCur&&talkCur.live) return false;
+  try{ a.loop=true; a.muted=false; a._shadow=false; if(!(+a.volume>=QUIET)) a.volume=bedVol(); }catch(e){}
+  if(a.paused&&!wdUserPause){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+  return true; }
+function talkLoopOff(){ const a=au; if(a&&a.loop&&isClipMode()){ try{ a.loop=false; }catch(e){} } }
 function talkAdoptSync(clip, why){ // v683: same already-playing element, no second Audio, no YouTube, no awaited fetch, no seek — safe while hidden
   if(!want||!isClipMode()) return false;
   if(TYT.on||TYT.pending) ytHandoff(why||'hidden adopt');
@@ -554,6 +566,7 @@ function talkAdoptSync(clip, why){ // v683: same already-playing element, no sec
   try{ a.currentTime=0; }catch(e){} // real browsers reset this on src change; the handoff must not seek to an in-point
   wdTrackEl(a); a._wdPlaying=true;
   try{ if(navigator.mediaSession) navigator.mediaSession.playbackState='playing'; }catch(e){}
+  try{ a.loop=!!(document.hidden&&!clip.live); }catch(e){} // v686: a hidden clip loops until the page is visible
   waitTap=false; muted=false; show(); setCredit(); setSession(); // v684: setCredit after muted=false so the badge is not left display:none
   let ok=true;
   try{ const p=a.play(); if(p&&p.then) p.then(()=>{ talkHanding=false; if(tok!==talkTok||!want||!isClipMode()) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); talkArmHold(); talkArmNext(); }).catch(e=>{ talkHanding=false; if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,a); }); }
@@ -597,7 +610,7 @@ function talkNext(hard, noYt){ if(!want||!isClipMode()) return;
 // audio, so a user-unlocked <audio> is always playing underneath). While a YouTube stream is audible the direct clip keeps playing muted
 // (the "shadow"); a hidden tab unmutes it and pauses YouTube, so background audio never depends on the iframe.
 function ytAllowed(){ let proto=''; try{ proto=String((location&&location.protocol)||''); }catch(e){}
-  return /^https?:$/.test(proto)&&!document.hidden&&Q.get('talkyt')!=='0'&&TYT.pref!=='audio'&&(mode==='talking'||mode==='rain')&&TYT.fails<5&&!(mode==='rain'&&coarse()&&Q.get('talkyt')!=='1'); } // v675: touch phones play rain as direct audio only (a backgrounded phone cannot keep an iframe alive)
+  return /^https?:$/.test(proto)&&!document.hidden&&Q.get('talkyt')!=='0'&&TYT.pref!=='audio'&&(mode==='talking'||mode==='rain')&&TYT.fails<5&&!(coarse()&&Q.get('talkyt')!=='1'); } // v675: touch phones play rain as direct audio only (a backgrounded phone cannot keep an iframe alive)
 function ytWant(hard){ if(!ytAllowed()) return false; if(!au||!(au.src||(au.getAttribute&&au.getAttribute('src')))) return false;
   if(mode==='rain') return true; // v674: rain is YouTube 100% of the time while visible (any rotation or skip)
   if(TYT.pref==='yt'||Q.get('talkyt')==='1') return true; const rn=mode==='rain'; return Math.random()<(hard?(rn?RAIN.ytSkipChance:TYT.skipChance):(rn?RAIN.ytChance:TYT.chance)); }
@@ -679,7 +692,7 @@ function ytHandoff(why){ if(!TYT.on&&!TYT.pending) return; const wasOn=TYT.on; c
   if(!wasOn||!want||!isClipMode()) return; const a=au;
   if(a&&(a.src||(a.getAttribute&&a.getAttribute('src')))){ if(shadow) talkCur=shadow; try{ a.muted=false; a._shadow=false; a.volume=bedVol(); }catch(e){}
     if(a.paused){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>talkNext(true,true)); }catch(e){ talkNext(true,true); } }
-    talkTok++; talkClearHold(); talkArmHold(); show(); setCredit(); setSession(); try{ console.info(mode+': '+why+' -> direct audio'); }catch(e){} return; }
+    talkTok++; talkClearHold(); talkArmHold(); talkLoopHidden(); show(); setCredit(); setSession(); try{ console.info(mode+': '+why+' -> direct audio'); }catch(e){} return; }
   talkNext(true,true); }
 // v675: every way of leaving the page runs the same synchronous, gesture-free routine on the already-unlocked element (no rAF, no new Audio, no deferred play)
 function bgKeep(why){ if(!want) return;
@@ -691,11 +704,12 @@ function bgKeep(why){ if(!want) return;
     const a=au; try{ a.muted=false; a._shadow=false; if(!(+a.volume>=QUIET)||(+a.volume<.05&&!(SPEECH&&window.speechSynthesis&&speechSynthesis.speaking))) a.volume=bedVol(); }catch(e){}
     if(a.ended&&!wdUserPause) talkAdoptSync(null, why||'hidden ended');
     else if(a.paused&&!a.ended&&!wdUserPause){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
-    else talkArmNext(); }
+    else talkArmNext();
+    if(document.hidden) talkLoopHidden(); } // v686: loop, never swap, while hidden
   try{ setSession(); }catch(e){} }
-try{ addEventListener('visibilitychange',()=>{ if(document.hidden) bgKeep('tab hidden'); else if(want&&isClipMode()){ if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} } },{passive:true}); }catch(e){}
+try{ addEventListener('visibilitychange',()=>{ if(document.hidden) bgKeep('tab hidden'); else if(want&&isClipMode()){ talkLoopOff(); if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} } },{passive:true}); }catch(e){}
 try{ addEventListener('pagehide',()=>bgKeep('pagehide'),{passive:true}); addEventListener('freeze',()=>bgKeep('freeze'),{passive:true});
-  const back=()=>{ if(!want||!isClipMode()||document.hidden) return; if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} try{ wdTick(); }catch(e){} };
+  const back=()=>{ if(!want||!isClipMode()||document.hidden) return; talkLoopOff(); if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} try{ wdTick(); }catch(e){} };
   addEventListener('resume',back,{passive:true}); addEventListener('pageshow',back,{passive:true});
   document.addEventListener('freeze',()=>bgKeep('freeze'),{passive:true}); document.addEventListener('resume',back,{passive:true}); }catch(e){}
 function ytPrefSet(p){ TYT.pref=(p==='yt'||p==='audio')?p:null; try{ if(TYT.pref) localStorage.setItem('thryd_talk_yt',TYT.pref); else localStorage.removeItem('thryd_talk_yt'); }catch(e){}

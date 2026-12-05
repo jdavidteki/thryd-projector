@@ -639,8 +639,8 @@ test('v682: full description on short screens; preview keeps the story; chips cl
   assert.match(js, /e\.done_at \|\| sentResolved\(e, j\)/);
   assert.match(js, /previewPrompt\(j, nb\.job, q\.filter\(e => jn\(e\.job\) >= live\), nb\)/);
   assert.match(html, /job_card\.js\?v=35/);
-  assert.equal(JSON.parse(ver).v, 685);
-  assert.match(html, /var VER=685,/);
+  assert.ok(JSON.parse(ver).v >= 685, 'version only moves forward');
+  assert.match(html, /var VER=(68[5-9]|69\d),/);
 
   const p0 = js.indexOf('function previewPrompt(j, job, q, banked){');
   const p1 = js.indexOf('\n  }', p0) + 4;
@@ -703,6 +703,6 @@ test('v685: #thryd wakes the box on first touch; text/plain keepalive ping, beac
   }
   assert.match(js, /sendCard[\s\S]{0,400}__thrydWakePing\('card_send'/);
   assert.match(html, /intent_ai\.js\?v=616/);
-  assert.match(html, /VER=685/);
-  assert.equal(JSON.parse(ver).v, 685);
+  assert.match(html, /VER=(68[5-9]|69\d)/);
+  assert.ok(JSON.parse(ver).v >= 685, 'version only moves forward');
 });

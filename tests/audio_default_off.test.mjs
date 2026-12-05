@@ -1291,20 +1291,60 @@ test('v683 people talking: ended while hidden swaps src on the SAME element and 
   assert.equal(L.audioPlays.length, plays0 + 2, 'returning to the page does not double-play');
 });
 
-test('v683 people talking: a last timeupdate while hidden hands off on the still-playing element, before ended', async () => {
+test('v683/v686 people talking: a last timeupdate while hidden keeps the playing clip (it loops), no swap and no network gap', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: tinyTalk(4) });
   await L.ctx.thrydSound.set('talking'); await tick(8);
   const a = L.audios[0], first = a.src, n0 = L.audios.length, plays0 = L.audioPlays.length;
   androidHide(L);
   a.duration = 180; a.currentTime = 179.4;
   a.ev.timeupdate();
-  assert.equal(a.paused, false, 'play() ran inside timeupdate, while the element was still playing');
-  assert.notEqual(a.src, first);
-  assert.equal(a.currentTime, 0, 'new clip starts at 0');
-  assert.equal(L.audioPlays.length, plays0 + 1);
-  assert.equal(L.audios[0], a);
+  assert.equal(a.paused, false);
+  assert.equal(a.src, first, 'a hidden page never swaps clips on its own');
+  assert.equal(a.loop, true, 'the clip loops while hidden');
+  assert.equal(L.audioPlays.length, plays0);
   assert.equal(L.audios.length, n0, 'no new Audio while hidden');
   assert.ok(a.volume > 0.05); assert.equal(a.muted, false);
+});
+
+// ---------- v686: leaving the screen must not stop people talking (Jesuye 5 Dec 2026 2:43 AM EST)
+test('v686 people talking: hiding the page does not pause talking; it keeps the same clip on a loop, never mutes, and is back to normal on return', async () => {
+  assert.match(extrasSrc, /function talkLoopHidden\(/);
+  const handlers = {};
+  const ms = { metadata: null, playbackState: 'none', setActionHandler(name, fn){ handlers[name] = fn; } };
+  const L = loadExtras({ store: { thryd_mute: '1' }, talkClips: tinyTalk(4), mediaSession: ms });
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  const a = L.audios[0], first = a.src, n0 = L.audios.length;
+  assert.equal(a.paused, false); assert.equal(a.loop, false, 'visible: no loop');
+  for (const ev of ['tab', 'pagehide', 'freeze']) {
+    if (ev === 'tab') androidHide(L); else fire(L.listeners, ev, {});
+    assert.equal(a.paused, false, ev + ': talking is not paused'); assert.equal(a.muted, false); assert.ok(a.volume > 0.05);
+    assert.equal(a.loop, true, ev + ': loops so nothing has to load in the background');
+    assert.equal(a.src, first);
+    assert.equal(ms.playbackState, 'playing');
+  }
+  assert.equal(L.audios.length, n0);
+  // the 60-120 s hold timer firing while hidden must not swap the clip
+  const plays0 = L.audioPlays.length;
+  a.currentTime = (a.currentTime || 0) + 5; L.flushTimers(130000); await tick(8);
+  assert.equal(a.src, first, 'hold timer while hidden keeps the clip'); assert.equal(a.paused, false); assert.equal(L.audioPlays.length, plays0);
+  assert.equal(L.audios.length, n0);
+  // media-key next while hidden still swaps on the same element and keeps looping
+  handlers.nexttrack(); await tick(8);
+  assert.notEqual(a.src, first); assert.equal(a.paused, false); assert.equal(a.loop, true); assert.equal(L.audios.length, n0);
+  // coming back: normal playback (no loop), still playing
+  L.ctx.document.hidden = false; fire(L.listeners, 'visibilitychange', {}); await tick(8);
+  assert.equal(a.loop, false); assert.equal(a.paused, false);
+});
+
+test('v686 people talking on a touch phone never uses a YouTube iframe (a backgrounded phone cannot keep it alive); ?talkyt=1 still allows it', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:', coarse: true }); const log = []; fakeYT(L.ctx, log);
+  await L.ctx.thrydSound.set('talking'); await tick(8);
+  for (let i = 0; i < 6; i++) { L.ctx.__thrydTalkYt.next(); await tick(8); }
+  assert.equal(L.ctx.__thrydTalkYt.state().on, false); assert.equal(log.length, 0, 'no YouTube player calls on a phone');
+  assert.equal(L.audios[0].paused, false);
+  const F = loadExtras({ store: { thryd_mute: '1' }, protocol: 'https:', coarse: true, search: '?talkyt=1' }); const fl = []; fakeYT(F.ctx, fl);
+  await F.ctx.thrydSound.set('talking'); await tick(8); F.ctx.__thrydTalkYt.next(); await tick(20);
+  assert.ok(fl.length > 0, '?talkyt=1 opts in');
 });
 
 test('v683 people talking: while hidden, next never starts YouTube or a second element; it stays on the direct-audio pool', async () => {
