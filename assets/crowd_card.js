@@ -1,10 +1,11 @@
-/* v688: crowd card (Jesuye 5 Dec 2026, staffroom: "we can hook a public crowd video api into a card that looks like the video and story card. it should have no audio. just people moving around in public").
-   A small floating card in the same frame, size and caption style as #videocard / #storycard (132 px, 100 px on phones, same float, drag and per-device position).
+/* v689: crowd card (Jesuye 5 Dec 2026, staffroom: "I dont want the credits or any text under the video. just people moving").
+   A small floating card in the same frame as #videocard / #storycard (132 px, 100 px on phones, same float, drag and per-device position).
+   Only the muted video shows: no caption, no credits link, no author or licence line, no other visible text.
    It plays short real clips of people moving around in public (streets, markets, stations, plazas, beaches, carnival and club crowds), always muted:
    `muted autoplay loop playsinline`, no controls, no volume control, the clips carry no audio track, and a volumechange guard re-mutes if anything ever touches it.
    Source: Wikimedia Commons video (public, keyless, freely licensed: CC0, public domain, CC BY, CC BY-SA). The Commons API runs on the box (tools/crowd_fetch.py), picks and cuts
    ~12 s excerpts, re-encodes them small (320x200 H.264, no audio) and writes crowd/crowd.json + crowd/media/*. The page only reads those static files, so there is no key or secret in this code.
-   Attribution: the second line shows the author and licence of the clip on screen, and "credits" opens crowd/index.html at that clip with its Commons page.
+   Attribution stays on crowd/index.html (author and licence per clip); the card does not link to it.
    Place: the clip is chosen from the scene's place (data/live_time.json -> Lagos, club, beach, market, station, street). Tags: lagos, africa, club, beach, market, street, station.
    Override for testing: ?crowd=beach or thrydCrowdCard.setPlace('Quilox'). ?crowd=0 turns the card off.
    Plays on a loop (2 loops, then the next clip; an error, a stall or 'ended' also moves on). Shuffled with a recent-memory so a clip does not come straight back.
@@ -17,27 +18,20 @@
 
   var css=document.createElement('style');
   css.textContent='#crowdcard{position:fixed;z-index:12;display:flex;flex-direction:column;align-items:stretch;width:132px;padding:5px;'+
-    'background:#fffffff2;color:#141414;border-radius:9px;box-shadow:0 4px 16px #0009;text-decoration:none;touch-action:none;'+
-    'user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;font:600 11px/1.25 system-ui,-apple-system,sans-serif;animation:thrydCrowdBob 5.8s ease-in-out infinite;will-change:transform}'+
+    'background:#fffffff2;border-radius:9px;box-shadow:0 4px 16px #0009;text-decoration:none;touch-action:none;'+
+    'user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;animation:thrydCrowdBob 5.8s ease-in-out infinite;will-change:transform}'+
     '@keyframes thrydCrowdBob{0%,100%{transform:translate(0,0)}25%{transform:translate(-1px,-3px)}50%{transform:translate(0,-4px)}75%{transform:translate(1px,-2px)}}'+
     '@media (prefers-reduced-motion:reduce){#crowdcard{animation:none}}'+
     '#crowdcard.drag{animation-play-state:paused;cursor:grabbing;box-shadow:0 0 0 2px #ffb648,0 10px 24px #000c}'+
     '#crowdcard video{display:block;width:100%;aspect-ratio:1440/900;object-fit:cover;border-radius:5px;background:#111;pointer-events:none}'+
-    '#crowdcard .jb{font-weight:700;white-space:nowrap}'+
-    '#crowdcard .sl{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:4px;pointer-events:none}'+
-    '#crowdcard .sl>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
-    '#crowdcard .go{font-size:10px;color:#0b5cad;white-space:nowrap;pointer-events:auto;cursor:pointer;text-decoration:none}'+
-    '#crowdcard .oc{display:block;margin-top:3px;font:700 8px/1.25 system-ui,-apple-system,sans-serif;color:#222;pointer-events:none;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-    '@media (max-width:640px){#crowdcard{width:100px;font-size:10px;padding:4px}#crowdcard .go{display:none}#crowdcard .oc{font-size:7px}}';
+    '@media (max-width:640px){#crowdcard{width:100px;padding:4px}}';
   document.head.appendChild(css);
 
   var a=document.createElement('div'); a.id='crowdcard';
-  a.title='👥 people in public'; a.setAttribute('aria-label','👥 crowd, people moving around in public, muted loop');
+  a.setAttribute('aria-label','people moving around in public, muted');
   a.setAttribute('role','group'); a.draggable=false; a.hidden=true;
-  a.innerHTML='<video muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>'+
-    '<span class="sl"><span>👥 <span class="jb">crowd</span></span><a class="go" href="'+BASE+'" target="_blank" rel="noopener">credits ↗</a></span>'+
-    '<span class="oc" aria-live="off"></span>';
-  var vid=a.querySelector('video'), jb=a.querySelector('.jb'), go=a.querySelector('.go'), oc=a.querySelector('.oc');
+  a.innerHTML='<video muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>';
+  var vid=a.querySelector('video');
   function hardMute(){ try{vid.muted=true; vid.defaultMuted=true; vid.volume=0;}catch(e){} }
   hardMute(); vid.autoplay=!reduce; vid.loop=true; vid.playsInline=true; vid.controls=false; vid.preload='metadata';
   vid.setAttribute('muted',''); vid.setAttribute('autoplay',''); vid.setAttribute('loop','');
@@ -100,13 +94,6 @@
 
   function show(c){
     cur=c; loops=0; lastT=0; stallN=0; stallLast=-1;
-    var lab=c.label||'crowd';
-    jb.textContent=lab;
-    var by=(c.artist||'Wikimedia Commons'), lic=(c.license||'');
-    oc.textContent=by+(lic?' · '+lic:'');
-    a.title='👥 '+lab+' — '+by+(lic?', '+lic:'')+' (muted loop)';
-    a.setAttribute('aria-label','👥 '+lab+', people moving around in public, muted loop');
-    go.href=BASE+'#'+encodeURIComponent(c.id); go.title='Credits and source: '+(c.title||c.id);
     vid.poster=c.poster||'';
     if(reduce){ vid.removeAttribute('src'); try{vid.load();}catch(e){} a.hidden=false; return; }
     vid.src=c.file; hardMute();
@@ -168,7 +155,6 @@
 
   var st=null, dragged=false;
   a.addEventListener('pointerdown',function(ev){ev.stopPropagation();if(ev.pointerType==='mouse'&&ev.button!==0)return;
-    if(ev.target&&ev.target.closest&&ev.target.closest('a.go,.go'))return;
     st={id:ev.pointerId,x:ev.clientX,y:ev.clientY,l:a.offsetLeft,t:a.offsetTop};dragged=false;
     try{a.setPointerCapture(ev.pointerId);}catch(e){}});
   a.addEventListener('pointermove',function(ev){if(!st||ev.pointerId!==st.id)return;ev.stopPropagation();
@@ -178,9 +164,7 @@
     st=null;a.classList.remove('drag');if(dragged){save();a.dataset.dragged=String(Date.now());}syncPlay();}
   a.addEventListener('pointerup',end);a.addEventListener('pointercancel',end);
   a.addEventListener('click',function(ev){ev.stopPropagation();
-    var open=ev.target&&ev.target.closest&&ev.target.closest('a.go,.go');
-    if(dragged){ev.preventDefault();dragged=false;return;}
-    if(open)return;});
+    if(dragged){ev.preventDefault();dragged=false;return;}});
   a.addEventListener('dragstart',function(ev){ev.preventDefault();});
   ['touchstart','touchmove','wheel','dblclick','contextmenu'].forEach(function(t){a.addEventListener(t,function(ev){ev.stopPropagation();if(t==='contextmenu')ev.preventDefault();},{passive:t!=='contextmenu'});});
 
@@ -217,5 +201,5 @@
     setPlace:function(p){manual=(p==null||p==='')?null:String(p);next();},
     next:next, syncPlay:syncPlay,
     pool:function(){return pool.slice();},
-    video:function(){return {src:vid.currentSrc||vid.src,poster:vid.poster,muted:vid.muted,volume:vid.volume,loop:vid.loop,autoplay:vid.autoplay,controls:vid.controls,paused:vid.paused,time:vid.currentTime,ready:vid.readyState,clip:cur&&cur.id,tags:cur&&cur.tags,caption:jb.textContent,credit:oc.textContent,reduced:reduce,onScreen:onScreen()};}};
+    video:function(){return {src:vid.currentSrc||vid.src,poster:vid.poster,muted:vid.muted,volume:vid.volume,loop:vid.loop,autoplay:vid.autoplay,controls:vid.controls,paused:vid.paused,time:vid.currentTime,ready:vid.readyState,clip:cur&&cur.id,tags:cur&&cur.tags,reduced:reduce,onScreen:onScreen()};}};
 })();

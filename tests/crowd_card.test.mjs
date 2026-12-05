@@ -1,4 +1,4 @@
-// v688 crowd card: muted public-crowd loop, Commons clips only, place-aware, no secrets
+// v689 crowd card: no visible text, muted public-crowd loop, Commons clips only, place-aware, no secrets muted public-crowd loop, Commons clips only, place-aware, no secrets
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,9 +29,10 @@ function mkEl(tag){
     fire(t, ev){ for(const f of (l[t] || [])) f(Object.assign({stopPropagation(){}, preventDefault(){}}, ev || {})); },
   };
   if(tag === 'div'){
-    const kids = {video: mkEl('video'), '.jb': mkEl('span'), '.go': mkEl('a'), '.oc': mkEl('span')};
+    const kids = {video: mkEl('video')};
     Object.defineProperty(el, 'innerHTML', { get(){ return el._html || ''; }, set(h){ el._html = h; el._kids = kids; } });
     el.querySelector = s => kids[s] || null;
+    el.querySelectorAll = s => kids[s] ? [kids[s]] : [];
   }
   return el;
 }
@@ -100,19 +101,28 @@ test('source: always muted, no controls, no unmute, no volume control, no secret
   assert.doesNotMatch(code, /volume\s*=\s*(?!0\b)[0-9.]+/);
   assert.doesNotMatch(code, /youtube|youtu\.be|googleapis|api[_-]?key|apikey|secret|token|pexels|pixabay/i);
   assert.match(src, /addEventListener\('volumechange'/);
-  assert.match(html, /'crowd_card\.js\?v=1'/);
-  assert.match(html, /var VER=688,/);
+  assert.match(html, /'crowd_card\.js\?v=2'/);
+  assert.match(html, /var VER=689,/);
 });
 
-test('card boots with a clip, always muted and looping, caption and credit shown, hidden=false', async () => {
+test('card boots with a muted looping clip and no visible text or credits link', async () => {
   const {card, body} = await load();
   const v = card.video();
   assert.equal(v.muted, true); assert.equal(v.volume, 0); assert.equal(v.loop, true); assert.equal(v.autoplay, true); assert.equal(v.controls, false);
   assert.match(v.src, /^crowd\/media\/.+\.mp4$/);
-  assert.ok(v.caption.length > 2); assert.match(v.credit, /·/);
+  assert.equal(v.caption, undefined); assert.equal(v.credit, undefined);
   assert.equal(card.el.hidden, false); assert.equal(card.el.id, 'crowdcard');
   assert.ok(body.children.includes(card.el));
-  assert.match(card.el.querySelector('.go').href, /^crowd\/#/);
+  const htmlInner = card.el.innerHTML;
+  assert.match(htmlInner, /<video muted autoplay loop playsinline/);
+  assert.doesNotMatch(htmlInner, /credits|👥|licence|license|Wikimedia|CC BY|crowd\//i);
+  assert.equal(card.el.querySelector('.go'), null);
+  assert.equal(card.el.querySelector('.jb'), null);
+  assert.equal(card.el.querySelector('.oc'), null);
+  assert.equal(card.el.title, '');
+  assert.doesNotMatch(code, /credits ↗|class="go"|class="jb"|class="oc"|class="sl"/);
+  assert.doesNotMatch(code, /href=BASE|crowd\/index|crowd\/#/);
+  assert.ok(fs.existsSync(path.join(root, 'crowd/index.html')), 'attribution page is kept');
 });
 
 test('anything that tries to unmute is re-muted', async () => {
