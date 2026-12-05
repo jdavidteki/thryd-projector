@@ -70,7 +70,7 @@
   // v618 (Jesuye 26 Nov 2026 1:46 AM ET): hold 10 picture objects most of the time. SOFT_CAP equals CAP, so
   // the oldest is evicted only to make room for an incoming group (not early at 8). MAX_GROUPS is large enough
   // that the cut cap is the limit. A group that will not fit evicts the oldest instead of being skipped.
-  const SOFT_CAP = CAP; // evict only to make room for an incoming group, never walk off early
+  const SOFT_CAP = CAP; // evict only to make room for an incoming group, never walk off early. Mid-flight walk-ins are never evicted; the oldest settled group fades out instead.
   const MAX_GROUPS = Math.max(CAP * 4, 16); // plenty of groups; the cut cap is the limit
   const PER_GROUP = PHONE ? 4 : 6;
   const READY = PHONE ? 1 : 2;               // decoded groups kept in the wings
@@ -868,10 +868,11 @@
     const fadeOnly = !!(opts.fadeOnly || RM);
     clearTimeout(cut.goT); clearTimeout(cut.offT); clearTimeout(cut.peT); clearTimeout(cut.backT);
     if(fadeOnly){
-      cut.el.style.transition = 'opacity 1.5s ease'; cut.el.style.pointerEvents = 'none';
+      const fadeS = (opts.fadeS > 0 ? opts.fadeS : 1.5);
+      cut.el.style.transition = 'opacity ' + fadeS + 's ease'; cut.el.style.pointerEvents = 'none';
       requestAnimationFrame(()=>{ cut.el.style.opacity = '0'; });
-      cut.offT = setTimeout(()=> unloadCut(cut), 1600);
-      return 1.6;
+      cut.offT = setTimeout(()=> unloadCut(cut), fadeS * 1000 + 100);
+      return fadeS + 0.1;
     }
     const v = opts.view || view(), ang = (opts.ang == null ? Math.random() * Math.PI * 2 : opts.ang);
     foldTranslate(cut);
@@ -893,7 +894,9 @@
     const at = S.groups.indexOf(g); if(at >= 0) S.groups.splice(at, 1);
     (g.cuts || []).forEach(c => { c.leaving = true; try{ c.el && c.el.classList.add('leaving'); }catch(e){} });
     const onScreen = groupOnScreen(g);
-    const walk = onScreen && !RM;
+    // when the cut cap is hit, retire a settled group with a short fade so incoming walk-ins can finish arriving
+    const fade = /^(room|cap|soft-cap|live-room|show-on-stage|anim-floor|anim-floor-budget|budget|newest-live)$/.test(why);
+    const walk = onScreen && !RM && !fade;
     const how = walk ? 'walk-off' : 'fade';
     recordExit({mid: g.mid, why, how, onScreen, cuts: (g.cuts || []).length, map: !!g.map});
     const v = view(), outAng = Math.random() * Math.PI * 2; if(walk) DIRS.out[oct(outAng)]++;
@@ -901,7 +904,7 @@
       const go = ()=>{
         if(!cut.leaving) return; // rescued by a grab
         if(cut.dragging){ cut.goT = setTimeout(go, 1200); return; }
-        walkOffCut(cut, {fadeOnly: !walk, view: v, ang: outAng});
+        walkOffCut(cut, {fadeOnly: !walk, view: v, ang: outAng, fadeS: fade ? 1 : 1.5});
       };
       cut.goT = setTimeout(go, walk ? j * R(500, 1500) : j * 80);
     });
@@ -1195,7 +1198,20 @@
     if(!n || g.run !== n.run || g.mid === liveId(n)) return false;
     return !liveOn(liveId(n));
   }
-  function evictable(g){ return !!(g && !g.gone && !g.map && !g.cuts.some(c => c.dragging) && !isNewestGroup(g) && !lastCutLiveOnStage(g) && !floorHolds(g) && !isCatalogAnim(g) && !isHfGroup(g)); }
+  // a group still walking in (or a cut mid-crossover) must never be the one removed to make room
+  function isEntering(g){ return !!(g && !g.gone && (g.cuts || []).some(c => c.entering)); }
+  function evictable(g){ return !!(g && !g.gone && !g.map && !g.cuts.some(c => c.dragging) && !isEntering(g) && !isNewestGroup(g) && !lastCutLiveOnStage(g) && !floorHolds(g) && !isCatalogAnim(g) && !isHfGroup(g)); }
+  const ROOM_EVICT = {room:1, cap:1, 'soft-cap':1, 'live-room':1, 'show-on-stage':1, 'anim-floor':1, 'anim-floor-budget':1, budget:1, 'newest-live':1, 'starve-walk':1};
+  function evictCandidate(why){
+    const age = (a, b) => (why === 'live-room' ? ((a.live ? 1 : 0) - (b.live ? 1 : 0) || a.born - b.born) : a.born - b.born);
+    let old = S.groups.filter(evictable).sort(age)[0];
+    // cap full of protected HF / catalog groups: still retire the oldest settled one (never a mid-flight walk-in) so new objects can flow in. The live floor, the newest live view, and entering cuts stay.
+    if(!old && ROOM_EVICT[why || 'cap']){
+      old = S.groups.filter(g => g && !g.gone && !g.map && !isEntering(g) && !g.cuts.some(c => c.dragging) && !isNewestGroup(g) && !lastCutLiveOnStage(g) && !floorHolds(g)).sort(age)[0];
+    }
+    return old || null;
+  }
+  S.isEntering = isEntering; S.evictCandidate = evictCandidate; S.ROOM_EVICT = ROOM_EVICT;
   function hasCut(v){
     const c = v && v.cut;
     if(!c || !c.pack || !/^assets\/live_views\/[^?#]+\.cut\.json$/.test(String(c.pack))) return false;
@@ -1220,11 +1236,7 @@
   }
   function roomForLive(needCuts){
     needCuts = needCuts || PER_GROUP;
-    while((activeStoryCuts().length + needCuts > CAP || storyGroups().length >= MAX_GROUPS) && S.groups.filter(evictable).length){
-      const old = S.groups.filter(evictable).sort((a, b) => (a.live ? 1 : 0) - (b.live ? 1 : 0) || a.born - b.born)[0];
-      if(!old) break;
-      exitGroup(old, false, 'live-room');
-    }
+    while((activeStoryCuts().length + needCuts > CAP || storyGroups().length >= MAX_GROUPS) && evictOldest('live-room')){}
   }
   function enqueueLive(v, front){
     if(!v || !liveOk(v) || !hasCut(v)) return;
@@ -1422,7 +1434,7 @@
     setTimeout(()=>{ if(!paused()) refill(); spawner(); }, wait);
   }
   function evictOldest(why){
-    const old = S.groups.filter(evictable).sort((a, b) => a.born - b.born)[0];
+    const old = evictCandidate(why);
     if(!old) return false;
     exitGroup(old, false, why || 'cap');
     return true;
@@ -1433,9 +1445,9 @@
       if(g.map){ g.offSince = 0; return; }
       const vis = g.x < v.x + v.w && g.x + g.w > v.x && g.y < v.y + v.h && g.y + g.h > v.y;
       if(vis) g.offSince = 0; else if(!g.offSince) g.offSince = now;
-      if(isNewestGroup(g) || netHeld() || isCatalogAnim(g) || isHfGroup(g) || floorHolds(g)) g.offSince = 0;
+      if(isNewestGroup(g) || netHeld() || isCatalogAnim(g) || isHfGroup(g) || floorHolds(g) || isEntering(g)) g.offSince = 0;
       else if(g.offSince && now - g.offSince > 12000) exitGroup(g, false, 'offscreen');
-      else if(!netHeld() && now - g.born > g.life && !g.cuts.some(c => c.dragging)){
+      else if(!netHeld() && now - g.born > g.life && !g.cuts.some(c => c.dragging) && !isEntering(g)){
         if(floorHolds(g) || isCatalogAnim(g) || isHfGroup(g)) g.life += 20000; // v646/v650/v662: floor, catalog anims, and HF catalog groups stay
         else exitGroup(g, false, 'life');
       }
@@ -3376,7 +3388,7 @@
     const row = (manifest.assets || []).find(a => a && a.medium_image_id === mid && a.status === 'ready'); if(!row) return null;
     let g = S.groups.find(x => x.mid === mid && !x.gone);
     if(!g){
-      while(activeStoryCuts().length > CAP - PER_GROUP && storyGroups().length){ const old = S.groups.filter(evictable).sort((a, b) => a.born - b.born)[0]; if(!old) break; exitGroup(old, false, 'show-on-stage'); }
+      while(activeStoryCuts().length > CAP - PER_GROUP && evictOldest('show-on-stage')){}
       S.loading++;
       try{ spawn(row, await loadGroup(row)); }catch(e){ note('library skip', mid, String(e && e.message || e)); return null; } finally{ S.loading--; }
       g = S.groups.find(x => x.mid === mid && !x.gone); if(g) g.life += 60000;
