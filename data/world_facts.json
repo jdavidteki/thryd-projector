@@ -1983,16 +1983,6 @@
 ],
 "bird": [
 {
-"id": "wt_f1313d41e3",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird gets tangled up with the dirt subject.",
-"code": "bird.interactwith(dirt_subject);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
 "id": "wt_6eef0ce219",
 "kind": "func_call",
 "text": "Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
@@ -2010,6 +2000,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w29",
+"other": null
+},
+{
+"id": "wt_595793a194",
+"kind": "func_call",
+"text": "Someone at the projector saw the bird gets tangled up with the excuse me figure.",
+"code": "bird.interactwith(excuse_me_figure);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w14",
 "other": null
 },
 {
@@ -20364,20 +20364,21 @@
 "card": "w14",
 "other": null
 }
+],
+"flexes": [
+{
+"id": "wf_275e7c5a2e",
+"kind": "consequence",
+"text": "The flexes now remembers the new yuwa running: Someone at the projector saw the new yuwa running gets tangled up with the flexes figure.",
+"code": "new_yuwa_running.interactwith(flexes){ flexes.receives(new_yuwa_running.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14",
+"other": "new_yuwa_running"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_29a7fa4445",
-"ts": "2026-12-05T01:01:01-0500",
-"a": "teo",
-"b": "matbaotstaili",
-"code": "teo.interactwith(matbaotstaili){ matbaotstaili.receives(teo.something); }",
-"text": "The matbaotstaili now remembers the teo: Someone at the projector tapped the person and called teo.respond(what=bank:Thing) from.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "w12"
-},
 {
 "id": "wf_9ed9c920dc",
 "ts": "2026-12-05T01:03:41-0500",
@@ -20806,6 +20807,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "j6"
+},
+{
+"id": "wf_275e7c5a2e",
+"ts": "2026-12-05T17:53:22-0500",
+"a": "new_yuwa_running",
+"b": "flexes",
+"code": "new_yuwa_running.interactwith(flexes){ flexes.receives(new_yuwa_running.something); }",
+"text": "The flexes now remembers the new yuwa running: Someone at the projector saw the new yuwa running gets tangled up with the flexes figure.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14"
 }
 ],
 "memories": [
@@ -20909,5 +20921,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T17:52:29-0500"
+"updated": "2026-12-05T17:53:22-0500"
 }
