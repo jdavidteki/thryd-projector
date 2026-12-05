@@ -6119,7 +6119,7 @@
   },
   "run-ff3591": {
    "forked_from": "safe:e5d714f5593c",
-   "head": "99a9aa38bb",
+   "head": "9f135ca952",
    "commits": [
     {
      "id": "e9987b5862",
@@ -6300,10 +6300,6 @@
        }
       ],
       "instances": [
-       [
-        "taiwo",
-        "Person"
-       ],
        [
         "notyn",
         "Thing"
@@ -6533,10 +6529,6 @@
       ],
       "instances": [
        [
-        "bedunanswered",
-        "Thing"
-       ],
-       [
         "awa",
         "Thing"
        ],
@@ -6552,11 +6544,11 @@
      }
     },
     {
-     "id": "9b43671ad9",
+     "id": "c709458339",
      "parent": "cd3621f2c9",
      "branch": "run-ff3591",
      "job": "j12",
-     "at": "2026-12-05T07:20:41-0500",
+     "at": "2026-12-05T15:30:53-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -6832,21 +6824,123 @@
         "code": "brother.hears(tiwa_savage_friends_figure, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_72b57df691"
+       },
+       {
+        "id": "wt_06062d924e",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.receives(bed.unanswered);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_318f31b7fd",
+        "object": "cell_phone",
+        "kind": "consequence",
+        "code": "cell_phone.receives(seniorboys.unanswered); cell_phone.set('missed_calls', 'and conquer but in reverse! seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5337e6ae84",
+        "object": "bed",
+        "kind": "state",
+        "code": "bed.interactwith(taiwo);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1536d71385",
+        "object": "cell_phone",
+        "kind": "consequence",
+        "code": "cell_phone.receives(bed.state); cell_phone.set('state', 'lines don draw');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_baa9efe629",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.set('ami', 'e looks like');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_befd4e3f31",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(thryd.ami); bed.set('ami', 'e looks like, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fdb902058c",
+        "object": "life",
+        "kind": "state",
+        "code": "life.set('hard', 'dont know life');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b8261bc10a",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(life.hard); bed.set('hard', 'dont know life, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 34,
-      "functions": [],
-      "instances": []
+      "facts_total": 42,
+      "functions": [
+       {
+        "func": "seniorboys.receives",
+        "title": "seniorboys.receives(bed.unanswered)",
+        "op": "call"
+       },
+       {
+        "func": "life.set",
+        "title": "life.set(hard)",
+        "op": "call"
+       },
+       {
+        "func": "bed.interactwith",
+        "title": "bed.interactwith(taiwo)",
+        "op": "call"
+       },
+       {
+        "func": "thryd.remembers",
+        "title": "thryd.remembers(ami)",
+        "op": "call"
+       }
+      ],
+      "instances": [
+       [
+        "bedunanswered",
+        "Thing"
+       ],
+       [
+        "hard",
+        "Manner"
+       ],
+       [
+        "taiwo",
+        "Person"
+       ],
+       [
+        "ami",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "a636f2c2ca",
-     "parent": "9b43671ad9",
+     "id": "0053187288",
+     "parent": "c709458339",
      "branch": "run-ff3591",
      "job": "j13",
      "at": "2026-12-05T08:50:41-0500",
-     "genre": null,
-     "beat": null,
+     "genre": "rising",
+     "beat": "now",
      "diff": {
       "facts": [
        {
@@ -6864,8 +6958,8 @@
      }
     },
     {
-     "id": "99a9aa38bb",
-     "parent": "a636f2c2ca",
+     "id": "9f135ca952",
+     "parent": "0053187288",
      "branch": "run-ff3591",
      "job": "j20",
      "at": "2026-12-05T15:05:07-0500",
@@ -42218,7 +42312,7 @@
   "run-9780ba": "feaff82f5b",
   "run-b9b963": "32f016232b",
   "run-0bd7c0": "13d5d72036",
-  "run-ff3591": "99a9aa38bb",
+  "run-ff3591": "9f135ca952",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
@@ -42247,5 +42341,5 @@
   "run-10dc": "aa402341f0"
  },
  "commits": 377,
- "updated": "2026-12-05T15:09:37-05:00"
+ "updated": "2026-12-05T15:32:19-05:00"
 }
