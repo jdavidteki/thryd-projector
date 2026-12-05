@@ -10079,16 +10079,6 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_1b3cc02659",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure passes over the notnotnotnotyn nov figure.",
-"code": "people_scene_figure.passes(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_243fd24220",
 "kind": "func_call",
 "text": "Someone at the projector saw the people scene figure gets tangled up with the heat.",
@@ -10126,6 +10116,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w29",
+"other": null
+},
+{
+"id": "wt_b53c0ad5da",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure gets tangled up with the actual end boredom.",
+"code": "people_scene_figure.interactwith(actual_end_boredom);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w14",
 "other": null
 }
 ],
@@ -19439,6 +19439,16 @@
 "run": "run-10dc",
 "card": "w17",
 "other": "surulere_party_hall"
+},
+{
+"id": "wf_e709d2794e",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up beside the something at the notnotnotnotyn apr.",
+"code": "can_model_hear.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(can_model_hear.code); notnotnotnotyn_apr.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j2",
+"other": "can_model_hear"
 }
 ],
 "give_me_money": [
@@ -20380,17 +20390,6 @@
 },
 "consequences": [
 {
-"id": "wf_9ed9c920dc",
-"ts": "2026-12-05T01:03:41-0500",
-"a": "bus",
-"b": "dapo",
-"code": "bus.interactwith(dapo){ dapo.receives(bus.envelope); dapo.remembers(bisola, 'brown envelope'); }",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j6"
-},
-{
 "id": "wf_422d3b78b8",
 "ts": "2026-12-05T01:05:29-0500",
 "a": "cell_phone",
@@ -20818,6 +20817,17 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "w14"
+},
+{
+"id": "wf_e709d2794e",
+"ts": "2026-12-05T17:54:18-0500",
+"a": "can_model_hear",
+"b": "notnotnotnotyn_apr",
+"code": "can_model_hear.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(can_model_hear.code); notnotnotnotyn_apr.remembers(ejiro, 'juju code'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up beside the something at the notnotnotnotyn apr.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j2"
 }
 ],
 "memories": [
@@ -20921,5 +20931,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T17:53:22-0500"
+"updated": "2026-12-05T17:54:18-0500"
 }
