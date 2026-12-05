@@ -274,6 +274,45 @@ test('v679 yoki: a hard next (⏭) still advances, and rain / talking are untouc
   assert.match(extrasSrc, /document\.hidden\|\|\(au&&au\.ended\)\) return adoptSame/);
 });
 
+test('v680 yoki: when the page is hidden, ended swaps src on the SAME element and play()s it synchronously', async () => {
+  assert.match(extrasSrc, /function yokiAdoptSync\(/);
+  assert.match(extrasSrc, /function armNext\(/);
+  assert.match(extrasSrc, /function yokiOnHide\(/);
+  assert.match(extrasSrc, /if\(yokiAdoptSync\(\)\) return/);
+  assert.match(extrasSrc, /if\(mode==='yoki'\)\{ yokiOnHide\(\)/);
+  const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS });
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const a = L.audios[0], first = a.src, n0 = L.audios.length, plays0 = L.audioPlays.length;
+  assert.equal(plays0, 1);
+  assert.equal(a.paused, false);
+  androidHide(L);
+  assert.equal(a.paused, false, 'the current song keeps playing in the background');
+  assert.equal(a.muted, false); assert.ok(a.volume > 0.05);
+  // ended while hidden: next URL is already resolved, handoff is sync on this element
+  a.ev.ended();
+  assert.equal(a.paused, false, 'play() ran inside the ended handler, not in a later then()');
+  assert.notEqual(a.src, first, 'src swapped to the next song');
+  assert.ok(SONGS.some(s => s.audio === a.src && s.audio !== first));
+  assert.equal(L.audioPlays.length, 2);
+  assert.equal(L.audioPlays[1], a.src);
+  assert.equal(a.muted, false); assert.ok(a.volume >= 0.3 - 1e-9, 'full volume, not a quiet second element');
+  assert.equal(L.audios[0], a, 'same persistent element');
+  // a second element may have been used only to warm the cache while visible; it must not be the one playing
+  assert.ok(L.audios.every(x => x === a || x.paused || !x.src), 'no second element playing in the background');
+  // ended again still stays on this element
+  const second = a.src;
+  a.ev.ended();
+  assert.equal(a.paused, false);
+  assert.notEqual(a.src, second);
+  assert.equal(L.audioPlays.length, 3);
+  assert.equal(L.audios[0], a);
+  // coming back does not start another copy
+  L.ctx.document.hidden = false; fire(L.listeners, 'visibilitychange', {}); await tick(8);
+  assert.equal(a.paused, false);
+  assert.equal(L.audioPlays.length, 3, 'returning to the page does not double-play');
+});
+
+
 test('yoki falls back to the public songs API when the local catalog fails', async () => {
   const L = loadExtras({ store: { thryd_mute: '1' }, songs: SONGS, failFirst: true });
   await L.ctx.thrydSound.set('yoki'); await tick(8);

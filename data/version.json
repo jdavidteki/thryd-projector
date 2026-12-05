@@ -1,5 +1,5 @@
 {
- "v": 679,
- "at": "2026-12-04T19:09:43-05:00",
- "note": "v679 (follows v678; Jesuye 4 Dec 2026 \"why does it take so long between the current and next yoki? make the songs bleed into each other\"): yoki no longer waits for ended, then a DJ lookup, then a cold MP3 fetch \u2014 that silence was the gap (not a v675-v678 regression). The next song is resolved and preloaded ~22 s before the current ends; an 8 s equal-power crossfade starts ~8 s before the end so the tracks bleed. All yoki sources are GCS MP3s on an Audio element. extras.js?v=70, phone extras.js?v=57."
+ "v": 680,
+ "at": "2026-12-04T19:25:06-05:00",
+ "note": "v680 (follows v679; Jesuye 4 Dec 2026 \"yoki also stops playing when i leave the screen\"): the current yoki song already kept playing in the background; the next one did not start because the handoff used a new Audio (Android Chrome blocks play() on a second element while hidden) and/or awaited a DJ fetch after ended. The next song is now resolved as soon as the current one starts. While hidden, ended (or a last timeupdate) swaps src on the SAME already-playing element and calls play() synchronously. Visible tabs still 8s-crossfade. extras.js?v=71, phone extras.js?v=58."
 }
