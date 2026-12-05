@@ -57041,8 +57041,29 @@
     "emoji": "🧱",
     "at": "2026-12-05T03:20:54-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "taiwo.interactwith(bed)",
+     "emoji": "🪣",
+     "arg": "bed",
+     "run": "run-ff3591",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "Back home your phone lies face down on the bed, filling up with missed calls from the old boys crowning you king of content, and for once you let it ring.",
+     "consequence_job": "j15",
+     "resolved": "taiwo.interactwith(what=bed:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bed",
+       "from_run": "run-ff3591",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "taiwo.interactwith(bed)",
      "emoji": "🧱",
@@ -57057,12 +57078,12 @@
      ],
      "consequence": "What just happened: You're right there when a voice near you says “like this guy now, We are kuku winning!!!",
      "consequence_job": "j11",
-     "resolved": "taiwo.interactwith(what=bed:Thing) from j10",
+     "resolved": "taiwo.interactwith(what=dye:Thing) from j10",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bed",
+       "instance": "dye",
        "from_run": "run-ff3591",
        "from_job": "j10",
        "source": "pick"
@@ -57087,11 +57108,27 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "thryd.interactwith",
+     "title": "thryd.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
+     "why": "same method"
+    },
+    {
      "id": "bed.interactwith",
      "title": "bed.interactwith(taiwo)",
      "run": "run-ff3591",
-     "job": "j9",
-     "at": "2026-12-05T02:54:02-05:00",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "red_white_cap.interactwith",
+     "title": "red_white_cap.interactwith(titi)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
      "why": "same method"
     },
     {
@@ -57100,22 +57137,6 @@
      "run": "run-10dc",
      "job": "j44",
      "at": "2026-12-04T19:03:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(nigeria)",
-     "run": "run-10dc",
-     "job": "j42",
-     "at": "2026-12-04T03:18:05-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "wser.interactwith",
-     "title": "wser.interactwith(freak)",
-     "run": "run-10dc",
-     "job": "j41",
-     "at": "2026-12-04T02:18:36-05:00",
      "why": "same method"
     }
    ],
@@ -57629,6 +57650,203 @@
    ],
    "faded": false,
    "last_run": "run-ff3591"
+  },
+  "bed.receives": {
+   "object": "bed",
+   "method": "receives",
+   "args": [
+    "cell_phone.missed"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j14",
+    "card": "w14",
+    "title": "bed.receives(cell_phone.missed)",
+    "emoji": "🧭",
+    "at": "2026-12-05T18:11:54-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bed.receives(cell_phone.missed)",
+     "emoji": "🧭",
+     "arg": "cell_phone.missed",
+     "run": "run-ff3591",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "-- carry dat same hammer",
+       "year": "2026",
+       "id": "2027871548128768265"
+      }
+     ],
+     "consequence": "Back home your phone lies face down on the bed, filling up with missed calls from the old boys crowning you king of content, and for once you let it ring.",
+     "consequence_job": "j15",
+     "resolved": "bed.receives(what=cellphonemissed:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "cellphonemissed",
+       "from_run": "run-ff3591",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "cellphonemissed",
+      "first_run": "run-ff3591",
+      "first_job": "j14"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(bed.mid)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(bed.unanswered)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(bed.unanswered)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "endbadgovernance.receives",
+     "title": "endbadgovernance.receives(bed.mid)",
+     "run": "run-ff3591",
+     "job": "j10",
+     "at": "2026-12-05T03:20:54-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "king.remembers": {
+   "object": "king",
+   "method": "remembers",
+   "args": [
+    "content"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j14",
+    "card": "w14",
+    "title": "king.remembers(content)",
+    "emoji": "🪜",
+    "at": "2026-12-05T18:11:54-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "king.remembers(content)",
+     "emoji": "🪜",
+     "arg": "content",
+     "run": "run-ff3591",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "#seniorgehs -- king of content",
+       "year": "2026"
+      }
+     ],
+     "consequence": "Back home your phone lies face down on the bed, filling up with missed calls from the old boys crowning you king of content, and for once you let it ring.",
+     "consequence_job": "j15",
+     "resolved": "king.remembers(where=content:Place) from j14",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "content",
+       "from_run": "run-ff3591",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "where",
+      "class": "Place",
+      "default": "content",
+      "first_run": "run-g1-B",
+      "first_job": "j12"
+     }
+    ],
+    "text": "remembers(where: Place)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "life.remembers",
+     "title": "life.remembers(girl)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.remembers",
+     "title": "thryd.remembers(ami)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ancestors.remembers",
+     "title": "ancestors.remembers(awa)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.remembers",
+     "title": "thryd.remembers(jbd)",
+     "run": "run-ff3591",
+     "job": "j10",
+     "at": "2026-12-05T03:20:54-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -62041,7 +62259,8 @@
   ],
   "bed": [
    "bed.interactwith",
-   "bed.set"
+   "bed.set",
+   "bed.receives"
   ],
   "beef_figure": [
    "person.rest"
@@ -63129,6 +63348,9 @@
   ],
   "key_person_figure": [
    "person.rest"
+  ],
+  "king": [
+   "king.remembers"
   ],
   "know": [
    "know.african",
@@ -87825,6 +88047,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -87848,6 +88072,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -87871,6 +88097,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -87894,6 +88122,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -87917,6 +88147,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -87940,6 +88172,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89218,6 +89452,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89241,6 +89477,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89264,6 +89502,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89287,6 +89527,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89310,6 +89552,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89333,6 +89577,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -89356,6 +89602,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.remembers",
+     "bed.receives",
      "life.remembers",
      "red_white_cap.interactwith",
      "brother.set",
@@ -94149,7 +94397,9 @@
     "ancestors.remembers",
     "brother.set",
     "red_white_cap.interactwith",
-    "life.remembers"
+    "life.remembers",
+    "bed.receives",
+    "king.remembers"
    ]
   },
   "run-g1-A": {
@@ -95086,7 +95336,8 @@
    "title": "128. the way god sees",
    "funcs": [
     "teo.see",
-    "seniorboys.give"
+    "seniorboys.give",
+    "king.remembers"
    ],
    "runs": []
   },
@@ -97506,7 +97757,9 @@
     "ancestors.remembers",
     "brother.set",
     "red_white_cap.interactwith",
-    "life.remembers"
+    "life.remembers",
+    "bed.receives",
+    "king.remembers"
    ],
    "runs": [
     "run-ff3591"
@@ -100797,7 +101050,8 @@
   ],
   "bed": [
    "bed.interactwith",
-   "bed.set"
+   "bed.set",
+   "bed.receives"
   ],
   "believe": [
    "believe.can"
@@ -101394,6 +101648,9 @@
   ],
   "key": [
    "key.receives"
+  ],
+  "king": [
+   "king.remembers"
   ],
   "know": [
    "know.african",
@@ -102805,6 +103062,7 @@
   "ancestors": [],
   "brother": [],
   "red_white_cap": [],
+  "king": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -103351,6 +103609,7 @@
    "brother",
    "egbe",
    "endbadgovernance",
+   "king",
    "life",
    "red_white_cap",
    "seniorboys",
@@ -103379,5 +103638,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T18:11:35-05:00"
+ "updated": "2026-12-05T18:12:29-05:00"
 }

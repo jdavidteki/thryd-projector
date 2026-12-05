@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 731,
-   "arg_instances": 362,
+   "instances": 733,
+   "arg_instances": 363,
    "parent": null,
    "chain": [
     "Thing"
@@ -1922,6 +1922,23 @@
    ],
    "tweets": []
   },
+  "cellphonemissed": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-ff3591",
+   "first_job": "j14",
+   "source": "pick",
+   "runs": [
+    "run-ff3591"
+   ],
+   "tweets": [
+    {
+     "text": "-- carry dat same hammer",
+     "year": "2026",
+     "id": "2027871548128768265"
+    }
+   ]
+  },
   "centralperk": {
    "class": "Thing",
    "cue": "default",
@@ -2179,6 +2196,17 @@
    ],
    "tweets": []
   },
+  "coachella": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-ff3591",
+   "first_job": "j14",
+   "source": "typed",
+   "runs": [
+    "run-ff3591"
+   ],
+   "tweets": []
+  },
   "code": {
    "class": "Thing",
    "cue": "word",
@@ -2326,12 +2354,17 @@
    "first_job": "j12",
    "source": "pick",
    "runs": [
-    "run-g1-B"
+    "run-g1-B",
+    "run-ff3591"
    ],
    "tweets": [
     {
      "text": "[[ijnas]] - you can't jus scroll- you have to lisen to the content [[nc]] - #seniorgehs - eez high culture-",
      "year": "2025"
+    },
+    {
+     "text": "#seniorgehs -- king of content",
+     "year": "2026"
     }
    ]
   },
@@ -16959,12 +16992,6 @@
     "pick"
    ],
    [
-    "bed",
-    "Thing",
-    "j10",
-    "pick"
-   ],
-   [
     "jbd",
     "Thing",
     "j10",
@@ -17031,6 +17058,24 @@
     "pick"
    ],
    [
+    "bed",
+    "Thing",
+    "j14",
+    "pick"
+   ],
+   [
+    "cellphonemissed",
+    "Thing",
+    "j14",
+    "pick"
+   ],
+   [
+    "content",
+    "Place",
+    "j14",
+    "pick"
+   ],
+   [
     "bedroom",
     "Thing",
     "j9",
@@ -17058,6 +17103,12 @@
     "sinach",
     "Thing",
     "j13",
+    "typed"
+   ],
+   [
+    "coachella",
+    "Thing",
+    "j14",
     "typed"
    ],
    [
@@ -20044,6 +20095,8 @@
   "brother.set": "set(what: Thing)",
   "red_white_cap.interactwith": "interactwith(who: Person)",
   "life.remembers": "remembers(what: Thing)",
+  "bed.receives": "receives(what: Thing)",
+  "king.remembers": "remembers(where: Place)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -20942,6 +20995,7 @@
    "brother",
    "egbe",
    "endbadgovernance",
+   "king",
    "life",
    "red_white_cap",
    "seniorboys",
@@ -21022,5 +21076,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-05T17:48:53-05:00"
+ "updated": "2026-12-05T18:12:28-05:00"
 }

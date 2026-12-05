@@ -6119,7 +6119,7 @@
   },
   "run-ff3591": {
    "forked_from": "safe:e5d714f5593c",
-   "head": "722ecc7a92",
+   "head": "dc7da63caa",
    "commits": [
     {
      "id": "e9987b5862",
@@ -7132,7 +7132,7 @@
      }
     },
     {
-     "id": "7ac752241f",
+     "id": "d3e84793a4",
      "parent": "28e5031d14",
      "branch": "run-ff3591",
      "job": "j14",
@@ -7252,16 +7252,80 @@
         "code": "state_capture_figure.interactwith(notnotnotnotyn_nov_figure);",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_bf9d2cc0b3",
+        "object": "king",
+        "kind": "state",
+        "code": "king.set('content', 'seniorgehs king content');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e13f90ff29",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(king.content); bed.set('content', 'seniorgehs king content, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c1d3e6ee58",
+        "object": "sessy",
+        "kind": "state",
+        "code": null,
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_28d3421f9a",
+        "object": "bed",
+        "kind": "consequence",
+        "code": null,
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fb6c45498f",
+        "object": "bed",
+        "kind": "state",
+        "code": "bed.receives(cell_phone.missed);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7f6acc1e56",
+        "object": "red_white_cap",
+        "kind": "consequence",
+        "code": "red_white_cap.receives(bed.missed); red_white_cap.set('brim', 'dat same hammer, empty');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0784880907",
+        "object": "taiwo",
+        "kind": "state",
+        "code": "taiwo.interactwith(bed);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_59613c1f4c",
+        "object": "cell_phone",
+        "kind": "consequence",
+        "code": "cell_phone.receives(taiwo.state); cell_phone.set('missed_calls', 'fine. we will vote tomorrow');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 14,
+      "facts_total": 22,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "722ecc7a92",
-     "parent": "7ac752241f",
+     "id": "dc7da63caa",
+     "parent": "d3e84793a4",
      "branch": "run-ff3591",
      "job": "j20",
      "at": "2026-12-05T15:05:07-0500",
@@ -42614,7 +42678,7 @@
   "run-9780ba": "feaff82f5b",
   "run-b9b963": "32f016232b",
   "run-0bd7c0": "13d5d72036",
-  "run-ff3591": "722ecc7a92",
+  "run-ff3591": "dc7da63caa",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
@@ -42643,5 +42707,5 @@
   "run-10dc": "aa402341f0"
  },
  "commits": 380,
- "updated": "2026-12-05T18:08:57-05:00"
+ "updated": "2026-12-05T18:12:28-05:00"
 }
