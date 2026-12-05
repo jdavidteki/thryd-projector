@@ -6563,16 +6563,6 @@
 ],
 "god": [
 {
-"id": "wt_7c44eecd69",
-"kind": "state",
-"text": "God sets wen: do ywa own o! seniorgehs 🤣🤣🤣",
-"code": "god.set('wen', 'do ywa own o! seniorgehs 🤣🤣🤣, i dey go? thank god!\\\\\\' ttb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j36",
-"other": null
-},
-{
 "id": "wt_426e83fb47",
 "kind": "state",
 "text": "God receives nigeria.broken.",
@@ -6611,6 +6601,16 @@
 "run": "run-10dc",
 "card": "j44",
 "other": null
+},
+{
+"id": "wf_ae5bda2bb9",
+"kind": "consequence",
+"text": "The god leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "marisol.interactwith(god){ god.receives(marisol.envelope); god.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6",
+"other": "marisol"
 }
 ],
 "tnw": [
@@ -19834,17 +19834,6 @@
 },
 "consequences": [
 {
-"id": "wt_2f27114918",
-"ts": "2026-12-03T18:24:29-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('broken', 'money is not everything. $20m, after you make your money');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', 'money is not everything. $20m, after you make your money');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j40"
-},
-{
 "id": "wt_03ed2cd21e",
 "ts": "2026-12-03T18:24:29-0500",
 "a": null,
@@ -20272,6 +20261,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "j1"
+},
+{
+"id": "wf_ae5bda2bb9",
+"ts": "2026-12-04T23:19:01-0500",
+"a": "marisol",
+"b": "god",
+"code": "marisol.interactwith(god){ god.receives(marisol.envelope); god.remembers(bisola, 'brown envelope'); }",
+"text": "The god leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j6"
 }
 ],
 "memories": [
@@ -20375,5 +20375,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T23:10:15-0500"
+"updated": "2026-12-04T23:19:01-0500"
 }
