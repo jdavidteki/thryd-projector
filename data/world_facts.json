@@ -20500,20 +20500,21 @@
 "card": "w14",
 "other": null
 }
+],
+"state_capture": [
+{
+"id": "wf_ebc0b84ff5",
+"kind": "consequence",
+"text": "The state capture leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(state_capture){ state_capture.receives(notnotnotnotyn_nov.envelope); state_capture.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_d717018ebd",
-"ts": "2026-12-05T02:35:18-0500",
-"a": "tie",
-"b": "dapo",
-"code": "tie.interactwith(dapo){ dapo.receives(tie.something); }",
-"text": "The dapo now remembers the tie: Someone at the projector saw the tie passes over the bed.",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w29"
-},
 {
 "id": "wt_71687999d2",
 "ts": "2026-12-05T02:54:03-0500",
@@ -20942,6 +20943,17 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j1"
+},
+{
+"id": "wf_ebc0b84ff5",
+"ts": "2026-12-05T18:08:51-0500",
+"a": "notnotnotnotyn_nov",
+"b": "state_capture",
+"code": "notnotnotnotyn_nov.interactwith(state_capture){ state_capture.receives(notnotnotnotyn_nov.envelope); state_capture.remembers(bisola, 'brown envelope'); }",
+"text": "The state capture leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21045,5 +21057,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T18:07:07-0500"
+"updated": "2026-12-05T18:08:51-0500"
 }
