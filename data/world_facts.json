@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wt_050aeceb29",
-"kind": "func_call",
-"text": "The dapo hears it (because object.look(what=debby:Thing) from j16).",
-"code": "dapo.hears(fear, 'look');",
-"author": "projector",
-"run": "run-888ea9",
-"card": "w7",
-"other": null
-},
-{
 "id": "wf_df197647a7",
 "kind": "consequence",
 "text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_cf9838f1b3",
+"kind": "consequence",
+"text": "The dapo now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
+"code": "laptop.interactwith(dapo){ dapo.receives(laptop.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w6",
+"other": "laptop"
 }
 ],
 "might_rich_but": [
@@ -7433,16 +7433,6 @@
 ],
 "ikeja": [
 {
-"id": "wt_49e94e16f6",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikeja gets tangled up with the notnotnotnotyn nov figure.",
-"code": "ikeja.interactwith(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w11",
-"other": null
-},
-{
 "id": "wt_1127ca4e92",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikeja passes over the lagos.",
@@ -7481,6 +7471,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wf_d0a4af150f",
+"kind": "consequence",
+"text": "The ikeja now remembers the lagos: Someone at the projector saw the lagos pass over the people scene figure.",
+"code": "lagos.interactwith(ikeja){ ikeja.receives(lagos.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w44",
+"other": "lagos"
 }
 ],
 "surulere": [
@@ -7601,16 +7601,6 @@
 ],
 "oke_ayo_bus": [
 {
-"id": "wt_595fee1528",
-"kind": "func_call",
-"text": "Someone at the projector saw the oke ayo bus pass over the cup.",
-"code": "oke_ayo_bus.passes(cup);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_cec23f13ff",
 "kind": "func_call",
 "text": "Someone at the projector saw the oke ayo bus pass over the ikorodu.",
@@ -7649,6 +7639,16 @@
 "run": "run-10dc",
 "card": "w27",
 "other": null
+},
+{
+"id": "wf_ccc9f918ac",
+"kind": "consequence",
+"text": "The oke ayo bus now remembers the wynwood: Wynwood love love: i love him.",
+"code": "wynwood.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(wynwood.something); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j25",
+"other": "wynwood"
 }
 ],
 "abeokuta_parlour": [
@@ -19792,39 +19792,6 @@
 },
 "consequences": [
 {
-"id": "wt_cc54975e9e",
-"ts": "2026-12-03T18:24:28-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.hook); nigeria.set('blue', 'hope and despair');",
-"text": "ripple: nigeria.receives(freak.hook); nigeria.set('blue', 'hope and despair');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j39"
-},
-{
-"id": "wt_8363747193",
-"ts": "2026-12-03T18:24:28-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(god.ppp); freak.set('blue', '- i nyali slap him mouth, gut! @jollz - one hot slap');",
-"text": "ripple: freak.receives(god.ppp); freak.set('blue', '- i nyali slap him mouth, gut! @jollz - one hot slap');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j39"
-},
-{
-"id": "wt_7dbc4a7069",
-"ts": "2026-12-03T18:24:28-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('broken', '- i nyali slap him mouth, gut! @jollz - one hot slap');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('broken', '- i nyali slap him mouth, gut! @jollz - one hot slap');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j39"
-},
-{
 "id": "wt_8fbc83fd01",
 "ts": "2026-12-03T18:24:28-0500",
 "a": null,
@@ -20230,6 +20197,39 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j6"
+},
+{
+"id": "wf_d0a4af150f",
+"ts": "2026-12-04T20:03:00-0500",
+"a": "lagos",
+"b": "ikeja",
+"code": "lagos.interactwith(ikeja){ ikeja.receives(lagos.something); }",
+"text": "The ikeja now remembers the lagos: Someone at the projector saw the lagos pass over the people scene figure.",
+"author": "cos",
+"run": "run-10dc",
+"card": "w44"
+},
+{
+"id": "wf_ccc9f918ac",
+"ts": "2026-12-04T20:03:56-0500",
+"a": "wynwood",
+"b": "oke_ayo_bus",
+"code": "wynwood.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(wynwood.something); }",
+"text": "The oke ayo bus now remembers the wynwood: Wynwood love love: i love him.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j25"
+},
+{
+"id": "wf_cf9838f1b3",
+"ts": "2026-12-04T20:08:20-0500",
+"a": "laptop",
+"b": "dapo",
+"code": "laptop.interactwith(dapo){ dapo.receives(laptop.something); }",
+"text": "The dapo now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w6"
 }
 ],
 "memories": [
@@ -20333,5 +20333,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T19:56:50-0500"
+"updated": "2026-12-04T20:08:20-0500"
 }
