@@ -54939,7 +54939,8 @@
    "method": "break",
    "args": [
     "longing",
-    "display"
+    "display",
+    "head"
    ],
    "runs": [
     "run-3a15d2"
@@ -54952,8 +54953,29 @@
     "emoji": "🫖",
     "at": "2026-12-05T00:51:24-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "gods.break(head)",
+     "emoji": "🐌",
+     "arg": "head",
+     "run": "run-3a15d2",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "#EndSARS #EndSARSMemorial”, then another voice says “#time -- i'll wait”, and then one more voice says “but you see, head for don roll for floor”.",
+     "consequence_job": "j17",
+     "resolved": "gods.break(what=head:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "head",
+       "from_run": "run-3a15d2",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "gods.break(display)",
      "emoji": "🧯",
@@ -55026,6 +55048,14 @@
    "prior": [
     {
      "id": "gods.break",
+     "title": "gods.break(display)",
+     "run": "run-3a15d2",
+     "job": "j15",
+     "at": "2026-12-05T01:40:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "gods.break",
      "title": "gods.break(longing)",
      "run": "run-3a15d2",
      "job": "j13",
@@ -55046,14 +55076,6 @@
      "run": "run-3a15d2",
      "job": "j10",
      "at": "2026-12-04T20:08:41-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.break",
-     "title": "seniorboys.break(broken)",
-     "run": "run-10dc",
-     "job": "j33",
-     "at": "2026-12-03T01:16:41-05:00",
      "why": "same method"
     }
    ],
@@ -55888,6 +55910,301 @@
      "run": "run-3a15d2",
      "job": "j11",
      "at": "2026-12-04T23:53:03-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-3a15d2"
+  },
+  "endsars.give": {
+   "object": "endsars",
+   "method": "give",
+   "args": [
+    "endsarsmemorial"
+   ],
+   "runs": [
+    "run-3a15d2"
+   ],
+   "defined": {
+    "run": "run-3a15d2",
+    "job": "j16",
+    "card": "w16",
+    "title": "endsars.give(endsarsmemorial)",
+    "emoji": "🪸",
+    "at": "2026-12-05T02:01:28-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "endsars.give(endsarsmemorial)",
+     "emoji": "🪸",
+     "arg": "endsarsmemorial",
+     "run": "run-3a15d2",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "another day, same story! #EndSARS #EndSARSMemorial",
+       "year": "2021",
+       "id": "1450727828719390723"
+      }
+     ],
+     "consequence": "#EndSARS #EndSARSMemorial”, then another voice says “#time -- i'll wait”, and then one more voice says “but you see, head for don roll for floor”.",
+     "consequence_job": "j17",
+     "resolved": "endsars.give(what=endsarsmemorial:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "endsarsmemorial",
+       "from_run": "run-3a15d2",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "endsarsmemorial",
+      "first_run": "run-3a15d2",
+      "first_job": "j16"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "ibhb.give",
+     "title": "ibhb.give(happening)",
+     "run": "run-3a15d2",
+     "job": "j15",
+     "at": "2026-12-05T01:40:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "gods.give",
+     "title": "gods.give(executable)",
+     "run": "run-3a15d2",
+     "job": "j14",
+     "at": "2026-12-05T01:10:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "htpto.give",
+     "title": "htpto.give(qonqad)",
+     "run": "run-3a15d2",
+     "job": "j13",
+     "at": "2026-12-05T00:51:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "forget.give",
+     "title": "forget.give(jbq)",
+     "run": "run-3a15d2",
+     "job": "j12",
+     "at": "2026-12-05T00:51:22-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-3a15d2"
+  },
+  "gods.tell": {
+   "object": "gods",
+   "method": "tell",
+   "args": [
+    "sweedy"
+   ],
+   "runs": [
+    "run-3a15d2"
+   ],
+   "defined": {
+    "run": "run-3a15d2",
+    "job": "j16",
+    "card": "w16",
+    "title": "gods.tell(sweedy)",
+    "emoji": "🫧",
+    "at": "2026-12-05T02:01:28-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "gods.tell(sweedy)",
+     "emoji": "🫧",
+     "arg": "sweedy",
+     "run": "run-3a15d2",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "“sweedy, do you want me to tell you a story?” arike says.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: You're right there when a voice near you says ““sweedy, do you want me to tell you a story?” arike says”, then someone beside you says “another day, same story!",
+     "consequence_job": "j17",
+     "resolved": "gods.tell(what=sweedy:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "sweedy",
+       "from_run": "run-3a15d2",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "sweedy",
+      "first_run": "run-3a15d2",
+      "first_job": "j16"
+     }
+    ],
+    "text": "tell(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "nigeria.tell",
+     "title": "nigeria.tell(dyewas)",
+     "run": "run-10dc",
+     "job": "j29",
+     "at": "2026-12-02T19:49:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.tell",
+     "title": "freak.tell(dyewas)",
+     "run": "run-10dc",
+     "job": "j9",
+     "at": "2026-12-01T13:45:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.tell",
+     "title": "god.tell(seniorboys)",
+     "run": "run-788e05",
+     "job": "j17",
+     "at": "2026-11-28T14:14:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "somebody.tell",
+     "title": "somebody.tell(can't)",
+     "run": "run-788e05",
+     "job": "j7",
+     "at": "2026-11-28T00:40:46-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-3a15d2"
+  },
+  "wait.hide": {
+   "object": "wait",
+   "method": "hide",
+   "args": [
+    "ill"
+   ],
+   "runs": [
+    "run-3a15d2"
+   ],
+   "defined": {
+    "run": "run-3a15d2",
+    "job": "j16",
+    "card": "w16",
+    "title": "wait.hide(ill)",
+    "emoji": "🦉",
+    "at": "2026-12-05T02:01:28-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "wait.hide(ill)",
+     "emoji": "🦉",
+     "arg": "ill",
+     "run": "run-3a15d2",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "#time -- i'll [[wait]]",
+       "year": "2024"
+      }
+     ],
+     "consequence": "#EndSARS #EndSARSMemorial”, then another voice says “#time -- i'll wait”, and then one more voice says “but you see, head for don roll for floor”.",
+     "consequence_job": "j17",
+     "resolved": "wait.hide(what=ill:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ill",
+       "from_run": "run-3a15d2",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ill",
+      "first_run": "run-788e05",
+      "first_job": "j7"
+     }
+    ],
+    "text": "hide(what: Thing)"
+   },
+   "receiver_class": "Action",
+   "prior": [
+    {
+     "id": "gods.hide",
+     "title": "gods.hide(imagine)",
+     "run": "run-3a15d2",
+     "job": "j15",
+     "at": "2026-12-05T01:40:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.hide",
+     "title": "god.hide(gods)",
+     "run": "run-3a15d2",
+     "job": "j13",
+     "at": "2026-12-05T00:51:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "office.hide",
+     "title": "office.hide(awa)",
+     "run": "run-3a15d2",
+     "job": "j10",
+     "at": "2026-12-04T20:08:41-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "freak.hide",
+     "title": "freak.hide(spoke)",
+     "run": "run-10dc",
+     "job": "j13",
+     "at": "2026-12-01T17:33:27-05:00",
      "why": "same method"
     }
    ],
@@ -60596,8 +60913,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -60803,7 +61120,8 @@
   "endsars": [
    "endsars.remembers",
    "endsars.receives",
-   "endsars.interactwith"
+   "endsars.interactwith",
+   "endsars.give"
   ],
   "energy_conversion_figure": [
    "person.rest"
@@ -61058,7 +61376,8 @@
    "gods.give",
    "gods.watch",
    "gods.hide",
-   "gods.return"
+   "gods.return",
+   "gods.tell"
   ],
   "gol": [
    "gol.lo"
@@ -62606,6 +62925,9 @@
   ],
   "waga": [
    "waga.lifestyle"
+  ],
+  "wait": [
+   "wait.hide"
   ],
   "walahi_love_sweet_figure": [
    "person.rest"
@@ -67188,6 +67510,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -68254,6 +68579,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -69217,6 +69545,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -70672,6 +71003,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -70739,6 +71073,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -71567,6 +71904,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -71636,6 +71976,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -71977,6 +72320,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -73148,6 +73494,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -73244,6 +73593,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -73275,6 +73627,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -73306,6 +73661,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -73337,6 +73695,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -73368,6 +73729,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -76310,6 +76674,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -76341,6 +76708,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -76372,6 +76742,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -77155,6 +77528,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -77186,6 +77562,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -77217,6 +77596,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -77248,6 +77630,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -77279,6 +77664,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -77995,6 +78383,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -83014,6 +83405,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -83130,6 +83524,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -83321,6 +83718,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -83789,6 +84189,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -85517,6 +85920,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -86883,6 +87289,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -88193,6 +88602,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -88224,6 +88636,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -89982,6 +90397,16 @@
     ]
    }
   ],
+  "whatever_happens_me_subject": [
+   {
+    "scope": "safe",
+    "from": "e5fe333bc6b4",
+    "title": "527. whatever happens to me, don't check my phone",
+    "funcs": [
+     "wait.hide"
+    ]
+   }
+  ],
   "wife_will_understand_subject": [
    {
     "scope": "safe",
@@ -90162,6 +90587,9 @@
     "scope": "run",
     "from": "run-3a15d2",
     "funcs": [
+     "wait.hide",
+     "gods.tell",
+     "endsars.give",
      "ibhb.give",
      "gods.return",
      "gods.hide",
@@ -91264,7 +91692,10 @@
     "water.ask",
     "gods.hide",
     "gods.return",
-    "ibhb.give"
+    "ibhb.give",
+    "endsars.give",
+    "gods.tell",
+    "wait.hide"
    ]
   },
   "run-44583f": {
@@ -94279,7 +94710,10 @@
     "water.ask",
     "gods.hide",
     "gods.return",
-    "ibhb.give"
+    "ibhb.give",
+    "endsars.give",
+    "gods.tell",
+    "wait.hide"
    ],
    "runs": [
     "run-3a15d2"
@@ -94572,7 +95006,8 @@
    "funcs": [
     "good.news",
     "match.interactwith",
-    "gods.hide"
+    "gods.hide",
+    "gods.tell"
    ],
    "runs": []
   },
@@ -95167,6 +95602,13 @@
    "title": "",
    "funcs": [
     "mamaronke.say"
+   ],
+   "runs": []
+  },
+  "e5fe333bc6b4": {
+   "title": "527. whatever happens to me, don't check my phone",
+   "funcs": [
+    "wait.hide"
    ],
    "runs": []
   },
@@ -96743,6 +97185,9 @@
   "1*enL9YOZ-Q6Y-_5-Q0wg99A.png": [
    "ae3eb5c80ae"
   ],
+  "1*I34RZwxE1AkOniiiUHLfuA.gif": [
+   "e5fe333bc6b4"
+  ],
   "1*A8VcdJRdAnAsX2tFDP9GbQ.gif": [
    "b294af183233"
   ],
@@ -98116,6 +98561,12 @@
     "f7873beb34b8"
    ]
   },
+  "1*I34RZwxE1AkOniiiUHLfuA.gif": {
+   "runs": [],
+   "safes": [
+    "e5fe333bc6b4"
+   ]
+  },
   "1*UbI3GVI6TU-dpN53TIUp0Q.gif": {
    "runs": [],
    "safes": [
@@ -98646,7 +99097,8 @@
   "endsars": [
    "endsars.remembers",
    "endsars.receives",
-   "endsars.interactwith"
+   "endsars.interactwith",
+   "endsars.give"
   ],
   "even": [
    "even.feels",
@@ -98779,7 +99231,8 @@
    "gods.give",
    "gods.watch",
    "gods.hide",
-   "gods.return"
+   "gods.return",
+   "gods.tell"
   ],
   "gol": [
    "gol.lo"
@@ -99721,6 +100174,9 @@
   "waga": [
    "waga.lifestyle"
   ],
+  "wait": [
+   "wait.hide"
+  ],
   "wanow": [
    "wanow.knew"
   ],
@@ -100364,6 +100820,9 @@
   "mentalhealth": [],
   "htpto": [],
   "water": [],
+  "wait": [
+   "Foldable"
+  ],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -100413,6 +100872,7 @@
   "run-3a15d2": [
    "dapo",
    "door",
+   "endsars",
    "forget",
    "god",
    "gods",
@@ -100425,6 +100885,7 @@
    "mother",
    "office",
    "seniorboys",
+   "wait",
    "water",
    "woman"
   ],
@@ -100922,5 +101383,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T02:01:15-05:00"
+ "updated": "2026-12-05T02:04:43-05:00"
 }
