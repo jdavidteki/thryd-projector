@@ -5553,16 +5553,6 @@
 ],
 "matbaotstaili": [
 {
-"id": "wf_bf36571959",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the matbaotstaili, and Ejiro reads the name twice.",
-"code": "marker_b.interactwith(matbaotstaili){ matbaotstaili.receives(marker_b.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_b"
-},
-{
 "id": "wf_1515b3282e",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the matbaotstaili, and Bisola reads the name twice.",
@@ -5601,6 +5591,16 @@
 "run": "run-cf203b",
 "card": "j29",
 "other": null
+},
+{
+"id": "wf_29a7fa4445",
+"kind": "consequence",
+"text": "The matbaotstaili now remembers the teo: Someone at the projector tapped the person and called teo.respond(what=bank:Thing) from.",
+"code": "teo.interactwith(matbaotstaili){ matbaotstaili.receives(teo.something); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "w12",
+"other": "teo"
 }
 ],
 "florida": [
@@ -19936,17 +19936,6 @@
 },
 "consequences": [
 {
-"id": "wt_1e6017844d",
-"ts": "2026-12-04T02:18:38-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(freak.blue); nigeria.set('blue', 'us to praise him. lol! seniorboys, can help now');",
-"text": "ripple: nigeria.receives(freak.blue); nigeria.set('blue', 'us to praise him. lol! seniorboys, can help now');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j41"
-},
-{
 "id": "wt_a3a08e464f",
 "ts": "2026-12-04T02:18:38-0500",
 "a": null,
@@ -20374,6 +20363,17 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "j11"
+},
+{
+"id": "wf_29a7fa4445",
+"ts": "2026-12-05T01:01:01-0500",
+"a": "teo",
+"b": "matbaotstaili",
+"code": "teo.interactwith(matbaotstaili){ matbaotstaili.receives(teo.something); }",
+"text": "The matbaotstaili now remembers the teo: Someone at the projector tapped the person and called teo.respond(what=bank:Thing) from.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "w12"
 }
 ],
 "memories": [
@@ -20477,5 +20477,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T00:51:25-0500"
+"updated": "2026-12-05T01:01:01-0500"
 }
