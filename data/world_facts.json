@@ -7927,16 +7927,6 @@
 ],
 "namco": [
 {
-"id": "wt_e6867aebbc",
-"kind": "func_call",
-"text": "Someone at the projector saw the namco arrives at the cooler.",
-"code": "namco.arrivesat(cooler);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
 "id": "wt_e479d5a222",
 "kind": "func_call",
 "text": "The customer typed [[namco]] on run-cf203b j16.",
@@ -7975,6 +7965,16 @@
 "run": "run-606ed7",
 "card": "j1",
 "other": null
+},
+{
+"id": "wf_cca2923dc1",
+"kind": "consequence",
+"text": "The namco now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(namco){ namco.receives(cooler.something); }",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j1",
+"other": "cooler"
 }
 ],
 "know_place": [
@@ -19834,17 +19834,6 @@
 },
 "consequences": [
 {
-"id": "wt_7d4e911d51",
-"ts": "2026-12-03T18:24:29-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(money.obaja); freak.set('blue', 'money is not everything. $20m, after you make your money');",
-"text": "ripple: freak.receives(money.obaja); freak.set('blue', 'money is not everything. $20m, after you make your money');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j40"
-},
-{
 "id": "wt_2f27114918",
 "ts": "2026-12-03T18:24:29-0500",
 "a": null,
@@ -20272,6 +20261,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "j6"
+},
+{
+"id": "wf_cca2923dc1",
+"ts": "2026-12-04T23:10:15-0500",
+"a": "cooler",
+"b": "namco",
+"code": "cooler.interactwith(namco){ namco.receives(cooler.something); }",
+"text": "The namco now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-5a58c4",
+"card": "j1"
 }
 ],
 "memories": [
@@ -20375,5 +20375,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T21:24:30-0500"
+"updated": "2026-12-04T23:10:15-0500"
 }
