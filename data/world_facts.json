@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_3bbf919352",
-"kind": "consequence",
-"text": "The dapo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"code": "sheep.interactwith(dapo){ dapo.receives(sheep.number); dapo.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_fe89fb7c7b",
 "kind": "consequence",
 "text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "j6",
 "other": "bicycle"
+},
+{
+"id": "wf_d3c947637d",
+"kind": "consequence",
+"text": "The dapo now remembers the bed: Someone at the projector saw the bed meets the bicycle scene figure.",
+"code": "bed.interactwith(dapo){ dapo.receives(bed.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w38",
+"other": "bed"
 }
 ],
 "might_rich_but": [
@@ -19834,17 +19834,6 @@
 },
 "consequences": [
 {
-"id": "wt_03ed2cd21e",
-"ts": "2026-12-03T18:24:29-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(thryd.lttb); freak.set('blue', 'i see this line eez, make sure you draw your lines');",
-"text": "ripple: freak.receives(thryd.lttb); freak.set('blue', 'i see this line eez, make sure you draw your lines');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j40"
-},
-{
 "id": "wt_808d113175",
 "ts": "2026-12-03T18:24:29-0500",
 "a": null,
@@ -20272,6 +20261,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "j6"
+},
+{
+"id": "wf_d3c947637d",
+"ts": "2026-12-04T23:22:34-0500",
+"a": "bed",
+"b": "dapo",
+"code": "bed.interactwith(dapo){ dapo.receives(bed.something); }",
+"text": "The dapo now remembers the bed: Someone at the projector saw the bed meets the bicycle scene figure.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w38"
 }
 ],
 "memories": [
@@ -20375,5 +20375,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-04T23:19:01-0500"
+"updated": "2026-12-04T23:22:34-0500"
 }
