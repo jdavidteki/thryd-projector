@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_fe89fb7c7b",
-"kind": "consequence",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(dapo){ dapo.receives(sports_ball.envelope); dapo.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wf_cf9838f1b3",
 "kind": "consequence",
 "text": "The dapo now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "w38",
 "other": "bed"
+},
+{
+"id": "wf_9ed9c920dc",
+"kind": "consequence",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bus.interactwith(dapo){ dapo.receives(bus.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j6",
+"other": "bus"
 }
 ],
 "might_rich_but": [
@@ -19936,17 +19936,6 @@
 },
 "consequences": [
 {
-"id": "wt_a3a08e464f",
-"ts": "2026-12-04T02:18:38-0500",
-"a": null,
-"b": "nigeria",
-"code": "nigeria.receives(seniorboys.last); nigeria.set('broken', 'exist in nigeria - only devil, can help now');",
-"text": "ripple: nigeria.receives(seniorboys.last); nigeria.set('broken', 'exist in nigeria - only devil, can help now');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j41"
-},
-{
 "id": "wt_e0fb503256",
 "ts": "2026-12-04T02:18:38-0500",
 "a": null,
@@ -20374,6 +20363,17 @@
 "author": "cos",
 "run": "run-5a58c4",
 "card": "w12"
+},
+{
+"id": "wf_9ed9c920dc",
+"ts": "2026-12-05T01:03:41-0500",
+"a": "bus",
+"b": "dapo",
+"code": "bus.interactwith(dapo){ dapo.receives(bus.envelope); dapo.remembers(bisola, 'brown envelope'); }",
+"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "j6"
 }
 ],
 "memories": [
@@ -20477,5 +20477,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T01:01:01-0500"
+"updated": "2026-12-05T01:03:41-0500"
 }
