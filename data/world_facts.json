@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_9ed9c920dc",
-"kind": "consequence",
-"text": "The dapo leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bus.interactwith(dapo){ dapo.receives(bus.envelope); dapo.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j6",
-"other": "bus"
-},
-{
 "id": "wf_422d3b78b8",
 "kind": "consequence",
 "text": "The dapo now remembers the cell phone: Someone at the projector saw the cell phone gets tangled up with the always take forever.",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "w15",
 "other": null
+},
+{
+"id": "wf_26a9b59cf6",
+"kind": "consequence",
+"text": "The dapo now remembers the cup: Someone at the projector saw the cup arrives at the cooler.",
+"code": "cup.interactwith(dapo){ dapo.receives(cup.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w20",
+"other": "cup"
 }
 ],
 "might_rich_but": [
@@ -20080,17 +20080,6 @@
 },
 "consequences": [
 {
-"id": "wt_6c5400a8d3",
-"ts": "2026-12-04T03:18:07-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(ashc.peace); freak.set('blue', 'more, anada strategy! sessy - bad guy');",
-"text": "ripple: freak.receives(ashc.peace); freak.set('blue', 'more, anada strategy! sessy - bad guy');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j42"
-},
-{
 "id": "wt_854d957804",
 "ts": "2026-12-04T03:18:07-0500",
 "a": null,
@@ -20518,6 +20507,17 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "w29"
+},
+{
+"id": "wf_26a9b59cf6",
+"ts": "2026-12-05T01:42:10-0500",
+"a": "cup",
+"b": "dapo",
+"code": "cup.interactwith(dapo){ dapo.receives(cup.something); }",
+"text": "The dapo now remembers the cup: Someone at the projector saw the cup arrives at the cooler.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w20"
 }
 ],
 "memories": [
@@ -20621,5 +20621,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T01:41:17-0500"
+"updated": "2026-12-05T01:42:10-0500"
 }
