@@ -3769,16 +3769,6 @@
 ],
 "dapo": [
 {
-"id": "wf_cf9838f1b3",
-"kind": "consequence",
-"text": "The dapo now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
-"code": "laptop.interactwith(dapo){ dapo.receives(laptop.something); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w6",
-"other": "laptop"
-},
-{
 "id": "wf_4194ffbfc1",
 "kind": "consequence",
 "text": "The dapo now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
@@ -3817,6 +3807,16 @@
 "run": "run-3a15d2",
 "card": "j6",
 "other": "bus"
+},
+{
+"id": "wf_422d3b78b8",
+"kind": "consequence",
+"text": "The dapo now remembers the cell phone: Someone at the projector saw the cell phone gets tangled up with the always take forever.",
+"code": "cell_phone.interactwith(dapo){ dapo.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w29",
+"other": "cell_phone"
 }
 ],
 "might_rich_but": [
@@ -19936,17 +19936,6 @@
 },
 "consequences": [
 {
-"id": "wt_e0fb503256",
-"ts": "2026-12-04T02:18:38-0500",
-"a": null,
-"b": "freak",
-"code": "freak.receives(nigeria.hook); freak.set('blue', 'first out');",
-"text": "ripple: freak.receives(nigeria.hook); freak.set('blue', 'first out');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j41"
-},
-{
 "id": "wt_e645172222",
 "ts": "2026-12-04T02:18:38-0500",
 "a": null,
@@ -20374,6 +20363,17 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "j6"
+},
+{
+"id": "wf_422d3b78b8",
+"ts": "2026-12-05T01:05:29-0500",
+"a": "cell_phone",
+"b": "dapo",
+"code": "cell_phone.interactwith(dapo){ dapo.receives(cell_phone.something); }",
+"text": "The dapo now remembers the cell phone: Someone at the projector saw the cell phone gets tangled up with the always take forever.",
+"author": "cos",
+"run": "run-3a15d2",
+"card": "w29"
 }
 ],
 "memories": [
@@ -20477,5 +20477,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T01:03:41-0500"
+"updated": "2026-12-05T01:05:29-0500"
 }
