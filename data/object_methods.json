@@ -40869,10 +40869,12 @@
    "object": "wife",
    "method": "receives",
    "args": [
-    "match.care"
+    "match.care",
+    "bed.content"
    ],
    "runs": [
-    "run-606ed7"
+    "run-606ed7",
+    "run-ff3591"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -40882,8 +40884,35 @@
     "emoji": "🦂",
     "at": "2026-11-30T01:27:04-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "wife.receives(bed.content)",
+     "emoji": "🎳",
+     "arg": "bed.content",
+     "run": "run-ff3591",
+     "job": "j21",
+     "tweets": [
+      {
+       "text": "-- [[when]] dey killed his wife",
+       "year": "2026",
+       "id": "2023713928849559577"
+      }
+     ],
+     "consequence": "What just happened: You are the neighbour across the road, sweeping your step, when the two of them come out of the new house carrying the last of the paint tins.",
+     "consequence_job": "j22",
+     "resolved": "wife.receives(what=bedcontent:Thing) from j21",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bedcontent",
+       "from_run": "run-ff3591",
+       "from_job": "j21",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "wife.receives(match.care)",
      "emoji": "🦂",
@@ -40929,35 +40958,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "baba.receives",
-     "title": "baba.receives(match.care)",
-     "run": "run-606ed7",
-     "job": "j15",
-     "at": "2026-11-30T01:27:03-05:00",
+     "id": "oiatotm.receives",
+     "title": "oiatotm.receives(bed.hard)",
+     "run": "run-ff3591",
+     "job": "j19",
+     "at": "2026-12-05T21:13:59-05:00",
      "why": "same method"
     },
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(football.first)",
-     "run": "run-606ed7",
-     "job": "j14",
-     "at": "2026-11-29T19:00:32-05:00",
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(bed.life)",
+     "run": "run-ff3591",
+     "job": "j18",
+     "at": "2026-12-05T21:00:36-05:00",
      "why": "same method"
     },
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(match.first)",
-     "run": "run-606ed7",
-     "job": "j13",
-     "at": "2026-11-29T18:16:48-05:00",
+     "id": "ijbui.receives",
+     "title": "ijbui.receives(bed.jbd)",
+     "run": "run-ff3591",
+     "job": "j17",
+     "at": "2026-12-05T20:41:37-05:00",
      "why": "same method"
     },
     {
-     "id": "social.receives",
-     "title": "social.receives(care.first)",
-     "run": "run-606ed7",
-     "job": "j12",
-     "at": "2026-11-29T17:44:38-05:00",
+     "id": "bed.receives",
+     "title": "bed.receives(egbe.notyn)",
+     "run": "run-ff3591",
+     "job": "j16",
+     "at": "2026-12-05T20:16:31-05:00",
      "why": "same method"
     }
    ],
@@ -56633,7 +56662,8 @@
    "object": "bed",
    "method": "interactwith",
    "args": [
-    "taiwo"
+    "taiwo",
+    "king"
    ],
    "runs": [
     "run-ff3591"
@@ -56646,8 +56676,29 @@
     "emoji": "🪞",
     "at": "2026-12-05T02:54:02-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "bed.interactwith(king)",
+     "emoji": "🚲",
+     "arg": "king",
+     "run": "run-ff3591",
+     "job": "j21",
+     "tweets": [],
+     "consequence": "What just happened: You are the neighbour across the road, sweeping your step, when the two of them come out of the new house carrying the last of the paint tins.",
+     "consequence_job": "j22",
+     "resolved": "bed.interactwith(who=seniorboys:Person) from j20",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorboys",
+       "from_run": "run-ff3591",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "bed.interactwith(taiwo)",
      "emoji": "🪙",
@@ -56719,35 +56770,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "red_white_cap.interactwith",
-     "title": "red_white_cap.interactwith(titi)",
+     "id": "cell_phone.interactwith",
+     "title": "cell_phone.interactwith(thryd)",
      "run": "run-ff3591",
-     "job": "j11",
-     "at": "2026-12-05T03:36:15-05:00",
+     "job": "j20",
+     "at": "2026-12-05T21:21:03-05:00",
      "why": "same method"
     },
     {
-     "id": "taiwo.interactwith",
-     "title": "taiwo.interactwith(bed)",
+     "id": "god.interactwith",
+     "title": "god.interactwith(bed)",
      "run": "run-ff3591",
-     "job": "j10",
-     "at": "2026-12-05T03:20:54-05:00",
+     "job": "j19",
+     "at": "2026-12-05T21:13:59-05:00",
      "why": "same method"
     },
     {
-     "id": "nigeria.interactwith",
-     "title": "nigeria.interactwith(freak)",
-     "run": "run-10dc",
-     "job": "j44",
-     "at": "2026-12-04T19:03:52-05:00",
+     "id": "cell_phone.interactwith",
+     "title": "cell_phone.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j18",
+     "at": "2026-12-05T21:00:36-05:00",
      "why": "same method"
     },
     {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(nigeria)",
-     "run": "run-10dc",
-     "job": "j42",
-     "at": "2026-12-04T03:18:05-05:00",
+     "id": "hard.interactwith",
+     "title": "hard.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j17",
+     "at": "2026-12-05T20:41:37-05:00",
      "why": "same method"
     }
    ],
@@ -59172,6 +59223,203 @@
    ],
    "faded": false,
    "last_run": "run-ff3591"
+  },
+  "cell_phone.set": {
+   "object": "cell_phone",
+   "method": "set",
+   "args": [
+    "technical"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j21",
+    "card": "w21",
+    "title": "cell_phone.set(technical)",
+    "emoji": "♟️",
+    "at": "2026-12-05T21:29:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cell_phone.set(technical)",
+     "emoji": "♟️",
+     "arg": "technical",
+     "run": "run-ff3591",
+     "job": "j21",
+     "tweets": [
+      {
+       "text": "where technical lines from the safe wove into a tapestry of tomorrow",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are the neighbour across the road, sweeping your step, when the two of them come out of the new house carrying the last of the paint tins.",
+     "consequence_job": "j22",
+     "resolved": "cell_phone.set(what=technical:Thing) from j21",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "technical",
+       "from_run": "run-ff3591",
+       "from_job": "j21",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "technical",
+      "first_run": "run-ff3591",
+      "first_job": "j21"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "bed.set",
+     "title": "bed.set(vision)",
+     "run": "run-ff3591",
+     "job": "j20",
+     "at": "2026-12-05T21:21:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(date)",
+     "run": "run-ff3591",
+     "job": "j19",
+     "at": "2026-12-05T21:13:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(code)",
+     "run": "run-ff3591",
+     "job": "j18",
+     "at": "2026-12-05T21:00:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "fstt.set",
+     "title": "fstt.set(insight)",
+     "run": "run-ff3591",
+     "job": "j17",
+     "at": "2026-12-05T20:41:37-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "king.love": {
+   "object": "king",
+   "method": "love",
+   "args": [
+    "love"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j21",
+    "card": "w21",
+    "title": "king.love(love)",
+    "emoji": "🛶",
+    "at": "2026-12-05T21:29:36-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "king.love(love)",
+     "emoji": "🛶",
+     "arg": "love",
+     "run": "run-ff3591",
+     "job": "j21",
+     "tweets": [
+      {
+       "text": "We love to see it",
+       "year": "2020",
+       "id": "1323586103803338752"
+      }
+     ],
+     "consequence": "You go back to your sweeping, smiling, because love that stopped hiding is good news for the whole road.",
+     "consequence_job": "j22",
+     "resolved": "king.love(feeling=love:Feeling) from j21",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "love",
+       "from_run": "run-ff3591",
+       "from_job": "j21",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "feeling",
+      "class": "Feeling",
+      "default": "love",
+      "first_run": "run-5a58c4",
+      "first_job": "j58"
+     }
+    ],
+    "text": "love(feeling: Feeling)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "wynwood.love",
+     "title": "wynwood.love(love)",
+     "run": "run-10dc",
+     "job": "j25",
+     "at": "2026-12-02T01:56:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "football.love",
+     "title": "football.love(first)",
+     "run": "run-606ed7",
+     "job": "j21",
+     "at": "2026-11-30T02:28:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "textyng.love",
+     "title": "textyng.love(seniorgehs)",
+     "run": "run-606ed7",
+     "job": "j11",
+     "at": "2026-11-29T17:37:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.love",
+     "title": "match.love(love)",
+     "run": "run-606ed7",
+     "job": "j10",
+     "at": "2026-11-29T14:36:36-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -63726,7 +63974,8 @@
    "person.rest"
   ],
   "cell_phone": [
-   "cell_phone.interactwith"
+   "cell_phone.interactwith",
+   "cell_phone.set"
   ],
   "certain_individuals_figure": [
    "person.rest"
@@ -63801,8 +64050,9 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cell_phone.interactwith"
+   "cell_phone.interactwith",
+   "cell_phone.set",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -64694,7 +64944,8 @@
    "person.rest"
   ],
   "king": [
-   "king.remembers"
+   "king.remembers",
+   "king.love"
   ],
   "know": [
    "know.african",
@@ -89410,6 +89661,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -89439,6 +89692,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -89449,6 +89703,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -89478,6 +89734,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -89488,6 +89745,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -89517,6 +89776,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -89527,6 +89787,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -89556,6 +89818,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -89566,6 +89829,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -89595,6 +89860,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -89605,6 +89871,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -89634,6 +89902,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -90907,6 +91176,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -90936,6 +91207,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -90946,6 +91218,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -90975,6 +91249,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -90985,6 +91260,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -91014,6 +91291,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -91024,6 +91302,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -91053,6 +91333,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -91063,6 +91344,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -91092,6 +91375,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -91102,6 +91386,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -91131,6 +91417,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -91141,6 +91428,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "king.love",
+     "cell_phone.set",
      "life.feel",
      "oiatotm.receives",
      "god.hears",
@@ -91170,6 +91459,7 @@
      "life.set",
      "god.interactwith",
      "seniorboys.receives",
+     "wife.receives",
      "thryd.receives",
      "thryd.set"
     ]
@@ -95948,6 +96238,7 @@
    "funcs": [
     "thryd.set",
     "thryd.receives",
+    "wife.receives",
     "seniorboys.receives",
     "god.interactwith",
     "life.set",
@@ -95976,7 +96267,9 @@
     "ijbui.receives",
     "god.hears",
     "oiatotm.receives",
-    "life.feel"
+    "life.feel",
+    "cell_phone.set",
+    "king.love"
    ]
   },
   "run-g1-A": {
@@ -98292,6 +98585,13 @@
    ],
    "runs": []
   },
+  "9a25ffe8c90a": {
+   "title": "729. welcome",
+   "funcs": [
+    "cell_phone.set"
+   ],
+   "runs": []
+  },
   "9a3a7cd2c055": {
    "title": "1211. the new wave",
    "funcs": [
@@ -99354,6 +99654,7 @@
    "funcs": [
     "thryd.set",
     "thryd.receives",
+    "wife.receives",
     "seniorboys.receives",
     "god.interactwith",
     "life.set",
@@ -99382,7 +99683,9 @@
     "ijbui.receives",
     "god.hears",
     "oiatotm.receives",
-    "life.feel"
+    "life.feel",
+    "cell_phone.set",
+    "king.love"
    ],
    "runs": [
     "run-ff3591"
@@ -100618,7 +100921,8 @@
    "b2968502999e"
   ],
   "1*Pk8Lr8EFN6Audtb8lRp_pA.gif": [
-   "b02906d784b9"
+   "b02906d784b9",
+   "9a25ffe8c90a"
   ],
   "1*oQ4TekiFK5_Po9GKLDmDKw.gif": [
    "9f3dc89806c5",
@@ -102780,7 +103084,8 @@
    "care.receives"
   ],
   "cell_phone": [
-   "cell_phone.interactwith"
+   "cell_phone.interactwith",
+   "cell_phone.set"
   ],
   "chairman": [
    "chairman.check",
@@ -103319,7 +103624,8 @@
    "key.receives"
   ],
   "king": [
-   "king.remembers"
+   "king.remembers",
+   "king.love"
   ],
   "know": [
    "know.african",
@@ -105303,7 +105609,8 @@
    "seniorboys",
    "seniorgehs",
    "taiwo",
-   "thryd"
+   "thryd",
+   "wife"
   ]
  },
  "gc": {
@@ -105326,5 +105633,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T21:27:25-05:00"
+ "updated": "2026-12-05T21:30:02-05:00"
 }
