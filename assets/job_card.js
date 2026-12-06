@@ -30,7 +30,7 @@
     '#aicard .aicbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-bottom:8px}',
     '#aicard .aicbody::-webkit-scrollbar{width:6px}#aicard .aicbody::-webkit-scrollbar-thumb{background:rgba(255,215,106,.45);border-radius:3px}',
     '#aicard .aicdock{flex:0 0 auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:4px 0 0;background:rgba(16,15,13,.97);border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:2}',
-    '#aicard .aicangle{display:inline-flex;align-items:center;gap:6px;margin:5px 0 1px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,215,106,.32);background:rgba(255,215,106,.09);color:#ffe9b0;font:600 12px/1.25 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}',
+    '#aicard .aicangle{display:inline-flex;align-items:center;gap:6px;margin:5px 0 1px;padding:8px 12px;min-height:36px;border-radius:999px;border:1px solid rgba(255,215,106,.32);background:rgba(255,215,106,.09);color:#ffe9b0;font:600 12px/1.25 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:left}',
     '#aicard .aicangle .dots{display:inline-flex;gap:3px}',
     '#aicard .aicangle .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,215,106,.28)}',
     '#aicard .aicangle .dots i.on{background:#ffd76a}',
@@ -712,8 +712,18 @@
     for(let k = 0; k < total; k++){ const i = document.createElement('i'); const idx = k - 1; if(idx === v.A.i) i.className = 'on'; d.appendChild(i); }
     b.appendChild(d);
     b.title = 'Turn around: the same moment from another person in it';
-    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if(root.__thrydTurnTap) root.__thrydTurnTap(); });
-    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), ev === 'touchstart' ? {passive: true} : false));
+    let last = 0, sx = 0, sy = 0;
+    const fire = e => {
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      const n = Date.now();
+      if(n - last < 400) return;
+      last = n;
+      if(root.__thrydTurnTap) root.__thrydTurnTap();
+    };
+    b.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; e.stopPropagation(); });
+    b.addEventListener('pointerup', e => { if(Math.hypot((e.clientX||0)-sx,(e.clientY||0)-sy) > 12) return; fire(e); });
+    b.addEventListener('click', fire);
+    ['touchstart', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), ev === 'touchstart' ? {passive: true} : false));
     return b;
   }
   function promptEl(text, hold, fade, c){

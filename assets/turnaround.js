@@ -1,4 +1,5 @@
-/* v696 — 🔄 turn around (Jesuye 5 Dec 2026 staffroom): replay a seated moment from another
+/* v705 — 🔄 tap works on a phone: the [[god]] header is a drag handle (touch-action:none), so a finger
+   tap on 🔄 must use pointerup, not only click. v696 — 🔄 turn around (Jesuye 5 Dec 2026 staffroom): replay a seated moment from another
    character's seat. Small 🔄 button in the panel header beside Share / Prev. First tap opens the
    latest seated moment that has other seats, from the first seat after yours; each tap on 🔄
    moves to the next seat (you → his wife → a neighbour → ... → back to you). ‹ › step between
@@ -10,8 +11,8 @@
   root.__thrydTurn = 1;
 
   const css = [
-    '#aibox.cards-on #thryd-billion-btns #thryd-turn-btn{min-width:26px;padding:2px 6px;font-size:12px;line-height:1.1}',
-    '#aibox.cards-on #thryd-turn-btn.solo{order:4;flex:0 0 auto;margin:0 0 0 4px;padding:2px 6px;min-height:24px;min-width:26px;border-radius:999px;border:1px solid rgba(255,215,106,.28);background:rgba(255,215,106,.08);color:#ffe9b0;font:600 12px/1.1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '#aibox.cards-on #thryd-billion-btns #thryd-turn-btn{min-width:44px;min-height:44px;padding:8px 10px;font-size:16px;line-height:1;touch-action:manipulation;-webkit-user-select:none}',
+    '#aibox.cards-on #thryd-turn-btn.solo{order:4;flex:0 0 auto;margin:0 0 0 4px;padding:8px 10px;min-height:44px;min-width:44px;border-radius:999px;border:1px solid rgba(255,215,106,.28);background:rgba(255,215,106,.08);color:#ffe9b0;font:600 16px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
     '#aibox.cards-on #thryd-turn-btn:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}',
     '#thryd-turn{position:fixed;inset:0;z-index:10085;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}',
     '#thryd-turn .sheet{width:min(94vw,560px);max-height:min(72vh,640px);max-height:min(72dvh,640px);display:flex;flex-direction:column;border-radius:14px;background:rgba(16,15,13,.95);border:1px solid rgba(255,215,106,.22);box-shadow:0 10px 34px rgba(0,0,0,.55);color:#ece6d8;font:400 14px/1.5 ui-sans-serif,system-ui,sans-serif;overflow:hidden}',
@@ -220,8 +221,28 @@
     b.textContent = '🔄';
     b.title = 'Turn around: this moment from another person in it';
     b.setAttribute('aria-label', 'Turn around: this moment from another person in it');
-    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); tap(); });
-    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), ev === 'touchstart' ? {passive: true} : false));
+    // v705: #aihead is a drag handle (touch-action:none). On Android Chrome a finger tap on a header
+    // button often never fires click, so we treat a short pointerup as the tap. Debounced so click+pointerup
+    // does not advance two angles.
+    let last = 0, sx = 0, sy = 0;
+    const fire = e => {
+      if(e){ e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+      const n = Date.now();
+      if(n - last < 400) return;
+      last = n;
+      tap();
+    };
+    b.addEventListener('pointerdown', e => {
+      sx = e.clientX; sy = e.clientY;
+      e.stopPropagation();
+    });
+    b.addEventListener('pointerup', e => {
+      const moved = Math.hypot((e.clientX || 0) - sx, (e.clientY || 0) - sy) > 12;
+      if(moved) return;
+      fire(e);
+    });
+    b.addEventListener('click', fire);
+    ['touchstart', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), ev === 'touchstart' ? {passive: true} : false));
     return b;
   }
   let t0 = Date.now();

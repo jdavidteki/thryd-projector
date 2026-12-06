@@ -17,10 +17,10 @@ const card = {job: 'j19', run: 'run-x', prompt: 'j19: pick\nWhat just happened: 
   angles: {you: 'the older sibling', list: [{id: 'mother', label: 'your mother', text: 'Mother story.', now: 'Mother now.'}, {id: 'uncle', label: 'your uncle', text: 'Uncle story.', now: ''}]}};
 
 test('versions are bumped together', () => {
-  assert.match(html, /var VER=704,/);
-  assert.match(html, /job_card\.js\?v=40/);
-  assert.match(html, /turnaround\.js\?v=2/);
-  assert.equal(ver.v, 704);
+  assert.match(html, /var VER=705,/);
+  assert.match(html, /job_card\.js\?v=41/);
+  assert.match(html, /turnaround\.js\?v=3/);
+  assert.equal(ver.v, 705);
 });
 
 test('angleText leaves the card alone until an angle is chosen for this very card', () => {
@@ -65,4 +65,16 @@ test('turnaround cycles angles first, old seats last, and never says no seats wh
   assert.match(ta, /if\(next >= n\) next = -1/);
   assert.match(ta, /hasAngles\(cc\)\)\{ angleTap\(cc\)/);
   assert.match(ta, /No other seats for this moment yet\./);
+});
+
+const ai = rd('assets/intent_ai.js');
+
+test('v705: header controls are not treated as the panel drag, and 🔄 listens for pointerup', () => {
+  assert.match(ai, /#thryd-billion-btns/);
+  assert.match(ai, /fromControl/);
+  assert.match(ai, /touch-action:manipulation/);
+  assert.match(ta, /pointerup/);
+  assert.match(ta, /n - last < 400/);
+  assert.match(js, /pointerup/);
+  assert.match(html, /intent_ai\.js\?v=617/);
 });

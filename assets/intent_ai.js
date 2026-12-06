@@ -122,6 +122,7 @@
     '#aibox .aic button{font:inherit;color:#fff;background:#2a2a2a;border:1px solid #8a6d2b;border-radius:.8vh;padding:.6vh .9vh;cursor:pointer;min-height:34px}',
     '#aibox .aic button.ch{border-color:#9f7aea}', '#aibox .aic button.off{opacity:.6}', '#aibox .aiu{color:#9fd3ff;cursor:pointer;text-decoration:underline;margin-left:.6em}',
     '#aibox #aihead{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;padding:.15vh .35vh .35vh;color:#fff;font:inherit;line-height:1.2}',
+    '#aibox #aihead button,#aibox #aihead #thryd-billion-btns,#aibox #aihead #thryd-mode,#aibox #aihead #thryd-streak{touch-action:manipulation;-webkit-user-select:none;user-select:none}',
     '#aibox #aihead:active{cursor:grabbing}',
     '#aicmd{min-width:auto;white-space:nowrap}'].join('\n'); document.head.appendChild(css);
   let box = null, inp = null, msg = null, chips = null, sendBtn = null, lastSub = 0;
@@ -143,7 +144,7 @@
   function resetPos(){ clearPos(); if(!box) return; box.style.left = ''; box.style.top = ''; box.style.bottom = ''; box.style.transform = ''; }
   function applyPos(){ if(!box || !box.classList.contains('on')) return; const p = readPos(); if(!p){ resetPos(); return; } const c = onscreen(p.left, p.top) ? p : clampPos(p.left, p.top); box.style.left = c.left + 'px'; box.style.top = c.top + 'px'; box.style.bottom = 'auto'; box.style.transform = 'none'; if(c !== p) writePos(c.left, c.top); }
   AI.clampBox = function(){ if(!box || !box.classList.contains('on') || !box.style.top || box.style.top === 'auto') return; const r = box.getBoundingClientRect(); if(onscreen(r.left, r.top)) return; const c = clampPos(r.left, r.top); box.style.left = c.left + 'px'; box.style.top = c.top + 'px'; writePos(c.left, c.top); };
-  function fromControl(t){ return !!(t && t.closest && t.closest('input,textarea,button,select,option,[role="option"],a,label,[contenteditable="true"]')); }
+  function fromControl(t){ return !!(t && t.closest && t.closest('input,textarea,button,select,option,[role="option"],a,label,[contenteditable="true"],#thryd-billion-btns,#thryd-mode,#thryd-streak,#thryd-turn-btn,#aicangle')); }
   function bindDrag(head){
     head.addEventListener('pointerdown', ev => {
       if(ev.button != null && ev.button !== 0) return;
