@@ -2741,16 +2741,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_0168edc86b",
-"kind": "consequence",
-"text": "ripple: cell_phone.receives(bed.hugo); cell_phone.set('dye', 'hurt someone else');",
-"code": "cell_phone.receives(bed.hugo); cell_phone.set('dye', 'hurt someone else');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_413d762782",
 "kind": "consequence",
 "text": "ripple: cell_phone.receives(ijbui.jbd); cell_phone.set('missed_calls', 'next 24 awas go mad gan, turn into massive success more quickly');",
@@ -2778,6 +2768,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j18",
+"other": null
+},
+{
+"id": "wt_6504cd4817",
+"kind": "state",
+"text": "Cell phone interacts with thryd.",
+"code": "cell_phone.interactwith(thryd);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20",
 "other": null
 },
 {
@@ -3015,36 +3015,6 @@
 ],
 "bed": [
 {
-"id": "wt_36d436f4ef",
-"kind": "state",
-"text": "Bed give hugo: hurt someone else",
-"code": "bed.give(hugo);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j17",
-"other": null
-},
-{
-"id": "wt_b6300165a7",
-"kind": "consequence",
-"text": "ripple: bed.receives(thryd.code); bed.set('awa', 'life is code, brother! lol transition');",
-"code": "bed.receives(thryd.code); bed.set('awa', 'life is code, brother! lol transition');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j18",
-"other": null
-},
-{
-"id": "wt_a246eb951b",
-"kind": "state",
-"text": "Bed give next: exactly like real life",
-"code": "bed.give(next);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_e52e4dd9a7",
 "kind": "consequence",
 "text": "ripple: bed.receives(thryd.date); bed.set('ami', 'na the exact time and date, e looks like');",
@@ -3052,6 +3022,36 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_c4888ac1e5",
+"kind": "state",
+"text": "Bed sets vision: like vision has happened here before",
+"code": "bed.set('vision', 'like vision has happened here before, e looks like');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_25fce29cda",
+"kind": "consequence",
+"text": "ripple: bed.receives(cell_phone.missed_calls); bed.set('ami', 'cleared of any silver of sleep, girl of my dreams 🎤🎤🎤');",
+"code": "bed.receives(cell_phone.missed_calls); bed.set('ami', 'cleared of any silver of sleep, girl of my dreams 🎤🎤🎤');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_95ff75ba9b",
+"kind": "consequence",
+"text": "ripple: bed.receives(life.hard); bed.set('awa', 'feels right, girl of my dreams 🎤🎤🎤');",
+"code": "bed.receives(life.hard); bed.set('awa', 'feels right, girl of my dreams 🎤🎤🎤');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20",
 "other": null
 },
 {
@@ -10687,16 +10687,6 @@
 ],
 "life": [
 {
-"id": "wt_3ac4ef82df",
-"kind": "state",
-"text": "Life dance save: can't dance to save her life",
-"code": "life.dance(save);",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_3a173bd29a",
 "kind": "state",
 "text": "Life run seniorboys: run and then life goes on",
@@ -10734,6 +10724,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_07519ab013",
+"kind": "state",
+"text": "Life feel seniorboys: feels right",
+"code": "life.feel(seniorboys);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20",
 "other": null
 }
 ],
@@ -11431,16 +11431,6 @@
 ],
 "wynwood": [
 {
-"id": "wt_accb8f42dc",
-"kind": "state",
-"text": "Wynwood passes calla.",
-"code": "wynwood.passes(calla);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_814701541c",
 "kind": "func_call",
 "text": "Someone at the projector saw the wynwood arrives at the cooler.",
@@ -11478,6 +11468,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w44",
+"other": null
+},
+{
+"id": "wt_00193b1503",
+"kind": "func_call",
+"text": "Someone at the projector saw the wynwood meets the cake by ocean.",
+"code": "wynwood.meets(cake_by_ocean);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w20",
 "other": null
 }
 ],
@@ -20641,43 +20641,20 @@
 "run": "run-ff3591",
 "card": "j19",
 "other": null
+},
+{
+"id": "wt_44e985c4e9",
+"kind": "consequence",
+"text": "ripple: against_all_odds_figure.receives(bed.vision); against_all_odds_figure.set('vision', 'like vision has happened here before');",
+"code": "against_all_odds_figure.receives(bed.vision); against_all_odds_figure.set('vision', 'like vision has happened here before');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20",
+"other": null
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_1ddb954586",
-"ts": "2026-12-05T17:48:43-0500",
-"a": null,
-"b": "cell_phone",
-"code": "cell_phone.receives(bed.nigeria); cell_phone.set('missed_calls', 'nigeria happened');",
-"text": "ripple: cell_phone.receives(bed.nigeria); cell_phone.set('missed_calls', 'nigeria happened');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j13"
-},
-{
-"id": "wt_d907ed527d",
-"ts": "2026-12-05T17:48:43-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(thryd.state); bed.set('state', 'i don’t know where i am, unanswered call mid-take');",
-"text": "ripple: bed.receives(thryd.state); bed.set('state', 'i don’t know where i am, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j13"
-},
-{
-"id": "wt_ad39304d16",
-"ts": "2026-12-05T17:48:43-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(life.girl); bed.set('girl', 'girl of my dreams 🎤🎤🎤, unanswered call mid-take');",
-"text": "ripple: bed.receives(life.girl); bed.set('girl', 'girl of my dreams 🎤🎤🎤, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j13"
-},
 {
 "id": "wt_17009d57d0",
 "ts": "2026-12-05T17:48:43-0500",
@@ -21084,6 +21061,39 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j19"
+},
+{
+"id": "wt_44e985c4e9",
+"ts": "2026-12-05T21:21:04-0500",
+"a": null,
+"b": "against_all_odds_figure",
+"code": "against_all_odds_figure.receives(bed.vision); against_all_odds_figure.set('vision', 'like vision has happened here before');",
+"text": "ripple: against_all_odds_figure.receives(bed.vision); against_all_odds_figure.set('vision', 'like vision has happened here before');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20"
+},
+{
+"id": "wt_25fce29cda",
+"ts": "2026-12-05T21:21:04-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(cell_phone.missed_calls); bed.set('ami', 'cleared of any silver of sleep, girl of my dreams 🎤🎤🎤');",
+"text": "ripple: bed.receives(cell_phone.missed_calls); bed.set('ami', 'cleared of any silver of sleep, girl of my dreams 🎤🎤🎤');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20"
+},
+{
+"id": "wt_95ff75ba9b",
+"ts": "2026-12-05T21:21:04-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(life.hard); bed.set('awa', 'feels right, girl of my dreams 🎤🎤🎤');",
+"text": "ripple: bed.receives(life.hard); bed.set('awa', 'feels right, girl of my dreams 🎤🎤🎤');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j20"
 }
 ],
 "memories": [
@@ -21187,5 +21197,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T21:14:06-0500"
+"updated": "2026-12-05T21:21:11-0500"
 }

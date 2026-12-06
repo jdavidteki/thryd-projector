@@ -56943,7 +56943,8 @@
    "method": "set",
    "args": [
     "dye",
-    "nigeria"
+    "nigeria",
+    "vision"
    ],
    "runs": [
     "run-ff3591"
@@ -56956,8 +56957,34 @@
     "emoji": "",
     "at": "2026-12-05T03:20:54-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "bed.set(vision)",
+     "emoji": "🪆",
+     "arg": "vision",
+     "run": "run-ff3591",
+     "job": "j20",
+     "tweets": [
+      {
+       "text": "— it looks like vision has happened here before",
+       "year": "2025"
+      }
+     ],
+     "consequence": "In the bedroom your brother stops by the bare bed frame and goes quiet, because he has stood in a room exactly like this before, in the years before the app, when he and his wife had nothing but a plan.",
+     "consequence_job": "j21",
+     "resolved": "bed.set(what=vision:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "vision",
+       "from_run": "run-ff3591",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "bed.set(nigeria)",
      "emoji": "🎲",
@@ -57030,35 +57057,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "life.set",
-     "title": "life.set(hard)",
+     "id": "thryd.set",
+     "title": "thryd.set(date)",
      "run": "run-ff3591",
-     "job": "j12",
-     "at": "2026-12-05T15:30:53-05:00",
+     "job": "j19",
+     "at": "2026-12-05T21:13:59-05:00",
      "why": "same method"
     },
     {
-     "id": "brother.set",
-     "title": "brother.set(life)",
+     "id": "thryd.set",
+     "title": "thryd.set(code)",
      "run": "run-ff3591",
-     "job": "j11",
-     "at": "2026-12-05T03:36:15-05:00",
+     "job": "j18",
+     "at": "2026-12-05T21:00:36-05:00",
      "why": "same method"
     },
     {
-     "id": "bed.set",
-     "title": "bed.set(dye)",
+     "id": "fstt.set",
+     "title": "fstt.set(insight)",
      "run": "run-ff3591",
-     "job": "j10",
-     "at": "2026-12-05T03:20:54-05:00",
+     "job": "j17",
+     "at": "2026-12-05T20:41:37-05:00",
      "why": "same method"
     },
     {
-     "id": "egbe.set",
-     "title": "egbe.set(notyn)",
+     "id": "thryd.set",
+     "title": "thryd.set(object)",
      "run": "run-ff3591",
-     "job": "j9",
-     "at": "2026-12-05T02:54:02-05:00",
+     "job": "j16",
+     "at": "2026-12-05T20:16:31-05:00",
      "why": "same method"
     }
    ],
@@ -58358,7 +58385,8 @@
    "object": "cell_phone",
    "method": "interactwith",
    "args": [
-    "bed"
+    "bed",
+    "thryd"
    ],
    "runs": [
     "run-ff3591"
@@ -58371,8 +58399,29 @@
     "emoji": "🐌",
     "at": "2026-12-05T20:16:31-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "cell_phone.interactwith(thryd)",
+     "emoji": "🧩",
+     "arg": "thryd",
+     "run": "run-ff3591",
+     "job": "j20",
+     "tweets": [],
+     "consequence": "What just happened: You walk with your sister-in-law behind them as they tour the empty house at the edge of her mother's town, the one they will move into on the date they just set.",
+     "consequence_job": "j21",
+     "resolved": "cell_phone.interactwith(what=vision:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "vision",
+       "from_run": "run-ff3591",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "cell_phone.interactwith(bed)",
      "emoji": "🪗",
@@ -58433,6 +58482,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "god.interactwith",
+     "title": "god.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j19",
+     "at": "2026-12-05T21:13:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cell_phone.interactwith",
+     "title": "cell_phone.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j18",
+     "at": "2026-12-05T21:00:36-05:00",
+     "why": "same method"
+    },
+    {
      "id": "hard.interactwith",
      "title": "hard.interactwith(bed)",
      "run": "run-ff3591",
@@ -58446,22 +58511,6 @@
      "run": "run-ff3591",
      "job": "j15",
      "at": "2026-12-05T18:35:16-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "taiwo.interactwith",
-     "title": "taiwo.interactwith(bed)",
-     "run": "run-ff3591",
-     "job": "j14",
-     "at": "2026-12-05T18:11:54-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.interactwith",
-     "title": "thryd.interactwith(taiwo)",
-     "run": "run-ff3591",
-     "job": "j13",
-     "at": "2026-12-05T17:48:42-05:00",
      "why": "same method"
     }
    ],
@@ -59046,6 +59095,83 @@
    ],
    "faded": false,
    "last_run": "run-ff3591"
+  },
+  "life.feel": {
+   "object": "life",
+   "method": "feel",
+   "args": [
+    "seniorboys"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j20",
+    "card": "w20",
+    "title": "life.feel(seniorboys)",
+    "emoji": "🧸",
+    "at": "2026-12-05T21:21:03-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "life.feel(seniorboys)",
+     "emoji": "🧸",
+     "arg": "seniorboys",
+     "run": "run-ff3591",
+     "job": "j20",
+     "tweets": [],
+     "consequence": "What just happened: You walk with your sister-in-law behind them as they tour the empty house at the edge of her mother's town, the one they will move into on the date they just set.",
+     "consequence_job": "j21",
+     "resolved": "life.feel(who=seniorboys:Person) from j20",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorboys",
+       "from_run": "run-ff3591",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "seniorboys",
+      "first_run": "run-788e05",
+      "first_job": "j17"
+     }
+    ],
+    "text": "feel(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "touch.feel",
+     "title": "touch.feel(butterflies)",
+     "run": "run-cf203b",
+     "job": "j33",
+     "at": "2026-11-26T11:20:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seller.feel",
+     "title": "seller.feel(wan)",
+     "run": "run-2eb42d",
+     "job": "j22",
+     "at": "2026-11-18T10:54:56-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -64675,7 +64801,8 @@
    "life.dance",
    "life.run",
    "life.remembers",
-   "life.receives"
+   "life.receives",
+   "life.feel"
   ],
   "life_works_heija_figure": [
    "person.rest"
@@ -74580,6 +74707,7 @@
     "from": "807051048c8e",
     "title": "1202. the nigerian dream",
     "funcs": [
+     "bed.set",
      "nigerian.nuclear"
     ]
    }
@@ -89282,6 +89410,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -89320,6 +89449,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -89358,6 +89488,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -89396,6 +89527,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -89434,6 +89566,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -89472,6 +89605,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -90773,6 +90907,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -90811,6 +90946,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -90849,6 +90985,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -90887,6 +91024,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -90925,6 +91063,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -90963,6 +91102,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -91001,6 +91141,7 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "life.feel",
      "oiatotm.receives",
      "god.hears",
      "ijbui.receives",
@@ -95834,7 +95975,8 @@
     "hard.interactwith",
     "ijbui.receives",
     "god.hears",
-    "oiatotm.receives"
+    "oiatotm.receives",
+    "life.feel"
    ]
   },
   "run-g1-A": {
@@ -97779,7 +97921,8 @@
   "807051048c8e": {
    "title": "1202. the nigerian dream",
    "funcs": [
-    "nigerian.nuclear"
+    "nigerian.nuclear",
+    "bed.set"
    ],
    "runs": []
   },
@@ -99238,7 +99381,8 @@
     "hard.interactwith",
     "ijbui.receives",
     "god.hears",
-    "oiatotm.receives"
+    "oiatotm.receives",
+    "life.feel"
    ],
    "runs": [
     "run-ff3591"
@@ -103248,7 +103392,8 @@
    "life.dance",
    "life.run",
    "life.remembers",
-   "life.receives"
+   "life.receives",
+   "life.feel"
   ],
   "like": [
    "like.about"
@@ -105181,5 +105326,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T21:20:19-05:00"
+ "updated": "2026-12-05T21:21:14-05:00"
 }
