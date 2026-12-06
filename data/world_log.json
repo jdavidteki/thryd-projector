@@ -6119,7 +6119,7 @@
   },
   "run-ff3591": {
    "forked_from": "safe:e5d714f5593c",
-   "head": "2e1b02b286",
+   "head": "d00aa44476",
    "commits": [
     {
      "id": "e9987b5862",
@@ -8246,8 +8246,126 @@
      }
     },
     {
-     "id": "2e1b02b286",
+     "id": "28a5871385",
      "parent": "c6867b8c61",
+     "branch": "run-ff3591",
+     "job": "j22",
+     "at": "2026-12-05T21:59:06-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_da0e03dfcd",
+        "object": "cell_phone",
+        "kind": "state",
+        "code": "cell_phone.receives(life.mid);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_18f13cf84c",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(cell_phone.mid); bed.set('ami', 'i want to hammer now, say something, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_48b13c8de7",
+        "object": "life",
+        "kind": "state",
+        "code": "life.interactwith(cell_phone);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_31dca62e70",
+        "object": "bed",
+        "kind": "consequence",
+        "code": "bed.receives(life.hard); bed.set('awa', 'let girls, say something, unanswered call mid-take');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d380af3a92",
+        "object": "uncle",
+        "kind": "state",
+        "code": "uncle.set('age', 'uncle. only blood');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bdb1254837",
+        "object": "actual_end_boredom",
+        "kind": "consequence",
+        "code": "actual_end_boredom.receives(uncle.age); actual_end_boredom.set('age', 'uncle. only blood');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_723e877a2d",
+        "object": "bed",
+        "kind": "state",
+        "code": "bed.give(seniorgehs);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9a8348b55e",
+        "object": "against_all_odds_figure",
+        "kind": "consequence",
+        "code": "against_all_odds_figure.receives(bed.straight); against_all_odds_figure.set('straight', 'should it go');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 8,
+      "functions": [
+       {
+        "func": "bed.give",
+        "title": "bed.give(seniorgehs)",
+        "op": "call"
+       },
+       {
+        "func": "cell_phone.receives",
+        "title": "cell_phone.receives(life.mid)",
+        "op": "define"
+       },
+       {
+        "func": "life.interactwith",
+        "title": "life.interactwith(cell_phone)",
+        "op": "define"
+       },
+       {
+        "func": "uncle.set",
+        "title": "uncle.set(age)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "seniorgehs",
+        "Person"
+       ],
+       [
+        "lifemid",
+        "Thing"
+       ],
+       [
+        "cellphone",
+        "Thing"
+       ],
+       [
+        "age",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d00aa44476",
+     "parent": "28a5871385",
      "branch": "run-ff3591",
      "job": "j25",
      "at": "2026-12-05T21:22:04-0500",
@@ -43600,7 +43718,7 @@
   "run-9780ba": "feaff82f5b",
   "run-b9b963": "32f016232b",
   "run-0bd7c0": "13d5d72036",
-  "run-ff3591": "2e1b02b286",
+  "run-ff3591": "d00aa44476",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
@@ -43628,6 +43746,6 @@
   "run-606ed7": "682ddc27b0",
   "run-10dc": "aa402341f0"
  },
- "commits": 387,
- "updated": "2026-12-05T21:30:54-05:00"
+ "commits": 388,
+ "updated": "2026-12-05T22:00:18-05:00"
 }
