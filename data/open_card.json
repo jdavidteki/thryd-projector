@@ -93,7 +93,7 @@
  "lines": 36,
  "next_lock_at_lines": 56,
  "lock_open": false,
- "at": "2026-12-06T00:32:55-05:00",
+ "at": "2026-12-06T00:33:08-05:00",
  "pinned": true,
  "last_seat": {
   "job": "j12",
@@ -107,13 +107,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "pick-2dd46127-88cc-4fa7-9362-4c21d9476890",
-   "type": "card_pick",
-   "status": "seated",
-   "job": "j10",
-   "action": null
-  },
   {
    "event_id": "menu-64ab72b3-1dec-4fc1-88c7-ca4262a74da9",
    "type": "menu_action",
@@ -196,6 +189,14 @@
    "status": "done",
    "job": "j13",
    "action": "prayer: run-2716 p11: maybe",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-835530bb-421e-4a02-8155-ca474f8ea6a5",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j13",
+   "action": "prayer: run-d6fc p1: yes",
    "note": "held, tap Send all"
   }
  ],
@@ -429,24 +430,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 7 answered · 9 listed · 29 sent",
+  "prompt": "🙏 Prayer jobs · 8 answered · 9 listed · 29 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (7)",
-    "value": "prayer: send all 7"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-d6fc p1: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-d6fc p1: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-d6fc p1: no"
+    "label": "📨 Send all answered prayers (8)",
+    "value": "prayer: send all 8"
    },
    {
     "label": "Yes 🙏",
@@ -543,46 +532,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-2716 p11: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-d6fc p1: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-d6fc p1: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-d6fc p1: no"
    }
   ],
   "allowCustom": false,
-  "at": "2026-12-06T00:32:53-05:00",
+  "at": "2026-12-06T00:33:06-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 7,
+   "answered": 8,
    "listed": 9,
    "sent": 29
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (7)",
-   "value": "prayer: send all 7",
-   "count": 7
+   "label": "📨 Send all answered prayers (8)",
+   "value": "prayer: send all 8",
+   "count": 8
   },
   "cards": [
-   {
-    "id": "p1",
-    "prompt": "🙏 p1: Folake asks the kite for one more shape that she can see before the agenda ends. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-d6fc p1: yes",
-      "safe": "The kite becomes a window she can step through, and the empty cinema hall fills with a quiet, hopeful light."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-d6fc p1: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-d6fc p1: no",
-      "safe": "The kite stays paper; the window closes and the hall stays empty a little longer."
-     }
-    ],
-    "from": "possibilities → future",
-    "run": "run-d6fc"
-   },
    {
     "id": "p2",
     "prompt": "🙏 p2: Ngozi asks God: if we have offended you, just say that. Yes, maybe or no?",
@@ -802,6 +779,34 @@
     "answer": "maybe",
     "answer_label": "Maybe 🤔",
     "answered_at": "2026-12-06T00:32:53.183-05:00"
+   },
+   {
+    "id": "p1",
+    "prompt": "🙏 p1: Folake asks the kite for one more shape that she can see before the agenda ends. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-d6fc p1: yes",
+      "safe": "The kite becomes a window she can step through, and the empty cinema hall fills with a quiet, hopeful light."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-d6fc p1: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-d6fc p1: no",
+      "safe": "The kite stays paper; the window closes and the hall stays empty a little longer."
+     }
+    ],
+    "from": "possibilities → future",
+    "run": "run-d6fc",
+    "held": true,
+    "answer": "yes",
+    "answer_label": "Yes 🙏",
+    "answered_at": "2026-12-06T00:33:06.518-05:00"
    }
   ],
   "page_size": 5
