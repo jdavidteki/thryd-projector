@@ -93,7 +93,7 @@
  "lines": 36,
  "next_lock_at_lines": 56,
  "lock_open": false,
- "at": "2026-12-06T02:34:49-05:00",
+ "at": "2026-12-06T02:35:01-05:00",
  "pinned": true,
  "last_seat": {
   "job": "j12",
@@ -107,14 +107,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "menu-130870c1-32ca-43af-8a5b-900c0ec187ed",
-   "type": "menu_action",
-   "status": "done",
-   "job": "j13",
-   "action": "prayer: run-17efb0 p116: yes",
-   "note": "held, tap Send all"
-  },
   {
    "event_id": "menu-6f2e5402-9cc8-4f14-8864-b274c17ce587",
    "type": "menu_action",
@@ -201,6 +193,14 @@
    "status": "done",
    "job": "j13",
    "action": "prayer: run-17efb0 p94: no",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-f6c45a3e-f5ae-4bb0-afeb-34a665683ac1",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j13",
+   "action": "prayer: run-17efb0 p93: yes",
    "note": "held, tap Send all"
   }
  ],
@@ -434,24 +434,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 12 answered · 52 listed · 47 sent",
+  "prompt": "🙏 Prayer jobs · 13 answered · 53 listed · 47 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (12)",
-    "value": "prayer: send all 12"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-17efb0 p93: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-17efb0 p93: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-17efb0 p93: no"
+    "label": "📨 Send all answered prayers (13)",
+    "value": "prayer: send all 13"
    },
    {
     "label": "Yes 🙏",
@@ -923,6 +911,18 @@
    },
    {
     "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p49: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p49: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p49: no"
+   },
+   {
+    "label": "Yes 🙏",
     "value": "prayer: run-17efb0 p116: yes"
    },
    {
@@ -1064,46 +1064,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-17efb0 p94: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p93: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p93: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p93: no"
    }
   ],
   "allowCustom": false,
-  "at": "2026-12-06T02:34:49-05:00",
+  "at": "2026-12-06T02:35:00-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 12,
-   "listed": 52,
+   "answered": 13,
+   "listed": 53,
    "sent": 47
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (12)",
-   "value": "prayer: send all 12",
-   "count": 12
+   "label": "📨 Send all answered prayers (13)",
+   "value": "prayer: send all 13",
+   "count": 13
   },
   "cards": [
-   {
-    "id": "p93",
-    "prompt": "🙏 p93: Tolu asks God for one more ordinary day, with nothing to explain. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-17efb0 p93: yes",
-      "safe": "The day is ordinary, and Tolu does not have to explain it. Close-up, shallow depth, a long held beat."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-17efb0 p93: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-17efb0 p93: no",
-      "safe": "Something happens that needs explaining, and Tolu has to start talking. Match cut to the object they were holding."
-     }
-    ],
-    "from": "submit → billionaires",
-    "run": "run-17efb0"
-   },
    {
     "id": "p92",
     "prompt": "🙏 p92: Bus stop crowd asks God to keep bad news from the door until tomorrow. Yes, maybe or no?",
@@ -2041,6 +2029,30 @@
     "run": "run-17efb0"
    },
    {
+    "id": "p49",
+    "prompt": "🙏 p49: Funmi asks the solar box to start on the first try tonight. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p49: yes",
+      "safe": "It lights at once, and she does not have to open the lid again. Match cut to the object they were holding."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p49: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p49: no",
+      "safe": "It coughs and dies, and she starts the sequence over. Cut to a slow push-in on the hands."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0"
+   },
+   {
     "id": "p116",
     "prompt": "🙏 p116: Annie asks God for a fare that is enough, with a little left over. Yes, maybe or no?",
     "helpText": "Prayer card. Not seated: it only changes the world.",
@@ -2375,6 +2387,34 @@
     "answer": "no",
     "answer_label": "No ✋",
     "answered_at": "2026-12-06T02:34:49.588-05:00"
+   },
+   {
+    "id": "p93",
+    "prompt": "🙏 p93: Tolu asks God for one more ordinary day, with nothing to explain. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p93: yes",
+      "safe": "The day is ordinary, and Tolu does not have to explain it. Close-up, shallow depth, a long held beat."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p93: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p93: no",
+      "safe": "Something happens that needs explaining, and Tolu has to start talking. Match cut to the object they were holding."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0",
+    "held": true,
+    "answer": "yes",
+    "answer_label": "Yes 🙏",
+    "answered_at": "2026-12-06T02:35:00.105-05:00"
    }
   ],
   "page_size": 5
