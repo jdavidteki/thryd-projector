@@ -29,8 +29,8 @@
     "hide",
     "give"
    ],
-   "instances": 65,
-   "arg_instances": 25,
+   "instances": 66,
+   "arg_instances": 26,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 742,
-   "arg_instances": 370,
+   "instances": 745,
+   "arg_instances": 372,
    "parent": null,
    "chain": [
     "Thing"
@@ -1299,6 +1299,22 @@
     }
    ]
   },
+  "bedhard": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-ff3591",
+   "first_job": "j19",
+   "source": "pick",
+   "runs": [
+    "run-ff3591"
+   ],
+   "tweets": [
+    {
+     "text": "[[oiatotm]] - i dont like how this line eez going",
+     "year": "2025"
+    }
+   ]
+  },
   "bedjbd": {
    "class": "Thing",
    "cue": "default",
@@ -1678,6 +1694,17 @@
    "source": "pick",
    "runs": [
     "run-10dc"
+   ],
+   "tweets": []
+  },
+  "brother": {
+   "class": "Person",
+   "cue": "word",
+   "first_run": "run-ff3591",
+   "first_job": "j19",
+   "source": "pick",
+   "runs": [
+    "run-ff3591"
    ],
    "tweets": []
   },
@@ -2670,6 +2697,22 @@
     {
      "text": "- i go dey look the data",
      "year": "2025"
+    }
+   ]
+  },
+  "date": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-ff3591",
+   "first_job": "j19",
+   "source": "pick",
+   "runs": [
+    "run-ff3591"
+   ],
+   "tweets": [
+    {
+     "text": "#thryd - na the exact #time and date [[when]]",
+     "year": "2024"
     }
    ]
   },
@@ -4355,6 +4398,17 @@
    "source": "stage",
    "runs": [
     "run-b9b963"
+   ],
+   "tweets": []
+  },
+  "gameofthrones": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-ff3591",
+   "first_job": "j19",
+   "source": "typed",
+   "runs": [
+    "run-ff3591"
    ],
    "tweets": []
   },
@@ -17270,15 +17324,33 @@
     "pick"
    ],
    [
-    "bed",
+    "next",
     "Thing",
     "j18",
     "pick"
    ],
    [
-    "next",
+    "date",
     "Thing",
-    "j18",
+    "j19",
+    "pick"
+   ],
+   [
+    "bed",
+    "Thing",
+    "j19",
+    "pick"
+   ],
+   [
+    "brother",
+    "Person",
+    "j19",
+    "pick"
+   ],
+   [
+    "bedhard",
+    "Thing",
+    "j19",
     "pick"
    ],
    [
@@ -17327,6 +17399,12 @@
     "catholicschool",
     "Thing",
     "j17",
+    "typed"
+   ],
+   [
+    "gameofthrones",
+    "Thing",
+    "j19",
     "typed"
    ],
    [
@@ -20323,6 +20401,8 @@
   "bed.give": "give(what: Thing)",
   "hard.interactwith": "interactwith(what: Thing)",
   "ijbui.receives": "receives(what: Thing)",
+  "god.hears": "hears(who: Person)",
+  "oiatotm.receives": "receives(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -21223,11 +21303,13 @@
    "egbe",
    "endbadgovernance",
    "fstt",
+   "god",
    "hard",
    "ijbui",
    "juniorgirls",
    "king",
    "life",
+   "oiatotm",
    "oyinboman",
    "red_white_cap",
    "seniorboys",
@@ -21308,5 +21390,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-05T21:03:41-05:00"
+ "updated": "2026-12-05T21:14:10-05:00"
 }
