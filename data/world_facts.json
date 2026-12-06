@@ -6613,16 +6613,6 @@
 ],
 "god": [
 {
-"id": "wt_3e3acd6f55",
-"kind": "state",
-"text": "God sets money: - i go still get money",
-"code": "god.set('money', '- i go still get money');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j44",
-"other": null
-},
-{
 "id": "wf_ae5bda2bb9",
 "kind": "consequence",
 "text": "The god leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -6660,6 +6650,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_53c9e4d6f7",
+"kind": "state",
+"text": "God hide uncle: sammy use depth first search o",
+"code": "god.hide(uncle);",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j18",
 "other": null
 }
 ],
@@ -12189,16 +12189,6 @@
 ],
 "ikorodu": [
 {
-"id": "wf_65418c74b8",
-"kind": "consequence",
-"text": "The ikorodu now remembers the mount mercy: Someone at the projector saw the mount mercy meets the bowl.",
-"code": "mount_mercy.interactwith(ikorodu){ ikorodu.receives(mount_mercy.something); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w13",
-"other": "mount_mercy"
-},
-{
 "id": "wt_981ab399fe",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu passes over the zebra.",
@@ -12237,6 +12227,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": "risk"
+},
+{
+"id": "wt_f07e890f79",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu passes over the wans.",
+"code": "ikorodu.passes(wans);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w19",
+"other": null
 }
 ],
 "ngozi": [
@@ -19673,16 +19673,6 @@
 ],
 "zebra": [
 {
-"id": "wt_825e4f90a3",
-"kind": "func_call",
-"text": "Someone at the projector saw the zebra meets the sports ball.",
-"code": "zebra.meets(sports_ball);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_2035f71f2d",
 "kind": "func_call",
 "text": "Someone at the projector saw the zebra meets the sports ball.",
@@ -19721,6 +19711,16 @@
 "run": "run-17efb0",
 "card": "w18",
 "other": null
+},
+{
+"id": "wf_9f72924c35",
+"kind": "consequence",
+"text": "The zebra now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(zebra){ zebra.receives(cooler.something); }",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j1",
+"other": "cooler"
 }
 ],
 "last": [
@@ -20881,26 +20881,6 @@
 ],
 "billionaires": [
 {
-"id": "wt_a8c2dcd9e6",
-"kind": "consequence",
-"text": "ripple: billionaires.receives(boy.camera); billionaires.set('camera', 'oyinboman turn left');",
-"code": "billionaires.receives(boy.camera); billionaires.set('camera', 'oyinboman turn left');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j16",
-"other": null
-},
-{
-"id": "wt_6948b62a82",
-"kind": "consequence",
-"text": "ripple: billionaires.receives(inside.safe); billionaires.set('safe', 'internet fun engine');",
-"code": "billionaires.receives(inside.safe); billionaires.set('safe', 'internet fun engine');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_672e75257f",
 "kind": "consequence",
 "text": "ripple: billionaires.receives(juniorboys.bada); billionaires.set('bada', 'juniorboys nobody bada');",
@@ -20928,6 +20908,26 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_87f883a0fd",
+"kind": "consequence",
+"text": "ripple: billionaires.receives(god.uncle); billionaires.set('uncle', 'sammy use depth first search o');",
+"code": "billionaires.receives(god.uncle); billionaires.set('uncle', 'sammy use depth first search o');",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_4dbee2ed69",
+"kind": "consequence",
+"text": "ripple: billionaires.receives(yoruba.men); billionaires.set('men', 'still');",
+"code": "billionaires.receives(yoruba.men); billionaires.set('men', 'still');",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j18",
 "other": null
 }
 ],
@@ -21074,42 +21074,33 @@
 "card": "w18",
 "other": "chair"
 }
+],
+"yoruba": [
+{
+"id": "wt_5ad1ae04e0",
+"kind": "state",
+"text": "Yoruba break men.",
+"code": "yoruba.break(men);",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j18",
+"other": null
+}
+],
+"sheep_scene_figure": [
+{
+"id": "wt_a5c09c4072",
+"kind": "func_call",
+"text": "Someone at the projector saw the sheep scene figure meets the chair.",
+"code": "sheep_scene_figure.meets(chair);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w18",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_52e086f288",
-"ts": "2026-12-05T20:16:31-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(egbe.wahala); bed.set('notyn', 'ideas control reality, we never see for this industry');",
-"text": "ripple: bed.receives(egbe.wahala); bed.set('notyn', 'ideas control reality, we never see for this industry');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j16"
-},
-{
-"id": "wt_00ce274348",
-"ts": "2026-12-05T20:16:31-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(thryd.object); bed.set('straight', 'object, that\\\\\\'s a tool! juniorboys');",
-"text": "ripple: bed.receives(thryd.object); bed.set('straight', 'object, that\\\\\\'s a tool! juniorboys');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j16"
-},
-{
-"id": "wt_997301f7bc",
-"ts": "2026-12-05T20:41:37-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(fstt.insight); bed.set('dye', 'signed right of insight and foresight, have to thryd this mad line');",
-"text": "ripple: bed.receives(fstt.insight); bed.set('dye', 'signed right of insight and foresight, have to thryd this mad line');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j17"
-},
 {
 "id": "wt_0168edc86b",
 "ts": "2026-12-05T20:41:37-0500",
@@ -21516,6 +21507,39 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "w18"
+},
+{
+"id": "wt_87f883a0fd",
+"ts": "2026-12-06T05:33:32-0500",
+"a": null,
+"b": "billionaires",
+"code": "billionaires.receives(god.uncle); billionaires.set('uncle', 'sammy use depth first search o');",
+"text": "ripple: billionaires.receives(god.uncle); billionaires.set('uncle', 'sammy use depth first search o');",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j18"
+},
+{
+"id": "wt_4dbee2ed69",
+"ts": "2026-12-06T05:33:32-0500",
+"a": null,
+"b": "billionaires",
+"code": "billionaires.receives(yoruba.men); billionaires.set('men', 'still');",
+"text": "ripple: billionaires.receives(yoruba.men); billionaires.set('men', 'still');",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j18"
+},
+{
+"id": "wf_9f72924c35",
+"ts": "2026-12-06T05:35:15-0500",
+"a": "cooler",
+"b": "zebra",
+"code": "cooler.interactwith(zebra){ zebra.receives(cooler.something); }",
+"text": "The zebra now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j1"
 }
 ],
 "memories": [
@@ -21619,5 +21643,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:32:35-0500"
+"updated": "2026-12-06T05:35:15-0500"
 }
