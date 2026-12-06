@@ -9639,16 +9639,6 @@
 ],
 "cooler": [
 {
-"id": "wt_1807beb6f9",
-"kind": "consequence",
-"text": "ripple: cooler.receives(wynwood.hugging); cooler.set('hugging', 'see him always hugging you…touching you');",
-"code": "cooler.receives(wynwood.hugging); cooler.set('hugging', 'see him always hugging you…touching you');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_f4441ea76a",
 "kind": "consequence",
 "text": "ripple: cooler.receives(wynwood.calla); cooler.set('calla', 'see bits and pieces of reality');",
@@ -9687,6 +9677,16 @@
 "run": "run-10dc",
 "card": "j1",
 "other": "notnotnotnotyn_oct"
+},
+{
+"id": "wf_36577de979",
+"kind": "consequence",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(cooler){ cooler.receives(people_scene.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "teach": [
@@ -21112,17 +21112,6 @@
 },
 "consequences": [
 {
-"id": "wt_413d762782",
-"ts": "2026-12-05T20:41:37-0500",
-"a": null,
-"b": "cell_phone",
-"code": "cell_phone.receives(ijbui.jbd); cell_phone.set('missed_calls', 'next 24 awas go mad gan, turn into massive success more quickly');",
-"text": "ripple: cell_phone.receives(ijbui.jbd); cell_phone.set('missed_calls', 'next 24 awas go mad gan, turn into massive success more quickly');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j17"
-},
-{
 "id": "wt_2b3bae4d6e",
 "ts": "2026-12-05T20:41:37-0500",
 "a": null,
@@ -21550,6 +21539,17 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "w18"
+},
+{
+"id": "wf_36577de979",
+"ts": "2026-12-06T05:38:08-0500",
+"a": "people_scene",
+"b": "cooler",
+"code": "people_scene.interactwith(cooler){ cooler.receives(people_scene.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21653,5 +21653,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:37:13-0500"
+"updated": "2026-12-06T05:38:08-0500"
 }
