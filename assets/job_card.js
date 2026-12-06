@@ -192,6 +192,7 @@
   let card = null, cardSig = '', pollId = 0, userClose = false, sending = false;
   // v693: once a job's What/Now has been shown, do not replace it, except the one pending-to-final fade.
   const NARR_TIMEOUT_MS = 180000;
+  const NARR_HOLD_ON = false;   // v701: wordless shimmer hold retired (zero-wait seats)
   let shownNarr = null, narrTimer = 0;
   let meta = null; // v629: newest fetched payload (seat line / pending / lock), even while a sent card is kept
   // Selection lives in JS, not only in the DOM, so a poll / re-render never wipes a pick (v621).
@@ -1236,6 +1237,10 @@ function stripTweetUrls(s){
     }, wait);
   }
   function holdNarration(j){
+    // v701 (Jesuye 5 Dec 2026 10:34 PM "prevent this customer waiting"): no waiting state for a pick, ever. The engine seats
+    // every card at once with its description and no longer publishes narration_pending; this switch also ignores any
+    // stale flag so the description is never replaced by a shimmer and never swapped later.
+    if(!NARR_HOLD_ON) return j;
     // Only milk cards with narration_pending (or one already held for this job) change What/Now behaviour.
     // Bones, and milk cards that arrive already finished, stay as they are.
     if(!j || !j.job || j.preview) return j;
