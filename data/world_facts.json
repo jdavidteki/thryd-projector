@@ -2457,16 +2457,6 @@
 ],
 "bus": [
 {
-"id": "wf_bd1035aee3",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
-"code": "jnoel.interactwith(bus){ bus.receives(jnoel.envelope); bus.remembers(bisola, 'brown envelope'); bus.tucks(jnoel, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "jnoel"
-},
-{
 "id": "wf_f29262a8af",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
@@ -2505,6 +2495,16 @@
 "run": "run-9780ba",
 "card": "j6",
 "other": "fip"
+},
+{
+"id": "wt_e679644b8f",
+"kind": "func_call",
+"text": "Someone at the projector saw the bus get tangled up with the chair.",
+"code": "bus.interactwith(chair);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w18",
+"other": null
 }
 ],
 "hands": [
@@ -21561,5 +21561,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:26:19-0500"
+"updated": "2026-12-06T05:28:03-0500"
 }
