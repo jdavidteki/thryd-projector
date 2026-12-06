@@ -93,7 +93,7 @@
  "lines": 36,
  "next_lock_at_lines": 56,
  "lock_open": false,
- "at": "2026-12-06T02:35:28-05:00",
+ "at": "2026-12-06T02:35:37-05:00",
  "pinned": true,
  "last_seat": {
   "job": "j12",
@@ -107,14 +107,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "menu-23a58587-fa1f-419f-8879-959f66e631eb",
-   "type": "menu_action",
-   "status": "done",
-   "job": "j13",
-   "action": "prayer: run-17efb0 p113: maybe",
-   "note": "held, tap Send all"
-  },
   {
    "event_id": "menu-9c5f46fe-f9ff-46d5-9b32-727dbcda75bf",
    "type": "menu_action",
@@ -201,6 +193,14 @@
    "status": "done",
    "job": "j13",
    "action": "prayer: run-17efb0 p91: no",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-2be619c1-0760-4f12-acb5-29d5f76fdaaa",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j13",
+   "action": "prayer: run-17efb0 p90: maybe",
    "note": "held, tap Send all"
   }
  ],
@@ -434,24 +434,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 15 answered · 55 listed · 47 sent",
+  "prompt": "🙏 Prayer jobs · 16 answered · 56 listed · 47 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (15)",
-    "value": "prayer: send all 15"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-17efb0 p90: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-17efb0 p90: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-17efb0 p90: no"
+    "label": "📨 Send all answered prayers (16)",
+    "value": "prayer: send all 16"
    },
    {
     "label": "Yes 🙏",
@@ -923,6 +911,18 @@
    },
    {
     "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p46: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p46: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p46: no"
+   },
+   {
+    "label": "Yes 🙏",
     "value": "prayer: run-17efb0 p116: yes"
    },
    {
@@ -1100,46 +1100,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-17efb0 p91: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p90: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p90: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p90: no"
    }
   ],
   "allowCustom": false,
-  "at": "2026-12-06T02:35:27-05:00",
+  "at": "2026-12-06T02:35:37-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 15,
-   "listed": 55,
+   "answered": 16,
+   "listed": 56,
    "sent": 47
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (15)",
-   "value": "prayer: send all 15",
-   "count": 15
+   "label": "📨 Send all answered prayers (16)",
+   "value": "prayer: send all 16",
+   "count": 16
   },
   "cards": [
-   {
-    "id": "p90",
-    "prompt": "🙏 p90: Sadiq asks God to let the house stay ordinary tonight. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-17efb0 p90: yes",
-      "safe": "Nothing strange happens, and Sadiq sleeps through it. Cut to a slow push-in on the hands."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-17efb0 p90: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-17efb0 p90: no",
-      "safe": "The night goes odd, and Sadiq is awake again. Hold a wide two-shot, no cut."
-     }
-    ],
-    "from": "submit → billionaires",
-    "run": "run-17efb0"
-   },
    {
     "id": "p89",
     "prompt": "🙏 p89: Kunle asks Folake to finish a job exactly. Yes, maybe or no?",
@@ -2077,6 +2065,30 @@
     "run": "run-17efb0"
    },
    {
+    "id": "p46",
+    "prompt": "🙏 p46: Babakeke asks God to keep bad news from the door until tomorrow. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p46: yes",
+      "safe": "The door stays quiet, and Babakeke eats in peace. Hold a wide two-shot, no cut."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p46: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p46: no",
+      "safe": "A knock comes before supper, and Babakeke has to hear it. Rack focus from the speaker to the answer."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0"
+   },
+   {
     "id": "p116",
     "prompt": "🙏 p116: Annie asks God for a fare that is enough, with a little left over. Yes, maybe or no?",
     "helpText": "Prayer card. Not seated: it only changes the world.",
@@ -2495,6 +2507,34 @@
     "answer": "no",
     "answer_label": "No ✋",
     "answered_at": "2026-12-06T02:35:27.499-05:00"
+   },
+   {
+    "id": "p90",
+    "prompt": "🙏 p90: Sadiq asks God to let the house stay ordinary tonight. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p90: yes",
+      "safe": "Nothing strange happens, and Sadiq sleeps through it. Cut to a slow push-in on the hands."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p90: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p90: no",
+      "safe": "The night goes odd, and Sadiq is awake again. Hold a wide two-shot, no cut."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0",
+    "held": true,
+    "answer": "maybe",
+    "answer_label": "Maybe 🤔",
+    "answered_at": "2026-12-06T02:35:37.624-05:00"
    }
   ],
   "page_size": 5
