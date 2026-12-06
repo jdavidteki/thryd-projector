@@ -6751,16 +6751,6 @@
 ],
 "icsh": [
 {
-"id": "wf_5fe96e5408",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the icsh, and Bisola reads the name twice.",
-"code": "lady.interactwith(icsh){ icsh.receives(lady.shirt); icsh.remembers(bisola, 'green shirt'); icsh.tucks(lady, 'ikeja laundromat receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j8",
-"other": "lady"
-},
-{
 "id": "wf_918c7dbf64",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the green shirt at the icsh, and Bisola reads the name twice.",
@@ -6798,6 +6788,16 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_7bff5a2b4b",
+"kind": "func_call",
+"text": "The icsh hears it (because mamaronke.sniff(what=hidden:Thing) from j15).",
+"code": "icsh.hears(zebra, 'sniff');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w16",
 "other": null
 }
 ],
@@ -20805,6 +20805,16 @@
 "run": "run-17efb0",
 "card": "j9",
 "other": null
+},
+{
+"id": "wt_43399a202d",
+"kind": "func_call",
+"text": "The camera hears it (because mamaronke.sniff(what=hidden:Thing) from j15).",
+"code": "camera.hears(zebra, 'sniff');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w16",
+"other": null
 }
 ],
 "school": [
@@ -20820,16 +20830,6 @@
 }
 ],
 "billionaires": [
-{
-"id": "wt_2c39dc8b5c",
-"kind": "state",
-"text": "Billionaires break next: updating netflix now",
-"code": "billionaires.break(next);",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j14",
-"other": null
-},
 {
 "id": "wt_5254cc4826",
 "kind": "state",
@@ -20868,6 +20868,16 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_4e5ec9193c",
+"kind": "func_call",
+"text": "The billionaires hears it (because mamaronke.sniff(what=hidden:Thing) from j15).",
+"code": "billionaires.hears(zebra, 'sniff');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w16",
 "other": null
 }
 ],
@@ -21499,5 +21509,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T04:08:13-0500"
+"updated": "2026-12-06T04:25:28-0500"
 }
