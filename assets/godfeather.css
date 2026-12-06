@@ -1,11 +1,12 @@
-/* v699: feathered [[god]] panel
-   Jesuye 5 Dec 2026 staffroom: the black [[god]] background should mix with
-   objects flowing in from the world. He picked mockup A, "Feathered edges".
-   The panel's black fades to transparent at the edges so world cuts drift
-   under the soft rim and seem to dissolve into the dark. The fade lives on
-   a ::before wash only — typeline, buttons, header and story text stay
-   unmasked, unfiltered and crisp. Phone landscape and portrait tighten the
-   halo so the fade still reads when the panel is nearly full-screen. */
+/* v700: feathered [[god]] panel, same box as v698, more transparent
+   Jesuye 5 Dec 2026 staffroom, after v699 on phone landscape: "its too long.
+   maintain previous height. and try to make it more transparent."
+   The visible dark wash stays in the original panel box (the v699 ::before
+   halo of -36/-52px had made it run to the screen edges). Overflow is left
+   at the v698 hidden default so layout height does not change. The wash
+   fades only at the rim, a few px of soft edge, centre opacity ~0.50.
+   Text, typeline and buttons stay unmasked; a light text-shadow keeps
+   them readable on the clearer glass. */
 
 #aibox.on,
 #aibox.cards-on{
@@ -14,7 +15,7 @@
   backdrop-filter:none !important;
   border-color:transparent !important;
   box-shadow:none !important;
-  overflow:visible !important;
+  overflow:hidden !important;
   isolation:isolate;
 }
 
@@ -22,13 +23,13 @@
 #aibox.cards-on::before{
   content:"";
   position:absolute;
-  inset:-52px;
+  inset:0;
   z-index:-1;
   pointer-events:none;
-  border-radius:36px;
-  background:rgba(10,9,8,.94);
-  -webkit-mask-image:radial-gradient(ellipse 88% 86% at 50% 48%,#000 48%,rgba(0,0,0,.75) 64%,rgba(0,0,0,.35) 80%,transparent 100%);
-  mask-image:radial-gradient(ellipse 88% 86% at 50% 48%,#000 48%,rgba(0,0,0,.75) 64%,rgba(0,0,0,.35) 80%,transparent 100%);
+  border-radius:inherit;
+  background:rgba(10,9,8,.50);
+  -webkit-mask-image:radial-gradient(ellipse 96% 96% at 50% 50%,#000 58%,rgba(0,0,0,.7) 78%,rgba(0,0,0,.25) 90%,transparent 100%);
+  mask-image:radial-gradient(ellipse 96% 96% at 50% 50%,#000 58%,rgba(0,0,0,.7) 78%,rgba(0,0,0,.25) 90%,transparent 100%);
 }
 
 #aibox.on #aihead,
@@ -46,14 +47,5 @@
   -webkit-backdrop-filter:none !important;
   backdrop-filter:none !important;
   filter:none !important;
-}
-
-@media (max-height:600px),(max-width:520px){
-  #aibox.on::before,
-  #aibox.cards-on::before{
-    inset:-36px;
-    border-radius:28px;
-    -webkit-mask-image:radial-gradient(ellipse 90% 88% at 50% 48%,#000 52%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.35) 84%,transparent 100%);
-    mask-image:radial-gradient(ellipse 90% 88% at 50% 48%,#000 52%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.35) 84%,transparent 100%);
-  }
+  text-shadow:0 1px 8px rgba(0,0,0,.85),0 0 2px #000;
 }
