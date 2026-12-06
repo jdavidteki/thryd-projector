@@ -59795,7 +59795,7 @@
        "year": "2024"
       }
      ],
-     "consequence": "What just happened: You catch your brother at the back of the car, kneeling by the spare tyre well, a space barely four feet long.",
+     "consequence": "What just happened: You catch your brother kneeling behind the car, working the sock of convoy money down beside the jack, and he lifts one finger to his lips.",
      "consequence_job": "j16",
      "resolved": "billionaires.break(what=hidden:Thing) from j15",
      "injected": [
@@ -60442,7 +60442,7 @@
        "id": "2025322602504347704"
       }
      ],
-     "consequence": "What just happened: You catch your brother at the back of the car, kneeling by the spare tyre well, a space barely four feet long.",
+     "consequence": "What just happened: You catch your brother kneeling behind the car, working the sock of convoy money down beside the jack, and he lifts one finger to his lips.",
      "consequence_job": "j16",
      "resolved": "juniorgirls.hide(what=hidden:Thing) from j15",
      "injected": [
@@ -61582,7 +61582,7 @@
        "year": "2025"
       }
      ],
-     "consequence": "What just happened: You catch your brother at the back of the car, kneeling by the spare tyre well, a space barely four feet long.",
+     "consequence": "What just happened: You catch your brother kneeling behind the car, working the sock of convoy money down beside the jack, and he lifts one finger to his lips.",
      "consequence_job": "j16",
      "resolved": "mamn.give(what=safe:Thing) from j15",
      "injected": [
@@ -65882,6 +65882,46 @@
    "prior": [],
    "faded": true,
    "last_run": null
+  },
+  "car.setlocation": {
+   "object": "car",
+   "method": "setlocation",
+   "args": [],
+   "runs": [
+    "run-17efb0"
+   ],
+   "defined": {
+    "run": "run-17efb0",
+    "job": "j16",
+    "card": "j16",
+    "title": "car.setlocation(j16.getlocation().offset(15)).time(j16.gettime().offset(twoweeks));",
+    "emoji": "",
+    "at": "2026-12-06T04:27:43-05:00",
+    "source": "cli"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "car.setlocation(j16.getlocation().offset(15)).time(j16.gettime().offset(twoweeks));",
+     "emoji": "",
+     "arg": "",
+     "run": "run-17efb0",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "The customer typed this on this agenda.",
+     "consequence_job": ""
+    }
+   ],
+   "source": "cli",
+   "cli": true,
+   "sig": {
+    "params": [],
+    "text": "setlocation()"
+   },
+   "receiver_class": "Thing",
+   "prior": [],
+   "faded": false,
+   "last_run": null
   }
  },
  "objects": {
@@ -66199,6 +66239,12 @@
    "cant.release",
    "cant.cough"
   ],
+  "car": [
+   "car.setlocation"
+  ],
+  "car_9780ba": [
+   "car.setlocation"
+  ],
   "carbohydrates_maggi_figure": [
    "person.rest"
   ],
@@ -66251,6 +66297,9 @@
   ],
   "closet": [
    "closet.get"
+  ],
+  "club_terrace_admiralty_subject_eighth": [
+   "car.setlocation"
   ],
   "club_terrace_admiralty_subject_sixth": [
    "person.rest"
@@ -66425,6 +66474,9 @@
    "titi.listen",
    "titi.let",
    "titi.keep"
+  ],
+  "danfo_stuck_halfway_subject_sixth": [
+   "car.setlocation"
   ],
   "danfo_stuck_third_subject": [
    "person.rest"
@@ -66775,6 +66827,9 @@
   "front_step_house_subject_fifth": [
    "person.rest"
   ],
+  "front_step_house_subject_third": [
+   "car.setlocation"
+  ],
   "fstt": [
    "fstt.set"
   ],
@@ -67040,6 +67095,9 @@
   "ijbui": [
    "ijbui.receives"
   ],
+  "ikeja_laundromat_subject": [
+   "car.setlocation"
+  ],
   "ikeja_laundromat_subject_second": [
    "person.rest"
   ],
@@ -67271,6 +67329,9 @@
   ],
   "lekki_pharmacy_subject_fourth": [
    "person.rest"
+  ],
+  "lekki_pharmacy_subject_second": [
+   "car.setlocation"
   ],
   "lekki_rooftop_subject_third": [
    "person.rest"
@@ -89613,6 +89674,7 @@
     "scope": "run",
     "from": "run-17efb0",
     "funcs": [
+     "car.setlocation",
      "mamn.give",
      "billionaires.give",
      "yorubabbbygehinny.give",
@@ -89766,6 +89828,7 @@
     "scope": "run",
     "from": "run-17efb0",
     "funcs": [
+     "car.setlocation",
      "mamn.give",
      "billionaires.give",
      "yorubabbbygehinny.give",
@@ -89910,6 +89973,7 @@
     "scope": "run",
     "from": "run-17efb0",
     "funcs": [
+     "car.setlocation",
      "mamn.give",
      "billionaires.give",
      "yorubabbbygehinny.give",
@@ -98946,7 +99010,8 @@
     "kofi.hide",
     "yorubabbbygehinny.give",
     "billionaires.give",
-    "mamn.give"
+    "mamn.give",
+    "car.setlocation"
    ]
   },
   "run-2716": {
@@ -106749,6 +106814,9 @@
    "cant.release",
    "cant.cough"
   ],
+  "car": [
+   "car.setlocation"
+  ],
   "care": [
    "care.on",
    "care.receives"
@@ -108813,7 +108881,8 @@
   "uber": [],
   "chrome": [],
   "randomwoman": [],
-  "cos_test_obj": []
+  "cos_test_obj": [],
+  "car": []
  },
  "casts": {
   "run-3a15d2": [
@@ -109373,5 +109442,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-06T04:26:28-05:00"
+ "updated": "2026-12-06T04:28:12-05:00"
 }
