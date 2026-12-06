@@ -93,7 +93,7 @@
  "lines": 36,
  "next_lock_at_lines": 56,
  "lock_open": false,
- "at": "2026-12-06T02:06:18-05:00",
+ "at": "2026-12-06T02:34:22-05:00",
  "pinned": true,
  "last_seat": {
   "job": "j12",
@@ -107,14 +107,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "menu-f32d06d9-5723-4748-b476-86915d008921",
-   "type": "menu_action",
-   "status": "done",
-   "job": "j13",
-   "action": "prayer: run-17efb0 p2: maybe",
-   "note": "held, tap Send all"
-  },
   {
    "event_id": "menu-a94b9382-0fc3-4069-8bc2-c16a54410f13",
    "type": "menu_action",
@@ -201,6 +193,14 @@
    "status": "done",
    "job": "j13",
    "action": "prayer: run-17efb0 p97: yes",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-535722d4-aa99-4a75-95b1-fbe8965b6410",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j13",
+   "action": "prayer: run-17efb0 p96: yes",
    "note": "held, tap Send all"
   }
  ],
@@ -434,24 +434,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 9 answered · 49 listed · 47 sent",
+  "prompt": "🙏 Prayer jobs · 10 answered · 50 listed · 47 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (9)",
-    "value": "prayer: send all 9"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-17efb0 p96: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-17efb0 p96: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-17efb0 p96: no"
+    "label": "📨 Send all answered prayers (10)",
+    "value": "prayer: send all 10"
    },
    {
     "label": "Yes 🙏",
@@ -923,6 +911,18 @@
    },
    {
     "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p52: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p52: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p52: no"
+   },
+   {
+    "label": "Yes 🙏",
     "value": "prayer: run-17efb0 p116: yes"
    },
    {
@@ -1028,46 +1028,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-17efb0 p97: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p96: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p96: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p96: no"
    }
   ],
   "allowCustom": false,
-  "at": "2026-12-06T02:06:16-05:00",
+  "at": "2026-12-06T02:34:20-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 9,
-   "listed": 49,
+   "answered": 10,
+   "listed": 50,
    "sent": 47
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (9)",
-   "value": "prayer: send all 9",
-   "count": 9
+   "label": "📨 Send all answered prayers (10)",
+   "value": "prayer: send all 10",
+   "count": 10
   },
   "cards": [
-   {
-    "id": "p96",
-    "prompt": "🙏 p96: The projectionist asks Folake to stand with them while they try to a reel that is more than a window, for the empty hall to fill. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-17efb0 p96: yes",
-      "safe": "Folake stays, and The projectionist gets it done. Hold a wide two-shot, no cut."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-17efb0 p96: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-17efb0 p96: no",
-      "safe": "Folake has to go, and be seen back, to hear 'I see you too' stays unfinished. Rack focus from the speaker to the answer."
-     }
-    ],
-    "from": "submit → billionaires",
-    "run": "run-17efb0"
-   },
    {
     "id": "p95",
     "prompt": "🙏 p95: Kunle prays to the trousers exactly: do not fail in front of people. Yes, maybe or no?",
@@ -2005,6 +1993,30 @@
     "run": "run-17efb0"
    },
    {
+    "id": "p52",
+    "prompt": "🙏 p52: The Surulere clerk asks Hawkers to come back tonight, not tomorrow. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p52: yes",
+      "safe": "Hawkers comes back, and the door is still open. Rack focus from the speaker to the answer."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p52: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p52: no",
+      "safe": "Hawkers stays away, and The Surulere clerk leaves the light on anyway. Close-up, shallow depth, a long held beat."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0"
+   },
+   {
     "id": "p116",
     "prompt": "🙏 p116: Annie asks God for a fare that is enough, with a little left over. Yes, maybe or no?",
     "helpText": "Prayer card. Not seated: it only changes the world.",
@@ -2255,6 +2267,34 @@
     "answer": "yes",
     "answer_label": "Yes 🙏",
     "answered_at": "2026-12-06T02:06:16.819-05:00"
+   },
+   {
+    "id": "p96",
+    "prompt": "🙏 p96: The projectionist asks Folake to stand with them while they try to a reel that is more than a window, for the empty hall to fill. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p96: yes",
+      "safe": "Folake stays, and The projectionist gets it done. Hold a wide two-shot, no cut."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p96: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p96: no",
+      "safe": "Folake has to go, and be seen back, to hear 'I see you too' stays unfinished. Rack focus from the speaker to the answer."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0",
+    "held": true,
+    "answer": "yes",
+    "answer_label": "Yes 🙏",
+    "answered_at": "2026-12-06T02:34:20.253-05:00"
    }
   ],
   "page_size": 5
