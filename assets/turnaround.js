@@ -157,29 +157,69 @@
     const b = document.querySelector('#thryd-turn .body'); if(b) b.scrollTop = 0;
   }
 
+  // v704 (Jesuye 6 Dec 2026 5:36 AM staffroom: "turning should give you another angle of the story. so you would change the
+  // description that I can be the mother or the other brother or somebody else from the thryd"): the open card carries
+  // banked angles (open_card.angles = {you, list:[{id,label,text,now,src}]}), the same moment told by other people in it.
+  // Each tap on 🔄 (or on the "you are:" chip) swaps What / Now in place and cycles: you -> angle 1 .. n -> (old other seats, when
+  // this moment has them) -> you. Nothing is fetched on the tap; the angles arrived with the card. job_card.js renders the swap.
+  function curCard(){ try{ return root.__thrydCardNow ? root.__thrydCardNow() : null; }catch(e){ return null; } }
+  function hasAngles(c){ return !!(c && c.job && c.angles && Array.isArray(c.angles.list) && c.angles.list.length); }
+  function rerender(){ try{ if(root.__thrydCardRerender) root.__thrydCardRerender(); }catch(e){} }
+  function openLegacy(start){
+    st.run = start.run; st.jobs = start.jobs; st.rec = start.rec; st.idx = start.idx;
+    const seats = (start.rec.jobs[start.jobs[start.idx]].seats) || [];
+    st.seat = seats.length > 1 ? 1 : 0;
+    render();
+  }
+  function angleTap(c){
+    let A = root.__thrydAngle;
+    if(!A || A.job !== c.job || A.run !== c.run){
+      A = root.__thrydAngle = {job: c.job, run: c.run, i: -1, started: true, legacy: null};
+      loadAll().then(r => {
+        const start = pickStart(r.tr, r.card);
+        if(start && start.run === c.run && ((start.rec.jobs[start.jobs[start.idx]] || {}).seats || []).length > 1) A.legacy = start;
+      }).catch(() => {});
+    }
+    A.started = true;
+    const n = c.angles.list.length;
+    let next = A.i + 1;
+    if(next === n && A.legacy){ A.i = n; rerender(); openLegacy(A.legacy); return; }
+    if(next >= n) next = -1;
+    A.i = next;
+    rerender();
+  }
+  root.__thrydTurnTap = function(){ tap(); };
   function tap(){
     if(document.getElementById('thryd-turn') && st.rec){ advance(); return; }
-    loadAll().then(r => {
-      const start = pickStart(r.tr, r.card);
-      if(!start){
-        st.rec = null; st.jobs = []; st.idx = -1;
-        render();
-        return;
-      }
-      st.run = start.run; st.jobs = start.jobs; st.rec = start.rec; st.idx = start.idx;
-      const seats = (start.rec.jobs[start.jobs[start.idx]].seats) || [];
-      st.seat = seats.length > 1 ? 1 : 0;
-      render();
-    }).catch(() => { st.rec = null; render(); });
+    const cc = curCard();
+    if(hasAngles(cc)){ angleTap(cc); return; }
+    if(cc && cc.job && cc.run && !cc.angles){
+      // the lane card carried no angles: use the published copy of the same card when it has them
+      loadAll().then(r => {
+        const rc = r.card;
+        if(rc && rc.run === cc.run && rc.job === cc.job && hasAngles(rc)){ cc.angles = rc.angles; angleTap(cc); return; }
+        legacyTap(r);
+      }).catch(() => { st.rec = null; render(); });
+      return;
+    }
+    loadAll().then(legacyTap).catch(() => { st.rec = null; render(); });
   }
-
+  function legacyTap(r){
+    const start = pickStart(r.tr, r.card);
+    if(!start){
+      st.rec = null; st.jobs = []; st.idx = -1;
+      render();
+      return;
+    }
+    openLegacy(start);
+  }
   function makeBtn(){
     const b = document.createElement('button');
     b.type = 'button';
     b.id = 'thryd-turn-btn';
     b.textContent = '🔄';
-    b.title = 'Turn around: replay this moment from another seat';
-    b.setAttribute('aria-label', 'Turn around: replay this moment from another seat');
+    b.title = 'Turn around: this moment from another person in it';
+    b.setAttribute('aria-label', 'Turn around: this moment from another person in it');
     b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); tap(); });
     ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), ev === 'touchstart' ? {passive: true} : false));
     return b;

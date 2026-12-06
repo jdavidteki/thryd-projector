@@ -30,6 +30,10 @@
     '#aicard .aicbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-bottom:8px}',
     '#aicard .aicbody::-webkit-scrollbar{width:6px}#aicard .aicbody::-webkit-scrollbar-thumb{background:rgba(255,215,106,.45);border-radius:3px}',
     '#aicard .aicdock{flex:0 0 auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:4px 0 0;background:rgba(16,15,13,.97);border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:2}',
+    '#aicard .aicangle{display:inline-flex;align-items:center;gap:6px;margin:5px 0 1px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,215,106,.32);background:rgba(255,215,106,.09);color:#ffe9b0;font:600 12px/1.25 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}',
+    '#aicard .aicangle .dots{display:inline-flex;gap:3px}',
+    '#aicard .aicangle .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,215,106,.28)}',
+    '#aicard .aicangle .dots i.on{background:#ffd76a}',
     '#aicard .aictitle{font:700 13px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#ffe3a0;letter-spacing:.01em}',
     '#aicard .aicprompt{display:flex;flex-direction:column;gap:7px;color:#ece6d8;font:400 15px/1.6 ThrydRead,Georgia,"Times New Roman",serif;font-weight:420;letter-spacing:.003em}',
     '#aicard .aicprompt p{margin:0}',
@@ -190,6 +194,10 @@
   // origin raw (and Pages) every 2 s so the next card appears without a GitHub Pages build.
   const FAST_POLL_MS = 2000;
   let card = null, cardSig = '', pollId = 0, userClose = false, sending = false;
+  // v704 (Jesuye 6 Dec 2026 5:36 AM staffroom, "turning should give you another angle of the story"): the card's banked angles
+  // (open_card.angles, delivered with the card) can replace What/Now in place; turnaround.js owns the tap and sets window.__thrydAngle.
+  root.__thrydCardNow = function(){ return card; };
+  root.__thrydCardRerender = function(){ try{ if(box() && box().classList.contains('on')) render(); }catch(e){} };
   // v693: once a job's What/Now has been shown, do not replace it, except the one pending-to-final fade.
   const NARR_TIMEOUT_MS = 180000;
   const NARR_HOLD_ON = false;   // v701: wordless shimmer hold retired (zero-wait seats)
@@ -676,12 +684,45 @@
   }
 
   const LEADS = [/^(Where things stand:)\s*/i, /^(What just happened:)\s*/i, /^(\ud83d\udcd6 Now:)\s*/];
-  function promptEl(text, hold, fade){
+  function angleOf(c){
+    const A = root.__thrydAngle;
+    if(!A || !c || !c.angles || !Array.isArray(c.angles.list) || !c.angles.list.length) return null;
+    if(A.job !== c.job || A.run !== c.run) return null;
+    const L = c.angles.list;
+    return {A: A, L: L, a: (A.i >= 0 && A.i < L.length) ? L[A.i] : null, you: (c.angles.you && c.angles.you !== 'you') ? ('you (' + c.angles.you + ')') : 'you'};
+  }
+  function angleText(c){
+    const v = angleOf(c);
+    const text = String((c && c.prompt) || '');
+    if(!v || !v.a) return text;
+    return text.split('\n').map(line => {
+      if(/^\s*What just happened:/i.test(line)) return 'What just happened: ' + v.a.text;
+      if(v.a.now && /^\s*(?:\ud83d\udcd6\s*)?Now:/i.test(line)) return '\ud83d\udcd6 Now: ' + v.a.now;
+      return line;
+    }).join('\n');
+  }
+  function angleChip(c){
+    const v = angleOf(c);
+    if(!v || !v.A.started) return null;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'aicangle'; b.id = 'aicangle';
+    const label = v.a ? v.a.label : v.you;
+    b.appendChild(document.createTextNode('\ud83d\udd04 you are: ' + label + ' '));
+    const d = document.createElement('span'); d.className = 'dots';
+    const total = v.L.length + 1;
+    for(let k = 0; k < total; k++){ const i = document.createElement('i'); const idx = k - 1; if(idx === v.A.i) i.className = 'on'; d.appendChild(i); }
+    b.appendChild(d);
+    b.title = 'Turn around: the same moment from another person in it';
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if(root.__thrydTurnTap) root.__thrydTurnTap(); });
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), ev === 'touchstart' ? {passive: true} : false));
+    return b;
+  }
+  function promptEl(text, hold, fade, c){
     const lines = stripTownhallEcho(String(text || '')).split('\n').map(x => x.trim()).filter(Boolean);
     const frag = document.createDocumentFragment();
     if(!lines.length && !hold) return frag;
     const wrap = document.createElement('div'); wrap.className = 'aicnarr';
     const t = document.createElement('div'); t.className = 'aictitle'; t.textContent = (lines[0] || ''); wrap.appendChild(t);
+    const chip = hold ? null : angleChip(c); if(chip) wrap.appendChild(chip);
     const body = document.createElement('div'); body.className = 'aicprompt' + (hold ? ' narrhold' : '') + (fade ? ' narrfade' : '');
     if(hold){
       const sh = document.createElement('div'); sh.className = 'narrshimmer';
@@ -1310,7 +1351,7 @@ function stripTweetUrls(s){
       const locked = wasSent(c.job);
       if(c._narrHold && keepHold) body.appendChild(keepHold);
       else if(c._narrHold) body.appendChild(promptEl(c.prompt, true, false));
-      else if(c.prompt) body.appendChild(promptEl(c.prompt, false, !!c._narrFade));
+      else if(c.prompt) body.appendChild(promptEl(angleText(c), false, !!c._narrFade, c));
       if(c.helpText){ const h = document.createElement('div'); h.className = 'aichelt'; h.textContent = stripTweetUrls(stripTownhallEcho(c.helpText)); body.appendChild(h); }
       const col = (meta && meta.collab) || c.collab;
       if(col){ const cel = collabEl(col, locked); if(cel) body.appendChild(cel); if(col.trace) flashCollabTrace(col.trace); }
