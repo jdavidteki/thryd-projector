@@ -12139,16 +12139,6 @@
 ],
 "ikorodu": [
 {
-"id": "wt_acec539605",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu meets the mount mercy.",
-"code": "ikorodu.meets(mount_mercy);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w12",
-"other": null
-},
-{
 "id": "wf_65418c74b8",
 "kind": "consequence",
 "text": "The ikorodu now remembers the mount mercy: Someone at the projector saw the mount mercy meets the bowl.",
@@ -12187,6 +12177,16 @@
 "run": "run-ff3591",
 "card": "w20",
 "other": null
+},
+{
+"id": "wf_4ba4be21ef",
+"kind": "consequence",
+"text": "The ikorodu now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
+"code": "risk.interactwith(ikorodu){ ikorodu.receives(risk.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14",
+"other": "risk"
 }
 ],
 "ngozi": [
@@ -20668,17 +20668,6 @@
 },
 "consequences": [
 {
-"id": "wf_85fdb3f540",
-"ts": "2026-12-05T17:51:31-0500",
-"a": "florida",
-"b": "heat",
-"code": "florida.interactwith(heat){ heat.receives(florida.envelope); heat.remembers(bisola, 'brown envelope'); }",
-"text": "The heat leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6"
-},
-{
 "id": "wf_275e7c5a2e",
 "ts": "2026-12-05T17:53:22-0500",
 "a": "new_yuwa_running",
@@ -21106,6 +21095,17 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j25"
+},
+{
+"id": "wf_4ba4be21ef",
+"ts": "2026-12-05T21:23:51-0500",
+"a": "risk",
+"b": "ikorodu",
+"code": "risk.interactwith(ikorodu){ ikorodu.receives(risk.something); }",
+"text": "The ikorodu now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "w14"
 }
 ],
 "memories": [
@@ -21209,5 +21209,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T21:22:04-0500"
+"updated": "2026-12-05T21:23:51-0500"
 }
