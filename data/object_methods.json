@@ -57934,7 +57934,8 @@
    "object": "fstt",
    "method": "set",
    "args": [
-    "idiot"
+    "idiot",
+    "insight"
    ],
    "runs": [
     "run-ff3591"
@@ -57947,8 +57948,35 @@
     "emoji": "🪩",
     "at": "2026-12-05T18:35:16-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "fstt.set(insight)",
+     "emoji": "🧂",
+     "arg": "insight",
+     "run": "run-ff3591",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "[[un]] - we signed [[fstt]] right of insight and foresight",
+       "year": "2026",
+       "id": "2023714102825091534"
+      }
+     ],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j18",
+     "resolved": "fstt.set(what=insight:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "insight",
+       "from_run": "run-ff3591",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "fstt.set(idiot)",
      "emoji": "🪩",
@@ -57994,6 +58022,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "thryd.set",
+     "title": "thryd.set(object)",
+     "run": "run-ff3591",
+     "job": "j16",
+     "at": "2026-12-05T20:16:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "fstt.set",
+     "title": "fstt.set(idiot)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
+     "why": "same method"
+    },
+    {
      "id": "bed.set",
      "title": "bed.set(nigeria)",
      "run": "run-ff3591",
@@ -58007,22 +58051,6 @@
      "run": "run-ff3591",
      "job": "j12",
      "at": "2026-12-05T15:30:53-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "brother.set",
-     "title": "brother.set(life)",
-     "run": "run-ff3591",
-     "job": "j11",
-     "at": "2026-12-05T03:36:15-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "bed.set",
-     "title": "bed.set(dye)",
-     "run": "run-ff3591",
-     "job": "j10",
-     "at": "2026-12-05T03:20:54-05:00",
      "why": "same method"
     }
    ],
@@ -58248,12 +58276,12 @@
      "tweets": [],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j17",
-     "resolved": "cell_phone.interactwith(what=bed:Thing) from j16",
+     "resolved": "cell_phone.interactwith(what=object:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bed",
+       "instance": "object",
        "from_run": "run-ff3591",
        "from_job": "j16",
        "source": "pick"
@@ -58405,6 +58433,295 @@
    ],
    "faded": false,
    "last_run": "run-ff3591"
+  },
+  "bed.give": {
+   "object": "bed",
+   "method": "give",
+   "args": [
+    "hugo"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j17",
+    "card": "w17",
+    "title": "bed.give(hugo)",
+    "emoji": "🎺",
+    "at": "2026-12-05T20:41:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bed.give(hugo)",
+     "emoji": "🎺",
+     "arg": "hugo",
+     "run": "run-ff3591",
+     "job": "j17",
+     "tweets": [],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j18",
+     "resolved": "bed.give(what=hugo:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "hugo",
+       "from_run": "run-ff3591",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "hugo",
+      "first_run": "run-ff3591",
+      "first_job": "j17"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "egbe.give",
+     "title": "egbe.give(wahala)",
+     "run": "run-ff3591",
+     "job": "j16",
+     "at": "2026-12-05T20:16:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jesus.give",
+     "title": "jesus.give(seniorboys)",
+     "run": "run-3a15d2",
+     "job": "j17",
+     "at": "2026-12-05T02:35:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "endsars.give",
+     "title": "endsars.give(endsarsmemorial)",
+     "run": "run-3a15d2",
+     "job": "j16",
+     "at": "2026-12-05T02:01:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ibhb.give",
+     "title": "ibhb.give(happening)",
+     "run": "run-3a15d2",
+     "job": "j15",
+     "at": "2026-12-05T01:40:24-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "hard.interactwith": {
+   "object": "hard",
+   "method": "interactwith",
+   "args": [
+    "bed"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j17",
+    "card": "w17",
+    "title": "hard.interactwith(bed)",
+    "emoji": "🥥",
+    "at": "2026-12-05T20:41:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "hard.interactwith(bed)",
+     "emoji": "🥥",
+     "arg": "bed",
+     "run": "run-ff3591",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "- na true, this guy work [[hard]]",
+       "year": "2024"
+      }
+     ],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j18",
+     "resolved": "hard.interactwith(what=bed:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bed",
+       "from_run": "run-ff3591",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bed",
+      "first_run": "run-ff3591",
+      "first_job": "j10"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Manner",
+   "prior": [
+    {
+     "id": "cell_phone.interactwith",
+     "title": "cell_phone.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j16",
+     "at": "2026-12-05T20:16:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorgirls.interactwith",
+     "title": "juniorgirls.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "taiwo.interactwith",
+     "title": "taiwo.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j14",
+     "at": "2026-12-05T18:11:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.interactwith",
+     "title": "thryd.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "ijbui.receives": {
+   "object": "ijbui",
+   "method": "receives",
+   "args": [
+    "bed.jbd"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j17",
+    "card": "w17",
+    "title": "ijbui.receives(bed.jbd)",
+    "emoji": "🍯",
+    "at": "2026-12-05T20:41:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "ijbui.receives(bed.jbd)",
+     "emoji": "🍯",
+     "arg": "bed.jbd",
+     "run": "run-ff3591",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "#bta[[ijbui]] - the next 24 awas go mad gan!!!!",
+       "year": "2025"
+      }
+     ],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j18",
+     "resolved": "ijbui.receives(what=bedjbd:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bedjbd",
+       "from_run": "run-ff3591",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bedjbd",
+      "first_run": "run-ff3591",
+      "first_job": "j17"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "bed.receives",
+     "title": "bed.receives(egbe.notyn)",
+     "run": "run-ff3591",
+     "job": "j16",
+     "at": "2026-12-05T20:16:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.receives",
+     "title": "life.receives(bed.mid)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.receives",
+     "title": "bed.receives(cell_phone.missed)",
+     "run": "run-ff3591",
+     "job": "j14",
+     "at": "2026-12-05T18:11:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(bed.mid)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -62818,7 +63135,8 @@
   "bed": [
    "bed.interactwith",
    "bed.set",
-   "bed.receives"
+   "bed.receives",
+   "bed.give"
   ],
   "beef_figure": [
    "person.rest"
@@ -63033,8 +63351,8 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cell_phone.interactwith"
+   "cell_phone.interactwith",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -63654,6 +63972,9 @@
   "happiness_juss_texted_figure": [
    "person.rest"
   ],
+  "hard": [
+   "hard.interactwith"
+  ],
   "has": [
    "has.bark"
   ],
@@ -63770,6 +64091,9 @@
   ],
   "if_heaven_then_figure": [
    "person.rest"
+  ],
+  "ijbui": [
+   "ijbui.receives"
   ],
   "ikeja_laundromat_subject_second": [
    "person.rest"
@@ -80464,6 +80788,7 @@
     "from": "69097529662b",
     "title": "811. a psychological thriller",
     "funcs": [
+     "ijbui.receives",
      "seller.feel"
     ]
    }
@@ -84478,6 +84803,7 @@
     "from": "d184b52bcb49",
     "title": "1025. becoming a witch is easy — lemme show you how!",
     "funcs": [
+     "hard.interactwith",
      "hand.go"
     ]
    }
@@ -88618,6 +88944,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -88649,6 +88978,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -88680,6 +89012,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -88711,6 +89046,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -88742,6 +89080,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -88773,6 +89114,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90067,6 +90411,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90098,6 +90445,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90129,6 +90479,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90160,6 +90513,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90191,6 +90547,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90222,6 +90581,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -90253,6 +90615,9 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "ijbui.receives",
+     "hard.interactwith",
+     "bed.give",
      "egbe.give",
      "cell_phone.interactwith",
      "life.receives",
@@ -95062,7 +95427,10 @@
     "juniorgirls.interactwith",
     "life.receives",
     "cell_phone.interactwith",
-    "egbe.give"
+    "egbe.give",
+    "bed.give",
+    "hard.interactwith",
+    "ijbui.receives"
    ]
   },
   "run-g1-A": {
@@ -96547,7 +96915,8 @@
   "69097529662b": {
    "title": "811. a psychological thriller",
    "funcs": [
-    "seller.feel"
+    "seller.feel",
+    "ijbui.receives"
    ],
    "runs": []
   },
@@ -98155,7 +98524,8 @@
   "d184b52bcb49": {
    "title": "1025. becoming a witch is easy — lemme show you how!",
    "funcs": [
-    "hand.go"
+    "hand.go",
+    "hard.interactwith"
    ],
    "runs": []
   },
@@ -98436,7 +98806,10 @@
     "juniorgirls.interactwith",
     "life.receives",
     "cell_phone.interactwith",
-    "egbe.give"
+    "egbe.give",
+    "bed.give",
+    "hard.interactwith",
+    "ijbui.receives"
    ],
    "runs": [
     "run-ff3591"
@@ -101735,7 +102108,8 @@
   "bed": [
    "bed.interactwith",
    "bed.set",
-   "bed.receives"
+   "bed.receives",
+   "bed.give"
   ],
   "believe": [
    "believe.can"
@@ -102178,6 +102552,9 @@
   "hands": [
    "hands.wash"
   ],
+  "hard": [
+   "hard.interactwith"
+  ],
   "has": [
    "has.bark"
   ],
@@ -102243,6 +102620,9 @@
   ],
   "if": [
    "if.it"
+  ],
+  "ijbui": [
+   "ijbui.receives"
   ],
   "impact": [
    "impact.give"
@@ -103761,6 +104141,8 @@
   "fstt": [],
   "juniorgirls": [],
   "cell_phone": [],
+  "hard": [],
+  "ijbui": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -104309,6 +104691,8 @@
    "egbe",
    "endbadgovernance",
    "fstt",
+   "hard",
+   "ijbui",
    "juniorgirls",
    "king",
    "life",
@@ -104339,5 +104723,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T20:41:31-05:00"
+ "updated": "2026-12-05T20:42:22-05:00"
 }
