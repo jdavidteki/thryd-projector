@@ -68,7 +68,7 @@
  "lines": 57,
  "next_lock_at_lines": 56,
  "lock_open": true,
- "at": "2026-12-06T05:57:56-05:00",
+ "at": "2026-12-06T05:58:44-05:00",
  "pinned": true,
  "waiting": true,
  "seated_job": "j19",
@@ -83,13 +83,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "pick-75be3f30-a7ce-4e71-93e5-2731512b0236",
-   "type": "card_pick",
-   "status": "seated",
-   "job": "j14",
-   "action": null
-  },
   {
    "event_id": "pick-ae0e0dda-a901-406a-8d5b-2befbc4bcbe3",
    "type": "card_pick",
@@ -168,6 +161,13 @@
    "status": "done",
    "job": "j19",
    "action": "menu: Show all agendas"
+  },
+  {
+   "event_id": "menu-8b639309-1b9d-448f-b606-c44a3e55b56b",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j19",
+   "action": "agenda: run-6fb0c0"
   }
  ],
  "async_jobs": [],
@@ -199,14 +199,24 @@
   }
  },
  "sheet": {
-  "kind": "souvenir",
-  "prompt": "🎁 the Hold",
-  "helpText": "417. scam likey · submit → 815. billionaires · mid-agenda at j19, d has not landed.",
-  "options": [],
+  "kind": "agenda",
+  "prompt": "office → temptation",
+  "helpText": "Tap ▶️ Continue this agenda to put office → temptation on the panel. Its picks are copied into the panel's format (the old records stay as they are) and its next job card opens, with ⏩ Continue for the next job.",
+  "options": [
+   {
+    "label": "▶️ Continue this agenda",
+    "value": "agenda: continue run-6fb0c0",
+    "safe": "Puts office → temptation on the panel and opens its lock menu."
+   },
+   {
+    "label": "📋 All agendas",
+    "value": "menu: Show all agendas"
+   }
+  ],
   "allowCustom": false,
-  "at": "2026-12-06T05:57:56-05:00",
-  "body": "**417. scam likey · s=submit · d=815. billionaires · m=30 · 🌶️🌶️🌶️ extra spicy · 54/30 · miracles: 7 · open jobs: 0**\n\nIt opened at dawn on a narrow street where every wall carried a painted phone number: the older sibling, a boy with a cheap camera, and the woman who raised them both already counting the years they had lost. The ache was seated early, \"If only…if only we had sent him to a school in a neighboring town,\" and later, \"ever since their mother died, it has just been me.\" By 6:58 a hired driver had parked at the border crossing and cut the engine, and the day leaned toward the town where rich men's convoys pass, and toward the billionaires the boy had begun to dream of. \"The boy behind the camera sways his camera along, oooorrrr is it?!\" Older schoolboys from that border town asked him to film the convoy from a hiding spot; he earned real money for the first time, spent a little of it on a streamed episode at the crossing cafe, then hid the rest \"hidden in the dark obscure corner of his four-foot sanctuary,\" in the car's spare tyre well. At the barrier the car was taken on past the border with that money still inside, leaving the family on foot. Typed code then jumped the car itself: car.setlocation(j16.getlocation().offset(15)).time(j16.gettime().offset(twoweeks)), so the car now exists fifteen kilometres past the barrier, two weeks on, on the evening of 13 November, and that thread is still open. A foreign passenger waved them down a side road after the convoy. Then Mama Ronke, crossing behind them, lifted her nose as mamaronke.sniff('hidden') had asked, and turned up four pairs of shoes pushed deep into the reeds, while the woman who raised them both stopped mid-stride and sat down halfway through her life, just as person.rest('lifemid') had asked, and nobody told her to get up. An uncle on the phone, the careful one, made them read every turn the convoy took until he found where the road comes out, a town with a filling station, and the seated line gave him his due: \"#ttb - thank [[god]] say uncle sammy use depth first search o.\" The three of them started walking toward that station, the brother out front with the camera already raised, and at j19 the boys declared \"[[bygt]] - me and my boys don start kungfu\" and asked \"#ttb - ok, where are we now?\" The code you typed kept it moving, with 7 miracle.log calls along the way. d has not landed yet, so billionaires is still ahead and the thread is still unraveling at 54 of 30 lines, mid-agenda and not yet locked.",
-  "source_action": "souvenir"
+  "at": "2026-12-06T05:58:13-05:00",
+  "body": "s: - so when we got to their office\nd: 607. orishirishi\nlatest job: w12",
+  "source_action": "agenda: run-6fb0c0"
  },
- "sheet_hash": "c1f6d5312d60046b"
+ "sheet_hash": "3748a5decc619b4c"
 }
