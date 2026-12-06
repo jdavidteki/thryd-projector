@@ -1983,16 +1983,6 @@
 ],
 "bird": [
 {
-"id": "wf_22c18e383f",
-"kind": "consequence",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_oct.interactwith(bird){ bird.receives(notnotnotnotyn_oct.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j6",
-"other": "notnotnotnotyn_oct"
-},
-{
 "id": "wt_636f1af9c7",
 "kind": "func_call",
 "text": "Someone at the projector saw the bird gets tangled up with the people scene figure.",
@@ -2011,6 +2001,16 @@
 "run": "run-17efb0",
 "card": "j6",
 "other": "people_scene"
+},
+{
+"id": "wf_5937adc046",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(bird){ bird.receives(uncle_ebo.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -3681,16 +3681,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_1183069548",
-"kind": "state",
-"text": "Oyinboman love first: right",
-"code": "oyinboman.love(first);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7",
-"other": null
-},
-{
 "id": "wt_a2cbb778fd",
 "kind": "state",
 "text": "Oyinboman receives freak.blue.",
@@ -3728,6 +3718,16 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_48237a30b6",
+"kind": "state",
+"text": "Oyinboman give sound: kidney. very painful. you no like",
+"code": "oyinboman.give(sound);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
 "other": null
 }
 ],
@@ -6084,6 +6084,16 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_77fe9e7214",
+"kind": "state",
+"text": "Water arrive sessy: can't you see",
+"code": "water.arrive(sessy);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
 "other": null
 }
 ],
@@ -16933,6 +16943,16 @@
 "run": "run-788e05",
 "card": "j21",
 "other": null
+},
+{
+"id": "wt_fe2a00ead7",
+"kind": "state",
+"text": "Family hide yupepu: see them as family",
+"code": "family.hide(yupepu);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": null
 }
 ],
 "seniorboys": [
@@ -21340,20 +21360,21 @@
 "card": "j6",
 "other": "notnotnotnotyn_nov"
 }
+],
+"temptation": [
+{
+"id": "wt_92188d3580",
+"kind": "state",
+"text": "Temptation break wearing: brown",
+"code": "temptation.break(wearing);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_8e67700da0",
-"ts": "2026-12-05T21:29:36-0500",
-"a": null,
-"b": "against_all_odds_figure",
-"code": "against_all_odds_figure.receives(bed.straight); against_all_odds_figure.set('straight', 'that it was real to him');",
-"text": "ripple: against_all_odds_figure.receives(bed.straight); against_all_odds_figure.set('straight', 'that it was real to him');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j21"
-},
 {
 "id": "wt_18f13cf84c",
 "ts": "2026-12-05T21:59:07-0500",
@@ -21782,6 +21803,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_5937adc046",
+"ts": "2026-12-06T06:52:15-0500",
+"a": "uncle_ebo",
+"b": "bird",
+"code": "uncle_ebo.interactwith(bird){ bird.receives(uncle_ebo.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21885,5 +21917,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T06:29:36-0500"
+"updated": "2026-12-06T06:52:15-0500"
 }
