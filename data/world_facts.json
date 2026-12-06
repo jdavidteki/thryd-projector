@@ -2101,16 +2101,6 @@
 ],
 "tie": [
 {
-"id": "wf_02c9c39e10",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the tie, and Bisola reads the name twice.",
-"code": "tbp.interactwith(tie){ tie.receives(tbp.envelope); tie.remembers(bisola, 'brown envelope'); tie.tucks(tbp, 'yaba bookshop receipt into the green shirt'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "tbp"
-},
-{
 "id": "wf_80f3ad5ab3",
 "kind": "consequence",
 "text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
@@ -2149,6 +2139,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": null
+},
+{
+"id": "wf_d45018ad6f",
+"kind": "consequence",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(tie){ tie.receives(ibidunni_oyelade.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 }
 ],
 "laptop": [
@@ -21382,31 +21382,21 @@
 "card": "j13",
 "other": null
 }
+],
+"dirt": [
+{
+"id": "wf_c297410763",
+"kind": "consequence",
+"text": "The dirt now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
+"code": "bird.interactwith(dirt){ dirt.receives(bird.something); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "w23",
+"other": "bird"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_b0cde07b3e",
-"ts": "2026-12-06T04:38:26-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(oyinboman.camera); boy.set('camera', 'oyinboman turn left');",
-"text": "ripple: boy.receives(oyinboman.camera); boy.set('camera', 'oyinboman turn left');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j16"
-},
-{
-"id": "wt_a8c2dcd9e6",
-"ts": "2026-12-06T04:38:26-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(boy.camera); billionaires.set('camera', 'oyinboman turn left');",
-"text": "ripple: billionaires.receives(boy.camera); billionaires.set('camera', 'oyinboman turn left');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j16"
-},
 {
 "id": "wt_780e57461d",
 "ts": "2026-12-06T04:38:26-0500",
@@ -21824,6 +21814,28 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j6"
+},
+{
+"id": "wf_d45018ad6f",
+"ts": "2026-12-06T07:48:15-0500",
+"a": "ibidunni_oyelade",
+"b": "tie",
+"code": "ibidunni_oyelade.interactwith(tie){ tie.receives(ibidunni_oyelade.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
+},
+{
+"id": "wf_c297410763",
+"ts": "2026-12-06T07:52:46-0500",
+"a": "bird",
+"b": "dirt",
+"code": "bird.interactwith(dirt){ dirt.receives(bird.something); }",
+"text": "The dirt now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
+"author": "cos",
+"run": "run-10dc",
+"card": "w23"
 }
 ],
 "memories": [
@@ -21927,5 +21939,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T07:29:58-0500"
+"updated": "2026-12-06T07:52:46-0500"
 }
