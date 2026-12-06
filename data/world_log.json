@@ -43738,7 +43738,7 @@
   },
   "run-17efb0": {
    "forked_from": "safe:81b03ceb7bf1",
-   "head": "4a33b3dade",
+   "head": "db18fd1a05",
    "commits": [
     {
      "id": "e197329fed",
@@ -44401,7 +44401,7 @@
      }
     },
     {
-     "id": "4a33b3dade",
+     "id": "db18fd1a05",
      "parent": "25822f49be",
      "branch": "run-17efb0",
      "job": "j16",
@@ -44545,9 +44545,41 @@
         "code": "car.setlocation(j16.getlocation().offset(15)).time(j16.gettime().offset(twoweeks));",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_331d8f0654",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('lifemid');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_ad2c5b2ee0",
+        "object": "ancestors",
+        "kind": "func_call",
+        "code": "ancestors.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_331d8f0654"
+       },
+       {
+        "id": "wt_66fcf7fd43",
+        "object": "bed",
+        "kind": "func_call",
+        "code": "bed.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_331d8f0654"
+       },
+       {
+        "id": "wt_01dfe73adc",
+        "object": "brother",
+        "kind": "func_call",
+        "code": "brother.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_331d8f0654"
        }
       ],
-      "facts_total": 17,
+      "facts_total": 21,
       "functions": [],
       "instances": []
      }
@@ -44587,8 +44619,8 @@
   "run-93d6ff": "27dde42280",
   "run-606ed7": "682ddc27b0",
   "run-10dc": "aa402341f0",
-  "run-17efb0": "4a33b3dade"
+  "run-17efb0": "db18fd1a05"
  },
  "commits": 397,
- "updated": "2026-12-06T04:28:11-05:00"
+ "updated": "2026-12-06T04:37:44-05:00"
 }
