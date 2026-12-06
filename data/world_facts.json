@@ -7671,16 +7671,6 @@
 ],
 "oke_ayo_bus": [
 {
-"id": "wt_b0b1ed4c93",
-"kind": "func_call",
-"text": "Someone at the projector saw the oke ayo bus meet the ikorodu.",
-"code": "oke_ayo_bus.meets(ikorodu);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_76e76deda3",
 "kind": "func_call",
 "text": "Someone at the projector saw the oke ayo bus meet the notnotnotnotyn oct figure.",
@@ -7719,6 +7709,16 @@
 "run": "run-6fb0c0",
 "card": "w13",
 "other": null
+},
+{
+"id": "wf_c31bda6a3b",
+"kind": "consequence",
+"text": "The oke ayo bus now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(cooler.something); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j1",
+"other": "cooler"
 }
 ],
 "abeokuta_parlour": [
@@ -10007,16 +10007,6 @@
 ],
 "nobody": [
 {
-"id": "wt_e744796525",
-"kind": "func_call",
-"text": "Someone at the projector tapped the chair and called nobody.rename(what=pen:Thing) from j16 from its safe, first seated in run-g1-B j10.",
-"code": "nobody.rename('pen');",
-"author": "projector",
-"run": "run-g1-B",
-"card": "w10",
-"other": null
-},
-{
 "id": "wt_5d643d1730",
 "kind": "func_call",
 "text": "Someone at the projector tapped the chair and called nobody.rename(what=longing:Thing) from j23 from its safe, first seated in run-g1-B j10.",
@@ -10054,6 +10044,16 @@
 "author": "projector",
 "run": "run-17efb0",
 "card": "w14",
+"other": null
+},
+{
+"id": "wt_3b464ba0d5",
+"kind": "state",
+"text": "Nobody renames a long wanting. (strong)",
+"code": "nobody.rename('longing');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j24",
 "other": null
 }
 ],
@@ -11491,16 +11491,6 @@
 ],
 "wynwood": [
 {
-"id": "wt_814701541c",
-"kind": "func_call",
-"text": "Someone at the projector saw the wynwood arrives at the cooler.",
-"code": "wynwood.arrivesat(cooler);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w21",
-"other": null
-},
-{
 "id": "wt_a2ae4c277d",
 "kind": "state",
 "text": "Wynwood love love: i love him",
@@ -11538,6 +11528,16 @@
 "author": "projector",
 "run": "run-ff3591",
 "card": "w20",
+"other": null
+},
+{
+"id": "wt_0676026d5f",
+"kind": "func_call",
+"text": "Someone at the projector saw the wynwood meets the can model hear.",
+"code": "wynwood.meets(can_model_hear);",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w13",
 "other": null
 }
 ],
@@ -11623,6 +11623,16 @@
 "run": "run-606ed7",
 "card": "w24",
 "other": null
+},
+{
+"id": "wt_19f32eb0e5",
+"kind": "state",
+"text": "Titi listens image out loud; the people nearby hear it. (light)",
+"code": "titi.listen('image');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j24",
+"other": null
 }
 ],
 "discover_river_niger_figure": [
@@ -11648,16 +11658,6 @@
 }
 ],
 "person": [
-{
-"id": "wt_c54aa98f05",
-"kind": "state",
-"text": "Person stops for a voice: a pause in what they were doing. (strong)",
-"code": "person.rest('voice');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j23",
-"other": null
-},
 {
 "id": "wt_1a5bdf5730",
 "kind": "func_call",
@@ -11696,6 +11696,16 @@
 "author": "projector",
 "run": "run-6fb0c0",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_cf6ef93a1a",
+"kind": "state",
+"text": "Person stops for a long wanting: a pause in what they were doing. (strong)",
+"code": "person.rest('longing');",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j24",
 "other": null
 }
 ],
@@ -21264,20 +21274,21 @@
 "card": "w13",
 "other": null
 }
+],
+"mamaemekaapp": [
+{
+"id": "wt_ef6d838668",
+"kind": "state",
+"text": "Mama Emekaapp neworders. (light)",
+"code": "mamaemekaapp.neworder();",
+"author": "cos",
+"run": "run-606ed7",
+"card": "j23",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_44e985c4e9",
-"ts": "2026-12-05T21:21:04-0500",
-"a": null,
-"b": "against_all_odds_figure",
-"code": "against_all_odds_figure.receives(bed.vision); against_all_odds_figure.set('vision', 'like vision has happened here before');",
-"text": "ripple: against_all_odds_figure.receives(bed.vision); against_all_odds_figure.set('vision', 'like vision has happened here before');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j20"
-},
 {
 "id": "wt_25fce29cda",
 "ts": "2026-12-05T21:21:04-0500",
@@ -21706,6 +21717,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_c31bda6a3b",
+"ts": "2026-12-06T06:11:49-0500",
+"a": "cooler",
+"b": "oke_ayo_bus",
+"code": "cooler.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(cooler.something); }",
+"text": "The oke ayo bus now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j1"
 }
 ],
 "memories": [
@@ -21809,5 +21831,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T06:10:00-0500"
+"updated": "2026-12-06T06:11:49-0500"
 }
