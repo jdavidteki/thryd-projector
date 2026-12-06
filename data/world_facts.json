@@ -3681,16 +3681,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_a2cbb778fd",
-"kind": "state",
-"text": "Oyinboman receives freak.blue.",
-"code": "oyinboman.receives(freak.blue);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_91f033269d",
 "kind": "state",
 "text": "Oyinboman sets money: the last thing on your mind",
@@ -3729,6 +3719,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_3d15b208f6",
+"kind": "consequence",
+"text": "The oyinboman gives the sound to the camera he sent yesterday, so the camera now holds the sound and the camera's boy knows it.",
+"code": "oyinboman.interactwith(camera){ camera.receives(oyinboman.sound); camera.remembers(sessy, 'sound from oyinboman'); }; boy.receives(camera.sound);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "camera"
 }
 ],
 "mean": [
@@ -6095,6 +6095,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_f96d8d3472",
+"kind": "consequence",
+"text": "The water arrives for Sessy and reaches the family, who now remember a wet floor that morning.",
+"code": "water.interactwith(family){ family.receives(water.sessy); family.remembers(sessy, 'water on the floor'); family.state('wet'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "family"
 }
 ],
 "miami": [
@@ -12259,16 +12269,6 @@
 ],
 "ikorodu": [
 {
-"id": "wt_19bd44094e",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu meets the risk figure.",
-"code": "ikorodu.meets(risk_figure);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w20",
-"other": null
-},
-{
 "id": "wf_4ba4be21ef",
 "kind": "consequence",
 "text": "The ikorodu now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
@@ -12307,6 +12307,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_ad4b2c973f",
+"kind": "consequence",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_nov.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 }
 ],
 "ngozi": [
@@ -16905,16 +16915,6 @@
 ],
 "family": [
 {
-"id": "wt_c411519ab5",
-"kind": "state",
-"text": "Family hide guess: i am family, my best guess",
-"code": "family.hide(guess);",
-"author": "cos",
-"run": "run-788e05",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_fd28868a50",
 "kind": "state",
 "text": "Family hide wear: still wear their wigs? nnb, rest",
@@ -16953,6 +16953,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_3cfb2c201f",
+"kind": "consequence",
+"text": "The family tucks the yupepu away in the bed's shoebox, and Sessy remembers it is there.",
+"code": "family.interactwith(bed){ bed.receives(family.yupepu); family.remembers(sessy, 'yupepu in the shoebox'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "bed"
 }
 ],
 "seniorboys": [
@@ -21021,16 +21031,6 @@
 ],
 "billionaires": [
 {
-"id": "wt_f42e2f4027",
-"kind": "func_call",
-"text": "The billionaires hears it (because person.rest(what=ywah:Thing) from j19).",
-"code": "billionaires.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_af0257d0dc",
 "kind": "func_call",
 "text": "The billionaires hears it (because person.rest(what=ywah:Thing) from j19).",
@@ -21069,6 +21069,16 @@
 "run": "run-6fb0c0",
 "card": "w14",
 "other": null
+},
+{
+"id": "wf_38d7c26962",
+"kind": "consequence",
+"text": "Yesterday's billionaires, who paid the scam in run-17efb0, now hear the bed rest after the water, so the scam is remembered in two places.",
+"code": "billionaires.interactwith(bed){ bed.receives(billionaires.scam); bed.remembers(sessy, 'scam paid yesterday'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "bed"
 }
 ],
 "twoyearstretch": [
@@ -21381,6 +21391,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_ec8ab67c74",
+"kind": "consequence",
+"text": "The temptation breaks while Sessy is wearing the wet clothes, and the water keeps a record of it.",
+"code": "temptation.interactwith(water){ water.receives(temptation.wearing); water.remembers(sessy, 'wet clothes'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "water"
 }
 ],
 "dirt": [
@@ -21397,72 +21417,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_780e57461d",
-"ts": "2026-12-06T04:38:26-0500",
-"a": null,
-"b": "inside",
-"code": "inside.receives(thryd.safe); inside.set('safe', 'internet fun engine');",
-"text": "ripple: inside.receives(thryd.safe); inside.set('safe', 'internet fun engine');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j16"
-},
-{
-"id": "wt_6948b62a82",
-"ts": "2026-12-06T04:38:26-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(inside.safe); billionaires.set('safe', 'internet fun engine');",
-"text": "ripple: billionaires.receives(inside.safe); billionaires.set('safe', 'internet fun engine');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j16"
-},
-{
-"id": "wt_672e75257f",
-"ts": "2026-12-06T05:09:30-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(juniorboys.bada); billionaires.set('bada', 'juniorboys nobody bada');",
-"text": "ripple: billionaires.receives(juniorboys.bada); billionaires.set('bada', 'juniorboys nobody bada');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j17"
-},
-{
-"id": "wt_a4fca37428",
-"ts": "2026-12-06T05:09:30-0500",
-"a": null,
-"b": "border",
-"code": "border.receives(billionaires.prophecy); border.set('prophecy', 'two cursory glances over both shoulders');",
-"text": "ripple: border.receives(billionaires.prophecy); border.set('prophecy', 'two cursory glances over both shoulders');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j17"
-},
-{
-"id": "wt_c8909cc7b5",
-"ts": "2026-12-06T05:09:30-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(camera.drops); boy.set('drops', 'goes back to her sad reality');",
-"text": "ripple: boy.receives(camera.drops); boy.set('drops', 'goes back to her sad reality');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j17"
-},
-{
-"id": "wt_5e8a70f184",
-"ts": "2026-12-06T05:09:30-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(boy.drops); billionaires.set('drops', 'goes back to her sad reality');",
-"text": "ripple: billionaires.receives(boy.drops); billionaires.set('drops', 'goes back to her sad reality');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j17"
-},
 {
 "id": "wf_22c18e383f",
 "ts": "2026-12-06T05:15:52-0500",
@@ -21836,6 +21790,72 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "w23"
+},
+{
+"id": "wf_ad4b2c973f",
+"ts": "2026-12-06T10:24:41-0500",
+"a": "notnotnotnotyn_nov",
+"b": "ikorodu",
+"code": "notnotnotnotyn_nov.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_nov.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
+},
+{
+"id": "wf_3cfb2c201f",
+"ts": "2026-12-06T10:25:45-0500",
+"a": "bed",
+"b": "family",
+"code": "family.interactwith(bed){ bed.receives(family.yupepu); family.remembers(sessy, 'yupepu in the shoebox'); }",
+"text": "The family tucks the yupepu away in the bed's shoebox, and Sessy remembers it is there.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13"
+},
+{
+"id": "wf_f96d8d3472",
+"ts": "2026-12-06T10:25:45-0500",
+"a": "family",
+"b": "water",
+"code": "water.interactwith(family){ family.receives(water.sessy); family.remembers(sessy, 'water on the floor'); family.state('wet'); }",
+"text": "The water arrives for Sessy and reaches the family, who now remember a wet floor that morning.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13"
+},
+{
+"id": "wf_ec8ab67c74",
+"ts": "2026-12-06T10:25:45-0500",
+"a": "water",
+"b": "temptation",
+"code": "temptation.interactwith(water){ water.receives(temptation.wearing); water.remembers(sessy, 'wet clothes'); }",
+"text": "The temptation breaks while Sessy is wearing the wet clothes, and the water keeps a record of it.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13"
+},
+{
+"id": "wf_3d15b208f6",
+"ts": "2026-12-06T10:25:45-0500",
+"a": "camera",
+"b": "oyinboman",
+"code": "oyinboman.interactwith(camera){ camera.receives(oyinboman.sound); camera.remembers(sessy, 'sound from oyinboman'); }; boy.receives(camera.sound);",
+"text": "The oyinboman gives the sound to the camera he sent yesterday, so the camera now holds the sound and the camera's boy knows it.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13"
+},
+{
+"id": "wf_38d7c26962",
+"ts": "2026-12-06T10:25:45-0500",
+"a": "bed",
+"b": "billionaires",
+"code": "billionaires.interactwith(bed){ bed.receives(billionaires.scam); bed.remembers(sessy, 'scam paid yesterday'); }",
+"text": "Yesterday's billionaires, who paid the scam in run-17efb0, now hear the bed rest after the water, so the scam is remembered in two places.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13"
 }
 ],
 "memories": [
@@ -21939,5 +21959,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T07:52:46-0500"
+"updated": "2026-12-06T10:26:39-0500"
 }
