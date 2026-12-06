@@ -6119,7 +6119,7 @@
   },
   "run-ff3591": {
    "forked_from": "safe:e5d714f5593c",
-   "head": "9192b69020",
+   "head": "f0881baf29",
    "commits": [
     {
      "id": "e9987b5862",
@@ -7499,7 +7499,7 @@
      }
     },
     {
-     "id": "38798b6744",
+     "id": "3d92ba37b0",
      "parent": "df19276bc2",
      "branch": "run-ff3591",
      "job": "j16",
@@ -7523,16 +7523,48 @@
         "code": "victoria_island.passes(can_model_hear);",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_75aa3e8ddc",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('theyve');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_8ed08131bc",
+        "object": "ancestors",
+        "kind": "func_call",
+        "code": "ancestors.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_75aa3e8ddc"
+       },
+       {
+        "id": "wt_4ecc3dff80",
+        "object": "bed",
+        "kind": "func_call",
+        "code": "bed.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_75aa3e8ddc"
+       },
+       {
+        "id": "wt_425391966e",
+        "object": "brother",
+        "kind": "func_call",
+        "code": "brother.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_75aa3e8ddc"
        }
       ],
-      "facts_total": 2,
+      "facts_total": 6,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "9192b69020",
-     "parent": "38798b6744",
+     "id": "f0881baf29",
+     "parent": "3d92ba37b0",
      "branch": "run-ff3591",
      "job": "j20",
      "at": "2026-12-05T15:05:07-0500",
@@ -42885,7 +42917,7 @@
   "run-9780ba": "feaff82f5b",
   "run-b9b963": "32f016232b",
   "run-0bd7c0": "13d5d72036",
-  "run-ff3591": "9192b69020",
+  "run-ff3591": "f0881baf29",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
@@ -42914,5 +42946,5 @@
   "run-10dc": "aa402341f0"
  },
  "commits": 382,
- "updated": "2026-12-05T18:59:03-05:00"
+ "updated": "2026-12-05T19:54:26-05:00"
 }
