@@ -2457,16 +2457,6 @@
 ],
 "bus": [
 {
-"id": "wf_f29262a8af",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
-"code": "lady.interactwith(bus){ bus.receives(lady.shirt); bus.remembers(bisola, 'green shirt'); bus.tucks(lady, 'ikeja laundromat receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j8",
-"other": "lady"
-},
-{
 "id": "wf_7f2881819a",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the bus, and Bisola reads the name twice.",
@@ -2505,6 +2495,16 @@
 "run": "run-17efb0",
 "card": "w18",
 "other": null
+},
+{
+"id": "wf_4ba1ae0b51",
+"kind": "consequence",
+"text": "The bus now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"code": "chair.interactwith(bus){ bus.receives(chair.something); }",
+"author": "cos",
+"run": "run-17efb0",
+"card": "w4",
+"other": "chair"
 }
 ],
 "hands": [
@@ -11513,16 +11513,6 @@
 ],
 "notnotnotnotyn_jan_figure": [
 {
-"id": "wt_b13ad732d9",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn jan figure meets the rokokun figure.",
-"code": "notnotnotnotyn_jan_figure.meets(rokokun_figure);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
 "id": "wt_18e9f04f4c",
 "kind": "call",
 "text": "Someone at the projector tapped the notnotnotnotyn jan figure and made it grow.",
@@ -11560,6 +11550,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w27",
+"other": null
+},
+{
+"id": "wt_cbfe1ede43",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn jan figure passes over the people scene figure.",
+"code": "notnotnotnotyn_jan_figure.passes(people_scene_figure);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w18",
 "other": null
 }
 ],
@@ -21028,20 +21028,21 @@
 "card": "w18",
 "other": "ikorodu_marina"
 }
+],
+"even_aliens_put": [
+{
+"id": "wt_f6c5f99bac",
+"kind": "func_call",
+"text": "Someone at the projector saw the even aliens put gets tangled up with the africans heaven figure.",
+"code": "even_aliens_put.interactwith(africans_heaven_figure);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w18",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_c1bd6f52ef",
-"ts": "2026-12-05T18:58:57-0500",
-"a": "can_model_hear",
-"b": "victoria_island",
-"code": "can_model_hear.interactwith(victoria_island){ victoria_island.receives(can_model_hear.code); victoria_island.remembers(ejiro, 'juju code'); }",
-"text": "The victoria island leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j2"
-},
 {
 "id": "wt_10ce80328b",
 "ts": "2026-12-05T20:16:31-0500",
@@ -21470,6 +21471,17 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "w18"
+},
+{
+"id": "wf_4ba1ae0b51",
+"ts": "2026-12-06T05:29:52-0500",
+"a": "chair",
+"b": "bus",
+"code": "chair.interactwith(bus){ bus.receives(chair.something); }",
+"text": "The bus now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
+"author": "cos",
+"run": "run-17efb0",
+"card": "w4"
 }
 ],
 "memories": [
@@ -21573,5 +21585,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:28:56-0500"
+"updated": "2026-12-06T05:29:52-0500"
 }
