@@ -2153,16 +2153,6 @@
 ],
 "laptop": [
 {
-"id": "wf_24cb9730c9",
-"kind": "consequence",
-"text": "The laptop leaves with a Danfo speaker note with Bisola's name and 'egbe note' on it.",
-"code": "might_rich_but.interactwith(laptop){ laptop.receives(might_rich_but.note); laptop.remembers(bisola, 'egbe note'); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w",
-"other": "might_rich_but"
-},
-{
 "id": "wt_cd2815060d",
 "kind": "consequence",
 "text": "The call from brother shows as answered on the laptop screen.",
@@ -2171,6 +2161,16 @@
 "run": "run-ff3591",
 "card": "w12",
 "other": "brother"
+},
+{
+"id": "wf_7e69744b4c",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(laptop){ laptop.receives(ibidunni_oyelade.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 },
 {
 "id": "wt_00586a397c",
@@ -7792,6 +7792,16 @@
 "author": "projector",
 "run": "run-10dc",
 "card": "w38",
+"other": null
+},
+{
+"id": "wt_3deb68e452",
+"kind": "func_call",
+"text": "Someone at the projector saw the uch gets tangled up with the father forgive me.",
+"code": "uch.interactwith(father_forgive_me);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w24",
 "other": null
 }
 ],
@@ -21298,31 +21308,31 @@
 "card": "j6",
 "other": "notnotnotnotyn_mar"
 }
+],
+"father_forgive_me": [
+{
+"id": "wt_3c4886764e",
+"kind": "func_call",
+"text": "Someone at the projector saw the father forgive me gets tangled up with the notnotnotnotyn nov figure.",
+"code": "father_forgive_me.interactwith(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-606ed7",
+"card": "w24",
+"other": null
+},
+{
+"id": "wf_dc7970dd14",
+"kind": "consequence",
+"text": "The father forgive me leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(father_forgive_me){ father_forgive_me.receives(notnotnotnotyn_nov.envelope); father_forgive_me.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_4ba4be21ef",
-"ts": "2026-12-05T21:23:51-0500",
-"a": "risk",
-"b": "ikorodu",
-"code": "risk.interactwith(ikorodu){ ikorodu.receives(risk.something); }",
-"text": "The ikorodu now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w14"
-},
-{
-"id": "wt_5b0c780cf6",
-"ts": "2026-12-05T21:29:36-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(king.love); bed.set('ami', 'love to see it, would wood more');",
-"text": "ripple: bed.receives(king.love); bed.set('ami', 'love to see it, would wood more');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j21"
-},
 {
 "id": "wt_3f66878daf",
 "ts": "2026-12-05T21:29:36-0500",
@@ -21740,6 +21750,28 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_dc7970dd14",
+"ts": "2026-12-06T06:20:43-0500",
+"a": "notnotnotnotyn_nov",
+"b": "father_forgive_me",
+"code": "notnotnotnotyn_nov.interactwith(father_forgive_me){ father_forgive_me.receives(notnotnotnotyn_nov.envelope); father_forgive_me.remembers(bisola, 'brown envelope'); }",
+"text": "The father forgive me leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
+},
+{
+"id": "wf_7e69744b4c",
+"ts": "2026-12-06T06:21:38-0500",
+"a": "ibidunni_oyelade",
+"b": "laptop",
+"code": "ibidunni_oyelade.interactwith(laptop){ laptop.receives(ibidunni_oyelade.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21843,5 +21875,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T06:18:07-0500"
+"updated": "2026-12-06T06:21:38-0500"
 }
