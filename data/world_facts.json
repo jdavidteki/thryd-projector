@@ -2761,16 +2761,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_4e5bacc8bd",
-"kind": "state",
-"text": "Cell phone interacts with bed.",
-"code": "cell_phone.interactwith(bed);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_6504cd4817",
 "kind": "state",
 "text": "Cell phone interacts with thryd.",
@@ -2799,6 +2789,16 @@
 "run": "run-ff3591",
 "card": "j22",
 "other": null
+},
+{
+"id": "wf_ad782126f2",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(cell_phone){ cell_phone.receives(ibidunni_oyelade.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 },
 {
 "id": "wt_775c701ecb",
@@ -12259,16 +12259,6 @@
 ],
 "ikorodu": [
 {
-"id": "wf_7b068d0bb0",
-"kind": "consequence",
-"text": "The ikorodu now remembers the zebra: Someone at the projector saw the zebra meets the sports ball.",
-"code": "zebra.interactwith(ikorodu){ ikorodu.receives(zebra.something); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w20",
-"other": "zebra"
-},
-{
 "id": "wt_19bd44094e",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu meets the risk figure.",
@@ -12307,6 +12297,16 @@
 "run": "run-17efb0",
 "card": "w19",
 "other": null
+},
+{
+"id": "wf_0760faf48f",
+"kind": "consequence",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(ikorodu){ ikorodu.receives(sports_ball.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "ngozi": [
@@ -21386,28 +21386,6 @@
 },
 "consequences": [
 {
-"id": "wt_bdb1254837",
-"ts": "2026-12-05T21:59:07-0500",
-"a": null,
-"b": "actual_end_boredom",
-"code": "actual_end_boredom.receives(uncle.age); actual_end_boredom.set('age', 'uncle. only blood');",
-"text": "ripple: actual_end_boredom.receives(uncle.age); actual_end_boredom.set('age', 'uncle. only blood');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j22"
-},
-{
-"id": "wt_9a8348b55e",
-"ts": "2026-12-05T21:59:07-0500",
-"a": null,
-"b": "against_all_odds_figure",
-"code": "against_all_odds_figure.receives(bed.straight); against_all_odds_figure.set('straight', 'should it go');",
-"text": "ripple: against_all_odds_figure.receives(bed.straight); against_all_odds_figure.set('straight', 'should it go');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j22"
-},
-{
 "id": "wt_b0cde07b3e",
 "ts": "2026-12-06T04:38:26-0500",
 "a": null,
@@ -21824,6 +21802,28 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j3"
+},
+{
+"id": "wf_ad782126f2",
+"ts": "2026-12-06T07:28:11-0500",
+"a": "ibidunni_oyelade",
+"b": "cell_phone",
+"code": "ibidunni_oyelade.interactwith(cell_phone){ cell_phone.receives(ibidunni_oyelade.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
+},
+{
+"id": "wf_0760faf48f",
+"ts": "2026-12-06T07:29:58-0500",
+"a": "sports_ball",
+"b": "ikorodu",
+"code": "sports_ball.interactwith(ikorodu){ ikorodu.receives(sports_ball.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21927,5 +21927,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T07:21:14-0500"
+"updated": "2026-12-06T07:29:58-0500"
 }
