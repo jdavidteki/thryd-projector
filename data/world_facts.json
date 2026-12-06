@@ -12139,16 +12139,6 @@
 ],
 "ikorodu": [
 {
-"id": "wt_6124cc16c4",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu passes over the sports ball.",
-"code": "ikorodu.passes(sports_ball);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w28",
-"other": null
-},
-{
 "id": "wt_acec539605",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu meets the mount mercy.",
@@ -12187,6 +12177,16 @@
 "run": "run-ff3591",
 "card": "w20",
 "other": "zebra"
+},
+{
+"id": "wt_19bd44094e",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikorodu meets the risk figure.",
+"code": "ikorodu.meets(risk_figure);",
+"author": "projector",
+"run": "run-ff3591",
+"card": "w20",
+"other": null
 }
 ],
 "ngozi": [
@@ -20652,20 +20652,21 @@
 "card": "j20",
 "other": null
 }
+],
+"cake_by_ocean": [
+{
+"id": "wf_607b9561bb",
+"kind": "consequence",
+"text": "The cake by ocean now remembers the wynwood: Wynwood love love: i love him.",
+"code": "wynwood.interactwith(cake_by_ocean){ cake_by_ocean.receives(wynwood.something); }",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j25",
+"other": "wynwood"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_17009d57d0",
-"ts": "2026-12-05T17:48:43-0500",
-"a": null,
-"b": "cell_phone",
-"code": "cell_phone.receives(thryd.mid); cell_phone.set('mid', 'thryd eez working');",
-"text": "ripple: cell_phone.receives(thryd.mid); cell_phone.set('mid', 'thryd eez working');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j13"
-},
 {
 "id": "wf_85fdb3f540",
 "ts": "2026-12-05T17:51:31-0500",
@@ -21094,6 +21095,17 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j20"
+},
+{
+"id": "wf_607b9561bb",
+"ts": "2026-12-05T21:22:04-0500",
+"a": "wynwood",
+"b": "cake_by_ocean",
+"code": "wynwood.interactwith(cake_by_ocean){ cake_by_ocean.receives(wynwood.something); }",
+"text": "The cake by ocean now remembers the wynwood: Wynwood love love: i love him.",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j25"
 }
 ],
 "memories": [
@@ -21197,5 +21209,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T21:21:11-0500"
+"updated": "2026-12-05T21:22:04-0500"
 }
