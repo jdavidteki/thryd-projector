@@ -3035,16 +3035,6 @@
 ],
 "bed": [
 {
-"id": "wt_72bed4fddf",
-"kind": "func_call",
-"text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
-"code": "bed.hears(person, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_66fcf7fd43",
 "kind": "func_call",
 "text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
@@ -3073,6 +3063,16 @@
 "run": "run-17efb0",
 "card": "w19",
 "other": null
+},
+{
+"id": "wf_6d4f4263c3",
+"kind": "consequence",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(bed){ bed.receives(ibidunni_oyelade.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 },
 {
 "id": "wt_740c0937a2",
@@ -21376,17 +21376,6 @@
 },
 "consequences": [
 {
-"id": "wt_18f13cf84c",
-"ts": "2026-12-05T21:59:07-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(cell_phone.mid); bed.set('ami', 'i want to hammer now, say something, unanswered call mid-take');",
-"text": "ripple: bed.receives(cell_phone.mid); bed.set('ami', 'i want to hammer now, say something, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j22"
-},
-{
 "id": "wt_31dca62e70",
 "ts": "2026-12-05T21:59:07-0500",
 "a": null,
@@ -21814,6 +21803,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_6d4f4263c3",
+"ts": "2026-12-06T07:06:21-0500",
+"a": "ibidunni_oyelade",
+"b": "bed",
+"code": "ibidunni_oyelade.interactwith(bed){ bed.receives(ibidunni_oyelade.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21917,5 +21917,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T06:52:15-0500"
+"updated": "2026-12-06T07:06:21-0500"
 }
