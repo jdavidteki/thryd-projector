@@ -38285,11 +38285,13 @@
    "args": [
     "jesuyear",
     "visualize",
-    "lttb"
+    "lttb",
+    "object"
    ],
    "runs": [
     "run-606ed7",
-    "run-10dc"
+    "run-10dc",
+    "run-ff3591"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -38299,8 +38301,34 @@
     "emoji": "🏮",
     "at": "2026-11-29T13:46:49-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "thryd.set(object)",
+     "emoji": "🦀",
+     "arg": "object",
+     "run": "run-ff3591",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "- daz what nau call that #thryd:object",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The last run ended on \"you’ve never seen love in your life\", \"your babe dey come\", \"see all this wahala, where ideas control reality\" and \"daz what nau call that #thryd:object\".",
+     "consequence_job": "j17",
+     "resolved": "thryd.set(what=object:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "object",
+       "from_run": "run-ff3591",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.set(lttb)",
      "emoji": "🫏",
@@ -38394,35 +38422,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "god.set",
-     "title": "god.set(sbk)",
-     "run": "run-10dc",
-     "job": "j29",
-     "at": "2026-12-02T19:49:51-05:00",
+     "id": "fstt.set",
+     "title": "fstt.set(idiot)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
      "why": "same method"
     },
     {
-     "id": "juniorboys.set",
-     "title": "juniorboys.set(two)",
-     "run": "run-10dc",
-     "job": "j28",
-     "at": "2026-12-02T06:58:19-05:00",
+     "id": "bed.set",
+     "title": "bed.set(nigeria)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
      "why": "same method"
     },
     {
-     "id": "inside.set",
-     "title": "inside.set(baby)",
-     "run": "run-10dc",
-     "job": "j27",
-     "at": "2026-12-02T04:53:20-05:00",
+     "id": "life.set",
+     "title": "life.set(hard)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(money)",
-     "run": "run-10dc",
-     "job": "j26",
-     "at": "2026-12-02T02:21:52-05:00",
+     "id": "brother.set",
+     "title": "brother.set(life)",
+     "run": "run-ff3591",
+     "job": "j11",
+     "at": "2026-12-05T03:36:15-05:00",
      "why": "same method"
     }
    ],
@@ -57052,12 +57080,12 @@
      "tweets": [],
      "consequence": "Back home your phone lies face down on the bed, filling up with missed calls from the old boys crowning you king of content, and for once you let it ring.",
      "consequence_job": "j15",
-     "resolved": "taiwo.interactwith(what=bed:Thing) from j14",
+     "resolved": "taiwo.interactwith(what=cellphonemissed:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bed",
+       "instance": "cellphonemissed",
        "from_run": "run-ff3591",
        "from_job": "j14",
        "source": "pick"
@@ -57682,7 +57710,8 @@
    "object": "bed",
    "method": "receives",
    "args": [
-    "cell_phone.missed"
+    "cell_phone.missed",
+    "egbe.notyn"
    ],
    "runs": [
     "run-ff3591"
@@ -57695,8 +57724,34 @@
     "emoji": "🧭",
     "at": "2026-12-05T18:11:54-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "bed.receives(egbe.notyn)",
+     "emoji": "🦉",
+     "arg": "egbe.notyn",
+     "run": "run-ff3591",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "you’ve never seen love in your life",
+       "year": "2021"
+      }
+     ],
+     "consequence": "Where things stand: A week has passed.",
+     "consequence_job": "j17",
+     "resolved": "bed.receives(what=object:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "object",
+       "from_run": "run-ff3591",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "bed.receives(cell_phone.missed)",
      "emoji": "🧭",
@@ -57742,6 +57797,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "life.receives",
+     "title": "life.receives(bed.mid)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.receives",
+     "title": "bed.receives(cell_phone.missed)",
+     "run": "run-ff3591",
+     "job": "j14",
+     "at": "2026-12-05T18:11:54-05:00",
+     "why": "same method"
+    },
+    {
      "id": "thryd.receives",
      "title": "thryd.receives(bed.mid)",
      "run": "run-ff3591",
@@ -57755,22 +57826,6 @@
      "run": "run-ff3591",
      "job": "j12",
      "at": "2026-12-05T15:30:53-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.receives",
-     "title": "thryd.receives(bed.unanswered)",
-     "run": "run-ff3591",
-     "job": "j11",
-     "at": "2026-12-05T03:36:15-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "endbadgovernance.receives",
-     "title": "endbadgovernance.receives(bed.mid)",
-     "run": "run-ff3591",
-     "job": "j10",
-     "at": "2026-12-05T03:20:54-05:00",
      "why": "same method"
     }
    ],
@@ -58164,6 +58219,192 @@
    ],
    "faded": false,
    "last_run": "run-ff3591"
+  },
+  "cell_phone.interactwith": {
+   "object": "cell_phone",
+   "method": "interactwith",
+   "args": [
+    "bed"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j16",
+    "card": "w16",
+    "title": "cell_phone.interactwith(bed)",
+    "emoji": "🐌",
+    "at": "2026-12-05T20:16:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cell_phone.interactwith(bed)",
+     "emoji": "🐌",
+     "arg": "bed",
+     "run": "run-ff3591",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "Where things stand: A week has passed.",
+     "consequence_job": "j17",
+     "resolved": "cell_phone.interactwith(what=bed:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bed",
+       "from_run": "run-ff3591",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bed",
+      "first_run": "run-ff3591",
+      "first_job": "j10"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "juniorgirls.interactwith",
+     "title": "juniorgirls.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "taiwo.interactwith",
+     "title": "taiwo.interactwith(bed)",
+     "run": "run-ff3591",
+     "job": "j14",
+     "at": "2026-12-05T18:11:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.interactwith",
+     "title": "thryd.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j13",
+     "at": "2026-12-05T17:48:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.interactwith",
+     "title": "bed.interactwith(taiwo)",
+     "run": "run-ff3591",
+     "job": "j12",
+     "at": "2026-12-05T15:30:53-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "egbe.give": {
+   "object": "egbe",
+   "method": "give",
+   "args": [
+    "wahala"
+   ],
+   "runs": [
+    "run-ff3591"
+   ],
+   "defined": {
+    "run": "run-ff3591",
+    "job": "j16",
+    "card": "w16",
+    "title": "egbe.give(wahala)",
+    "emoji": "🍋",
+    "at": "2026-12-05T20:16:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "egbe.give(wahala)",
+     "emoji": "🍋",
+     "arg": "wahala",
+     "run": "run-ff3591",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "What just happened: The last run ended on \"you’ve never seen love in your life\", \"your babe dey come\", \"see all this wahala, where ideas control reality\" and \"daz what nau call that #thryd:object\".",
+     "consequence_job": "j17",
+     "resolved": "egbe.give(what=wahala:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "wahala",
+       "from_run": "run-ff3591",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "wahala",
+      "first_run": "run-10dc",
+      "first_job": "j15"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "jesus.give",
+     "title": "jesus.give(seniorboys)",
+     "run": "run-3a15d2",
+     "job": "j17",
+     "at": "2026-12-05T02:35:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "endsars.give",
+     "title": "endsars.give(endsarsmemorial)",
+     "run": "run-3a15d2",
+     "job": "j16",
+     "at": "2026-12-05T02:01:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ibhb.give",
+     "title": "ibhb.give(happening)",
+     "run": "run-3a15d2",
+     "job": "j15",
+     "at": "2026-12-05T01:40:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "gods.give",
+     "title": "gods.give(executable)",
+     "run": "run-3a15d2",
+     "job": "j14",
+     "at": "2026-12-05T01:10:09-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -62716,6 +62957,9 @@
   "cashew_nut_belly_figure": [
    "person.rest"
   ],
+  "cell_phone": [
+   "cell_phone.interactwith"
+  ],
   "certain_individuals_figure": [
    "person.rest"
   ],
@@ -62789,6 +63033,7 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "cell_phone.interactwith",
    "person.rest"
   ],
   "cooler_subject_2_fifth": [
@@ -62878,8 +63123,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -63071,7 +63316,8 @@
    "eez.track"
   ],
   "egbe": [
-   "egbe.set"
+   "egbe.set",
+   "egbe.give"
   ],
   "ehen": [
    "ehen.serious"
@@ -88372,6 +88618,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -88391,7 +88639,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -88400,6 +88649,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -88419,7 +88670,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -88428,6 +88680,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -88447,7 +88701,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -88456,6 +88711,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -88475,7 +88732,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -88484,6 +88742,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -88503,7 +88763,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -88512,6 +88773,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -88531,11 +88794,20 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
   "say_sorry_figure": [
+   {
+    "scope": "safe",
+    "from": "907de4b44393",
+    "title": "1221. through the wire 2",
+    "funcs": [
+     "thryd.set"
+    ]
+   },
    {
     "scope": "safe",
     "from": "cf04ca8c5056",
@@ -89795,6 +90067,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89814,7 +90088,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -89823,6 +90098,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89842,7 +90119,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -89851,6 +90129,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89870,7 +90150,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -89879,6 +90160,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89898,7 +90181,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -89907,6 +90191,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89926,7 +90212,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -89935,6 +90222,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89954,7 +90243,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -89963,6 +90253,8 @@
     "scope": "run",
     "from": "run-ff3591",
     "funcs": [
+     "egbe.give",
+     "cell_phone.interactwith",
      "life.receives",
      "juniorgirls.interactwith",
      "fstt.set",
@@ -89982,7 +90274,8 @@
      "thryd.interactwith",
      "life.set",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "thryd.set"
     ]
    }
   ],
@@ -94747,6 +95040,7 @@
   "run-ff3591": {
    "safe": "e5d714f5593c",
    "funcs": [
+    "thryd.set",
     "thryd.receives",
     "seniorboys.receives",
     "life.set",
@@ -94766,7 +95060,9 @@
     "king.remembers",
     "fstt.set",
     "juniorgirls.interactwith",
-    "life.receives"
+    "life.receives",
+    "cell_phone.interactwith",
+    "egbe.give"
    ]
   },
   "run-g1-A": {
@@ -96857,6 +97153,13 @@
    ],
    "runs": []
   },
+  "907de4b44393": {
+   "title": "1221. through the wire 2",
+   "funcs": [
+    "thryd.set"
+   ],
+   "runs": []
+  },
   "90d1c21dc449": {
    "title": "627. how to [[find the premiere]]",
    "funcs": [
@@ -97061,7 +97364,8 @@
    "title": "spiritual grievances: the song of an african girl",
    "funcs": [
     "feminist.coalition",
-    "family.hide"
+    "family.hide",
+    "bed.receives"
    ],
    "runs": []
   },
@@ -98110,6 +98414,7 @@
   "e5d714f5593c": {
    "title": "stronga",
    "funcs": [
+    "thryd.set",
     "thryd.receives",
     "seniorboys.receives",
     "life.set",
@@ -98129,7 +98434,9 @@
     "king.remembers",
     "fstt.set",
     "juniorgirls.interactwith",
-    "life.receives"
+    "life.receives",
+    "cell_phone.interactwith",
+    "egbe.give"
    ],
    "runs": [
     "run-ff3591"
@@ -99109,7 +99416,8 @@
    "09dc204dfd9a"
   ],
   "1*VFhnviNh5grrNUCvfL3biA.gif": [
-   "cf04ca8c5056"
+   "cf04ca8c5056",
+   "907de4b44393"
   ],
   "1*o8lxjUSwBzm7LdguTKUlbA.gif": [
    "656b5f5464c5"
@@ -99561,6 +99869,9 @@
   ],
   "1*cxPiorOEixTS9BMkPYr8LA.gif": [
    "741a80eaf54d"
+  ],
+  "1*-8bLxDY6_bR3tuCy1Loh6Q.gif": [
+   "907de4b44393"
   ],
   "1*mLfEONsk52pc8G3JyKOA1A.gif": [
    "cbe47f9b011d"
@@ -101314,7 +101625,8 @@
   "1*VFhnviNh5grrNUCvfL3biA.gif": {
    "runs": [],
    "safes": [
-    "cf04ca8c5056"
+    "cf04ca8c5056",
+    "907de4b44393"
    ]
   }
  },
@@ -101499,6 +101811,9 @@
    "care.on",
    "care.receives"
   ],
+  "cell_phone": [
+   "cell_phone.interactwith"
+  ],
   "chairman": [
    "chairman.check",
    "chairman.read",
@@ -101671,7 +101986,8 @@
    "eez.track"
   ],
   "egbe": [
-   "egbe.set"
+   "egbe.set",
+   "egbe.give"
   ],
   "ehen": [
    "ehen.serious"
@@ -103444,6 +103760,7 @@
   "king": [],
   "fstt": [],
   "juniorgirls": [],
+  "cell_phone": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -103988,6 +104305,7 @@
    "ancestors",
    "bed",
    "brother",
+   "cell_phone",
    "egbe",
    "endbadgovernance",
    "fstt",
@@ -104021,5 +104339,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-05T20:11:04-05:00"
+ "updated": "2026-12-05T20:17:11-05:00"
 }

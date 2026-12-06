@@ -1495,16 +1495,6 @@
 ],
 "egbe": [
 {
-"id": "wf_9b842b2c30",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
-"code": "pure_water_cooler.interactwith(egbe){ egbe.receives(pure_water_cooler.code); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "pure_water_cooler"
-},
-{
 "id": "wf_b3d66ba021",
 "kind": "consequence",
 "text": "As the egbe leaves the Yaba bukka counter, Taiwo's counted change gets folded inside Ejiro's Ttb note, so the juju code now travels with Taiwo's coins.",
@@ -1532,6 +1522,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j9",
+"other": null
+},
+{
+"id": "wt_09b6e1f5c9",
+"kind": "state",
+"text": "Egbe give wahala: ideas control reality",
+"code": "egbe.give(wahala);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
 "other": null
 },
 {
@@ -2741,26 +2741,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_39c31af1b5",
-"kind": "func_call",
-"text": "Someone at the projector saw the cell phone arrives at the cooler.",
-"code": "cell_phone.arrivesat(cooler);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w14",
-"other": null
-},
-{
-"id": "wf_fd66356d22",
-"kind": "consequence",
-"text": "The cell phone now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"code": "cooler.interactwith(cell_phone){ cell_phone.receives(cooler.something); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j1",
-"other": "cooler"
-},
-{
 "id": "wt_59613c1f4c",
 "kind": "consequence",
 "text": "ripple: cell_phone.receives(taiwo.state); cell_phone.set('missed_calls', 'fine. we will vote tomorrow');",
@@ -2778,6 +2758,26 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_10ce80328b",
+"kind": "consequence",
+"text": "ripple: cell_phone.receives(bed.notyn); cell_phone.set('missed_calls', 'never seen love in your life, daz not why, we never see for this industry');",
+"code": "cell_phone.receives(bed.notyn); cell_phone.set('missed_calls', 'never seen love in your life, daz not why, we never see for this industry');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_9aa4bacb76",
+"kind": "state",
+"text": "Cell phone interacts with bed.",
+"code": "cell_phone.interactwith(bed);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
 "other": null
 },
 {
@@ -3015,36 +3015,6 @@
 ],
 "bed": [
 {
-"id": "wt_a1a5808338",
-"kind": "consequence",
-"text": "ripple: bed.receives(thryd.theyve); bed.set('theyve', 'thryd ve waiting, unanswered call mid-take');",
-"code": "bed.receives(thryd.theyve); bed.set('theyve', 'thryd ve waiting, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_e2cf204b32",
-"kind": "consequence",
-"text": "ripple: bed.receives(fstt.idiot); bed.set('idiot', 'to carry for wyeh i dey, unanswered call mid-take');",
-"code": "bed.receives(fstt.idiot); bed.set('idiot', 'to carry for wyeh i dey, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_cc5b692357",
-"kind": "consequence",
-"text": "ripple: bed.receives(juniorgirls.state); bed.set('state', 'say something, unanswered call mid-take');",
-"code": "bed.receives(juniorgirls.state); bed.set('state', 'say something, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_4ecc3dff80",
 "kind": "func_call",
 "text": "The bed hears it (because person.rest(what=theyve:Thing) from j15).",
@@ -3052,6 +3022,36 @@
 "author": "projector",
 "run": "run-ff3591",
 "card": "w16",
+"other": null
+},
+{
+"id": "wt_a9d39e74f9",
+"kind": "state",
+"text": "Bed receives egbe.notyn.",
+"code": "bed.receives(egbe.notyn);",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_52e086f288",
+"kind": "consequence",
+"text": "ripple: bed.receives(egbe.wahala); bed.set('notyn', 'ideas control reality, we never see for this industry');",
+"code": "bed.receives(egbe.wahala); bed.set('notyn', 'ideas control reality, we never see for this industry');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_00ce274348",
+"kind": "consequence",
+"text": "ripple: bed.receives(thryd.object); bed.set('straight', 'object, that\\\\\\'s a tool! juniorboys');",
+"code": "bed.receives(thryd.object); bed.set('straight', 'object, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
 "other": null
 },
 {
@@ -8401,16 +8401,6 @@
 ],
 "thryd": [
 {
-"id": "wt_baa9efe629",
-"kind": "state",
-"text": "Thryd remembers ami: e looks like",
-"code": "thryd.set('ami', 'e looks like');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_dc692eb7b1",
 "kind": "state",
 "text": "Thryd interacts with taiwo.",
@@ -8438,6 +8428,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_cf1f226166",
+"kind": "state",
+"text": "Thryd sets object: object",
+"code": "thryd.set('object', 'object');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
 "other": null
 },
 {
@@ -16787,16 +16787,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_19bd7381bb",
-"kind": "state",
-"text": "Seniorboys break become: become someone we no longer recognize",
-"code": "seniorboys.break(become);",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_f0b596126b",
 "kind": "state",
 "text": "Seniorboys receives bed.mid.",
@@ -16834,6 +16824,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_7222d6de4c",
+"kind": "consequence",
+"text": "ripple: seniorboys.receives(cell_phone.missed_calls); seniorboys.set('missed_calls', 'babe dey come, daz not why');",
+"code": "seniorboys.receives(cell_phone.missed_calls); seniorboys.set('missed_calls', 'babe dey come, daz not why');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16",
 "other": null
 }
 ],
@@ -20582,50 +20582,6 @@
 },
 "consequences": [
 {
-"id": "wt_086008c192",
-"ts": "2026-12-05T03:36:16-0500",
-"a": null,
-"b": "cell_phone",
-"code": "cell_phone.receives(thryd.unanswered); cell_phone.set('missed_calls', 'go fit to thryd dat line');",
-"text": "ripple: cell_phone.receives(thryd.unanswered); cell_phone.set('missed_calls', 'go fit to thryd dat line');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j11"
-},
-{
-"id": "wt_72e5395596",
-"ts": "2026-12-05T03:36:16-0500",
-"a": null,
-"b": "tea_bread_stall",
-"code": "tea_bread_stall.receives(red_white_cap.brim); tea_bread_stall.set('brim', 'time line comes, egbe meeting time, empty');",
-"text": "ripple: tea_bread_stall.receives(red_white_cap.brim); tea_bread_stall.set('brim', 'time line comes, egbe meeting time, empty');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j11"
-},
-{
-"id": "wt_85abbb114b",
-"ts": "2026-12-05T03:36:16-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(brother.life); bed.set('life', 'brother! lol transition, unanswered call mid-take');",
-"text": "ripple: bed.receives(brother.life); bed.set('life', 'brother! lol transition, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j11"
-},
-{
-"id": "wf_65418c74b8",
-"ts": "2026-12-05T08:50:41-0500",
-"a": "mount_mercy",
-"b": "ikorodu",
-"code": "mount_mercy.interactwith(ikorodu){ ikorodu.receives(mount_mercy.something); }",
-"text": "The ikorodu now remembers the mount mercy: Someone at the projector saw the mount mercy meets the bowl.",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w13"
-},
-{
 "id": "wf_24cb9730c9",
 "ts": "2026-12-05T10:20:27-0500",
 "a": "might_rich_but",
@@ -21020,6 +20976,50 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j2"
+},
+{
+"id": "wt_10ce80328b",
+"ts": "2026-12-05T20:16:31-0500",
+"a": null,
+"b": "cell_phone",
+"code": "cell_phone.receives(bed.notyn); cell_phone.set('missed_calls', 'never seen love in your life, daz not why, we never see for this industry');",
+"text": "ripple: cell_phone.receives(bed.notyn); cell_phone.set('missed_calls', 'never seen love in your life, daz not why, we never see for this industry');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16"
+},
+{
+"id": "wt_7222d6de4c",
+"ts": "2026-12-05T20:16:31-0500",
+"a": null,
+"b": "seniorboys",
+"code": "seniorboys.receives(cell_phone.missed_calls); seniorboys.set('missed_calls', 'babe dey come, daz not why');",
+"text": "ripple: seniorboys.receives(cell_phone.missed_calls); seniorboys.set('missed_calls', 'babe dey come, daz not why');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16"
+},
+{
+"id": "wt_52e086f288",
+"ts": "2026-12-05T20:16:31-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(egbe.wahala); bed.set('notyn', 'ideas control reality, we never see for this industry');",
+"text": "ripple: bed.receives(egbe.wahala); bed.set('notyn', 'ideas control reality, we never see for this industry');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16"
+},
+{
+"id": "wt_00ce274348",
+"ts": "2026-12-05T20:16:31-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(thryd.object); bed.set('straight', 'object, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: bed.receives(thryd.object); bed.set('straight', 'object, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-ff3591",
+"card": "j16"
 }
 ],
 "memories": [
@@ -21123,5 +21123,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-05T19:54:22-0500"
+"updated": "2026-12-05T20:17:07-0500"
 }
