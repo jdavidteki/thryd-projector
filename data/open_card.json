@@ -93,7 +93,7 @@
  "lines": 36,
  "next_lock_at_lines": 56,
  "lock_open": false,
- "at": "2026-12-06T00:46:26-05:00",
+ "at": "2026-12-06T00:46:38-05:00",
  "pinned": true,
  "last_seat": {
   "job": "j12",
@@ -107,14 +107,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "menu-71be1faa-ac5d-462a-b826-c50ee5677ba2",
-   "type": "menu_action",
-   "status": "done",
-   "job": "j13",
-   "action": "prayer: run-0e8c p2: yes",
-   "note": "held, tap Send all"
-  },
   {
    "event_id": "menu-dcaa84e8-cb9e-4a65-a418-97a1e4c379bf",
    "type": "menu_action",
@@ -201,6 +193,14 @@
    "status": "done",
    "job": "j13",
    "action": "prayer: run-17efb0 p5: no",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-eba2c994-b72b-4a04-9656-cd8179d5c9cd",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j13",
+   "action": "prayer: run-17efb0 p4: no",
    "note": "held, tap Send all"
   }
  ],
@@ -434,24 +434,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 5 answered · 9 listed · 38 sent",
+  "prompt": "🙏 Prayer jobs · 6 answered · 9 listed · 38 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (5)",
-    "value": "prayer: send all 5"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-17efb0 p4: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-17efb0 p4: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-17efb0 p4: no"
+    "label": "📨 Send all answered prayers (6)",
+    "value": "prayer: send all 6"
    },
    {
     "label": "Yes 🙏",
@@ -548,46 +536,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-17efb0 p5: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p4: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p4: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p4: no"
    }
   ],
   "allowCustom": false,
-  "at": "2026-12-06T00:46:24-05:00",
+  "at": "2026-12-06T00:46:37-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 5,
+   "answered": 6,
    "listed": 9,
    "sent": 38
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (5)",
-   "value": "prayer: send all 5",
-   "count": 5
+   "label": "📨 Send all answered prayers (6)",
+   "value": "prayer: send all 6",
+   "count": 6
   },
   "cards": [
-   {
-    "id": "p4",
-    "prompt": "🙏 p4: Tolani asks God to give back the school days the boy lost after 2010. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-17efb0 p4: yes",
-      "safe": "A place opens in the next town's school, and she stops counting the missing weeks. Match cut to the object they were holding."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-17efb0 p4: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-17efb0 p4: no",
-      "safe": "The count stays in her mouth, and the crossing remains the only plan. Cut to a slow push-in on the hands."
-     }
-    ],
-    "from": "submit → billionaires",
-    "run": "run-17efb0"
-   },
    {
     "id": "p3",
     "prompt": "🙏 p3: The boy asks senior Tersee to be his school father if they turn back. Yes, maybe or no?",
@@ -799,6 +775,34 @@
     "answer": "no",
     "answer_label": "No ✋",
     "answered_at": "2026-12-06T00:46:24.539-05:00"
+   },
+   {
+    "id": "p4",
+    "prompt": "🙏 p4: Tolani asks God to give back the school days the boy lost after 2010. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p4: yes",
+      "safe": "A place opens in the next town's school, and she stops counting the missing weeks. Match cut to the object they were holding."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p4: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p4: no",
+      "safe": "The count stays in her mouth, and the crossing remains the only plan. Cut to a slow push-in on the hands."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0",
+    "held": true,
+    "answer": "no",
+    "answer_label": "No ✋",
+    "answered_at": "2026-12-06T00:46:37.194-05:00"
    }
   ],
   "page_size": 5
