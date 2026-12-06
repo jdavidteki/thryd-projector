@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache">
-<title>#thryd projector</title><link rel="icon" href="data:,"><script src="assets/fetch_dedupe.js?v=1"></script><script src="assets/lowheat.js?v=4"></script><link rel="stylesheet" href="assets/projector.css?v=ux12"><link rel="stylesheet" href="assets/alive.css?v=10"><link rel="stylesheet" href="assets/stretchy_bg.css?v=2"></head>
+<title>#thryd projector</title><link rel="icon" href="data:,"><script src="assets/fetch_dedupe.js?v=1"></script><script src="assets/lowheat.js?v=4"></script><link rel="stylesheet" href="assets/projector.css?v=ux12"><link rel="stylesheet" href="assets/alive.css?v=10"><link rel="stylesheet" href="assets/stretchy_bg.css?v=2"><link rel="stylesheet" href="assets/godfeather.css?v=1"></head>
 <body>
 <div id="stage"><img id="bgA" alt="" decoding="async"><img id="bgB" alt="" decoding="async"><div id="ug"></div><div id="cap"></div></div>
 <div id="vignette"></div>
@@ -19,7 +19,7 @@ v678 (Jesuye 4 Dec 2026 "fix the tap to reload bug"): VER always matches data/ve
 data-only commits (news, state, feed, open_card, a new live view) never change "v" and never ask for a reload. A tap does a cache-busted location.replace (sets ?v= and a fresh ?r= so Android does not reuse a cached document when ?v= is already current), then strips ?r= with replaceState. After a successful reload VER matches, so the prompt stays away until a newer v exists. The reload waits until the tab is hidden, or 60 s with no pointer/key and
 no drag, so pictures never vanish mid-view — and it will not reload while yoki/lofi/brown is wanted, so the music is not torn down (v638).
 One auto-reload per version per tab (sessionStorage). The stage, the root URL and ?slides=1
-all keep their own query on reload. */(function(){var VER=698,K='thryd_autover_done',lastAct=Date.now();
+all keep their own query on reload. */(function(){var VER=699,K='thryd_autover_done',lastAct=Date.now();
 function bump(){lastAct=Date.now();}
 ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,bump,{passive:true});});
 function musicOn(){try{var s=window.thrydSound&&thrydSound.state&&thrydSound.state();return !!(s&&s.want&&s.mode&&s.mode!=='off');}catch(e){return false;}}

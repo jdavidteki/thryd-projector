@@ -1,0 +1,59 @@
+/* v699: feathered [[god]] panel
+   Jesuye 5 Dec 2026 staffroom: the black [[god]] background should mix with
+   objects flowing in from the world. He picked mockup A, "Feathered edges".
+   The panel's black fades to transparent at the edges so world cuts drift
+   under the soft rim and seem to dissolve into the dark. The fade lives on
+   a ::before wash only — typeline, buttons, header and story text stay
+   unmasked, unfiltered and crisp. Phone landscape and portrait tighten the
+   halo so the fade still reads when the panel is nearly full-screen. */
+
+#aibox.on,
+#aibox.cards-on{
+  background:transparent !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  isolation:isolate;
+}
+
+#aibox.on::before,
+#aibox.cards-on::before{
+  content:"";
+  position:absolute;
+  inset:-52px;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:36px;
+  background:rgba(10,9,8,.94);
+  -webkit-mask-image:radial-gradient(ellipse 88% 86% at 50% 48%,#000 48%,rgba(0,0,0,.75) 64%,rgba(0,0,0,.35) 80%,transparent 100%);
+  mask-image:radial-gradient(ellipse 88% 86% at 50% 48%,#000 48%,rgba(0,0,0,.75) 64%,rgba(0,0,0,.35) 80%,transparent 100%);
+}
+
+#aibox.on #aihead,
+#aibox.on #aicard,
+#aibox.on #aimenu,
+#aibox.on form.airow,
+#aibox.on .aim,
+#aibox.cards-on #aihead,
+#aibox.cards-on #aicard,
+#aibox.cards-on #aimenu,
+#aibox.cards-on form.airow,
+#aibox.cards-on .aim{
+  position:relative;
+  z-index:2;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  filter:none !important;
+}
+
+@media (max-height:600px),(max-width:520px){
+  #aibox.on::before,
+  #aibox.cards-on::before{
+    inset:-36px;
+    border-radius:28px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 88% at 50% 48%,#000 52%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.35) 84%,transparent 100%);
+    mask-image:radial-gradient(ellipse 90% 88% at 50% 48%,#000 52%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.35) 84%,transparent 100%);
+  }
+}
