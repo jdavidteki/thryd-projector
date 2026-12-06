@@ -1983,16 +1983,6 @@
 ],
 "bird": [
 {
-"id": "wt_38cee5d751",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird passes over the notnotnotnotyn nov figure.",
-"code": "bird.passes(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
 "id": "wt_595793a194",
 "kind": "func_call",
 "text": "Someone at the projector saw the bird gets tangled up with the excuse me figure.",
@@ -2011,6 +2001,16 @@
 "run": "run-17efb0",
 "card": "w18",
 "other": null
+},
+{
+"id": "wf_22c18e383f",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_oct.interactwith(bird){ bird.receives(notnotnotnotyn_oct.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j6",
+"other": "notnotnotnotyn_oct"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -21020,17 +21020,6 @@
 },
 "consequences": [
 {
-"id": "wt_cc5b692357",
-"ts": "2026-12-05T18:35:17-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(juniorgirls.state); bed.set('state', 'say something, unanswered call mid-take');",
-"text": "ripple: bed.receives(juniorgirls.state); bed.set('state', 'say something, unanswered call mid-take');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j15"
-},
-{
 "id": "wt_f29b658998",
 "ts": "2026-12-05T18:35:17-0500",
 "a": null,
@@ -21458,6 +21447,17 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j17"
+},
+{
+"id": "wf_22c18e383f",
+"ts": "2026-12-06T05:15:52-0500",
+"a": "notnotnotnotyn_oct",
+"b": "bird",
+"code": "notnotnotnotyn_oct.interactwith(bird){ bird.receives(notnotnotnotyn_oct.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-17efb0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21561,5 +21561,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:14:08-0500"
+"updated": "2026-12-06T05:15:52-0500"
 }
