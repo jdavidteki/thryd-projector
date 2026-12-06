@@ -3015,16 +3015,6 @@
 ],
 "bed": [
 {
-"id": "wt_fab21e1f94",
-"kind": "state",
-"text": "Bed interacts with king.",
-"code": "bed.interactwith(king);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_18f13cf84c",
 "kind": "consequence",
 "text": "ripple: bed.receives(cell_phone.mid); bed.set('ami', 'i want to hammer now, say something, unanswered call mid-take');",
@@ -3052,6 +3042,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_78916606ed",
+"kind": "func_call",
+"text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
+"code": "bed.hears(person, 'rest');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w14",
 "other": null
 },
 {
@@ -11599,16 +11599,6 @@
 ],
 "person": [
 {
-"id": "wt_d46776289c",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_72b57df691",
 "kind": "func_call",
 "text": "Someone at the projector tapped the tiwa savage friends figure and called person.rest(what=bedunanswered:Thing) from j11, first seated in run-788e05 j4.",
@@ -11646,6 +11636,16 @@
 "author": "projector",
 "run": "run-17efb0",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_73b8a3389d",
+"kind": "func_call",
+"text": "Someone at the projector tapped the person and called person.rest(what=lifemid:Thing) from j22, first seated in run-788e05 j4.",
+"code": "person.rest('lifemid');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w14",
 "other": null
 }
 ],
@@ -20411,16 +20411,6 @@
 ],
 "ancestors": [
 {
-"id": "wt_c8764b99f8",
-"kind": "func_call",
-"text": "The ancestors hears it (because person.rest(what=bedunanswered:Thing) from j11).",
-"code": "ancestors.hears(tiwa_savage_friends_figure, 'rest');",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_9ef8404055",
 "kind": "func_call",
 "text": "The ancestors hears it (because person.rest(what=bed:Thing) from j14).",
@@ -20459,19 +20449,19 @@
 "run": "run-ff3591",
 "card": "j18",
 "other": null
+},
+{
+"id": "wt_f994cc599e",
+"kind": "func_call",
+"text": "The ancestors hears it (because person.rest(what=lifemid:Thing) from j22).",
+"code": "ancestors.hears(person, 'rest');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w14",
+"other": null
 }
 ],
 "brother": [
-{
-"id": "wt_8b901c44e7",
-"kind": "func_call",
-"text": "The brother hears it (because person.rest(what=bedunanswered:Thing) from j11).",
-"code": "brother.hears(oloriburuku_figure, 'rest');",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w12",
-"other": null
-},
 {
 "id": "wt_cd71739684",
 "kind": "func_call",
@@ -20510,6 +20500,16 @@
 "author": "projector",
 "run": "run-ff3591",
 "card": "w16",
+"other": null
+},
+{
+"id": "wt_b7268c4044",
+"kind": "func_call",
+"text": "The brother hears it (because person.rest(what=lifemid:Thing) from j22).",
+"code": "brother.hears(person, 'rest');",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w14",
 "other": null
 }
 ],
@@ -21479,5 +21479,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T03:05:40-0500"
+"updated": "2026-12-06T03:41:21-0500"
 }
