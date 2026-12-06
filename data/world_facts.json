@@ -19711,6 +19711,16 @@
 "run": "run-ff3591",
 "card": "j1",
 "other": "omo_mummy"
+},
+{
+"id": "wt_36b7aaefa4",
+"kind": "func_call",
+"text": "Someone at the projector saw the zebra arrives at the cooler.",
+"code": "zebra.arrivesat(cooler);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w18",
+"other": null
 }
 ],
 "last": [
@@ -21052,20 +21062,21 @@
 "card": "w18",
 "other": "even_aliens_put"
 }
+],
+"tailoring_shop_gbagi": [
+{
+"id": "wf_982634147b",
+"kind": "consequence",
+"text": "The tailoring shop gbagi now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"code": "chair.interactwith(tailoring_shop_gbagi){ tailoring_shop_gbagi.receives(chair.something); }",
+"author": "cos",
+"run": "run-17efb0",
+"card": "w18",
+"other": "chair"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_7222d6de4c",
-"ts": "2026-12-05T20:16:31-0500",
-"a": null,
-"b": "seniorboys",
-"code": "seniorboys.receives(cell_phone.missed_calls); seniorboys.set('missed_calls', 'babe dey come, daz not why');",
-"text": "ripple: seniorboys.receives(cell_phone.missed_calls); seniorboys.set('missed_calls', 'babe dey come, daz not why');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j16"
-},
 {
 "id": "wt_52e086f288",
 "ts": "2026-12-05T20:16:31-0500",
@@ -21494,6 +21505,17 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "w18"
+},
+{
+"id": "wf_982634147b",
+"ts": "2026-12-06T05:32:35-0500",
+"a": "chair",
+"b": "tailoring_shop_gbagi",
+"code": "chair.interactwith(tailoring_shop_gbagi){ tailoring_shop_gbagi.receives(chair.something); }",
+"text": "The tailoring shop gbagi now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"author": "cos",
+"run": "run-17efb0",
+"card": "w18"
 }
 ],
 "memories": [
@@ -21597,5 +21619,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:31:40-0500"
+"updated": "2026-12-06T05:32:35-0500"
 }
