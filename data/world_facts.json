@@ -7671,16 +7671,6 @@
 ],
 "oke_ayo_bus": [
 {
-"id": "wt_cec23f13ff",
-"kind": "func_call",
-"text": "Someone at the projector saw the oke ayo bus pass over the ikorodu.",
-"code": "oke_ayo_bus.passes(ikorodu);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_b0b1ed4c93",
 "kind": "func_call",
 "text": "Someone at the projector saw the oke ayo bus meet the ikorodu.",
@@ -7719,6 +7709,16 @@
 "run": "run-5a58c4",
 "card": "j25",
 "other": "wynwood"
+},
+{
+"id": "wt_395870853a",
+"kind": "func_call",
+"text": "Someone at the projector saw the oke ayo bus arrive at the cooler.",
+"code": "oke_ayo_bus.arrivesat(cooler);",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w13",
+"other": null
 }
 ],
 "abeokuta_parlour": [
@@ -9535,6 +9535,16 @@
 "run": "run-2eb42d",
 "card": "j5",
 "other": "mount_mercy"
+},
+{
+"id": "wf_166607235f",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the uncle ebo, and Bisola reads the name twice.",
+"code": "ibidunni_oyelade.interactwith(uncle_ebo){ uncle_ebo.receives(ibidunni_oyelade.envelope); … }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 }
 ],
 "notnotnotnotyn_mar": [
@@ -21258,17 +21268,6 @@
 },
 "consequences": [
 {
-"id": "wt_ab5f71a7f7",
-"ts": "2026-12-05T21:13:59-0500",
-"a": null,
-"b": "against_all_odds_figure",
-"code": "against_all_odds_figure.receives(oiatotm.hard); against_all_odds_figure.set('hard', 'like how this line eez going');",
-"text": "ripple: against_all_odds_figure.receives(oiatotm.hard); against_all_odds_figure.set('hard', 'like how this line eez going');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j19"
-},
-{
 "id": "wt_44e985c4e9",
 "ts": "2026-12-05T21:21:04-0500",
 "a": null,
@@ -21696,6 +21695,17 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j6"
+},
+{
+"id": "wf_166607235f",
+"ts": "2026-12-06T06:10:00-0500",
+"a": "ibidunni_oyelade",
+"b": "uncle_ebo",
+"code": "ibidunni_oyelade.interactwith(uncle_ebo){ uncle_ebo.receives(ibidunni_oyelade.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the uncle ebo, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -21799,5 +21809,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T06:09:07-0500"
+"updated": "2026-12-06T06:10:00-0500"
 }
