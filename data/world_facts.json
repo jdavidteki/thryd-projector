@@ -10109,16 +10109,6 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_243fd24220",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure gets tangled up with the heat.",
-"code": "people_scene_figure.interactwith(heat);",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_22bd7911e0",
 "kind": "func_call",
 "text": "Someone at the projector saw the people scene figure meets the notnotnotnotyn jan figure.",
@@ -10156,6 +10146,16 @@
 "author": "projector",
 "run": "run-ff3591",
 "card": "w14",
+"other": null
+},
+{
+"id": "wt_30451fb178",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure arrives at the cooler.",
+"code": "people_scene_figure.arrivesat(cooler);",
+"author": "projector",
+"run": "run-17efb0",
+"card": "w19",
 "other": null
 }
 ],
@@ -20645,6 +20645,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": "old_men_see"
+},
+{
+"id": "wf_6885f8d71f",
+"kind": "consequence",
+"text": "The sheep scene now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"code": "chair.interactwith(sheep_scene){ sheep_scene.receives(chair.something); }",
+"author": "cos",
+"run": "run-17efb0",
+"card": "w18",
+"other": "chair"
 }
 ],
 "fantasy_liberty": [
@@ -21102,17 +21112,6 @@
 },
 "consequences": [
 {
-"id": "wt_0168edc86b",
-"ts": "2026-12-05T20:41:37-0500",
-"a": null,
-"b": "cell_phone",
-"code": "cell_phone.receives(bed.hugo); cell_phone.set('dye', 'hurt someone else');",
-"text": "ripple: cell_phone.receives(bed.hugo); cell_phone.set('dye', 'hurt someone else');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j17"
-},
-{
 "id": "wt_413d762782",
 "ts": "2026-12-05T20:41:37-0500",
 "a": null,
@@ -21540,6 +21539,17 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j1"
+},
+{
+"id": "wf_6885f8d71f",
+"ts": "2026-12-06T05:37:13-0500",
+"a": "chair",
+"b": "sheep_scene",
+"code": "chair.interactwith(sheep_scene){ sheep_scene.receives(chair.something); }",
+"text": "The sheep scene now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"author": "cos",
+"run": "run-17efb0",
+"card": "w18"
 }
 ],
 "memories": [
@@ -21643,5 +21653,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T05:35:15-0500"
+"updated": "2026-12-06T05:37:13-0500"
 }
