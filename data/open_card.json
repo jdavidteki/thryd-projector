@@ -93,7 +93,7 @@
  "lines": 36,
  "next_lock_at_lines": 56,
  "lock_open": false,
- "at": "2026-12-06T00:45:25-05:00",
+ "at": "2026-12-06T00:46:26-05:00",
  "pinned": true,
  "last_seat": {
   "job": "j12",
@@ -107,14 +107,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "menu-ab00aaaf-4aa1-4013-bd5f-00e9d338991f",
-   "type": "menu_action",
-   "status": "done",
-   "job": "j13",
-   "action": "prayer: run-cb805f p6: no",
-   "note": "held, tap Send all"
-  },
   {
    "event_id": "menu-71be1faa-ac5d-462a-b826-c50ee5677ba2",
    "type": "menu_action",
@@ -201,6 +193,14 @@
    "status": "done",
    "job": "j13",
    "action": "prayer: run-17efb0 p6: yes",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-089be418-9ffb-49e6-9d5d-5005ad0b1e00",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j13",
+   "action": "prayer: run-17efb0 p5: no",
    "note": "held, tap Send all"
   }
  ],
@@ -434,24 +434,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 4 answered · 9 listed · 38 sent",
+  "prompt": "🙏 Prayer jobs · 5 answered · 9 listed · 38 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (4)",
-    "value": "prayer: send all 4"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-17efb0 p5: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-17efb0 p5: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-17efb0 p5: no"
+    "label": "📨 Send all answered prayers (5)",
+    "value": "prayer: send all 5"
    },
    {
     "label": "Yes 🙏",
@@ -548,46 +536,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-17efb0 p6: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p5: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p5: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p5: no"
    }
   ],
   "allowCustom": false,
-  "at": "2026-12-06T00:45:24-05:00",
+  "at": "2026-12-06T00:46:24-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 4,
+   "answered": 5,
    "listed": 9,
    "sent": 38
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (4)",
-   "value": "prayer: send all 4",
-   "count": 4
+   "label": "📨 Send all answered prayers (5)",
+   "value": "prayer: send all 5",
+   "count": 5
   },
   "cards": [
-   {
-    "id": "p5",
-    "prompt": "🙏 p5: Lola asks God to let the family laugh once more before the crossing. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-17efb0 p5: yes",
-      "safe": "The officer's teasing lands, and even Tolani's shoulders drop. Cut to a slow push-in on the hands."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-17efb0 p5: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-17efb0 p5: no",
-      "safe": "The car stays tight and silent, and nobody finds a joke. Hold a wide two-shot, no cut."
-     }
-    ],
-    "from": "submit → billionaires",
-    "run": "run-17efb0"
-   },
    {
     "id": "p4",
     "prompt": "🙏 p4: Tolani asks God to give back the school days the boy lost after 2010. Yes, maybe or no?",
@@ -795,6 +771,34 @@
     "answer": "yes",
     "answer_label": "Yes 🙏",
     "answered_at": "2026-12-06T00:45:24.487-05:00"
+   },
+   {
+    "id": "p5",
+    "prompt": "🙏 p5: Lola asks God to let the family laugh once more before the crossing. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p5: yes",
+      "safe": "The officer's teasing lands, and even Tolani's shoulders drop. Cut to a slow push-in on the hands."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p5: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p5: no",
+      "safe": "The car stays tight and silent, and nobody finds a joke. Hold a wide two-shot, no cut."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0",
+    "held": true,
+    "answer": "no",
+    "answer_label": "No ✋",
+    "answered_at": "2026-12-06T00:46:24.539-05:00"
    }
   ],
   "page_size": 5
