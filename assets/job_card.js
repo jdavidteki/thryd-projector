@@ -1852,7 +1852,57 @@ function stripTweetUrls(s){
       applyCard(j, 'pages');
     }).catch(()=>{});
   }
+  // v703: the ntfy card lane omits the 🙏 Prayers sheet when it has not changed (sheet_hash only).
+  // Keep the last sheet we received, and fall back to the Pages data/open_card.json copy, so the menu never disappears.
+  const SHEET_STORE = 'thryd_sheet';
+  let lastSheet = null, lastSheetHash = '';
+  function readStoredSheet(){
+    try{
+      const d = JSON.parse(sessionStorage.getItem(SHEET_STORE) || 'null');
+      if(d && d.sheet) return d;
+    }catch(e){}
+    return null;
+  }
+  (function(){ const d = readStoredSheet(); if(d){ lastSheet = d.sheet; lastSheetHash = d.hash || ''; } })();
+  function rememberSheet(sheet, hash){
+    if(!sheet) return;
+    lastSheet = sheet;
+    lastSheetHash = hash || lastSheetHash || '';
+    try{ sessionStorage.setItem(SHEET_STORE, JSON.stringify({hash: lastSheetHash, sheet: lastSheet})); }catch(e){}
+  }
+  function holdSheet(j){
+    if(!j || typeof j !== 'object') return j;
+    if(j.sheet){
+      rememberSheet(j.sheet, j.sheet_hash || '');
+      return j;
+    }
+    if(!lastSheet){
+      const d = readStoredSheet();
+      if(d){ lastSheet = d.sheet; lastSheetHash = d.hash || lastSheetHash; }
+    }
+    if(lastSheet){
+      j = Object.assign({}, j, {sheet: lastSheet});
+      if(!j.sheet_hash && lastSheetHash) j.sheet_hash = lastSheetHash;
+    }
+    return j;
+  }
+  function fillSheetFromPages(){
+    if(lastSheet) return;
+    fetchOpen(8000).then(p => {
+      if(!(p && p.sheet)) return;
+      rememberSheet(p.sheet, p.sheet_hash || '');
+      if(meta && !meta.sheet){
+        meta = Object.assign({}, meta, {sheet: p.sheet, sheet_hash: p.sheet_hash || meta.sheet_hash});
+        if(card){
+          card = Object.assign({}, card, {sheet: p.sheet});
+          try{ if(box() && box().classList.contains('on')) render(); }catch(e){}
+        }
+      }
+    }).catch(()=>{});
+  }
   function applyCard(j, src){
+    j = holdSheet(j);
+    if(j && !j.sheet) fillSheetFromPages();
     cacheBanks(j);
     const v = viewFor(j);
     if(v !== j && (v.preview || v.saving)){ meta = j; settleSent(j); showView(v); return; }

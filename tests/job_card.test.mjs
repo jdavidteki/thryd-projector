@@ -721,3 +721,16 @@ test('v685: #thryd wakes the box on first touch; text/plain keepalive ping, beac
   assert.match(html, /VER=(68[5-9]|69\d)/);
   assert.ok(JSON.parse(ver).v >= 685, 'version only moves forward');
 });
+
+test('v703: lane omits an unchanged prayers sheet; panel keeps the last one and falls back to Pages', ()=>{
+  assert.match(js, /function holdSheet/);
+  assert.match(js, /function rememberSheet/);
+  assert.match(js, /function fillSheetFromPages/);
+  assert.match(js, /sheet_hash/);
+  assert.match(js, /thryd_sheet/);
+  assert.match(js, /j = holdSheet\(j\)/);
+  assert.match(html, /job_card\.js\?v=39/);
+  assert.match(html, /var VER=703,/);
+  const v = JSON.parse(ver);
+  assert.equal(v.v, 703);
+});
