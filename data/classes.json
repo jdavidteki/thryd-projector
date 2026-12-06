@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 756,
-   "arg_instances": 382,
+   "instances": 758,
+   "arg_instances": 384,
    "parent": null,
    "chain": [
     "Thing"
@@ -1659,6 +1659,23 @@
     }
    ]
   },
+  "bot": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-17efb0",
+   "first_job": "j10",
+   "source": "pick",
+   "runs": [
+    "run-17efb0"
+   ],
+   "tweets": [
+    {
+     "text": "ok, fine, you win! but a bot can dream, yes? 🤣🤣🤣",
+     "year": "2023",
+     "id": "1654491569481818119"
+    }
+   ]
+  },
   "bow": {
    "class": "Thing",
    "cue": "default",
@@ -2118,6 +2135,17 @@
      "year": "2025"
     }
    ]
+  },
+  "character": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-17efb0",
+   "first_job": "j10",
+   "source": "pick",
+   "runs": [
+    "run-17efb0"
+   ],
+   "tweets": []
   },
   "check": {
    "class": "Action",
@@ -4785,7 +4813,8 @@
    "first_job": "j8",
    "source": "pick",
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-17efb0"
    ],
    "tweets": [
     {
@@ -17668,6 +17697,24 @@
     "pick"
    ],
    [
+    "character",
+    "Thing",
+    "j10",
+    "pick"
+   ],
+   [
+    "bot",
+    "Thing",
+    "j10",
+    "pick"
+   ],
+   [
+    "grief",
+    "Thing",
+    "j10",
+    "pick"
+   ],
+   [
     "pantiesworn",
     "Thing",
     "j9",
@@ -20670,6 +20717,9 @@
   "billionaires.break": "break(what: Thing)",
   "camera.hide": "hide(what: Thing)",
   "school.send": "send(what: Thing)",
+  "billionaires.hide": "hide(what: Thing)",
+  "billionaires.win": "win(what: Thing)",
+  "mother.die": "die(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -20908,6 +20958,7 @@
     "Thing"
    ],
    "objects": [
+    "billionaires",
     "buy",
     "camera",
     "child",
@@ -21591,6 +21642,7 @@
    "billionaires",
    "camera",
    "inside",
+   "mother",
    "school"
   ]
  },
@@ -21666,5 +21718,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-05T22:34:12-05:00"
+ "updated": "2026-12-05T23:40:24-05:00"
 }
