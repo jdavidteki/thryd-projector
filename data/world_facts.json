@@ -2153,16 +2153,6 @@
 ],
 "laptop": [
 {
-"id": "wf_1e8a5f823e",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uncle_ebo.interactwith(laptop){ laptop.receives(uncle_ebo.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wt_3437980077",
 "kind": "func_call",
 "text": "The laptop hears it (because person.rest(what=voice:Thing) from j21).",
@@ -2171,6 +2161,16 @@
 "run": "run-175d",
 "card": "w12",
 "other": null
+},
+{
+"id": "wf_58bac9c02d",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "mean.interactwith(laptop){ laptop.receives(mean.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "mean"
 },
 {
 "id": "wt_00586a397c",
@@ -22312,17 +22312,6 @@
 },
 "consequences": [
 {
-"id": "wf_1e8a5f823e",
-"ts": "2026-12-07T02:58:02-0500",
-"a": "uncle_ebo",
-"b": "laptop",
-"code": "uncle_ebo.interactwith(laptop){ laptop.receives(uncle_ebo.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
 "id": "wf_72058ad1b5",
 "ts": "2026-12-07T03:34:49-0500",
 "a": "ibidunni_oyelade",
@@ -22750,6 +22739,17 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j20"
+},
+{
+"id": "wf_58bac9c02d",
+"ts": "2026-12-07T18:00:26-0500",
+"a": "mean",
+"b": "laptop",
+"code": "mean.interactwith(laptop){ laptop.receives(mean.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22853,5 +22853,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T17:56:44-0500"
+"updated": "2026-12-07T18:00:26-0500"
 }
