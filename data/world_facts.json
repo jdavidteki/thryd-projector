@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_999041a9c2",
-"kind": "consequence",
-"text": "The Mama Ronke ends up with the agbada, still present.",
-"code": "mama_ronke.interactwith(agbada){ mama_ronke.db.copyto(agbada); agbada.keeps(mama_ronke, 'Mama Ronke, still present'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "",
-"other": "mama_ronke"
-},
-{
 "id": "wf_f8c6013992",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the agbada, which is still worn by a stranger haggler.",
@@ -905,38 +895,48 @@
 "run": "run-5a58c4",
 "card": "j1",
 "other": "cooler"
+},
+{
+"id": "wt_b0214c30a6",
+"kind": "state",
+"text": "Agbada interacts with bicycle.",
+"code": "agbada.interactwith(bicycle);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 }
 ],
 "danfo_speaker": [
 {
-"id": "wf_ef76a16e5a",
+"id": "wt_6b07815740",
 "kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"code": "computer_village.interactwith(danfo_speaker){ danfo_speaker.receives(computer_village.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', '— not in 2027 or 2028');",
+"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', '— not in 2027 or 2028');",
 "author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "computer_village"
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 },
 {
-"id": "wf_3ecac8fff3",
+"id": "wt_58c14fc80c",
 "kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"code": "vex.interactwith(danfo_speaker){ danfo_speaker.receives(vex.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'things are few and far between');",
+"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'things are few and far between');",
 "author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "vex"
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 },
 {
-"id": "wf_5f052e62b5",
+"id": "wt_c97fa1fd87",
 "kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"code": "atp.interactwith(danfo_speaker){ danfo_speaker.receives(atp.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"text": "ripple: danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
+"code": "danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
 "author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "atp"
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 },
 {
 "id": "wt_c1a9e05d21",
@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wf_7b468bb224",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
-"code": "marker_d.interactwith(bicycle){ bicycle.receives(marker_d.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_d"
-},
-{
 "id": "wf_a4e69d1909",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
@@ -1927,6 +1917,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wt_c3e6f64b24",
+"kind": "state",
+"text": "Bicycle receives agbada.joke.",
+"code": "bicycle.receives(agbada.joke);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 }
 ],
 "ronke": [
@@ -3035,16 +3035,6 @@
 ],
 "bed": [
 {
-"id": "wf_6d4f4263c3",
-"kind": "consequence",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "ibidunni_oyelade.interactwith(bed){ bed.receives(ibidunni_oyelade.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "ibidunni_oyelade"
-},
-{
 "id": "wf_60cf1d74e8",
 "kind": "consequence",
 "text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3072,6 +3062,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_997373736a",
+"kind": "consequence",
+"text": "ripple: bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
+"code": "bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10",
 "other": null
 },
 {
@@ -3711,16 +3711,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_35b5aec022",
-"kind": "state",
-"text": "Oyinboman give ttb: why we need the code abi",
-"code": "oyinboman.give(ttb);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_e45fff0109",
 "kind": "state",
 "text": "Oyinboman interacts with dapo.",
@@ -3759,6 +3749,16 @@
 "run": "run-b9b963",
 "card": "j1",
 "other": "egbe"
+},
+{
+"id": "wt_c6a778a665",
+"kind": "state",
+"text": "Oyinboman remembers life: like oyinboman! exactly like real life",
+"code": "oyinboman.set('life', 'like oyinboman! exactly like real life');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 }
 ],
 "mean": [
@@ -17659,6 +17659,16 @@
 "run": "run-606ed7",
 "card": "j2",
 "other": null
+},
+{
+"id": "wt_ecf5dac28d",
+"kind": "state",
+"text": "Yupepu tucks love: make sure",
+"code": "yupepu.tucks(love);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10",
+"other": null
 }
 ],
 "nttgtb": [
@@ -22312,50 +22322,6 @@
 },
 "consequences": [
 {
-"id": "wt_5784c33051",
-"ts": "2026-12-07T07:00:54-0500",
-"a": null,
-"b": "funmi",
-"code": "funmi.receives(the_draughtsman.souls); funmi.set('funmi_asks_the_draughtsman_for_the', 'soul’s in the gutter, yes: he draws it in pencil');",
-"text": "ripple: funmi.receives(the_draughtsman.souls); funmi.set('funmi_asks_the_draughtsman_for_the', 'soul’s in the gutter, yes: he draws it in pencil');",
-"author": "cos",
-"run": "run-175d",
-"card": "j12"
-},
-{
-"id": "wt_c799cd9268",
-"ts": "2026-12-07T07:00:54-0500",
-"a": null,
-"b": "lamp",
-"code": "the_lamp.receives(dapo.dapo_asks_the_shed_lamp_for); the_lamp.set('dapo_asks_the_shed_lamp_for', 'want us to draw dat line, no: the lamp dips; the line stays unfinished…",
-"text": "ripple: the_lamp.receives(dapo.dapo_asks_the_shed_lamp_for); the_lamp.set('dapo_asks_the_shed_lamp_for', 'want us to draw dat line, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"author": "cos",
-"run": "run-175d",
-"card": "j12"
-},
-{
-"id": "wt_046e79c0dd",
-"ts": "2026-12-07T07:00:54-0500",
-"a": null,
-"b": "dapo",
-"code": "dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"text": "ripple: dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"author": "cos",
-"run": "run-175d",
-"card": "j12"
-},
-{
-"id": "wt_52b2722f38",
-"ts": "2026-12-07T07:00:54-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'fren will never agree for him');",
-"text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'fren will never agree for him');",
-"author": "cos",
-"run": "run-175d",
-"card": "j12"
-},
-{
 "id": "wf_19750b2d1f",
 "ts": "2026-12-07T07:00:54-0500",
 "a": "tie",
@@ -22750,6 +22716,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wt_6b07815740",
+"ts": "2026-12-07T18:24:07-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', '— not in 2027 or 2028');",
+"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', '— not in 2027 or 2028');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10"
+},
+{
+"id": "wt_997373736a",
+"ts": "2026-12-07T18:24:07-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
+"text": "ripple: bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10"
+},
+{
+"id": "wt_58c14fc80c",
+"ts": "2026-12-07T18:24:07-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'things are few and far between');",
+"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'things are few and far between');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10"
+},
+{
+"id": "wt_c97fa1fd87",
+"ts": "2026-12-07T18:24:07-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
+"text": "ripple: danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j10"
 }
 ],
 "memories": [
@@ -22853,5 +22863,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T18:21:27-0500"
+"updated": "2026-12-07T18:24:14-0500"
 }
