@@ -3697,6 +3697,16 @@
 "run": "run-175d",
 "card": "w15",
 "other": null
+},
+{
+"id": "wt_60304ce131",
+"kind": "func_call",
+"text": "The friend hears it (because person.rest(what=funmidraughtsman:Thing) from j14).",
+"code": "friend.hears(people_scene_figure, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w15",
+"other": null
 }
 ],
 "oyinboman": [
@@ -11719,26 +11729,6 @@
 ],
 "person": [
 {
-"id": "wt_dc65f69941",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn mar figure and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
-"id": "wt_a1caa5b96d",
-"kind": "func_call",
-"text": "Someone at the projector tapped the true love figure and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_ab5978d1d7",
 "kind": "func_call",
 "text": "Someone at the projector tapped the people scene figure and called person.rest(what=dapolamp:Thing) from j12, first seated in run-788e05 j4.",
@@ -11766,6 +11756,26 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_5a9cc3692f",
+"kind": "func_call",
+"text": "Someone at the projector tapped the people scene figure and called person.rest(what=funmidraughtsman:Thing) from j14, first seated in run-788e05 j4.",
+"code": "person.rest('funmidraughtsman');",
+"author": "projector",
+"run": "run-175d",
+"card": "w15",
+"other": null
+},
+{
+"id": "wt_81ce6070a2",
+"kind": "state",
+"text": "Person stops for funmidraughtsman: a pause in what they were doing. (light)",
+"code": "person.rest('funmidraughtsman');",
+"author": "cos",
+"run": "run-175d",
+"card": "j15",
 "other": null
 }
 ],
@@ -16833,16 +16843,6 @@
 ],
 "funmi": [
 {
-"id": "wt_f4bef8b115",
-"kind": "state",
-"text": "Funmi receives dapo.lamp.",
-"code": "funmi.receives(dapo.lamp);",
-"author": "cos",
-"run": "run-175d",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_a3a3f44268",
 "kind": "func_call",
 "text": "The funmi hears it (because person.rest(what=dapolamp:Thing) from j12).",
@@ -16877,6 +16877,16 @@
 "kind": "func_call",
 "text": "The funmi hears it (because nobody.rename(what=funmidraughtsman:Thing) from j14).",
 "code": "funmi.hears(chair, 'rename');",
+"author": "projector",
+"run": "run-175d",
+"card": "w15",
+"other": null
+},
+{
+"id": "wt_cd7c57e88d",
+"kind": "func_call",
+"text": "The funmi hears it (because person.rest(what=funmidraughtsman:Thing) from j14).",
+"code": "funmi.hears(people_scene_figure, 'rest');",
 "author": "projector",
 "run": "run-175d",
 "card": "w15",
@@ -22129,6 +22139,16 @@
 "run": "run-175d",
 "card": "j14",
 "other": null
+},
+{
+"id": "wt_75541c05d6",
+"kind": "func_call",
+"text": "The gate hears it (because person.rest(what=funmidraughtsman:Thing) from j14).",
+"code": "gate.hears(people_scene_figure, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w15",
+"other": null
 }
 ],
 "street": [
@@ -22153,6 +22173,28 @@
 "run": "run-175d",
 "card": "w15",
 "other": null
+}
+],
+"bisola": [
+{
+"id": "wt_f61de6f44b",
+"kind": "state",
+"text": "Bisola sees vision. (state-only)",
+"code": "bisola.see('vision');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_09197a6391",
+"kind": "state",
+"text": "bisola and vision are entangled (glance, weak 0.33): what changes one shows lightly in the other.",
+"code": "bisola.see(vision);",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
+"other": "vision"
 }
 ]
 },
@@ -22699,5 +22741,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T16:09:20-0500"
+"updated": "2026-12-07T16:28:00-0500"
 }

@@ -33179,7 +33179,7 @@
   },
   "run-175d": {
    "forked_from": "safe:fb58ad8aef97",
-   "head": "fdff3ccdb6",
+   "head": "c2606a75e9",
    "commits": [
     {
      "id": "9b2ebd6fc1",
@@ -34127,7 +34127,7 @@
      }
     },
     {
-     "id": "fdff3ccdb6",
+     "id": "d942e3f867",
      "parent": "23ee305a15",
      "branch": "run-175d",
      "job": "j15",
@@ -34183,9 +34183,81 @@
         "code": "nobody.rename('funmidraughtsman');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_5a9cc3692f",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('funmidraughtsman');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_60304ce131",
+        "object": "friend",
+        "kind": "func_call",
+        "code": "friend.hears(people_scene_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_5a9cc3692f"
+       },
+       {
+        "id": "wt_cd7c57e88d",
+        "object": "funmi",
+        "kind": "func_call",
+        "code": "funmi.hears(people_scene_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_5a9cc3692f"
+       },
+       {
+        "id": "wt_75541c05d6",
+        "object": "gate",
+        "kind": "func_call",
+        "code": "gate.hears(people_scene_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_5a9cc3692f"
+       },
+       {
+        "id": "wt_81ce6070a2",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('funmidraughtsman');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 6,
+      "facts_total": 11,
+      "functions": [],
+      "instances": []
+     }
+    },
+    {
+     "id": "c2606a75e9",
+     "parent": "d942e3f867",
+     "branch": "run-175d",
+     "job": "j16",
+     "at": "2026-12-07T16:27:53-0500",
+     "genre": null,
+     "beat": null,
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_f61de6f44b",
+        "object": "bisola",
+        "kind": "state",
+        "code": "bisola.see('vision');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_09197a6391",
+        "object": "bisola",
+        "kind": "state",
+        "code": "bisola.see(vision);",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 2,
       "functions": [],
       "instances": []
      }
@@ -48601,7 +48673,7 @@
   "run-2716": "1b5fa1b727",
   "run-d6fc": "563a62596b",
   "run-86b1": "58fd4b2d21",
-  "run-175d": "fdff3ccdb6",
+  "run-175d": "c2606a75e9",
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "27dde42280",
@@ -48610,6 +48682,6 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "fd2bb901e6"
  },
- "commits": 424,
- "updated": "2026-12-07T16:09:24-05:00"
+ "commits": 425,
+ "updated": "2026-12-07T16:28:04-05:00"
 }
