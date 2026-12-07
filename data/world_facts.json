@@ -2931,16 +2931,6 @@
 ],
 "laakl": [
 {
-"id": "wf_2a648fca15",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the laakl, and Bisola reads the name twice.",
-"code": "juss.interactwith(laakl){ laakl.receives(juss.envelope); laakl.remembers(bisola, 'brown envelope'); laakl.tucks(juss, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
 "id": "wf_20e9c9e333",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the laakl, and Bisola reads the name twice.",
@@ -2979,6 +2969,16 @@
 "run": "run-606ed7",
 "card": "j4",
 "other": null
+},
+{
+"id": "wf_1ac67d461d",
+"kind": "consequence",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "called.interactwith(laakl){ laakl.receives(called.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "called"
 }
 ],
 "juniorboys": [
@@ -22312,17 +22312,6 @@
 },
 "consequences": [
 {
-"id": "wt_b63dd9faeb",
-"ts": "2026-12-07T03:56:18-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(author.acknowledge); temptation.set('acknowledge', 'to also want to acknowledge hauwa');",
-"text": "ripple: temptation.receives(author.acknowledge); temptation.set('acknowledge', 'to also want to acknowledge hauwa');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j25"
-},
-{
 "id": "wt_5784c33051",
 "ts": "2026-12-07T07:00:54-0500",
 "a": null,
@@ -22750,6 +22739,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j1"
+},
+{
+"id": "wf_1ac67d461d",
+"ts": "2026-12-07T18:21:27-0500",
+"a": "called",
+"b": "laakl",
+"code": "called.interactwith(laakl){ laakl.receives(called.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22853,5 +22853,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T18:13:19-0500"
+"updated": "2026-12-07T18:21:27-0500"
 }
