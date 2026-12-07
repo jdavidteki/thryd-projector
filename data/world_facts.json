@@ -9709,26 +9709,6 @@
 ],
 "cooler": [
 {
-"id": "wf_e4f0d9f84e",
-"kind": "consequence",
-"text": "The cooler leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"code": "notnotnotnotyn_oct.interactwith(cooler){ cooler.receives(notnotnotnotyn_oct.joke); cooler.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "j1",
-"other": "notnotnotnotyn_oct"
-},
-{
-"id": "wf_36577de979",
-"kind": "consequence",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "people_scene.interactwith(cooler){ cooler.receives(people_scene.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j6",
-"other": "people_scene"
-},
-{
 "id": "wf_363f395519",
 "kind": "consequence",
 "text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -9757,6 +9737,26 @@
 "run": "run-6fb0c0",
 "card": "j2",
 "other": "notnotnotnotyn_apr"
+},
+{
+"id": "wt_b8b0059069",
+"kind": "consequence",
+"text": "At the office the cooler lid stays shut: Mama Ronke, who sniffed the cooler at the border the day before, keeps a hand on it through 11 rests in one meeting.",
+"code": "mamaronke.interactwith(cooler){ cooler.receives(mamaronke.sniff); cooler.set('lid','shut, Mama Ronke kept a hand on it through 11 rests in one meeting'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j24",
+"other": "mamaronke"
+},
+{
+"id": "wt_7adce09874",
+"kind": "consequence",
+"text": "The draughtsman carries the envelope back to the office still sealed, so Mama Ronke lifts the cooler lid again and pours water for the visitors.",
+"code": "the_draughtsman.interactwith(cooler){ cooler.receives(the_draughtsman.envelope); … }",
+"author": "cos",
+"run": "run-175d",
+"card": "j13",
+"other": "draughtsman"
 }
 ],
 "teach": [
@@ -11967,6 +11967,16 @@
 "run": "story-4b1689",
 "card": "j171",
 "other": "ronke"
+},
+{
+"id": "wt_2c84c2f5c1",
+"kind": "consequence",
+"text": "The unopened envelope goes back to Oga Investor, who checks it twice before saying thank you.",
+"code": "temptation.interactwith(investor){ investor.receives(temptation.envelope); investor.set('envelope','handed back unopened; he checks it twice before saying thank you'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": "temptation"
 }
 ],
 "cooler_figure": [
@@ -21513,16 +21523,6 @@
 ],
 "temptation": [
 {
-"id": "wt_5b2257f7f4",
-"kind": "consequence",
-"text": "ripple: temptation.receives(seniorgehs.freedoms); temptation.set('freedoms', 'yoki');",
-"code": "temptation.receives(seniorgehs.freedoms); temptation.set('freedoms', 'yoki');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_7fe8d663da",
 "kind": "state",
 "text": "Temptation ask love: still want me to you",
@@ -21561,6 +21561,16 @@
 "run": "run-6fb0c0",
 "card": "j25",
 "other": null
+},
+{
+"id": "wt_689a97ea58",
+"kind": "consequence",
+"text": "With the cooler shut beside it, the envelope on the desk stays unopened; nobody reaches past a shut cooler to take it.",
+"code": "cooler.interactwith(temptation){ temptation.receives(cooler.lid); temptation.set('envelope','stays unopened on the desk beside the shut cooler'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": "cooler"
 }
 ],
 "dirt": [
@@ -21981,6 +21991,16 @@
 "run": "run-175d",
 "card": "j12",
 "other": null
+},
+{
+"id": "wt_1ebc32436d",
+"kind": "consequence",
+"text": "At the shed, the draughtsman who handed his souls to Oga Investor gets the unopened envelope passed on to him, and says his friend will never agree to it.",
+"code": "investor.interactwith(the_draughtsman){ the_draughtsman.receives(investor.envelope); … }",
+"author": "cos",
+"run": "run-175d",
+"card": "j13",
+"other": "investor"
 }
 ],
 "sugar": [
@@ -22009,61 +22029,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_6c741a3998",
-"ts": "2026-12-06T23:17:34-0500",
-"a": "uncle_ebo",
-"b": "tie",
-"code": "uncle_ebo.interactwith(tie){ tie.receives(uncle_ebo.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_12825d1ef9",
-"ts": "2026-12-07T00:00:06-0500",
-"a": "notnotnotnotyn_mar",
-"b": "ikorodu",
-"code": "notnotnotnotyn_mar.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_mar.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
-"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wf_b26c98288a",
-"ts": "2026-12-07T00:06:21-0500",
-"a": "uncle_ebo",
-"b": "sheep",
-"code": "uncle_ebo.interactwith(sheep){ sheep.receives(uncle_ebo.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_15740afbc5",
-"ts": "2026-12-07T00:07:17-0500",
-"a": "notnotnotnotyn_apr",
-"b": "cooler",
-"code": "notnotnotnotyn_apr.interactwith(cooler){ cooler.receives(notnotnotnotyn_apr.code); cooler.remembers(ejiro, 'juju code'); }",
-"text": "The cooler leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j2"
-},
-{
-"id": "wf_20410f45b4",
-"ts": "2026-12-07T00:18:48-0500",
-"a": "cardi_king_women",
-"b": "tiwa_savage_friends",
-"code": "cardi_king_women.interactwith(tiwa_savage_friends){ tiwa_savage_friends.receives(cardi_king_women.something); }",
-"text": "The tiwa savage friends now remembers the cardi king women: The cardi king women now remembers the tie: Someone at the projector saw the tie meets.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "w14"
-},
 {
 "id": "wf_ea5a6fdcc4",
 "ts": "2026-12-07T00:19:43-0500",
@@ -22448,6 +22413,61 @@
 "author": "cos",
 "run": "run-175d",
 "card": "w14"
+},
+{
+"id": "wt_b8b0059069",
+"ts": "2026-12-07T10:39:15-0500",
+"a": "mamaronke",
+"b": "cooler",
+"code": "mamaronke.interactwith(cooler){ cooler.receives(mamaronke.sniff); cooler.set('lid','shut, Mama Ronke kept a hand on it through 11 rests in one meeting'); }",
+"text": "At the office the cooler lid stays shut: Mama Ronke, who sniffed the cooler at the border the day before, keeps a hand on it through 11 rests in one meeting.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j24"
+},
+{
+"id": "wt_689a97ea58",
+"ts": "2026-12-07T10:39:15-0500",
+"a": "cooler",
+"b": "temptation",
+"code": "cooler.interactwith(temptation){ temptation.receives(cooler.lid); temptation.set('envelope','stays unopened on the desk beside the shut cooler'); }",
+"text": "With the cooler shut beside it, the envelope on the desk stays unopened; nobody reaches past a shut cooler to take it.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_2c84c2f5c1",
+"ts": "2026-12-07T10:39:15-0500",
+"a": "temptation",
+"b": "investor",
+"code": "temptation.interactwith(investor){ investor.receives(temptation.envelope); investor.set('envelope','handed back unopened; he checks it twice before saying thank you'); }",
+"text": "The unopened envelope goes back to Oga Investor, who checks it twice before saying thank you.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_1ebc32436d",
+"ts": "2026-12-07T10:39:15-0500",
+"a": "investor",
+"b": "draughtsman",
+"code": "investor.interactwith(the_draughtsman){ the_draughtsman.receives(investor.envelope); … }",
+"text": "At the shed, the draughtsman who handed his souls to Oga Investor gets the unopened envelope passed on to him, and says his friend will never agree to it.",
+"author": "cos",
+"run": "run-175d",
+"card": "j13"
+},
+{
+"id": "wt_7adce09874",
+"ts": "2026-12-07T10:39:15-0500",
+"a": "draughtsman",
+"b": "cooler",
+"code": "the_draughtsman.interactwith(cooler){ cooler.receives(the_draughtsman.envelope); … }",
+"text": "The draughtsman carries the envelope back to the office still sealed, so Mama Ronke lifts the cooler lid again and pours water for the visitors.",
+"author": "cos",
+"run": "run-175d",
+"card": "j13"
 }
 ],
 "memories": [
@@ -22551,5 +22571,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T10:34:58-0500"
+"updated": "2026-12-07T10:39:45-0500"
 }
