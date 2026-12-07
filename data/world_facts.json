@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_296a3a882e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it, turns up inside the blue glass bead at the yaba bookshop, and Bisola reads the name twice.",
-"code": "morir_r.interactwith(yaba_bookshop){ yaba_bookshop.receives(morir_r.bead); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j5",
-"other": "morir_r"
-},
-{
 "id": "wf_f03af244ba",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "let"
+},
+{
+"id": "wf_61a61d24fe",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "imm.interactwith(yaba_bookshop){ yaba_bookshop.receives(imm.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_c4492f219e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "bicycle.interactwith(streetlights){ streetlights.receives(bicycle.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "bicycle"
-},
-{
 "id": "wf_99ff1ba63c",
 "kind": "consequence",
 "text": "A Laptop note with Taiwo's name and 'lamp soot' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1113,6 +1103,16 @@
 "run": "run-2eb42d",
 "card": "j8",
 "other": "icsh"
+},
+{
+"id": "wf_b688d51b7a",
+"kind": "consequence",
+"text": "The streetlights now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"code": "chair.interactwith(streetlights){ streetlights.receives(chair.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w18",
+"other": "chair"
 }
 ],
 "kerosene_lamp": [
@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_145593d448",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"code": "computer_village.interactwith(matches){ matches.receives(computer_village.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "computer_village"
-},
-{
 "id": "wf_d549cfb487",
 "kind": "consequence",
 "text": "A Chair note with Taiwo's name and '11:20pm' on it, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-2eb42d",
 "card": "j6",
 "other": "listen"
+},
+{
+"id": "wf_e210ee2d45",
+"kind": "consequence",
+"text": "The matches now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "laptop.interactwith(matches){ matches.receives(laptop.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12",
+"other": "laptop"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -3711,16 +3711,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_e97f0bfabd",
-"kind": "state",
-"text": "the oyinboman and the camera are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
-"code": "wf_3d15b208f6",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13",
-"other": "camera"
-},
-{
 "id": "wt_35b5aec022",
 "kind": "state",
 "text": "Oyinboman give ttb: why we need the code abi",
@@ -3759,6 +3749,16 @@
 "run": "run-175d",
 "card": "w13",
 "other": null
+},
+{
+"id": "wf_c0a09bd8fc",
+"kind": "consequence",
+"text": "The oyinboman leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"code": "egbe.interactwith(oyinboman){ oyinboman.receives(egbe.joke); oyinboman.remembers(bisola, 'boss joke'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1",
+"other": "egbe"
 }
 ],
 "mean": [
@@ -22312,50 +22312,6 @@
 },
 "consequences": [
 {
-"id": "wf_72058ad1b5",
-"ts": "2026-12-07T03:34:49-0500",
-"a": "ibidunni_oyelade",
-"b": "cup",
-"code": "ibidunni_oyelade.interactwith(cup){ cup.receives(ibidunni_oyelade.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wt_473292995b",
-"ts": "2026-12-07T03:56:18-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(goldman.sachs); temptation.set('sachs', 'sachs with a $13 trillion gdp');",
-"text": "ripple: temptation.receives(goldman.sachs); temptation.set('sachs', 'sachs with a $13 trillion gdp');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j25"
-},
-{
-"id": "wt_441b7c0fb5",
-"ts": "2026-12-07T03:56:18-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(author.god); temptation.set('god', 'like this president suppose dey talk');",
-"text": "ripple: temptation.receives(author.god); temptation.set('god', 'like this president suppose dey talk');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j25"
-},
-{
-"id": "wt_e1db62669d",
-"ts": "2026-12-07T03:56:18-0500",
-"a": null,
-"b": "author",
-"code": "author.receives(god.acknowledge); author.set('acknowledge', 'to also want to acknowledge hauwa');",
-"text": "ripple: author.receives(god.acknowledge); author.set('acknowledge', 'to also want to acknowledge hauwa');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j25"
-},
-{
 "id": "wt_b63dd9faeb",
 "ts": "2026-12-07T03:56:18-0500",
 "a": null,
@@ -22750,6 +22706,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_e210ee2d45",
+"ts": "2026-12-07T18:04:05-0500",
+"a": "laptop",
+"b": "matches",
+"code": "laptop.interactwith(matches){ matches.receives(laptop.something); }",
+"text": "The matches now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12"
+},
+{
+"id": "wf_b688d51b7a",
+"ts": "2026-12-07T18:07:46-0500",
+"a": "chair",
+"b": "streetlights",
+"code": "chair.interactwith(streetlights){ streetlights.receives(chair.something); }",
+"text": "The streetlights now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w18"
+},
+{
+"id": "wf_61a61d24fe",
+"ts": "2026-12-07T18:08:46-0500",
+"a": "imm",
+"b": "yaba_bookshop",
+"code": "imm.interactwith(yaba_bookshop){ yaba_bookshop.receives(imm.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_c0a09bd8fc",
+"ts": "2026-12-07T18:13:19-0500",
+"a": "egbe",
+"b": "oyinboman",
+"code": "egbe.interactwith(oyinboman){ oyinboman.receives(egbe.joke); oyinboman.remembers(bisola, 'boss joke'); }",
+"text": "The oyinboman leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1"
 }
 ],
 "memories": [
@@ -22853,5 +22853,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T18:00:26-0500"
+"updated": "2026-12-07T18:13:19-0500"
 }
