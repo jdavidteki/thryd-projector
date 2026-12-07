@@ -6057,16 +6057,6 @@
 ],
 "water": [
 {
-"id": "wt_921d6ee3a7",
-"kind": "func_call",
-"text": "The customer typed [[water]] on run-cf203b j28.",
-"code": "[[water]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j28",
-"other": null
-},
-{
 "id": "wt_b1e39d81b2",
 "kind": "state",
 "text": "Water ask bird: on the water and keeps flying",
@@ -6105,6 +6095,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": "family"
+},
+{
+"id": "wt_b42e191cf8",
+"kind": "state",
+"text": "Water interacts with sessy.",
+"code": "water.interactwith(sessy);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20",
+"other": null
 }
 ],
 "miami": [
@@ -20451,6 +20451,16 @@
 "run": "run-3a15d2",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_0e12898637",
+"kind": "state",
+"text": "Man arrive anyway: older man and one younger man",
+"code": "man.arrive(anyway);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20",
+"other": null
 }
 ],
 "you": [
@@ -21413,36 +21423,6 @@
 ],
 "temptation": [
 {
-"id": "wt_4a5c516cad",
-"kind": "state",
-"text": "Temptation give politically: tool for both control and liberation",
-"code": "temptation.give(politically);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_9e87f2784b",
-"kind": "state",
-"text": "Temptation love love: love how you make me feel",
-"code": "temptation.love(love);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j16",
-"other": null
-},
-{
-"id": "wt_b6ea260fa6",
-"kind": "state",
-"text": "Temptation hide add: to add a picture. [...] ttb",
-"code": "temptation.hide(add);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_bbf9818d0a",
 "kind": "state",
 "text": "the temptation and the water are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
@@ -21460,6 +21440,36 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_cc5d83b69b",
+"kind": "consequence",
+"text": "ripple: temptation.receives(man.anyway); temptation.set('anyway', 'older man and one younger man');",
+"code": "temptation.receives(man.anyway); temptation.set('anyway', 'older man and one younger man');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_d5edf3c2f2",
+"kind": "consequence",
+"text": "ripple: temptation.receives(tll.nnb); temptation.set('nnb', 'the modern way of klling people');",
+"code": "temptation.receives(tll.nnb); temptation.set('nnb', 'the modern way of klling people');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_462b28560c",
+"kind": "consequence",
+"text": "ripple: temptation.receives(water.state); temptation.set('state', 'say something');",
+"code": "temptation.receives(water.state); temptation.set('state', 'say something');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20",
 "other": null
 }
 ],
@@ -21614,42 +21624,21 @@
 "card": "j6",
 "other": "notnotnotnotyn_jan"
 }
+],
+"tll": [
+{
+"id": "wt_c84a0aa803",
+"kind": "state",
+"text": "Tll give nnb: the modern way of klling people",
+"code": "tll.give(nnb);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_c841f02505",
-"ts": "2026-12-06T05:53:08-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(juniorgirls.ttb); billionaires.set('ttb', 'now');",
-"text": "ripple: billionaires.receives(juniorgirls.ttb); billionaires.set('ttb', 'now');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j19"
-},
-{
-"id": "wt_0f34bc0b58",
-"ts": "2026-12-06T05:53:08-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(seniorboys.ywah); billionaires.set('ywah', '- now ywah just showing off');",
-"text": "ripple: billionaires.receives(seniorboys.ywah); billionaires.set('ywah', '- now ywah just showing off');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j19"
-},
-{
-"id": "wf_663cff37ed",
-"ts": "2026-12-06T05:55:57-0500",
-"a": "people_scene",
-"b": "bird",
-"code": "people_scene.interactwith(bird){ bird.receives(people_scene.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j6"
-},
 {
 "id": "wf_166607235f",
 "ts": "2026-12-06T06:10:00-0500",
@@ -22056,6 +22045,39 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wt_cc5d83b69b",
+"ts": "2026-12-07T00:21:01-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(man.anyway); temptation.set('anyway', 'older man and one younger man');",
+"text": "ripple: temptation.receives(man.anyway); temptation.set('anyway', 'older man and one younger man');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20"
+},
+{
+"id": "wt_d5edf3c2f2",
+"ts": "2026-12-07T00:21:01-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(tll.nnb); temptation.set('nnb', 'the modern way of klling people');",
+"text": "ripple: temptation.receives(tll.nnb); temptation.set('nnb', 'the modern way of klling people');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20"
+},
+{
+"id": "wt_462b28560c",
+"ts": "2026-12-07T00:21:01-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(water.state); temptation.set('state', 'say something');",
+"text": "ripple: temptation.receives(water.state); temptation.set('state', 'say something');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j20"
 }
 ],
 "memories": [
@@ -22159,5 +22181,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T00:19:43-0500"
+"updated": "2026-12-07T00:21:30-0500"
 }
