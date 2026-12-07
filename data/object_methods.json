@@ -63377,6 +63377,104 @@
    "faded": false,
    "last_run": "run-6fb0c0"
   },
+  "worship.hide": {
+   "object": "worship",
+   "method": "hide",
+   "args": [
+    "intro"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j17",
+    "card": "w17",
+    "title": "worship.hide(intro)",
+    "emoji": "🧯",
+    "at": "2026-12-06T22:27:52-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "worship.hide(intro)",
+     "emoji": "🧯",
+     "arg": "intro",
+     "run": "run-6fb0c0",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "Track 1: \"Lead Us in Worship\" (Intro – Invocation of Mood)",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You're squeezed onto the bench beside her when someone's phone, propped against the water cooler she fixed, starts the first track of a worship album.",
+     "consequence_job": "j18",
+     "resolved": "worship.hide(what=intro:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "intro",
+       "from_run": "run-6fb0c0",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "intro",
+      "first_run": "run-6fb0c0",
+      "first_job": "j17"
+     }
+    ],
+    "text": "hide(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "temptation.hide",
+     "title": "temptation.hide(add)",
+     "run": "run-6fb0c0",
+     "job": "j16",
+     "at": "2026-12-06T22:07:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "family.hide",
+     "title": "family.hide(yupepu)",
+     "run": "run-6fb0c0",
+     "job": "j13",
+     "at": "2026-12-06T06:51:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.hide",
+     "title": "seniorboys.hide(ywah)",
+     "run": "run-17efb0",
+     "job": "j19",
+     "at": "2026-12-06T05:53:08-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.hide",
+     "title": "god.hide(uncle)",
+     "run": "run-17efb0",
+     "job": "j18",
+     "at": "2026-12-06T05:33:32-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -68163,8 +68261,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -70399,6 +70497,9 @@
   "worry": [
    "worry.have"
   ],
+  "worship": [
+   "worship.hide"
+  ],
   "would": [
    "would.sadly"
   ],
@@ -72467,6 +72568,7 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "worship.hide",
      "temptation.hide",
      "temptation.give",
      "temptation.feel",
@@ -83282,6 +83384,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "worship.hide",
      "temptation.hide",
      "temptation.give",
      "temptation.feel",
@@ -85579,6 +85682,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "worship.hide",
      "temptation.hide",
      "temptation.give",
      "temptation.feel",
@@ -91805,6 +91909,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "worship.hide",
      "temptation.hide",
      "temptation.give",
      "temptation.feel",
@@ -91983,6 +92088,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "worship.hide",
      "temptation.hide",
      "temptation.give",
      "temptation.feel",
@@ -99577,6 +99683,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "worship.hide",
      "temptation.hide",
      "temptation.give",
      "temptation.feel",
@@ -101695,7 +101802,8 @@
     "seniorgehs.love",
     "temptation.feel",
     "temptation.give",
-    "temptation.hide"
+    "temptation.hide",
+    "worship.hide"
    ]
   },
   "run-788e05": {
@@ -103497,6 +103605,13 @@
    ],
    "runs": []
   },
+  "507e789f527e": {
+   "title": "return [[echo]]",
+   "funcs": [
+    "worship.hide"
+   ],
+   "runs": []
+  },
   "508b79e66f05": {
    "title": "322. god said weya a useless and stupid people",
    "funcs": [
@@ -104178,7 +104293,8 @@
     "seniorgehs.love",
     "temptation.feel",
     "temptation.give",
-    "temptation.hide"
+    "temptation.hide",
+    "worship.hide"
    ],
    "runs": [
     "run-6fb0c0"
@@ -106513,6 +106629,9 @@
   "1*K6KD20r0VFgbTpduHwvn0Q.gif": [
    "4e7e5fdaefbf",
    "ff1f490885fd"
+  ],
+  "1*ecwlarkpwWxrIsneCvpjiw.jpeg": [
+   "507e789f527e"
   ],
   "1*Bzh9xE_MoUeXsNFiT79hKA.gif": [
    "0a88bcb1bbe8"
@@ -110684,6 +110803,9 @@
   "worry": [
    "worry.have"
   ],
+  "worship": [
+   "worship.hide"
+  ],
   "would": [
    "would.sadly"
   ],
@@ -111295,6 +111417,9 @@
    "Foldable"
   ],
   "htss": [],
+  "worship": [
+   "Foldable"
+  ],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -111351,7 +111476,8 @@
    "room",
    "seniorgehs",
    "temptation",
-   "uncleebo"
+   "uncleebo",
+   "worship"
   ],
   "run-3a15d2": [
    "dapo",
@@ -111913,5 +112039,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-06T22:27:13-05:00"
+ "updated": "2026-12-06T22:28:05-05:00"
 }
