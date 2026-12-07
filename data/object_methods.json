@@ -34521,11 +34521,13 @@
    "method": "give",
    "args": [
     "god",
-    "stop"
+    "stop",
+    "anger"
    ],
    "runs": [
     "run-788e05",
-    "run-9780ba"
+    "run-9780ba",
+    "run-175d"
    ],
    "defined": {
     "run": "run-788e05",
@@ -34535,8 +34537,35 @@
     "emoji": "🌾",
     "at": "2026-11-28T14:14:58-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "seniorgehs.give(anger)",
+     "emoji": "",
+     "arg": "anger",
+     "run": "run-175d",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "#seniorgehs - she really irritated me that day",
+       "year": "2026",
+       "id": "2027859962639048773"
+      }
+     ],
+     "consequence": "What just happened: You're on the stool by the door when Iffy finally asks who this woman everyone keeps blaming actually is.",
+     "consequence_job": "j14",
+     "resolved": "seniorgehs.give(what=funmidraughtsman:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "funmidraughtsman",
+       "from_run": "run-175d",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.give(stop)",
      "emoji": "🦋",
@@ -34608,40 +34637,40 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "world.give",
-     "title": "world.give(isl)",
-     "run": "run-9780ba",
-     "job": "j13",
-     "at": "2026-11-30T21:23:36-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "impact.give",
-     "title": "impact.give(god)",
-     "run": "run-9780ba",
+     "id": "the_draughtsman.give",
+     "title": "the_draughtsman.give(souls)",
+     "run": "run-175d",
      "job": "j12",
-     "at": "2026-11-30T21:23:35-05:00",
+     "at": "2026-12-07T07:00:53-05:00",
      "why": "same method"
     },
     {
-     "id": "god.give",
-     "title": "god.give(life)",
-     "run": "run-2716",
-     "job": "j17",
-     "at": "2026-11-30T18:09:36-05:00",
+     "id": "oyinboman.give",
+     "title": "oyinboman.give(ttb)",
+     "run": "run-6fb0c0",
+     "job": "j22",
+     "at": "2026-12-07T01:05:26-05:00",
      "why": "same method"
     },
     {
-     "id": "god.give",
-     "title": "god.give(apun)",
-     "run": "run-2716",
-     "job": "j15",
-     "at": "2026-11-30T17:09:02-05:00",
+     "id": "tll.give",
+     "title": "tll.give(nnb)",
+     "run": "run-6fb0c0",
+     "job": "j20",
+     "at": "2026-12-07T00:21:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.give",
+     "title": "temptation.give(physical)",
+     "run": "run-6fb0c0",
+     "job": "j19",
+     "at": "2026-12-07T00:04:20-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-9780ba"
+   "faded": false,
+   "last_run": "run-175d"
   },
   "shaqs.break": {
    "object": "shaqs",
@@ -65206,6 +65235,197 @@
    "faded": false,
    "last_run": "run-175d"
   },
+  "friend.interactwith": {
+   "object": "friend",
+   "method": "interactwith",
+   "args": [
+    "funmi"
+   ],
+   "runs": [
+    "run-175d"
+   ],
+   "defined": {
+    "run": "run-175d",
+    "job": "j13",
+    "card": "w13",
+    "title": "friend.interactwith(funmi)",
+    "emoji": "🐟",
+    "at": "2026-12-07T15:12:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "friend.interactwith(funmi)",
+     "emoji": "🐟",
+     "arg": "funmi",
+     "run": "run-175d",
+     "job": "j13",
+     "tweets": [],
+     "consequence": "Bisola rests the rolled sheet against the lamp and tells it like a Friday-night film: a church friend whose neat notebooks the man once begged to borrow, back when the older men kept pulling him to walk their way instead.",
+     "consequence_job": "j14",
+     "resolved": "friend.interactwith(who=funmi:Person) from j13",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "funmi",
+       "from_run": "run-175d",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "funmi",
+      "first_run": "run-175d",
+      "first_job": "j13"
+     }
+    ],
+    "text": "interactwith(who: Person)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "oyinboman.interactwith",
+     "title": "oyinboman.interactwith(dapo)",
+     "run": "run-175d",
+     "job": "j12",
+     "at": "2026-12-07T07:00:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.interactwith",
+     "title": "life.interactwith(cell_phone)",
+     "run": "run-ff3591",
+     "job": "j22",
+     "at": "2026-12-05T21:59:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.interactwith",
+     "title": "bed.interactwith(king)",
+     "run": "run-ff3591",
+     "job": "j21",
+     "at": "2026-12-05T21:29:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cell_phone.interactwith",
+     "title": "cell_phone.interactwith(thryd)",
+     "run": "run-ff3591",
+     "job": "j20",
+     "at": "2026-12-05T21:21:03-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-175d"
+  },
+  "men.receives": {
+   "object": "men",
+   "method": "receives",
+   "args": [
+    "funmi.draughtsman"
+   ],
+   "runs": [
+    "run-175d"
+   ],
+   "defined": {
+    "run": "run-175d",
+    "job": "j13",
+    "card": "w13",
+    "title": "men.receives(funmi.draughtsman)",
+    "emoji": "🧱",
+    "at": "2026-12-07T15:12:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "men.receives(funmi.draughtsman)",
+     "emoji": "🧱",
+     "arg": "funmi.draughtsman",
+     "run": "run-175d",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "no matter how many times the men urged him to ‘please follow’ them.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "Bisola rests the rolled sheet against the lamp and tells it like a Friday-night film: a church friend whose neat notebooks the man once begged to borrow, back when the older men kept pulling him to walk their way instead.",
+     "consequence_job": "j14",
+     "resolved": "men.receives(what=funmidraughtsman:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "funmidraughtsman",
+       "from_run": "run-175d",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "funmidraughtsman",
+      "first_run": "run-175d",
+      "first_job": "j13"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "funmi.receives",
+     "title": "funmi.receives(dapo.lamp)",
+     "run": "run-175d",
+     "job": "j12",
+     "at": "2026-12-07T07:00:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.receives",
+     "title": "temptation.receives(bicycle_scene.envelope)",
+     "run": "run-6fb0c0",
+     "job": "j21",
+     "at": "2026-12-07T01:01:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cell_phone.receives",
+     "title": "cell_phone.receives(life.mid)",
+     "run": "run-ff3591",
+     "job": "j22",
+     "at": "2026-12-05T21:59:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wife.receives",
+     "title": "wife.receives(bed.content)",
+     "run": "run-ff3591",
+     "job": "j21",
+     "at": "2026-12-05T21:29:36-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-175d"
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -69999,8 +70219,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -70379,7 +70599,8 @@
    "freak.receives"
   ],
   "friend": [
-   "friend.husband"
+   "friend.husband",
+   "friend.interactwith"
   ],
   "friends": [
    "friends.grow"
@@ -71092,7 +71313,8 @@
   ],
   "men": [
    "men.accept",
-   "men.interactwith"
+   "men.interactwith",
+   "men.receives"
   ],
   "mentalhealth": [
    "mentalhealth.arrive"
@@ -79049,11 +79271,14 @@
     "from": "fb58ad8aef97",
     "title": "425. 7. inside the mind of an idea",
     "funcs": [
+     "men.receives",
+     "friend.interactwith",
      "the_draughtsman.give",
      "sugar.set",
      "oyinboman.interactwith",
      "funmi.receives",
-     "freak.receives"
+     "freak.receives",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -87451,11 +87676,14 @@
     "from": "fb58ad8aef97",
     "title": "425. 7. inside the mind of an idea",
     "funcs": [
+     "men.receives",
+     "friend.interactwith",
      "the_draughtsman.give",
      "sugar.set",
      "oyinboman.interactwith",
      "funmi.receives",
-     "freak.receives"
+     "freak.receives",
+     "seniorgehs.give"
     ]
    }
   ],
@@ -103297,10 +103525,13 @@
   "run-175d": {
    "safe": "fb58ad8aef97",
    "funcs": [
+    "seniorgehs.give",
     "funmi.receives",
     "oyinboman.interactwith",
     "sugar.set",
-    "the_draughtsman.give"
+    "the_draughtsman.give",
+    "friend.interactwith",
+    "men.receives"
    ]
   },
   "run-17efb0": {
@@ -105187,6 +105418,13 @@
    "title": "826. julius berger and akara",
    "funcs": [
     "go.fit"
+   ],
+   "runs": []
+  },
+  "3c3657923b85": {
+   "title": "when a black man dreams",
+   "funcs": [
+    "men.receives"
    ],
    "runs": []
   },
@@ -108279,11 +108517,14 @@
   "fb58ad8aef97": {
    "title": "425. 7. inside the mind of an idea",
    "funcs": [
+    "seniorgehs.give",
     "freak.receives",
     "funmi.receives",
     "oyinboman.interactwith",
     "sugar.set",
-    "the_draughtsman.give"
+    "the_draughtsman.give",
+    "friend.interactwith",
+    "men.receives"
    ],
    "runs": [
     "run-g3-B",
@@ -109470,6 +109711,9 @@
   ],
   "1*D3gWdg9Dn-e54KKlmX8oXg.gif": [
    "132d9f3e6cde"
+  ],
+  "1*dv7waoZm5w7Ls22gCy_3fg.png": [
+   "3c3657923b85"
   ],
   "1*89QLNQXrTQMp1hCKNoKEzA.gif": [
    "ac7459359b3d"
@@ -111644,7 +111888,8 @@
    "freak.receives"
   ],
   "friend": [
-   "friend.husband"
+   "friend.husband",
+   "friend.interactwith"
   ],
   "friends": [
    "friends.grow"
@@ -112111,7 +112356,8 @@
   ],
   "men": [
    "men.accept",
-   "men.interactwith"
+   "men.interactwith",
+   "men.receives"
   ],
   "mentalhealth": [
    "mentalhealth.arrive"
@@ -113979,6 +114225,15 @@
    "wife",
    "world"
   ],
+  "run-175d": [
+   "friend",
+   "funmi",
+   "men",
+   "oyinboman",
+   "seniorgehs",
+   "sugar",
+   "the_draughtsman"
+  ],
   "run-2716": [
    "a_clerk",
    "adaora",
@@ -114065,12 +114320,6 @@
    "thryd",
    "uncle",
    "wife"
-  ],
-  "run-175d": [
-   "funmi",
-   "oyinboman",
-   "sugar",
-   "the_draughtsman"
   ]
  },
  "gc": {
@@ -114096,5 +114345,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T15:11:29-05:00"
+ "updated": "2026-12-07T15:16:00-05:00"
 }

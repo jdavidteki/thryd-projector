@@ -29,8 +29,8 @@
     "hide",
     "give"
    ],
-   "instances": 70,
-   "arg_instances": 31,
+   "instances": 71,
+   "arg_instances": 32,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 807,
-   "arg_instances": 420,
+   "instances": 808,
+   "arg_instances": 421,
    "parent": null,
    "chain": [
     "Thing"
@@ -152,8 +152,8 @@
     "love",
     "hide"
    ],
-   "instances": 12,
-   "arg_instances": 12,
+   "instances": 13,
+   "arg_instances": 13,
    "parent": "Thing",
    "chain": [
     "Feeling",
@@ -870,6 +870,23 @@
     "run-2716"
    ],
    "tweets": []
+  },
+  "anger": {
+   "class": "Feeling",
+   "cue": "word",
+   "first_run": "run-175d",
+   "first_job": "j13",
+   "source": "pick",
+   "runs": [
+    "run-175d"
+   ],
+   "tweets": [
+    {
+     "text": "#seniorgehs - she really irritated me that day",
+     "year": "2026",
+     "id": "2027859962639048773"
+    }
+   ]
   },
   "anirbanghosh": {
    "class": "Person",
@@ -4733,6 +4750,33 @@
     "run-merge-m1"
    ],
    "tweets": []
+  },
+  "funmi": {
+   "class": "Person",
+   "cue": "word",
+   "first_run": "run-175d",
+   "first_job": "j13",
+   "source": "pick",
+   "runs": [
+    "run-175d"
+   ],
+   "tweets": []
+  },
+  "funmidraughtsman": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-175d",
+   "first_job": "j13",
+   "source": "pick",
+   "runs": [
+    "run-175d"
+   ],
+   "tweets": [
+    {
+     "text": "no matter how many times the men urged him to ‘please follow’ them.",
+     "year": "2022"
+    }
+   ]
   },
   "future": {
    "class": "Thing",
@@ -8866,7 +8910,8 @@
    "first_job": "j55",
    "source": "typed",
    "runs": [
-    "run-5a58c4"
+    "run-5a58c4",
+    "run-175d"
    ],
    "tweets": []
   },
@@ -19263,6 +19308,30 @@
     "Thing",
     "j12",
     "pick"
+   ],
+   [
+    "anger",
+    "Feeling",
+    "j13",
+    "pick"
+   ],
+   [
+    "funmi",
+    "Person",
+    "j13",
+    "pick"
+   ],
+   [
+    "funmidraughtsman",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
+    "nollywooddrama",
+    "Thing",
+    "j13",
+    "typed"
    ]
   ],
   "run-f73e23": [
@@ -22128,6 +22197,8 @@
   "oyinboman.interactwith": "interactwith(who: Person)",
   "sugar.set": "set(what: Thing)",
   "the_draughtsman.give": "give(what: Thing)",
+  "friend.interactwith": "interactwith(who: Person)",
+  "men.receives": "receives(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -23007,6 +23078,15 @@
    "wife",
    "world"
   ],
+  "run-175d": [
+   "friend",
+   "funmi",
+   "men",
+   "oyinboman",
+   "seniorgehs",
+   "sugar",
+   "the_draughtsman"
+  ],
   "run-2716": [
    "a_clerk",
    "adaora",
@@ -23093,12 +23173,6 @@
    "thryd",
    "uncle",
    "wife"
-  ],
-  "run-175d": [
-   "funmi",
-   "oyinboman",
-   "sugar",
-   "the_draughtsman"
   ]
  },
  "genre_types": {
@@ -23173,5 +23247,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-07T07:02:02-05:00"
+ "updated": "2026-12-07T15:13:16-05:00"
 }
