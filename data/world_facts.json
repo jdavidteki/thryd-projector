@@ -2709,16 +2709,6 @@
 ],
 "chair": [
 {
-"id": "wf_6f6a9356c5",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
-"code": "notnotnotnotyn_mar.interactwith(chair){ chair.receives(notnotnotnotyn_mar.envelope); … }",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j6",
-"other": "notnotnotnotyn_mar"
-},
-{
 "id": "wf_d9c7326d8b",
 "kind": "consequence",
 "text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
@@ -2747,6 +2737,16 @@
 "run": "run-17efb0",
 "card": "w18",
 "other": null
+},
+{
+"id": "wf_4120bdf2e9",
+"kind": "consequence",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(chair){ chair.receives(uncle_ebo.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 },
 {
 "id": "wt_d7412f0d94",
@@ -21538,17 +21538,6 @@
 },
 "consequences": [
 {
-"id": "wf_4ba1ae0b51",
-"ts": "2026-12-06T05:29:52-0500",
-"a": "chair",
-"b": "bus",
-"code": "chair.interactwith(bus){ bus.receives(chair.something); }",
-"text": "The bus now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
-"author": "cos",
-"run": "run-17efb0",
-"card": "w4"
-},
-{
 "id": "wf_e9e59168c2",
 "ts": "2026-12-06T05:31:40-0500",
 "a": "even_aliens_put",
@@ -21976,6 +21965,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_4120bdf2e9",
+"ts": "2026-12-06T22:14:42-0500",
+"a": "uncle_ebo",
+"b": "chair",
+"code": "uncle_ebo.interactwith(chair){ chair.receives(uncle_ebo.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22079,5 +22079,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:10:14-0500"
+"updated": "2026-12-06T22:14:42-0500"
 }
