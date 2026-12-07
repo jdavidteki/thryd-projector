@@ -34554,15 +34554,15 @@
      ],
      "consequence": "What just happened: You're on the stool by the door when Iffy finally asks who this woman everyone keeps blaming actually is.",
      "consequence_job": "j14",
-     "resolved": "seniorgehs.give(what=funmidraughtsman:Thing) from j13",
+     "resolved": "seniorgehs.give(what=nollywooddrama:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "funmidraughtsman",
+       "instance": "nollywooddrama",
        "from_run": "run-175d",
        "from_job": "j13",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -50686,10 +50686,12 @@
    "object": "juniorboys",
    "method": "receives",
    "args": [
-    "freak.blue"
+    "freak.blue",
+    "funmi.draughtsman"
    ],
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-175d"
    ],
    "defined": {
     "run": "run-10dc",
@@ -50699,8 +50701,34 @@
     "emoji": "🗝️",
     "at": "2026-12-01T23:16:55-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "juniorboys.receives(funmi.draughtsman)",
+     "emoji": "🕯️",
+     "arg": "funmi.draughtsman",
+     "run": "run-175d",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "#juniorboys - oya nau, we go dey see later",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: Two of the younger boys from the shed lean in at the window while Bisola pencils her mark, and Iffy hands them the rolled sheet to carry to the man's office before it shuts.",
+     "consequence_job": "j15",
+     "resolved": "juniorboys.receives(what=funmidraughtsman:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "funmidraughtsman",
+       "from_run": "run-175d",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "juniorboys.receives(freak.blue)",
      "emoji": "🪿",
@@ -50799,35 +50827,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "seniorgehs.receives",
-     "title": "seniorgehs.receives(broken.blue)",
-     "run": "run-10dc",
-     "job": "j28",
-     "at": "2026-12-02T06:58:19-05:00",
+     "id": "men.receives",
+     "title": "men.receives(funmi.draughtsman)",
+     "run": "run-175d",
+     "job": "j13",
+     "at": "2026-12-07T15:12:49-05:00",
      "why": "same method"
     },
     {
-     "id": "generation.receives",
-     "title": "generation.receives(freak.complexes)",
-     "run": "run-10dc",
-     "job": "j27",
-     "at": "2026-12-02T04:53:20-05:00",
+     "id": "funmi.receives",
+     "title": "funmi.receives(dapo.lamp)",
+     "run": "run-175d",
+     "job": "j12",
+     "at": "2026-12-07T07:00:53-05:00",
      "why": "same method"
     },
     {
-     "id": "oyinboman.receives",
-     "title": "oyinboman.receives(freak.blue)",
-     "run": "run-10dc",
-     "job": "j26",
-     "at": "2026-12-02T02:21:52-05:00",
+     "id": "temptation.receives",
+     "title": "temptation.receives(bicycle_scene.envelope)",
+     "run": "run-6fb0c0",
+     "job": "j21",
+     "at": "2026-12-07T01:01:54-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(freak.blue)",
-     "run": "run-10dc",
-     "job": "j25",
-     "at": "2026-12-02T01:56:26-05:00",
+     "id": "cell_phone.receives",
+     "title": "cell_phone.receives(life.mid)",
+     "run": "run-ff3591",
+     "job": "j22",
+     "at": "2026-12-05T21:59:06-05:00",
      "why": "same method"
     }
    ],
@@ -65263,14 +65291,14 @@
      "tweets": [],
      "consequence": "Bisola rests the rolled sheet against the lamp and tells it like a Friday-night film: a church friend whose neat notebooks the man once begged to borrow, back when the older men kept pulling him to walk their way instead.",
      "consequence_job": "j14",
-     "resolved": "friend.interactwith(who=funmi:Person) from j13",
+     "resolved": "friend.interactwith(who=dapo:Person) from j12",
      "injected": [
       {
        "param": "who",
        "class": "Person",
-       "instance": "funmi",
+       "instance": "dapo",
        "from_run": "run-175d",
-       "from_job": "j13",
+       "from_job": "j12",
        "source": "pick"
       }
      ]
@@ -65361,15 +65389,15 @@
      ],
      "consequence": "Bisola rests the rolled sheet against the lamp and tells it like a Friday-night film: a church friend whose neat notebooks the man once begged to borrow, back when the older men kept pulling him to walk their way instead.",
      "consequence_job": "j14",
-     "resolved": "men.receives(what=funmidraughtsman:Thing) from j13",
+     "resolved": "men.receives(what=nollywooddrama:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "funmidraughtsman",
+       "instance": "nollywooddrama",
        "from_run": "run-175d",
        "from_job": "j13",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -65425,6 +65453,296 @@
    ],
    "faded": false,
    "last_run": "run-175d"
+  },
+  "funmi.give": {
+   "object": "funmi",
+   "method": "give",
+   "args": [
+    "woze"
+   ],
+   "runs": [
+    "run-175d"
+   ],
+   "defined": {
+    "run": "run-175d",
+    "job": "j14",
+    "card": "w14",
+    "title": "funmi.give(woze)",
+    "emoji": "🪁",
+    "at": "2026-12-07T15:17:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "funmi.give(woze)",
+     "emoji": "🪁",
+     "arg": "woze",
+     "run": "run-175d",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "- after dem woze am for neck",
+       "year": "2026",
+       "id": "2023713248294621259"
+      }
+     ],
+     "consequence": "What just happened: Two of the younger boys from the shed lean in at the window while Bisola pencils her mark, and Iffy hands them the rolled sheet to carry to the man's office before it shuts.",
+     "consequence_job": "j15",
+     "resolved": "funmi.give(what=woze:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "woze",
+       "from_run": "run-175d",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "woze",
+      "first_run": "run-175d",
+      "first_job": "j14"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorgehs.give",
+     "title": "seniorgehs.give(anger)",
+     "run": "run-175d",
+     "job": "j13",
+     "at": "2026-12-07T15:12:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "the_draughtsman.give",
+     "title": "the_draughtsman.give(souls)",
+     "run": "run-175d",
+     "job": "j12",
+     "at": "2026-12-07T07:00:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.give",
+     "title": "oyinboman.give(ttb)",
+     "run": "run-6fb0c0",
+     "job": "j22",
+     "at": "2026-12-07T01:05:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tll.give",
+     "title": "tll.give(nnb)",
+     "run": "run-6fb0c0",
+     "job": "j20",
+     "at": "2026-12-07T00:21:00-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "gate.set": {
+   "object": "gate",
+   "method": "set",
+   "args": [
+    "jol"
+   ],
+   "runs": [
+    "run-175d"
+   ],
+   "defined": {
+    "run": "run-175d",
+    "job": "j14",
+    "card": "w14",
+    "title": "gate.set(jol)",
+    "emoji": "🎈",
+    "at": "2026-12-07T15:17:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "gate.set(jol)",
+     "emoji": "🎈",
+     "arg": "jol",
+     "run": "run-175d",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "[[jol]] - if you dont open dat gate [[iffa.ai]]",
+       "year": "2025"
+      }
+     ],
+     "consequence": "You watch from the step as they jog off with it under one arm, slapping the gate post as they pass.",
+     "consequence_job": "j15",
+     "resolved": "gate.set(what=jol:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "jol",
+       "from_run": "run-175d",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "jol",
+      "first_run": "run-175d",
+      "first_job": "j14"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "sugar.set",
+     "title": "sugar.set(prefer)",
+     "run": "run-175d",
+     "job": "j12",
+     "at": "2026-12-07T07:00:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "uncle.set",
+     "title": "uncle.set(age)",
+     "run": "run-ff3591",
+     "job": "j22",
+     "at": "2026-12-05T21:59:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cell_phone.set",
+     "title": "cell_phone.set(technical)",
+     "run": "run-ff3591",
+     "job": "j21",
+     "at": "2026-12-05T21:29:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.set",
+     "title": "bed.set(vision)",
+     "run": "run-ff3591",
+     "job": "j20",
+     "at": "2026-12-05T21:21:03-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "street.interactwith": {
+   "object": "street",
+   "method": "interactwith",
+   "args": [
+    "funmi"
+   ],
+   "runs": [
+    "run-175d"
+   ],
+   "defined": {
+    "run": "run-175d",
+    "job": "j14",
+    "card": "w14",
+    "title": "street.interactwith(funmi)",
+    "emoji": "🧵",
+    "at": "2026-12-07T15:17:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "street.interactwith(funmi)",
+     "emoji": "🧵",
+     "arg": "funmi",
+     "run": "run-175d",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "What just happened: Two of the younger boys from the shed lean in at the window while Bisola pencils her mark, and Iffy hands them the rolled sheet to carry to the man's office before it shuts.",
+     "consequence_job": "j15",
+     "resolved": "street.interactwith(who=funmi:Person) from j14",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "funmi",
+       "from_run": "run-175d",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "funmi",
+      "first_run": "run-175d",
+      "first_job": "j13"
+     }
+    ],
+    "text": "interactwith(who: Person)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "friend.interactwith",
+     "title": "friend.interactwith(funmi)",
+     "run": "run-175d",
+     "job": "j13",
+     "at": "2026-12-07T15:12:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.interactwith",
+     "title": "oyinboman.interactwith(dapo)",
+     "run": "run-175d",
+     "job": "j12",
+     "at": "2026-12-07T07:00:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.interactwith",
+     "title": "life.interactwith(cell_phone)",
+     "run": "run-ff3591",
+     "job": "j22",
+     "at": "2026-12-05T21:59:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bed.interactwith",
+     "title": "bed.interactwith(king)",
+     "run": "run-ff3591",
+     "job": "j21",
+     "at": "2026-12-05T21:29:36-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -70632,13 +70950,17 @@
    "funke.getdategraduated"
   ],
   "funmi": [
-   "funmi.receives"
+   "funmi.receives",
+   "funmi.give"
   ],
   "future_figure": [
    "person.rest"
   ],
   "g": [
    "g.mm"
+  ],
+  "gate": [
+   "gate.set"
   ],
   "gay_women_dress_figure": [
    "person.rest"
@@ -72009,6 +72331,9 @@
   ],
   "story": [
    "story.go"
+  ],
+  "street": [
+   "street.interactwith"
   ],
   "streets_protocol_figure": [
    "person.rest"
@@ -79271,6 +79596,9 @@
     "from": "fb58ad8aef97",
     "title": "425. 7. inside the mind of an idea",
     "funcs": [
+     "street.interactwith",
+     "gate.set",
+     "funmi.give",
      "men.receives",
      "friend.interactwith",
      "the_draughtsman.give",
@@ -79278,6 +79606,7 @@
      "oyinboman.interactwith",
      "funmi.receives",
      "freak.receives",
+     "juniorboys.receives",
      "seniorgehs.give"
     ]
    }
@@ -87676,6 +88005,9 @@
     "from": "fb58ad8aef97",
     "title": "425. 7. inside the mind of an idea",
     "funcs": [
+     "street.interactwith",
+     "gate.set",
+     "funmi.give",
      "men.receives",
      "friend.interactwith",
      "the_draughtsman.give",
@@ -87683,6 +88015,7 @@
      "oyinboman.interactwith",
      "funmi.receives",
      "freak.receives",
+     "juniorboys.receives",
      "seniorgehs.give"
     ]
    }
@@ -93063,6 +93396,14 @@
     "title": "men that don't talk when they are angry",
     "funcs": [
      "then.wanted"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "40bcdd482f6d",
+    "title": "1214. the ogulu brodas",
+    "funcs": [
+     "gate.set"
     ]
    },
    {
@@ -100295,6 +100636,14 @@
   "tie": [
    {
     "scope": "safe",
+    "from": "485d26cf4e79",
+    "title": "1006. like asake and kendrick lamar",
+    "funcs": [
+     "juniorboys.receives"
+    ]
+   },
+   {
+    "scope": "safe",
     "from": "9a3cb52f3992",
     "title": "freedom time",
     "funcs": [
@@ -103526,12 +103875,16 @@
    "safe": "fb58ad8aef97",
    "funcs": [
     "seniorgehs.give",
+    "juniorboys.receives",
     "funmi.receives",
     "oyinboman.interactwith",
     "sugar.set",
     "the_draughtsman.give",
     "friend.interactwith",
-    "men.receives"
+    "men.receives",
+    "funmi.give",
+    "gate.set",
+    "street.interactwith"
    ]
   },
   "run-17efb0": {
@@ -105465,6 +105818,13 @@
     "run-6e6a"
    ]
   },
+  "40bcdd482f6d": {
+   "title": "1214. the ogulu brodas",
+   "funcs": [
+    "gate.set"
+   ],
+   "runs": []
+  },
   "40cc9ba32586": {
    "title": "1106. lead us in a mood of worship",
    "funcs": [
@@ -105585,6 +105945,13 @@
    "title": "828. dangerous [[faith]]",
    "funcs": [
     "lagbara.on"
+   ],
+   "runs": []
+  },
+  "485d26cf4e79": {
+   "title": "1006. like asake and kendrick lamar",
+   "funcs": [
+    "juniorboys.receives"
    ],
    "runs": []
   },
@@ -108518,13 +108885,17 @@
    "title": "425. 7. inside the mind of an idea",
    "funcs": [
     "seniorgehs.give",
+    "juniorboys.receives",
     "freak.receives",
     "funmi.receives",
     "oyinboman.interactwith",
     "sugar.set",
     "the_draughtsman.give",
     "friend.interactwith",
-    "men.receives"
+    "men.receives",
+    "funmi.give",
+    "gate.set",
+    "street.interactwith"
    ],
    "runs": [
     "run-g3-B",
@@ -109064,7 +109435,8 @@
   ],
   "1*l21ZORlcwPNcUgIJD3BEMw.gif": [
    "3e7c776d4be9",
-   "4c9665fe8f79"
+   "4c9665fe8f79",
+   "40bcdd482f6d"
   ],
   "1*DUBqUOO0slEd39P9RiD30Q.gif": [
    "ef623c79ddb7"
@@ -109132,6 +109504,9 @@
   ],
   "1*S4N1JEhFPdHLRgNsSqQKKg.png": [
    "fb838efce327"
+  ],
+  "1*ANqZ08x0BseigSchXUT3hg.gif": [
+   "485d26cf4e79"
   ],
   "1*jAmSDHK6yaAgVhhK9xU8Rg.gif": [
    "1390c7e1eb9f",
@@ -110355,7 +110730,8 @@
    "runs": [],
    "safes": [
     "3e7c776d4be9",
-    "4c9665fe8f79"
+    "4c9665fe8f79",
+    "40bcdd482f6d"
    ]
   },
   "1*q0hfDA8xcra7qX-9n4EuNw.gif": {
@@ -111125,6 +111501,12 @@
    "runs": [],
    "safes": [
     "75dc195adfed"
+   ]
+  },
+  "1*ANqZ08x0BseigSchXUT3hg.gif": {
+   "runs": [],
+   "safes": [
+    "485d26cf4e79"
    ]
   },
   "1*ktc-31XEmwfq86At7oaJjA.gif": {
@@ -111906,10 +112288,14 @@
    "funke.getdategraduated"
   ],
   "funmi": [
-   "funmi.receives"
+   "funmi.receives",
+   "funmi.give"
   ],
   "g": [
    "g.mm"
+  ],
+  "gate": [
+   "gate.set"
   ],
   "generation": [
    "generation.receives"
@@ -112783,6 +113169,9 @@
   ],
   "story": [
    "story.go"
+  ],
+  "street": [
+   "street.interactwith"
   ],
   "stringify": [
    "stringify.boolean"
@@ -113706,6 +114095,8 @@
   "funmi": [],
   "sugar": [],
   "the_draughtsman": [],
+  "gate": [],
+  "street": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -114228,9 +114619,12 @@
   "run-175d": [
    "friend",
    "funmi",
+   "gate",
+   "juniorboys",
    "men",
    "oyinboman",
    "seniorgehs",
+   "street",
    "sugar",
    "the_draughtsman"
   ],
@@ -114345,5 +114739,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T15:16:00-05:00"
+ "updated": "2026-12-07T15:17:51-05:00"
 }
