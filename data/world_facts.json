@@ -3035,16 +3035,6 @@
 ],
 "bed": [
 {
-"id": "wt_66fcf7fd43",
-"kind": "func_call",
-"text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
-"code": "bed.hears(person, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_65851268d6",
 "kind": "func_call",
 "text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
@@ -3073,6 +3063,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wf_60cf1d74e8",
+"kind": "consequence",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(bed){ bed.receives(uncle_ebo.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 },
 {
 "id": "wt_740c0937a2",
@@ -21538,17 +21538,6 @@
 },
 "consequences": [
 {
-"id": "wf_3c4ffc3f29",
-"ts": "2026-12-06T05:28:56-0500",
-"a": "ikorodu_marina",
-"b": "toast",
-"code": "ikorodu_marina.interactwith(toast){ toast.receives(ikorodu_marina.something); }",
-"text": "The toast now remembers the ikorodu marina: Someone at the projector saw the ikorodu to marina gets tangled up with the toast figure.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "w18"
-},
-{
 "id": "wf_4ba1ae0b51",
 "ts": "2026-12-06T05:29:52-0500",
 "a": "chair",
@@ -21976,6 +21965,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_60cf1d74e8",
+"ts": "2026-12-06T22:10:14-0500",
+"a": "uncle_ebo",
+"b": "bed",
+"code": "uncle_ebo.interactwith(bed){ bed.receives(uncle_ebo.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22079,5 +22079,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:07:37-0500"
+"updated": "2026-12-06T22:10:14-0500"
 }
