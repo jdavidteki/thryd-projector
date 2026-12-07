@@ -2153,16 +2153,6 @@
 ],
 "laptop": [
 {
-"id": "wt_cd2815060d",
-"kind": "consequence",
-"text": "The call from brother shows as answered on the laptop screen.",
-"code": "brother.interactwith(laptop){ laptop.receives(brother.call); laptop.set('call','the call from brother shows answered on the screen'); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w12",
-"other": "brother"
-},
-{
 "id": "wf_7e69744b4c",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2171,6 +2161,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wf_1e8a5f823e",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(laptop){ laptop.receives(uncle_ebo.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 },
 {
 "id": "wt_00586a397c",
@@ -21858,17 +21858,6 @@
 },
 "consequences": [
 {
-"id": "wf_3d15b208f6",
-"ts": "2026-12-06T10:25:45-0500",
-"a": "camera",
-"b": "oyinboman",
-"code": "oyinboman.interactwith(camera){ camera.receives(oyinboman.sound); camera.remembers(sessy, 'sound from oyinboman'); }; boy.receives(camera.sound);",
-"text": "The oyinboman gives the sound to the camera he sent yesterday, so the camera now holds the sound and the camera's boy knows it.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13"
-},
-{
 "id": "wf_38d7c26962",
 "ts": "2026-12-06T10:25:45-0500",
 "a": "bed",
@@ -22296,6 +22285,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j24"
+},
+{
+"id": "wf_1e8a5f823e",
+"ts": "2026-12-07T02:58:02-0500",
+"a": "uncle_ebo",
+"b": "laptop",
+"code": "uncle_ebo.interactwith(laptop){ laptop.receives(uncle_ebo.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22399,5 +22399,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T02:55:21-0500"
+"updated": "2026-12-07T02:58:02-0500"
 }
