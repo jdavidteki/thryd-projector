@@ -2657,16 +2657,6 @@
 ],
 "cup": [
 {
-"id": "wt_d9a055a756",
-"kind": "func_call",
-"text": "The cup hears it (because person.rest(what=wan:Thing) from j9).",
-"code": "cup.hears(notnotnotnotyn_oct_figure, 'rest');",
-"author": "projector",
-"run": "run-888ea9",
-"card": "w11",
-"other": null
-},
-{
 "id": "wt_64d7b962e1",
 "kind": "func_call",
 "text": "Someone at the projector saw the cup arrives at the cooler.",
@@ -2695,6 +2685,16 @@
 "run": "run-9780ba",
 "card": "j2",
 "other": "wwgbtaycbmba"
+},
+{
+"id": "wf_72058ad1b5",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(cup){ cup.receives(ibidunni_oyelade.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 },
 {
 "id": "wt_9a530635c7",
@@ -21858,17 +21858,6 @@
 },
 "consequences": [
 {
-"id": "wf_38d7c26962",
-"ts": "2026-12-06T10:25:45-0500",
-"a": "bed",
-"b": "billionaires",
-"code": "billionaires.interactwith(bed){ bed.receives(billionaires.scam); bed.remembers(sessy, 'scam paid yesterday'); }",
-"text": "Yesterday's billionaires, who paid the scam in run-17efb0, now hear the bed rest after the water, so the scam is remembered in two places.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13"
-},
-{
 "id": "wf_06dd2b2025",
 "ts": "2026-12-06T21:54:08-0500",
 "a": "fantasy_liberty",
@@ -22296,6 +22285,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_72058ad1b5",
+"ts": "2026-12-07T03:34:49-0500",
+"a": "ibidunni_oyelade",
+"b": "cup",
+"code": "ibidunni_oyelade.interactwith(cup){ cup.receives(ibidunni_oyelade.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22399,5 +22399,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T02:58:02-0500"
+"updated": "2026-12-07T03:34:49-0500"
 }
