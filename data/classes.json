@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 783,
-   "arg_instances": 405,
+   "instances": 784,
+   "arg_instances": 406,
    "parent": null,
    "chain": [
     "Thing"
@@ -149,8 +149,8 @@
    "param": "feeling",
    "methods": [
     "give",
-    "hide",
-    "love"
+    "love",
+    "hide"
    ],
    "instances": 12,
    "arg_instances": 12,
@@ -179,8 +179,8 @@
     "back",
     "give"
    ],
-   "instances": 38,
-   "arg_instances": 36,
+   "instances": 39,
+   "arg_instances": 37,
    "parent": "Thing",
    "chain": [
     "Action",
@@ -491,6 +491,23 @@
      "text": "i said it! women want both security and nutrition! #juniorgirls",
      "year": "2023",
      "id": "1695480315496550609"
+    }
+   ]
+  },
+  "add": {
+   "class": "Action",
+   "cue": "tweet: to/will ...",
+   "first_run": "run-6fb0c0",
+   "first_job": "j16",
+   "source": "pick",
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "tweets": [
+    {
+     "text": "- what if you want to add a picture. [...] #ttb",
+     "year": "2023",
+     "id": "1705304899683054022"
     }
    ]
   },
@@ -7397,6 +7414,7 @@
     "run-2716",
     "run-10dc",
     "run-ff3591",
+    "run-6fb0c0",
     "run-b9b963",
     "run-2eb42d",
     "run-0ae93c"
@@ -11020,6 +11038,17 @@
    "source": "stage",
    "runs": [
     "run-merge-m1"
+   ],
+   "tweets": []
+  },
+  "sighed": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-6fb0c0",
+   "first_job": "j16",
+   "source": "pick",
+   "runs": [
+    "run-6fb0c0"
    ],
    "tweets": []
   },
@@ -18562,6 +18591,24 @@
     "pick"
    ],
    [
+    "sighed",
+    "Thing",
+    "j16",
+    "pick"
+   ],
+   [
+    "love",
+    "Feeling",
+    "j16",
+    "pick"
+   ],
+   [
+    "add",
+    "Action",
+    "j16",
+    "pick"
+   ],
+   [
     "condomtsx",
     "Thing",
     "j1",
@@ -21497,6 +21544,7 @@
   "seniorgehs.love": "love(what: Thing)",
   "temptation.feel": "feel(what: Thing)",
   "temptation.give": "give(how: Manner)",
+  "temptation.hide": "hide(act: Action)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -21761,6 +21809,7 @@
     "parents",
     "ronke",
     "seniorboys",
+    "temptation",
     "teo",
     "thryd",
     "wait"
@@ -21906,6 +21955,7 @@
    "family",
    "htss",
    "ibidunnioyelade",
+   "lola",
    "oyinboman",
    "room",
    "seniorgehs",
@@ -22522,5 +22572,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-06T22:02:22-05:00"
+ "updated": "2026-12-06T22:07:40-05:00"
 }

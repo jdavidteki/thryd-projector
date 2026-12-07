@@ -60641,10 +60641,12 @@
    "object": "lola",
    "method": "sigh",
    "args": [
-    "loud"
+    "loud",
+    "sighed"
    ],
    "runs": [
-    "run-17efb0"
+    "run-17efb0",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-17efb0",
@@ -60654,8 +60656,29 @@
     "emoji": "🪙",
     "at": "2026-12-05T23:50:21-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "lola.sigh(sighed)",
+     "emoji": "🪷",
+     "arg": "sighed",
+     "run": "run-6fb0c0",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "What just happened: You're still in the doorway with the borrowed stapler when the man in the good suit picks his gold watch up off the desk and slips it back into his pocket.",
+     "consequence_job": "j17",
+     "resolved": "lola.sigh(what=sighed:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "sighed",
+       "from_run": "run-6fb0c0",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "lola.sigh(loud)",
      "emoji": "🪙",
@@ -60693,7 +60716,16 @@
     "text": "sigh(what: Thing)"
    },
    "receiver_class": "Thing",
-   "prior": [],
+   "prior": [
+    {
+     "id": "lola.sigh",
+     "title": "lola.sigh(loud)",
+     "run": "run-17efb0",
+     "job": "j11",
+     "at": "2026-12-05T23:50:21-05:00",
+     "why": "same method"
+    }
+   ],
    "faded": false,
    "last_run": "run-17efb0"
   },
@@ -62745,7 +62777,8 @@
    "object": "temptation",
    "method": "love",
    "args": [
-    "eye"
+    "eye",
+    "love"
    ],
    "runs": [
     "run-6fb0c0"
@@ -62758,8 +62791,34 @@
     "emoji": "🕯️",
     "at": "2026-12-06T21:54:00-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "temptation.love(love)",
+     "emoji": "🪤",
+     "arg": "love",
+     "run": "run-6fb0c0",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "i love how you make me feel",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: You're still in the doorway with the borrowed stapler when the man in the good suit picks his gold watch up off the desk and slips it back into his pocket.",
+     "consequence_job": "j17",
+     "resolved": "temptation.love(where=eye:Place) from j14",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "eye",
+       "from_run": "run-6fb0c0",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "temptation.love(eye)",
      "emoji": "🕯️",
@@ -62804,6 +62863,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "seniorgehs.love",
+     "title": "seniorgehs.love(held)",
+     "run": "run-6fb0c0",
+     "job": "j15",
+     "at": "2026-12-06T22:01:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.love",
+     "title": "temptation.love(eye)",
+     "run": "run-6fb0c0",
+     "job": "j14",
+     "at": "2026-12-06T21:54:00-05:00",
+     "why": "same method"
+    },
+    {
      "id": "king.love",
      "title": "king.love(love)",
      "run": "run-ff3591",
@@ -62817,22 +62892,6 @@
      "run": "run-10dc",
      "job": "j25",
      "at": "2026-12-02T01:56:26-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "football.love",
-     "title": "football.love(first)",
-     "run": "run-606ed7",
-     "job": "j21",
-     "at": "2026-11-30T02:28:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "textyng.love",
-     "title": "textyng.love(seniorgehs)",
-     "run": "run-606ed7",
-     "job": "j11",
-     "at": "2026-11-29T17:37:09-05:00",
      "why": "same method"
     }
    ],
@@ -63218,6 +63277,105 @@
    ],
    "faded": false,
    "last_run": "run-6fb0c0"
+  },
+  "temptation.hide": {
+   "object": "temptation",
+   "method": "hide",
+   "args": [
+    "add"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j16",
+    "card": "w16",
+    "title": "temptation.hide(add)",
+    "emoji": "🫖",
+    "at": "2026-12-06T22:07:35-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "temptation.hide(add)",
+     "emoji": "🫖",
+     "arg": "add",
+     "run": "run-6fb0c0",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "- what if you want to add a picture. [...] #ttb",
+       "year": "2023",
+       "id": "1705304899683054022"
+      }
+     ],
+     "consequence": "What just happened: You're still in the doorway with the borrowed stapler when the man in the good suit picks his gold watch up off the desk and slips it back into his pocket.",
+     "consequence_job": "j17",
+     "resolved": "temptation.hide(act=add:Action) from j16",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "add",
+       "from_run": "run-6fb0c0",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "add",
+      "first_run": "run-6fb0c0",
+      "first_job": "j16"
+     }
+    ],
+    "text": "hide(act: Action)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "family.hide",
+     "title": "family.hide(yupepu)",
+     "run": "run-6fb0c0",
+     "job": "j13",
+     "at": "2026-12-06T06:51:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.hide",
+     "title": "seniorboys.hide(ywah)",
+     "run": "run-17efb0",
+     "job": "j19",
+     "at": "2026-12-06T05:53:08-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.hide",
+     "title": "god.hide(uncle)",
+     "run": "run-17efb0",
+     "job": "j18",
+     "at": "2026-12-06T05:33:32-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.hide",
+     "title": "juniorboys.hide(bada)",
+     "run": "run-17efb0",
+     "job": "j17",
+     "at": "2026-12-06T05:09:30-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -67913,10 +68071,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -69855,7 +70013,8 @@
    "temptation.break",
    "temptation.love",
    "temptation.feel",
-   "temptation.give"
+   "temptation.give",
+   "temptation.hide"
   ],
   "tend_think_africans_figure": [
    "person.rest"
@@ -72308,6 +72467,7 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "temptation.hide",
      "temptation.give",
      "temptation.feel",
      "seniorgehs.love",
@@ -72317,6 +72477,7 @@
      "htss.give",
      "temptation.break",
      "oyinboman.give",
+     "lola.sigh",
      "family.hide"
     ]
    },
@@ -83121,6 +83282,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "temptation.hide",
      "temptation.give",
      "temptation.feel",
      "seniorgehs.love",
@@ -83130,6 +83292,7 @@
      "htss.give",
      "temptation.break",
      "oyinboman.give",
+     "lola.sigh",
      "family.hide"
     ]
    }
@@ -85416,6 +85579,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "temptation.hide",
      "temptation.give",
      "temptation.feel",
      "seniorgehs.love",
@@ -85425,6 +85589,7 @@
      "htss.give",
      "temptation.break",
      "oyinboman.give",
+     "lola.sigh",
      "family.hide"
     ]
    }
@@ -91640,6 +91805,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "temptation.hide",
      "temptation.give",
      "temptation.feel",
      "seniorgehs.love",
@@ -91817,6 +91983,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "temptation.hide",
      "temptation.give",
      "temptation.feel",
      "seniorgehs.love",
@@ -99410,6 +99577,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "temptation.hide",
      "temptation.give",
      "temptation.feel",
      "seniorgehs.love",
@@ -99419,6 +99587,7 @@
      "htss.give",
      "temptation.break",
      "oyinboman.give",
+     "lola.sigh",
      "family.hide"
     ]
    }
@@ -101516,6 +101685,7 @@
    "safe": "7e8fc2f63e0e",
    "funcs": [
     "family.hide",
+    "lola.sigh",
     "oyinboman.give",
     "temptation.break",
     "htss.give",
@@ -101524,7 +101694,8 @@
     "oyinboman.ask",
     "seniorgehs.love",
     "temptation.feel",
-    "temptation.give"
+    "temptation.give",
+    "temptation.hide"
    ]
   },
   "run-788e05": {
@@ -103997,6 +104168,7 @@
    "title": "228. again",
    "funcs": [
     "family.hide",
+    "lola.sigh",
     "oyinboman.give",
     "temptation.break",
     "htss.give",
@@ -104005,7 +104177,8 @@
     "oyinboman.ask",
     "seniorgehs.love",
     "temptation.feel",
-    "temptation.give"
+    "temptation.give",
+    "temptation.hide"
    ],
    "runs": [
     "run-6fb0c0"
@@ -104660,7 +104833,8 @@
   "a8fb56033895": {
    "title": "this sweet thing",
    "funcs": [
-    "honey.pot"
+    "honey.pot",
+    "temptation.love"
    ],
    "runs": []
   },
@@ -110259,7 +110433,8 @@
    "temptation.break",
    "temptation.love",
    "temptation.feel",
-   "temptation.give"
+   "temptation.give",
+   "temptation.hide"
   ],
   "teo": [
    "teo.hide",
@@ -111116,7 +111291,9 @@
   "mamn": [],
   "yoruba": [],
   "bygt": [],
-  "temptation": [],
+  "temptation": [
+   "Foldable"
+  ],
   "htss": [],
   "cooler": [],
   "kazeem.goodqualities": [],
@@ -111169,6 +111346,7 @@
    "family",
    "htss",
    "ibidunnioyelade",
+   "lola",
    "oyinboman",
    "room",
    "seniorgehs",
@@ -111735,5 +111913,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-06T22:06:48-05:00"
+ "updated": "2026-12-06T22:07:41-05:00"
 }
