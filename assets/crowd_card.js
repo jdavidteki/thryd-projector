@@ -67,10 +67,42 @@
     for(i=a.length-1;i>0;i--){ j=rnd(i+1); t=a[i]; a[i]=a[j]; a[j]=t; }
     return a;
   }
+  /* v716 (Jesuye 7 Dec 2026): shuffled no-repeat rotation remembered per device in localStorage (thryd_crowdcard_rot),
+     the same scheme as the 🎬 video card. The order survives reloads, so a clip does not come back until the whole
+     crowd pool has played. Offset from the video card: the clip the video card is showing right now (its data-item,
+     e.g. clip:<id>) is pushed further down the remaining order, so the two cards do not show the same clip at once. */
+  var ROT_KEY='thryd_crowdcard_rot';
+  function loadRot(){ try{ var s=JSON.parse(localStorage.getItem(ROT_KEY)||'null'); if(s&&Array.isArray(s.order)) return s; }catch(e){} return {order:[],i:0}; }
+  function saveRot(){ try{ localStorage.setItem(ROT_KEY,JSON.stringify({order:deck.map(function(c){return c.id;}),i:deckI})); }catch(e){} }
   function reshuffle(avoidId){
     deck=fy(pool); deckI=0;
     if(avoidId && deck.length>1 && deck[0].id===avoidId){
       var j=1+rnd(deck.length-1), t=deck[0]; deck[0]=deck[j]; deck[j]=t;
+    }
+  }
+  function reconcile(saved){
+    var byId={}; pool.forEach(function(c){ byId[c.id]=c; });
+    var seen={}, keep=[];
+    (saved.order||[]).forEach(function(id){ if(byId[id]&&!seen[id]){ seen[id]=1; keep.push(byId[id]); } });
+    var i=Math.max(0,Math.min(keep.length, +saved.i||0));
+    var fresh=fy(pool.filter(function(c){ return !seen[c.id]; }));
+    if(!keep.length){ deck=fresh; deckI=0; return; }
+    var head=keep.slice(0,i), tail=keep.slice(i);
+    fresh.forEach(function(c){ var at=rnd(tail.length+1); tail.splice(at,0,c); });
+    deck=head.concat(tail); deckI=head.length;
+  }
+  function videoCardClipId(){
+    try{ var v=document.getElementById('videocard'); var it=v&&v.dataset?v.dataset.item:''; if(!it) return '';
+      return it.indexOf('clip:')===0 ? it.slice(5) : ''; }catch(e){ return ''; }
+  }
+  function offsetFromVideoCard(){
+    var vid_id=videoCardClipId(); if(!vid_id) return;
+    var remaining=deck.length-deckI;
+    if(remaining<3) return;
+    if(deck[deckI] && deck[deckI].id===vid_id){
+      var span=Math.min(remaining-1, Math.max(1, Math.floor(remaining/2)));
+      var to=deckI+1+rnd(span);
+      var c=deck.splice(deckI,1)[0]; deck.splice(to,0,c);
     }
   }
   function wantTags(){ return tagsFor(manual!=null?manual:place); }
@@ -82,6 +114,7 @@
   function pickNext(){
     if(!pool.length) return null;
     if(!deck.length || deckI>=deck.length) reshuffle(cur && cur.id);
+    offsetFromVideoCard();
     /* light nudge: sometimes pull the next remaining place-matching clip forward, without repeating */
     if(Math.random()<NUDGE){
       for(var i=deckI;i<deck.length;i++){
@@ -91,7 +124,7 @@
         }
       }
     }
-    return deck[deckI++];
+    var c=deck[deckI++]; saveRot(); return c;
   }
 
   /* ---- play control ---- */
@@ -202,6 +235,7 @@
     ]).then(function(res){
       var doc=res[0]; pool=((doc&&doc.clips)||[]).filter(function(c){return c&&c.file;});
       if(!pool.length) return;
+      reconcile(loadRot());
       next();
       if(document.body)mount();else addEventListener('DOMContentLoaded',mount);
     }).catch(function(){});
