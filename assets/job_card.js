@@ -1244,7 +1244,7 @@ function stripTweetUrls(s){
   const COURT_BATCH_N = 5;
   const COURT_BATCH_MS = 10 * 60 * 1000;
   const COURT_BATCH_MAX = 40;          // items per post (keeps the post well under the box's 4000-byte body limit)
-  let courtBatchTimer = 0, courtBatchSending = false;
+  let courtBatchTimer = 0, courtBatchSending = false, courtFlushAgain = '';
   function courtQueued(st){
     st = st || courtState();
     const inPool = (courtData && courtData.cases && courtData.cases.length) ? new Set(courtData.cases.map(c => c.id)) : null;
@@ -1271,7 +1271,7 @@ function stripTweetUrls(s){
   }
   function courtBatchFlush(why){
     if(courtBatchTimer){ clearTimeout(courtBatchTimer); courtBatchTimer = 0; }
-    if(courtBatchSending) return Promise.resolve(false);
+    if(courtBatchSending){ if(why === 'quantum') courtFlushAgain = 'quantum'; return Promise.resolve(false); }
     const st = courtState(), q = courtQueued(st);
     if(!q.length) return Promise.resolve(false);
     const ids = q.slice(0, COURT_BATCH_MAX);
@@ -1285,8 +1285,25 @@ function stripTweetUrls(s){
       if(courtSheet) menuNote(ok ? '\u2696\ufe0f ' + ids.length + ' ruling' + (ids.length === 1 ? '' : 's') + ' sent to the court in one batch \u2713'
                                  : '\u2696\ufe0f ' + ids.length + ' ruling' + (ids.length === 1 ? '' : 's') + ' held here; they go in the next batch', ok ? 'ok' : '');
       if(courtQueued().length) courtBatchArm();   // leftovers (failed post, or more than COURT_BATCH_MAX) go with the next batch
+      try{ courtReloadPool(); }catch(e){}   // v714: re-read the pool so cases ruled (here or on another device) disappear
+      if(courtFlushAgain){ const w = courtFlushAgain; courtFlushAgain = ''; setTimeout(() => courtBatchFlush(w), 0); }
       return ok;
     }, () => { courtBatchSending = false; return false; });
+  }
+  function courtReloadPool(){
+    const base = rawBase() || '';
+    return fetch((base || '') + 'data/court_pool.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .catch(() => fetch('data/court_pool.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null))
+      .then(d => {
+        if(d && d.cases){
+          courtData = d;
+          const st = courtState(), inPool = new Set(d.cases.map(c => c.id));
+          if(inPool.size) Object.keys(st).forEach(id => { if(!inPool.has(id) && st[id] && st[id].sentAt) st[id].taken = true; });
+          courtSave(st);
+          if(courtSheet){ courtRebuild(); try{ render(); }catch(e){} }
+        }
+        return d;
+      }).catch(() => null);
   }
   function courtBatchArm(){
     if(courtBatchTimer) return;
@@ -1309,8 +1326,11 @@ function stripTweetUrls(s){
     const n = courtQueued(st).length;
     menuNote('\u2696\ufe0f ' + o.label + ' \u2014 ruling recorded; ' + n + ' waiting to go to the court in one batch', '');
     courtRebuild(); try{ render(); }catch(e){}
-    if(n >= COURT_BATCH_N) courtBatchFlush('count'); else courtBatchArm();
+    if(courtIsQuantum(c)) courtBatchFlush('quantum');   // v714: a ruling that collapses a quantum thread (the car) goes now, with anything queued
+    else if(n >= COURT_BATCH_N) courtBatchFlush('count'); else courtBatchArm();
   }
+  // v714: a case tied to a quantum thread carries kind "thread" in data/court_pool.json (today: the car, run-17efb0)
+  function courtIsQuantum(c){ return !!c && (c.kind === 'thread' || c.quantum === true); }
   // v712: the page hiding (tab switch, phone lock, leaving) sends the queued rulings as one batch
   if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', () => { if(document.hidden){ try{ courtBatchFlush('hidden'); }catch(e){} } });
   if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', () => { try{ courtBatchFlush('pagehide'); }catch(e){} });

@@ -39,6 +39,9 @@ function harness(){
     function post(body){ __posts.push(body); return Promise.resolve({ok: true}); }
   ` + slice('  function courtFlush(){', '  function openCourt(){');
   ctx.__posts = posts;
+  ctx.__fetches = [];
+  ctx.rawBase = () => '';
+  ctx.fetch = (u) => { ctx.__fetches.push(String(u)); return Promise.resolve({ok: true, json: () => Promise.resolve(ctx.__pool || null)}); };
   vm.runInContext(code, ctx);
   return {ctx, posts, timers, store, tick: ms => { now += ms; const due = timers.filter(t => t.at <= now); for(const t of due){ timers.splice(timers.indexOf(t), 1); t.fn(); } },
           run: src => vm.runInContext(src, ctx)};
@@ -91,7 +94,40 @@ test('v712 closing the Court menu or hiding the page sends one batch', () => {
 
 test('v712 version bump and loader', () => {
   const html = rd('index.html');
-  assert.match(html, /var VER=713,/);
-  assert.equal(JSON.parse(rd('data/version.json')).v, 713);
-  assert.match(html, /job_card\.js\?v=44/);
+  assert.match(html, /var VER=714,/);
+  assert.equal(JSON.parse(rd('data/version.json')).v, 714);
+  assert.match(html, /job_card\.js\?v=45/);
+});
+
+test('v714 a quantum-thread ruling (the car) goes out at once, with anything already queued', async () => {
+  const h = harness();
+  h.run(`courtPick(${JSON.stringify(C(1))}, ${JSON.stringify(O)})`);
+  h.run(`courtPick(${JSON.stringify(C(2))}, ${JSON.stringify(O)})`);
+  await flush();
+  assert.equal(h.posts.length, 0, 'plain rulings stay queued');
+  h.run(`courtPick({id: 'ct_5cbb39aa2e', kind: 'thread'}, {key: 'impounded', label: 'impounded'})`);
+  await flush(); await flush();
+  assert.equal(h.posts.length, 1, 'one post right away');
+  const a = h.posts[0].action;
+  assert.match(a, /^court batch: /);
+  assert.equal((a.match(/ct_[0-9a-f]{10}: /g) || []).length, 3, 'quantum ruling plus the 2 queued');
+  assert.match(a, /ct_5cbb39aa2e: impounded/);
+});
+
+test('v714 the pool is re-read after a batch goes out, so ruled cases disappear', async () => {
+  const h = harness();
+  h.ctx.__pool = {cases: [{id: 'ct_0000000009'}]};
+  for(let i = 1; i <= 5; i++) h.run(`courtPick(${JSON.stringify(C(i))}, ${JSON.stringify(O)})`);
+  await flush(); await flush(); await flush();
+  assert.equal(h.posts.length, 1);
+  assert.ok(h.ctx.__fetches.some(u => u.includes('data/court_pool.json')), 'pool refreshed');
+  const open = h.run('(courtData.cases || []).map(c => c.id)');
+  assert.deepEqual(Array.from(open), ['ct_0000000009']);
+});
+
+test('v714 plain rulings are still batched (not sent one by one)', async () => {
+  const h = harness();
+  for(let i = 1; i <= 4; i++) h.run(`courtPick(${JSON.stringify({id: 'ct_000000000' + i, kind: 'line'})}, ${JSON.stringify(O)})`);
+  await flush();
+  assert.equal(h.posts.length, 0);
 });
