@@ -1218,7 +1218,7 @@ function stripTweetUrls(s){
   }
   function courtRebuild(){
     courtSheet = {kind: 'court', at: courtSheet ? courtSheet.at : Date.now(), prompt: courtHeader(),
-      helpText: 'Real disputes from the agendas. Tap a case, then a ruling. A ruling is written to the story\u2019s db; it seats nothing.',
+      helpText: 'The court of public opinion. Tap a case, then say what the street thinks. A verdict is written to the story\u2019s db; it seats nothing.',
       cards: courtOpenCases().map(c => ({id: c.id, court: c}))};
   }
   function courtSend(id, key, label){

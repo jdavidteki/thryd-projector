@@ -26,11 +26,24 @@ test('v708 court pool: at least 100 open cases, 3-4 rulings each, ids and roles 
     for (const o of c.options) { assert.match(o.key, /^[a-z_]{3,16}$/); assert.ok(o.label); }
   }
   assert.ok(new Set(pool.cases.map(c => c.run)).size >= 10, 'spans many agendas');
+  const titles = pool.cases.map(c => c.title);
+  const charges = pool.cases.map(c => c.charge);
+  assert.equal(new Set(titles).size, titles.length, 'unique titles');
+  assert.equal(new Set(charges).size, charges.length, 'unique charges');
+  const lines = pool.cases.flatMap(c => c.options.map(o => o.line.toLowerCase()));
+  assert.equal(new Set(lines).size, lines.length, 'unique ruling lines');
+  for (const c of pool.cases) {
+    assert.match(c.title + ' ' + c.charge, /dock|public|street|church|school|office|crowd|police|market|road/i);
+    assert.doesNotMatch(c.title + ' ' + c.charge, /\\b(babaoyewole|jidejaido|maninsuit|olderman)\\b/i);
+    for (const o of c.options) {
+      assert.doesNotMatch(o.label, /guilty|not guilty|bound|cut loose|meant it|broken/i);
+    }
+  }
 });
 
 test('v708 version bump and loader', () => {
   const html = rd('index.html');
-  assert.match(html, /var VER=708,/);
-  assert.equal(JSON.parse(rd('data/version.json')).v, 708);
-  assert.match(html, /job_card\.js\?v=42/);
+  assert.match(html, /var VER=709,/);
+  assert.equal(JSON.parse(rd('data/version.json')).v, 709);
+  assert.match(html, /job_card\.js\?v=43/);
 });
