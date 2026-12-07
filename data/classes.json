@@ -25,12 +25,12 @@
   "Person": {
    "param": "who",
    "methods": [
-    "hide",
     "interactwith",
+    "hide",
     "give"
    ],
    "instances": 70,
-   "arg_instances": 30,
+   "arg_instances": 31,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 804,
-   "arg_instances": 417,
+   "instances": 807,
+   "arg_instances": 420,
    "parent": null,
    "chain": [
     "Thing"
@@ -2945,16 +2945,38 @@
   "dapo": {
    "class": "Person",
    "cue": "word",
-   "first_run": "run-c51768",
-   "first_job": "j8",
-   "source": "typed",
+   "first_run": "run-175d",
+   "first_job": "j12",
+   "source": "pick",
    "runs": [
+    "run-175d",
     "run-c51768",
     "run-3a15d2",
     "run-9780ba",
     "run-44583f"
    ],
-   "tweets": []
+   "tweets": [
+    {
+     "text": "- like #oyinboman dont want us to draw dat line",
+     "year": "2024"
+    }
+   ]
+  },
+  "dapolamp": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-175d",
+   "first_job": "j12",
+   "source": "pick",
+   "runs": [
+    "run-175d"
+   ],
+   "tweets": [
+    {
+     "text": "- i tole you my fren will never agree for him",
+     "year": "2025"
+    }
+   ]
   },
   "darn": {
    "class": "Thing",
@@ -9863,6 +9885,23 @@
     }
    ]
   },
+  "prefer": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-175d",
+   "first_job": "j12",
+   "source": "pick",
+   "runs": [
+    "run-175d"
+   ],
+   "tweets": [
+    {
+     "text": "- i prefer the [[sugar]]",
+     "year": "2026",
+     "id": "2024979392628167054"
+    }
+   ]
+  },
   "presidentfitz": {
    "class": "Thing",
    "cue": "default",
@@ -11597,6 +11636,17 @@
      "year": "2025"
     }
    ]
+  },
+  "souls": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-175d",
+   "first_job": "j12",
+   "source": "pick",
+   "runs": [
+    "run-175d"
+   ],
+   "tweets": []
   },
   "sound": {
    "class": "Thing",
@@ -19189,6 +19239,32 @@
     "stage"
    ]
   ],
+  "run-175d": [
+   [
+    "dapolamp",
+    "Thing",
+    "j12",
+    "pick"
+   ],
+   [
+    "dapo",
+    "Person",
+    "j12",
+    "pick"
+   ],
+   [
+    "prefer",
+    "Thing",
+    "j12",
+    "pick"
+   ],
+   [
+    "souls",
+    "Thing",
+    "j12",
+    "pick"
+   ]
+  ],
   "run-f73e23": [
    [
     "delayall",
@@ -22048,6 +22124,10 @@
   "author.hears": "hears(what: Thing)",
   "god.rest": "rest(act: Action)",
   "goldman.love": "love(what: Thing)",
+  "funmi.receives": "receives(what: Thing)",
+  "oyinboman.interactwith": "interactwith(who: Person)",
+  "sugar.set": "set(what: Thing)",
+  "the_draughtsman.give": "give(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -23013,6 +23093,12 @@
    "thryd",
    "uncle",
    "wife"
+  ],
+  "run-175d": [
+   "funmi",
+   "oyinboman",
+   "sugar",
+   "the_draughtsman"
   ]
  },
  "genre_types": {
@@ -23087,5 +23173,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-07T03:57:14-05:00"
+ "updated": "2026-12-07T07:02:02-05:00"
 }

@@ -2477,16 +2477,6 @@
 ],
 "bus": [
 {
-"id": "wf_7a2f42f714",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
-"code": "water.interactwith(bus){ bus.receives(water.code); bus.remembers(ejiro, 'juju code'); bus.tucks(water, 'ttb note into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j2",
-"other": "water"
-},
-{
 "id": "wf_70b8c910d1",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
@@ -2525,6 +2515,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wt_c0474c083c",
+"kind": "func_call",
+"text": "Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.passes(people_scene_figure);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
+"other": null
 }
 ],
 "hands": [
@@ -3681,16 +3681,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_bd4a447859",
-"kind": "func_call",
-"text": "The oyinboman hears it (because person.rest(what=sound:Thing) from j13).",
-"code": "oyinboman.hears(africans_heaven_figure, 'rest');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_7b66cd93e2",
 "kind": "func_call",
 "text": "The oyinboman hears it (because person.rest(what=sound:Thing) from j13).",
@@ -3728,6 +3718,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_e45fff0109",
+"kind": "state",
+"text": "Oyinboman interacts with dapo.",
+"code": "oyinboman.interactwith(dapo);",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
 "other": null
 }
 ],
@@ -3789,16 +3789,6 @@
 ],
 "dapo": [
 {
-"id": "wt_718b10a3d0",
-"kind": "func_call",
-"text": "The dapo hears it (because person.rest(what=btw:Thing) from j14).",
-"code": "dapo.hears(notnotnotnotyn_may_figure, 'rest');",
-"author": "projector",
-"run": "run-3a15d2",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_792a69670b",
 "kind": "func_call",
 "text": "The dapo hears it (because person.rest(what=btw:Thing) from j14).",
@@ -3837,6 +3827,16 @@
 "run": "run-3a15d2",
 "card": "w29",
 "other": "tie"
+},
+{
+"id": "wt_046e79c0dd",
+"kind": "consequence",
+"text": "ripple: dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"code": "dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
 }
 ],
 "might_rich_but": [
@@ -10179,53 +10179,53 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_31171be1bf",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure gets tangled up with the notnotnotnotyn mar figure.",
-"code": "people_scene_figure.interactwith(notnotnotnotyn_mar_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_fbf1b7c184",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure passes over the notnotnotnotyn jan figure.",
-"code": "people_scene_figure.passes(notnotnotnotyn_jan_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_b53c0ad5da",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure gets tangled up with the actual end boredom.",
-"code": "people_scene_figure.interactwith(actual_end_boredom);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w14",
-"other": null
-},
-{
-"id": "wt_30451fb178",
+"id": "wt_31fc059872",
 "kind": "func_call",
 "text": "Someone at the projector saw the people scene figure arrives at the cooler.",
 "code": "people_scene_figure.arrivesat(cooler);",
 "author": "projector",
-"run": "run-17efb0",
-"card": "w19",
+"run": "run-175d",
+"card": "w12",
 "other": null
 },
 {
-"id": "wt_3fa314390d",
+"id": "wt_c41354e433",
 "kind": "func_call",
-"text": "Someone at the projector saw the people scene figure arrives at the cooler.",
-"code": "people_scene_figure.arrivesat(cooler);",
+"text": "Someone at the projector saw the people scene figure meets the excuse me figure.",
+"code": "people_scene_figure.meets(excuse_me_figure);",
 "author": "projector",
-"run": "run-17efb0",
-"card": "w19",
+"run": "run-175d",
+"card": "w12",
+"other": null
+},
+{
+"id": "wt_5abdb54438",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure meets the old men see.",
+"code": "people_scene_figure.meets(old_men_see);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
+"other": null
+},
+{
+"id": "wt_fe32d96b61",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure meets the true love figure.",
+"code": "people_scene_figure.meets(true_love_figure);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
+"other": null
+},
+{
+"id": "wt_a556ac472a",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure passes over the dont come back.",
+"code": "people_scene_figure.passes(dont_come_back);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
 "other": null
 }
 ],
@@ -11699,16 +11699,6 @@
 ],
 "person": [
 {
-"id": "wt_637002d57c",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn jan figure and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_92921aefd7",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
@@ -11746,6 +11736,16 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w12",
+"other": null
+},
+{
+"id": "wt_759b6605cc",
+"kind": "func_call",
+"text": "Someone at the projector tapped the people scene figure and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w26",
 "other": null
 }
 ],
@@ -16249,16 +16249,6 @@
 ],
 "anyway": [
 {
-"id": "wt_19719fc310",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(notnotnotnotyn_jan_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_81a2e16b3f",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
@@ -16296,6 +16286,16 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w12",
+"other": null
+},
+{
+"id": "wt_f3c2bdfa06",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(people_scene_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w26",
 "other": null
 }
 ],
@@ -16345,16 +16345,6 @@
 ],
 "baba": [
 {
-"id": "wt_a1ce6d6e06",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(notnotnotnotyn_jan_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_d5c2c40d62",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
@@ -16393,6 +16383,16 @@
 "run": "run-175d",
 "card": "w12",
 "other": null
+},
+{
+"id": "wt_e358c14ff0",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(people_scene_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w26",
+"other": null
 }
 ],
 "ojuelegba_bus_stop_subject_second": [
@@ -16420,16 +16420,6 @@
 }
 ],
 "because": [
-{
-"id": "wt_7300b1da5e",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(notnotnotnotyn_jan_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
 {
 "id": "wt_21bf9f95b8",
 "kind": "func_call",
@@ -16468,6 +16458,16 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w12",
+"other": null
+},
+{
+"id": "wt_958800c23a",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(people_scene_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w26",
 "other": null
 }
 ],
@@ -16821,6 +16821,26 @@
 "run": "run-175d",
 "card": "p1",
 "other": "draughtsman"
+},
+{
+"id": "wt_5784c33051",
+"kind": "consequence",
+"text": "ripple: funmi.receives(the_draughtsman.souls); funmi.set('funmi_asks_the_draughtsman_for_the', 'soul’s in the gutter, yes: he draws it in pencil');",
+"code": "funmi.receives(the_draughtsman.souls); funmi.set('funmi_asks_the_draughtsman_for_the', 'soul’s in the gutter, yes: he draws it in pencil');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_f4bef8b115",
+"kind": "state",
+"text": "Funmi receives dapo.lamp.",
+"code": "funmi.receives(dapo.lamp);",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
 }
 ],
 "danladi": [
@@ -18829,6 +18849,16 @@
 "run": "run-9780ba",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_c799cd9268",
+"kind": "consequence",
+"text": "ripple: the_lamp.receives(dapo.dapo_asks_the_shed_lamp_for); the_lamp.set('dapo_asks_the_shed_lamp_for', 'want us to draw dat line, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"code": "the_lamp.receives(dapo.dapo_asks_the_shed_lamp_for); the_lamp.set('dapo_asks_the_shed_lamp_for', 'want us to draw dat line, no: the lamp dips; the line stays unfinished…",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
 }
 ],
 "jwvbs": [
@@ -19783,16 +19813,6 @@
 ],
 "zebra": [
 {
-"id": "wt_461c97fb75",
-"kind": "func_call",
-"text": "Someone at the projector saw the zebra gets tangled up with the omo mummy figure.",
-"code": "zebra.interactwith(omo_mummy_figure);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w14",
-"other": null
-},
-{
 "id": "wf_7faf08522c",
 "kind": "consequence",
 "text": "The zebra leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
@@ -19831,6 +19851,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wt_00132627a8",
+"kind": "func_call",
+"text": "Someone at the projector saw the zebra gets tangled up with the people scene figure.",
+"code": "zebra.interactwith(people_scene_figure);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
+"other": null
 }
 ],
 "last": [
@@ -20717,6 +20747,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": "bird"
+},
+{
+"id": "wf_19750b2d1f",
+"kind": "consequence",
+"text": "The excuse me now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"code": "tie.interactwith(excuse_me){ excuse_me.receives(tie.something); }",
+"author": "cos",
+"run": "run-175d",
+"card": "w14",
+"other": "tie"
 }
 ],
 "cardi_king_women": [
@@ -20740,6 +20780,16 @@
 "author": "projector",
 "run": "run-ff3591",
 "card": "w14",
+"other": null
+},
+{
+"id": "wt_1e4400158f",
+"kind": "func_call",
+"text": "Someone at the projector saw the old men see meets the point kill figure.",
+"code": "old_men_see.meets(point_kill_figure);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
 "other": null
 }
 ],
@@ -21888,64 +21938,77 @@
 "card": "j25",
 "other": null
 }
+],
+"excuse_me_figure": [
+{
+"id": "wt_4ac73e5af0",
+"kind": "func_call",
+"text": "Someone at the projector saw the excuse me figure gets tangled up with the notnotnotnotyn oct figure.",
+"code": "excuse_me_figure.interactwith(notnotnotnotyn_oct_figure);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
+"other": null
+},
+{
+"id": "wt_3f8449a029",
+"kind": "func_call",
+"text": "Someone at the projector saw the excuse me figure gets tangled up with the tie.",
+"code": "excuse_me_figure.interactwith(tie);",
+"author": "projector",
+"run": "run-175d",
+"card": "w12",
+"other": null
+}
+],
+"draughtsman": [
+{
+"id": "wt_fb9fa4720e",
+"kind": "state",
+"text": "The draughtsman give souls: soul’s in the gutter",
+"code": "the_draughtsman.give(souls);",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_52b2722f38",
+"kind": "consequence",
+"text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'fren will never agree for him');",
+"code": "the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'fren will never agree for him');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
+}
+],
+"sugar": [
+{
+"id": "wt_5774b9dd4a",
+"kind": "state",
+"text": "Sugar sets prefer: prefer",
+"code": "sugar.set('prefer', 'prefer');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
+}
+],
+"gutter": [
+{
+"id": "wt_56a467221d",
+"kind": "state",
+"text": "Gutter setwidths 500. (state-only)",
+"code": "gutter.setwidth('500');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_ce28a33ce9",
-"ts": "2026-12-06T22:21:50-0500",
-"a": "bicycle_scene",
-"b": "bed",
-"code": "bicycle_scene.interactwith(bed){ bed.receives(bicycle_scene.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wf_578497e2b1",
-"ts": "2026-12-06T22:28:54-0500",
-"a": "uncle_ebo",
-"b": "sports_ball",
-"code": "uncle_ebo.interactwith(sports_ball){ sports_ball.receives(uncle_ebo.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sports ball, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_7ef6d05ec5",
-"ts": "2026-12-06T22:43:52-0500",
-"a": "ibidunni_oyelade",
-"b": "bird",
-"code": "ibidunni_oyelade.interactwith(bird){ bird.receives(ibidunni_oyelade.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_d5f55c15cd",
-"ts": "2026-12-06T23:01:29-0500",
-"a": "ibidunni_oyelade",
-"b": "bus",
-"code": "ibidunni_oyelade.interactwith(bus){ bus.receives(ibidunni_oyelade.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_6a48ec237e",
-"ts": "2026-12-06T23:08:39-0500",
-"a": "ibidunni_oyelade",
-"b": "sheep",
-"code": "ibidunni_oyelade.interactwith(sheep){ sheep.receives(ibidunni_oyelade.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
 {
 "id": "wf_6c741a3998",
 "ts": "2026-12-06T23:17:34-0500",
@@ -22330,6 +22393,61 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j25"
+},
+{
+"id": "wt_5784c33051",
+"ts": "2026-12-07T07:00:54-0500",
+"a": null,
+"b": "funmi",
+"code": "funmi.receives(the_draughtsman.souls); funmi.set('funmi_asks_the_draughtsman_for_the', 'soul’s in the gutter, yes: he draws it in pencil');",
+"text": "ripple: funmi.receives(the_draughtsman.souls); funmi.set('funmi_asks_the_draughtsman_for_the', 'soul’s in the gutter, yes: he draws it in pencil');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12"
+},
+{
+"id": "wt_c799cd9268",
+"ts": "2026-12-07T07:00:54-0500",
+"a": null,
+"b": "lamp",
+"code": "the_lamp.receives(dapo.dapo_asks_the_shed_lamp_for); the_lamp.set('dapo_asks_the_shed_lamp_for', 'want us to draw dat line, no: the lamp dips; the line stays unfinished…",
+"text": "ripple: the_lamp.receives(dapo.dapo_asks_the_shed_lamp_for); the_lamp.set('dapo_asks_the_shed_lamp_for', 'want us to draw dat line, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12"
+},
+{
+"id": "wt_046e79c0dd",
+"ts": "2026-12-07T07:00:54-0500",
+"a": null,
+"b": "dapo",
+"code": "dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"text": "ripple: dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12"
+},
+{
+"id": "wt_52b2722f38",
+"ts": "2026-12-07T07:00:54-0500",
+"a": null,
+"b": "draughtsman",
+"code": "the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'fren will never agree for him');",
+"text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'fren will never agree for him');",
+"author": "cos",
+"run": "run-175d",
+"card": "j12"
+},
+{
+"id": "wf_19750b2d1f",
+"ts": "2026-12-07T07:00:54-0500",
+"a": "tie",
+"b": "excuse_me",
+"code": "tie.interactwith(excuse_me){ excuse_me.receives(tie.something); }",
+"text": "The excuse me now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"author": "cos",
+"run": "run-175d",
+"card": "w14"
 }
 ],
 "memories": [
@@ -22433,5 +22551,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T04:41:00-0500"
+"updated": "2026-12-07T07:00:54-0500"
 }
