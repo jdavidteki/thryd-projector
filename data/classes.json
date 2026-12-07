@@ -81,8 +81,8 @@
     "set",
     "write"
    ],
-   "instances": 20,
-   "arg_instances": 14,
+   "instances": 21,
+   "arg_instances": 15,
    "parent": "Thing",
    "chain": [
     "Place",
@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 780,
-   "arg_instances": 402,
+   "instances": 781,
+   "arg_instances": 403,
    "parent": null,
    "chain": [
     "Thing"
@@ -3954,6 +3954,22 @@
     }
    ]
   },
+  "eye": {
+   "class": "Place",
+   "cue": "tweet: in/at the ...",
+   "first_run": "run-6fb0c0",
+   "first_job": "j14",
+   "source": "pick",
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "tweets": [
+    {
+     "text": "what happened to that eye-contact love?",
+     "year": "2021"
+    }
+   ]
+  },
   "ezaley": {
    "class": "Thing",
    "cue": "default",
@@ -5083,6 +5099,17 @@
      "year": "2025"
     }
    ]
+  },
+  "happened": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-6fb0c0",
+   "first_job": "j14",
+   "source": "pick",
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "tweets": []
   },
   "happening": {
    "class": "Thing",
@@ -12754,12 +12781,17 @@
    "first_job": "j10",
    "source": "pick",
    "runs": [
-    "run-888ea9"
+    "run-888ea9",
+    "run-6fb0c0"
    ],
    "tweets": [
     {
      "text": "- that is what determines the quality of the #tyn",
      "year": "2024"
+    },
+    {
+     "text": "[[htss]] - #tyn about slapping is that it will both",
+     "year": "2025"
     }
    ]
   },
@@ -18439,6 +18471,24 @@
     "pick"
    ],
    [
+    "tyn",
+    "Thing",
+    "j14",
+    "pick"
+   ],
+   [
+    "happened",
+    "Thing",
+    "j14",
+    "pick"
+   ],
+   [
+    "eye",
+    "Place",
+    "j14",
+    "pick"
+   ],
+   [
     "condomtsx",
     "Thing",
     "j1",
@@ -21367,6 +21417,9 @@
   "tersee.break": "break(what: Thing)",
   "oyinboman.give": "give(what: Thing)",
   "temptation.break": "break(what: Thing)",
+  "htss.give": "give(what: Thing)",
+  "room.ask": "ask(what: Thing)",
+  "temptation.love": "love(where: Place)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -21774,8 +21827,10 @@
  "casts": {
   "run-6fb0c0": [
    "family",
+   "htss",
    "ibidunnioyelade",
    "oyinboman",
+   "room",
    "temptation",
    "uncleebo"
   ],
@@ -22389,5 +22444,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-06T10:25:47-05:00"
+ "updated": "2026-12-06T21:55:15-05:00"
 }
