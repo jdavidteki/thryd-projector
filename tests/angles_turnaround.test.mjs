@@ -17,10 +17,10 @@ const card = {job: 'j19', run: 'run-x', prompt: 'j19: pick\nWhat just happened: 
   angles: {you: 'the older sibling', list: [{id: 'mother', label: 'your mother', text: 'Mother story.', now: 'Mother now.'}, {id: 'uncle', label: 'your uncle', text: 'Uncle story.', now: ''}]}};
 
 test('versions are bumped together', () => {
-  assert.match(html, /var VER=709,/);
+  assert.match(html, /var VER=710,/);
   assert.match(html, /job_card\.js\?v=43/);
   assert.match(html, /turnaround\.js\?v=3/);
-  assert.equal(ver.v, 709);
+  assert.equal(ver.v, 710);
 });
 
 test('angleText leaves the card alone until an angle is chosen for this very card', () => {

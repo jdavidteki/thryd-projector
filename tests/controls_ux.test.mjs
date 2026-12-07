@@ -23,7 +23,7 @@ test('v694 mood stream sits beside the always-visible #life - pepu toking pill, 
   assert.doesNotMatch(css, /#modes a#vidlink,#moodstream\{/);
   const html = read('index.html');
   assert.match(html, /mood_stream\.js\?v=2/);
-  assert.match(html, /extras\.js\?v=76/);
+  assert.match(html, /extras\.js\?v=77/);
   assert.match(html, /projector\.css\?v=ux13/);
   const ms = read('assets/mood_stream.js');
   assert.match(ms, /getElementById\('life_row'\)/);
@@ -44,6 +44,6 @@ test('v707 yoki lyrics wrap to 2 lines and sit above the code column', () => {
   assert.match(dj, /z-index:70/);
   assert.match(dj, /white-space:pre-line/);
   const html = read('index.html');
-  assert.match(html, /yoki_dj\.js\?v=9/);
-  assert.match(html, /var VER=709,/);
+  assert.match(html, /yoki_dj\.js\?v=10/);
+  assert.match(html, /var VER=710,/);
 });

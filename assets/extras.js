@@ -21,6 +21,11 @@
 //         does), so a Web Audio MediaElementSource graph would be silent or would break playback if crossOrigin were
 //         set — not used. Hidden tabs keep the v680 same-element handoff (no second play()); a mid-bleed hide finishes
 //         the fade and keeps the incoming song rather than reverting to the ending current track.
+//         v710 (Jesuye 7 Dec 2026 3:33 AM EST "the yoki fading in and out messed with the lyric timing"): the 12 s bleed
+//         used to switch au and load the next song's LRC (and wipe #yoki_line) as soon as the fade started, so the
+//         incoming opening lines appeared ~12 s early while the outgoing vocal was still the one you heard. Lyrics now
+//         stay on the louder element and always use that element's currentTime (never the fade's wall-clock). A volume
+//         fade only changes volume.
 // Audio starts only from a user gesture (autoplay rules). The choice is saved as thryd_sound (migrated from thryd_mute, '0' = lofi);
 // a reload with a saved mode tries to resume, and if the browser refuses it waits for the next tap anywhere. One audio element,
 // so the modes never overlap. The player is a plain HTMLAudioElement (never a <video>, never paused on visibilitychange/pagehide).
@@ -229,8 +234,8 @@ function wireMedia(a){ if(!a||a._wired||!a.addEventListener) return a; a._wired=
   a.addEventListener('durationchange',()=>{ if(mode==='yoki'&&a===au) yokiEarly(a); });
   a.addEventListener('loadedmetadata',()=>{ if(mode==='yoki'&&a===au) yokiEarly(a); });
   a.addEventListener('timeupdate',()=>{ if(isClipMode()){ talkOnHeard(a); talkEarly(a); }
-    if(mode==='yoki'&&a===au){ if(!a._posAt||Date.now()-a._posAt>3000){ a._posAt=Date.now(); savePos(); } yokiEarly(a);
-      if(ylrc.length&&lyr){ const t=a.currentTime; let cur=''; for(let i=0;i<ylrc.length&&ylrc[i][0]<=t+.2;i++) cur=ylrc[i][1]; if(lyr.textContent!==cur){ lyr.textContent=cur; lyr.className=cur?'':'off'; } } } });
+    if(mode==='yoki'){ if(a===au){ if(!a._posAt||Date.now()-a._posAt>3000){ a._posAt=Date.now(); savePos(); } yokiEarly(a); }
+      if(a===au||a===yPrev) yokiPaintLyrics(); } });
   a.addEventListener('pause',()=>{ if(a===au){ if(!talkHanding&&!(document.hidden&&want&&isClipMode()&&!wdUserPause)) setSession(); savePos(); } });
   return a; }
 function mkAudio(){ if(au) return au; au=new Audio(); au.id='lofi'; au.preload='none'; au.volume=LOFI.vol; try{au.setAttribute('data-src',lofiSt().urls[0]);}catch(e){}
@@ -252,8 +257,14 @@ function pick(){ if(!ybag.length){ ybag=ylist.slice(); for(let i=ybag.length-1;i
   return ybag.pop(); }
 function parseLrc(t){ const out=[]; String(t||'').split('\n').forEach(l=>{ const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/); if(m){ const x=m[3].trim(); out.push([+m[1]*60+ +m[2], x.length>90?x.slice(0,88)+'…':x]); } });
   return out.sort((a,b)=>a[0]-b[0]); }
-function loadLrc(s){ ylrc=[]; if(!s||!s.lrc) return; const id=++yreq; const u=/^https?:/.test(s.lrc)?s.lrc:ybase+s.lrc;
-  fetch(u).then(r=>r.ok?r.text():'').then(t=>{ if(id===yreq) ylrc=parseLrc(t); }).catch(()=>{}); }
+function yokiLyricSrc(){ if(yFading&&yPrev&&yPrev!==au&&!yPrev.ended&&!yPrev.paused){ const pv=+(yPrev.volume||0), iv=+(au&&au.volume||0); if(pv>iv) return yPrev; } return au; }
+function yokiPaintLyrics(from){ if(!lyr||mode!=='yoki') return; const src=from||yokiLyricSrc(); if(!src){ lyr.textContent=''; lyr.className='off'; return; }
+  const lines=src._ylrc||[]; const t=+src.currentTime||0; let cur=''; for(let i=0;i<lines.length&&lines[i][0]<=t+.2;i++) cur=lines[i][1];
+  if(lyr.textContent!==cur){ lyr.textContent=cur; lyr.className=cur?'':'off'; } }
+function loadLrc(s, el){ const target=el||au; if(!s||!s.lrc){ if(target) target._ylrc=[]; if(!yokiLyricSrc()||target===yokiLyricSrc()){ ylrc=[]; yokiPaintLyrics(target); } return; }
+  const id=++yreq; if(target) target._lrcReq=id; const u=/^https?:/.test(s.lrc)?s.lrc:ybase+s.lrc;
+  fetch(u).then(r=>r.ok?r.text():'').then(t=>{ const lines=parseLrc(t); if(target){ if(target._lrcReq!==id) return; target._ylrc=lines; } else if(id!==yreq) return;
+    if(!target||target===yokiLyricSrc()){ ylrc=lines; yokiPaintLyrics(target||au); } }).catch(()=>{}); }
 // yoki DJ (v606, Jesuye 22 Nov "the story should sing its own soundtrack"): assets/yoki_dj.js picks from story/yoki_pulse.json
 // (the open card + newest seats ranked against the lyrics), skipping the last 40 played; full-catalog shuffle as fallback.
 // If the DJ is missing, slow (6 s) or fails, extras.js's own shuffle bag picks instead.
@@ -307,6 +318,7 @@ function yokiBleed(old, incoming, to, secs, done){ const t0=Date.now(); const st
   const step=()=>{ const k=force?1:Math.min(1,(Date.now()-t0)/(secs*1000||1)); const kin=Math.sin(k*Math.PI/2), kout=Math.cos(k*Math.PI/2);
     try{ if(old&&old!==incoming) old.volume=Math.max(0,Math.min(1,startOut*kout)); }catch(e){}
     try{ incoming.volume=Math.max(0,Math.min(1,startIn+(to-startIn)*kin)); }catch(e){}
+    try{ yokiPaintLyrics(); }catch(e){}
     if(k<1||fin) return; fin=true; if(talkFadeCur&&talkFadeCur.step===step) talkFadeCur=null; if(id){ clearInterval(id); id=0; } if(done) done(); };
   talkFadeCur={step, finish:()=>{ if(fin) return; force=true; step(); }};
   step(); if(fin) return; id=(window.LH?LH.keep:setInterval)(step,80); }
@@ -314,7 +326,7 @@ function yokiAdoptSync(s, why){ // v680: same already-playing element, no second
   s=s||yNextSong; if(why===undefined) why=yNextWhy; if(!s||!s.audio||!want||mode!=='yoki') return false;
   const a=mkAudio(); yFading=false;
   if(yNext&&yNext!==a) yokiDrop(yNext); if(yPrev&&yPrev!==a) yokiDrop(yPrev); yNext=null; yPrev=null;
-  ysong=s; yNextSong=null; yNextWhy=null; a._yokiSong=s; loadLrc(ysong); if(lyr){lyr.textContent=''; lyr.className='off';}
+  ysong=s; yNextSong=null; yNextWhy=null; a._yokiSong=s; loadLrc(ysong, a); if(lyr){lyr.textContent=''; lyr.className='off';}
   try{ a.preload='auto'; a.muted=false; }catch(e){} a.volume=YOKI.vol; a._early=false; a.src=s.audio;
   setCredit(); setSession();
   try{ const p=a.play(); if(p&&p.then) p.then(()=>{ if(!want||mode!=='yoki') return; waitTap=false; muted=false; show(); setCredit(); savePos(); setSession(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why); armNext(); }).catch(e=>played(e,false)); }
@@ -355,9 +367,10 @@ function startIncoming(s, why, fade, fadeInOnly){ if(!s) return;
   if(!(+incoming.volume>0)) incoming.volume=QUIET; try{ incoming.muted=false; }catch(e){}
   wireMedia(incoming); if(document.body&&document.body.appendChild&&!incoming.parentNode) document.body.appendChild(incoming);
   const tok=++ytok; yFading=true;
-  const old=au; if(old) old._yokiSong=old._yokiSong||ysong;
-  ysong=s; yNextSong=null; yNext=null; yNextWhy=null; loadLrc(ysong); if(lyr){lyr.textContent=''; lyr.className='off';}
+  const old=au; if(old){ old._yokiSong=old._yokiSong||ysong; if(!(old._ylrc&&old._ylrc.length)&&ylrc&&ylrc.length) old._ylrc=ylrc; }
+  ysong=s; yNextSong=null; yNext=null; yNextWhy=null; loadLrc(s, incoming);
   yPrev=(old&&old!==incoming)?old:null; au=incoming; au.id='lofi'; incoming._yokiSong=s; incoming._early=false;
+  try{ yokiPaintLyrics(); }catch(e){}
   setCredit(); setSession(); savePos(); waitTap=false; muted=false; show(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why);
   // start the outgoing fade NOW — do not wait for incoming.play() (that wait was why the current song often ended cold)
   yokiBleed((fadeInOnly||!old||old===incoming)?null:old, incoming, YOKI.vol, fade, ()=>{ if(tok!==ytok) return; yFading=false;
@@ -367,15 +380,14 @@ function startIncoming(s, why, fade, fadeInOnly){ if(!s) return;
     waitTap=false; muted=false; show(); setCredit(); savePos(); setSession();
   }).catch(e=>{ yFading=false; if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(x){} }
     if(incoming&&incoming!==old) yokiDrop(incoming);
-    if(old) au=old; yPrev=null;
+    if(old) au=old; yPrev=null; try{ yokiPaintLyrics(au); }catch(x){}
     if(e&&e.name==='NotAllowedError'){ if(au&&tok===ytok) return playSong(s, why); return played(e,false); }
     return playSong(s, why); }); }
 function nextSong(hard, opts){ if(!ylist||!ylist.length) return start(false); return commitNext(!!hard, opts); }
 function playSong(s, why){ if(!s) return; ysong=s; yNextSong=null; yNextWhy=null; if(yNext&&yNext!==au) yokiDrop(yNext); yFading=false;
-  loadLrc(ysong); if(lyr){lyr.textContent=''; lyr.className='off';}
-  const a=mkAudio(); a.src=ysong.audio; a.volume=YOKI.vol; a._early=false; a._yokiSong=s; try{ a.muted=false; a.preload='auto'; }catch(e){} setCredit(); setSession();
+  const a=mkAudio(); a.src=ysong.audio; a.volume=YOKI.vol; a._early=false; a._yokiSong=s; loadLrc(ysong, a); if(lyr){lyr.textContent=''; lyr.className='off';} try{ a.muted=false; a.preload='auto'; }catch(e){} setCredit(); setSession();
   const saved=peekPos(), t=(saved&&saved.id===ysong.id)?(+saved.t||0):0;
-  const apply=()=>{ if(t>1){ try{ a.currentTime=t; }catch(e){} } };
+  const apply=()=>{ if(t>1){ try{ a.currentTime=t; }catch(e){} } try{ yokiPaintLyrics(a); }catch(e){} };
   if(a.readyState>=1) apply(); else if(a.addEventListener) a.addEventListener('loadedmetadata', apply, {once:true});
   let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
   return Promise.resolve(p).then(()=>{waitTap=false; muted=false; show(); setCredit(); apply(); savePos(); setSession(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why); armNext(); }).catch(e=>played(e,false)); }

@@ -11,7 +11,8 @@
    - idle loosen (Jesuye 23 Nov 10:37 PM EST, staffroom "yes", after "before african queen is always for you"): when no agenda has
      moved for 15 min (newest pulse activity/generated), the pulse pool widens to 30 and half the picks come from the full-catalog
      shuffle, so a frozen ranking stops replaying the same walk. During a live agenda nothing changes.
-   extras.js still owns the sound choice: this file never plays anything by itself, so Off stays off. */
+   extras.js still owns the sound choice: this file never plays anything by itself, so Off stays off.
+   Lyric lines in #yoki_line are painted by extras.js from the audible element's currentTime (v710: a fade only changes volume). */
 (function(root){
   'use strict';
   const KEY = 'thryd_yoki_bag', RKEY = 'thryd_yoki_recent', RECENT = 40, POOL = 8, IDLE_POOL = 30, IDLE_MS = 15 * 60 * 1000, IDLE_MIX = 0.5, PULSE_URL = 'story/yoki_pulse.json';

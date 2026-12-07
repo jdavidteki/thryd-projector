@@ -136,7 +136,10 @@ function loadExtras(opts){
         return { ok: true, json: async () => JSON.parse(raw), text: async () => raw };
       }
       if(opts && opts.songs && catalog && !fail) return { ok: true, json: async () => ({ songs: opts.songs }) };
-      if(opts && opts.songs && /\.lrc$/.test(String(u))) return { ok: true, text: async () => '[00:00.00]first line\n[00:01.00]second line\n' };
+      if(opts && opts.songs && /\.lrc$/.test(String(u))){
+        if(opts.lrcMap){ const key=Object.keys(opts.lrcMap).find(k=>String(u).includes(k)); if(key) return { ok: true, text: async () => opts.lrcMap[key] }; }
+        return { ok: true, text: async () => '[00:00.00]first line\n[00:01.00]second line\n' };
+      }
       return { ok: false, json: async () => null, text: async () => '' }; },
     indexedDB: { open(){ return fakeIDBRequest(); } },
     addEventListener(type, fn, cap){ (listeners[type] = listeners[type] || []).push(fn); },
@@ -282,6 +285,40 @@ test('v681 yoki: the next song is preloaded and songs bleed with a 12 s equal-po
   // ended on the outgoing song must not start a third
   a.ev.ended(); await tick(8);
   assert.equal(L.audioPlays.length, 2, 'ended during a fade does not skip ahead');
+});
+
+test('v710 yoki: lyrics follow the audible element currentTime during a crossfade, not the fade clock', async () => {
+  const songs = [
+    { id:'a1', title:'Song A', artist:'Artist A', audio:'https://storage.googleapis.com/x/music/a1.mp3', lrc:'lrc/a1.lrc' },
+    { id:'b2', title:'Song B', artist:'Artist B', audio:'https://storage.googleapis.com/x/music/b2.mp3', lrc:'lrc/b2.lrc' },
+  ];
+  const L = loadExtras({ store:{ thryd_mute:'1' }, songs, lrcMap:{
+    'a1.lrc': '[00:00.00]A start\n[00:05.00]A mid\n[00:10.00]A ten\n[02:40.00]A early\n[02:48.00]A late\n',
+    'b2.lrc': '[00:00.00]B start\n[00:05.00]B mid\n[00:10.00]B ten\n[02:40.00]B early\n[02:48.00]B late\n',
+  }});
+  await L.ctx.thrydSound.set('yoki'); await tick(8);
+  const lyr = L.body.children.find(c => c.id === 'yoki_line');
+  assert.ok(lyr, 'lyric pill exists');
+  const a = L.audios[0];
+  const tag = /a1\.mp3/.test(a.src) ? 'A' : 'B';
+  const other = tag === 'A' ? 'B' : 'A';
+  a.duration = 180; a.currentTime = 160; a.ev.timeupdate(); await tick(8);
+  assert.equal(lyr.textContent, tag + ' early', 'mid-song line follows currentTime (160s = 2:40)');
+  a.currentTime = 168; a.ev.timeupdate(); await tick(8);
+  assert.equal(L.audioPlays.length, 2, '12 s bleed has started');
+  assert.equal(lyr.textContent, tag + ' late', 'at fade start, still the outgoing line at outgoing currentTime (168s = 2:48)');
+  const b = L.audios.find(x => x.src === L.audioPlays[1]);
+  assert.ok(b && !b.paused, 'incoming is playing under the outgoing song');
+  b.currentTime = 0; b.ev.timeupdate(); await tick(4);
+  assert.equal(lyr.textContent, tag + ' late', 'incoming timeupdate does not steal the lyric while outgoing is louder');
+  L.stepTime(1000); a.currentTime = 169; a.ev.timeupdate(); await tick(4);
+  assert.equal(lyr.textContent, tag + ' late', '1 s into the fade, outgoing is still louder so lyrics stay on it');
+  L.stepTime(5000); // 6 s: equal-power crossover
+  b.currentTime = 6; b.ev.timeupdate(); await tick(4);
+  assert.equal(lyr.textContent, other + ' mid', 'after the volume crossover, lyrics follow the incoming currentTime (6s)');
+  L.stepTime(4000); // fade clock now ~10 s
+  b.currentTime = 0.5; b.ev.timeupdate(); await tick(4);
+  assert.equal(lyr.textContent, other + ' start', 'lyrics use audio.currentTime, not how long the fade has been running');
 });
 
 test('v679 yoki: a hard next (⏭) still advances, and rain / talking are untouched', async () => {
