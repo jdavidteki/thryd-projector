@@ -2101,16 +2101,6 @@
 ],
 "tie": [
 {
-"id": "wf_80f3ad5ab3",
-"kind": "consequence",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
-"code": "hon_ibinabo_kemefa.interactwith(tie){ tie.receives(hon_ibinabo_kemefa.leads); … }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "hon_ibinabo_kemefa"
-},
-{
 "id": "wf_ef3994c27e",
 "kind": "consequence",
 "text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
@@ -2149,6 +2139,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wf_6c741a3998",
+"kind": "consequence",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(tie){ tie.receives(uncle_ebo.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 }
 ],
 "laptop": [
@@ -21562,17 +21562,6 @@
 },
 "consequences": [
 {
-"id": "wf_36577de979",
-"ts": "2026-12-06T05:38:08-0500",
-"a": "people_scene",
-"b": "cooler",
-"code": "people_scene.interactwith(cooler){ cooler.receives(people_scene.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j6"
-},
-{
 "id": "wf_b4f6c3f127",
 "ts": "2026-12-06T05:39:06-0500",
 "a": "ikorodu",
@@ -22000,6 +21989,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_6c741a3998",
+"ts": "2026-12-06T23:17:34-0500",
+"a": "uncle_ebo",
+"b": "tie",
+"code": "uncle_ebo.interactwith(tie){ tie.receives(uncle_ebo.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22103,5 +22103,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T23:08:39-0500"
+"updated": "2026-12-06T23:17:34-0500"
 }
