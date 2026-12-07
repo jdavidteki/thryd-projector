@@ -3681,16 +3681,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_48237a30b6",
-"kind": "state",
-"text": "Oyinboman give sound: kidney. very painful. you no like",
-"code": "oyinboman.give(sound);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13",
-"other": null
-},
-{
 "id": "wf_3d15b208f6",
 "kind": "consequence",
 "text": "The oyinboman gives the sound to the camera he sent yesterday, so the camera now holds the sound and the camera's boy knows it.",
@@ -3729,6 +3719,16 @@
 "run": "run-6fb0c0",
 "card": "j15",
 "other": null
+},
+{
+"id": "wt_e97f0bfabd",
+"kind": "state",
+"text": "the oyinboman and the camera are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
+"code": "wf_3d15b208f6",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "camera"
 }
 ],
 "mean": [
@@ -6057,16 +6057,6 @@
 ],
 "water": [
 {
-"id": "wf_d34247aaae",
-"kind": "consequence",
-"text": "The water leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "marker_c.interactwith(water){ water.receives(marker_c.code); water.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j2",
-"other": "marker_c"
-},
-{
 "id": "wt_921d6ee3a7",
 "kind": "func_call",
 "text": "The customer typed [[water]] on run-cf203b j28.",
@@ -6101,6 +6091,16 @@
 "kind": "consequence",
 "text": "The water arrives for Sessy and reaches the family, who now remember a wet floor that morning.",
 "code": "water.interactwith(family){ family.receives(water.sessy); family.remembers(sessy, 'water on the floor'); family.state('wet'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "family"
+},
+{
+"id": "wt_9cf2149595",
+"kind": "state",
+"text": "the water and the family are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
+"code": "wf_f96d8d3472",
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j13",
@@ -16915,16 +16915,6 @@
 ],
 "family": [
 {
-"id": "wt_9def4f3aae",
-"kind": "state",
-"text": "Family hide pls: nigeria is the first and last",
-"code": "family.hide(pls);",
-"author": "cos",
-"run": "run-788e05",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_fe2a00ead7",
 "kind": "state",
 "text": "Family hide yupepu: see them as family",
@@ -16963,6 +16953,16 @@
 "run": "run-6fb0c0",
 "card": "w14",
 "other": null
+},
+{
+"id": "wt_61118f381f",
+"kind": "state",
+"text": "the family and the bed are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
+"code": "wf_3cfb2c201f",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "bed"
 }
 ],
 "seniorboys": [
@@ -21031,16 +21031,6 @@
 ],
 "billionaires": [
 {
-"id": "wt_af0257d0dc",
-"kind": "func_call",
-"text": "The billionaires hears it (because person.rest(what=ywah:Thing) from j19).",
-"code": "billionaires.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_927ddd4b7b",
 "kind": "func_call",
 "text": "The billionaires hears it (because person.rest(what=ywah:Thing) from j19).",
@@ -21075,6 +21065,16 @@
 "kind": "consequence",
 "text": "Yesterday's billionaires, who paid the scam in run-17efb0, now hear the bed rest after the water, so the scam is remembered in two places.",
 "code": "billionaires.interactwith(bed){ bed.receives(billionaires.scam); bed.remembers(sessy, 'scam paid yesterday'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "bed"
+},
+{
+"id": "wt_1548abf347",
+"kind": "state",
+"text": "the billionaires and the bed are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
+"code": "wf_38d7c26962",
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j13",
@@ -21403,16 +21403,6 @@
 ],
 "temptation": [
 {
-"id": "wt_8a57936b75",
-"kind": "state",
-"text": "Temptation love eye: happened to that eye-contact love",
-"code": "temptation.love(eye);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_56621726a9",
 "kind": "state",
 "text": "Temptation feel good: just to make you feel good",
@@ -21451,6 +21441,16 @@
 "run": "run-6fb0c0",
 "card": "j16",
 "other": null
+},
+{
+"id": "wt_bbf9818d0a",
+"kind": "state",
+"text": "the temptation and the water are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
+"code": "wf_ec8ab67c74",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j13",
+"other": "water"
 }
 ],
 "dirt": [
@@ -21545,6 +21545,18 @@
 "run": "run-6fb0c0",
 "card": "j17",
 "other": null
+}
+],
+"big_man_back": [
+{
+"id": "wt_9195681e90",
+"kind": "state",
+"text": "the big man at the back and the sister are entangled (glance, weak 0.37): what changes one shows lightly in the other.",
+"code": "eyecontact(room.getrandomperson(), room.getrandomperson());",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j14",
+"other": "sister"
 }
 ]
 },
@@ -22091,5 +22103,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:43:52-0500"
+"updated": "2026-12-06T22:50:55-0500"
 }
