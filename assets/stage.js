@@ -735,6 +735,7 @@
       // v651: do not close it when the group is animated — the rAF loop used to redraw frames[0] of still siblings and throw "image source is detached", which stopped every GIF on the stage.
       if(fr.length === 1 && !L.hasAnim && !L.animated){ try{ fr[0].close && fr[0].close(); }catch(e){} }
       bindDrag(cut);
+      if(root.ThrydQ && ThrydQ.mark) try{ ThrydQ.mark(cut); }catch(e){} // v706 quantum shimmer (unsettled open state / live pair)
       if(newest){
         // newest active live view appears in place (no off-screen walk-in)
         c.style.opacity = '0'; cutsL.appendChild(c); cut.entering = true;
