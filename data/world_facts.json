@@ -2477,16 +2477,6 @@
 ],
 "bus": [
 {
-"id": "wf_7f2881819a",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the bus, and Bisola reads the name twice.",
-"code": "tsis.interactwith(bus){ bus.receives(tsis.envelope); bus.remembers(bisola, 'brown envelope'); bus.tucks(tsis, 'yaba bookshop receipt into the green shirt'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "tsis"
-},
-{
 "id": "wf_7a2f42f714",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
@@ -2525,6 +2515,16 @@
 "run": "run-17efb0",
 "card": "w4",
 "other": "chair"
+},
+{
+"id": "wf_d5f55c15cd",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(bus){ bus.receives(ibidunni_oyelade.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 }
 ],
 "hands": [
@@ -21562,17 +21562,6 @@
 },
 "consequences": [
 {
-"id": "wf_9f72924c35",
-"ts": "2026-12-06T05:35:15-0500",
-"a": "cooler",
-"b": "zebra",
-"code": "cooler.interactwith(zebra){ zebra.receives(cooler.something); }",
-"text": "The zebra now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j1"
-},
-{
 "id": "wf_6885f8d71f",
 "ts": "2026-12-06T05:37:13-0500",
 "a": "chair",
@@ -22000,6 +21989,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_d5f55c15cd",
+"ts": "2026-12-06T23:01:29-0500",
+"a": "ibidunni_oyelade",
+"b": "bus",
+"code": "ibidunni_oyelade.interactwith(bus){ bus.receives(ibidunni_oyelade.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22103,5 +22103,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:50:55-0500"
+"updated": "2026-12-06T23:01:29-0500"
 }
