@@ -3035,16 +3035,6 @@
 ],
 "bed": [
 {
-"id": "wt_3f766131d2",
-"kind": "func_call",
-"text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
-"code": "bed.hears(person, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w19",
-"other": null
-},
-{
 "id": "wf_6d4f4263c3",
 "kind": "consequence",
 "text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3073,6 +3063,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "bicycle_scene"
+},
+{
+"id": "wt_b84663f26d",
+"kind": "consequence",
+"text": "ripple: bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
+"code": "bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
 },
 {
 "id": "wt_740c0937a2",
@@ -3681,16 +3681,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_3d15b208f6",
-"kind": "consequence",
-"text": "The oyinboman gives the sound to the camera he sent yesterday, so the camera now holds the sound and the camera's boy knows it.",
-"code": "oyinboman.interactwith(camera){ camera.receives(oyinboman.sound); camera.remembers(sessy, 'sound from oyinboman'); }; boy.receives(camera.sound);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13",
-"other": "camera"
-},
-{
 "id": "wt_bd4a447859",
 "kind": "func_call",
 "text": "The oyinboman hears it (because person.rest(what=sound:Thing) from j13).",
@@ -3729,6 +3719,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": "camera"
+},
+{
+"id": "wt_35b5aec022",
+"kind": "state",
+"text": "Oyinboman give ttb: why we need the code abi",
+"code": "oyinboman.give(ttb);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
 }
 ],
 "mean": [
@@ -6057,16 +6057,6 @@
 ],
 "water": [
 {
-"id": "wt_b1e39d81b2",
-"kind": "state",
-"text": "Water ask bird: on the water and keeps flying",
-"code": "water.ask(bird);",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_77fe9e7214",
 "kind": "state",
 "text": "Water arrive sessy: can't you see",
@@ -6104,6 +6094,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_366b1ce20b",
+"kind": "consequence",
+"text": "ripple: water.receives(laptop_scene_figure.car); water.set('car', 'leaving the family on foot');",
+"code": "water.receives(laptop_scene_figure.car); water.set('car', 'leaving the family on foot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
 "other": null
 }
 ],
@@ -16925,16 +16925,6 @@
 ],
 "family": [
 {
-"id": "wt_fe2a00ead7",
-"kind": "state",
-"text": "Family hide yupepu: see them as family",
-"code": "family.hide(yupepu);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13",
-"other": null
-},
-{
 "id": "wf_3cfb2c201f",
 "kind": "consequence",
 "text": "The family tucks the yupepu away in the bed's shoebox, and Sessy remembers it is there.",
@@ -16973,6 +16963,16 @@
 "run": "run-6fb0c0",
 "card": "j13",
 "other": "bed"
+},
+{
+"id": "wt_59a4971381",
+"kind": "state",
+"text": "Family love car: leaving the family on foot",
+"code": "family.love(car);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
 }
 ],
 "seniorboys": [
@@ -20843,6 +20843,16 @@
 "run": "run-ff3591",
 "card": "j17",
 "other": null
+},
+{
+"id": "wt_2297af37c5",
+"kind": "state",
+"text": "Fstt feel ambience: thing you feel is the ambience",
+"code": "fstt.feel(ambience);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
 }
 ],
 "juniorgirls": [
@@ -21177,6 +21187,16 @@
 "run": "run-6fb0c0",
 "card": "j14",
 "other": null
+},
+{
+"id": "wt_4d2fe96326",
+"kind": "state",
+"text": "Room ask life: room for awa happy wedded life",
+"code": "room.ask(life);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
 }
 ],
 "tersee": [
@@ -21433,36 +21453,6 @@
 ],
 "temptation": [
 {
-"id": "wt_f3dafe0c79",
-"kind": "state",
-"text": "Temptation give physical: liable",
-"code": "temptation.give(physical);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j19",
-"other": null
-},
-{
-"id": "wt_cc5d83b69b",
-"kind": "consequence",
-"text": "ripple: temptation.receives(man.anyway); temptation.set('anyway', 'older man and one younger man');",
-"code": "temptation.receives(man.anyway); temptation.set('anyway', 'older man and one younger man');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j20",
-"other": null
-},
-{
-"id": "wt_d5edf3c2f2",
-"kind": "consequence",
-"text": "ripple: temptation.receives(tll.nnb); temptation.set('nnb', 'the modern way of klling people');",
-"code": "temptation.receives(tll.nnb); temptation.set('nnb', 'the modern way of klling people');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_462b28560c",
 "kind": "consequence",
 "text": "ripple: temptation.receives(water.state); temptation.set('state', 'say something');",
@@ -21480,6 +21470,36 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_b1046287b2",
+"kind": "consequence",
+"text": "ripple: temptation.receives(happened.life); temptation.set('life', 'room for awa happy wedded life');",
+"code": "temptation.receives(happened.life); temptation.set('life', 'room for awa happy wedded life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_22b67ddec9",
+"kind": "consequence",
+"text": "ripple: temptation.receives(fstt.ambience); temptation.set('ambience', 'thing you feel is the ambience');",
+"code": "temptation.receives(fstt.ambience); temptation.set('ambience', 'thing you feel is the ambience');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_5eb05767e8",
+"kind": "consequence",
+"text": "ripple: temptation.receives(oyinboman.ttb); temptation.set('ttb', 'why we need the code abi');",
+"code": "temptation.receives(oyinboman.ttb); temptation.set('ttb', 'why we need the code abi');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
 "other": null
 }
 ],
@@ -21668,86 +21688,33 @@
 "card": "j21",
 "other": "jidejaido"
 }
+],
+"happened": [
+{
+"id": "wt_3f28cc2a18",
+"kind": "consequence",
+"text": "ripple: happened.receives(room.life); happened.set('life', 'room for awa happy wedded life');",
+"code": "happened.receives(room.life); happened.set('life', 'room for awa happy wedded life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
+}
+],
+"laptop_scene_figure": [
+{
+"id": "wt_20a87060af",
+"kind": "consequence",
+"text": "ripple: laptop_scene_figure.receives(bed.car); laptop_scene_figure.set('car', 'leaving the family on foot');",
+"code": "laptop_scene_figure.receives(bed.car); laptop_scene_figure.set('car', 'leaving the family on foot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_e48d413581",
-"ts": "2026-12-06T06:12:44-0500",
-"a": "can_model_hear",
-"b": "wynwood",
-"code": "can_model_hear.interactwith(wynwood){ wynwood.receives(can_model_hear.something); }",
-"text": "The wynwood now remembers the can model hear: Someone at the projector saw the can model hear meets the notnotnotnotyn oct figure.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "w19"
-},
-{
-"id": "wf_363f395519",
-"ts": "2026-12-06T06:13:39-0500",
-"a": "ibidunni_oyelade",
-"b": "cooler",
-"code": "ibidunni_oyelade.interactwith(cooler){ cooler.receives(ibidunni_oyelade.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_2e17007ec6",
-"ts": "2026-12-06T06:15:26-0500",
-"a": "notnotnotnotyn_mar",
-"b": "content_deals",
-"code": "notnotnotnotyn_mar.interactwith(content_deals){ content_deals.receives(notnotnotnotyn_mar.envelope); content_deals.remembers(bisola, 'brown envelope'); }",
-"text": "The content deals leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_dc7970dd14",
-"ts": "2026-12-06T06:20:43-0500",
-"a": "notnotnotnotyn_nov",
-"b": "father_forgive_me",
-"code": "notnotnotnotyn_nov.interactwith(father_forgive_me){ father_forgive_me.receives(notnotnotnotyn_nov.envelope); father_forgive_me.remembers(bisola, 'brown envelope'); }",
-"text": "The father forgive me leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_7e69744b4c",
-"ts": "2026-12-06T06:21:38-0500",
-"a": "ibidunni_oyelade",
-"b": "laptop",
-"code": "ibidunni_oyelade.interactwith(laptop){ laptop.receives(ibidunni_oyelade.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_11bb5ba444",
-"ts": "2026-12-06T06:22:36-0500",
-"a": "father_forgive_me",
-"b": "uch",
-"code": "father_forgive_me.interactwith(uch){ uch.receives(father_forgive_me.something); }",
-"text": "The uch now remembers the father forgive me: Someone at the projector saw the father forgive me gets tangled up with the.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "w24"
-},
-{
-"id": "wf_c62586c828",
-"ts": "2026-12-06T06:29:36-0500",
-"a": "uncle_ebo",
-"b": "cooler",
-"code": "uncle_ebo.interactwith(cooler){ cooler.receives(uncle_ebo.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
 {
 "id": "wf_5937adc046",
 "ts": "2026-12-06T06:52:15-0500",
@@ -22110,6 +22077,83 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wt_3f28cc2a18",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "happened",
+"code": "happened.receives(room.life); happened.set('life', 'room for awa happy wedded life');",
+"text": "ripple: happened.receives(room.life); happened.set('life', 'room for awa happy wedded life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_b1046287b2",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(happened.life); temptation.set('life', 'room for awa happy wedded life');",
+"text": "ripple: temptation.receives(happened.life); temptation.set('life', 'room for awa happy wedded life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_22b67ddec9",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(fstt.ambience); temptation.set('ambience', 'thing you feel is the ambience');",
+"text": "ripple: temptation.receives(fstt.ambience); temptation.set('ambience', 'thing you feel is the ambience');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_b84663f26d",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
+"text": "ripple: bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_20a87060af",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "laptop_scene_figure",
+"code": "laptop_scene_figure.receives(bed.car); laptop_scene_figure.set('car', 'leaving the family on foot');",
+"text": "ripple: laptop_scene_figure.receives(bed.car); laptop_scene_figure.set('car', 'leaving the family on foot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_366b1ce20b",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "water",
+"code": "water.receives(laptop_scene_figure.car); water.set('car', 'leaving the family on foot');",
+"text": "ripple: water.receives(laptop_scene_figure.car); water.set('car', 'leaving the family on foot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
+},
+{
+"id": "wt_5eb05767e8",
+"ts": "2026-12-07T01:05:27-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(oyinboman.ttb); temptation.set('ttb', 'why we need the code abi');",
+"text": "ripple: temptation.receives(oyinboman.ttb); temptation.set('ttb', 'why we need the code abi');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j22"
 }
 ],
 "memories": [
@@ -22213,5 +22257,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T01:03:52-0500"
+"updated": "2026-12-07T01:05:38-0500"
 }
