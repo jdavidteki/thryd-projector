@@ -1098,7 +1098,7 @@ function stripTweetUrls(s){
   function sheetId(s){ return String((s && s.kind) || '') + '|' + String((s && s.at) || ''); }
   function isSheetClosed(s){ return !!(s && sheetId(s) && sheetId(s) === closedSheet); }
   function closeSheet(){
-    if(courtSheet){ courtSheet = null; courtOpenId = ''; const el0 = document.getElementById('aisheet'); if(el0) el0.remove(); try{ render(); }catch(e){} return; }
+    if(courtSheet){ try{ courtBatchFlush('close'); }catch(e){} courtSheet = null; courtOpenId = ''; const el0 = document.getElementById('aisheet'); if(el0) el0.remove(); try{ render(); }catch(e){} return; }
     const s = (meta && meta.sheet) || (card && card.sheet);
     if(s){ closedSheet = sheetId(s); try{ localStorage.setItem(SHEET_CLOSED_STORE, closedSheet); }catch(e){} }
     const el = document.getElementById('aisheet'); if(el) el.remove();
@@ -1228,29 +1228,93 @@ function stripTweetUrls(s){
     return post(body, null).then(r => !!(r && r.ok)).catch(() => false);
   }
   function courtFlush(){
-    const st = courtState(), inPool = new Set(((courtData && courtData.cases) || []).map(c => c.id)), now = Date.now();
-    Object.keys(st).forEach(id => {
+    // v712: held rulings (including ones an older page posted one by one) leave as one batch when the Court menu opens
+    const st = courtState(), inPool = new Set(((courtData && courtData.cases) || []).map(c => c.id));
+    if(inPool.size) Object.keys(st).forEach(id => { if(!inPool.has(id) && st[id] && st[id].sentAt) st[id].taken = true; });
+    courtSave(st);
+    const q = courtQueued(st);
+    if(!q.length) return;
+    const first = Math.min.apply(null, q.map(id => st[id].at || Date.now()));
+    if(q.length >= COURT_BATCH_N || Date.now() - first >= COURT_BATCH_MS) courtBatchFlush('open'); else courtBatchArm();
+  }
+  // v712 court batches (Jesuye 7 Dec 2026 3:00 PM EST "add to court the send judgements back to you in batches to prevent a.i
+  // credit over spending"): a ruling is only QUEUED on this device. Queued rulings go to the box as ONE post
+  // "court batch: ct_<id>: <key>, ..." when COURT_BATCH_N are waiting, COURT_BATCH_MS after the first one was queued,
+  // when the Court menu closes, or when the page hides. Never one post per ruling.
+  const COURT_BATCH_N = 5;
+  const COURT_BATCH_MS = 10 * 60 * 1000;
+  const COURT_BATCH_MAX = 40;          // items per post (keeps the post well under the box's 4000-byte body limit)
+  let courtBatchTimer = 0, courtBatchSending = false;
+  function courtQueued(st){
+    st = st || courtState();
+    const inPool = (courtData && courtData.cases && courtData.cases.length) ? new Set(courtData.cases.map(c => c.id)) : null;
+    return Object.keys(st).filter(id => {
       const v = st[id];
-      // still listed by the box = the box has not taken it yet: re-post at most every 30 min
-      if(inPool.has(id) && (!v.sentAt || now - v.sentAt > 30 * 60 * 1000)){
-        v.sentAt = now; courtSave(st);
-        courtSend(id, v.key, v.label).then(ok => { const s2 = courtState(); if(s2[id]){ s2[id].ok = ok; courtSave(s2); } });
-      }
+      if(!v || v.taken) return false;
+      if(inPool && !inPool.has(id) && v.sentAt) return false;   // left the pool after we sent it: the box took it
+      return true;
     });
+  }
+  function courtBatchAction(ids, st){
+    return 'court batch: ' + ids.map(id => id + ': ' + st[id].key).join(', ');
+  }
+  function courtSendBatch(ids){
+    const st = courtState();
+    const bid = 'courtbatch-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    const body = {v: 1, type: 'menu_action', event_id: bid, rid: bid + '-r', run: card && card.run, job: card && card.job, card: card && card.card,
+      action: courtBatchAction(ids, st), label: '\u2696\ufe0f ' + ids.length + ' court ruling' + (ids.length === 1 ? '' : 's') + ' in one batch',
+      source: 'projector', client_ts: new Date().toISOString()};
+    const now = Date.now();
+    ids.forEach(id => { if(st[id]) st[id].sentAt = now; });
+    courtSave(st);
+    return post(body, null).then(r => !!(r && r.ok)).catch(() => false);
+  }
+  function courtBatchFlush(why){
+    if(courtBatchTimer){ clearTimeout(courtBatchTimer); courtBatchTimer = 0; }
+    if(courtBatchSending) return Promise.resolve(false);
+    const st = courtState(), q = courtQueued(st);
+    if(!q.length) return Promise.resolve(false);
+    const ids = q.slice(0, COURT_BATCH_MAX);
+    courtBatchSending = true;
+    return courtSendBatch(ids).then(ok => {
+      courtBatchSending = false;
+      const s2 = courtState();
+      ids.forEach(id => { if(s2[id]) s2[id].ok = ok; });
+      courtSave(s2);
+      log({event: 'court_batch', why: why || '', count: ids.length, ok});
+      if(courtSheet) menuNote(ok ? '\u2696\ufe0f ' + ids.length + ' ruling' + (ids.length === 1 ? '' : 's') + ' sent to the court in one batch \u2713'
+                                 : '\u2696\ufe0f ' + ids.length + ' ruling' + (ids.length === 1 ? '' : 's') + ' held here; they go in the next batch', ok ? 'ok' : '');
+      if(courtQueued().length) courtBatchArm();   // leftovers (failed post, or more than COURT_BATCH_MAX) go with the next batch
+      return ok;
+    }, () => { courtBatchSending = false; return false; });
+  }
+  function courtBatchArm(){
+    if(courtBatchTimer) return;
+    const st = courtState(), q = courtQueued(st);
+    if(!q.length) return;
+    const now = Date.now();
+    // due COURT_BATCH_MS after the first queued ruling, and never sooner than COURT_BATCH_MS after the last post attempt
+    const first = Math.min.apply(null, q.map(id => st[id].at || now));
+    const lastSent = Math.max.apply(null, q.map(id => st[id].sentAt || 0));
+    const due = Math.max(first + COURT_BATCH_MS, lastSent ? lastSent + COURT_BATCH_MS : 0);
+    const wait = Math.max(1000, due - now);
+    courtBatchTimer = setTimeout(() => { courtBatchTimer = 0; courtBatchFlush('timer'); }, wait);
   }
   function courtPick(c, o){
     const st = courtState();
     if(st[c.id]) return;
-    st[c.id] = {key: o.key, label: o.label, at: Date.now(), sentAt: Date.now()};
+    st[c.id] = {key: o.key, label: o.label, at: Date.now(), queued: true};
     courtSave(st);
     courtOpenId = '';
-    menuNote('\u2696\ufe0f ' + o.label + ' \u2014 ruling recorded, sending to the court\u2026', '');
-    courtSend(c.id, o.key, o.label).then(ok => {
-      const s2 = courtState(); if(s2[c.id]){ s2[c.id].ok = ok; courtSave(s2); }
-      menuNote(ok ? '\u2696\ufe0f ' + o.label + ' \u2014 ruling received \u2713' : '\u2696\ufe0f ' + o.label + ' \u2014 held here; it reaches the story when the box takes it', ok ? 'ok' : '');
-    });
+    const n = courtQueued(st).length;
+    menuNote('\u2696\ufe0f ' + o.label + ' \u2014 ruling recorded; ' + n + ' waiting to go to the court in one batch', '');
     courtRebuild(); try{ render(); }catch(e){}
+    if(n >= COURT_BATCH_N) courtBatchFlush('count'); else courtBatchArm();
   }
+  // v712: the page hiding (tab switch, phone lock, leaving) sends the queued rulings as one batch
+  if(typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', () => { if(document.hidden){ try{ courtBatchFlush('hidden'); }catch(e){} } });
+  if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', () => { try{ courtBatchFlush('pagehide'); }catch(e){} });
+  if(typeof setTimeout === 'function') setTimeout(() => { try{ courtBatchArm(); }catch(e){} }, 5000);   // v712: rulings left queued by an earlier visit
   function openCourt(){
     sheetPage = 0; sheetPageFor = '';
     const go = () => { courtRebuild(); courtOpenId = (courtSheet.cards[0] || {}).id || ''; try{ render(); }catch(e){} try{ courtFlush(); }catch(e){} };
