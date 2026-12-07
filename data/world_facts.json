@@ -3035,16 +3035,6 @@
 ],
 "bed": [
 {
-"id": "wt_65851268d6",
-"kind": "func_call",
-"text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
-"code": "bed.hears(person, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_3f766131d2",
 "kind": "func_call",
 "text": "The bed hears it (because person.rest(what=lifemid:Thing) from j22).",
@@ -3073,6 +3063,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wf_ce28a33ce9",
+"kind": "consequence",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bicycle_scene.interactwith(bed){ bed.receives(bicycle_scene.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "bicycle_scene"
 },
 {
 "id": "wt_740c0937a2",
@@ -21538,17 +21538,6 @@
 },
 "consequences": [
 {
-"id": "wf_982634147b",
-"ts": "2026-12-06T05:32:35-0500",
-"a": "chair",
-"b": "tailoring_shop_gbagi",
-"code": "chair.interactwith(tailoring_shop_gbagi){ tailoring_shop_gbagi.receives(chair.something); }",
-"text": "The tailoring shop gbagi now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "w18"
-},
-{
 "id": "wt_87f883a0fd",
 "ts": "2026-12-06T05:33:32-0500",
 "a": null,
@@ -21976,6 +21965,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_ce28a33ce9",
+"ts": "2026-12-06T22:21:50-0500",
+"a": "bicycle_scene",
+"b": "bed",
+"code": "bicycle_scene.interactwith(bed){ bed.receives(bicycle_scene.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22079,5 +22079,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:15:38-0500"
+"updated": "2026-12-06T22:21:50-0500"
 }
