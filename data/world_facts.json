@@ -19783,16 +19783,6 @@
 ],
 "zebra": [
 {
-"id": "wt_2035f71f2d",
-"kind": "func_call",
-"text": "Someone at the projector saw the zebra meets the sports ball.",
-"code": "zebra.meets(sports_ball);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_461c97fb75",
 "kind": "func_call",
 "text": "Someone at the projector saw the zebra gets tangled up with the omo mummy figure.",
@@ -19831,6 +19821,16 @@
 "run": "run-17efb0",
 "card": "j1",
 "other": "cooler"
+},
+{
+"id": "wf_be1f3948e6",
+"kind": "consequence",
+"text": "The zebra leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(zebra){ zebra.receives(sports_ball.envelope); zebra.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "last": [
@@ -21782,17 +21782,6 @@
 },
 "consequences": [
 {
-"id": "wf_d45018ad6f",
-"ts": "2026-12-06T07:48:15-0500",
-"a": "ibidunni_oyelade",
-"b": "tie",
-"code": "ibidunni_oyelade.interactwith(tie){ tie.receives(ibidunni_oyelade.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
 "id": "wf_c297410763",
 "ts": "2026-12-06T07:52:46-0500",
 "a": "bird",
@@ -22220,6 +22209,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j23"
+},
+{
+"id": "wf_be1f3948e6",
+"ts": "2026-12-07T02:18:53-0500",
+"a": "sports_ball",
+"b": "zebra",
+"code": "sports_ball.interactwith(zebra){ zebra.receives(sports_ball.envelope); zebra.remembers(bisola, 'brown envelope'); }",
+"text": "The zebra leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22323,5 +22323,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T02:02:56-0500"
+"updated": "2026-12-07T02:18:53-0500"
 }
