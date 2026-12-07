@@ -4107,8 +4107,8 @@
      "branch": "run-b9b963",
      "job": "j10",
      "at": "2026-11-15T04:29:24-0500",
-     "genre": null,
-     "beat": null,
+     "genre": "rising",
+     "beat": "now",
      "diff": {
       "facts": [
        {
@@ -33179,7 +33179,7 @@
   },
   "run-175d": {
    "forked_from": "safe:fb58ad8aef97",
-   "head": "5a78ad9279",
+   "head": "fb95fde9fa",
    "commits": [
     {
      "id": "9b2ebd6fc1",
@@ -34578,6 +34578,94 @@
         "Thing"
        ]
       ]
+     }
+    },
+    {
+     "id": "fb95fde9fa",
+     "parent": "5a78ad9279",
+     "branch": "run-175d",
+     "job": "j20",
+     "at": "2026-12-07T17:32:24-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_d2935334bc",
+        "object": "church",
+        "kind": "state",
+        "code": "church.interactwith(the_draughtsman);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9ccbe9f4c4",
+        "object": "cooler",
+        "kind": "consequence",
+        "code": "cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1ffbc2853c",
+        "object": "the_draughtsman",
+        "kind": "state",
+        "code": "the_draughtsman.pay(joy);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1f47ee7511",
+        "object": "cooler",
+        "kind": "consequence",
+        "code": "cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_502e5bf9f7",
+        "object": "life",
+        "kind": "state",
+        "code": "life.set('style', 'u get');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b3cc9cc751",
+        "object": "anger",
+        "kind": "consequence",
+        "code": "anger.receives(life.style); anger.set('style', 'u get');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3d74f8b5aa",
+        "object": "seniorgehs",
+        "kind": "state",
+        "code": "seniorgehs.receives(dapo.anger);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_608d0c8ffd",
+        "object": "anger",
+        "kind": "consequence",
+        "code": "anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5f3406cc71",
+        "object": "line",
+        "kind": "state",
+        "code": "line.strike('500');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 9,
+      "functions": [],
+      "instances": []
      }
     }
    ]
@@ -48991,7 +49079,7 @@
   "run-2716": "1b5fa1b727",
   "run-d6fc": "563a62596b",
   "run-86b1": "58fd4b2d21",
-  "run-175d": "5a78ad9279",
+  "run-175d": "fb95fde9fa",
   "run-febe": "368b56c0a4",
   "run-6e6a": "e111a177c3",
   "run-93d6ff": "27dde42280",
@@ -49000,6 +49088,6 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "fd2bb901e6"
  },
- "commits": 427,
- "updated": "2026-12-07T16:35:13-05:00"
+ "commits": 428,
+ "updated": "2026-12-07T17:47:47-05:00"
 }

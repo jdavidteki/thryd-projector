@@ -9057,16 +9057,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_391f45e3fd",
-"kind": "state",
-"text": "Seniorgehs remembers straight: that's a tool! juniorboys",
-"code": "seniorgehs.set('straight', 'that\\'s a tool! juniorboys');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_b1cf348e0c",
 "kind": "state",
 "text": "Seniorgehs love held: seniorgehs loved their own",
@@ -9104,6 +9094,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_3d74f8b5aa",
+"kind": "state",
+"text": "Seniorgehs receives dapo.anger.",
+"code": "seniorgehs.receives(dapo.anger);",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
 "other": null
 }
 ],
@@ -9749,26 +9749,6 @@
 ],
 "cooler": [
 {
-"id": "wf_363f395519",
-"kind": "consequence",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "ibidunni_oyelade.interactwith(cooler){ cooler.receives(ibidunni_oyelade.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "ibidunni_oyelade"
-},
-{
-"id": "wf_c62586c828",
-"kind": "consequence",
-"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uncle_ebo.interactwith(cooler){ cooler.receives(uncle_ebo.envelope); cooler.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wf_15740afbc5",
 "kind": "consequence",
 "text": "The cooler leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
@@ -9797,6 +9777,26 @@
 "run": "run-175d",
 "card": "j13",
 "other": "draughtsman"
+},
+{
+"id": "wt_9ccbe9f4c4",
+"kind": "consequence",
+"text": "ripple: cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
+"code": "cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_1f47ee7511",
+"kind": "consequence",
+"text": "ripple: cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
+"code": "cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
 }
 ],
 "teach": [
@@ -10827,16 +10827,6 @@
 ],
 "life": [
 {
-"id": "wt_fdb902058c",
-"kind": "state",
-"text": "Life sets hard: dont know life",
-"code": "life.set('hard', 'dont know life');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_5b2769cf3e",
 "kind": "state",
 "text": "Life remembers girl: girl of my dreams 🎤🎤🎤",
@@ -10874,6 +10864,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_502e5bf9f7",
+"kind": "state",
+"text": "Life sets style: u get",
+"code": "life.set('style', 'u get');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
 "other": null
 }
 ],
@@ -22053,16 +22053,6 @@
 ],
 "draughtsman": [
 {
-"id": "wt_fc383c475f",
-"kind": "consequence",
-"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
-"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in …",
-"author": "cos",
-"run": "run-175d",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_04d4787e2c",
 "kind": "consequence",
 "text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
@@ -22100,6 +22090,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_1ffbc2853c",
+"kind": "state",
+"text": "The draughtsman pay joy: could never make him this happy",
+"code": "the_draughtsman.pay(joy);",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
 "other": null
 }
 ],
@@ -22250,53 +22250,55 @@
 "card": "j19",
 "other": null
 }
+],
+"church": [
+{
+"id": "wt_d2935334bc",
+"kind": "state",
+"text": "Church interacts with the_draughtsman.",
+"code": "church.interactwith(the_draughtsman);",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
+}
+],
+"anger": [
+{
+"id": "wt_b3cc9cc751",
+"kind": "consequence",
+"text": "ripple: anger.receives(life.style); anger.set('style', 'u get');",
+"code": "anger.receives(life.style); anger.set('style', 'u get');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_608d0c8ffd",
+"kind": "consequence",
+"text": "ripple: anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
+"code": "anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
+}
+],
+"line": [
+{
+"id": "wt_5f3406cc71",
+"kind": "state",
+"text": "Line strikes 500. (state-only)",
+"code": "line.strike('500');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_b040d5348c",
-"ts": "2026-12-07T02:54:58-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(seniorboys.loooool); temptation.set('loooool', 'doing its job???? wattba!!!! lol seniorboys');",
-"text": "ripple: temptation.receives(seniorboys.loooool); temptation.set('loooool', 'doing its job???? wattba!!!! lol seniorboys');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24"
-},
-{
-"id": "wt_6de7a71590",
-"ts": "2026-12-07T02:54:58-0500",
-"a": null,
-"b": "seniorgehs",
-"code": "seniorgehs.receives(held.freedoms); seniorgehs.set('freedoms', 'yoki');",
-"text": "ripple: seniorgehs.receives(held.freedoms); seniorgehs.set('freedoms', 'yoki');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24"
-},
-{
-"id": "wt_5b2257f7f4",
-"ts": "2026-12-07T02:54:58-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(seniorgehs.freedoms); temptation.set('freedoms', 'yoki');",
-"text": "ripple: temptation.receives(seniorgehs.freedoms); temptation.set('freedoms', 'yoki');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24"
-},
-{
-"id": "wt_832703ac0a",
-"ts": "2026-12-07T02:54:58-0500",
-"a": null,
-"b": "add",
-"code": "add.receives(temptation.love); add.set('love', 'still want me to you');",
-"text": "ripple: add.receives(temptation.love); add.set('love', 'still want me to you');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24"
-},
 {
 "id": "wf_1e8a5f823e",
 "ts": "2026-12-07T02:58:02-0500",
@@ -22692,6 +22694,50 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j19"
+},
+{
+"id": "wt_9ccbe9f4c4",
+"ts": "2026-12-07T17:32:24-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
+"text": "ripple: cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20"
+},
+{
+"id": "wt_1f47ee7511",
+"ts": "2026-12-07T17:32:24-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
+"text": "ripple: cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20"
+},
+{
+"id": "wt_b3cc9cc751",
+"ts": "2026-12-07T17:32:24-0500",
+"a": null,
+"b": "anger",
+"code": "anger.receives(life.style); anger.set('style', 'u get');",
+"text": "ripple: anger.receives(life.style); anger.set('style', 'u get');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20"
+},
+{
+"id": "wt_608d0c8ffd",
+"ts": "2026-12-07T17:32:24-0500",
+"a": null,
+"b": "anger",
+"code": "anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
+"text": "ripple: anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20"
 }
 ],
 "memories": [
@@ -22795,5 +22841,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T16:34:16-0500"
+"updated": "2026-12-07T17:47:43-0500"
 }
