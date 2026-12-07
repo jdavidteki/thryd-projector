@@ -19,7 +19,7 @@ v678 (Jesuye 4 Dec 2026 "fix the tap to reload bug"): VER always matches data/ve
 data-only commits (news, state, feed, open_card, a new live view) never change "v" and never ask for a reload. A tap does a cache-busted location.replace (sets ?v= and a fresh ?r= so Android does not reuse a cached document when ?v= is already current), then strips ?r= with replaceState. After a successful reload VER matches, so the prompt stays away until a newer v exists. The reload waits until the tab is hidden, or 60 s with no pointer/key and
 no drag, so pictures never vanish mid-view — and it will not reload while yoki/lofi/brown is wanted, so the music is not torn down (v638).
 One auto-reload per version per tab (sessionStorage). The stage, the root URL and ?slides=1
-all keep their own query on reload. */(function(){var VER=710,K='thryd_autover_done',lastAct=Date.now();
+all keep their own query on reload. */(function(){var VER=711,K='thryd_autover_done',lastAct=Date.now();
 function bump(){lastAct=Date.now();}
 ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,bump,{passive:true});});
 function musicOn(){try{var s=window.thrydSound&&thrydSound.state&&thrydSound.state();return !!(s&&s.want&&s.mode&&s.mode!=='off');}catch(e){return false;}}
