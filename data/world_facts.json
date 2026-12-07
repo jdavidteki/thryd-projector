@@ -1983,16 +1983,6 @@
 ],
 "bird": [
 {
-"id": "wt_636f1af9c7",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird gets tangled up with the people scene figure.",
-"code": "bird.interactwith(people_scene_figure);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w23",
-"other": null
-},
-{
 "id": "wf_663cff37ed",
 "kind": "consequence",
 "text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2011,6 +2001,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wf_7ef6d05ec5",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(bird){ bird.receives(ibidunni_oyelade.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -4521,16 +4521,6 @@
 ],
 "sessy": [
 {
-"id": "wt_a7a14a2a3b",
-"kind": "state",
-"text": "Sessy sets understand: now? emeka japan is immaculate! sessy",
-"code": "sessy.set('understand', 'now? emeka japan is immaculate! sessy');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j7",
-"other": null
-},
-{
 "id": "wt_a56ec49a58",
 "kind": "state",
 "text": "Sessy keep nigeria: should keep going",
@@ -4568,6 +4558,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_a857d6c47f",
+"kind": "state",
+"text": "Sessy love hawk: sessy hawk tuaahhh",
+"code": "sessy.love(hawk);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j18",
 "other": null
 }
 ],
@@ -6653,16 +6653,6 @@
 ],
 "god": [
 {
-"id": "wt_a3fd8c5eaf",
-"kind": "state",
-"text": "God hide gods: god don do bad thing",
-"code": "god.hide(gods);",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_43cbd1f1f6",
 "kind": "state",
 "text": "God hears brother.",
@@ -6700,6 +6690,16 @@
 "author": "projector",
 "run": "run-17efb0",
 "card": "w19",
+"other": null
+},
+{
+"id": "wt_8397c9bfcd",
+"kind": "state",
+"text": "God give author: not an author of confusion! teinz",
+"code": "god.give(author);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j18",
 "other": null
 }
 ],
@@ -21550,17 +21550,6 @@
 },
 "consequences": [
 {
-"id": "wt_4dbee2ed69",
-"ts": "2026-12-06T05:33:32-0500",
-"a": null,
-"b": "billionaires",
-"code": "billionaires.receives(yoruba.men); billionaires.set('men', 'still');",
-"text": "ripple: billionaires.receives(yoruba.men); billionaires.set('men', 'still');",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j18"
-},
-{
 "id": "wf_9f72924c35",
 "ts": "2026-12-06T05:35:15-0500",
 "a": "cooler",
@@ -21988,6 +21977,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_7ef6d05ec5",
+"ts": "2026-12-06T22:43:52-0500",
+"a": "ibidunni_oyelade",
+"b": "bird",
+"code": "ibidunni_oyelade.interactwith(bird){ bird.receives(ibidunni_oyelade.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22091,5 +22091,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:39:29-0500"
+"updated": "2026-12-06T22:43:52-0500"
 }
