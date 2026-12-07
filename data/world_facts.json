@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_f8c6013992",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the agbada, which is still worn by a stranger haggler.",
-"code": "again.interactwith(agbada){ agbada.receives(again.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "again"
-},
-{
 "id": "wf_92b2e207db",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up with the agbada, which is still worn by a stranger haggler.",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j10",
 "other": null
+},
+{
+"id": "wf_dbb3f25c16",
+"kind": "consequence",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "imm.interactwith(agbada){ agbada.receives(imm.envelope); agbada.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 }
 ],
 "danfo_speaker": [
@@ -22332,17 +22332,6 @@
 },
 "consequences": [
 {
-"id": "wt_b8b0059069",
-"ts": "2026-12-07T10:39:15-0500",
-"a": "mamaronke",
-"b": "cooler",
-"code": "mamaronke.interactwith(cooler){ cooler.receives(mamaronke.sniff); cooler.set('lid','shut, Mama Ronke kept a hand on it through 11 rests in one meeting'); }",
-"text": "At the office the cooler lid stays shut: Mama Ronke, who sniffed the cooler at the border the day before, keeps a hand on it through 11 rests in one meeting.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24"
-},
-{
 "id": "wt_689a97ea58",
 "ts": "2026-12-07T10:39:15-0500",
 "a": "cooler",
@@ -22770,6 +22759,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j9"
+},
+{
+"id": "wf_dbb3f25c16",
+"ts": "2026-12-07T18:34:57-0500",
+"a": "imm",
+"b": "agbada",
+"code": "imm.interactwith(agbada){ agbada.receives(imm.envelope); agbada.remembers(bisola, 'brown envelope'); }",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22873,5 +22873,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T18:25:09-0500"
+"updated": "2026-12-07T18:34:57-0500"
 }
