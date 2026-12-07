@@ -12269,16 +12269,6 @@
 ],
 "ikorodu": [
 {
-"id": "wf_4ba4be21ef",
-"kind": "consequence",
-"text": "The ikorodu now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
-"code": "risk.interactwith(ikorodu){ ikorodu.receives(risk.something); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "w14",
-"other": "risk"
-},
-{
 "id": "wt_f07e890f79",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu passes over the wans.",
@@ -12317,6 +12307,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "notnotnotnotyn_nov"
+},
+{
+"id": "wf_12825d1ef9",
+"kind": "consequence",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_mar.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_mar.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6",
+"other": "notnotnotnotyn_mar"
 }
 ],
 "ngozi": [
@@ -21562,17 +21562,6 @@
 },
 "consequences": [
 {
-"id": "wf_b4f6c3f127",
-"ts": "2026-12-06T05:39:06-0500",
-"a": "ikorodu",
-"b": "wans",
-"code": "ikorodu.interactwith(wans){ wans.receives(ikorodu.something); }",
-"text": "The wans now remembers the ikorodu: Someone at the projector saw the ikorodu passes over the wans.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "w19"
-},
-{
 "id": "wf_7aa2beed96",
 "ts": "2026-12-06T05:46:58-0500",
 "a": "notnotnotnotyn_oct",
@@ -22000,6 +21989,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_12825d1ef9",
+"ts": "2026-12-07T00:00:06-0500",
+"a": "notnotnotnotyn_mar",
+"b": "ikorodu",
+"code": "notnotnotnotyn_mar.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_mar.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
+"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-10dc",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22103,5 +22103,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T23:17:34-0500"
+"updated": "2026-12-07T00:00:07-0500"
 }
