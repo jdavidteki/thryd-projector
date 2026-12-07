@@ -553,8 +553,9 @@ test('v658 typelines use self-hosted JetBrains Mono at 15px; 40px dock height is
   assert.match(ai, /#aibox input::placeholder,#aibox textarea::placeholder/);
   assert.match(alive, /#code\{[^}]*JetBrains Mono/);
   assert.doesNotMatch(js, /#aicard \.aicfree\{[^}]*ThrydRead/);
-  // story / card body stays on ThrydRead
-  assert.match(js, /#aicard \.aicprompt\{[^}]*ThrydRead/);
+  // v716 (Jesuye 7 Dec 2026): story / card body description now uses the overlay strip's monospace (JetBrains Mono first)
+  assert.match(js, /#aicard \.aicprompt\{[^}]*"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace/);
+  assert.doesNotMatch(js, /#aicard \.aicprompt\{[^}]*ThrydRead/);
   assert.match(html, new RegExp('var VER=' + JSON.parse(ver).v + ','));
   const v2 = JSON.parse(ver);
   assert.ok(v2.v >= 658);

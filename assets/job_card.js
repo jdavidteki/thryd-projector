@@ -35,11 +35,12 @@
     '#aicard .aicangle .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,215,106,.28)}',
     '#aicard .aicangle .dots i.on{background:#ffd76a}',
     '#aicard .aictitle{font:700 13px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#ffe3a0;letter-spacing:.01em}',
-    '#aicard .aicprompt{display:flex;flex-direction:column;gap:7px;color:#ece6d8;font:400 15px/1.6 ThrydRead,Georgia,"Times New Roman",serif;font-weight:420;letter-spacing:.003em}',
+    /* v716 (Jesuye 7 Dec 2026 "use the same font you use here for the job description as well"): the job description takes the overlay strip's monospace — the strip (.aiccollab) is ui-monospace/Menlo/Consolas inherited from the page, with its ⚡ code line in JetBrains Mono. Same stack, JetBrains Mono first so every device draws the self-hosted face the ⚡ line uses. Size/weight/leading unchanged. */
+    '#aicard .aicprompt{display:flex;flex-direction:column;gap:7px;color:#ece6d8;font:400 15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:420;letter-spacing:.003em}',
     '#aicard .aicprompt p{margin:0}',
     '#aicard .aicprompt .lead{font:600 10.5px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#c9a95a;margin-right:6px;vertical-align:1px}',
     '#aicard .aicprompt p.now{padding:8px 10px;border-left:2px solid #ffd76a;background:rgba(255,215,106,.07);border-radius:0 8px 8px 0;color:#fff6df}',
-    '#aicard .aicprompt p.tap{font:italic 400 12.5px/1.45 ThrydRead,Georgia,serif;color:#a59f91}',
+    '#aicard .aicprompt p.tap{font:italic 400 12.5px/1.45 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#a59f91}',
     /* v693: hold What/Now while a milk narration is pending; fade the real text in once. */
     '#aicard .aicprompt.narrhold{min-height:5.2em;position:relative;overflow:hidden;border-radius:8px;background:rgba(255,215,106,.04)}',
     '#aicard .aicprompt.narrhold .narrshimmer{flex:1 1 auto;min-height:5.2em;border-radius:8px;background:linear-gradient(90deg,rgba(255,215,106,0) 0%,rgba(255,215,106,.1) 42%,rgba(255,215,106,.2) 50%,rgba(255,215,106,.1) 58%,rgba(255,215,106,0) 100%);background-size:180% 100%;animation:thrydNarrShimmer 2.4s ease-in-out infinite}',
