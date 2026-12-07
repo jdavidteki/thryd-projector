@@ -225,8 +225,8 @@ function load(opts = {}){
 const tick = async (n = 6) => { for(let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
 
 test('index.html cache-bumps video_card.js and the script autoplays on a loop', () => {
-  assert.match(html, /video_card\.js\?v=5/);
-  assert.doesNotMatch(html, /video_card\.js\?v=4(?:\D|$)/);
+  assert.match(html, /video_card\.js\?v=7/);
+  assert.doesNotMatch(html, /video_card\.js\?v=[456](?:\D|$)/);
   assert.match(src, /preload=["']auto["']/);
   assert.match(src, /<video[^>]*\bautoplay\b/);
   assert.match(src, /<video[^>]*\bloop\b/);

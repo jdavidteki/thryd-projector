@@ -4,10 +4,19 @@
    Drag only moves it (a moved pointer is not a click). "open ↗" opens /videos/ in a new tab.
    It lives outside the zoom canvas (body-level fixed, z-index 12), so it works the same at 1x and zoomed.
    First load: stacked just under #storycard on the right, so the two cards do not overlap.
-   Position is kept per device in localStorage (thryd_videocard_pos). */
+   Position is kept per device in localStorage (thryd_videocard_pos).
+   v712 rotation (Jesuye 7 Dec 2026 3:00 PM ET: "add more videos to video card. i see many repeats."): the pool is every scene video in
+   data/videos.json plus every row of data/video_card_pool.json (the Hugging Face animated-cut library, 144 clips, re-encoded small).
+   Exact duplicates (same file or same content sha256) are dropped. Shuffled no-repeat rotation, remembered per device in localStorage
+   (thryd_videocard_rot): a Fisher-Yates order of the whole pool; each clip plays once, then the next; when the order is used up it is
+   reshuffled, and the clip that just played is not allowed to open the new order. The order survives reloads, so a clip does not come
+   back until the rest of the pool has played. When a newer scene video appears (videos.json current), it plays next, once.
+   Each clip stays on for at least DWELL_MS (8 s) of playback before moving on (short 2 s clips loop a few times; 30 s scenes play once).
+   A clip that errors or stalls moves on. The <video> keeps loop, so the card never stops playing. */
 (function(){
   if(window.__thrydVideoCard) return; window.__thrydVideoCard=1;
   var URL_='https://jdavidteki.github.io/thryd-projector/videos/', KEY='thryd_videocard_pos', TH=6;
+  var ROT_KEY='thryd_videocard_rot', DWELL_MS=8000, STALL_MS=6000;
 
   var css=document.createElement('style');
   css.textContent='#videocard{position:fixed;z-index:12;display:flex;flex-direction:column;align-items:stretch;width:132px;padding:5px;'+
@@ -86,16 +95,83 @@
   a.addEventListener('dragstart',function(ev){ev.preventDefault();});
   ['touchstart','touchmove','wheel','dblclick','contextmenu'].forEach(function(t){a.addEventListener(t,function(ev){ev.stopPropagation();if(t==='contextmenu')ev.preventDefault();},{passive:t!=='contextmenu'});});
 
+  /* ---- v712 pool + shuffled no-repeat rotation (per device) ---- */
+  var pool=[], byId={}, deck=[], deckI=0, cur=null, newestId='', rotNewest='', playedMs=0, lastT=0, wrapped=false, stallN=0, stallLast=-1, errs=0;
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  function fy(arr){ var a=arr.slice(),i,j,t; for(i=a.length-1;i>0;i--){ j=rnd(i+1); t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function loadRot(){ try{ var s=JSON.parse(localStorage.getItem(ROT_KEY)||'null'); if(s&&Array.isArray(s.order)) return s; }catch(e){} return {order:[],i:0,last:null,newest:''}; }
+  function saveRot(){ try{ localStorage.setItem(ROT_KEY,JSON.stringify({order:deck,i:deckI,last:cur?cur.id:null,newest:rotNewest})); }catch(e){} }
+  function reshuffle(avoidId){
+    deck=fy(pool.map(function(x){return x.id;})); deckI=0;
+    if(avoidId && deck.length>1 && deck[0]===avoidId){ var j=1+rnd(deck.length-1), t=deck[0]; deck[0]=deck[j]; deck[j]=t; }
+  }
+  /* keep the saved order, drop ids that left the pool, and slot new ids into the not-yet-played part (shuffled) */
+  function reconcile(saved){
+    var seen={}, keep=[];
+    (saved.order||[]).forEach(function(id){ if(byId[id]&&!seen[id]){ seen[id]=1; keep.push(id); } });
+    var i=Math.max(0,Math.min(keep.length, +saved.i||0));
+    var fresh=fy(pool.map(function(x){return x.id;}).filter(function(id){ return !seen[id]; }));
+    if(!keep.length){ deck=fresh; deckI=0; return; }
+    var head=keep.slice(0,i), tail=keep.slice(i);
+    /* spread new ids through the remaining tail */
+    fresh.forEach(function(id){ var at=rnd(tail.length+1); tail.splice(at,0,id); });
+    deck=head.concat(tail); deckI=head.length;
+  }
+  function buildPool(scenes, extra, currentScene){
+    var out=[], ids={}, keys={};
+    function add(row, kind){
+      if(!row) return;
+      var src=row.card_video||row.video; if(!src) return;
+      var id=kind+':'+(row.id||src);
+      var k1='src:'+src, k2=row.src_sha256?('sha:'+row.src_sha256):null;
+      if(ids[id]||keys[k1]||(k2&&keys[k2])) return;
+      ids[id]=1; keys[k1]=1; if(k2) keys[k2]=1;
+      var label=kind==='scene' ? ((row.j||'scene')+(row.place?(' · '+row.place):'')) : (row.label||row.object||'cut');
+      out.push({id:id, kind:kind, video:row.video, card_video:row.card_video, poster:row.poster, label:label, added:row.added||row.ts||'', raw:row});
+    }
+    (scenes||[]).forEach(function(r){ add(r,'scene'); });
+    (extra||[]).forEach(function(r){ add(r,'clip'); });
+    pool=out; byId={}; pool.forEach(function(x){ byId[x.id]=x; });
+    var ns=null;
+    if(currentScene) ns=pool.filter(function(x){ return x.kind==='scene' && x.raw.id===currentScene; })[0];
+    if(!ns) ns=(scenes||[]).filter(function(x){return x&&x.video;}).slice().sort(function(a,b){ return String(b.added||b.ts||'').localeCompare(String(a.added||a.ts||'')); }).map(function(r){ return byId['scene:'+(r.id||(r.card_video||r.video))]; }).filter(Boolean)[0];
+    newestId=ns?ns.id:'';
+  }
+  function pickNext(){
+    if(!pool.length) return null;
+    if(!deck.length || deckI>=deck.length) reshuffle(cur && cur.id);
+    /* a newer scene video (videos.json current) plays next, once */
+    if(newestId && rotNewest!==newestId){
+      var first=!rotNewest; rotNewest=newestId;
+      var at=deck.indexOf(newestId, deckI);
+      if(at>deckI){ var t=deck[deckI]; deck[deckI]=deck[at]; deck[at]=t; }
+      else if(at<0 && !(cur && cur.id===newestId)){
+        for(var q=deckI-1;q>=0;q--){ if(deck[q]===newestId){ deck.splice(q,1); deckI--; } }   /* drop its earlier slot so it is not in the order twice */
+        deck.splice(deckI,0,newestId);   /* already played this round: bring it back once as the new latest */
+      }
+      void first;
+    }
+    var id=deck[deckI++];
+    if(cur && id===cur.id && pool.length>1){ if(deckI>=deck.length) reshuffle(cur.id); id=deck[deckI++]; }
+    saveRot();
+    return byId[id]||null;
+  }
+  function advance(){ var c=pickNext(); if(c) apply(c); }
+
   var curSrc='';
+
   function rel(u){return !u?'':/^https?:/.test(u)?u:u;}
   function apply(row){
     if(!row||!row.video)return false;
     var src=rel(row.card_video||row.video), poster=row.poster?rel(row.poster):'';
-    var job=row.j||'scene', placeN=row.place||'';
-    jb.textContent=job+(placeN?(' · '+placeN):'');
-    a.title='🎬 '+job+(placeN?(' · '+placeN):'')+' — looping';
-    a.setAttribute('aria-label','🎬 '+(job)+' scene video, looping');
-    if(go){go.href=URL_;go.title='Open the scene videos · '+job+(placeN?(' · '+placeN):'');}
+    cur=row;
+    var job=row.label||((row.j||'scene')+(row.place?(' · '+row.place):''));
+    jb.textContent=job;
+    a.title='🎬 '+job+' — looping';
+    a.setAttribute('aria-label','🎬 '+job+' video, looping');
+    a.dataset.item=row.id||'';
+    if(go){go.href=URL_;go.title='Open the scene videos · '+job;}
+    playedMs=0; lastT=0; wrapped=false; stallN=0; stallLast=-1;
     a.hidden=false;
     if(src===curSrc){ if(poster)vid.poster=poster; tryPlay(); return true; }
     curSrc=src;
@@ -116,15 +192,44 @@
       return String(b.added||b.ts||'').localeCompare(String(a.added||a.ts||''));
     })[0];
   }
-  fetch('data/videos.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(doc){
-    var row=newest((doc&&doc.videos)||[]);
+  function getJSON(u){ return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}); }
+  Promise.all([getJSON('data/videos.json'), getJSON('data/video_card_pool.json')]).then(function(docs){
+    var sd=docs[0]||{}, pd=docs[1]||{};
+    buildPool(sd.videos||[], pd.videos||[], sd.current||'');
+    if(!pool.length) return;
+    var saved=loadRot(); rotNewest=saved.newest||'';
+    reconcile(saved);
+    var row=pickNext();
     if(!apply(row))return;
     if(document.body)mount();else addEventListener('DOMContentLoaded',mount);
   }).catch(function(){});
+
+  /* dwell: count played time; move on at a loop boundary once the clip has had DWELL_MS */
+  vid.addEventListener('timeupdate',function(){
+    var t=vid.currentTime||0;
+    if(!vid.paused){
+      if(t>=lastT) playedMs+=(t-lastT)*1000;
+      else if(lastT-t>0.3){ playedMs+=t*1000; wrapped=true; }   /* looped back to the start */
+    }
+    lastT=t;
+    if(wrapped){ wrapped=false; if(playedMs>=DWELL_MS && pool.length>1) advance(); }
+  });
+  vid.addEventListener('ended',function(){ if(pool.length>1) advance(); });
+  vid.addEventListener('error',function(){ errs++; if(errs>pool.length+2) return; if(pool.length>1) advance(); });
+  vid.addEventListener('playing',function(){ errs=0; });
+  setInterval(function(){
+    if(!cur||!onScreen()){ stallN=0; return; }
+    var t=vid.currentTime||0;
+    if(!vid.paused && Math.abs(t-stallLast)<0.01){ stallN++; if(stallN*2000>=STALL_MS){ stallN=0; if(pool.length>1) advance(); } } else stallN=0;
+    stallLast=t;
+  },2000);
   addEventListener('resize',function(){if(a.parentNode){place(a.offsetLeft,a.offsetTop);syncPlay();}});
   document.addEventListener('visibilitychange',function(){syncPlay();});
 
   window.thrydVideoCard={el:a,url:URL_,
+    next:advance,
+    pool:function(){return pool.map(function(x){return x.id;});},
+    rotation:function(){return {order:deck.slice(),i:deckI,current:cur&&cur.id,newest:newestId};},
     home:function(){try{localStorage.removeItem(KEY);}catch(e){}home();syncPlay();},
     moveTo:function(x,y){place(x,y);syncPlay();},
     apply:apply,

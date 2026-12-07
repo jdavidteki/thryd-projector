@@ -91,7 +91,7 @@ test('v712 closing the Court menu or hiding the page sends one batch', () => {
 
 test('v712 version bump and loader', () => {
   const html = rd('index.html');
-  assert.match(html, /var VER=712,/);
-  assert.equal(JSON.parse(rd('data/version.json')).v, 712);
+  assert.match(html, /var VER=713,/);
+  assert.equal(JSON.parse(rd('data/version.json')).v, 713);
   assert.match(html, /job_card\.js\?v=44/);
 });
