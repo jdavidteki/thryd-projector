@@ -2761,16 +2761,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_6504cd4817",
-"kind": "state",
-"text": "Cell phone interacts with thryd.",
-"code": "cell_phone.interactwith(thryd);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_cf63ff3a9d",
 "kind": "state",
 "text": "Cell phone sets technical: wove into a tapestry of tomorrow",
@@ -2799,6 +2789,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wf_1994ddcc5d",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(cell_phone){ cell_phone.receives(uncle_ebo.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 },
 {
 "id": "wt_775c701ecb",
@@ -21538,17 +21538,6 @@
 },
 "consequences": [
 {
-"id": "wf_e9e59168c2",
-"ts": "2026-12-06T05:31:40-0500",
-"a": "even_aliens_put",
-"b": "africans_heaven",
-"code": "even_aliens_put.interactwith(africans_heaven){ africans_heaven.receives(even_aliens_put.something); }",
-"text": "The africans heaven now remembers the even aliens put: Someone at the projector saw the even aliens put gets tangled up with the africans heaven.",
-"author": "cos",
-"run": "run-17efb0",
-"card": "w18"
-},
-{
 "id": "wf_982634147b",
 "ts": "2026-12-06T05:32:35-0500",
 "a": "chair",
@@ -21976,6 +21965,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wf_1994ddcc5d",
+"ts": "2026-12-06T22:15:38-0500",
+"a": "uncle_ebo",
+"b": "cell_phone",
+"code": "uncle_ebo.interactwith(cell_phone){ cell_phone.receives(uncle_ebo.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22079,5 +22079,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-06T22:14:42-0500"
+"updated": "2026-12-06T22:15:38-0500"
 }
