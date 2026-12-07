@@ -63213,7 +63213,8 @@
    "object": "temptation",
    "method": "give",
    "args": [
-    "politically"
+    "politically",
+    "physical"
    ],
    "runs": [
     "run-6fb0c0"
@@ -63226,8 +63227,34 @@
     "emoji": "🔑",
     "at": "2026-12-06T22:01:30-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "temptation.give(physical)",
+     "emoji": "🥥",
+     "arg": "physical",
+     "run": "run-6fb0c0",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "if physical harm comes to me after using your software, who is liable?",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You're her brother, still standing by the cooler, when the man in the good suit changes tack and pulls a slim tablet from his briefcase.",
+     "consequence_job": "j20",
+     "resolved": "temptation.give(how=politically:Manner) from j15",
+     "injected": [
+      {
+       "param": "how",
+       "class": "Manner",
+       "instance": "politically",
+       "from_run": "run-6fb0c0",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "temptation.give(politically)",
      "emoji": "🔑",
@@ -63272,6 +63299,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "god.give",
+     "title": "god.give(author)",
+     "run": "run-6fb0c0",
+     "job": "j18",
+     "at": "2026-12-06T22:43:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.give",
+     "title": "temptation.give(politically)",
+     "run": "run-6fb0c0",
+     "job": "j15",
+     "at": "2026-12-06T22:01:30-05:00",
+     "why": "same method"
+    },
+    {
      "id": "htss.give",
      "title": "htss.give(tyn)",
      "run": "run-6fb0c0",
@@ -63285,22 +63328,6 @@
      "run": "run-6fb0c0",
      "job": "j13",
      "at": "2026-12-06T06:51:20-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.give",
-     "title": "thryd.give(safe)",
-     "run": "run-17efb0",
-     "job": "j16",
-     "at": "2026-12-06T04:38:26-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "mamn.give",
-     "title": "mamn.give(safe)",
-     "run": "run-17efb0",
-     "job": "j15",
-     "at": "2026-12-06T04:04:57-05:00",
      "why": "same method"
     }
    ],
@@ -102748,6 +102775,13 @@
    ],
    "runs": []
   },
+  "13a473b1fb2c": {
+   "title": "tolu",
+   "funcs": [
+    "temptation.give"
+   ],
+   "runs": []
+  },
   "13bbdaa651ee": {
    "title": "615. from suleja to texas",
    "funcs": [
@@ -107043,6 +107077,9 @@
   ],
   "1*nC4xjokQNta7cOcuY15NrA.gif": [
    "61ae7008a5f0"
+  ],
+  "1*ORVI1tLGPSMkZlQYLHWIrA.jpeg": [
+   "13a473b1fb2c"
   ],
   "1*Xcl0wMA3Pz5BqENoXtc1DA.gif": [
    "0e8549cb1f04"
@@ -112075,5 +112112,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T00:02:54-05:00"
+ "updated": "2026-12-07T00:07:23-05:00"
 }
