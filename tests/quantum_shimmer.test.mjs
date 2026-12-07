@@ -60,6 +60,6 @@ test('never on phone.html', () => {
 test('wired: loaded before stage.js, stage marks each cut, versions bumped', () => {
   assert.match(html, /'quantum_shimmer\.js\?v=1','cut_animate\.js\?v=1','stage\.js\?v=688'/);
   assert.match(stage, /ThrydQ\.mark\(cut\)/);
-  assert.match(html, /var VER=707,/);
-  assert.equal(JSON.parse(rd('data/version.json')).v, 707);
+  assert.match(html, /var VER=708,/);
+  assert.equal(JSON.parse(rd("data/version.json")).v, 708);
 });

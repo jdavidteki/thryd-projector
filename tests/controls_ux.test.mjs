@@ -45,5 +45,5 @@ test('v707 yoki lyrics wrap to 2 lines and sit above the code column', () => {
   assert.match(dj, /white-space:pre-line/);
   const html = read('index.html');
   assert.match(html, /yoki_dj\.js\?v=9/);
-  assert.match(html, /var VER=707,/);
+  assert.match(html, /var VER=708,/);
 });

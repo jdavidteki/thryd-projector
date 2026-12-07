@@ -169,6 +169,15 @@
     '#aisheet .psend small{display:block;font:500 10.5px/1.25 ui-sans-serif,system-ui,sans-serif;color:#4a3600;margin-top:1px}',
     '#aisheet .psend:disabled{opacity:.6}',
     '#aisheet .bd{flex:0 0 auto}',
+    /* v708 court: case rows with a tap-to-open verdict list; the archive line sits under each ruling */
+    '#aisheet .pcard.court{cursor:pointer}',
+    '#aisheet .pcard.court .ppr{margin:0 0 2px}',
+    '#aisheet .pcard.court .pht{margin:0 0 4px}',
+    '#aisheet .pcard.court .copts{display:flex;flex-direction:column;gap:5px;margin-top:5px}',
+    '#aisheet .pcard.court .copt{display:flex;flex-direction:column;gap:2px}',
+    '#aisheet .pcard.court .copt button{width:100%;text-align:left;white-space:normal}',
+    '#aisheet .pcard.court .copt small{font:500 10.5px/1.3 ui-sans-serif,system-ui,sans-serif;color:#b8b2a4;padding:0 6px}',
+    '#aisheet .pcard.court.ruled{border-color:rgba(143,227,161,.55);background:rgba(143,227,161,.06)}',
     '#aicard:has(#aisheet .pcards) .aicseat{display:none}',
     '#aisheet .pbar{display:flex;flex-direction:column;flex:0 0 auto}@media (max-height:640px){#aisheet .psend small{display:none}#aisheet .pbar{flex-direction:row;align-items:center;gap:8px;margin:0 0 5px}#aisheet .pbar .psend{flex:1 1 auto;width:auto;margin:0;min-height:40px;padding:6px 10px}#aisheet .pbar .pnav{flex:0 0 auto;margin:0;gap:6px}#aisheet .pnav button{min-height:40px;min-width:56px}}',
     '#aicard .aicsent.err{color:#f2b8a8}#aicard .aicwait .aicx{margin-left:auto;flex:0 0 auto;font:700 12px/1 ui-sans-serif,system-ui,sans-serif;color:#efe9dc;background:rgba(255,255,255,.08);border:1px solid rgba(201,169,90,.45);border-radius:999px;width:22px;height:22px;padding:0;cursor:pointer}',
@@ -1089,6 +1098,7 @@ function stripTweetUrls(s){
   function sheetId(s){ return String((s && s.kind) || '') + '|' + String((s && s.at) || ''); }
   function isSheetClosed(s){ return !!(s && sheetId(s) && sheetId(s) === closedSheet); }
   function closeSheet(){
+    if(courtSheet){ courtSheet = null; courtOpenId = ''; const el0 = document.getElementById('aisheet'); if(el0) el0.remove(); try{ render(); }catch(e){} return; }
     const s = (meta && meta.sheet) || (card && card.sheet);
     if(s){ closedSheet = sheetId(s); try{ localStorage.setItem(SHEET_CLOSED_STORE, closedSheet); }catch(e){} }
     const el = document.getElementById('aisheet'); if(el) el.remove();
@@ -1190,6 +1200,127 @@ function stripTweetUrls(s){
     box.appendChild(wrap);
   }
 
+  // ---- v708 ⚖️ Court (Jesuye 7 Dec 2026 2:38 AM EST "court menu option ... court cases based on agenda happening ... popular many cases like prayer jobs").
+  // Cases come from data/court_pool.json (static, public: roles not names). Tap a case to see the verdicts; a verdict is kept here at once and posted
+  // as "court: <case id>: <ruling>"; the box writes it to thryd.db (court_verdicts), the case leaves the pool and the next export drops it.
+  // Until the box takes the ruling (its server restarts) the verdict stays held on this device and is re-posted on the next open.
+  const COURT_STORE = 'thryd_court_v708';
+  let courtSheet = null, courtData = null, courtOpenId = '';
+  function courtState(){ try{ return JSON.parse(localStorage.getItem(COURT_STORE) || '{}') || {}; }catch(e){ return {}; } }
+  function courtSave(st){ try{ localStorage.setItem(COURT_STORE, JSON.stringify(st)); }catch(e){} }
+  function courtOpenCases(){
+    const st = courtState();
+    return ((courtData && courtData.cases) || []).filter(c => !st[c.id]);
+  }
+  function courtHeader(){
+    const st = courtState(), ruled = Object.keys(st).length, n = courtOpenCases().length;
+    return '\u2696\ufe0f Court \u00b7 ' + n + ' open case' + (n === 1 ? '' : 's') + (ruled ? ' \u00b7 ' + ruled + ' ruled' : '');
+  }
+  function courtRebuild(){
+    courtSheet = {kind: 'court', at: courtSheet ? courtSheet.at : Date.now(), prompt: courtHeader(),
+      helpText: 'Real disputes from the agendas. Tap a case, then a ruling. A ruling is written to the story\u2019s db; it seats nothing.',
+      cards: courtOpenCases().map(c => ({id: c.id, court: c}))};
+  }
+  function courtSend(id, key, label){
+    const eid = 'court-' + id + '-' + key;
+    const body = {v: 1, type: 'menu_action', event_id: eid, rid: eid + '-r', run: card && card.run, job: card && card.job, card: card && card.card,
+      action: 'court: ' + id + ': ' + key, label: label, source: 'projector', client_ts: new Date().toISOString()};
+    return post(body, null).then(r => !!(r && r.ok)).catch(() => false);
+  }
+  function courtFlush(){
+    const st = courtState(), inPool = new Set(((courtData && courtData.cases) || []).map(c => c.id)), now = Date.now();
+    Object.keys(st).forEach(id => {
+      const v = st[id];
+      // still listed by the box = the box has not taken it yet: re-post at most every 30 min
+      if(inPool.has(id) && (!v.sentAt || now - v.sentAt > 30 * 60 * 1000)){
+        v.sentAt = now; courtSave(st);
+        courtSend(id, v.key, v.label).then(ok => { const s2 = courtState(); if(s2[id]){ s2[id].ok = ok; courtSave(s2); } });
+      }
+    });
+  }
+  function courtPick(c, o){
+    const st = courtState();
+    if(st[c.id]) return;
+    st[c.id] = {key: o.key, label: o.label, at: Date.now(), sentAt: Date.now()};
+    courtSave(st);
+    courtOpenId = '';
+    menuNote('\u2696\ufe0f ' + o.label + ' \u2014 ruling recorded, sending to the court\u2026', '');
+    courtSend(c.id, o.key, o.label).then(ok => {
+      const s2 = courtState(); if(s2[c.id]){ s2[c.id].ok = ok; courtSave(s2); }
+      menuNote(ok ? '\u2696\ufe0f ' + o.label + ' \u2014 ruling received \u2713' : '\u2696\ufe0f ' + o.label + ' \u2014 held here; it reaches the story when the box takes it', ok ? 'ok' : '');
+    });
+    courtRebuild(); try{ render(); }catch(e){}
+  }
+  function openCourt(){
+    sheetPage = 0; sheetPageFor = '';
+    const go = () => { courtRebuild(); courtOpenId = (courtSheet.cards[0] || {}).id || ''; try{ render(); }catch(e){} try{ courtFlush(); }catch(e){} };
+    const base = rawBase() || '';
+    const url = (base || '') + 'data/court_pool.json?t=' + Date.now();
+    fetch(url, {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .catch(() => fetch('data/court_pool.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null))
+      .then(d => { courtData = d && d.cases ? d : (courtData || {cases: []}); go(); })
+      .catch(() => { courtData = courtData || {cases: []}; go(); });
+  }
+  function fillCourtCards(box, s){
+    const cards = s.cards || [];
+    const id = 'court';
+    if(sheetPageFor !== id){ sheetPage = 0; sheetPageFor = id; }
+    const pages = Math.max(1, Math.ceil(cards.length / PRAYER_PAGE) || 1);
+    if(sheetPage >= pages) sheetPage = pages - 1;
+    if(sheetPage < 0) sheetPage = 0;
+    const lo = sheetPage * PRAYER_PAGE;
+    const slice = cards.slice(lo, lo + PRAYER_PAGE);
+    if(cards.length > PRAYER_PAGE){
+      const bar = document.createElement('div'); bar.className = 'pbar';
+      const nav = document.createElement('div'); nav.className = 'pnav';
+      const prev = document.createElement('button'); prev.type = 'button'; prev.textContent = 'Previous'; prev.disabled = sheetPage <= 0;
+      const next = document.createElement('button'); next.type = 'button'; next.textContent = 'Next'; next.disabled = sheetPage >= pages - 1;
+      const pos = document.createElement('div'); pos.className = 'ppos';
+      pos.textContent = (lo + 1) + '\u2013' + Math.min(lo + slice.length, cards.length) + ' of ' + cards.length;
+      if(!prev.disabled) tapOnce(prev, () => { sheetPage -= 1; courtOpenId = ''; render(); });
+      if(!next.disabled) tapOnce(next, () => { sheetPage += 1; courtOpenId = ''; render(); });
+      nav.appendChild(prev); nav.appendChild(pos); nav.appendChild(next); bar.appendChild(nav); box.appendChild(bar);
+    }
+    const wrap = document.createElement('div'); wrap.className = 'pcards';
+    if(!slice.length){
+      const e = document.createElement('div'); e.className = 'ht'; e.textContent = 'No open cases right now \u2014 the court refills as the agendas move.'; wrap.appendChild(e);
+    }
+    slice.forEach(cc => {
+      const c = cc.court, open = courtOpenId === c.id;
+      const el = document.createElement('div'); el.className = 'pcard court'; el.dataset.id = c.id;
+      const h = document.createElement('div'); h.className = 'ppr'; h.textContent = '\u2696\ufe0f ' + c.title; el.appendChild(h);
+      const f = document.createElement('div'); f.className = 'pht'; f.textContent = c.charge; el.appendChild(f);
+      const fr = document.createElement('div'); fr.className = 'pfrom';
+      fr.textContent = (c.agenda ? '\u00ab' + c.agenda + '\u00bb ' : '') + (c.job ? c.job + ' \u00b7 ' : '') + (open ? 'pick a ruling' : 'tap to see the rulings');
+      el.appendChild(fr);
+      if(open){
+        const list = document.createElement('div'); list.className = 'copts';
+        (c.options || []).forEach(o => {
+          const row = document.createElement('div'); row.className = 'copt';
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = o.label; b.dataset.value = 'court: ' + c.id + ': ' + o.key;
+          tapOnce(b, () => courtPick(c, o));
+          row.appendChild(b);
+          if(o.line){ const sm = document.createElement('small'); sm.textContent = '\u201c' + o.line + '\u201d'; row.appendChild(sm); }
+          list.appendChild(row);
+        });
+        if(c.live){
+          const row = document.createElement('div'); row.className = 'copt';
+          const lb = document.createElement('button'); lb.type = 'button'; lb.textContent = '\ud83c\udfa5 Watch ' + c.live;
+          tapOnce(lb, () => {
+            if(card && card.run && card.run === c.run) sendMenu(lb, {label: '\ud83c\udfa5 Live view', value: 'live_view: ' + c.live});
+            else menuNote('\ud83c\udfa5 open that agenda to watch the scene', '');
+          });
+          row.appendChild(lb); list.appendChild(row);
+        }
+        el.appendChild(list);
+      } else {
+        tapOnce(el, () => { courtOpenId = c.id; try{ render(); }catch(e){} });
+      }
+      wrap.appendChild(el);
+    });
+    box.appendChild(wrap);
+  }
+
   function sheetEl(s){
     const box = document.createElement('div'); box.id = 'aisheet';
     const head = document.createElement('div'); head.className = 'shrow';
@@ -1199,6 +1330,7 @@ function stripTweetUrls(s){
     if(s.helpText){ const t = document.createElement('div'); t.className = 'ht'; t.textContent = s.helpText; box.appendChild(t); }
     if(s.body){ const b = document.createElement('div'); b.className = 'bd'; b.textContent = s.body; box.appendChild(b); }
     const cards = s.cards || [];
+    if(s.kind === 'court'){ fillCourtCards(box, s); return box; }
     if(cards.length || s.kind === 'prayers'){
       if(cards.length) fillPrayerCards(box, s);
       return box;
@@ -1339,7 +1471,7 @@ function stripTweetUrls(s){
     const alert = jobAlertEl(); if(alert) jobEl.appendChild(alert);
     const body = document.createElement('div'); body.className = 'aicbody';
     body.appendChild(seatStrip());
-    const sheet = (meta && meta.sheet) || (c && c.sheet);
+    const sheet = courtSheet || (meta && meta.sheet) || (c && c.sheet);
     // v645 (Jesuye 2:12 PM): no "How many minutes?" seed card over an open job card
     const seedBlocked = !!(sheet && sheet.kind === 'minutes' && seedGate(c));
     const sheetGone = isSheetClosed(sheet);
@@ -1438,7 +1570,13 @@ function stripTweetUrls(s){
       const lockHasJump = ((c && c.menus && c.menus.lock) || []).some(x => /jump ahead/i.test(String(x.value || x.label || '')));
       // v637: full [[god]] navigator on the menu row; Jump ahead stays on LOCK only; Live view shows while waiting too
       // v638: buttons live in a sideways-sliding strip so the story above keeps the height
-      main.filter(o => !(lockHasJump && /jump ahead/i.test(String(o.value || o.label || '')))).forEach(o => sc.appendChild(menuBtn(o)));
+      // v708: ⚖️ Court sits beside 🙏 Prayers (the box does not need to know about it: the sheet is built from data/court_pool.json)
+      const mainC = main.slice();
+      if(!mainC.some(o => String(o.value || '') === 'menu: Court')){
+        const pi = mainC.findIndex(o => /prayer/i.test(String(o.value || o.label || '')));
+        mainC.splice(pi >= 0 ? pi + 1 : mainC.length, 0, {label: '\u2696\ufe0f Court', value: 'menu: Court'});
+      }
+      mainC.filter(o => !(lockHasJump && /jump ahead/i.test(String(o.value || o.label || '')))).forEach(o => sc.appendChild(menuBtn(o)));
       ((c && c.menus && c.menus.live) || []).forEach(o => { const lb = menuBtn(o); lb.classList.add('live'); sc.appendChild(lb); });
       row.appendChild(sc);
       menuEl.appendChild(row);
@@ -1750,6 +1888,7 @@ function stripTweetUrls(s){
   function seedNote(c){ return c.job + ' is open \u2014 finish or lock this agenda first'; }
   function sendMenu(btn, o){
     if(!o || !o.value || btn.disabled) return;
+    if(o.value === 'menu: Court'){ openCourt(); return; }
     if(SEED_RE.test(String(o.value).trim()) && seedGate(card)){ menuNote(seedNote(card), 'err'); log({event: 'seed_blocked', job: card.job, action: o.value}); return; }
     const run = card && card.run;
     const again = pendingMenu[o.value] && pendingMenu[o.value].state === 'not_received' ? pendingMenu[o.value] : null;
