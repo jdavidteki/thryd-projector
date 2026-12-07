@@ -67121,12 +67121,12 @@
      "tweets": [],
      "consequence": "What just happened: You are on the sofa with your feet up when Lateef knocks a cup of water onto the tiles and nobody moves to wipe it.",
      "consequence_job": "j11",
-     "resolved": "oyinboman.remembers(what=life:Thing) from j10",
+     "resolved": "oyinboman.remembers(what=bicycle:Thing) from j10",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "life",
+       "instance": "bicycle",
        "from_run": "run-b9b963",
        "from_job": "j10",
        "source": "pick"
@@ -67248,6 +67248,375 @@
    },
    "receiver_class": "Person",
    "prior": [],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "bayo.receives": {
+   "object": "bayo",
+   "method": "receives",
+   "args": [
+    "bicycle.joke"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j11",
+    "card": "w11",
+    "title": "bayo.receives(bicycle.joke)",
+    "emoji": "🧾",
+    "at": "2026-12-07T18:44:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bayo.receives(bicycle.joke)",
+     "emoji": "🧾",
+     "arg": "bicycle.joke",
+     "run": "run-b9b963",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "You don’t think through things, Bayo.",
+       "year": "2023"
+      }
+     ],
+     "consequence": "Bayo comes in late, still in his work boots, and tells everyone he has already promised a neighbour the use of your car tomorrow.",
+     "consequence_job": "j12",
+     "resolved": "bayo.receives(what=bicyclejoke:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicyclejoke",
+       "from_run": "run-b9b963",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bicyclejoke",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "bicycle.receives",
+     "title": "bicycle.receives(agbada.joke)",
+     "run": "run-b9b963",
+     "job": "j10",
+     "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(dapo.anger)",
+     "run": "run-175d",
+     "job": "j20",
+     "at": "2026-12-07T17:32:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "pai.receives",
+     "title": "pai.receives(dapo.lamp)",
+     "run": "run-175d",
+     "job": "j19",
+     "at": "2026-12-07T16:34:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yvsfdl.receives",
+     "title": "yvsfdl.receives(funmi.draughtsman)",
+     "run": "run-175d",
+     "job": "j17",
+     "at": "2026-12-07T16:33:55-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "bicycle.interactwith": {
+   "object": "bicycle",
+   "method": "interactwith",
+   "args": [
+    "agbada"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j11",
+    "card": "w11",
+    "title": "bicycle.interactwith(agbada)",
+    "emoji": "🐟",
+    "at": "2026-12-07T18:44:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bicycle.interactwith(agbada)",
+     "emoji": "🐟",
+     "arg": "agbada",
+     "run": "run-b9b963",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "ehn, it’s not that you don't already know these things.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: The younger boys turn up at the door with a speaker and a bag of suya, and before you can say no they have pulled you off the sofa.",
+     "consequence_job": "j12",
+     "resolved": "bicycle.interactwith(what=bicyclejoke:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicyclejoke",
+       "from_run": "run-b9b963",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "agbada",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(bicycle)",
+     "run": "run-b9b963",
+     "job": "j10",
+     "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "church.interactwith",
+     "title": "church.interactwith(the_draughtsman)",
+     "run": "run-175d",
+     "job": "j20",
+     "at": "2026-12-07T17:32:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "started.interactwith",
+     "title": "started.interactwith(funmi)",
+     "run": "run-175d",
+     "job": "j17",
+     "at": "2026-12-07T16:33:55-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "iae.interactwith",
+     "title": "iae.interactwith(funmi)",
+     "run": "run-175d",
+     "job": "j16",
+     "at": "2026-12-07T16:33:49-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "fly.remembers": {
+   "object": "fly",
+   "method": "remembers",
+   "args": [
+    "juzzi"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j11",
+    "card": "w11",
+    "title": "fly.remembers(juzzi)",
+    "emoji": "",
+    "at": "2026-12-07T18:44:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "fly.remembers(juzzi)",
+     "emoji": "",
+     "arg": "juzzi",
+     "run": "run-b9b963",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "[[fly]] - i make it juzzi",
+       "year": "2026",
+       "id": "2024978890616197452"
+      }
+     ],
+     "consequence": "What just happened: The younger boys turn up at the door with a speaker and a bag of suya, and before you can say no they have pulled you off the sofa.",
+     "consequence_job": "j12",
+     "resolved": "fly.remembers(what=juzzi:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "juzzi",
+       "from_run": "run-b9b963",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "juzzi",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "oyinboman.remembers",
+     "title": "oyinboman.remembers(life)",
+     "run": "run-b9b963",
+     "job": "j10",
+     "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "held.remembers",
+     "title": "held.remembers(freedoms)",
+     "run": "run-6fb0c0",
+     "job": "j24",
+     "at": "2026-12-07T02:54:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.remembers",
+     "title": "thryd.remembers(theyve)",
+     "run": "run-ff3591",
+     "job": "j15",
+     "at": "2026-12-05T18:35:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "king.remembers",
+     "title": "king.remembers(content)",
+     "run": "run-ff3591",
+     "job": "j14",
+     "at": "2026-12-05T18:11:54-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "juniorboys.tucks": {
+   "object": "juniorboys",
+   "method": "tucks",
+   "args": [
+    "life"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j11",
+    "card": "w11",
+    "title": "juniorboys.tucks(life)",
+    "emoji": "🧱",
+    "at": "2026-12-07T18:44:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "juniorboys.tucks(life)",
+     "emoji": "🧱",
+     "arg": "life",
+     "run": "run-b9b963",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "#juniorboys — it bring you back to #life!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The younger boys turn up at the door with a speaker and a bag of suya, and before you can say no they have pulled you off the sofa.",
+     "consequence_job": "j12",
+     "resolved": "juniorboys.tucks(what=life:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "life",
+       "from_run": "run-b9b963",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "life",
+      "first_run": "run-888ea9",
+      "first_job": "j7"
+     }
+    ],
+    "text": "tucks(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "yupepu.tucks",
+     "title": "yupepu.tucks(love)",
+     "run": "run-b9b963",
+     "job": "j10",
+     "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    }
+   ],
    "faded": false,
    "last_run": "run-b9b963"
   },
@@ -71698,6 +72067,9 @@
   "back_row_chemistry_subject_third": [
    "person.rest"
   ],
+  "bayo": [
+   "bayo.receives"
+  ],
   "beach_lummus_park_subject": [
    "person.rest"
   ],
@@ -71729,7 +72101,8 @@
    "person.rest"
   ],
   "bicycle": [
-   "bicycle.receives"
+   "bicycle.receives",
+   "bicycle.interactwith"
   ],
   "bicycle_scene_figure": [
    "person.rest"
@@ -72053,8 +72426,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -72393,6 +72766,9 @@
   ],
   "florida_subject_fifth": [
    "person.rest"
+  ],
+  "fly": [
+   "fly.remembers"
   ],
   "folake": [
    "folake.draw",
@@ -72843,7 +73219,8 @@
    "juniorboys.set",
    "juniorboys.receives",
    "juniorboys.open",
-   "juniorboys.hide"
+   "juniorboys.hide",
+   "juniorboys.tucks"
   ],
   "juniorgirls": [
    "juniorgirls.interactwith",
@@ -74986,6 +75363,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -75257,6 +75638,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives"
@@ -75536,6 +75921,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -75887,6 +76276,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -79217,6 +79610,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -79229,6 +79626,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -80049,6 +80450,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -80186,6 +80591,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -81737,6 +82146,7 @@
     "from": "7a9686172e72",
     "title": "where is adan?",
     "funcs": [
+     "juniorboys.tucks",
      "can.see"
     ]
    }
@@ -82294,6 +82704,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -82408,6 +82822,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -82795,6 +83213,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -83447,6 +83869,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -83800,6 +84226,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -85510,6 +85940,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -85894,6 +86328,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -86133,6 +86571,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -86182,6 +86624,10 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -87895,6 +88341,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -87985,6 +88435,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -88896,6 +89350,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -88908,6 +89365,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -89252,6 +89713,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -89514,6 +89979,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -89752,6 +90221,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -90635,6 +91108,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -93016,6 +93493,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -93190,6 +93671,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -95963,6 +96448,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "bicycle.receives",
      "agbada.interactwith"
@@ -96125,6 +96614,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -96914,6 +97407,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -96970,6 +97467,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -97720,6 +98221,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -98789,6 +99294,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -98956,6 +99465,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -99868,6 +100381,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -100134,6 +100651,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -100432,6 +100953,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -100546,6 +101071,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -100824,6 +101353,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -100983,6 +101516,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -103975,6 +104512,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -105445,6 +105986,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -105457,6 +106002,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -105469,6 +106018,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -105481,6 +106034,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -105493,6 +106050,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -105505,6 +106066,10 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "juniorboys.tucks",
+     "fly.remembers",
+     "bicycle.interactwith",
+     "bayo.receives",
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
@@ -106574,7 +107139,11 @@
     "agbada.interactwith",
     "bicycle.receives",
     "oyinboman.remembers",
-    "yupepu.tucks"
+    "yupepu.tucks",
+    "bayo.receives",
+    "bicycle.interactwith",
+    "fly.remembers",
+    "juniorboys.tucks"
    ]
   },
   "run-bd649b": {
@@ -108370,7 +108939,11 @@
     "agbada.interactwith",
     "bicycle.receives",
     "oyinboman.remembers",
-    "yupepu.tucks"
+    "yupepu.tucks",
+    "bayo.receives",
+    "bicycle.interactwith",
+    "fly.remembers",
+    "juniorboys.tucks"
    ],
    "runs": [
     "run-b9b963"
@@ -108561,7 +109134,8 @@
   "6b7eac05a951": {
    "title": "**african history for kids (and dummies)",
    "funcs": [
-    "inside.set"
+    "inside.set",
+    "bicycle.interactwith"
    ],
    "runs": []
   },
@@ -108941,7 +109515,8 @@
   "7a9686172e72": {
    "title": "where is adan?",
    "funcs": [
-    "can.see"
+    "can.see",
+    "juniorboys.tucks"
    ],
    "runs": []
   },
@@ -110543,6 +111118,13 @@
     "run-d9d5"
    ]
   },
+  "df9b6c16e05c": {
+   "title": "prblms",
+   "funcs": [
+    "bayo.receives"
+   ],
+   "runs": []
+  },
   "e11e462c320c": {
    "title": "515. picture perfect",
    "funcs": [
@@ -111699,6 +112281,9 @@
   ],
   "1*Wu6PoiUPtyatQYFuOdTvVw.jpeg": [
    "5bf0fb35a8d4"
+  ],
+  "1*mLUmSKyfD8sQW2YidmjG_g.png": [
+   "df9b6c16e05c"
   ],
   "1*3jdLlO20gy-sPqFRavBV-A.gif": [
    "f34d29e479d5",
@@ -114158,6 +114743,9 @@
    "baba.bring",
    "baba.set"
   ],
+  "bayo": [
+   "bayo.receives"
+  ],
   "beat": [
    "beat.out"
   ],
@@ -114177,7 +114765,8 @@
    "believe.can"
   ],
   "bicycle": [
-   "bicycle.receives"
+   "bicycle.receives",
+   "bicycle.interactwith"
   ],
   "billionaires": [
    "billionaires.break",
@@ -114510,6 +115099,9 @@
   "flamingo": [
    "flamingo.stand"
   ],
+  "fly": [
+   "fly.remembers"
+  ],
   "folake": [
    "folake.draw",
    "folake.see",
@@ -114800,7 +115392,8 @@
    "juniorboys.set",
    "juniorboys.receives",
    "juniorboys.open",
-   "juniorboys.hide"
+   "juniorboys.hide",
+   "juniorboys.tucks"
   ],
   "juniorgirls": [
    "juniorgirls.interactwith",
@@ -116406,6 +116999,8 @@
   "agbada": [],
   "bicycle": [],
   "yupepu": [],
+  "bayo": [],
+  "fly": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -117036,7 +117631,10 @@
   ],
   "run-b9b963": [
    "agbada",
+   "bayo",
    "bicycle",
+   "fly",
+   "juniorboys",
    "oyinboman",
    "yupepu"
   ]
@@ -117065,5 +117663,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T18:44:08-05:00"
+ "updated": "2026-12-07T18:49:28-05:00"
 }

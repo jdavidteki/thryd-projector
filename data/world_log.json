@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "764e7928bd",
+   "head": "7ecc368763",
    "commits": [
     {
      "id": "4613d80e33",
@@ -3286,7 +3286,7 @@
      }
     },
     {
-     "id": "fed54ae696",
+     "id": "40efc22cfc",
      "parent": "2eede57874",
      "branch": "run-b9b963",
      "job": "j6",
@@ -3776,14 +3776,14 @@
         "cause_id": null
        }
       ],
-      "facts_total": 92,
+      "facts_total": 93,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "7ece78b540",
-     "parent": "fed54ae696",
+     "id": "cffda65827",
+     "parent": "40efc22cfc",
      "branch": "run-b9b963",
      "job": "j7",
      "at": "2026-11-14T15:33:42-0500",
@@ -3878,8 +3878,8 @@
      }
     },
     {
-     "id": "b73017666e",
-     "parent": "7ece78b540",
+     "id": "2c43951b6b",
+     "parent": "cffda65827",
      "branch": "run-b9b963",
      "job": "j8",
      "at": "2026-11-14T15:39:02-0500",
@@ -3982,8 +3982,8 @@
      }
     },
     {
-     "id": "e0bb2d21b0",
-     "parent": "b73017666e",
+     "id": "435754bbbe",
+     "parent": "2c43951b6b",
      "branch": "run-b9b963",
      "job": "j9",
      "at": "2026-11-14T20:33:16-0500",
@@ -4118,8 +4118,8 @@
      }
     },
     {
-     "id": "fcf0367a1a",
-     "parent": "e0bb2d21b0",
+     "id": "73af9b663a",
+     "parent": "435754bbbe",
      "branch": "run-b9b963",
      "job": "j10",
      "at": "2026-12-07T18:24:06-05:00",
@@ -4255,20 +4255,16 @@
        [
         "agbadajoke",
         "Thing"
-       ],
-       [
-        "life",
-        "Thing"
        ]
       ]
      }
     },
     {
-     "id": "ac94917986",
-     "parent": "fcf0367a1a",
+     "id": "517c7d2d43",
+     "parent": "73af9b663a",
      "branch": "run-b9b963",
      "job": "j11",
-     "at": "2026-11-15T04:41:36-0500",
+     "at": "2026-12-07T18:44:10-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -4296,21 +4292,119 @@
         "code": "yaba_bookshop.interactwith(oshodi_bus_shelter){ oshodi_bus_shelter.receives(yaba_bookshop.receipt); oshodi_bus_shelter.remembers(Taiwo, 'sen",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_aabe07e4ea",
+        "object": "juniorboys",
+        "kind": "state",
+        "code": "juniorboys.tucks(life);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fd8a40b542",
+        "object": "called",
+        "kind": "consequence",
+        "code": "called.receives(juniorboys.life); called.set('life', 'it bring you back to life');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b8126de554",
+        "object": "bicycle",
+        "kind": "state",
+        "code": "bicycle.interactwith(agbada);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0abe725b06",
+        "object": "danfo_speaker",
+        "kind": "consequence",
+        "code": "danfo_speaker.receives(bicycle.state); danfo_speaker.set('state', 'don\\'t already know these things');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2cb72e6946",
+        "object": "bayo",
+        "kind": "state",
+        "code": "bayo.receives(bicycle.joke);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_da529c3587",
+        "object": "agbada",
+        "kind": "consequence",
+        "code": "agbada.receives(bayo.joke); agbada.set('joke', 'bayo');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3da7e305bb",
+        "object": "fly",
+        "kind": "state",
+        "code": "fly.set('juzzi', 'make juzzi');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5ce5611f4a",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(fly.juzzi); juniorboys.set('juzzi', 'make juzzi');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 3,
-      "functions": [],
-      "instances": []
+      "facts_total": 11,
+      "functions": [
+       {
+        "func": "bayo.receives",
+        "title": "bayo.receives(bicycle.joke)",
+        "op": "define"
+       },
+       {
+        "func": "bicycle.interactwith",
+        "title": "bicycle.interactwith(agbada)",
+        "op": "define"
+       },
+       {
+        "func": "fly.remembers",
+        "title": "fly.remembers(juzzi)",
+        "op": "define"
+       },
+       {
+        "func": "juniorboys.tucks",
+        "title": "juniorboys.tucks(life)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "bicyclejoke",
+        "Thing"
+       ],
+       [
+        "juzzi",
+        "Thing"
+       ],
+       [
+        "life",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "fb353997f9",
-     "parent": "ac94917986",
+     "id": "7034127708",
+     "parent": "517c7d2d43",
      "branch": "run-b9b963",
      "job": "j12",
      "at": "2026-12-07T18:04:05-0500",
-     "genre": null,
-     "beat": null,
+     "genre": "rising",
+     "beat": "now",
      "diff": {
       "facts": [
        {
@@ -4328,8 +4422,8 @@
      }
     },
     {
-     "id": "764e7928bd",
-     "parent": "fb353997f9",
+     "id": "7ecc368763",
+     "parent": "7034127708",
      "branch": "run-b9b963",
      "job": "j18",
      "at": "2026-12-07T18:07:46-0500",
@@ -49264,7 +49358,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "764e7928bd",
+  "run-b9b963": "7ecc368763",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -49297,5 +49391,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 430,
- "updated": "2026-12-07T18:41:27-05:00"
+ "updated": "2026-12-07T18:50:24-05:00"
 }
