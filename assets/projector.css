@@ -250,7 +250,7 @@ body.cerebro #mcut,body.lovemap #mcut{display:none}
 #lofi_credit:hover{opacity:.9;text-decoration:underline}#lofi_credit.off{display:none}
 body.cerebro #lofi_credit,body.lovemap #lofi_credit{display:none!important}
 /* sound select + africariyoki lyric line (Jesuye 15 Nov 2026 1:55 AM ET) */
-#yoki_line{position:fixed;top:calc(7.4vh + 2.15em);right:1.5vw;z-index:9;max-width:38vw;text-align:right;font-size:max(10px,1.3vh);font-style:italic;opacity:.35;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
+#yoki_line{position:fixed;top:calc(7.4vh + 2.15em);right:1.5vw;z-index:70;max-width:min(72vw,820px);text-align:right;font-size:max(10px,1.3vh);line-height:1.35;font-style:italic;opacity:.35;pointer-events:none;box-sizing:border-box;white-space:normal;overflow:hidden;overflow-wrap:break-word;word-break:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;transition:opacity .6s}
 #yoki_line.off{display:none}#lofi_credit{max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.cerebro #sound,body.lovemap #sound,body.cerebro #soundnext,body.lovemap #soundnext,body.cerebro #yoki_line,body.lovemap #yoki_line,body.cerebro #moodstream,body.lovemap #moodstream,body.cerebro #life_row,body.lovemap #life_row{display:none!important}
 #soundnext{padding:.25em .5em;line-height:1}
@@ -283,7 +283,12 @@ body.stage-white #life_pepu,body.stage-white #moodstream{color:#111!important;ba
    africariyoki are hiding because of the white background"): dark text on a soft light pill, a faint light halo on the letters */
 #yoki_line,#lofi_credit,body.stage-white #yoki_line,body.stage-white #lofi_credit{color:#111!important;background:rgba(255,255,255,.78);padding:3px 10px;border-radius:999px;
   box-shadow:0 1px 6px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 0 2px rgba(255,255,255,.9),0 0 1px #fff;font-weight:600}
-#yoki_line{opacity:.95!important;top:calc(7.4vh + 6px + 2.15em);max-width:min(46vw,560px)}
+#yoki_line{opacity:.95!important;top:calc(7.4vh + 6px + 2.15em);max-width:min(72vw,820px);z-index:70}
+/* v707 (Jesuye 7 Dec 2026 1:02 AM EST: "fix the yoki lyrics being cut off. you can cover part of the code if you are struggling for space"):
+   the lyric pill wraps up to 2 lines, can widen over the #code column, and sits at z-index 70 (above #code at 3 and #storycard at 13).
+   The why-pill is parked under the reserved 2-line lyric height so the two never overlap. */
+#yoki_why{position:fixed;right:1.5vw;top:calc(7.4vh + 2.15em + 18px + 2.7 * max(10px,1.3vh));max-width:min(72vw,820px);z-index:70;pointer-events:none;box-sizing:border-box;text-align:right;font-size:max(10px,1.15vh);line-height:1.35;color:#111;background:rgba(255,255,255,.78);border-radius:12px;padding:4px 12px;overflow:hidden;overflow-wrap:break-word;white-space:pre-line;box-shadow:0 1px 6px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 0 2px rgba(255,255,255,.9),0 0 1px #fff;font-weight:600}
+
 #lofi_credit{opacity:.85!important}#lofi_credit:hover{opacity:1!important}
 #yoki_line.off,#lofi_credit.off{display:none!important}
 /* 🎙️ podcasts link (17 Nov 2026 3:19 PM ET): same box as the buttons, so the 10px gaps hold */
@@ -311,7 +316,8 @@ body.stage-white #life_pepu,body.stage-white #moodstream{color:#111!important;ba
     padding:0 .5em;font-size:11px;line-height:1}
   #bgmode{min-width:0!important}
   #life_row{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px);right:8px;max-width:min(58vw,380px)}
-  #yoki_line,#lofi_credit{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px + 2.15em);max-width:min(70vw,420px)}
+  #yoki_line,#lofi_credit{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px + 2.15em);max-width:min(80vw,520px)}
+  #yoki_why{top:calc(28px + max(6px,env(safe-area-inset-top,0px)) + 6px + 2.15em + 18px + 2.7 * max(10px,1.3vh))!important;max-width:min(80vw,520px)!important;z-index:70!important}
   #zoomui{pointer-events:none;gap:4px;font-size:11px;bottom:max(8px,env(safe-area-inset-bottom,0px));right:8px}
   #zoomui button{pointer-events:auto;min-width:28px;min-height:28px;font-size:13px;padding:0 .35em}
   #zoomui span{min-width:2.4em;font-size:11px}

@@ -24,11 +24,26 @@ test('v694 mood stream sits beside the always-visible #life - pepu toking pill, 
   const html = read('index.html');
   assert.match(html, /mood_stream\.js\?v=2/);
   assert.match(html, /extras\.js\?v=76/);
-  assert.match(html, /projector\.css\?v=ux12/);
+  assert.match(html, /projector\.css\?v=ux13/);
   const ms = read('assets/mood_stream.js');
   assert.match(ms, /getElementById\('life_row'\)/);
   assert.doesNotMatch(ms, /getElementById\('soundnext'\)/);
   const x = read('assets/extras.js');
   assert.match(x, /const LIFE_PEPU='#life - pepu toking'/);
   assert.match(x, /talking:'🗣️ people talking'/);
+});
+
+test('v707 yoki lyrics wrap to 2 lines and sit above the code column', () => {
+  const css = read('assets/projector.css');
+  assert.match(css, /#yoki_line\{[^}]*z-index:70/);
+  assert.match(css, /#yoki_line\{[^}]*-webkit-line-clamp:2/);
+  assert.match(css, /#yoki_line\{[^}]*white-space:normal/);
+  assert.match(css, /#yoki_why\{[^}]*z-index:70/);
+  assert.doesNotMatch(css, /#yoki_line\{[^}]*white-space:nowrap/);
+  const dj = read('assets/yoki_dj.js');
+  assert.match(dj, /z-index:70/);
+  assert.match(dj, /white-space:pre-line/);
+  const html = read('index.html');
+  assert.match(html, /yoki_dj\.js\?v=9/);
+  assert.match(html, /var VER=707,/);
 });

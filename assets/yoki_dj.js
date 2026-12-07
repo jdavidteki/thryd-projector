@@ -101,7 +101,7 @@
 
   // the light pill under the lyrics: why this song, in story terms; stays while the song plays
   let note = null;
-  const CSS = 'position:fixed;right:1.5vw;top:calc(7.4vh + 20px + max(10px,1.3vh)*1.5);max-width:min(52vw,620px);z-index:60;pointer-events:none;font-size:max(10px,1.15vh);line-height:1.35;color:#111;background:rgba(255,255,255,.78);border:0;border-radius:12px;padding:4px 12px;opacity:0;transition:opacity .8s ease;text-align:right;white-space:pre-line;overflow:hidden';
+  const CSS = 'position:fixed;right:1.5vw;top:calc(7.4vh + 2.15em + 18px + 2.7 * max(10px,1.3vh));max-width:min(72vw,820px);z-index:70;pointer-events:none;box-sizing:border-box;font-size:max(10px,1.15vh);line-height:1.35;color:#111;background:rgba(255,255,255,.78);border:0;border-radius:12px;padding:4px 12px;opacity:0;transition:opacity .8s ease;text-align:right;white-space:pre-line;overflow:hidden;overflow-wrap:break-word';
   function whyText(w){
     const song = (w.line && String(w.line).trim()) ? ('♪ “' + String(w.line).trim() + '”') : (w.text || '');
     const trig = (w.trigger && String(w.trigger).trim()) || '';
