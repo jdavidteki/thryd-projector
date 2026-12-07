@@ -6,7 +6,9 @@
    First load: stacked just under #storycard on the right, so the two cards do not overlap.
    Position is kept per device in localStorage (thryd_videocard_pos).
    v712 rotation (Jesuye 7 Dec 2026 3:00 PM ET: "add more videos to video card. i see many repeats."): the pool is every scene video in
-   data/videos.json plus every row of data/video_card_pool.json (the Hugging Face animated-cut library, 144 clips, re-encoded small).
+   data/videos.json plus every clip of the free people/crowd footage catalog crowd/crowd.json (Wikimedia Commons, CC0/PD/CC BY/CC BY-SA, muted).
+   v715 (Jesuye 7 Dec 2026, correction: "the random videos should pull all the free people crowd api db keep playing random videos"): the Hugging Face
+   animated-cut clips that v713 put on this card are taken off it again; the card's random pool is the crowd catalog plus the scene videos.
    Exact duplicates (same file or same content sha256) are dropped. Shuffled no-repeat rotation, remembered per device in localStorage
    (thryd_videocard_rot): a Fisher-Yates order of the whole pool; each clip plays once, then the next; when the order is used up it is
    reshuffled, and the clip that just played is not allowed to open the new order. The order survives reloads, so a clip does not come
@@ -121,13 +123,13 @@
     var out=[], ids={}, keys={};
     function add(row, kind){
       if(!row) return;
-      var src=row.card_video||row.video; if(!src) return;
+      var src=row.card_video||row.video||row.file; if(!src) return;   /* crowd clips name their file in `file` */
       var id=kind+':'+(row.id||src);
       var k1='src:'+src, k2=row.src_sha256?('sha:'+row.src_sha256):null;
       if(ids[id]||keys[k1]||(k2&&keys[k2])) return;
       ids[id]=1; keys[k1]=1; if(k2) keys[k2]=1;
       var label=kind==='scene' ? ((row.j||'scene')+(row.place?(' · '+row.place):'')) : (row.label||row.object||'cut');
-      out.push({id:id, kind:kind, video:row.video, card_video:row.card_video, poster:row.poster, label:label, added:row.added||row.ts||'', raw:row});
+      out.push({id:id, kind:kind, video:row.video||row.file, card_video:row.card_video, poster:row.poster, label:label, added:row.added||row.ts||'', raw:row});
     }
     (scenes||[]).forEach(function(r){ add(r,'scene'); });
     (extra||[]).forEach(function(r){ add(r,'clip'); });
@@ -193,9 +195,9 @@
     })[0];
   }
   function getJSON(u){ return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}); }
-  Promise.all([getJSON('data/videos.json'), getJSON('data/video_card_pool.json')]).then(function(docs){
+  Promise.all([getJSON('data/videos.json'), getJSON('crowd/crowd.json')]).then(function(docs){
     var sd=docs[0]||{}, pd=docs[1]||{};
-    buildPool(sd.videos||[], pd.videos||[], sd.current||'');
+    buildPool(sd.videos||[], pd.clips||[], sd.current||'');
     if(!pool.length) return;
     var saved=loadRot(); rotNewest=saved.newest||'';
     reconcile(saved);

@@ -10,7 +10,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const src = fs.readFileSync(path.join(root, 'assets/video_card.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scenes = JSON.parse(fs.readFileSync(path.join(root, 'data/videos.json'), 'utf8'));
-const pool = JSON.parse(fs.readFileSync(path.join(root, 'data/video_card_pool.json'), 'utf8'));
+const crowdDoc = JSON.parse(fs.readFileSync(path.join(root, 'crowd/crowd.json'), 'utf8'));
+const pool = {videos: crowdDoc.clips, clips: crowdDoc.clips};
 
 function makeEl(tag){
   const listeners = {}; const children = []; const attrs = {};
@@ -52,23 +53,23 @@ function load(store, docs){
 }
 const tick = async (n = 8) => { for(let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
 
-test('pool file: 144 animated-cut clips, files present, no exact duplicates', () => {
-  assert.equal(pool.videos.length, 144);
+test('pool: the free people/crowd catalog (crowd/crowd.json), files present, no exact duplicates', () => {
+  assert.ok(pool.videos.length >= 275, 'crowd clips ' + pool.videos.length);
   const ids = new Set(), shas = new Set();
   for(const v of pool.videos){
-    assert.ok(fs.existsSync(path.join(root, v.video)), v.video);
+    assert.ok(fs.existsSync(path.join(root, v.file || v.video)), v.file || v.video);
     assert.ok(!ids.has(v.id), 'dup id ' + v.id); ids.add(v.id);
-    assert.ok(!shas.has(v.src_sha256), 'dup content ' + v.id); shas.add(v.src_sha256);
+    const h = v.src_sha256 || v.sha256 || v.file || v.video; assert.ok(!shas.has(h), 'dup content ' + v.id); shas.add(h);
   }
 });
 
-test('index.html cache-busts video_card.js (v=7)', () => {
-  assert.match(html, /video_card\.js\?v=7/);
+test('index.html cache-busts video_card.js (v=8)', () => {
+  assert.match(html, /video_card\.js\?v=8/);
 });
 
 test('shuffled rotation visits every clip once before any repeat, and survives reloads', async () => {
   const store = {};
-  const docs = {'data/videos.json': scenes, 'data/video_card_pool.json': pool};
+  const docs = {'data/videos.json': scenes, 'crowd/crowd.json': pool};
   let ctx = load(store, docs); await tick();
   const n = ctx.thrydVideoCard.pool().length;
   assert.equal(n, scenes.videos.length + pool.videos.length);
@@ -84,12 +85,12 @@ test('shuffled rotation visits every clip once before any repeat, and survives r
 });
 
 test('a fresh device opens on the newest scene video', async () => {
-  const ctx = load({}, {'data/videos.json': scenes, 'data/video_card_pool.json': pool}); await tick();
+  const ctx = load({}, {'data/videos.json': scenes, 'crowd/crowd.json': pool}); await tick();
   assert.equal(ctx.thrydVideoCard.rotation().current, 'scene:' + scenes.current);
 });
 
 test('exact duplicates between the scene list and the pool are dropped', async () => {
-  const dupPool = {videos: [{id: 'copy', video: scenes.videos[0].card_video || scenes.videos[0].video}, ...pool.videos]};
-  const ctx = load({}, {'data/videos.json': scenes, 'data/video_card_pool.json': dupPool}); await tick();
+  const dup = [{id: 'copy', file: scenes.videos[0].card_video || scenes.videos[0].video}, ...pool.videos]; const dupPool = {videos: dup, clips: dup};
+  const ctx = load({}, {'data/videos.json': scenes, 'crowd/crowd.json': dupPool}); await tick();
   assert.equal(ctx.thrydVideoCard.pool().length, scenes.videos.length + pool.videos.length);
 });

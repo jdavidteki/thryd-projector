@@ -43,7 +43,7 @@ test('v708 court pool: at least 100 open cases, 3-4 rulings each, ids and roles 
 
 test('v708 version bump and loader', () => {
   const html = rd('index.html');
-  assert.match(html, /var VER=714,/);
-  assert.equal(JSON.parse(rd('data/version.json')).v, 714);
+  assert.match(html, /var VER=715,/);
+  assert.equal(JSON.parse(rd('data/version.json')).v, 715);
   assert.match(html, /job_card\.js\?v=45/);
 });
