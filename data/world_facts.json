@@ -2709,16 +2709,6 @@
 ],
 "chair": [
 {
-"id": "wf_d9c7326d8b",
-"kind": "consequence",
-"text": "A Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am, turns up inside the 11:20pm at the chair, and Taiwo reads the name twice.",
-"code": "zobo.interactwith(chair){ chair.receives(zobo.leads); chair.remembers(kunle, 'jump leads'); chair.tucks(zobo, 'club terrace admiralty bill into the 11:20pm'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "zobo"
-},
-{
 "id": "wt_d2c1e7bc10",
 "kind": "func_call",
 "text": "The chair hears it (because person.rest(what=lineage:Thing) from j32).",
@@ -2747,6 +2737,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wf_75b1ff6f3e",
+"kind": "consequence",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "ibidunni_oyelade.interactwith(chair){ chair.receives(ibidunni_oyelade.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "ibidunni_oyelade"
 },
 {
 "id": "wt_d7412f0d94",
@@ -20787,6 +20787,16 @@
 "run": "run-ff3591",
 "card": "j6",
 "other": "notnotnotnotyn_jan"
+},
+{
+"id": "wt_81e0c12c90",
+"kind": "consequence",
+"text": "ripple: fantasy_liberty.receives(temptation.envelope); fantasy_liberty.set('envelope', '20? from google? are you sure');",
+"code": "fantasy_liberty.receives(temptation.envelope); fantasy_liberty.set('envelope', '20? from google? are you sure');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j21",
+"other": null
 }
 ],
 "state_capture_figure": [
@@ -21423,16 +21433,6 @@
 ],
 "temptation": [
 {
-"id": "wt_bbf9818d0a",
-"kind": "state",
-"text": "the temptation and the water are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
-"code": "wf_ec8ab67c74",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13",
-"other": "water"
-},
-{
 "id": "wt_f3dafe0c79",
 "kind": "state",
 "text": "Temptation give physical: liable",
@@ -21470,6 +21470,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_1a3aabd6d6",
+"kind": "state",
+"text": "Temptation receives bicycle_scene.envelope.",
+"code": "temptation.receives(bicycle_scene.envelope);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j21",
 "other": null
 }
 ],
@@ -21639,28 +21649,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_166607235f",
-"ts": "2026-12-06T06:10:00-0500",
-"a": "ibidunni_oyelade",
-"b": "uncle_ebo",
-"code": "ibidunni_oyelade.interactwith(uncle_ebo){ uncle_ebo.receives(ibidunni_oyelade.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the blue glass bead at the uncle ebo, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wf_c31bda6a3b",
-"ts": "2026-12-06T06:11:49-0500",
-"a": "cooler",
-"b": "oke_ayo_bus",
-"code": "cooler.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(cooler.something); }",
-"text": "The oke ayo bus now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j1"
-},
 {
 "id": "wf_e48d413581",
 "ts": "2026-12-06T06:12:44-0500",
@@ -22078,6 +22066,28 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j20"
+},
+{
+"id": "wt_81e0c12c90",
+"ts": "2026-12-07T01:01:55-0500",
+"a": null,
+"b": "fantasy_liberty",
+"code": "fantasy_liberty.receives(temptation.envelope); fantasy_liberty.set('envelope', '20? from google? are you sure');",
+"text": "ripple: fantasy_liberty.receives(temptation.envelope); fantasy_liberty.set('envelope', '20? from google? are you sure');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j21"
+},
+{
+"id": "wf_75b1ff6f3e",
+"ts": "2026-12-07T01:02:02-0500",
+"a": "ibidunni_oyelade",
+"b": "chair",
+"code": "ibidunni_oyelade.interactwith(chair){ chair.receives(ibidunni_oyelade.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -22181,5 +22191,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T00:36:22-0500"
+"updated": "2026-12-07T01:02:02-0500"
 }
