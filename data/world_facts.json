@@ -3819,26 +3819,6 @@
 ],
 "dapo": [
 {
-"id": "wf_d717018ebd",
-"kind": "consequence",
-"text": "The dapo now remembers the tie: Someone at the projector saw the tie passes over the bed.",
-"code": "tie.interactwith(dapo){ dapo.receives(tie.something); }",
-"author": "cos",
-"run": "run-3a15d2",
-"card": "w29",
-"other": "tie"
-},
-{
-"id": "wt_046e79c0dd",
-"kind": "consequence",
-"text": "ripple: dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"code": "dapo.receives(sugar.prefer); dapo.set('dapo_asks_the_shed_lamp_for', 'prefer, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"author": "cos",
-"run": "run-175d",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_e53d84fabb",
 "kind": "consequence",
 "text": "ripple: dapo.receives(sister.sessy); dapo.set('dapo_asks_the_shed_lamp_for', 'pls who is sister lagbaja x, no: the lamp dips; the line stays unfinished and his stool is found empty');",
@@ -3866,6 +3846,26 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_c2489ff76d",
+"kind": "consequence",
+"text": "ripple: dapo.receives(seniorgehs.muscular); dapo.set('dapo_asks_the_shed_lamp_for', 'muscular guys ttb - especially musicians, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"code": "dapo.receives(seniorgehs.muscular); dapo.set('dapo_asks_the_shed_lamp_for', 'muscular guys ttb - especially musicians, no: the lamp dips; the line stays unfinished and …",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_9510a6a24f",
+"kind": "consequence",
+"text": "ripple: dapo.receives(twgs.delicious); dapo.set('dapo_asks_the_shed_lamp_for', 'juniorboys - visuals don land o, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"code": "dapo.receives(twgs.delicious); dapo.set('dapo_asks_the_shed_lamp_for', 'juniorboys - visuals don land o, no: the lamp dips; the line stays unfinished and his stool is f…",
+"author": "cos",
+"run": "run-175d",
+"card": "j17",
 "other": null
 }
 ],
@@ -8143,16 +8143,6 @@
 ],
 "iae": [
 {
-"id": "wf_2c7906bac7",
-"kind": "consequence",
-"text": "A Bird note with Bisola's name and 'envelope corner' on it, turns up with the iae, which is still initialized.",
-"code": "bird.interactwith(iae){ iae.receives(bird.corner); iae.remembers(bisola, 'envelope corner'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j7",
-"other": "bird"
-},
-{
 "id": "wf_6ded10b8fa",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the iae, which is still initialized.",
@@ -8190,6 +8180,16 @@
 "author": "customer",
 "run": "run-cf203b",
 "card": "j68",
+"other": null
+},
+{
+"id": "wt_1fec187a2f",
+"kind": "state",
+"text": "Iae interacts with funmi.",
+"code": "iae.interactwith(funmi);",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
 "other": null
 }
 ],
@@ -8717,6 +8717,16 @@
 "run": "run-cf203b",
 "card": "j75",
 "other": null
+},
+{
+"id": "wt_3ff5cd66bf",
+"kind": "state",
+"text": "Twgs sets delicious: juniorboys - visuals don land o",
+"code": "twgs.set('delicious', 'juniorboys - visuals don land o');",
+"author": "cos",
+"run": "run-175d",
+"card": "j17",
+"other": null
 }
 ],
 "niaw": [
@@ -9047,16 +9057,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_916e26fe18",
-"kind": "state",
-"text": "Seniorgehs receives nigeria.hook.",
-"code": "seniorgehs.receives(nigeria.hook);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j44",
-"other": null
-},
-{
 "id": "wt_391f45e3fd",
 "kind": "state",
 "text": "Seniorgehs remembers straight: that's a tool! juniorboys",
@@ -9094,6 +9094,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_bea6e60a6a",
+"kind": "state",
+"text": "Seniorgehs sets muscular: muscular guys ttb - especially musicians",
+"code": "seniorgehs.set('muscular', 'muscular guys ttb - especially musicians');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
 "other": null
 }
 ],
@@ -11917,16 +11927,6 @@
 ],
 "cooler_subject": [
 {
-"id": "wt_07145681c3",
-"kind": "call",
-"text": "Someone at the projector tapped the cooler subject and made it glow.",
-"code": "cooler_subject.glow();",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w64",
-"other": null
-},
-{
 "id": "wt_b19ca78301",
 "kind": "call",
 "text": "Someone at the projector tapped the cooler subject and made it glow.",
@@ -11965,6 +11965,16 @@
 "run": "run-cf203b",
 "card": "j65",
 "other": "kemisister"
+},
+{
+"id": "wt_b8bebd26ce",
+"kind": "consequence",
+"text": "ripple: cooler_subject.receives(baba.far); cooler_subject.set('far', 'things are few and far between');",
+"code": "cooler_subject.receives(baba.far); cooler_subject.set('far', 'things are few and far between');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
+"other": null
 }
 ],
 "investor": [
@@ -15073,6 +15083,16 @@
 "run": "run-cf203b",
 "card": "j58",
 "other": null
+},
+{
+"id": "wt_ad2a6be1f7",
+"kind": "state",
+"text": "Pai receives dapo.lamp.",
+"code": "pai.receives(dapo.lamp);",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
+"other": null
 }
 ],
 "rpc": [
@@ -16289,26 +16309,6 @@
 ],
 "anyway": [
 {
-"id": "wt_f3c2bdfa06",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w26",
-"other": null
-},
-{
-"id": "wt_fb5ffcbbeb",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(bus_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w26",
-"other": null
-},
-{
 "id": "wt_6ec9546a02",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
@@ -16336,6 +16336,26 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w12",
+"other": null
+},
+{
+"id": "wt_355d2b5ba0",
+"kind": "consequence",
+"text": "ripple: anyway.receives(generative.clash); anyway.set('clash', 'dash again → code)');",
+"code": "anyway.receives(generative.clash); anyway.set('clash', 'dash again → code)');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_05608102c6",
+"kind": "consequence",
+"text": "ripple: anyway.receives(jesus.true_love_figure); anyway.set('true_love_figure', 'still want to hack jesus phone');",
+"code": "anyway.receives(jesus.true_love_figure); anyway.set('true_love_figure', 'still want to hack jesus phone');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
 "other": null
 }
 ],
@@ -16385,16 +16405,6 @@
 ],
 "baba": [
 {
-"id": "wt_e358c14ff0",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w26",
-"other": null
-},
-{
 "id": "wt_b5073a64f6",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
@@ -16432,6 +16442,16 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w12",
+"other": null
+},
+{
+"id": "wt_ad4dfbd65e",
+"kind": "state",
+"text": "Baba sets far: things are few and far between",
+"code": "baba.set('far', 'things are few and far between');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
 "other": null
 }
 ],
@@ -16843,46 +16863,6 @@
 ],
 "funmi": [
 {
-"id": "wt_a3a3f44268",
-"kind": "func_call",
-"text": "The funmi hears it (because person.rest(what=dapolamp:Thing) from j12).",
-"code": "funmi.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w13",
-"other": null
-},
-{
-"id": "wt_22e0c809a7",
-"kind": "func_call",
-"text": "The funmi hears it (because person.rest(what=dapolamp:Thing) from j12).",
-"code": "funmi.hears(notnotnotnotyn_oct_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w13",
-"other": null
-},
-{
-"id": "wt_705ac99eda",
-"kind": "state",
-"text": "Funmi give woze: dem woze neck",
-"code": "funmi.give(woze);",
-"author": "cos",
-"run": "run-175d",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_1c198c6111",
-"kind": "func_call",
-"text": "The funmi hears it (because nobody.rename(what=funmidraughtsman:Thing) from j14).",
-"code": "funmi.hears(chair, 'rename');",
-"author": "projector",
-"run": "run-175d",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_cd7c57e88d",
 "kind": "func_call",
 "text": "The funmi hears it (because person.rest(what=funmidraughtsman:Thing) from j14).",
@@ -16890,6 +16870,46 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_2621e0ce73",
+"kind": "consequence",
+"text": "ripple: funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
+"code": "funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_d052f986dc",
+"kind": "state",
+"text": "Funmi receives dapo.lamp.",
+"code": "funmi.receives(dapo.lamp);",
+"author": "cos",
+"run": "run-175d",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_8b71929df5",
+"kind": "state",
+"text": "Funmi tell telling: i was telling him o",
+"code": "funmi.tell(telling);",
+"author": "cos",
+"run": "run-175d",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_831d86d811",
+"kind": "consequence",
+"text": "ripple: funmi.receives(pai.lamp); funmi.set('funmi_asks_the_draughtsman_for_the', 'line');",
+"code": "funmi.receives(pai.lamp); funmi.set('funmi_asks_the_draughtsman_for_the', 'line');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
 "other": null
 }
 ],
@@ -17550,6 +17570,16 @@
 "author": "customer",
 "run": "run-606ed7",
 "card": "j1",
+"other": null
+},
+{
+"id": "wt_bc18190c51",
+"kind": "state",
+"text": "Yvsfdl receives funmi.draughtsman.",
+"code": "yvsfdl.receives(funmi.draughtsman);",
+"author": "cos",
+"run": "run-175d",
+"card": "j17",
 "other": null
 }
 ],
@@ -19957,16 +19987,6 @@
 ],
 "jesus": [
 {
-"id": "wt_28ecd66cbd",
-"kind": "state",
-"text": "Jesus sets waz: i’m alone",
-"code": "jesus.set('waz', 'i’m alone');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_0a1c5864d9",
 "kind": "state",
 "text": "Jesus give inside: jesus is alive inside them. seniorboys",
@@ -20004,6 +20024,16 @@
 "author": "cos",
 "run": "run-3a15d2",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_684f5f3df0",
+"kind": "state",
+"text": "Jesus hears true_love_figure.",
+"code": "jesus.hears(true_love_figure);",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
 "other": null
 }
 ],
@@ -22023,53 +22053,53 @@
 ],
 "draughtsman": [
 {
-"id": "wt_875c7a0a37",
+"id": "wt_fc383c475f",
 "kind": "consequence",
-"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'the friend whose notes he wanted, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
-"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'the friend whose notes he wanted, no: the ruler keeps t…",
+"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
+"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in …",
 "author": "cos",
 "run": "run-175d",
-"card": "j13",
+"card": "j16",
 "other": null
 },
 {
-"id": "wt_fd4cea234c",
+"id": "wt_04d4787e2c",
 "kind": "consequence",
-"text": "ripple: the_draughtsman.receives(men.draughtsman); the_draughtsman.set('draughtsman', 'urged him to ‘please follow’ them');",
-"code": "the_draughtsman.receives(men.draughtsman); the_draughtsman.set('draughtsman', 'urged him to ‘please follow’ them');",
+"text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
+"code": "the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
 "author": "cos",
 "run": "run-175d",
-"card": "j13",
+"card": "j16",
 "other": null
 },
 {
-"id": "wt_b5f3b4a91d",
+"id": "wt_ceb0bf4634",
 "kind": "consequence",
-"text": "ripple: the_draughtsman.receives(juniorboys.draughtsman); the_draughtsman.set('draughtsman', 'go dey see later');",
-"code": "the_draughtsman.receives(juniorboys.draughtsman); the_draughtsman.set('draughtsman', 'go dey see later');",
+"text": "ripple: the_draughtsman.receives(funmi.telling); the_draughtsman.set('telling', 'i was telling him o');",
+"code": "the_draughtsman.receives(funmi.telling); the_draughtsman.set('telling', 'i was telling him o');",
 "author": "cos",
 "run": "run-175d",
-"card": "j14",
+"card": "j17",
 "other": null
 },
 {
-"id": "wt_b9314767de",
+"id": "wt_a801c1c84f",
 "kind": "consequence",
-"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'street anthems shouted back, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
-"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'street anthems shouted back, no: the ruler keeps two le…",
+"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'e go dey work, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
+"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'e go dey work, no: the ruler keeps two lengths and the …",
 "author": "cos",
 "run": "run-175d",
-"card": "j14",
+"card": "j17",
 "other": null
 },
 {
-"id": "wt_f8d7501d76",
+"id": "wt_c9cfeb0a24",
 "kind": "consequence",
-"text": "ripple: the_draughtsman.receives(funmi.woze); the_draughtsman.set('woze', 'dem woze neck');",
-"code": "the_draughtsman.receives(funmi.woze); the_draughtsman.set('woze', 'dem woze neck');",
+"text": "ripple: the_draughtsman.receives(yvsfdl.draughtsman); the_draughtsman.set('draughtsman', 'let the oyinboman to win you');",
+"code": "the_draughtsman.receives(yvsfdl.draughtsman); the_draughtsman.set('draughtsman', 'let the oyinboman to win you');",
 "author": "cos",
 "run": "run-175d",
-"card": "j14",
+"card": "j17",
 "other": null
 }
 ],
@@ -22196,141 +22226,33 @@
 "card": "j16",
 "other": "vision"
 }
+],
+"started": [
+{
+"id": "wt_8419f59490",
+"kind": "state",
+"text": "Started interacts with funmi.",
+"code": "started.interactwith(funmi);",
+"author": "cos",
+"run": "run-175d",
+"card": "j17",
+"other": null
+}
+],
+"generative": [
+{
+"id": "wt_45c622e4b6",
+"kind": "state",
+"text": "Generative rest clash: dash again → code)",
+"code": "generative.rest(clash);",
+"author": "cos",
+"run": "run-175d",
+"card": "j19",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_22b67ddec9",
-"ts": "2026-12-07T01:05:27-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(fstt.ambience); temptation.set('ambience', 'thing you feel is the ambience');",
-"text": "ripple: temptation.receives(fstt.ambience); temptation.set('ambience', 'thing you feel is the ambience');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22"
-},
-{
-"id": "wt_b84663f26d",
-"ts": "2026-12-07T01:05:27-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
-"text": "ripple: bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22"
-},
-{
-"id": "wt_20a87060af",
-"ts": "2026-12-07T01:05:27-0500",
-"a": null,
-"b": "laptop_scene_figure",
-"code": "laptop_scene_figure.receives(bed.car); laptop_scene_figure.set('car', 'leaving the family on foot');",
-"text": "ripple: laptop_scene_figure.receives(bed.car); laptop_scene_figure.set('car', 'leaving the family on foot');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22"
-},
-{
-"id": "wt_366b1ce20b",
-"ts": "2026-12-07T01:05:27-0500",
-"a": null,
-"b": "water",
-"code": "water.receives(laptop_scene_figure.car); water.set('car', 'leaving the family on foot');",
-"text": "ripple: water.receives(laptop_scene_figure.car); water.set('car', 'leaving the family on foot');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22"
-},
-{
-"id": "wt_5eb05767e8",
-"ts": "2026-12-07T01:05:27-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(oyinboman.ttb); temptation.set('ttb', 'why we need the code abi');",
-"text": "ripple: temptation.receives(oyinboman.ttb); temptation.set('ttb', 'why we need the code abi');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22"
-},
-{
-"id": "wf_61ded1d0a2",
-"ts": "2026-12-07T01:17:09-0500",
-"a": "uncle_ebo",
-"b": "bicycle",
-"code": "uncle_ebo.interactwith(bicycle){ bicycle.receives(uncle_ebo.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6"
-},
-{
-"id": "wt_1f0fba6e36",
-"ts": "2026-12-07T01:27:43-0500",
-"a": null,
-"b": "sighed",
-"code": "sighed.receives(seniorboys.lola); sighed.set('lola', 'e see this wan do- seniorboys');",
-"text": "ripple: sighed.receives(seniorboys.lola); sighed.set('lola', 'e see this wan do- seniorboys');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j23"
-},
-{
-"id": "wt_224464cb6d",
-"ts": "2026-12-07T01:27:43-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(sighed.lola); temptation.set('lola', 'e see this wan do- seniorboys');",
-"text": "ripple: temptation.receives(sighed.lola); temptation.set('lola', 'e see this wan do- seniorboys');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j23"
-},
-{
-"id": "wt_1e15397be7",
-"ts": "2026-12-07T01:27:43-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(add.therefore); temptation.set('therefore', 'a good fit for their company');",
-"text": "ripple: temptation.receives(add.therefore); temptation.set('therefore', 'a good fit for their company');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j23"
-},
-{
-"id": "wt_5002c99b76",
-"ts": "2026-12-07T01:27:43-0500",
-"a": null,
-"b": "add",
-"code": "add.receives(temptation.love); add.set('love', 'way because we are in love');",
-"text": "ripple: add.receives(temptation.love); add.set('love', 'way because we are in love');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j23"
-},
-{
-"id": "wf_be1f3948e6",
-"ts": "2026-12-07T02:18:53-0500",
-"a": "sports_ball",
-"b": "zebra",
-"code": "sports_ball.interactwith(zebra){ zebra.receives(sports_ball.envelope); zebra.remembers(bisola, 'brown envelope'); }",
-"text": "The zebra leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6"
-},
-{
-"id": "wt_57bbd4552b",
-"ts": "2026-12-07T02:54:58-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(humble.loop); temptation.set('loop', 'artist → 💩)');",
-"text": "ripple: temptation.receives(humble.loop); temptation.set('loop', 'artist → 💩)');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24"
-},
 {
 "id": "wt_b040d5348c",
 "ts": "2026-12-07T02:54:58-0500",
@@ -22638,6 +22560,138 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j14"
+},
+{
+"id": "wt_2621e0ce73",
+"ts": "2026-12-07T16:33:50-0500",
+"a": null,
+"b": "funmi",
+"code": "funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
+"text": "ripple: funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16"
+},
+{
+"id": "wt_fc383c475f",
+"ts": "2026-12-07T16:33:50-0500",
+"a": null,
+"b": "draughtsman",
+"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in …",
+"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16"
+},
+{
+"id": "wt_04d4787e2c",
+"ts": "2026-12-07T16:33:50-0500",
+"a": null,
+"b": "draughtsman",
+"code": "the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
+"text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16"
+},
+{
+"id": "wt_c2489ff76d",
+"ts": "2026-12-07T16:33:50-0500",
+"a": null,
+"b": "dapo",
+"code": "dapo.receives(seniorgehs.muscular); dapo.set('dapo_asks_the_shed_lamp_for', 'muscular guys ttb - especially musicians, no: the lamp dips; the line stays unfinished and …",
+"text": "ripple: dapo.receives(seniorgehs.muscular); dapo.set('dapo_asks_the_shed_lamp_for', 'muscular guys ttb - especially musicians, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"author": "cos",
+"run": "run-175d",
+"card": "j16"
+},
+{
+"id": "wt_ceb0bf4634",
+"ts": "2026-12-07T16:33:55-0500",
+"a": null,
+"b": "draughtsman",
+"code": "the_draughtsman.receives(funmi.telling); the_draughtsman.set('telling', 'i was telling him o');",
+"text": "ripple: the_draughtsman.receives(funmi.telling); the_draughtsman.set('telling', 'i was telling him o');",
+"author": "cos",
+"run": "run-175d",
+"card": "j17"
+},
+{
+"id": "wt_a801c1c84f",
+"ts": "2026-12-07T16:33:55-0500",
+"a": null,
+"b": "draughtsman",
+"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'e go dey work, no: the ruler keeps two lengths and the …",
+"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'e go dey work, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
+"author": "cos",
+"run": "run-175d",
+"card": "j17"
+},
+{
+"id": "wt_9510a6a24f",
+"ts": "2026-12-07T16:33:55-0500",
+"a": null,
+"b": "dapo",
+"code": "dapo.receives(twgs.delicious); dapo.set('dapo_asks_the_shed_lamp_for', 'juniorboys - visuals don land o, no: the lamp dips; the line stays unfinished and his stool is f…",
+"text": "ripple: dapo.receives(twgs.delicious); dapo.set('dapo_asks_the_shed_lamp_for', 'juniorboys - visuals don land o, no: the lamp dips; the line stays unfinished and his stool is found empty');",
+"author": "cos",
+"run": "run-175d",
+"card": "j17"
+},
+{
+"id": "wt_c9cfeb0a24",
+"ts": "2026-12-07T16:33:55-0500",
+"a": null,
+"b": "draughtsman",
+"code": "the_draughtsman.receives(yvsfdl.draughtsman); the_draughtsman.set('draughtsman', 'let the oyinboman to win you');",
+"text": "ripple: the_draughtsman.receives(yvsfdl.draughtsman); the_draughtsman.set('draughtsman', 'let the oyinboman to win you');",
+"author": "cos",
+"run": "run-175d",
+"card": "j17"
+},
+{
+"id": "wt_831d86d811",
+"ts": "2026-12-07T16:34:05-0500",
+"a": null,
+"b": "funmi",
+"code": "funmi.receives(pai.lamp); funmi.set('funmi_asks_the_draughtsman_for_the', 'line');",
+"text": "ripple: funmi.receives(pai.lamp); funmi.set('funmi_asks_the_draughtsman_for_the', 'line');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19"
+},
+{
+"id": "wt_355d2b5ba0",
+"ts": "2026-12-07T16:34:05-0500",
+"a": null,
+"b": "anyway",
+"code": "anyway.receives(generative.clash); anyway.set('clash', 'dash again → code)');",
+"text": "ripple: anyway.receives(generative.clash); anyway.set('clash', 'dash again → code)');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19"
+},
+{
+"id": "wt_05608102c6",
+"ts": "2026-12-07T16:34:05-0500",
+"a": null,
+"b": "anyway",
+"code": "anyway.receives(jesus.true_love_figure); anyway.set('true_love_figure', 'still want to hack jesus phone');",
+"text": "ripple: anyway.receives(jesus.true_love_figure); anyway.set('true_love_figure', 'still want to hack jesus phone');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19"
+},
+{
+"id": "wt_b8bebd26ce",
+"ts": "2026-12-07T16:34:05-0500",
+"a": null,
+"b": "cooler_subject",
+"code": "cooler_subject.receives(baba.far); cooler_subject.set('far', 'things are few and far between');",
+"text": "ripple: cooler_subject.receives(baba.far); cooler_subject.set('far', 'things are few and far between');",
+"author": "cos",
+"run": "run-175d",
+"card": "j19"
 }
 ],
 "memories": [
@@ -22741,5 +22795,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T16:28:00-0500"
+"updated": "2026-12-07T16:34:16-0500"
 }
