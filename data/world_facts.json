@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_2d6bdd48f8",
+"id": "wf_07c0b08363",
 "kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
-"code": "seen.interactwith(kerosene_lamp){ kerosene_lamp.receives(seen.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
+"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the kerosene lamp, which is still lit.",
+"code": "diss.interactwith(kerosene_lamp){ kerosene_lamp.receives(diss.change); kerosene_lamp.remembers(taiwo, 'change'); }",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j6",
-"other": "seen"
+"card": "j9",
+"other": "diss"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -3761,26 +3761,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_8488b9469e",
-"kind": "func_call",
-"text": "The oyinboman hears it (because person.rest(what=dapolamp:Thing) from j12).",
-"code": "oyinboman.hears(notnotnotnotyn_oct_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w13",
-"other": null
-},
-{
-"id": "wf_c0a09bd8fc",
-"kind": "consequence",
-"text": "The oyinboman leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"code": "egbe.interactwith(oyinboman){ oyinboman.receives(egbe.joke); oyinboman.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1",
-"other": "egbe"
-},
-{
 "id": "wt_c6a778a665",
 "kind": "state",
 "text": "Oyinboman remembers life: like oyinboman! exactly like real life",
@@ -3809,6 +3789,26 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wf_e70c218757",
+"kind": "consequence",
+"text": "The matches ends up with the oyinboman, still found.",
+"code": "matches.interactwith(oyinboman){ matches.db.copyto(oyinboman); oyinboman.keeps(matches, 'matches, still found'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w7",
+"other": "matches"
+},
+{
+"id": "wf_de2932e1b9",
+"kind": "consequence",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "reality.interactwith(oyinboman){ oyinboman.receives(reality.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "reality"
 }
 ],
 "mean": [
@@ -22472,39 +22472,6 @@
 },
 "consequences": [
 {
-"id": "wt_5ce5611f4a",
-"ts": "2026-12-07T18:44:10-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(fly.juzzi); juniorboys.set('juzzi', 'make juzzi');",
-"text": "ripple: juniorboys.receives(fly.juzzi); juniorboys.set('juzzi', 'make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11"
-},
-{
-"id": "wf_a63bf090f5",
-"ts": "2026-12-07T18:50:17-0500",
-"a": "play",
-"b": "danfo_speaker",
-"code": "play.interactwith(danfo_speaker){ danfo_speaker.receives(play.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_6b89a0d9bf",
-"ts": "2026-12-07T18:55:41-0500",
-"a": "juss",
-"b": "egbe",
-"code": "juss.interactwith(egbe){ egbe.receives(juss.envelope); egbe.remembers(bisola, 'brown envelope'); egbe.tucks(juss, 'yaba bookshop receipt into the boss joke'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_af72d0f7e0",
 "ts": "2026-12-07T18:58:24-0500",
 "a": "pdm",
@@ -22910,6 +22877,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_07c0b08363",
+"ts": "2026-12-07T20:25:29-0500",
+"a": "diss",
+"b": "kerosene_lamp",
+"code": "diss.interactwith(kerosene_lamp){ kerosene_lamp.receives(diss.change); kerosene_lamp.remembers(taiwo, 'change'); }",
+"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9"
+},
+{
+"id": "wf_e70c218757",
+"ts": "2026-12-07T20:28:15-0500",
+"a": "matches",
+"b": "oyinboman",
+"code": "matches.interactwith(oyinboman){ matches.db.copyto(oyinboman); oyinboman.keeps(matches, 'matches, still found'); }",
+"text": "The matches ends up with the oyinboman, still found.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w7"
+},
+{
+"id": "wf_de2932e1b9",
+"ts": "2026-12-07T20:30:09-0500",
+"a": "reality",
+"b": "oyinboman",
+"code": "reality.interactwith(oyinboman){ oyinboman.receives(reality.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23013,5 +23013,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T20:20:04-0500"
+"updated": "2026-12-07T20:30:09-0500"
 }
