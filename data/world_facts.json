@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wt_248338eedb",
-"kind": "state",
-"text": "Red white cap interacts with titi.",
-"code": "red_white_cap.interactwith(titi);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_7f6acc1e56",
 "kind": "consequence",
 "text": "ripple: red_white_cap.receives(bed.missed); red_white_cap.set('brim', 'dat same hammer, empty');",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_cbc90630ad",
+"kind": "consequence",
+"text": "The red white cap leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"code": "yaba_bukka_counter.interactwith(red_white_cap){ red_white_cap.receives(yaba_bukka_counter.rice); red_white_cap.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 },
 {
 "id": "wt_1115_2356_c",
@@ -3851,6 +3851,16 @@
 "run": "run-b9b963",
 "card": "j3",
 "other": "isl"
+},
+{
+"id": "wf_1d9833e1c6",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the mean, and Bisola reads the name twice.",
+"code": "ttb.interactwith(mean){ mean.receives(ttb.code); mean.remembers(ejiro, 'juju code'); mean.tucks(ttb, 'ttb note into the brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "ttb"
 }
 ],
 "or_something": [
@@ -22524,28 +22534,6 @@
 },
 "consequences": [
 {
-"id": "wf_d7bec15230",
-"ts": "2026-12-07T19:49:58-0500",
-"a": "bus",
-"b": "agbada",
-"code": "bus.interactwith(agbada){ agbada.receives(bus.something); }",
-"text": "The agbada now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
-"id": "wf_470e3acd44",
-"ts": "2026-12-07T19:55:22-0500",
-"a": "yaba_bukka_counter",
-"b": "juniorboys",
-"code": "yaba_bukka_counter.interactwith(juniorboys){ juniorboys.receives(yaba_bukka_counter.rice); juniorboys.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The juniorboys leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
 "id": "wt_cfa4b8a65f",
 "ts": "2026-12-07T19:56:00-0500",
 "a": null,
@@ -22962,6 +22950,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j18"
+},
+{
+"id": "wf_1d9833e1c6",
+"ts": "2026-12-07T22:11:23-0500",
+"a": "ttb",
+"b": "mean",
+"code": "ttb.interactwith(mean){ mean.receives(ttb.code); mean.remembers(ejiro, 'juju code'); mean.tucks(ttb, 'ttb note into the brown envelope'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the mean, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wf_cbc90630ad",
+"ts": "2026-12-07T22:12:21-0500",
+"a": "yaba_bukka_counter",
+"b": "red_white_cap",
+"code": "yaba_bukka_counter.interactwith(red_white_cap){ red_white_cap.receives(yaba_bukka_counter.rice); red_white_cap.remembers(bisola, 'plate of jollof rice'); }",
+"text": "The red white cap leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -23065,5 +23075,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T22:07:46-0500"
+"updated": "2026-12-07T22:12:21-0500"
 }
