@@ -1993,16 +1993,6 @@
 ],
 "bird": [
 {
-"id": "wf_5937adc046",
-"kind": "consequence",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uncle_ebo.interactwith(bird){ bird.receives(uncle_ebo.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wf_7ef6d05ec5",
 "kind": "consequence",
 "text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2021,6 +2011,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "mean"
+},
+{
+"id": "wf_414ea4dbb5",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "imm.interactwith(bird){ bird.receives(imm.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -2971,16 +2971,6 @@
 ],
 "laakl": [
 {
-"id": "wt_f5c9f90772",
-"kind": "func_call",
-"text": "The customer typed [[laakl]] on run-cf203b j45.",
-"code": "[[laakl]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j45",
-"other": null
-},
-{
 "id": "wt_59ee063e2d",
 "kind": "func_call",
 "text": "The customer typed [[laakl]] on run-606ed7 j4.",
@@ -3019,6 +3009,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "seen"
+},
+{
+"id": "wf_0b10f6c668",
+"kind": "consequence",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(laakl){ laakl.receives(yaba_bookshop.receipt); laakl.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "juniorboys": [
@@ -3781,16 +3781,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_51ca11a476",
-"kind": "consequence",
-"text": "The oyinboman leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(oyinboman){ oyinboman.receives(yaba_bukka_counter.rice); oyinboman.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_e70c218757",
 "kind": "consequence",
 "text": "The matches ends up with the oyinboman, still found.",
@@ -3829,6 +3819,16 @@
 "run": "run-b9b963",
 "card": "w5",
 "other": "danfo_speaker"
+},
+{
+"id": "wf_095ec1c44b",
+"kind": "consequence",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(oyinboman){ oyinboman.receives(yaba_bookshop.receipt); oyinboman.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "mean": [
@@ -22608,39 +22608,6 @@
 },
 "consequences": [
 {
-"id": "wf_aa8877958d",
-"ts": "2026-12-07T20:53:27-0500",
-"a": "yaba_bookshop",
-"b": "red_white_cap",
-"code": "yaba_bookshop.interactwith(red_white_cap){ red_white_cap.receives(yaba_bookshop.receipt); red_white_cap.remembers(bisola, 'senator receipt'); }",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_bf8373c572",
-"ts": "2026-12-07T21:35:38-0500",
-"a": "pdm",
-"b": "yaba_bukka_counter",
-"code": "pdm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(pdm.code); … }",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_0594eae741",
-"ts": "2026-12-07T21:36:35-0500",
-"a": "mean",
-"b": "bird",
-"code": "mean.interactwith(bird){ bird.receives(mean.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_0e72674bcf",
 "ts": "2026-12-07T21:39:23-0500",
 "a": "bus",
@@ -23046,6 +23013,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j3"
+},
+{
+"id": "wf_414ea4dbb5",
+"ts": "2026-12-08T01:46:01-0500",
+"a": "imm",
+"b": "bird",
+"code": "imm.interactwith(bird){ bird.receives(imm.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_0b10f6c668",
+"ts": "2026-12-08T01:48:46-0500",
+"a": "yaba_bookshop",
+"b": "laakl",
+"code": "yaba_bookshop.interactwith(laakl){ laakl.receives(yaba_bookshop.receipt); laakl.remembers(bisola, 'senator receipt'); }",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_095ec1c44b",
+"ts": "2026-12-08T01:50:37-0500",
+"a": "yaba_bookshop",
+"b": "oyinboman",
+"code": "yaba_bookshop.interactwith(oyinboman){ oyinboman.receives(yaba_bookshop.receipt); oyinboman.remembers(bisola, 'senator receipt'); }",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
 }
 ],
 "memories": [
@@ -23149,5 +23149,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T01:42:20-0500"
+"updated": "2026-12-08T01:50:37-0500"
 }
