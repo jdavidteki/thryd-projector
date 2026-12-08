@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_e523b7ef4e",
-"kind": "consequence",
-"text": "ripple: agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
-"code": "agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j14",
-"other": null
-},
-{
 "id": "wf_d7bec15230",
 "kind": "consequence",
 "text": "The agbada now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j17",
 "other": null
+},
+{
+"id": "wf_bc4a6c5571",
+"kind": "consequence",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "mean.interactwith(agbada){ agbada.receives(mean.envelope); agbada.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "mean"
 }
 ],
 "danfo_speaker": [
@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_aa8877958d",
-"kind": "consequence",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(red_white_cap){ red_white_cap.receives(yaba_bookshop.receipt); red_white_cap.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_cbc90630ad",
 "kind": "consequence",
 "text": "The red white cap leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "seen"
+},
+{
+"id": "wf_185f9a68b4",
+"kind": "consequence",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "juss.interactwith(red_white_cap){ red_white_cap.receives(juss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "juss"
 },
 {
 "id": "wt_1115_2356_c",
@@ -22608,28 +22608,6 @@
 },
 "consequences": [
 {
-"id": "wf_6f522a6b66",
-"ts": "2026-12-07T21:41:18-0500",
-"a": "danfo_speaker",
-"b": "oyinboman",
-"code": "danfo_speaker.interactwith(oyinboman){ danfo_speaker.db.copyto(oyinboman); oyinboman.keeps(danfo_speaker, 'danfo speaker, still playing the same love song'); }",
-"text": "The danfo speaker ends up with the oyinboman, still playing the same love song.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w5"
-},
-{
-"id": "wf_cbaf21dfb5",
-"ts": "2026-12-07T21:42:16-0500",
-"a": "yaba_bookshop",
-"b": "streetlights",
-"code": "yaba_bookshop.interactwith(streetlights){ streetlights.receives(yaba_bookshop.receipt); streetlights.remembers(bisola, 'senator receipt'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
 "id": "wf_fa43a9e610",
 "ts": "2026-12-07T21:43:14-0500",
 "a": "juss",
@@ -23046,6 +23024,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_185f9a68b4",
+"ts": "2026-12-08T02:05:09-0500",
+"a": "juss",
+"b": "red_white_cap",
+"code": "juss.interactwith(red_white_cap){ red_white_cap.receives(juss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_bc4a6c5571",
+"ts": "2026-12-08T02:08:49-0500",
+"a": "mean",
+"b": "agbada",
+"code": "mean.interactwith(agbada){ agbada.receives(mean.envelope); agbada.remembers(bisola, 'brown envelope'); }",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23149,5 +23149,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T02:04:12-0500"
+"updated": "2026-12-08T02:08:49-0500"
 }
