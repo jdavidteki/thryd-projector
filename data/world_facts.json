@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_422a619e98",
-"kind": "consequence",
-"text": "The agbada now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"code": "cooler.interactwith(agbada){ agbada.receives(cooler.something); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j1",
-"other": "cooler"
-},
-{
 "id": "wt_b0214c30a6",
 "kind": "state",
 "text": "Agbada interacts with bicycle.",
@@ -904,6 +894,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_17fbd6b645",
+"kind": "state",
+"text": "Agbada receives bicycle.joke.",
+"code": "agbada.receives(bicycle.joke);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13",
 "other": null
 }
 ],
@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_b69004de25",
+"id": "wf_2d6bdd48f8",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
-"code": "vex.interactwith(kerosene_lamp){ kerosene_lamp.receives(vex.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
+"code": "seen.interactwith(kerosene_lamp){ kerosene_lamp.receives(seen.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
 "author": "cos",
-"run": "run-2eb42d",
+"run": "run-b9b963",
 "card": "j6",
-"other": "vex"
+"other": "seen"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wf_64f0f80623",
-"kind": "consequence",
-"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
-"code": "marker.interactwith(bicycle){ bicycle.receives(marker.sign); bicycle.remembers(kunle, 'nice day sign'); bicycle.tucks(marker, 'marker note into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j3",
-"other": "marker"
-},
-{
 "id": "wf_61ded1d0a2",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
@@ -1926,6 +1916,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_df8349442e",
+"kind": "consequence",
+"text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
+"code": "bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13",
 "other": null
 }
 ],
@@ -2101,16 +2101,6 @@
 ],
 "tie": [
 {
-"id": "wf_ef3994c27e",
-"kind": "consequence",
-"text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the tie, and Bisola reads the name twice.",
-"code": "marker.interactwith(tie){ tie.receives(marker.sign); tie.remembers(kunle, 'nice day sign'); tie.tucks(marker, 'marker note into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j3",
-"other": "marker"
-},
-{
 "id": "wt_1b49a32951",
 "kind": "func_call",
 "text": "Someone at the projector saw the tie passes over the bed.",
@@ -2149,6 +2139,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wf_604ba01a8d",
+"kind": "consequence",
+"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"code": "egbe.interactwith(tie){ tie.receives(egbe.joke); tie.remembers(bisola, 'boss joke'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1",
+"other": "egbe"
 }
 ],
 "laptop": [
@@ -2567,6 +2567,16 @@
 "run": "run-b9b963",
 "card": "j9",
 "other": "diss"
+},
+{
+"id": "wf_7fc445704d",
+"kind": "consequence",
+"text": "The plastic sheet ends up with the hands, still wet.",
+"code": "plastic_sheet.interactwith(hands){ plastic_sheet.db.copyto(hands); hands.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w5",
+"other": "plastic_sheet"
 }
 ],
 "seen": [
@@ -2667,16 +2677,6 @@
 ],
 "cup": [
 {
-"id": "wt_64d7b962e1",
-"kind": "func_call",
-"text": "Someone at the projector saw the cup arrives at the cooler.",
-"code": "cup.arrivesat(cooler);",
-"author": "projector",
-"run": "run-788e05",
-"card": "w20",
-"other": null
-},
-{
 "id": "wf_7c8bd66e55",
 "kind": "consequence",
 "text": "The cup now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
@@ -2705,6 +2705,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wf_c4d452f042",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "imm.interactwith(cup){ cup.receives(imm.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 },
 {
 "id": "wt_9a530635c7",
@@ -2993,16 +3003,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_97d4a15b3a",
-"kind": "state",
-"text": "Juniorboys receives funmi.draughtsman.",
-"code": "juniorboys.receives(funmi.draughtsman);",
-"author": "cos",
-"run": "run-175d",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_aabe07e4ea",
 "kind": "state",
 "text": "Juniorboys tucks life: it bring you back to life",
@@ -3040,6 +3040,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_3f5498595e",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
+"code": "juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13",
 "other": null
 }
 ],
@@ -3190,6 +3200,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_b8449df6f2",
+"kind": "consequence",
+"text": "ripple: diss.receives(agbada.joke); diss.set('joke', 'will help us do the background');",
+"code": "diss.receives(agbada.joke); diss.set('joke', 'will help us do the background');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13",
 "other": null
 }
 ],
@@ -20631,6 +20651,16 @@
 "run": "run-6fb0c0",
 "card": "j20",
 "other": null
+},
+{
+"id": "wt_f93618148a",
+"kind": "state",
+"text": "Man tucks stupid: stupid man",
+"code": "man.tucks(stupid);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13",
+"other": null
 }
 ],
 "you": [
@@ -22275,6 +22305,16 @@
 "run": "run-175d",
 "card": "j16",
 "other": "vision"
+},
+{
+"id": "wt_43d28e4561",
+"kind": "state",
+"text": "Bisola interacts with agbada.",
+"code": "bisola.interactwith(agbada);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13",
+"other": null
 }
 ],
 "started": [
@@ -22373,83 +22413,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_ceb0bf4634",
-"ts": "2026-12-07T16:33:55-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.telling); the_draughtsman.set('telling', 'i was telling him o');",
-"text": "ripple: the_draughtsman.receives(funmi.telling); the_draughtsman.set('telling', 'i was telling him o');",
-"author": "cos",
-"run": "run-175d",
-"card": "j17"
-},
-{
-"id": "wt_a801c1c84f",
-"ts": "2026-12-07T16:33:55-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'e go dey work, no: the ruler keeps two lengths and the …",
-"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'e go dey work, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
-"author": "cos",
-"run": "run-175d",
-"card": "j17"
-},
-{
-"id": "wt_9510a6a24f",
-"ts": "2026-12-07T16:33:55-0500",
-"a": null,
-"b": "dapo",
-"code": "dapo.receives(twgs.delicious); dapo.set('dapo_asks_the_shed_lamp_for', 'juniorboys - visuals don land o, no: the lamp dips; the line stays unfinished and his stool is f…",
-"text": "ripple: dapo.receives(twgs.delicious); dapo.set('dapo_asks_the_shed_lamp_for', 'juniorboys - visuals don land o, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"author": "cos",
-"run": "run-175d",
-"card": "j17"
-},
-{
-"id": "wt_c9cfeb0a24",
-"ts": "2026-12-07T16:33:55-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(yvsfdl.draughtsman); the_draughtsman.set('draughtsman', 'let the oyinboman to win you');",
-"text": "ripple: the_draughtsman.receives(yvsfdl.draughtsman); the_draughtsman.set('draughtsman', 'let the oyinboman to win you');",
-"author": "cos",
-"run": "run-175d",
-"card": "j17"
-},
-{
-"id": "wt_831d86d811",
-"ts": "2026-12-07T16:34:05-0500",
-"a": null,
-"b": "funmi",
-"code": "funmi.receives(pai.lamp); funmi.set('funmi_asks_the_draughtsman_for_the', 'line');",
-"text": "ripple: funmi.receives(pai.lamp); funmi.set('funmi_asks_the_draughtsman_for_the', 'line');",
-"author": "cos",
-"run": "run-175d",
-"card": "j19"
-},
-{
-"id": "wt_355d2b5ba0",
-"ts": "2026-12-07T16:34:05-0500",
-"a": null,
-"b": "anyway",
-"code": "anyway.receives(generative.clash); anyway.set('clash', 'dash again → code)');",
-"text": "ripple: anyway.receives(generative.clash); anyway.set('clash', 'dash again → code)');",
-"author": "cos",
-"run": "run-175d",
-"card": "j19"
-},
-{
-"id": "wt_05608102c6",
-"ts": "2026-12-07T16:34:05-0500",
-"a": null,
-"b": "anyway",
-"code": "anyway.receives(jesus.true_love_figure); anyway.set('true_love_figure', 'still want to hack jesus phone');",
-"text": "ripple: anyway.receives(jesus.true_love_figure); anyway.set('true_love_figure', 'still want to hack jesus phone');",
-"author": "cos",
-"run": "run-175d",
-"card": "j19"
-},
 {
 "id": "wt_b8bebd26ce",
 "ts": "2026-12-07T16:34:05-0500",
@@ -22812,6 +22775,83 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j12"
+},
+{
+"id": "wf_2d6bdd48f8",
+"ts": "2026-12-07T19:09:23-0500",
+"a": "seen",
+"b": "kerosene_lamp",
+"code": "seen.interactwith(kerosene_lamp){ kerosene_lamp.receives(seen.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_c4d452f042",
+"ts": "2026-12-07T19:12:07-0500",
+"a": "imm",
+"b": "cup",
+"code": "imm.interactwith(cup){ cup.receives(imm.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_604ba01a8d",
+"ts": "2026-12-07T19:13:04-0500",
+"a": "egbe",
+"b": "tie",
+"code": "egbe.interactwith(tie){ tie.receives(egbe.joke); tie.remembers(bisola, 'boss joke'); }",
+"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1"
+},
+{
+"id": "wf_7fc445704d",
+"ts": "2026-12-07T19:16:40-0500",
+"a": "plastic_sheet",
+"b": "hands",
+"code": "plastic_sheet.interactwith(hands){ plastic_sheet.db.copyto(hands); hands.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
+"text": "The plastic sheet ends up with the hands, still wet.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w5"
+},
+{
+"id": "wt_b8449df6f2",
+"ts": "2026-12-07T19:21:59-0500",
+"a": null,
+"b": "diss",
+"code": "diss.receives(agbada.joke); diss.set('joke', 'will help us do the background');",
+"text": "ripple: diss.receives(agbada.joke); diss.set('joke', 'will help us do the background');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13"
+},
+{
+"id": "wt_df8349442e",
+"ts": "2026-12-07T19:21:59-0500",
+"a": null,
+"b": "bicycle",
+"code": "bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
+"text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13"
+},
+{
+"id": "wt_3f5498595e",
+"ts": "2026-12-07T19:21:59-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
+"text": "ripple: juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j13"
 }
 ],
 "memories": [
@@ -22915,5 +22955,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:07:36-0500"
+"updated": "2026-12-07T19:22:01-0500"
 }

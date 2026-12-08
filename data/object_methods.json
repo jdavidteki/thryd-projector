@@ -67337,12 +67337,12 @@
      ],
      "consequence": "Bayo comes in late, still in his work boots, and tells everyone he has already promised a neighbour the use of your car tomorrow.",
      "consequence_job": "j12",
-     "resolved": "bayo.receives(what=bicyclejoke:Thing) from j11",
+     "resolved": "bayo.receives(what=juzzi:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bicyclejoke",
+       "instance": "juzzi",
        "from_run": "run-b9b963",
        "from_job": "j11",
        "source": "pick"
@@ -67435,12 +67435,12 @@
      ],
      "consequence": "What just happened: The younger boys turn up at the door with a speaker and a bag of suya, and before you can say no they have pulled you off the sofa.",
      "consequence_job": "j12",
-     "resolved": "bicycle.interactwith(what=bicyclejoke:Thing) from j11",
+     "resolved": "bicycle.interactwith(what=juzzi:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bicyclejoke",
+       "instance": "juzzi",
        "from_run": "run-b9b963",
        "from_job": "j11",
        "source": "pick"
@@ -67847,6 +67847,293 @@
    ],
    "faded": false,
    "last_run": "run-b9b963"
+  },
+  "agbada.receives": {
+   "object": "agbada",
+   "method": "receives",
+   "args": [
+    "bicycle.joke"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j13",
+    "card": "w13",
+    "title": "agbada.receives(bicycle.joke)",
+    "emoji": "🪙",
+    "at": "2026-12-07T19:21:58-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "agbada.receives(bicycle.joke)",
+     "emoji": "🪙",
+     "arg": "bicycle.joke",
+     "run": "run-b9b963",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "- kobams will help us do the background",
+       "year": "2026",
+       "id": "2024978689172086905"
+      }
+     ],
+     "consequence": "What just happened: You are helping them drag the speaker into the yard when Lateef announces that his cousin has agreed to handle the backdrop for the dinner.",
+     "consequence_job": "j14",
+     "resolved": "agbada.receives(what=bicyclejoke:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicyclejoke",
+       "from_run": "run-b9b963",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bicyclejoke",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "bicycle.receives",
+     "title": "bicycle.receives(agbada.joke)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bayo.receives",
+     "title": "bayo.receives(bicycle.joke)",
+     "run": "run-b9b963",
+     "job": "j11",
+     "at": "2026-12-07T18:44:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(dapo.anger)",
+     "run": "run-175d",
+     "job": "j20",
+     "at": "2026-12-07T17:32:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "pai.receives",
+     "title": "pai.receives(dapo.lamp)",
+     "run": "run-175d",
+     "job": "j19",
+     "at": "2026-12-07T16:34:05-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "bisola.interactwith": {
+   "object": "bisola",
+   "method": "interactwith",
+   "args": [
+    "agbada"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j13",
+    "card": "w13",
+    "title": "bisola.interactwith(agbada)",
+    "emoji": "🪤",
+    "at": "2026-12-07T19:21:58-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bisola.interactwith(agbada)",
+     "emoji": "🪤",
+     "arg": "agbada",
+     "run": "run-b9b963",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "- i dont think people know",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are helping them drag the speaker into the yard when Lateef announces that his cousin has agreed to handle the backdrop for the dinner.",
+     "consequence_job": "j14",
+     "resolved": "bisola.interactwith(what=bicyclejoke:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicyclejoke",
+       "from_run": "run-b9b963",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "agbada",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(bicycle)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bicycle.interactwith",
+     "title": "bicycle.interactwith(agbada)",
+     "run": "run-b9b963",
+     "job": "j11",
+     "at": "2026-12-07T18:44:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "church.interactwith",
+     "title": "church.interactwith(the_draughtsman)",
+     "run": "run-175d",
+     "job": "j20",
+     "at": "2026-12-07T17:32:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "started.interactwith",
+     "title": "started.interactwith(funmi)",
+     "run": "run-175d",
+     "job": "j17",
+     "at": "2026-12-07T16:33:55-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "man.tucks": {
+   "object": "man",
+   "method": "tucks",
+   "args": [
+    "stupid"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j13",
+    "card": "w13",
+    "title": "man.tucks(stupid)",
+    "emoji": "🫖",
+    "at": "2026-12-07T19:21:58-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "man.tucks(stupid)",
+     "emoji": "🫖",
+     "arg": "stupid",
+     "run": "run-b9b963",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "- what did you do? stupid man!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You are helping them drag the speaker into the yard when Lateef announces that his cousin has agreed to handle the backdrop for the dinner.",
+     "consequence_job": "j14",
+     "resolved": "man.tucks(what=stupid:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "stupid",
+       "from_run": "run-b9b963",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "stupid",
+      "first_run": "run-3a15d2",
+      "first_job": "j11"
+     }
+    ],
+    "text": "tucks(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "family.tucks",
+     "title": "family.tucks(truth)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.tucks",
+     "title": "juniorboys.tucks(life)",
+     "run": "run-b9b963",
+     "job": "j11",
+     "at": "2026-12-07T18:44:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yupepu.tucks",
+     "title": "yupepu.tucks(love)",
+     "run": "run-b9b963",
+     "job": "j10",
+     "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -72189,7 +72476,8 @@
    "person.rest"
   ],
   "agbada": [
-   "agbada.interactwith"
+   "agbada.interactwith",
+   "agbada.receives"
   ],
   "agboro": [
    "agboro.lan"
@@ -72275,7 +72563,8 @@
   "ayok_focus_figure": [
    "man.hide",
    "man.fight",
-   "man.arrive"
+   "man.arrive",
+   "man.tucks"
   ],
   "ayok_focus_figure_second": [
    "woman.interactwith",
@@ -72291,6 +72580,9 @@
    "baba.receives",
    "baba.bring",
    "baba.set"
+  ],
+  "back_row_chemistry_subject_fourth": [
+   "bisola.interactwith"
   ],
   "back_row_chemistry_subject_third": [
    "person.rest"
@@ -72351,6 +72643,9 @@
   ],
   "bimbo": [
    "bimbo.live"
+  ],
+  "bisola": [
+   "bisola.interactwith"
   ],
   "black_but_not_figure": [
    "person.rest"
@@ -72654,8 +72949,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -73052,6 +73347,9 @@
   ],
   "front_pew_mushin_subject_second": [
    "person.rest"
+  ],
+  "front_pew_mushin_subject_third": [
+   "bisola.interactwith"
   ],
   "front_step_house_subject_fifth": [
    "person.rest"
@@ -73688,7 +73986,8 @@
   "man": [
    "man.hide",
    "man.fight",
-   "man.arrive"
+   "man.arrive",
+   "man.tucks"
   ],
   "map": [
    "map.which"
@@ -75593,6 +75892,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -75870,6 +76172,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -76155,6 +76459,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -76512,6 +76819,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -79849,6 +80159,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -79867,6 +80180,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -80693,6 +81009,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -80836,6 +81155,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -82951,6 +83273,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -83071,6 +83396,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -83464,6 +83792,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -84122,6 +84453,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -84481,6 +84815,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -86197,6 +86534,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -86587,6 +86927,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -86832,6 +87175,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -86887,6 +87233,9 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -88606,6 +88955,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -88702,6 +89054,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -89619,6 +89974,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "family.tucks",
      "fly.remembers",
      "bicycle.interactwith",
@@ -89635,6 +89993,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -89985,6 +90346,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -90253,6 +90617,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -90497,6 +90864,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -90642,6 +91012,7 @@
     "from": "35d8f0e5eda3",
     "title": "1029. eskebetiolelele!!!!",
     "funcs": [
+     "man.tucks",
      "office.hide",
      "teo.respond"
     ]
@@ -91386,6 +91757,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -93773,6 +94147,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -93953,6 +94330,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -96732,6 +97112,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -96900,6 +97283,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -97695,6 +98081,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -97757,6 +98146,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -98513,6 +98905,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -99588,6 +99983,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -99761,6 +100159,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -100679,6 +101080,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -100951,6 +101355,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -101255,6 +101662,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -101375,6 +101785,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -101659,6 +102072,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -101824,6 +102240,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -104822,6 +105241,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -106298,6 +106720,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -106316,6 +106741,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -106334,6 +106762,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -106352,6 +106783,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -106370,6 +106804,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -106388,6 +106825,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "man.tucks",
+     "bisola.interactwith",
+     "agbada.receives",
      "juniorboys.remembers",
      "family.tucks",
      "juniorboys.tucks",
@@ -107469,7 +107909,10 @@
     "fly.remembers",
     "juniorboys.tucks",
     "family.tucks",
-    "juniorboys.remembers"
+    "juniorboys.remembers",
+    "agbada.receives",
+    "bisola.interactwith",
+    "man.tucks"
    ]
   },
   "run-bd649b": {
@@ -108684,7 +109127,8 @@
    "title": "1029. eskebetiolelele!!!!",
    "funcs": [
     "teo.respond",
-    "office.hide"
+    "office.hide",
+    "man.tucks"
    ],
    "runs": []
   },
@@ -109271,7 +109715,10 @@
     "fly.remembers",
     "juniorboys.tucks",
     "family.tucks",
-    "juniorboys.remembers"
+    "juniorboys.remembers",
+    "agbada.receives",
+    "bisola.interactwith",
+    "man.tucks"
    ],
    "runs": [
     "run-b9b963"
@@ -111641,7 +112088,8 @@
   "edabb8db520c": {
    "title": "818. [[just know]] [[that i am]] [[god]]",
    "funcs": [
-    "rock.isages"
+    "rock.isages",
+    "bisola.interactwith"
    ],
    "runs": []
   },
@@ -115016,7 +115464,8 @@
    "add.ask"
   ],
   "agbada": [
-   "agbada.interactwith"
+   "agbada.interactwith",
+   "agbada.receives"
   ],
   "agboro": [
    "agboro.lan"
@@ -115117,6 +115566,9 @@
   ],
   "bimbo": [
    "bimbo.live"
+  ],
+  "bisola": [
+   "bisola.interactwith"
   ],
   "blender": [
    "blender.line"
@@ -115917,7 +116369,8 @@
   "man": [
    "man.hide",
    "man.fight",
-   "man.arrive"
+   "man.arrive",
+   "man.tucks"
   ],
   "map": [
    "map.which"
@@ -117342,6 +117795,7 @@
   "yupepu": [],
   "bayo": [],
   "fly": [],
+  "bisola": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -117974,9 +118428,11 @@
    "agbada",
    "bayo",
    "bicycle",
+   "bisola",
    "family",
    "fly",
    "juniorboys",
+   "man",
    "oyinboman",
    "yupepu"
   ]
@@ -118005,5 +118461,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T19:09:30-05:00"
+ "updated": "2026-12-07T19:22:06-05:00"
 }
