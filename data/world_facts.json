@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_af72d0f7e0",
-"kind": "consequence",
-"text": "The red white cap leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "pdm.interactwith(red_white_cap){ red_white_cap.receives(pdm.code); red_white_cap.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "pdm"
-},
-{
 "id": "wf_aa8877958d",
 "kind": "consequence",
 "text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "j3",
 "other": "isl"
+},
+{
+"id": "wf_21741dcac2",
+"kind": "consequence",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seen.interactwith(red_white_cap){ red_white_cap.receives(seen.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "seen"
 },
 {
 "id": "wt_1115_2356_c",
@@ -22608,17 +22608,6 @@
 },
 "consequences": [
 {
-"id": "wf_0e72674bcf",
-"ts": "2026-12-07T21:39:23-0500",
-"a": "bus",
-"b": "friend",
-"code": "bus.interactwith(friend){ friend.receives(bus.something); }",
-"text": "The friend now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
 "id": "wf_9b101628d5",
 "ts": "2026-12-07T21:40:21-0500",
 "a": "egbe",
@@ -23046,6 +23035,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j7"
+},
+{
+"id": "wf_21741dcac2",
+"ts": "2026-12-08T01:56:04-0500",
+"a": "seen",
+"b": "red_white_cap",
+"code": "seen.interactwith(red_white_cap){ red_white_cap.receives(seen.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23149,5 +23149,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T01:50:37-0500"
+"updated": "2026-12-08T01:56:04-0500"
 }
