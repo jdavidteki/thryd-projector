@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wt_7aec0dae63",
-"kind": "consequence",
-"text": "Back at the hall Ronke drops the first coins of the new àjọ round into the cooler's empty tin, paid from her orange money.",
-"code": "ronke.interactwith(pure_water_cooler){ ronke.pays(pure_water_cooler, 'change tin'); … }",
-"author": "cos",
-"run": "story-4b1689",
-"card": "j171",
-"other": "ronke"
-},
-{
 "id": "wt_d3f339904c",
 "kind": "consequence",
 "text": "Ronke calls out the time, 9:46 pm, over the cooler, so the last sachets go before the hall is locked.",
@@ -843,6 +833,16 @@
 "run": "run-10dc",
 "card": "j17",
 "other": null
+},
+{
+"id": "wf_b3a549c5f6",
+"kind": "consequence",
+"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(pure_water_cooler){ pure_water_cooler.receives(yaba_bookshop.receipt); pure_water_cooler.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_61e16c7796",
@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_a7b1dbd73f",
-"kind": "consequence",
-"text": "With the streetlights off since the generator cut out, the danfo speaker parked outside the hall carries the Ikorodu FM late bulletin, and people stand under the dark poles to hear it.",
-"code": "danfo_speaker.interactwith(streetlights){ danfo_speaker.plays(streetlights, 'ikorodu fm late bulletin'); streetlights.state('off since the generator cut out'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j44",
-"other": "danfo_speaker"
-},
-{
 "id": "wf_b6f7b3108d",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1113,6 +1103,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_3a1462f787",
+"kind": "consequence",
+"text": "The streetlights now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
+"code": "laakl.interactwith(streetlights){ streetlights.receives(laakl.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "laakl"
 }
 ],
 "kerosene_lamp": [
@@ -9441,6 +9441,16 @@
 "run": "run-b9b963",
 "card": "j18",
 "other": null
+},
+{
+"id": "wf_3df8aa608a",
+"kind": "consequence",
+"text": "In the backyard the ball is bounced against the wall and Ejiro counts out loud, so the genius that asked how many bounces would make it a genius takes in the struck line's measure and the count begins.",
+"code": "line.interactwith(genius){ genius.receives(line, 'strike_measure'); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
+"other": "line"
 }
 ],
 "carbohydrates_maggi": [
@@ -9859,16 +9869,6 @@
 ],
 "cooler": [
 {
-"id": "wf_15740afbc5",
-"kind": "consequence",
-"text": "The cooler leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "notnotnotnotyn_apr.interactwith(cooler){ cooler.receives(notnotnotnotyn_apr.code); cooler.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j2",
-"other": "notnotnotnotyn_apr"
-},
-{
 "id": "wt_b8b0059069",
 "kind": "consequence",
 "text": "At the office the cooler lid stays shut: Mama Ronke, who sniffed the cooler at the border the day before, keeps a hand on it through 11 rests in one meeting.",
@@ -9907,6 +9907,16 @@
 "run": "run-175d",
 "card": "j20",
 "other": null
+},
+{
+"id": "wf_4c19791d75",
+"kind": "consequence",
+"text": "While j22 waits, two figures arrive at the cooler, so the cooler, whose lid was opened again for visitors in run-175d, counts two arrivals.",
+"code": "ejiro.interactwith(cooler){ cooler.receives(ejiro, 'palm_score'); cooler.set('arrivals', '2 figures arrived at the cooler while j22 was open'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": "ejiro"
 }
 ],
 "teach": [
@@ -18879,16 +18889,6 @@
 ],
 "ejiro": [
 {
-"id": "wt_77b931eee7",
-"kind": "func_call",
-"text": "The ejiro hears it (because person.rest(what=open:Thing) from j14).",
-"code": "ejiro.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-9780ba",
-"card": "w14",
-"other": null
-},
-{
 "id": "wf_d0f331f32f",
 "kind": "consequence",
 "text": "The ejiro now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
@@ -18927,6 +18927,16 @@
 "run": "run-888ea9",
 "card": "w7",
 "other": null
+},
+{
+"id": "wf_9890276858",
+"kind": "consequence",
+"text": "Nobody keeps score after the ball rolls under the car, but Ejiro writes 63 on his palm with a biro, so the count from the wall now sits on his hand.",
+"code": "genius.interactwith(ejiro){ ejiro.receives(genius, 'counted'); ejiro.set('palm_score', '63, written on his palm with a biro, nobody keeps score after that'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": "genius"
 }
 ],
 "trvotn": [
@@ -22505,6 +22515,16 @@
 "run": "run-175d",
 "card": "j20",
 "other": null
+},
+{
+"id": "wf_62f123d51e",
+"kind": "consequence",
+"text": "In the shed the line is struck at 500, the same 500 the gutter was set to at j12, so the line now carries the gutter's measure.",
+"code": "gutter.interactwith(line){ line.receives(gutter, 'setwidth'); line.set('strike_measure', '500, the same 500 the gutter was set to at j12'); }",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": "gutter"
 }
 ],
 "lateef": [
@@ -22639,83 +22659,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_4eb1eb417d",
-"ts": "2026-12-07T22:07:24-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
-"text": "ripple: juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j18"
-},
-{
-"id": "wt_f88788c209",
-"ts": "2026-12-07T22:07:24-0500",
-"a": null,
-"b": "called",
-"code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
-"text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j18"
-},
-{
-"id": "wt_eb213fc5e1",
-"ts": "2026-12-07T22:07:24-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
-"text": "ripple: juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j18"
-},
-{
-"id": "wf_1d9833e1c6",
-"ts": "2026-12-07T22:11:23-0500",
-"a": "ttb",
-"b": "mean",
-"code": "ttb.interactwith(mean){ mean.receives(ttb.code); mean.remembers(ejiro, 'juju code'); mean.tucks(ttb, 'ttb note into the brown envelope'); }",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the mean, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_cbc90630ad",
-"ts": "2026-12-07T22:12:21-0500",
-"a": "yaba_bukka_counter",
-"b": "red_white_cap",
-"code": "yaba_bukka_counter.interactwith(red_white_cap){ red_white_cap.receives(yaba_bukka_counter.rice); red_white_cap.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The red white cap leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
-"id": "wf_f411547393",
-"ts": "2026-12-07T22:16:02-0500",
-"a": "bird",
-"b": "plastic_sheet",
-"code": "bird.interactwith(plastic_sheet){ plastic_sheet.receives(bird.something); }",
-"text": "The plastic sheet now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w23"
-},
-{
-"id": "wt_8d382d4d81",
-"ts": "2026-12-07T22:17:46-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(wife.mai); juniorboys.set('juzzi', 'nack wife jare, what you mean i juss sinned');",
-"text": "ripple: juniorboys.receives(wife.mai); juniorboys.set('juzzi', 'nack wife jare, what you mean i juss sinned');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j19"
-},
 {
 "id": "wt_ad1fe20c35",
 "ts": "2026-12-07T22:17:46-0500",
@@ -23078,6 +23021,83 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_b3a549c5f6",
+"ts": "2026-12-08T10:44:40-0500",
+"a": "yaba_bookshop",
+"b": "pure_water_cooler",
+"code": "yaba_bookshop.interactwith(pure_water_cooler){ pure_water_cooler.receives(yaba_bookshop.receipt); pure_water_cooler.remembers(bisola, 'senator receipt'); }",
+"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_3a1462f787",
+"ts": "2026-12-08T10:48:28-0500",
+"a": "laakl",
+"b": "streetlights",
+"code": "laakl.interactwith(streetlights){ streetlights.receives(laakl.something); }",
+"text": "The streetlights now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
+},
+{
+"id": "wf_62f123d51e",
+"ts": "2026-12-08T10:49:18-0500",
+"a": "gutter",
+"b": "line",
+"code": "gutter.interactwith(line){ line.receives(gutter, 'setwidth'); line.set('strike_measure', '500, the same 500 the gutter was set to at j12'); }",
+"text": "In the shed the line is struck at 500, the same 500 the gutter was set to at j12, so the line now carries the gutter's measure.",
+"author": "cos",
+"run": "run-175d",
+"card": "j20"
+},
+{
+"id": "wf_3df8aa608a",
+"ts": "2026-12-08T10:49:18-0500",
+"a": "line",
+"b": "genius",
+"code": "line.interactwith(genius){ genius.receives(line, 'strike_measure'); … }",
+"text": "In the backyard the ball is bounced against the wall and Ejiro counts out loud, so the genius that asked how many bounces would make it a genius takes in the struck line's measure and the count begins.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19"
+},
+{
+"id": "wf_9890276858",
+"ts": "2026-12-08T10:49:18-0500",
+"a": "genius",
+"b": "ejiro",
+"code": "genius.interactwith(ejiro){ ejiro.receives(genius, 'counted'); ejiro.set('palm_score', '63, written on his palm with a biro, nobody keeps score after that'); }",
+"text": "Nobody keeps score after the ball rolls under the car, but Ejiro writes 63 on his palm with a biro, so the count from the wall now sits on his hand.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wf_4c19791d75",
+"ts": "2026-12-08T10:49:18-0500",
+"a": "ejiro",
+"b": "cooler",
+"code": "ejiro.interactwith(cooler){ cooler.receives(ejiro, 'palm_score'); cooler.set('arrivals', '2 figures arrived at the cooler while j22 was open'); }",
+"text": "While j22 waits, two figures arrive at the cooler, so the cooler, whose lid was opened again for visitors in run-175d, counts two arrivals.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wf_a46d3c1854",
+"ts": "2026-12-08T10:49:18-0500",
+"a": "cooler",
+"b": "ronke",
+"code": "cooler.interactwith(ronke){ ronke.receives(cooler, 'arrivals'); … }",
+"text": "With two figures at the cooler, Mama Ronke lifts the lid and puts 1 wrap of egusi on a plate for the investor, and the cooler goes from 12 to 11.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
 }
 ],
 "memories": [
@@ -23181,5 +23201,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T10:40:40-0500"
+"updated": "2026-12-08T10:49:36-0500"
 }
