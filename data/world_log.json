@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "61eed265d6",
+   "head": "5503c4bdb4",
    "commits": [
     {
      "id": "4613d80e33",
@@ -5165,7 +5165,7 @@
      }
     },
     {
-     "id": "30b292616a",
+     "id": "809eab8fdd",
      "parent": "da80432d33",
      "branch": "run-b9b963",
      "job": "j18",
@@ -5181,16 +5181,64 @@
         "code": "chair.interactwith(streetlights){ streetlights.receives(chair.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_e9be7ab4d0",
+        "object": "genius",
+        "kind": "state",
+        "code": "genius.set('bounces', 'many bounces will make me a');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4eb1eb417d",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_87eceb360e",
+        "object": "juniorboys",
+        "kind": "state",
+        "code": "juniorboys.interactwith(fly);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f88788c209",
+        "object": "called",
+        "kind": "consequence",
+        "code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_30e5e91a6f",
+        "object": "yorubbbygehinny",
+        "kind": "state",
+        "code": "yorubbbygehinny.tucks(brush);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_eb213fc5e1",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
+      "facts_total": 7,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "61eed265d6",
-     "parent": "30b292616a",
+     "id": "5503c4bdb4",
+     "parent": "809eab8fdd",
      "branch": "run-b9b963",
      "job": "j22",
      "at": "2026-12-07T19:28:16-0500",
@@ -50125,7 +50173,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "61eed265d6",
+  "run-b9b963": "5503c4bdb4",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -50158,5 +50206,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 436,
- "updated": "2026-12-07T21:57:55-05:00"
+ "updated": "2026-12-07T22:07:50-05:00"
 }

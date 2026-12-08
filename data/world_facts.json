@@ -3023,36 +3023,6 @@
 ],
 "juniorboys": [
 {
-"id": "wf_470e3acd44",
-"kind": "consequence",
-"text": "The juniorboys leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(juniorboys){ juniorboys.receives(yaba_bukka_counter.rice); juniorboys.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
-"id": "wt_cfa4b8a65f",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
-"code": "juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_000d7fa4e5",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
-"code": "juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_67be5ab108",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
@@ -3070,6 +3040,36 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_4eb1eb417d",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
+"code": "juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_87eceb360e",
+"kind": "state",
+"text": "Juniorboys interacts with fly.",
+"code": "juniorboys.interactwith(fly);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_eb213fc5e1",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
+"code": "juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18",
 "other": null
 }
 ],
@@ -3235,16 +3235,6 @@
 ],
 "called": [
 {
-"id": "wf_e6ce0f6467",
-"kind": "consequence",
-"text": "The called leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it.",
-"code": "streetlights.interactwith(called){ called.receives(streetlights.envelope); called.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "streetlights"
-},
-{
 "id": "wf_e9595d7352",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
@@ -3282,6 +3272,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j11",
+"other": null
+},
+{
+"id": "wt_f88788c209",
+"kind": "consequence",
+"text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
+"code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18",
 "other": null
 }
 ],
@@ -9225,16 +9225,6 @@
 ],
 "yorubbbygehinny": [
 {
-"id": "wt_f0bfb414aa",
-"kind": "func_call",
-"text": "Someone at the projector tapped the computer village subject and called yorubbbygehinny.getAgenda() from its agenda run-2eb42d, first seated in run-2eb42d j17.",
-"code": "yorubbbygehinny.getAgenda();",
-"author": "projector",
-"run": "run-2eb42d",
-"card": "w17",
-"other": null
-},
-{
 "id": "wt_eaef22b291",
 "kind": "func_call",
 "text": "Someone at the projector tapped the computer village subject and called yorubbbygehinny.getAgenda() from its agenda run-2eb42d, first seated in run-2eb42d j17.",
@@ -9272,6 +9262,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_30e5e91a6f",
+"kind": "state",
+"text": "Yorubbbygehinny tucks brush: you need to brush your teeth",
+"code": "yorubbbygehinny.tucks(brush);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18",
 "other": null
 }
 ],
@@ -9401,6 +9401,16 @@
 "run": "run-2eb42d",
 "card": "w6",
 "other": "chair"
+},
+{
+"id": "wt_e9be7ab4d0",
+"kind": "state",
+"text": "Genius sets bounces: many bounces will make me a",
+"code": "genius.set('bounces', 'many bounces will make me a');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18",
+"other": null
 }
 ],
 "carbohydrates_maggi": [
@@ -22514,39 +22524,6 @@
 },
 "consequences": [
 {
-"id": "wf_096563d3a3",
-"ts": "2026-12-07T19:40:51-0500",
-"a": "pdm",
-"b": "bicycle",
-"code": "pdm.interactwith(bicycle){ bicycle.receives(pdm.code); bicycle.remembers(ejiro, 'juju code'); }",
-"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_d91bbcbf6c",
-"ts": "2026-12-07T19:45:21-0500",
-"a": "bus",
-"b": "laakl",
-"code": "bus.interactwith(laakl){ laakl.receives(bus.something); }",
-"text": "The laakl now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
-"id": "wf_5d4c59a229",
-"ts": "2026-12-07T19:46:21-0500",
-"a": "seen",
-"b": "laakl",
-"code": "seen.interactwith(laakl){ laakl.receives(seen.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_d7bec15230",
 "ts": "2026-12-07T19:49:58-0500",
 "a": "bus",
@@ -22952,6 +22929,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j9"
+},
+{
+"id": "wt_4eb1eb417d",
+"ts": "2026-12-07T22:07:24-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
+"text": "ripple: juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18"
+},
+{
+"id": "wt_f88788c209",
+"ts": "2026-12-07T22:07:24-0500",
+"a": null,
+"b": "called",
+"code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
+"text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18"
+},
+{
+"id": "wt_eb213fc5e1",
+"ts": "2026-12-07T22:07:24-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
+"text": "ripple: juniorboys.receives(yorubbbygehinny.brush); juniorboys.set('brush', 'you need to brush your teeth, make juzzi');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j18"
 }
 ],
 "memories": [
@@ -23055,5 +23065,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T21:57:46-0500"
+"updated": "2026-12-07T22:07:46-0500"
 }
