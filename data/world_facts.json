@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_bbd8e2dfa8",
-"kind": "consequence",
-"text": "The plastic sheet now remembers the wiitbaw: The customer typed [[wiitbaw]] on run-qa j1.",
-"code": "wiitbaw.interactwith(plastic_sheet){ plastic_sheet.receives(wiitbaw.something); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j1",
-"other": "wiitbaw"
-},
-{
 "id": "wf_99a2b3e11d",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-2eb42d",
 "card": "j6",
 "other": "mlkahb"
+},
+{
+"id": "wf_f1e21eb3f6",
+"kind": "consequence",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the plastic sheet, which is still wet.",
+"code": "yaba_bukka_counter.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bukka_counter.rice); plastic_sheet.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "red_white_cap": [
@@ -3761,16 +3761,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_1080c12e9f",
-"kind": "func_call",
-"text": "The oyinboman hears it (because person.rest(what=dapolamp:Thing) from j12).",
-"code": "oyinboman.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_8488b9469e",
 "kind": "func_call",
 "text": "The oyinboman hears it (because person.rest(what=dapolamp:Thing) from j12).",
@@ -3809,6 +3799,16 @@
 "run": "run-b9b963",
 "card": "j14",
 "other": null
+},
+{
+"id": "wf_51ca11a476",
+"kind": "consequence",
+"text": "The oyinboman leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"code": "yaba_bukka_counter.interactwith(oyinboman){ oyinboman.receives(yaba_bukka_counter.rice); oyinboman.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "mean": [
@@ -22472,28 +22472,6 @@
 },
 "consequences": [
 {
-"id": "wt_0abe725b06",
-"ts": "2026-12-07T18:44:10-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(bicycle.state); danfo_speaker.set('state', 'don\\'t already know these things');",
-"text": "ripple: danfo_speaker.receives(bicycle.state); danfo_speaker.set('state', 'don\\'t already know these things');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11"
-},
-{
-"id": "wt_da529c3587",
-"ts": "2026-12-07T18:44:10-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bayo.joke); agbada.set('joke', 'bayo');",
-"text": "ripple: agbada.receives(bayo.joke); agbada.set('joke', 'bayo');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11"
-},
-{
 "id": "wt_5ce5611f4a",
 "ts": "2026-12-07T18:44:10-0500",
 "a": null,
@@ -22910,6 +22888,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j16"
+},
+{
+"id": "wf_f1e21eb3f6",
+"ts": "2026-12-07T20:19:07-0500",
+"a": "yaba_bukka_counter",
+"b": "plastic_sheet",
+"code": "yaba_bukka_counter.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bukka_counter.rice); plastic_sheet.remembers(bisola, 'plate of jollof rice'); }",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the plastic sheet, which is still wet.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
+},
+{
+"id": "wf_51ca11a476",
+"ts": "2026-12-07T20:20:04-0500",
+"a": "yaba_bukka_counter",
+"b": "oyinboman",
+"code": "yaba_bukka_counter.interactwith(oyinboman){ oyinboman.receives(yaba_bukka_counter.rice); oyinboman.remembers(bisola, 'plate of jollof rice'); }",
+"text": "The oyinboman leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -23013,5 +23013,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T20:14:37-0500"
+"updated": "2026-12-07T20:20:04-0500"
 }
