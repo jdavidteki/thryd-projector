@@ -1285,16 +1285,6 @@
 ],
 "yaba_bukka_counter": [
 {
-"id": "wf_2cb6c1bd67",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the yaba bukka counter, and Kunle reads the name twice.",
-"code": "red_white.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(red_white.envelope); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "red_white"
-},
-{
 "id": "wf_bbcb386306",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
@@ -1303,6 +1293,16 @@
 "run": "run-g1-B",
 "card": "j6",
 "other": "surulere_party_hall"
+},
+{
+"id": "wf_bf8373c572",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"code": "pdm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(pdm.code); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "pdm"
 },
 {
 "id": "wt_4e525b9c48",
@@ -22472,17 +22472,6 @@
 },
 "consequences": [
 {
-"id": "wt_2a958f9fa3",
-"ts": "2026-12-07T19:07:29-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
-"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12"
-},
-{
 "id": "wt_bfed645eda",
 "ts": "2026-12-07T19:07:29-0500",
 "a": null,
@@ -22910,6 +22899,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j7"
+},
+{
+"id": "wf_bf8373c572",
+"ts": "2026-12-07T21:35:38-0500",
+"a": "pdm",
+"b": "yaba_bukka_counter",
+"code": "pdm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(pdm.code); … }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
 }
 ],
 "memories": [
@@ -23013,5 +23013,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T20:53:27-0500"
+"updated": "2026-12-07T21:35:38-0500"
 }
