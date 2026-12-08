@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wt_80dcb447f0",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
-"code": "danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_ac93bcddbc",
 "kind": "consequence",
 "text": "ripple: danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j17",
 "other": null
+},
+{
+"id": "wf_663b24ed01",
+"kind": "consequence",
+"text": "The danfo speaker now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
+"code": "laakl.interactwith(danfo_speaker){ danfo_speaker.receives(laakl.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "laakl"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_50dfd9800a",
+"id": "wf_0c3fefb344",
 "kind": "consequence",
-"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up with the kerosene lamp, which is still lit.",
-"code": "isl.interactwith(kerosene_lamp){ kerosene_lamp.receives(isl.question); kerosene_lamp.remembers(kunle, 'worm question'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
+"code": "mean.interactwith(kerosene_lamp){ kerosene_lamp.receives(mean.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j3",
-"other": "isl"
+"card": "j6",
+"other": "mean"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -22608,28 +22608,6 @@
 },
 "consequences": [
 {
-"id": "wf_fa43a9e610",
-"ts": "2026-12-07T21:43:14-0500",
-"a": "juss",
-"b": "laptop",
-"code": "juss.interactwith(laptop){ laptop.receives(juss.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_0ab385b1b6",
-"ts": "2026-12-07T21:48:39-0500",
-"a": "ttb",
-"b": "imm",
-"code": "ttb.interactwith(imm){ imm.receives(ttb.code); imm.remembers(ejiro, 'juju code'); imm.tucks(ttb, 'ttb note into the brown envelope'); }",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the imm, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
 "id": "wt_690e7c1200",
 "ts": "2026-12-07T21:52:37-0500",
 "a": null,
@@ -23046,6 +23024,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_0c3fefb344",
+"ts": "2026-12-08T02:17:47-0500",
+"a": "mean",
+"b": "kerosene_lamp",
+"code": "mean.interactwith(kerosene_lamp){ kerosene_lamp.receives(mean.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_663b24ed01",
+"ts": "2026-12-08T02:23:11-0500",
+"a": "laakl",
+"b": "danfo_speaker",
+"code": "laakl.interactwith(danfo_speaker){ danfo_speaker.receives(laakl.something); }",
+"text": "The danfo speaker now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -23149,5 +23149,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T02:08:49-0500"
+"updated": "2026-12-08T02:23:11-0500"
 }
