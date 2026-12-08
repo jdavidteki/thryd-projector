@@ -2529,16 +2529,6 @@
 ],
 "hands": [
 {
-"id": "wf_8cdc82d60e",
-"kind": "memory",
-"text": "The hands at bowl at Mama Ronke's door: washed before he ate with the elders.",
-"code": "hands.state('washed before he ate with the elders');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": null
-},
-{
 "id": "wf_8026b9cec1",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the hands, which is still washed before he ate with the elders.",
@@ -2577,6 +2567,16 @@
 "run": "run-b9b963",
 "card": "w5",
 "other": "plastic_sheet"
+},
+{
+"id": "wf_3dca7b9cbf",
+"kind": "consequence",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the hands, which is still washed before he ate with the elders.",
+"code": "yaba_bukka_counter.interactwith(hands){ hands.receives(yaba_bukka_counter.rice); hands.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "seen": [
@@ -22450,17 +22450,6 @@
 },
 "consequences": [
 {
-"id": "wf_1380192268",
-"ts": "2026-12-07T18:25:09-0500",
-"a": "diss",
-"b": "hands",
-"code": "diss.interactwith(hands){ hands.receives(diss.change); hands.remembers(taiwo, 'change'); }",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the hands, which is still washed before he ate with the elders.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9"
-},
-{
 "id": "wf_dbb3f25c16",
 "ts": "2026-12-07T18:34:57-0500",
 "a": "imm",
@@ -22888,6 +22877,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_3dca7b9cbf",
+"ts": "2026-12-07T20:06:27-0500",
+"a": "yaba_bukka_counter",
+"b": "hands",
+"code": "yaba_bukka_counter.interactwith(hands){ hands.receives(yaba_bukka_counter.rice); hands.remembers(bisola, 'plate of jollof rice'); }",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the hands, which is still washed before he ate with the elders.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -22991,5 +22991,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:59:11-0500"
+"updated": "2026-12-07T20:06:27-0500"
 }
