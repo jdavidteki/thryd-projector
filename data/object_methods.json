@@ -38753,10 +38753,12 @@
     "match.setwatery",
     "football.care",
     "match.care",
-    "baba.care"
+    "baba.care",
+    "agbada.joke"
    ],
    "runs": [
-    "run-606ed7"
+    "run-606ed7",
+    "run-b9b963"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -38766,8 +38768,29 @@
     "emoji": "♟️",
     "at": "2026-11-29T13:55:04-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "home.receives(agbada.joke)",
+     "emoji": "🛶",
+     "arg": "agbada.joke",
+     "run": "run-b9b963",
+     "job": "j21",
+     "tweets": [],
+     "consequence": "What just happened: Lateef leans back on the cushion and grins at Ejiro like the last hour never happened.",
+     "consequence_job": "j22",
+     "resolved": "home.receives(what=agbadajoke:Thing) from j21",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agbadajoke",
+       "from_run": "run-b9b963",
+       "from_job": "j21",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "home.receives(baba.care)",
      "emoji": "🐖",
@@ -38885,40 +38908,40 @@
    "receiver_class": "Place",
    "prior": [
     {
-     "id": "home.receives",
-     "title": "home.receives(match.care)",
-     "run": "run-606ed7",
-     "job": "j21",
-     "at": "2026-11-30T02:28:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(match.care)",
-     "run": "run-606ed7",
-     "job": "j20",
-     "at": "2026-11-30T02:26:31-05:00",
-     "why": "same method"
-    },
-    {
      "id": "thryd.receives",
-     "title": "thryd.receives(football.care)",
-     "run": "run-606ed7",
+     "title": "thryd.receives(isl.mean)",
+     "run": "run-b9b963",
      "job": "j19",
-     "at": "2026-11-30T01:45:54-05:00",
+     "at": "2026-12-07T22:17:46-05:00",
      "why": "same method"
     },
     {
-     "id": "home.receives",
-     "title": "home.receives(football.care)",
-     "run": "run-606ed7",
-     "job": "j18",
-     "at": "2026-11-30T01:31:23-05:00",
+     "id": "children.receives",
+     "title": "children.receives(danfo_speaker.love)",
+     "run": "run-b9b963",
+     "job": "j17",
+     "at": "2026-12-07T21:52:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.receives",
+     "title": "agbada.receives(bicycle.joke)",
+     "run": "run-b9b963",
+     "job": "j16",
+     "at": "2026-12-07T20:13:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bicycle.receives",
+     "title": "bicycle.receives(agbada.joke)",
+     "run": "run-b9b963",
+     "job": "j15",
+     "at": "2026-12-07T19:56:00-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-606ed7"
+   "faded": false,
+   "last_run": "run-b9b963"
   },
   "football.interactwith": {
    "object": "football",
@@ -67113,12 +67136,12 @@
      ],
      "consequence": "You are the neighbour leaning over the low wall when Ejiro points down the street at a boy wobbling past on a borrowed bicycle, his oversized agbada flapping like a sail.",
      "consequence_job": "j16",
-     "resolved": "bicycle.receives(what=agbadajoke:Thing) from j15",
+     "resolved": "bicycle.receives(what=bicycle:Thing) from j15",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "agbadajoke",
+       "instance": "bicycle",
        "from_run": "run-b9b963",
        "from_job": "j15",
        "source": "pick"
@@ -69617,6 +69640,300 @@
      "run": "run-175d",
      "job": "j19",
      "at": "2026-12-07T16:34:05-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "boss.remembers": {
+   "object": "boss",
+   "method": "remembers",
+   "args": [
+    "lez"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j21",
+    "card": "w21",
+    "title": "boss.remembers(lez)",
+    "emoji": "🎳",
+    "at": "2026-12-08T01:41:59-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "boss.remembers(lez)",
+     "emoji": "🎳",
+     "arg": "lez",
+     "run": "run-b9b963",
+     "job": "j21",
+     "tweets": [
+      {
+       "text": "[[egbe]] - ok, lez go back to me being ure boss",
+       "year": "2025"
+      }
+     ],
+     "consequence": "He taps the table twice and announces that the soft talk is over and he is the boss again, the way it was before the week apart.",
+     "consequence_job": "j22",
+     "resolved": "boss.remembers(what=lez:Thing) from j21",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "lez",
+       "from_run": "run-b9b963",
+       "from_job": "j21",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "lez",
+      "first_run": "run-b9b963",
+      "first_job": "j21"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "reuters.remembers",
+     "title": "reuters.remembers(reports)",
+     "run": "run-b9b963",
+     "job": "j15",
+     "at": "2026-12-07T19:56:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "hayest.remembers",
+     "title": "hayest.remembers(graduate)",
+     "run": "run-b9b963",
+     "job": "j14",
+     "at": "2026-12-07T19:36:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.remembers",
+     "title": "juniorboys.remembers(mean)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "fly.remembers",
+     "title": "fly.remembers(juzzi)",
+     "run": "run-b9b963",
+     "job": "j11",
+     "at": "2026-12-07T18:44:10-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "truth.interactwith": {
+   "object": "truth",
+   "method": "interactwith",
+   "args": [
+    "juniorboys"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j21",
+    "card": "w21",
+    "title": "truth.interactwith(juniorboys)",
+    "emoji": "🧩",
+    "at": "2026-12-08T01:41:59-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "truth.interactwith(juniorboys)",
+     "emoji": "🧩",
+     "arg": "juniorboys",
+     "run": "run-b9b963",
+     "job": "j21",
+     "tweets": [
+      {
+       "text": "for the white man must be truth and must no other.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: Lateef leans back on the cushion and grins at Ejiro like the last hour never happened.",
+     "consequence_job": "j22",
+     "resolved": "truth.interactwith(who=man:Person) from j20",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "man",
+       "from_run": "run-b9b963",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "juniorboys",
+      "first_run": "run-cb805f",
+      "first_job": "j10"
+     }
+    ],
+    "text": "interactwith(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "juniorboys.interactwith",
+     "title": "juniorboys.interactwith(man)",
+     "run": "run-b9b963",
+     "job": "j20",
+     "at": "2026-12-07T22:34:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.interactwith",
+     "title": "juniorboys.interactwith(fly)",
+     "run": "run-b9b963",
+     "job": "j18",
+     "at": "2026-12-07T22:07:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "danfo_speaker.interactwith",
+     "title": "danfo_speaker.interactwith(yupepu)",
+     "run": "run-b9b963",
+     "job": "j17",
+     "at": "2026-12-07T21:52:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bisola.interactwith",
+     "title": "bisola.interactwith(agbada)",
+     "run": "run-b9b963",
+     "job": "j16",
+     "at": "2026-12-07T20:13:52-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "woman.set": {
+   "object": "woman",
+   "method": "set",
+   "args": [
+    "collect"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j21",
+    "card": "w21",
+    "title": "woman.set(collect)",
+    "emoji": "♟️",
+    "at": "2026-12-08T01:41:59-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "woman.set(collect)",
+     "emoji": "♟️",
+     "arg": "collect",
+     "run": "run-b9b963",
+     "job": "j21",
+     "tweets": [
+      {
+       "text": "-- na so i take collect your woman",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: Lateef leans back on the cushion and grins at Ejiro like the last hour never happened.",
+     "consequence_job": "j22",
+     "resolved": "woman.set(what=collect:Thing) from j21",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "collect",
+       "from_run": "run-b9b963",
+       "from_job": "j21",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "collect",
+      "first_run": "run-b9b963",
+      "first_job": "j21"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "abeokutakodes.set",
+     "title": "abeokutakodes.set(order)",
+     "run": "run-b9b963",
+     "job": "j20",
+     "at": "2026-12-07T22:34:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wife.set",
+     "title": "wife.set(mai)",
+     "run": "run-b9b963",
+     "job": "j19",
+     "at": "2026-12-07T22:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "genius.set",
+     "title": "genius.set(bounces)",
+     "run": "run-b9b963",
+     "job": "j18",
+     "at": "2026-12-07T22:07:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.set",
+     "title": "life.set(style)",
+     "run": "run-175d",
+     "job": "j20",
+     "at": "2026-12-07T17:32:23-05:00",
      "why": "same method"
     }
    ],
@@ -74060,6 +74377,7 @@
   "ayok_focus_figure_second": [
    "woman.interactwith",
    "woman.keep",
+   "woman.set",
    "woman.setname"
   ],
   "baba": [
@@ -74153,6 +74471,9 @@
   ],
   "bobo": [
    "bobo.on"
+  ],
+  "boss": [
+   "boss.remembers"
   ],
   "bow_charter_boat_subject": [
    "person.rest"
@@ -74444,8 +74765,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -76572,7 +76893,8 @@
    "person.rest"
   ],
   "truth": [
-   "truth.without"
+   "truth.without",
+   "truth.interactwith"
   ],
   "tsc": [
    "tsc.set"
@@ -76748,6 +77070,7 @@
   "woman": [
    "woman.interactwith",
    "woman.keep",
+   "woman.set",
    "woman.setname"
   ],
   "woman_big_nyash_figure": [
@@ -77409,6 +77732,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -77436,7 +77762,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -77704,6 +78031,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -77729,7 +78059,8 @@
      "oyinboman.remembers",
      "bicycle.receives",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -78006,6 +78337,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -78033,7 +78367,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -78389,6 +78724,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -78416,7 +78754,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -81752,6 +82091,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -81779,7 +82121,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -81788,6 +82131,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -81815,7 +82161,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -82632,6 +82979,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -82659,7 +83009,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -82793,6 +83144,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -82820,7 +83174,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -84928,6 +85283,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -84955,7 +85313,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -85066,6 +85425,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -85093,7 +85455,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -85477,6 +85840,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -85503,7 +85869,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -86152,6 +86519,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -86179,7 +86549,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -86529,6 +86900,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -86556,7 +86930,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -88263,6 +88638,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -88290,7 +88668,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -88671,6 +89050,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -88698,7 +89080,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -88934,6 +89317,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -88961,7 +89347,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -89007,6 +89394,9 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -89034,7 +89424,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -90745,6 +91136,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -90772,7 +91166,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -90859,6 +91254,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -90886,7 +91284,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -91794,6 +92193,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -91818,7 +92220,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -91827,6 +92230,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -91854,7 +92260,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -92195,6 +92602,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -92222,7 +92632,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -92481,6 +92892,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -92508,7 +92922,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -92743,6 +93158,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -92770,7 +93188,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -93652,6 +94071,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -93679,7 +94101,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -96057,6 +96480,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -96084,7 +96510,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -96255,6 +96682,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -96282,7 +96712,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -99052,6 +99483,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -99077,7 +99511,8 @@
      "yupepu.tucks",
      "bicycle.receives",
      "agbada.interactwith",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -99237,6 +99672,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -99264,7 +99702,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -100050,6 +100489,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -100077,7 +100519,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -100130,6 +100573,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -100157,7 +100603,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -100904,6 +101351,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -100931,7 +101381,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -101997,6 +102448,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -102024,7 +102478,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -102188,6 +102643,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -102215,7 +102673,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -102813,6 +103272,7 @@
     "from": "35e37a321959",
     "title": "803. satan don fall for gutter",
     "funcs": [
+     "boss.remembers",
      "heat.break",
      "god.give",
      "now.see",
@@ -103124,6 +103584,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -103151,7 +103614,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -103414,6 +103878,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -103441,7 +103908,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -103736,6 +104204,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -103763,7 +104234,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -103874,6 +104346,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -103901,7 +104376,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -104176,6 +104652,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -104203,7 +104682,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -104359,6 +104839,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -104386,7 +104869,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -107385,6 +107869,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -107412,7 +107899,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    },
    {
@@ -108156,6 +108644,7 @@
     "from": "db02d908b461",
     "title": "823. your wife will understand",
     "funcs": [
+     "woman.set",
      "seniorgehs.give",
      "eez.like",
      "yuwa.best",
@@ -108879,6 +109368,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -108906,7 +109398,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -108915,6 +109408,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -108942,7 +109438,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -108951,6 +109448,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -108978,7 +109478,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -108987,6 +109488,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -109014,7 +109518,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -109023,6 +109528,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -109050,7 +109558,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -109059,6 +109568,9 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "woman.set",
+     "truth.interactwith",
+     "boss.remembers",
      "abeokutakodes.set",
      "wife.set",
      "yorubbbygehinny.tucks",
@@ -109086,7 +109598,8 @@
      "bicycle.receives",
      "agbada.interactwith",
      "oyinboman.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "home.receives"
     ]
    }
   ],
@@ -110149,6 +110662,7 @@
   "run-b9b963": {
    "safe": "55f46fe3bc3b",
    "funcs": [
+    "home.receives",
     "thryd.receives",
     "oyinboman.receives",
     "agbada.interactwith",
@@ -110176,7 +110690,10 @@
     "juniorboys.interactwith",
     "yorubbbygehinny.tucks",
     "wife.set",
-    "abeokutakodes.set"
+    "abeokutakodes.set",
+    "boss.remembers",
+    "truth.interactwith",
+    "woman.set"
    ]
   },
   "run-bd649b": {
@@ -111405,7 +111922,8 @@
     "ronke.say",
     "now.see",
     "god.give",
-    "heat.break"
+    "heat.break",
+    "boss.remembers"
    ],
    "runs": [
     "run-7c51d3"
@@ -111973,6 +112491,7 @@
   "55f46fe3bc3b": {
    "title": "923. happiness is juss texted me today",
    "funcs": [
+    "home.receives",
     "thryd.receives",
     "oyinboman.receives",
     "agbada.interactwith",
@@ -112000,7 +112519,10 @@
     "juniorboys.interactwith",
     "yorubbbygehinny.tucks",
     "wife.set",
-    "abeokutakodes.set"
+    "abeokutakodes.set",
+    "boss.remembers",
+    "truth.interactwith",
+    "woman.set"
    ],
    "runs": [
     "run-b9b963"
@@ -112052,6 +112574,13 @@
    "title": "juniorboys.thryd(jbs)",
    "funcs": [
     "match.need"
+   ],
+   "runs": []
+  },
+  "5dbd91b05ba1": {
+   "title": "sanitation1: soul",
+   "funcs": [
+    "truth.interactwith"
    ],
    "runs": []
   },
@@ -114171,7 +114700,8 @@
     "boze.watch",
     "yuwa.best",
     "eez.like",
-    "seniorgehs.give"
+    "seniorgehs.give",
+    "woman.set"
    ],
    "runs": []
   },
@@ -116176,6 +116706,9 @@
   "1*8uKFVu2-2H0t2BjIjiBl7g.gif": [
    "9e60097b53d0"
   ],
+  "1*3WHlvWwsjJKC3eAsfYy3Zg.png": [
+   "5dbd91b05ba1"
+  ],
   "1*aJmwbr21km0T1Nn_J8o7PA.jpeg": [
    "bc444b42b956"
   ],
@@ -117936,6 +118469,9 @@
   "bobo": [
    "bobo.on"
   ],
+  "boss": [
+   "boss.remembers"
+  ],
   "boy": [
    "boy.tucks",
    "boy.alone"
@@ -119403,7 +119939,8 @@
    "travel.close"
   ],
   "truth": [
-   "truth.without"
+   "truth.without",
+   "truth.interactwith"
   ],
   "tsc": [
    "tsc.set"
@@ -119516,6 +120053,7 @@
   "woman": [
    "woman.interactwith",
    "woman.keep",
+   "woman.set",
    "woman.setname"
   ],
   "women": [
@@ -120187,6 +120725,7 @@
   "danfo_speaker": [],
   "genius": [],
   "abeokutakodes": [],
+  "boss": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -120820,6 +121359,7 @@
    "bayo",
    "bicycle",
    "bisola",
+   "boss",
    "boy",
    "children",
    "danfo_speaker",
@@ -120828,6 +121368,7 @@
    "fly",
    "genius",
    "hayest",
+   "home",
    "juniorboys",
    "lie",
    "man",
@@ -120835,7 +121376,9 @@
    "reuters",
    "third",
    "thryd",
+   "truth",
    "wife",
+   "woman",
    "yorubbbygehinny",
    "yupepu"
   ]
@@ -120864,5 +121407,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T23:07:28-05:00"
+ "updated": "2026-12-08T01:45:09-05:00"
 }
