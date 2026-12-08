@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "71097f8afc",
+   "head": "61eed265d6",
    "commits": [
     {
      "id": "4613d80e33",
@@ -3870,7 +3870,7 @@
      }
     },
     {
-     "id": "142b1d087d",
+     "id": "a3178eef53",
      "parent": "e626e8079a",
      "branch": "run-b9b963",
      "job": "j7",
@@ -3990,16 +3990,24 @@
         "code": "yaba_bookshop.interactwith(streetlights){ streetlights.receives(yaba_bookshop.receipt); streetlights.remembers(bisola, 'senator receipt'); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_b7f9798a28",
+        "object": "matches",
+        "kind": "consequence",
+        "code": "yaba_bookshop.interactwith(matches){ matches.receives(yaba_bookshop.receipt); matches.remembers(bisola, 'senator receipt'); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 14,
+      "facts_total": 15,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "657551029a",
-     "parent": "142b1d087d",
+     "id": "c8db8013dd",
+     "parent": "a3178eef53",
      "branch": "run-b9b963",
      "job": "j8",
      "at": "2026-11-14T15:39:02-0500",
@@ -4102,8 +4110,8 @@
      }
     },
     {
-     "id": "697726ddd4",
-     "parent": "657551029a",
+     "id": "fa7a8be469",
+     "parent": "c8db8013dd",
      "branch": "run-b9b963",
      "job": "j9",
      "at": "2026-11-14T20:33:16-0500",
@@ -4238,16 +4246,24 @@
         "code": "diss.interactwith(kerosene_lamp){ kerosene_lamp.receives(diss.change); kerosene_lamp.remembers(taiwo, 'change'); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_ea02ad8c38",
+        "object": "seen",
+        "kind": "consequence",
+        "code": "diss.interactwith(seen){ seen.receives(diss.change); seen.remembers(taiwo, 'change'); seen.tucks(diss, 'kerosene lamp note into the brown en",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 16,
+      "facts_total": 17,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "8871f8aad4",
-     "parent": "697726ddd4",
+     "id": "11a529b004",
+     "parent": "fa7a8be469",
      "branch": "run-b9b963",
      "job": "j10",
      "at": "2026-12-07T18:24:06-05:00",
@@ -4379,8 +4395,8 @@
      }
     },
     {
-     "id": "57613ff5e9",
-     "parent": "8871f8aad4",
+     "id": "889ee8eb5c",
+     "parent": "11a529b004",
      "branch": "run-b9b963",
      "job": "j11",
      "at": "2026-12-07T18:44:10-05:00",
@@ -4513,8 +4529,8 @@
      }
     },
     {
-     "id": "bc9758e627",
-     "parent": "57613ff5e9",
+     "id": "b237958fc8",
+     "parent": "889ee8eb5c",
      "branch": "run-b9b963",
      "job": "j12",
      "at": "2026-12-07T19:07:29-05:00",
@@ -4659,8 +4675,8 @@
      }
     },
     {
-     "id": "66da21768e",
-     "parent": "bc9758e627",
+     "id": "4bf54d1e2e",
+     "parent": "b237958fc8",
      "branch": "run-b9b963",
      "job": "j13",
      "at": "2026-12-07T19:21:58-05:00",
@@ -4744,8 +4760,8 @@
      }
     },
     {
-     "id": "468cb887d7",
-     "parent": "66da21768e",
+     "id": "6337ba14d2",
+     "parent": "4bf54d1e2e",
      "branch": "run-b9b963",
      "job": "j14",
      "at": "2026-12-07T19:36:59-05:00",
@@ -4833,8 +4849,8 @@
      }
     },
     {
-     "id": "fdcaa15ca5",
-     "parent": "468cb887d7",
+     "id": "62d36e45fb",
+     "parent": "6337ba14d2",
      "branch": "run-b9b963",
      "job": "j15",
      "at": "2026-12-07T19:56:00-05:00",
@@ -4951,8 +4967,8 @@
      }
     },
     {
-     "id": "a537be7bcf",
-     "parent": "fdcaa15ca5",
+     "id": "3c31c8e072",
+     "parent": "62d36e45fb",
      "branch": "run-b9b963",
      "job": "j16",
      "at": "2026-12-07T20:13:52-05:00",
@@ -5040,13 +5056,122 @@
      }
     },
     {
-     "id": "bfed57216e",
-     "parent": "a537be7bcf",
+     "id": "da80432d33",
+     "parent": "3c31c8e072",
+     "branch": "run-b9b963",
+     "job": "j17",
+     "at": "2026-12-07T21:52:36-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_cfa7782e5a",
+        "object": "children",
+        "kind": "state",
+        "code": "children.receives(danfo_speaker.love);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_690e7c1200",
+        "object": "agbada",
+        "kind": "consequence",
+        "code": "agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fc0dc02ad8",
+        "object": "sessy",
+        "kind": "state",
+        "code": null,
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ac93bcddbc",
+        "object": "danfo_speaker",
+        "kind": "consequence",
+        "code": null,
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_48ef581891",
+        "object": "boy",
+        "kind": "state",
+        "code": "boy.tucks(kano);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8b25bd7f9b",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5e46f78abf",
+        "object": "danfo_speaker",
+        "kind": "state",
+        "code": "danfo_speaker.interactwith(yupepu);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_484c2bc993",
+        "object": "love",
+        "kind": "consequence",
+        "code": "love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 8,
+      "functions": [
+       {
+        "func": "boy.tucks",
+        "title": "boy.tucks(kano)",
+        "op": "define"
+       },
+       {
+        "func": "children.receives",
+        "title": "children.receives(danfo_speaker.love)",
+        "op": "define"
+       },
+       {
+        "func": "danfo_speaker.interactwith",
+        "title": "danfo_speaker.interactwith(yupepu)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "kano",
+        "Thing"
+       ],
+       [
+        "danfospeakerlove",
+        "Thing"
+       ],
+       [
+        "yupepu",
+        "Person"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "30b292616a",
+     "parent": "da80432d33",
      "branch": "run-b9b963",
      "job": "j18",
      "at": "2026-12-07T18:07:46-0500",
-     "genre": null,
-     "beat": null,
+     "genre": "rising",
+     "beat": "now",
      "diff": {
       "facts": [
        {
@@ -5064,8 +5189,8 @@
      }
     },
     {
-     "id": "71097f8afc",
-     "parent": "bfed57216e",
+     "id": "61eed265d6",
+     "parent": "30b292616a",
      "branch": "run-b9b963",
      "job": "j22",
      "at": "2026-12-07T19:28:16-0500",
@@ -50000,7 +50125,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "71097f8afc",
+  "run-b9b963": "61eed265d6",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -50032,6 +50157,6 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "fd2bb901e6"
  },
- "commits": 435,
- "updated": "2026-12-07T21:48:47-05:00"
+ "commits": 436,
+ "updated": "2026-12-07T21:57:55-05:00"
 }

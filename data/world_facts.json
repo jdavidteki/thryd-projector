@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_17fbd6b645",
-"kind": "state",
-"text": "Agbada receives bicycle.joke.",
-"code": "agbada.receives(bicycle.joke);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_e523b7ef4e",
 "kind": "consequence",
 "text": "ripple: agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
@@ -905,29 +895,19 @@
 "run": "run-b9b963",
 "card": "j16",
 "other": null
+},
+{
+"id": "wt_690e7c1200",
+"kind": "consequence",
+"text": "ripple: agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
+"code": "agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": null
 }
 ],
 "danfo_speaker": [
-{
-"id": "wt_6ee5c40214",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
-"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_5e453b2391",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
-"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15",
-"other": null
-},
 {
 "id": "wt_80dcb447f0",
 "kind": "consequence",
@@ -936,6 +916,26 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_ac93bcddbc",
+"kind": "consequence",
+"text": "ripple: danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
+"code": "danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_5e46f78abf",
+"kind": "state",
+"text": "Danfo speaker interacts with yupepu.",
+"code": "danfo_speaker.interactwith(yupepu);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
 "other": null
 },
 {
@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_0f8b3252e7",
-"kind": "consequence",
-"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up with the matches, which is still found.",
-"code": "sheep.interactwith(matches){ matches.receives(sheep.number); matches.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_ae6abb3d7a",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "j1",
 "other": "egbe"
+},
+{
+"id": "wf_b7f9798a28",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the matches, which is still found.",
+"code": "yaba_bookshop.interactwith(matches){ matches.receives(yaba_bookshop.receipt); matches.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -1725,6 +1725,16 @@
 "run": "run-b9b963",
 "card": "j1",
 "other": "egbe"
+},
+{
+"id": "wf_0ab385b1b6",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the imm, and Bisola reads the name twice.",
+"code": "ttb.interactwith(imm){ imm.receives(ttb.code); imm.remembers(ejiro, 'juju code'); imm.tucks(ttb, 'ttb note into the brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "ttb"
 }
 ],
 "off_key": [
@@ -2589,6 +2599,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "plastic_sheet"
+},
+{
+"id": "wf_ea02ad8c38",
+"kind": "consequence",
+"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the brown envelope at the seen, and Bisola reads the name twice.",
+"code": "diss.interactwith(seen){ seen.receives(diss.change); seen.remembers(taiwo, 'change'); seen.tucks(diss, 'kerosene lamp note into the brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9",
+"other": "diss"
 }
 ],
 "red_white": [
@@ -3003,16 +3023,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_e13de62130",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
-"code": "juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j14",
-"other": null
-},
-{
 "id": "wf_470e3acd44",
 "kind": "consequence",
 "text": "The juniorboys leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
@@ -3050,6 +3060,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_8b25bd7f9b",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
+"code": "juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
 "other": null
 }
 ],
@@ -3341,16 +3361,6 @@
 ],
 "love": [
 {
-"id": "wf_7d04000d9e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the love, and Bisola reads the name twice.",
-"code": "heat.interactwith(love){ love.receives(heat.envelope); love.remembers(bisola, 'brown envelope'); love.tucks(heat, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "heat"
-},
-{
 "id": "wf_cb550df98d",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the love, and Bisola reads the name twice.",
@@ -3389,6 +3399,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wt_484c2bc993",
+"kind": "consequence",
+"text": "ripple: love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
+"code": "love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": null
 }
 ],
 "wser": [
@@ -4601,16 +4621,6 @@
 ],
 "sessy": [
 {
-"id": "wt_a56ec49a58",
-"kind": "state",
-"text": "Sessy keep nigeria: should keep going",
-"code": "sessy.keep(nigeria);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j8",
-"other": null
-},
-{
 "id": "wt_668c4c8313",
 "kind": "consequence",
 "text": "ripple: sessy.receives(nnb.negative); sessy.set('negative', 'blank nnb');",
@@ -4648,6 +4658,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j18",
+"other": null
+},
+{
+"id": "wt_fc0dc02ad8",
+"kind": "state",
+"text": "Sessy sets chair: the chair is made of stds",
+"code": "sessy.set('chair', 'the chair is made of stds');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
 "other": null
 }
 ],
@@ -10591,6 +10611,16 @@
 "code": "boy.receives(camera.drops); boy.set('drops', 'goes back to her sad reality');",
 "author": "cos",
 "run": "run-17efb0",
+"card": "j17",
+"other": null
+},
+{
+"id": "wt_48ef581891",
+"kind": "state",
+"text": "Boy tucks kano: goes into a tissue for safekeeping",
+"code": "boy.tucks(kano);",
+"author": "cos",
+"run": "run-b9b963",
 "card": "j17",
 "other": null
 },
@@ -22468,86 +22498,21 @@
 "card": "j16",
 "other": null
 }
+],
+"children": [
+{
+"id": "wt_cfa7782e5a",
+"kind": "state",
+"text": "Children receives danfo_speaker.love.",
+"code": "children.receives(danfo_speaker.love);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_b8449df6f2",
-"ts": "2026-12-07T19:21:59-0500",
-"a": null,
-"b": "diss",
-"code": "diss.receives(agbada.joke); diss.set('joke', 'will help us do the background');",
-"text": "ripple: diss.receives(agbada.joke); diss.set('joke', 'will help us do the background');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j13"
-},
-{
-"id": "wt_df8349442e",
-"ts": "2026-12-07T19:21:59-0500",
-"a": null,
-"b": "bicycle",
-"code": "bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
-"text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j13"
-},
-{
-"id": "wt_3f5498595e",
-"ts": "2026-12-07T19:21:59-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
-"text": "ripple: juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j13"
-},
-{
-"id": "wf_73c0816374",
-"ts": "2026-12-07T19:28:16-0500",
-"a": "cell_phone",
-"b": "matches",
-"code": "cell_phone.interactwith(matches){ matches.receives(cell_phone.something); }",
-"text": "The matches now remembers the cell phone: Cell phone receives life.mid.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22"
-},
-{
-"id": "wt_ea8b631331",
-"ts": "2026-12-07T19:37:00-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
-"text": "ripple: juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j14"
-},
-{
-"id": "wt_e523b7ef4e",
-"ts": "2026-12-07T19:37:00-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
-"text": "ripple: agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j14"
-},
-{
-"id": "wt_e13de62130",
-"ts": "2026-12-07T19:37:00-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
-"text": "ripple: juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j14"
-},
 {
 "id": "wf_096563d3a3",
 "ts": "2026-12-07T19:40:51-0500",
@@ -22910,6 +22875,83 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_0ab385b1b6",
+"ts": "2026-12-07T21:48:39-0500",
+"a": "ttb",
+"b": "imm",
+"code": "ttb.interactwith(imm){ imm.receives(ttb.code); imm.remembers(ejiro, 'juju code'); imm.tucks(ttb, 'ttb note into the brown envelope'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the imm, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wt_690e7c1200",
+"ts": "2026-12-07T21:52:37-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
+"text": "ripple: agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
+},
+{
+"id": "wt_ac93bcddbc",
+"ts": "2026-12-07T21:52:37-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
+"text": "ripple: danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
+},
+{
+"id": "wt_8b25bd7f9b",
+"ts": "2026-12-07T21:52:37-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
+"text": "ripple: juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
+},
+{
+"id": "wt_484c2bc993",
+"ts": "2026-12-07T21:52:37-0500",
+"a": null,
+"b": "love",
+"code": "love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
+"text": "ripple: love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
+},
+{
+"id": "wf_b7f9798a28",
+"ts": "2026-12-07T21:55:54-0500",
+"a": "yaba_bookshop",
+"b": "matches",
+"code": "yaba_bookshop.interactwith(matches){ matches.receives(yaba_bookshop.receipt); matches.remembers(bisola, 'senator receipt'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_ea02ad8c38",
+"ts": "2026-12-07T21:57:46-0500",
+"a": "diss",
+"b": "seen",
+"code": "diss.interactwith(seen){ seen.receives(diss.change); seen.remembers(taiwo, 'change'); seen.tucks(diss, 'kerosene lamp note into the brown envelope'); }",
+"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the brown envelope at the seen, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9"
 }
 ],
 "memories": [
@@ -23013,5 +23055,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T21:43:14-0500"
+"updated": "2026-12-07T21:57:46-0500"
 }
