@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_99a2b3e11d",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"code": "teach.interactwith(plastic_sheet){ plastic_sheet.receives(teach.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "teach"
-},
-{
 "id": "wf_1676f05bef",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wf_f411547393",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
+"code": "bird.interactwith(plastic_sheet){ plastic_sheet.receives(bird.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w23",
+"other": "bird"
 }
 ],
 "red_white_cap": [
@@ -3023,36 +3023,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_67be5ab108",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
-"code": "juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j16",
-"other": null
-},
-{
-"id": "wt_8b25bd7f9b",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
-"code": "juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17",
-"other": null
-},
-{
-"id": "wt_4eb1eb417d",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
-"code": "juniorboys.receives(genius.bounces); juniorboys.set('juzzi', 'many bounces will make me a, make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_87eceb360e",
 "kind": "state",
 "text": "Juniorboys interacts with fly.",
@@ -3070,6 +3040,36 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j18",
+"other": null
+},
+{
+"id": "wt_8d382d4d81",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(wife.mai); juniorboys.set('juzzi', 'nack wife jare, what you mean i juss sinned');",
+"code": "juniorboys.receives(wife.mai); juniorboys.set('juzzi', 'nack wife jare, what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_ad1fe20c35",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(man.african); juniorboys.set('mean', 'his life and even by himself, what you mean i juss sinned');",
+"code": "juniorboys.receives(man.african); juniorboys.set('mean', 'his life and even by himself, what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_aa4b2cdae1",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(thryd.mean); juniorboys.set('truth', 'being used as a spiritual architecture, what you mean i juss sinned');",
+"code": "juniorboys.receives(thryd.mean); juniorboys.set('truth', 'being used as a spiritual architecture, what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
 "other": null
 }
 ],
@@ -8591,16 +8591,6 @@
 ],
 "thryd": [
 {
-"id": "wt_cf1f226166",
-"kind": "state",
-"text": "Thryd sets object: object",
-"code": "thryd.set('object', 'object');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_9647d95959",
 "kind": "state",
 "text": "Thryd sets code: life is code",
@@ -8628,6 +8618,16 @@
 "author": "cos",
 "run": "run-17efb0",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_6da244bb39",
+"kind": "state",
+"text": "Thryd receives isl.mean.",
+"code": "thryd.receives(isl.mean);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
 "other": null
 },
 {
@@ -18391,6 +18391,16 @@
 "run": "run-ff3591",
 "card": "j21",
 "other": null
+},
+{
+"id": "wt_584448317a",
+"kind": "state",
+"text": "Wife sets mai: nack wife jare",
+"code": "wife.set('mai', 'nack wife jare');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
+"other": null
 }
 ],
 "guarda_municipal_officer": [
@@ -20711,6 +20721,16 @@
 "run": "run-b9b963",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_4c90aeeb5f",
+"kind": "state",
+"text": "Man tucks african: his life and even by himself",
+"code": "man.tucks(african);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19",
+"other": null
 }
 ],
 "you": [
@@ -22534,50 +22554,6 @@
 },
 "consequences": [
 {
-"id": "wt_cfa4b8a65f",
-"ts": "2026-12-07T19:56:00-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
-"text": "ripple: juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15"
-},
-{
-"id": "wt_000d7fa4e5",
-"ts": "2026-12-07T19:56:00-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
-"text": "ripple: juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15"
-},
-{
-"id": "wt_6ee5c40214",
-"ts": "2026-12-07T19:56:00-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
-"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15"
-},
-{
-"id": "wt_5e453b2391",
-"ts": "2026-12-07T19:56:00-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
-"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15"
-},
-{
 "id": "wf_10495bd633",
 "ts": "2026-12-07T19:57:20-0500",
 "a": "wwgbtaycbmba",
@@ -22972,6 +22948,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_f411547393",
+"ts": "2026-12-07T22:16:02-0500",
+"a": "bird",
+"b": "plastic_sheet",
+"code": "bird.interactwith(plastic_sheet){ plastic_sheet.receives(bird.something); }",
+"text": "The plastic sheet now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w23"
+},
+{
+"id": "wt_8d382d4d81",
+"ts": "2026-12-07T22:17:46-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(wife.mai); juniorboys.set('juzzi', 'nack wife jare, what you mean i juss sinned');",
+"text": "ripple: juniorboys.receives(wife.mai); juniorboys.set('juzzi', 'nack wife jare, what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19"
+},
+{
+"id": "wt_ad1fe20c35",
+"ts": "2026-12-07T22:17:46-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(man.african); juniorboys.set('mean', 'his life and even by himself, what you mean i juss sinned');",
+"text": "ripple: juniorboys.receives(man.african); juniorboys.set('mean', 'his life and even by himself, what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19"
+},
+{
+"id": "wt_aa4b2cdae1",
+"ts": "2026-12-07T22:17:46-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(thryd.mean); juniorboys.set('truth', 'being used as a spiritual architecture, what you mean i juss sinned');",
+"text": "ripple: juniorboys.receives(thryd.mean); juniorboys.set('truth', 'being used as a spiritual architecture, what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j19"
 }
 ],
 "memories": [
@@ -23075,5 +23095,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T22:12:21-0500"
+"updated": "2026-12-07T22:17:52-0500"
 }
