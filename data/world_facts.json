@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_b5deec68be",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "juss.interactwith(yaba_bookshop){ yaba_bookshop.receives(juss.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
 "id": "wf_d4840dda0b",
 "kind": "consequence",
 "text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-b9b963",
 "card": "j3",
 "other": "isl"
+},
+{
+"id": "wf_225b86eadd",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "reality.interactwith(yaba_bookshop){ yaba_bookshop.receives(reality.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "reality"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -3761,16 +3761,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_c6a778a665",
-"kind": "state",
-"text": "Oyinboman remembers life: like oyinboman! exactly like real life",
-"code": "oyinboman.set('life', 'like oyinboman! exactly like real life');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10",
-"other": null
-},
-{
 "id": "wt_fd538dd1d0",
 "kind": "state",
 "text": "Oyinboman receives bicycle.joke.",
@@ -3809,6 +3799,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "reality"
+},
+{
+"id": "wf_c1dad7c464",
+"kind": "consequence",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "imm.interactwith(oyinboman){ oyinboman.receives(imm.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 }
 ],
 "mean": [
@@ -22472,28 +22472,6 @@
 },
 "consequences": [
 {
-"id": "wf_af72d0f7e0",
-"ts": "2026-12-07T18:58:24-0500",
-"a": "pdm",
-"b": "red_white_cap",
-"code": "pdm.interactwith(red_white_cap){ red_white_cap.receives(pdm.code); red_white_cap.remembers(ejiro, 'juju code'); }",
-"text": "The red white cap leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_567f2c388c",
-"ts": "2026-12-07T19:02:02-0500",
-"a": "game",
-"b": "danfo_speaker",
-"code": "game.interactwith(danfo_speaker){ danfo_speaker.receives(game.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_d4840dda0b",
 "ts": "2026-12-07T19:05:40-0500",
 "a": "isl",
@@ -22910,6 +22888,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_225b86eadd",
+"ts": "2026-12-07T20:35:35-0500",
+"a": "reality",
+"b": "yaba_bookshop",
+"code": "reality.interactwith(yaba_bookshop){ yaba_bookshop.receives(reality.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_c1dad7c464",
+"ts": "2026-12-07T20:41:17-0500",
+"a": "imm",
+"b": "oyinboman",
+"code": "imm.interactwith(oyinboman){ oyinboman.receives(imm.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23013,5 +23013,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T20:30:09-0500"
+"updated": "2026-12-07T20:41:17-0500"
 }
