@@ -3749,16 +3749,6 @@
 ],
 "friend": [
 {
-"id": "wf_0e72674bcf",
-"kind": "consequence",
-"text": "The friend now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(friend){ friend.receives(bus.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12",
-"other": "bus"
-},
-{
 "id": "wf_e510222808",
 "kind": "consequence",
 "text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3797,6 +3787,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_bc6cfd2036",
+"kind": "consequence",
+"text": "The friend leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"code": "yaba_bukka_counter.interactwith(friend){ friend.receives(yaba_bukka_counter.rice); friend.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "oyinboman": [
@@ -22640,17 +22640,6 @@
 },
 "consequences": [
 {
-"id": "wf_ea02ad8c38",
-"ts": "2026-12-07T21:57:46-0500",
-"a": "diss",
-"b": "seen",
-"code": "diss.interactwith(seen){ seen.receives(diss.change); seen.remembers(taiwo, 'change'); seen.tucks(diss, 'kerosene lamp note into the brown envelope'); }",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the brown envelope at the seen, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9"
-},
-{
 "id": "wt_4eb1eb417d",
 "ts": "2026-12-07T22:07:24-0500",
 "a": null,
@@ -23078,6 +23067,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j7"
+},
+{
+"id": "wf_bc6cfd2036",
+"ts": "2026-12-08T10:34:47-0500",
+"a": "yaba_bukka_counter",
+"b": "friend",
+"code": "yaba_bukka_counter.interactwith(friend){ friend.receives(yaba_bukka_counter.rice); friend.remembers(bisola, 'plate of jollof rice'); }",
+"text": "The friend leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -23181,5 +23181,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T10:24:53-0500"
+"updated": "2026-12-08T10:34:47-0500"
 }
