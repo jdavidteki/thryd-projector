@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_f6cdeaa859",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up with the red and white cap, which is still worn.",
-"code": "ojuelegba_bus_stop.interactwith(red_white_cap){ red_white_cap.receives(ojuelegba_bus_stop.shirt); red_white_cap.remembers(bisola, 'green shirt'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j8",
-"other": "ojuelegba_bus_stop"
-},
-{
 "id": "wt_248338eedb",
 "kind": "state",
 "text": "Red white cap interacts with titi.",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "pdm"
+},
+{
+"id": "wf_aa8877958d",
+"kind": "consequence",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(red_white_cap){ red_white_cap.receives(yaba_bookshop.receipt); red_white_cap.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_1115_2356_c",
@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_07c0b08363",
+"id": "wf_50dfd9800a",
 "kind": "consequence",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the kerosene lamp, which is still lit.",
-"code": "diss.interactwith(kerosene_lamp){ kerosene_lamp.receives(diss.change); kerosene_lamp.remembers(taiwo, 'change'); }",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up with the kerosene lamp, which is still lit.",
+"code": "isl.interactwith(kerosene_lamp){ kerosene_lamp.receives(isl.question); kerosene_lamp.remembers(kunle, 'worm question'); }",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j9",
-"other": "diss"
+"card": "j3",
+"other": "isl"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -2845,16 +2845,6 @@
 ],
 "juss": [
 {
-"id": "wf_ef11b0a714",
-"kind": "consequence",
-"text": "The juss leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "yaba_bukka_counter.interactwith(juss){ juss.receives(yaba_bukka_counter.envelope); juss.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_3bcfaf0820",
 "kind": "consequence",
 "text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the brown envelope at the juss, and Bisola reads the name twice.",
@@ -2893,6 +2883,16 @@
 "run": "run-b9b963",
 "card": "w",
 "other": "love"
+},
+{
+"id": "wf_b27025ef5d",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the juss, and Bisola reads the name twice.",
+"code": "mean.interactwith(juss){ juss.receives(mean.envelope); juss.remembers(bisola, 'brown envelope'); juss.tucks(mean, 'yaba bookshop receipt into the brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "mean"
 }
 ],
 "suitcase": [
@@ -22472,39 +22472,6 @@
 },
 "consequences": [
 {
-"id": "wf_d4840dda0b",
-"ts": "2026-12-07T19:05:40-0500",
-"a": "isl",
-"b": "yaba_bookshop",
-"code": "isl.interactwith(yaba_bookshop){ yaba_bookshop.receives(isl.question); … }",
-"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3"
-},
-{
-"id": "wf_1632d2b410",
-"ts": "2026-12-07T19:06:37-0500",
-"a": "laptop",
-"b": "friend",
-"code": "laptop.interactwith(friend){ friend.receives(laptop.something); }",
-"text": "The friend now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
-"id": "wt_3478bc8d4f",
-"ts": "2026-12-07T19:07:29-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
-"text": "ripple: juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12"
-},
-{
 "id": "wt_2a958f9fa3",
 "ts": "2026-12-07T19:07:29-0500",
 "a": null,
@@ -22910,6 +22877,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_50dfd9800a",
+"ts": "2026-12-07T20:48:55-0500",
+"a": "isl",
+"b": "kerosene_lamp",
+"code": "isl.interactwith(kerosene_lamp){ kerosene_lamp.receives(isl.question); kerosene_lamp.remembers(kunle, 'worm question'); }",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3"
+},
+{
+"id": "wf_b27025ef5d",
+"ts": "2026-12-07T20:49:52-0500",
+"a": "mean",
+"b": "juss",
+"code": "mean.interactwith(juss){ juss.receives(mean.envelope); juss.remembers(bisola, 'brown envelope'); juss.tucks(mean, 'yaba bookshop receipt into the brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the juss, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_aa8877958d",
+"ts": "2026-12-07T20:53:27-0500",
+"a": "yaba_bookshop",
+"b": "red_white_cap",
+"code": "yaba_bookshop.interactwith(red_white_cap){ red_white_cap.receives(yaba_bookshop.receipt); red_white_cap.remembers(bisola, 'senator receipt'); }",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
 }
 ],
 "memories": [
@@ -23013,5 +23013,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T20:41:17-0500"
+"updated": "2026-12-07T20:53:27-0500"
 }

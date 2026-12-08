@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "40b78ac432",
+   "head": "b12175695d",
    "commits": [
     {
      "id": "4613d80e33",
@@ -2766,7 +2766,7 @@
      }
     },
     {
-     "id": "70adb75ac1",
+     "id": "b1fb194c90",
      "parent": "1778d1cacc",
      "branch": "run-b9b963",
      "job": "j3",
@@ -2878,16 +2878,24 @@
         "code": "isl.interactwith(yaba_bookshop){ yaba_bookshop.receives(isl.question); yaba_bookshop.remembers(kunle, 'worm question'); yaba_bookshop.tucks(",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_50dfd9800a",
+        "object": "kerosene_lamp",
+        "kind": "consequence",
+        "code": "isl.interactwith(kerosene_lamp){ kerosene_lamp.receives(isl.question); kerosene_lamp.remembers(kunle, 'worm question'); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 13,
+      "facts_total": 14,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "cbfab9895a",
-     "parent": "70adb75ac1",
+     "id": "f7bcedccde",
+     "parent": "b1fb194c90",
      "branch": "run-b9b963",
      "job": "j4",
      "at": "2026-11-14T15:33:42-0500",
@@ -3230,8 +3238,8 @@
      }
     },
     {
-     "id": "4d231cece0",
-     "parent": "cbfab9895a",
+     "id": "40acb098b7",
+     "parent": "f7bcedccde",
      "branch": "run-b9b963",
      "job": "j5",
      "at": "2026-11-14T15:33:42-0500",
@@ -3350,8 +3358,8 @@
      }
     },
     {
-     "id": "68a4cf455c",
-     "parent": "4d231cece0",
+     "id": "262d0d7b02",
+     "parent": "40acb098b7",
      "branch": "run-b9b963",
      "job": "j6",
      "at": "2026-11-14T15:33:42-0500",
@@ -3840,14 +3848,14 @@
         "cause_id": null
        }
       ],
-      "facts_total": 101,
+      "facts_total": 102,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "1b6b980aa6",
-     "parent": "68a4cf455c",
+     "id": "3c50c7e8ee",
+     "parent": "262d0d7b02",
      "branch": "run-b9b963",
      "job": "j7",
      "at": "2026-11-14T15:33:42-0500",
@@ -3950,16 +3958,24 @@
         "code": "matches.interactwith(oyinboman){ matches.db.copyto(oyinboman); oyinboman.keeps(matches, 'matches, still found'); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_aa8877958d",
+        "object": "red_white_cap",
+        "kind": "consequence",
+        "code": "yaba_bookshop.interactwith(red_white_cap){ red_white_cap.receives(yaba_bookshop.receipt); red_white_cap.remembers(bisola, 'senator receipt')",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 12,
+      "facts_total": 13,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "16fbb71266",
-     "parent": "1b6b980aa6",
+     "id": "9d0d6d2b84",
+     "parent": "3c50c7e8ee",
      "branch": "run-b9b963",
      "job": "j8",
      "at": "2026-11-14T15:39:02-0500",
@@ -4062,8 +4078,8 @@
      }
     },
     {
-     "id": "2685ba525d",
-     "parent": "16fbb71266",
+     "id": "174a5ca880",
+     "parent": "9d0d6d2b84",
      "branch": "run-b9b963",
      "job": "j9",
      "at": "2026-11-14T20:33:16-0500",
@@ -4206,8 +4222,8 @@
      }
     },
     {
-     "id": "d8d7d0e3c9",
-     "parent": "2685ba525d",
+     "id": "643d2d1645",
+     "parent": "174a5ca880",
      "branch": "run-b9b963",
      "job": "j10",
      "at": "2026-12-07T18:24:06-05:00",
@@ -4339,8 +4355,8 @@
      }
     },
     {
-     "id": "7fa92263ac",
-     "parent": "d8d7d0e3c9",
+     "id": "26c52f6338",
+     "parent": "643d2d1645",
      "branch": "run-b9b963",
      "job": "j11",
      "at": "2026-12-07T18:44:10-05:00",
@@ -4473,8 +4489,8 @@
      }
     },
     {
-     "id": "0f37207afb",
-     "parent": "7fa92263ac",
+     "id": "aa836b271f",
+     "parent": "26c52f6338",
      "branch": "run-b9b963",
      "job": "j12",
      "at": "2026-12-07T19:07:29-05:00",
@@ -4611,8 +4627,8 @@
      }
     },
     {
-     "id": "ded3fab76e",
-     "parent": "0f37207afb",
+     "id": "630f24392f",
+     "parent": "aa836b271f",
      "branch": "run-b9b963",
      "job": "j13",
      "at": "2026-12-07T19:21:58-05:00",
@@ -4696,8 +4712,8 @@
      }
     },
     {
-     "id": "7c34ac3576",
-     "parent": "ded3fab76e",
+     "id": "bfd42b3153",
+     "parent": "630f24392f",
      "branch": "run-b9b963",
      "job": "j14",
      "at": "2026-12-07T19:36:59-05:00",
@@ -4785,8 +4801,8 @@
      }
     },
     {
-     "id": "2db544c34d",
-     "parent": "7c34ac3576",
+     "id": "a0d7c04eb8",
+     "parent": "bfd42b3153",
      "branch": "run-b9b963",
      "job": "j15",
      "at": "2026-12-07T19:56:00-05:00",
@@ -4903,8 +4919,8 @@
      }
     },
     {
-     "id": "7db8c1d0df",
-     "parent": "2db544c34d",
+     "id": "09a57e449c",
+     "parent": "a0d7c04eb8",
      "branch": "run-b9b963",
      "job": "j16",
      "at": "2026-12-07T20:13:52-05:00",
@@ -4992,8 +5008,8 @@
      }
     },
     {
-     "id": "b75ccdb8a7",
-     "parent": "7db8c1d0df",
+     "id": "31333db427",
+     "parent": "09a57e449c",
      "branch": "run-b9b963",
      "job": "j18",
      "at": "2026-12-07T18:07:46-0500",
@@ -5016,8 +5032,8 @@
      }
     },
     {
-     "id": "40b78ac432",
-     "parent": "b75ccdb8a7",
+     "id": "b12175695d",
+     "parent": "31333db427",
      "branch": "run-b9b963",
      "job": "j22",
      "at": "2026-12-07T19:28:16-0500",
@@ -49952,7 +49968,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "40b78ac432",
+  "run-b9b963": "b12175695d",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -49985,5 +50001,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 435,
- "updated": "2026-12-07T20:41:29-05:00"
+ "updated": "2026-12-07T20:53:35-05:00"
 }
