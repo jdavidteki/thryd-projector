@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wf_61ded1d0a2",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
-"code": "uncle_ebo.interactwith(bicycle){ bicycle.receives(uncle_ebo.envelope); … }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wt_c3e6f64b24",
 "kind": "state",
 "text": "Bicycle receives agbada.joke.",
@@ -1927,6 +1917,16 @@
 "run": "run-b9b963",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_096563d3a3",
+"kind": "consequence",
+"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "pdm.interactwith(bicycle){ bicycle.receives(pdm.code); bicycle.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "pdm"
 }
 ],
 "ronke": [
@@ -22438,17 +22438,6 @@
 },
 "consequences": [
 {
-"id": "wt_608d0c8ffd",
-"ts": "2026-12-07T17:32:24-0500",
-"a": null,
-"b": "anger",
-"code": "anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
-"text": "ripple: anger.receives(seniorgehs.anger); anger.set('anger', 'excited white man! haha');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20"
-},
-{
 "id": "wf_58bac9c02d",
 "ts": "2026-12-07T18:00:26-0500",
 "a": "mean",
@@ -22876,6 +22865,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j14"
+},
+{
+"id": "wf_096563d3a3",
+"ts": "2026-12-07T19:40:51-0500",
+"a": "pdm",
+"b": "bicycle",
+"code": "pdm.interactwith(bicycle){ bicycle.receives(pdm.code); bicycle.remembers(ejiro, 'juju code'); }",
+"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
 }
 ],
 "memories": [
@@ -22979,5 +22979,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:37:15-0500"
+"updated": "2026-12-07T19:40:51-0500"
 }
