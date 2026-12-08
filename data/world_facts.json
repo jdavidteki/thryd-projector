@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_99ff1ba63c",
-"kind": "consequence",
-"text": "A Laptop note with Taiwo's name and 'lamp soot' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "laptop.interactwith(streetlights){ streetlights.receives(laptop.soot); streetlights.remembers(taiwo, 'lamp soot'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j7",
-"other": "laptop"
-},
-{
 "id": "wf_ec7fe24573",
 "kind": "consequence",
 "text": "The pure-water cooler ends up with the streetlights, still carried home through the flood.",
@@ -1113,6 +1103,16 @@
 "run": "run-b9b963",
 "card": "w18",
 "other": "chair"
+},
+{
+"id": "wf_6e0fbd26b1",
+"kind": "consequence",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the streetlights, which is still all dead since 7:35pm.",
+"code": "yaba_bukka_counter.interactwith(streetlights){ streetlights.receives(yaba_bukka_counter.rice); streetlights.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "kerosene_lamp": [
@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wt_b8126de554",
-"kind": "state",
-"text": "Bicycle interacts with agbada.",
-"code": "bicycle.interactwith(agbada);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_28e9701bab",
 "kind": "state",
 "text": "Bicycle receives agbada.joke.",
@@ -1927,6 +1917,16 @@
 "run": "run-b9b963",
 "card": "j15",
 "other": null
+},
+{
+"id": "wf_10495bd633",
+"kind": "consequence",
+"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "wwgbtaycbmba.interactwith(bicycle){ bicycle.receives(wwgbtaycbmba.code); bicycle.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "wwgbtaycbmba"
 }
 ],
 "ronke": [
@@ -22450,28 +22450,6 @@
 },
 "consequences": [
 {
-"id": "wt_58c14fc80c",
-"ts": "2026-12-07T18:24:07-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'things are few and far between');",
-"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'things are few and far between');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10"
-},
-{
-"id": "wt_c97fa1fd87",
-"ts": "2026-12-07T18:24:07-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
-"text": "ripple: danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10"
-},
-{
 "id": "wf_1380192268",
 "ts": "2026-12-07T18:25:09-0500",
 "a": "diss",
@@ -22888,6 +22866,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j15"
+},
+{
+"id": "wf_10495bd633",
+"ts": "2026-12-07T19:57:20-0500",
+"a": "wwgbtaycbmba",
+"b": "bicycle",
+"code": "wwgbtaycbmba.interactwith(bicycle){ bicycle.receives(wwgbtaycbmba.code); bicycle.remembers(ejiro, 'juju code'); }",
+"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wf_6e0fbd26b1",
+"ts": "2026-12-07T19:59:11-0500",
+"a": "yaba_bukka_counter",
+"b": "streetlights",
+"code": "yaba_bukka_counter.interactwith(streetlights){ streetlights.receives(yaba_bukka_counter.rice); streetlights.remembers(bisola, 'plate of jollof rice'); }",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the streetlights, which is still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -22991,5 +22991,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:56:25-0500"
+"updated": "2026-12-07T19:59:11-0500"
 }
