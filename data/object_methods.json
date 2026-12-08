@@ -66942,8 +66942,34 @@
     "emoji": "🪬",
     "at": "2026-12-07T18:24:06-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "agbada.interactwith(bicycle)",
+     "emoji": "🧯",
+     "arg": "bicycle",
+     "run": "run-b9b963",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- daz y eez called a vice clamp",
+       "year": "2025"
+      }
+     ],
+     "consequence": "You are the neighbour leaning over the low wall when Ejiro points down the street at a boy wobbling past on a borrowed bicycle, his oversized agbada flapping like a sail.",
+     "consequence_job": "j16",
+     "resolved": "agbada.interactwith(what=bicycle:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicycle",
+       "from_run": "run-b9b963",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agbada.interactwith(bicycle)",
      "emoji": "🪁",
@@ -66959,12 +66985,12 @@
      ],
      "consequence": "Bayo drags a battered bicycle into the parlour to prove a point about the car, and Lateef, still in his good agbada from the afternoon, climbs on it to show he can still ride.",
      "consequence_job": "j13",
-     "resolved": "agbada.interactwith(what=bicycle:Thing) from j12",
+     "resolved": "agbada.interactwith(what=truth:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bicycle",
+       "instance": "truth",
        "from_run": "run-b9b963",
        "from_job": "j12",
        "source": "pick"
@@ -67015,6 +67041,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "bisola.interactwith",
+     "title": "bisola.interactwith(agbada)",
+     "run": "run-b9b963",
+     "job": "j13",
+     "at": "2026-12-07T19:21:58-05:00",
+     "why": "same method"
+    },
+    {
      "id": "bicycle.interactwith",
      "title": "bicycle.interactwith(agbada)",
      "run": "run-b9b963",
@@ -67036,14 +67070,6 @@
      "run": "run-175d",
      "job": "j17",
      "at": "2026-12-07T16:33:55-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "iae.interactwith",
-     "title": "iae.interactwith(funmi)",
-     "run": "run-175d",
-     "job": "j16",
-     "at": "2026-12-07T16:33:49-05:00",
      "why": "same method"
     }
    ],
@@ -67067,8 +67093,35 @@
     "emoji": "🧊",
     "at": "2026-12-07T18:24:06-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "bicycle.receives(agbada.joke)",
+     "emoji": "🪣",
+     "arg": "agbada.joke",
+     "run": "run-b9b963",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- this guy go dey wyeh sucks",
+       "year": "2026",
+       "id": "2023714286527213761"
+      }
+     ],
+     "consequence": "You are the neighbour leaning over the low wall when Ejiro points down the street at a boy wobbling past on a borrowed bicycle, his oversized agbada flapping like a sail.",
+     "consequence_job": "j16",
+     "resolved": "bicycle.receives(what=agbadajoke:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agbadajoke",
+       "from_run": "run-b9b963",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "bicycle.receives(agbada.joke)",
      "emoji": "🕯️",
@@ -67083,12 +67136,12 @@
      ],
      "consequence": "Bayo drags a battered bicycle into the parlour to prove a point about the car, and Lateef, still in his good agbada from the afternoon, climbs on it to show he can still ride.",
      "consequence_job": "j13",
-     "resolved": "bicycle.receives(what=agbadajoke:Thing) from j12",
+     "resolved": "bicycle.receives(what=truth:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "agbadajoke",
+       "instance": "truth",
        "from_run": "run-b9b963",
        "from_job": "j12",
        "source": "pick"
@@ -67139,6 +67192,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(bicycle.joke)",
+     "run": "run-b9b963",
+     "job": "j14",
+     "at": "2026-12-07T19:36:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.receives",
+     "title": "agbada.receives(bicycle.joke)",
+     "run": "run-b9b963",
+     "job": "j13",
+     "at": "2026-12-07T19:21:58-05:00",
+     "why": "same method"
+    },
+    {
      "id": "bayo.receives",
      "title": "bayo.receives(bicycle.joke)",
      "run": "run-b9b963",
@@ -67152,22 +67221,6 @@
      "run": "run-175d",
      "job": "j20",
      "at": "2026-12-07T17:32:23-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "pai.receives",
-     "title": "pai.receives(dapo.lamp)",
-     "run": "run-175d",
-     "job": "j19",
-     "at": "2026-12-07T16:34:05-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "yvsfdl.receives",
-     "title": "yvsfdl.receives(funmi.draughtsman)",
-     "run": "run-175d",
-     "job": "j17",
-     "at": "2026-12-07T16:33:55-05:00",
      "why": "same method"
     }
    ],
@@ -67811,12 +67864,12 @@
      ],
      "consequence": "What just happened: Ejiro's aunt comes in from the kitchen with an old exercise book, the one the family uses to track who gave what at every naming and every burial.",
      "consequence_job": "j13",
-     "resolved": "juniorboys.remembers(what=bicycle:Thing) from j12",
+     "resolved": "juniorboys.remembers(what=truth:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bicycle",
+       "instance": "truth",
        "from_run": "run-b9b963",
        "from_job": "j12",
        "source": "pick"
@@ -68354,6 +68407,202 @@
    ],
    "faded": false,
    "last_run": "run-b9b963"
+  },
+  "lie.tucks": {
+   "object": "lie",
+   "method": "tucks",
+   "args": [
+    "thryd"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j15",
+    "card": "w15",
+    "title": "lie.tucks(thryd)",
+    "emoji": "🪜",
+    "at": "2026-12-07T19:56:00-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "lie.tucks(thryd)",
+     "emoji": "🪜",
+     "arg": "thryd",
+     "run": "run-b9b963",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "#thryd - eez a [[lie]]! i dont [[trosk]] it",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You are on the arm of the sofa when the television in the corner jumps to the news, an American story about money and borders running along the bottom of the screen.",
+     "consequence_job": "j16",
+     "resolved": "lie.tucks(what=thryd:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "thryd",
+       "from_run": "run-b9b963",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "thryd",
+      "first_run": "run-606ed7",
+      "first_job": "j10"
+     }
+    ],
+    "text": "tucks(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "third.tucks",
+     "title": "third.tucks(mainland)",
+     "run": "run-b9b963",
+     "job": "j14",
+     "at": "2026-12-07T19:36:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.tucks",
+     "title": "man.tucks(stupid)",
+     "run": "run-b9b963",
+     "job": "j13",
+     "at": "2026-12-07T19:21:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "family.tucks",
+     "title": "family.tucks(truth)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.tucks",
+     "title": "juniorboys.tucks(life)",
+     "run": "run-b9b963",
+     "job": "j11",
+     "at": "2026-12-07T18:44:10-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "reuters.remembers": {
+   "object": "reuters",
+   "method": "remembers",
+   "args": [
+    "reports"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j15",
+    "card": "w15",
+    "title": "reuters.remembers(reports)",
+    "emoji": "🪩",
+    "at": "2026-12-07T19:56:00-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "reuters.remembers(reports)",
+     "emoji": "🪩",
+     "arg": "reports",
+     "run": "run-b9b963",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "The TV blared Reuters reports: U.S.",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are on the arm of the sofa when the television in the corner jumps to the news, an American story about money and borders running along the bottom of the screen.",
+     "consequence_job": "j16",
+     "resolved": "reuters.remembers(what=reports:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "reports",
+       "from_run": "run-b9b963",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "reports",
+      "first_run": "run-b9b963",
+      "first_job": "j15"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "hayest.remembers",
+     "title": "hayest.remembers(graduate)",
+     "run": "run-b9b963",
+     "job": "j14",
+     "at": "2026-12-07T19:36:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.remembers",
+     "title": "juniorboys.remembers(mean)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "fly.remembers",
+     "title": "fly.remembers(juzzi)",
+     "run": "run-b9b963",
+     "job": "j11",
+     "at": "2026-12-07T18:44:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.remembers",
+     "title": "oyinboman.remembers(life)",
+     "run": "run-b9b963",
+     "job": "j10",
+     "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -73169,8 +73418,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -74130,7 +74379,8 @@
    "lie.need",
    "lie.receives",
    "lie.fall",
-   "lie.set"
+   "lie.set",
+   "lie.tucks"
   ],
   "lie_figure": [
    "person.rest"
@@ -74728,6 +74978,9 @@
   ],
   "request": [
    "request.track"
+  ],
+  "reuters": [
+   "reuters.remembers"
   ],
   "reverse_poverty_capital_figure": [
    "person.rest"
@@ -76118,6 +76371,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -76401,6 +76656,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -76691,6 +76948,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -77054,6 +77313,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -80397,6 +80658,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -80421,6 +80684,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -81253,6 +81518,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -81402,6 +81669,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -82457,6 +82726,7 @@
     "from": "fb58ad8aef97",
     "title": "425. 7. inside the mind of an idea",
     "funcs": [
+     "agbada.interactwith",
      "the_draughtsman.pay",
      "church.interactwith",
      "pai.receives",
@@ -83523,6 +83793,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -83649,6 +83921,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -84048,6 +84322,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -84712,6 +84988,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -85077,6 +85355,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -86799,6 +87079,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -87195,6 +87477,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -87446,6 +87730,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -87507,6 +87793,8 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -89232,6 +89520,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -89334,6 +89624,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -90257,6 +90549,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -90279,6 +90573,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -90635,6 +90931,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -90909,6 +91207,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -91159,6 +91459,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -91263,6 +91565,7 @@
     "from": "fb58ad8aef97",
     "title": "425. 7. inside the mind of an idea",
     "funcs": [
+     "agbada.interactwith",
      "the_draughtsman.pay",
      "church.interactwith",
      "pai.receives",
@@ -92055,6 +92358,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -94448,6 +94753,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -94634,6 +94941,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -97419,6 +97728,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -97592,6 +97903,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -98393,6 +98706,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -98461,6 +98776,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -99223,6 +99540,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -100304,6 +100623,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -100483,6 +100804,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -101407,6 +101730,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -101685,6 +102010,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -101995,6 +102322,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -102121,6 +102450,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -102411,6 +102742,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -102582,6 +102915,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -103379,6 +103714,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "temperature_warm_enough_subject": [
+   {
+    "scope": "safe",
+    "from": "b785192e6c8a",
+    "title": "711. is this temperature warm enough for your face?",
+    "funcs": [
+     "lie.tucks"
     ]
    }
   ],
@@ -105586,6 +105931,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -107068,6 +107415,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -107092,6 +107441,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -107116,6 +107467,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -107140,6 +107493,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -107164,6 +107519,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -107188,6 +107545,8 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "reuters.remembers",
+     "lie.tucks",
      "third.tucks",
      "hayest.remembers",
      "man.tucks",
@@ -108281,7 +108640,9 @@
     "bisola.interactwith",
     "man.tucks",
     "hayest.remembers",
-    "third.tucks"
+    "third.tucks",
+    "lie.tucks",
+    "reuters.remembers"
    ]
   },
   "run-bd649b": {
@@ -110091,7 +110452,9 @@
     "bisola.interactwith",
     "man.tucks",
     "hayest.remembers",
-    "third.tucks"
+    "third.tucks",
+    "lie.tucks",
+    "reuters.remembers"
    ],
    "runs": [
     "run-b9b963"
@@ -110200,6 +110563,13 @@
    "title": "1112. to be used",
    "funcs": [
     "everywhere.getyanju"
+   ],
+   "runs": []
+  },
+  "64557048489a": {
+   "title": "god is a pussy",
+   "funcs": [
+    "reuters.remembers"
    ],
    "runs": []
   },
@@ -111725,6 +112095,13 @@
    ],
    "runs": []
   },
+  "b785192e6c8a": {
+   "title": "711. is this temperature warm enough for your face?",
+   "funcs": [
+    "lie.tucks"
+   ],
+   "runs": []
+  },
   "b7e8db85ddac": {
    "title": "1214. i finally unblocked him",
    "funcs": [
@@ -112847,7 +113224,8 @@
     "jesus.hears",
     "pai.receives",
     "church.interactwith",
-    "the_draughtsman.pay"
+    "the_draughtsman.pay",
+    "agbada.interactwith"
    ],
    "runs": [
     "run-g3-B",
@@ -113089,6 +113467,9 @@
   ],
   "1*pmgi5jXH1w3Cq_TFIC23HA.gif": [
    "2926a1e178ed"
+  ],
+  "1*NO3DLMXAQto9VzGkiK3UJw.gif": [
+   "b785192e6c8a"
   ],
   "1*HIA3HIxjRujmed1CwRF4YQ.gif": [
    "7cc3dcbddb18"
@@ -114225,6 +114606,9 @@
   "1*WWSkafHXKBpRpaNBpTkkfg.png": [
    "c5bf8584077e"
   ],
+  "1*e-SnOIDdPIdhrmb-NxqUpA.jpeg": [
+   "64557048489a"
+  ],
   "1*6HL5YNv8ctvM4bl6rHfSlA.gif": [
    "e164727d4c98",
    "ec307b47b819"
@@ -114622,6 +115006,12 @@
    "safes": [
     "f4ff9cc7d7bd",
     "1a9d986eb980"
+   ]
+  },
+  "1*NO3DLMXAQto9VzGkiK3UJw.gif": {
+   "runs": [],
+   "safes": [
+    "b785192e6c8a"
    ]
   },
   "1*SzhR2TnoHVsKrHnKx_TFSA.gif": {
@@ -116678,7 +117068,8 @@
    "lie.need",
    "lie.receives",
    "lie.fall",
-   "lie.set"
+   "lie.set",
+   "lie.tucks"
   ],
   "life": [
    "life.give",
@@ -117037,6 +117428,9 @@
   ],
   "request": [
    "request.track"
+  ],
+  "reuters": [
+   "reuters.remembers"
   ],
   "rikwaya": [
    "rikwaya.any"
@@ -118177,6 +118571,7 @@
   "bisola": [],
   "hayest": [],
   "third": [],
+  "reuters": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -118814,8 +119209,10 @@
    "fly",
    "hayest",
    "juniorboys",
+   "lie",
    "man",
    "oyinboman",
+   "reuters",
    "third",
    "yupepu"
   ]
@@ -118844,5 +119241,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T19:55:31-05:00"
+ "updated": "2026-12-07T19:56:30-05:00"
 }

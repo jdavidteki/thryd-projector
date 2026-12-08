@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_da529c3587",
-"kind": "consequence",
-"text": "ripple: agbada.receives(bayo.joke); agbada.set('joke', 'bayo');",
-"code": "agbada.receives(bayo.joke); agbada.set('joke', 'bayo');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_3bef184741",
 "kind": "state",
 "text": "Agbada interacts with bicycle.",
@@ -905,29 +895,19 @@
 "run": "run-b9b963",
 "card": "w12",
 "other": "bus"
+},
+{
+"id": "wt_bfd8378a5a",
+"kind": "state",
+"text": "Agbada interacts with bicycle.",
+"code": "agbada.interactwith(bicycle);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
+"other": null
 }
 ],
 "danfo_speaker": [
-{
-"id": "wf_a63bf090f5",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"code": "play.interactwith(danfo_speaker){ danfo_speaker.receives(play.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "play"
-},
-{
-"id": "wf_567f2c388c",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
-"code": "game.interactwith(danfo_speaker){ danfo_speaker.receives(game.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "game"
-},
 {
 "id": "wt_2a958f9fa3",
 "kind": "consequence",
@@ -936,6 +916,26 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_6ee5c40214",
+"kind": "consequence",
+"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
+"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_5e453b2391",
+"kind": "consequence",
+"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
+"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
 "other": null
 },
 {
@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wt_c3e6f64b24",
-"kind": "state",
-"text": "Bicycle receives agbada.joke.",
-"code": "bicycle.receives(agbada.joke);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10",
-"other": null
-},
-{
 "id": "wt_b8126de554",
 "kind": "state",
 "text": "Bicycle interacts with agbada.",
@@ -1927,6 +1917,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "pdm"
+},
+{
+"id": "wt_bb0e648ac6",
+"kind": "state",
+"text": "Bicycle receives agbada.joke.",
+"code": "bicycle.receives(agbada.joke);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
+"other": null
 }
 ],
 "ronke": [
@@ -3003,36 +3003,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_3478bc8d4f",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
-"code": "juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_afb6b1ec64",
-"kind": "state",
-"text": "Juniorboys remembers mean: what you mean i juss sinned",
-"code": "juniorboys.set('mean', 'what you mean i juss sinned');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_3f5498595e",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
-"code": "juniorboys.receives(man.stupid); juniorboys.set('stupid', 'stupid man');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_ea8b631331",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
@@ -3050,6 +3020,36 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j14",
+"other": null
+},
+{
+"id": "wf_470e3acd44",
+"kind": "consequence",
+"text": "The juniorboys leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"code": "yaba_bukka_counter.interactwith(juniorboys){ juniorboys.receives(yaba_bukka_counter.rice); juniorboys.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
+},
+{
+"id": "wt_cfa4b8a65f",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
+"code": "juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_000d7fa4e5",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
+"code": "juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
 "other": null
 }
 ],
@@ -8405,16 +8405,6 @@
 ],
 "lie": [
 {
-"id": "wt_e7da906ef1",
-"kind": "func_call",
-"text": "The customer typed [[lie]] on run-cf203b j49.",
-"code": "[[lie]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j49",
-"other": null
-},
-{
 "id": "wt_f14875cbd3",
 "kind": "func_call",
 "text": "The customer typed [[lie]] on run-cf203b j77.",
@@ -8452,6 +8442,16 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_a83e0df59a",
+"kind": "state",
+"text": "Lie tucks thryd: eez a ! i dont it",
+"code": "lie.tucks(thryd);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
 "other": null
 }
 ],
@@ -22434,64 +22434,21 @@
 "card": "j14",
 "other": null
 }
+],
+"reuters": [
+{
+"id": "wt_a9a4c04a7b",
+"kind": "state",
+"text": "Reuters remembers reports: blared reuters reports",
+"code": "reuters.set('reports', 'blared reuters reports');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_61a61d24fe",
-"ts": "2026-12-07T18:08:46-0500",
-"a": "imm",
-"b": "yaba_bookshop",
-"code": "imm.interactwith(yaba_bookshop){ yaba_bookshop.receives(imm.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_c0a09bd8fc",
-"ts": "2026-12-07T18:13:19-0500",
-"a": "egbe",
-"b": "oyinboman",
-"code": "egbe.interactwith(oyinboman){ oyinboman.receives(egbe.joke); oyinboman.remembers(bisola, 'boss joke'); }",
-"text": "The oyinboman leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1"
-},
-{
-"id": "wf_1ac67d461d",
-"ts": "2026-12-07T18:21:27-0500",
-"a": "called",
-"b": "laakl",
-"code": "called.interactwith(laakl){ laakl.receives(called.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wt_6b07815740",
-"ts": "2026-12-07T18:24:07-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', '— not in 2027 or 2028');",
-"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', '— not in 2027 or 2028');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10"
-},
-{
-"id": "wt_997373736a",
-"ts": "2026-12-07T18:24:07-0500",
-"a": null,
-"b": "bed",
-"code": "bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
-"text": "ripple: bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10"
-},
 {
 "id": "wt_58c14fc80c",
 "ts": "2026-12-07T18:24:07-0500",
@@ -22876,6 +22833,61 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w12"
+},
+{
+"id": "wf_470e3acd44",
+"ts": "2026-12-07T19:55:22-0500",
+"a": "yaba_bukka_counter",
+"b": "juniorboys",
+"code": "yaba_bukka_counter.interactwith(juniorboys){ juniorboys.receives(yaba_bukka_counter.rice); juniorboys.remembers(bisola, 'plate of jollof rice'); }",
+"text": "The juniorboys leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
+},
+{
+"id": "wt_cfa4b8a65f",
+"ts": "2026-12-07T19:56:00-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
+"text": "ripple: juniorboys.receives(reuters.reports); juniorboys.set('reports', 'blared reuters reports');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15"
+},
+{
+"id": "wt_000d7fa4e5",
+"ts": "2026-12-07T19:56:00-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
+"text": "ripple: juniorboys.receives(lie.thryd); juniorboys.set('thryd', 'eez a ! i dont it');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15"
+},
+{
+"id": "wt_6ee5c40214",
+"ts": "2026-12-07T19:56:00-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
+"text": "ripple: danfo_speaker.receives(bicycle.joke); danfo_speaker.set('joke', 'guy go dey wyeh sucks');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15"
+},
+{
+"id": "wt_5e453b2391",
+"ts": "2026-12-07T19:56:00-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
+"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'y eez called a vice clamp');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j15"
 }
 ],
 "memories": [
@@ -22979,5 +22991,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:49:58-0500"
+"updated": "2026-12-07T19:56:25-0500"
 }
