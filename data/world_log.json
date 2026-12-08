@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "ee212172bc",
+   "head": "808efd8037",
    "commits": [
     {
      "id": "4613d80e33",
@@ -3294,7 +3294,7 @@
      }
     },
     {
-     "id": "5300b97f90",
+     "id": "ba96e393ba",
      "parent": "cef4c60abd",
      "branch": "run-b9b963",
      "job": "j6",
@@ -3784,14 +3784,14 @@
         "cause_id": null
        }
       ],
-      "facts_total": 95,
+      "facts_total": 96,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "1c5813db7d",
-     "parent": "5300b97f90",
+     "id": "800ef2769e",
+     "parent": "ba96e393ba",
      "branch": "run-b9b963",
      "job": "j7",
      "at": "2026-11-14T15:33:42-0500",
@@ -3886,8 +3886,8 @@
      }
     },
     {
-     "id": "34c515a995",
-     "parent": "1c5813db7d",
+     "id": "820f68243a",
+     "parent": "800ef2769e",
      "branch": "run-b9b963",
      "job": "j8",
      "at": "2026-11-14T15:39:02-0500",
@@ -3990,8 +3990,8 @@
      }
     },
     {
-     "id": "0ba8bc9fd8",
-     "parent": "34c515a995",
+     "id": "963675f2ff",
+     "parent": "820f68243a",
      "branch": "run-b9b963",
      "job": "j9",
      "at": "2026-11-14T20:33:16-0500",
@@ -4126,8 +4126,8 @@
      }
     },
     {
-     "id": "34ad6df6cd",
-     "parent": "0ba8bc9fd8",
+     "id": "f2f7c4a324",
+     "parent": "963675f2ff",
      "branch": "run-b9b963",
      "job": "j10",
      "at": "2026-12-07T18:24:06-05:00",
@@ -4255,21 +4255,12 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "bicycle",
-        "Thing"
-       ],
-       [
-        "agbadajoke",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
-     "id": "77cff0e695",
-     "parent": "34ad6df6cd",
+     "id": "97c4a6b396",
+     "parent": "f2f7c4a324",
      "branch": "run-b9b963",
      "job": "j11",
      "at": "2026-12-07T18:44:10-05:00",
@@ -4406,11 +4397,11 @@
      }
     },
     {
-     "id": "0fd60edad0",
-     "parent": "77cff0e695",
+     "id": "74d55db07c",
+     "parent": "97c4a6b396",
      "branch": "run-b9b963",
      "job": "j12",
-     "at": "2026-12-07T18:04:05-0500",
+     "at": "2026-12-07T19:07:29-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -4497,13 +4488,47 @@
        }
       ],
       "facts_total": 10,
-      "functions": [],
-      "instances": []
+      "functions": [
+       {
+        "func": "agbada.interactwith",
+        "title": "agbada.interactwith(bicycle)",
+        "op": "call"
+       },
+       {
+        "func": "bicycle.receives",
+        "title": "bicycle.receives(agbada.joke)",
+        "op": "call"
+       },
+       {
+        "func": "family.tucks",
+        "title": "family.tucks(truth)",
+        "op": "define"
+       },
+       {
+        "func": "juniorboys.remembers",
+        "title": "juniorboys.remembers(mean)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "bicycle",
+        "Thing"
+       ],
+       [
+        "agbadajoke",
+        "Thing"
+       ],
+       [
+        "truth",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "ee212172bc",
-     "parent": "0fd60edad0",
+     "id": "808efd8037",
+     "parent": "74d55db07c",
      "branch": "run-b9b963",
      "job": "j18",
      "at": "2026-12-07T18:07:46-0500",
@@ -49438,7 +49463,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "ee212172bc",
+  "run-b9b963": "808efd8037",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -49471,5 +49496,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 430,
- "updated": "2026-12-07T19:07:40-05:00"
+ "updated": "2026-12-07T19:09:30-05:00"
 }
