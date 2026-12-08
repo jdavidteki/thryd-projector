@@ -2003,16 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wf_0594eae741",
-"kind": "consequence",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "mean.interactwith(bird){ bird.receives(mean.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "mean"
-},
-{
 "id": "wf_414ea4dbb5",
 "kind": "consequence",
 "text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2031,6 +2021,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": null
+},
+{
+"id": "wf_c8eec4222f",
+"kind": "consequence",
+"text": "The bird leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"code": "diss.interactwith(bird){ bird.receives(diss.change); bird.remembers(taiwo, 'change'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9",
+"other": "diss"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -22660,17 +22660,6 @@
 },
 "consequences": [
 {
-"id": "wt_ad1fe20c35",
-"ts": "2026-12-07T22:17:46-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(man.african); juniorboys.set('mean', 'his life and even by himself, what you mean i juss sinned');",
-"text": "ripple: juniorboys.receives(man.african); juniorboys.set('mean', 'his life and even by himself, what you mean i juss sinned');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j19"
-},
-{
 "id": "wt_aa4b2cdae1",
 "ts": "2026-12-07T22:17:46-0500",
 "a": null,
@@ -23098,6 +23087,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j22"
+},
+{
+"id": "wf_c8eec4222f",
+"ts": "2026-12-08T11:04:06-0500",
+"a": "diss",
+"b": "bird",
+"code": "diss.interactwith(bird){ bird.receives(diss.change); bird.remembers(taiwo, 'change'); }",
+"text": "The bird leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9"
 }
 ],
 "memories": [
@@ -23201,5 +23201,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T10:49:36-0500"
+"updated": "2026-12-08T11:04:07-0500"
 }
