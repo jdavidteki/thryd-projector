@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_1676f05bef",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"code": "asmathic.interactwith(plastic_sheet){ plastic_sheet.receives(asmathic.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "asmathic"
-},
-{
 "id": "wf_fa1ba84210",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-b9b963",
 "card": "w23",
 "other": "bird"
+},
+{
+"id": "wf_dc27e37e70",
+"kind": "consequence",
+"text": "The hands ends up with the plastic sheet, still washed before he ate with the elders.",
+"code": "hands.interactwith(plastic_sheet){ hands.db.copyto(plastic_sheet); plastic_sheet.keeps(hands, 'hands, still washed before he ate with the elders'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "hands"
 }
 ],
 "red_white_cap": [
@@ -22576,17 +22576,6 @@
 },
 "consequences": [
 {
-"id": "wf_07c0b08363",
-"ts": "2026-12-07T20:25:29-0500",
-"a": "diss",
-"b": "kerosene_lamp",
-"code": "diss.interactwith(kerosene_lamp){ kerosene_lamp.receives(diss.change); kerosene_lamp.remembers(taiwo, 'change'); }",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the kerosene lamp, which is still lit.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9"
-},
-{
 "id": "wf_e70c218757",
 "ts": "2026-12-07T20:28:15-0500",
 "a": "matches",
@@ -23014,6 +23003,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_dc27e37e70",
+"ts": "2026-12-07T22:56:30-0500",
+"a": "hands",
+"b": "plastic_sheet",
+"code": "hands.interactwith(plastic_sheet){ hands.db.copyto(plastic_sheet); plastic_sheet.keeps(hands, 'hands, still washed before he ate with the elders'); }",
+"text": "The hands ends up with the plastic sheet, still washed before he ate with the elders.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23117,5 +23117,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T22:38:08-0500"
+"updated": "2026-12-07T22:56:30-0500"
 }
