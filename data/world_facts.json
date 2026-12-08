@@ -3729,16 +3729,6 @@
 ],
 "friend": [
 {
-"id": "wt_5f91ab09c3",
-"kind": "state",
-"text": "Friend interacts with funmi.",
-"code": "friend.interactwith(funmi);",
-"author": "cos",
-"run": "run-175d",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_6a6d633e24",
 "kind": "func_call",
 "text": "The friend hears it (because nobody.rename(what=funmidraughtsman:Thing) from j14).",
@@ -3777,6 +3767,16 @@
 "run": "run-b9b963",
 "card": "w12",
 "other": "bus"
+},
+{
+"id": "wf_e510222808",
+"kind": "consequence",
+"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "called.interactwith(friend){ friend.receives(called.envelope); friend.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "called"
 }
 ],
 "oyinboman": [
@@ -22554,17 +22554,6 @@
 },
 "consequences": [
 {
-"id": "wf_10495bd633",
-"ts": "2026-12-07T19:57:20-0500",
-"a": "wwgbtaycbmba",
-"b": "bicycle",
-"code": "wwgbtaycbmba.interactwith(bicycle){ bicycle.receives(wwgbtaycbmba.code); bicycle.remembers(ejiro, 'juju code'); }",
-"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
 "id": "wf_6e0fbd26b1",
 "ts": "2026-12-07T19:59:11-0500",
 "a": "yaba_bukka_counter",
@@ -22992,6 +22981,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j19"
+},
+{
+"id": "wf_e510222808",
+"ts": "2026-12-07T22:25:59-0500",
+"a": "called",
+"b": "friend",
+"code": "called.interactwith(friend){ friend.receives(called.envelope); friend.remembers(bisola, 'brown envelope'); }",
+"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23095,5 +23095,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T22:17:52-0500"
+"updated": "2026-12-07T22:25:59-0500"
 }
