@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_61a61d24fe",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "imm.interactwith(yaba_bookshop){ yaba_bookshop.receives(imm.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "imm"
-},
-{
 "id": "wf_b5deec68be",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_d4840dda0b",
+"kind": "consequence",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "isl.interactwith(yaba_bookshop){ yaba_bookshop.receives(isl.question); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3",
+"other": "isl"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wt_c97fa1fd87",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
-"code": "danfo_speaker.receives(yupepu.love); danfo_speaker.set('love', 'make sure');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10",
-"other": null
-},
-{
 "id": "wt_0abe725b06",
 "kind": "consequence",
 "text": "ripple: danfo_speaker.receives(bicycle.state); danfo_speaker.set('state', 'don\\'t already know these things');",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "play"
+},
+{
+"id": "wf_567f2c388c",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
+"code": "game.interactwith(danfo_speaker){ danfo_speaker.receives(game.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "game"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -3679,16 +3679,6 @@
 ],
 "friend": [
 {
-"id": "wf_0891f9628c",
-"kind": "consequence",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "juss.interactwith(friend){ friend.receives(juss.envelope); friend.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
 "id": "wf_a755fdd451",
 "kind": "consequence",
 "text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the brown envelope at the friend, and Bisola reads the name twice.",
@@ -3727,6 +3717,16 @@
 "run": "run-175d",
 "card": "w15",
 "other": null
+},
+{
+"id": "wf_1632d2b410",
+"kind": "consequence",
+"text": "The friend now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "laptop.interactwith(friend){ friend.receives(laptop.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12",
+"other": "laptop"
 }
 ],
 "oyinboman": [
@@ -22364,39 +22364,6 @@
 },
 "consequences": [
 {
-"id": "wt_9fc18ce65c",
-"ts": "2026-12-07T15:17:32-0500",
-"a": null,
-"b": "dapo",
-"code": "dapo.receives(gate.jol); dapo.set('dapo_asks_the_shed_lamp_for', 'dont open dat gate, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"text": "ripple: dapo.receives(gate.jol); dapo.set('dapo_asks_the_shed_lamp_for', 'dont open dat gate, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"author": "cos",
-"run": "run-175d",
-"card": "j14"
-},
-{
-"id": "wt_b9314767de",
-"ts": "2026-12-07T15:17:32-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'street anthems shouted back, no: the ruler keeps two le…",
-"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'street anthems shouted back, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
-"author": "cos",
-"run": "run-175d",
-"card": "j14"
-},
-{
-"id": "wt_f8d7501d76",
-"ts": "2026-12-07T15:17:32-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.woze); the_draughtsman.set('woze', 'dem woze neck');",
-"text": "ripple: the_draughtsman.receives(funmi.woze); the_draughtsman.set('woze', 'dem woze neck');",
-"author": "cos",
-"run": "run-175d",
-"card": "j14"
-},
-{
 "id": "wt_2621e0ce73",
 "ts": "2026-12-07T16:33:50-0500",
 "a": null,
@@ -22802,6 +22769,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j2"
+},
+{
+"id": "wf_567f2c388c",
+"ts": "2026-12-07T19:02:02-0500",
+"a": "game",
+"b": "danfo_speaker",
+"code": "game.interactwith(danfo_speaker){ danfo_speaker.receives(game.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the danfo speaker, which is still playing the same love song.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_d4840dda0b",
+"ts": "2026-12-07T19:05:40-0500",
+"a": "isl",
+"b": "yaba_bookshop",
+"code": "isl.interactwith(yaba_bookshop){ yaba_bookshop.receives(isl.question); … }",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3"
+},
+{
+"id": "wf_1632d2b410",
+"ts": "2026-12-07T19:06:37-0500",
+"a": "laptop",
+"b": "friend",
+"code": "laptop.interactwith(friend){ friend.receives(laptop.something); }",
+"text": "The friend now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12"
 }
 ],
 "memories": [
@@ -22905,5 +22905,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T18:58:24-0500"
+"updated": "2026-12-07T19:06:37-0500"
 }
