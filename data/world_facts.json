@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_d4840dda0b",
-"kind": "consequence",
-"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "isl.interactwith(yaba_bookshop){ yaba_bookshop.receives(isl.question); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3",
-"other": "isl"
-},
-{
 "id": "wf_225b86eadd",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "reality"
+},
+{
+"id": "wf_b0553a2560",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "notnotnotnotyn_sep.interactwith(yaba_bookshop){ yaba_bookshop.receives(notnotnotnotyn_sep.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "notnotnotnotyn_sep"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_bfd8378a5a",
-"kind": "state",
-"text": "Agbada interacts with bicycle.",
-"code": "agbada.interactwith(bicycle);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_b78d364495",
 "kind": "state",
 "text": "Agbada receives bicycle.joke.",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wt_5fa065e686",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "agbada.hears(cake_by_ocean_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 }
 ],
 "danfo_speaker": [
@@ -3749,16 +3749,6 @@
 ],
 "friend": [
 {
-"id": "wf_e510222808",
-"kind": "consequence",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "called.interactwith(friend){ friend.receives(called.envelope); friend.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "called"
-},
-{
 "id": "wf_a735afeffb",
 "kind": "consequence",
 "text": "The friend now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
@@ -3797,6 +3787,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wf_a0ac5818ee",
+"kind": "consequence",
+"text": "The friend leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"code": "diss.interactwith(friend){ friend.receives(diss.change); friend.remembers(taiwo, 'change'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9",
+"other": "diss"
 }
 ],
 "oyinboman": [
@@ -11869,16 +11869,6 @@
 ],
 "person": [
 {
-"id": "wt_9054208f51",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn oct figure and called person.rest(what=dapolamp:Thing) from j12, first seated in run-788e05 j4.",
-"code": "person.rest('dapolamp');",
-"author": "projector",
-"run": "run-175d",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_5a9cc3692f",
 "kind": "func_call",
 "text": "Someone at the projector tapped the people scene figure and called person.rest(what=funmidraughtsman:Thing) from j14, first seated in run-788e05 j4.",
@@ -11913,6 +11903,16 @@
 "kind": "func_call",
 "text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_1515376951",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cake by ocean figure and called person.rest(what=agbadajoke:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('agbadajoke');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -21711,6 +21711,16 @@
 "run": "run-17efb0",
 "card": "w19",
 "other": null
+},
+{
+"id": "wt_6866a1d58f",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn sep figure arrives at the yaba bookshop.",
+"code": "notnotnotnotyn_sep_figure.arrivesat(yaba_bookshop);",
+"author": "projector",
+"run": "run-b9b963",
+"card": "w22",
+"other": null
 }
 ],
 "bygt": [
@@ -22569,6 +22579,16 @@
 "run": "run-b9b963",
 "card": "j21",
 "other": null
+},
+{
+"id": "wt_81b0a0ca22",
+"kind": "func_call",
+"text": "The bayo hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "bayo.hears(cake_by_ocean_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 }
 ],
 "hayest": [
@@ -22641,6 +22661,16 @@
 "run": "run-b9b963",
 "card": "j20",
 "other": null
+},
+{
+"id": "wt_3018ebb9d4",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "abeokutakodes.hears(cake_by_ocean_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 }
 ],
 "boss": [
@@ -22669,28 +22699,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_aa4b2cdae1",
-"ts": "2026-12-07T22:17:46-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(thryd.mean); juniorboys.set('truth', 'being used as a spiritual architecture, what you mean i juss sinned');",
-"text": "ripple: juniorboys.receives(thryd.mean); juniorboys.set('truth', 'being used as a spiritual architecture, what you mean i juss sinned');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j19"
-},
-{
-"id": "wf_e510222808",
-"ts": "2026-12-07T22:25:59-0500",
-"a": "called",
-"b": "friend",
-"code": "called.interactwith(friend){ friend.receives(called.envelope); friend.remembers(bisola, 'brown envelope'); }",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
 {
 "id": "wf_37f4a56456",
 "ts": "2026-12-07T22:28:53-0500",
@@ -23108,6 +23116,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j9"
+},
+{
+"id": "wf_b0553a2560",
+"ts": "2026-12-08T14:36:17-0500",
+"a": "notnotnotnotyn_sep",
+"b": "yaba_bookshop",
+"code": "notnotnotnotyn_sep.interactwith(yaba_bookshop){ yaba_bookshop.receives(notnotnotnotyn_sep.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_a0ac5818ee",
+"ts": "2026-12-08T16:03:35-0500",
+"a": "diss",
+"b": "friend",
+"code": "diss.interactwith(friend){ friend.receives(diss.change); friend.remembers(taiwo, 'change'); }",
+"text": "The friend leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9"
 }
 ],
 "memories": [
@@ -23211,5 +23241,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T14:35:19-0500"
+"updated": "2026-12-08T16:03:35-0500"
 }
