@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_d549cfb487",
-"kind": "consequence",
-"text": "A Chair note with Taiwo's name and '11:20pm' on it, turns up with the matches, which is still found.",
-"code": "chair.interactwith(matches){ matches.receives(chair.pm); matches.remembers(taiwo, '11:20pm'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "w6",
-"other": "chair"
-},
-{
 "id": "wf_bacb2753c5",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "w12",
 "other": "laptop"
+},
+{
+"id": "wf_73c0816374",
+"kind": "consequence",
+"text": "The matches now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(matches){ matches.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -22414,17 +22414,6 @@
 },
 "consequences": [
 {
-"id": "wt_b8bebd26ce",
-"ts": "2026-12-07T16:34:05-0500",
-"a": null,
-"b": "cooler_subject",
-"code": "cooler_subject.receives(baba.far); cooler_subject.set('far', 'things are few and far between');",
-"text": "ripple: cooler_subject.receives(baba.far); cooler_subject.set('far', 'things are few and far between');",
-"author": "cos",
-"run": "run-175d",
-"card": "j19"
-},
-{
 "id": "wt_9ccbe9f4c4",
 "ts": "2026-12-07T17:32:24-0500",
 "a": null,
@@ -22852,6 +22841,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j13"
+},
+{
+"id": "wf_73c0816374",
+"ts": "2026-12-07T19:28:16-0500",
+"a": "cell_phone",
+"b": "matches",
+"code": "cell_phone.interactwith(matches){ matches.receives(cell_phone.something); }",
+"text": "The matches now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
 }
 ],
 "memories": [
@@ -22955,5 +22955,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:22:01-0500"
+"updated": "2026-12-07T19:28:16-0500"
 }
