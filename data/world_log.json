@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "9d486b9dd1",
+   "head": "ee212172bc",
    "commits": [
     {
      "id": "4613d80e33",
@@ -4406,7 +4406,7 @@
      }
     },
     {
-     "id": "7d76cc4d52",
+     "id": "0fd60edad0",
      "parent": "77cff0e695",
      "branch": "run-b9b963",
      "job": "j12",
@@ -4430,16 +4430,80 @@
         "code": "laptop.interactwith(friend){ friend.receives(laptop.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_5e762bd2f7",
+        "object": "family",
+        "kind": "state",
+        "code": "family.tucks(truth);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3478bc8d4f",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3bef184741",
+        "object": "agbada",
+        "kind": "state",
+        "code": "agbada.interactwith(bicycle);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2a958f9fa3",
+        "object": "danfo_speaker",
+        "kind": "consequence",
+        "code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_afb6b1ec64",
+        "object": "juniorboys",
+        "kind": "state",
+        "code": "juniorboys.set('mean', 'what you mean i juss sinned');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bfed645eda",
+        "object": "isl",
+        "kind": "consequence",
+        "code": "isl.receives(juniorboys.mean); isl.set('mean', 'what you mean i juss sinned');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_28e9701bab",
+        "object": "bicycle",
+        "kind": "state",
+        "code": "bicycle.receives(agbada.joke);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_679147ebc5",
+        "object": "diss",
+        "kind": "consequence",
+        "code": "diss.receives(bicycle.joke); diss.set('joke', 'dont know what e mean o');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 2,
+      "facts_total": 10,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "9d486b9dd1",
-     "parent": "7d76cc4d52",
+     "id": "ee212172bc",
+     "parent": "0fd60edad0",
      "branch": "run-b9b963",
      "job": "j18",
      "at": "2026-12-07T18:07:46-0500",
@@ -49374,7 +49438,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "9d486b9dd1",
+  "run-b9b963": "ee212172bc",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -49407,5 +49471,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 430,
- "updated": "2026-12-07T19:06:44-05:00"
+ "updated": "2026-12-07T19:07:40-05:00"
 }

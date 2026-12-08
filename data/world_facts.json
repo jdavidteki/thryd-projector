@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_daca90254b",
-"kind": "func_call",
-"text": "Someone at the projector saw the agbada arrives at the cooler.",
-"code": "agbada.arrivesat(cooler);",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
 "id": "wf_422a619e98",
 "kind": "consequence",
 "text": "The agbada now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
@@ -905,19 +895,19 @@
 "run": "run-b9b963",
 "card": "j11",
 "other": null
+},
+{
+"id": "wt_3bef184741",
+"kind": "state",
+"text": "Agbada interacts with bicycle.",
+"code": "agbada.interactwith(bicycle);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
+"other": null
 }
 ],
 "danfo_speaker": [
-{
-"id": "wt_0abe725b06",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(bicycle.state); danfo_speaker.set('state', 'don\\'t already know these things');",
-"code": "danfo_speaker.receives(bicycle.state); danfo_speaker.set('state', 'don\\'t already know these things');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11",
-"other": null
-},
 {
 "id": "wf_a63bf090f5",
 "kind": "consequence",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "game"
+},
+{
+"id": "wt_2a958f9fa3",
+"kind": "consequence",
+"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
+"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
+"other": null
 },
 {
 "id": "wt_c1a9e05d21",
@@ -1431,16 +1431,6 @@
 ],
 "isl": [
 {
-"id": "wt_925273c200",
-"kind": "func_call",
-"text": "The customer typed [[isl]] on run-cf203b j70.",
-"code": "[[isl]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j70",
-"other": null
-},
-{
 "id": "wt_1c3b8e260d",
 "kind": "func_call",
 "text": "The customer typed [[isl]] on run-cf203b j75.",
@@ -1468,6 +1458,16 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_bfed645eda",
+"kind": "consequence",
+"text": "ripple: isl.receives(juniorboys.mean); isl.set('mean', 'what you mean i juss sinned');",
+"code": "isl.receives(juniorboys.mean); isl.set('mean', 'what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
 "other": null
 },
 {
@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wf_6ac00d4591",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
-"code": "god.interactwith(bicycle){ bicycle.receives(god.envelope); … }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "god"
-},
-{
 "id": "wf_64f0f80623",
 "kind": "consequence",
 "text": "A Marker note with Kunle's name and 'nice day sign' on it, turns up inside the brown envelope at the bicycle, and Bisola reads the name twice.",
@@ -1926,6 +1916,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j11",
+"other": null
+},
+{
+"id": "wt_28e9701bab",
+"kind": "state",
+"text": "Bicycle receives agbada.joke.",
+"code": "bicycle.receives(agbada.joke);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
 "other": null
 }
 ],
@@ -2993,26 +2993,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_22e9883180",
-"kind": "state",
-"text": "Juniorboys receives freak.blue.",
-"code": "juniorboys.receives(freak.blue);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j30",
-"other": null
-},
-{
-"id": "wt_7ba5784ba4",
-"kind": "state",
-"text": "Juniorboys hide bada: juniorboys nobody bada",
-"code": "juniorboys.hide(bada);",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_97d4a15b3a",
 "kind": "state",
 "text": "Juniorboys receives funmi.draughtsman.",
@@ -3040,6 +3020,26 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j11",
+"other": null
+},
+{
+"id": "wt_3478bc8d4f",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
+"code": "juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_afb6b1ec64",
+"kind": "state",
+"text": "Juniorboys remembers mean: what you mean i juss sinned",
+"code": "juniorboys.set('mean', 'what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
 "other": null
 }
 ],
@@ -3181,6 +3181,16 @@
 "run": "run-b9b963",
 "card": "j9",
 "other": "love"
+},
+{
+"id": "wt_679147ebc5",
+"kind": "consequence",
+"text": "ripple: diss.receives(bicycle.joke); diss.set('joke', 'dont know what e mean o');",
+"code": "diss.receives(bicycle.joke); diss.set('joke', 'dont know what e mean o');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
+"other": null
 }
 ],
 "called": [
@@ -17045,16 +17055,6 @@
 ],
 "family": [
 {
-"id": "wt_a3199dacaa",
-"kind": "func_call",
-"text": "The family hears it (because person.rest(what=sound:Thing) from j13).",
-"code": "family.hears(laptop_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_61118f381f",
 "kind": "state",
 "text": "the family and the bed are entangled (linked, medium 0.5): what changes one shows lightly in the other.",
@@ -17092,6 +17092,16 @@
 "author": "projector",
 "run": "run-6fb0c0",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_5e762bd2f7",
+"kind": "state",
+"text": "Family tucks truth: the truth about the other ninety",
+"code": "family.tucks(truth);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12",
 "other": null
 }
 ],
@@ -22364,50 +22374,6 @@
 },
 "consequences": [
 {
-"id": "wt_2621e0ce73",
-"ts": "2026-12-07T16:33:50-0500",
-"a": null,
-"b": "funmi",
-"code": "funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
-"text": "ripple: funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
-"author": "cos",
-"run": "run-175d",
-"card": "j16"
-},
-{
-"id": "wt_fc383c475f",
-"ts": "2026-12-07T16:33:50-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in …",
-"text": "ripple: the_draughtsman.receives(funmi.funmi_asks_the_moon_for_one); the_draughtsman.set('funmi_asks_the_moon_for_one', 'left, no: the ruler keeps two lengths and the grain in the bowl stays restless');",
-"author": "cos",
-"run": "run-175d",
-"card": "j16"
-},
-{
-"id": "wt_04d4787e2c",
-"ts": "2026-12-07T16:33:50-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
-"text": "ripple: the_draughtsman.receives(funmi.lamp); the_draughtsman.set('lamp', 'his mind wouldn\\'t let him wallow');",
-"author": "cos",
-"run": "run-175d",
-"card": "j16"
-},
-{
-"id": "wt_c2489ff76d",
-"ts": "2026-12-07T16:33:50-0500",
-"a": null,
-"b": "dapo",
-"code": "dapo.receives(seniorgehs.muscular); dapo.set('dapo_asks_the_shed_lamp_for', 'muscular guys ttb - especially musicians, no: the lamp dips; the line stays unfinished and …",
-"text": "ripple: dapo.receives(seniorgehs.muscular); dapo.set('dapo_asks_the_shed_lamp_for', 'muscular guys ttb - especially musicians, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"author": "cos",
-"run": "run-175d",
-"card": "j16"
-},
-{
 "id": "wt_ceb0bf4634",
 "ts": "2026-12-07T16:33:55-0500",
 "a": null,
@@ -22802,6 +22768,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w12"
+},
+{
+"id": "wt_3478bc8d4f",
+"ts": "2026-12-07T19:07:29-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
+"text": "ripple: juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12"
+},
+{
+"id": "wt_2a958f9fa3",
+"ts": "2026-12-07T19:07:29-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
+"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12"
+},
+{
+"id": "wt_bfed645eda",
+"ts": "2026-12-07T19:07:29-0500",
+"a": null,
+"b": "isl",
+"code": "isl.receives(juniorboys.mean); isl.set('mean', 'what you mean i juss sinned');",
+"text": "ripple: isl.receives(juniorboys.mean); isl.set('mean', 'what you mean i juss sinned');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12"
+},
+{
+"id": "wt_679147ebc5",
+"ts": "2026-12-07T19:07:29-0500",
+"a": null,
+"b": "diss",
+"code": "diss.receives(bicycle.joke); diss.set('joke', 'dont know what e mean o');",
+"text": "ripple: diss.receives(bicycle.joke); diss.set('joke', 'dont know what e mean o');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j12"
 }
 ],
 "memories": [
@@ -22905,5 +22915,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:06:37-0500"
+"updated": "2026-12-07T19:07:36-0500"
 }
