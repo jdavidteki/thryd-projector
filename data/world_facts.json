@@ -3729,16 +3729,6 @@
 ],
 "friend": [
 {
-"id": "wt_60304ce131",
-"kind": "func_call",
-"text": "The friend hears it (because person.rest(what=funmidraughtsman:Thing) from j14).",
-"code": "friend.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w15",
-"other": null
-},
-{
 "id": "wf_1632d2b410",
 "kind": "consequence",
 "text": "The friend now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
@@ -3777,6 +3767,16 @@
 "run": "run-b9b963",
 "card": "w23",
 "other": "bird"
+},
+{
+"id": "wf_684ccb9e7d",
+"kind": "consequence",
+"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(friend){ friend.receives(sports_ball.envelope); friend.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "oyinboman": [
@@ -22608,17 +22608,6 @@
 },
 "consequences": [
 {
-"id": "wf_9b101628d5",
-"ts": "2026-12-07T21:40:21-0500",
-"a": "egbe",
-"b": "matches",
-"code": "egbe.interactwith(matches){ matches.receives(egbe.joke); matches.remembers(bisola, 'boss joke'); }",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1"
-},
-{
 "id": "wf_6f522a6b66",
 "ts": "2026-12-07T21:41:18-0500",
 "a": "danfo_speaker",
@@ -23046,6 +23035,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_684ccb9e7d",
+"ts": "2026-12-08T02:04:11-0500",
+"a": "sports_ball",
+"b": "friend",
+"code": "sports_ball.interactwith(friend){ friend.receives(sports_ball.envelope); friend.remembers(bisola, 'brown envelope'); }",
+"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23149,5 +23149,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T01:56:04-0500"
+"updated": "2026-12-08T02:04:12-0500"
 }
