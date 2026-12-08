@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_656aa137f0",
-"kind": "consequence",
-"text": "A Bird note with Bisola's name and 'envelope corner' on it, turns up with the red and white cap, which is still worn.",
-"code": "bird.interactwith(red_white_cap){ red_white_cap.receives(bird.corner); red_white_cap.remembers(bisola, 'envelope corner'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j7",
-"other": "bird"
-},
-{
 "id": "wf_f6cdeaa859",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up with the red and white cap, which is still worn.",
@@ -1051,6 +1041,16 @@
 "run": "run-ff3591",
 "card": "j14",
 "other": null
+},
+{
+"id": "wf_af72d0f7e0",
+"kind": "consequence",
+"text": "The red white cap leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "pdm.interactwith(red_white_cap){ red_white_cap.receives(pdm.code); red_white_cap.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "pdm"
 },
 {
 "id": "wt_1115_2356_c",
@@ -1495,16 +1495,6 @@
 ],
 "egbe": [
 {
-"id": "wf_b3d66ba021",
-"kind": "consequence",
-"text": "As the egbe leaves the Yaba bukka counter, Taiwo's counted change gets folded inside Ejiro's Ttb note, so the juju code now travels with Taiwo's coins.",
-"code": "yaba_bukka_counter.interactwith(egbe){ egbe.receives(yaba_bukka_counter.change); egbe.remembers(taiwo, 'bukka change folded into the ttb note'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_9bf272deb7",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
@@ -1533,6 +1523,16 @@
 "run": "run-ff3591",
 "card": "j16",
 "other": null
+},
+{
+"id": "wf_6b89a0d9bf",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
+"code": "juss.interactwith(egbe){ egbe.receives(juss.envelope); egbe.remembers(bisola, 'brown envelope'); egbe.tucks(juss, 'yaba bookshop receipt into the boss joke'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "juss"
 },
 {
 "id": "wt_22a5a9b2e2",
@@ -22364,28 +22364,6 @@
 },
 "consequences": [
 {
-"id": "wt_fd4cea234c",
-"ts": "2026-12-07T15:12:50-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(men.draughtsman); the_draughtsman.set('draughtsman', 'urged him to ‘please follow’ them');",
-"text": "ripple: the_draughtsman.receives(men.draughtsman); the_draughtsman.set('draughtsman', 'urged him to ‘please follow’ them');",
-"author": "cos",
-"run": "run-175d",
-"card": "j13"
-},
-{
-"id": "wt_b5f3b4a91d",
-"ts": "2026-12-07T15:17:32-0500",
-"a": null,
-"b": "draughtsman",
-"code": "the_draughtsman.receives(juniorboys.draughtsman); the_draughtsman.set('draughtsman', 'go dey see later');",
-"text": "ripple: the_draughtsman.receives(juniorboys.draughtsman); the_draughtsman.set('draughtsman', 'go dey see later');",
-"author": "cos",
-"run": "run-175d",
-"card": "j14"
-},
-{
 "id": "wt_9fc18ce65c",
 "ts": "2026-12-07T15:17:32-0500",
 "a": null,
@@ -22802,6 +22780,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_6b89a0d9bf",
+"ts": "2026-12-07T18:55:41-0500",
+"a": "juss",
+"b": "egbe",
+"code": "juss.interactwith(egbe){ egbe.receives(juss.envelope); egbe.remembers(bisola, 'brown envelope'); egbe.tucks(juss, 'yaba bookshop receipt into the boss joke'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_af72d0f7e0",
+"ts": "2026-12-07T18:58:24-0500",
+"a": "pdm",
+"b": "red_white_cap",
+"code": "pdm.interactwith(red_white_cap){ red_white_cap.receives(pdm.code); red_white_cap.remembers(ejiro, 'juju code'); }",
+"text": "The red white cap leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
 }
 ],
 "memories": [
@@ -22905,5 +22905,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T18:50:17-0500"
+"updated": "2026-12-07T18:58:24-0500"
 }
