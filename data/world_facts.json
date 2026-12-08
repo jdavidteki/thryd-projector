@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_b0214c30a6",
-"kind": "state",
-"text": "Agbada interacts with bicycle.",
-"code": "agbada.interactwith(bicycle);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10",
-"other": null
-},
-{
 "id": "wf_dbb3f25c16",
 "kind": "consequence",
 "text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -904,6 +894,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_e523b7ef4e",
+"kind": "consequence",
+"text": "ripple: agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
+"code": "agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14",
 "other": null
 }
 ],
@@ -3003,26 +3003,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_aabe07e4ea",
-"kind": "state",
-"text": "Juniorboys tucks life: it bring you back to life",
-"code": "juniorboys.tucks(life);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11",
-"other": null
-},
-{
-"id": "wt_5ce5611f4a",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(fly.juzzi); juniorboys.set('juzzi', 'make juzzi');",
-"code": "juniorboys.receives(fly.juzzi); juniorboys.set('juzzi', 'make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_3478bc8d4f",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(family.truth); juniorboys.set('truth', 'the truth about the other ninety');",
@@ -3050,6 +3030,26 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_ea8b631331",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
+"code": "juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14",
+"other": null
+},
+{
+"id": "wt_e13de62130",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
+"code": "juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14",
 "other": null
 }
 ],
@@ -3761,16 +3761,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_e45fff0109",
-"kind": "state",
-"text": "Oyinboman interacts with dapo.",
-"code": "oyinboman.interactwith(dapo);",
-"author": "cos",
-"run": "run-175d",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_1080c12e9f",
 "kind": "func_call",
 "text": "The oyinboman hears it (because person.rest(what=dapolamp:Thing) from j12).",
@@ -3808,6 +3798,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_fd538dd1d0",
+"kind": "state",
+"text": "Oyinboman receives bicycle.joke.",
+"code": "oyinboman.receives(bicycle.joke);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14",
 "other": null
 }
 ],
@@ -22410,42 +22410,33 @@
 "card": "j11",
 "other": null
 }
+],
+"hayest": [
+{
+"id": "wt_1194fe0a6b",
+"kind": "state",
+"text": "Hayest remembers graduate: graduate the number of graduates",
+"code": "hayest.set('graduate', 'graduate the number of graduates');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14",
+"other": null
+}
+],
+"third": [
+{
+"id": "wt_26f3d8ba43",
+"kind": "state",
+"text": "Third tucks mainland: a stop that no longer exists",
+"code": "third.tucks(mainland);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_9ccbe9f4c4",
-"ts": "2026-12-07T17:32:24-0500",
-"a": null,
-"b": "cooler",
-"code": "cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
-"text": "ripple: cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20"
-},
-{
-"id": "wt_1f47ee7511",
-"ts": "2026-12-07T17:32:24-0500",
-"a": null,
-"b": "cooler",
-"code": "cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
-"text": "ripple: cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20"
-},
-{
-"id": "wt_b3cc9cc751",
-"ts": "2026-12-07T17:32:24-0500",
-"a": null,
-"b": "anger",
-"code": "anger.receives(life.style); anger.set('style', 'u get');",
-"text": "ripple: anger.receives(life.style); anger.set('style', 'u get');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20"
-},
 {
 "id": "wt_608d0c8ffd",
 "ts": "2026-12-07T17:32:24-0500",
@@ -22852,6 +22843,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j22"
+},
+{
+"id": "wt_ea8b631331",
+"ts": "2026-12-07T19:37:00-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
+"text": "ripple: juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14"
+},
+{
+"id": "wt_e523b7ef4e",
+"ts": "2026-12-07T19:37:00-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
+"text": "ripple: agbada.receives(oyinboman.joke); agbada.set('joke', 'eez now torn');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14"
+},
+{
+"id": "wt_e13de62130",
+"ts": "2026-12-07T19:37:00-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
+"text": "ripple: juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j14"
 }
 ],
 "memories": [
@@ -22955,5 +22979,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:28:16-0500"
+"updated": "2026-12-07T19:37:15-0500"
 }
