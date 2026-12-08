@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_d7bec15230",
-"kind": "consequence",
-"text": "The agbada now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(agbada){ agbada.receives(bus.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12",
-"other": "bus"
-},
-{
 "id": "wt_bfd8378a5a",
 "kind": "state",
 "text": "Agbada interacts with bicycle.",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "mean"
+},
+{
+"id": "wf_879e84db74",
+"kind": "consequence",
+"text": "The agbada leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"code": "yaba_bukka_counter.interactwith(agbada){ agbada.receives(yaba_bukka_counter.rice); agbada.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "danfo_speaker": [
@@ -1567,6 +1567,16 @@
 "other": "love"
 },
 {
+"id": "wf_ef556870de",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the ttb, and Ejiro reads the name twice.",
+"code": "reality.interactwith(ttb){ ttb.receives(reality.envelope); ttb.remembers(bisola, 'brown envelope'); ttb.tucks(reality, 'yaba bookshop receipt into the juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "reality"
+},
+{
 "id": "wt_c16fd95017",
 "kind": "memory",
 "text": "Ejiro pointed at the code of the juju and Kunle said it pained him that she won it first; the ttb keeps the score.",
@@ -2163,16 +2173,6 @@
 ],
 "laptop": [
 {
-"id": "wf_fa43a9e610",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "juss.interactwith(laptop){ laptop.receives(juss.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
 "id": "wf_6c346c88b9",
 "kind": "consequence",
 "text": "The laptop leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
@@ -2181,6 +2181,16 @@
 "run": "run-b9b963",
 "card": "j9",
 "other": "diss"
+},
+{
+"id": "wf_8edac47dce",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_may.interactwith(laptop){ laptop.receives(notnotnotnotyn_may.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "notnotnotnotyn_may"
 },
 {
 "id": "wt_00586a397c",
@@ -22608,39 +22618,6 @@
 },
 "consequences": [
 {
-"id": "wt_690e7c1200",
-"ts": "2026-12-07T21:52:37-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
-"text": "ripple: agbada.receives(children.love); agbada.set('love', 'enough to make the ‘mars cut.’');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17"
-},
-{
-"id": "wt_ac93bcddbc",
-"ts": "2026-12-07T21:52:37-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
-"text": "ripple: danfo_speaker.receives(sessy.chair); danfo_speaker.set('joke', 'the chair is made of stds, make sure');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17"
-},
-{
-"id": "wt_8b25bd7f9b",
-"ts": "2026-12-07T21:52:37-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
-"text": "ripple: juniorboys.receives(boy.kano); juniorboys.set('kano', 'goes into a tissue for safekeeping');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17"
-},
-{
 "id": "wt_484c2bc993",
 "ts": "2026-12-07T21:52:37-0500",
 "a": null,
@@ -23046,6 +23023,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_879e84db74",
+"ts": "2026-12-08T02:28:37-0500",
+"a": "yaba_bukka_counter",
+"b": "agbada",
+"code": "yaba_bukka_counter.interactwith(agbada){ agbada.receives(yaba_bukka_counter.rice); agbada.remembers(bisola, 'plate of jollof rice'); }",
+"text": "The agbada leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
+},
+{
+"id": "wf_ef556870de",
+"ts": "2026-12-08T02:30:28-0500",
+"a": "reality",
+"b": "ttb",
+"code": "reality.interactwith(ttb){ ttb.receives(reality.envelope); ttb.remembers(bisola, 'brown envelope'); ttb.tucks(reality, 'yaba bookshop receipt into the juju code'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the ttb, and Ejiro reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_8edac47dce",
+"ts": "2026-12-08T07:00:22-0500",
+"a": "notnotnotnotyn_may",
+"b": "laptop",
+"code": "notnotnotnotyn_may.interactwith(laptop){ laptop.receives(notnotnotnotyn_may.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23149,5 +23159,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T02:23:11-0500"
+"updated": "2026-12-08T07:00:22-0500"
 }
