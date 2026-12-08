@@ -1803,7 +1803,7 @@
   },
   "run-b9b963": {
    "forked_from": "safe:55f46fe3bc3b",
-   "head": "11785428d3",
+   "head": "16fb758d43",
    "commits": [
     {
      "id": "4613d80e33",
@@ -4742,10 +4742,6 @@
       ],
       "instances": [
        [
-        "bicyclejoke",
-        "Thing"
-       ],
-       [
         "graduate",
         "Thing"
        ],
@@ -4875,8 +4871,97 @@
      }
     },
     {
-     "id": "c51d4af9f4",
+     "id": "e3b1d0eef5",
      "parent": "f968ae0010",
+     "branch": "run-b9b963",
+     "job": "j16",
+     "at": "2026-12-07T20:13:52-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_aebe04a434",
+        "object": "fire",
+        "kind": "state",
+        "code": "fire.tucks(whats);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_67be5ab108",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b78d364495",
+        "object": "agbada",
+        "kind": "state",
+        "code": "agbada.receives(bicycle.joke);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_80dcb447f0",
+        "object": "danfo_speaker",
+        "kind": "consequence",
+        "code": "danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_57d72d2c44",
+        "object": "bisola",
+        "kind": "state",
+        "code": "bisola.interactwith(agbada);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f45bafec3f",
+        "object": "bicycle",
+        "kind": "consequence",
+        "code": "bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 6,
+      "functions": [
+       {
+        "func": "agbada.receives",
+        "title": "agbada.receives(bicycle.joke)",
+        "op": "call"
+       },
+       {
+        "func": "bisola.interactwith",
+        "title": "bisola.interactwith(agbada)",
+        "op": "call"
+       },
+       {
+        "func": "fire.tucks",
+        "title": "fire.tucks(whats)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "bicyclejoke",
+        "Thing"
+       ],
+       [
+        "whats",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "88bc8ac97a",
+     "parent": "e3b1d0eef5",
      "branch": "run-b9b963",
      "job": "j18",
      "at": "2026-12-07T18:07:46-0500",
@@ -4899,8 +4984,8 @@
      }
     },
     {
-     "id": "11785428d3",
-     "parent": "c51d4af9f4",
+     "id": "16fb758d43",
+     "parent": "88bc8ac97a",
      "branch": "run-b9b963",
      "job": "j22",
      "at": "2026-12-07T19:28:16-0500",
@@ -49835,7 +49920,7 @@
  "heads": {
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
-  "run-b9b963": "11785428d3",
+  "run-b9b963": "16fb758d43",
   "run-0bd7c0": "13d5d72036",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
@@ -49867,6 +49952,6 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "fd2bb901e6"
  },
- "commits": 434,
- "updated": "2026-12-07T20:13:47-05:00"
+ "commits": 435,
+ "updated": "2026-12-07T20:15:36-05:00"
 }

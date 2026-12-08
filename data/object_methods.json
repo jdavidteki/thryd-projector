@@ -51728,12 +51728,12 @@
      ],
      "consequence": "What just happened: At the dinner table, Ejiro taps the screen of his phone and reads out a number from the school's new brochure: the most graduates in a single year, ever.",
      "consequence_job": "j15",
-     "resolved": "oyinboman.receives(what=bicyclejoke:Thing) from j14",
+     "resolved": "oyinboman.receives(what=graduate:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bicyclejoke",
+       "instance": "graduate",
        "from_run": "run-b9b963",
        "from_job": "j14",
        "source": "pick"
@@ -67946,8 +67946,34 @@
     "emoji": "🪙",
     "at": "2026-12-07T19:21:58-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "agbada.receives(bicycle.joke)",
+     "emoji": "🫧",
+     "arg": "bicycle.joke",
+     "run": "run-b9b963",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "- if you dont stop playing, i'll come dyeh",
+       "year": "2025"
+      }
+     ],
+     "consequence": "Lateef rides the battered bicycle in slow circles round the yard, agbada sleeves flapping, ringing the rusty bell every time he passes Bayo.",
+     "consequence_job": "j17",
+     "resolved": "agbada.receives(what=bicyclejoke:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicyclejoke",
+       "from_run": "run-b9b963",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agbada.receives(bicycle.joke)",
      "emoji": "🪙",
@@ -67996,8 +68022,16 @@
      "id": "bicycle.receives",
      "title": "bicycle.receives(agbada.joke)",
      "run": "run-b9b963",
-     "job": "j12",
-     "at": "2026-12-07T19:07:29-05:00",
+     "job": "j15",
+     "at": "2026-12-07T19:56:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(bicycle.joke)",
+     "run": "run-b9b963",
+     "job": "j14",
+     "at": "2026-12-07T19:36:59-05:00",
      "why": "same method"
     },
     {
@@ -68014,14 +68048,6 @@
      "run": "run-175d",
      "job": "j20",
      "at": "2026-12-07T17:32:23-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "pai.receives",
-     "title": "pai.receives(dapo.lamp)",
-     "run": "run-175d",
-     "job": "j19",
-     "at": "2026-12-07T16:34:05-05:00",
      "why": "same method"
     }
    ],
@@ -68045,8 +68071,34 @@
     "emoji": "🪤",
     "at": "2026-12-07T19:21:58-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "bisola.interactwith(agbada)",
+     "emoji": "🦉",
+     "arg": "agbada",
+     "run": "run-b9b963",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "- you think i have your #time?",
+       "year": "2025"
+      }
+     ],
+     "consequence": "Lateef rides the battered bicycle in slow circles round the yard, agbada sleeves flapping, ringing the rusty bell every time he passes Bayo.",
+     "consequence_job": "j17",
+     "resolved": "bisola.interactwith(what=bicyclejoke:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bicyclejoke",
+       "from_run": "run-b9b963",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "bisola.interactwith(agbada)",
      "emoji": "🪤",
@@ -68094,8 +68146,8 @@
      "id": "agbada.interactwith",
      "title": "agbada.interactwith(bicycle)",
      "run": "run-b9b963",
-     "job": "j12",
-     "at": "2026-12-07T19:07:29-05:00",
+     "job": "j15",
+     "at": "2026-12-07T19:56:00-05:00",
      "why": "same method"
     },
     {
@@ -68598,6 +68650,105 @@
      "run": "run-b9b963",
      "job": "j10",
      "at": "2026-12-07T18:24:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-b9b963"
+  },
+  "fire.tucks": {
+   "object": "fire",
+   "method": "tucks",
+   "args": [
+    "whats"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j16",
+    "card": "w16",
+    "title": "fire.tucks(whats)",
+    "emoji": "🪸",
+    "at": "2026-12-07T20:13:52-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "fire.tucks(whats)",
+     "emoji": "🪸",
+     "arg": "whats",
+     "run": "run-b9b963",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "what's a reichstag fire?",
+       "year": "2023",
+       "id": "1642186217293848579"
+      }
+     ],
+     "consequence": "What just happened: The news is still running on the corner TV, and the anchor mentions an old parliament building that burned long ago.",
+     "consequence_job": "j17",
+     "resolved": "fire.tucks(what=whats:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "whats",
+       "from_run": "run-b9b963",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "whats",
+      "first_run": "run-b9b963",
+      "first_job": "j16"
+     }
+    ],
+    "text": "tucks(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "lie.tucks",
+     "title": "lie.tucks(thryd)",
+     "run": "run-b9b963",
+     "job": "j15",
+     "at": "2026-12-07T19:56:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "third.tucks",
+     "title": "third.tucks(mainland)",
+     "run": "run-b9b963",
+     "job": "j14",
+     "at": "2026-12-07T19:36:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.tucks",
+     "title": "man.tucks(stupid)",
+     "run": "run-b9b963",
+     "job": "j13",
+     "at": "2026-12-07T19:21:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "family.tucks",
+     "title": "family.tucks(truth)",
+     "run": "run-b9b963",
+     "job": "j12",
+     "at": "2026-12-07T19:07:29-05:00",
      "why": "same method"
     }
    ],
@@ -73742,6 +73893,9 @@
   "fine": [
    "fine.weigh"
   ],
+  "fire": [
+   "fire.tucks"
+  ],
   "fire_escape_outside_subject_fourth": [
    "person.rest"
   ],
@@ -76371,6 +76525,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -76656,6 +76811,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -76948,6 +77104,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -77313,6 +77470,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -80658,6 +80816,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -80684,6 +80843,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -81518,6 +81678,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -81669,6 +81830,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -83793,6 +83955,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -83921,6 +84084,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -84322,6 +84486,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -84988,6 +85153,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -85355,6 +85521,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -87079,6 +87246,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -87477,6 +87645,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -87730,6 +87899,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -87793,6 +87963,7 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -89364,6 +89535,7 @@
     "from": "b6b3ff823f66",
     "title": "1113. when an igbo man talks like an #oyinboman",
     "funcs": [
+     "agbada.receives",
      "gods.arrive",
      "hpr.set",
      "namco.give",
@@ -89520,6 +89692,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -89624,6 +89797,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -90549,6 +90723,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -90573,6 +90748,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -90931,6 +91107,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -91207,6 +91384,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -91459,6 +91637,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -92358,6 +92537,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -94753,6 +94933,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -94941,6 +95122,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -97728,6 +97910,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -97903,6 +98086,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -98706,6 +98890,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -98776,6 +98961,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -99540,6 +99726,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -100623,6 +100810,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -100804,6 +100992,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -101730,6 +101919,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -102010,6 +102200,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -102322,6 +102513,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -102450,6 +102642,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -102742,6 +102935,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -102915,6 +103109,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -105931,6 +106126,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -107415,6 +107611,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -107441,6 +107638,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -107467,6 +107665,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -107493,6 +107692,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -107519,6 +107719,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -107545,6 +107746,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "fire.tucks",
      "reuters.remembers",
      "lie.tucks",
      "third.tucks",
@@ -108642,7 +108844,8 @@
     "hayest.remembers",
     "third.tucks",
     "lie.tucks",
-    "reuters.remembers"
+    "reuters.remembers",
+    "fire.tucks"
    ]
   },
   "run-bd649b": {
@@ -110251,7 +110454,8 @@
    "title": "519. how to [[win an oscar]]",
    "funcs": [
     "investor.taste",
-    "taraji.measure"
+    "taraji.measure",
+    "bisola.interactwith"
    ],
    "runs": []
   },
@@ -110454,7 +110658,8 @@
     "hayest.remembers",
     "third.tucks",
     "lie.tucks",
-    "reuters.remembers"
+    "reuters.remembers",
+    "fire.tucks"
    ],
    "runs": [
     "run-b9b963"
@@ -112091,7 +112296,8 @@
     "lola.give",
     "namco.give",
     "hpr.set",
-    "gods.arrive"
+    "gods.arrive",
+    "agbada.receives"
    ],
    "runs": []
   },
@@ -116651,6 +116857,9 @@
   "fine": [
    "fine.weigh"
   ],
+  "fire": [
+   "fire.tucks"
+  ],
   "flamingo": [
    "flamingo.stand"
   ],
@@ -118572,6 +118781,7 @@
   "hayest": [],
   "third": [],
   "reuters": [],
+  "fire": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -119206,6 +119416,7 @@
    "bicycle",
    "bisola",
    "family",
+   "fire",
    "fly",
    "hayest",
    "juniorboys",
@@ -119241,5 +119452,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-07T20:12:51-05:00"
+ "updated": "2026-12-07T20:15:37-05:00"
 }

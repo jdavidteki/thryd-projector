@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_3bef184741",
-"kind": "state",
-"text": "Agbada interacts with bicycle.",
-"code": "agbada.interactwith(bicycle);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_17fbd6b645",
 "kind": "state",
 "text": "Agbada receives bicycle.joke.",
@@ -905,19 +895,19 @@
 "run": "run-b9b963",
 "card": "j15",
 "other": null
+},
+{
+"id": "wt_b78d364495",
+"kind": "state",
+"text": "Agbada receives bicycle.joke.",
+"code": "agbada.receives(bicycle.joke);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16",
+"other": null
 }
 ],
 "danfo_speaker": [
-{
-"id": "wt_2a958f9fa3",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
-"code": "danfo_speaker.receives(agbada.state); danfo_speaker.set('state', 'definition of actual actual black excellence');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12",
-"other": null
-},
 {
 "id": "wt_6ee5c40214",
 "kind": "consequence",
@@ -936,6 +926,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_80dcb447f0",
+"kind": "consequence",
+"text": "ripple: danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
+"code": "danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16",
 "other": null
 },
 {
@@ -1879,16 +1879,6 @@
 ],
 "bicycle": [
 {
-"id": "wt_28e9701bab",
-"kind": "state",
-"text": "Bicycle receives agbada.joke.",
-"code": "bicycle.receives(agbada.joke);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_df8349442e",
 "kind": "consequence",
 "text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think people know, boss joke');",
@@ -1927,6 +1917,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "wwgbtaycbmba"
+},
+{
+"id": "wt_f45bafec3f",
+"kind": "consequence",
+"text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
+"code": "bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16",
+"other": null
 }
 ],
 "ronke": [
@@ -3003,16 +3003,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_ea8b631331",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
-"code": "juniorboys.receives(hayest.graduate); juniorboys.set('graduate', 'graduate the number of graduates');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_e13de62130",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(third.mainland); juniorboys.set('mainland', 'a stop that no longer exists');",
@@ -3050,6 +3040,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_67be5ab108",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
+"code": "juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16",
 "other": null
 }
 ],
@@ -3341,16 +3341,6 @@
 ],
 "love": [
 {
-"id": "wf_db5bb0593e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the love, and Bisola reads the name twice.",
-"code": "divine.interactwith(love){ love.receives(divine.envelope); … }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "divine"
-},
-{
 "id": "wf_7d04000d9e",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the love, and Bisola reads the name twice.",
@@ -3389,6 +3379,16 @@
 "run": "run-606ed7",
 "card": "j3",
 "other": null
+},
+{
+"id": "wf_b4c718357e",
+"kind": "consequence",
+"text": "The love leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(love){ love.receives(yaba_bookshop.receipt); love.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "wser": [
@@ -22315,6 +22315,16 @@
 "run": "run-b9b963",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_57d72d2c44",
+"kind": "state",
+"text": "Bisola interacts with agbada.",
+"code": "bisola.interactwith(agbada);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16",
+"other": null
 }
 ],
 "started": [
@@ -22446,53 +22456,21 @@
 "card": "j15",
 "other": null
 }
+],
+"fire": [
+{
+"id": "wt_aebe04a434",
+"kind": "state",
+"text": "Fire tucks whats: what's reichstag fire",
+"code": "fire.tucks(whats);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_dbb3f25c16",
-"ts": "2026-12-07T18:34:57-0500",
-"a": "imm",
-"b": "agbada",
-"code": "imm.interactwith(agbada){ agbada.receives(imm.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_3f18519b72",
-"ts": "2026-12-07T18:38:33-0500",
-"a": "ttb",
-"b": "laptop",
-"code": "ttb.interactwith(laptop){ laptop.receives(ttb.code); laptop.remembers(ejiro, 'juju code'); }",
-"text": "The laptop leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_b5deec68be",
-"ts": "2026-12-07T18:41:20-0500",
-"a": "juss",
-"b": "yaba_bookshop",
-"code": "juss.interactwith(yaba_bookshop){ yaba_bookshop.receives(juss.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wt_fd8a40b542",
-"ts": "2026-12-07T18:44:10-0500",
-"a": null,
-"b": "called",
-"code": "called.receives(juniorboys.life); called.set('life', 'it bring you back to life');",
-"text": "ripple: called.receives(juniorboys.life); called.set('life', 'it bring you back to life');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11"
-},
 {
 "id": "wt_0abe725b06",
 "ts": "2026-12-07T18:44:10-0500",
@@ -22888,6 +22866,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_b4c718357e",
+"ts": "2026-12-07T20:13:40-0500",
+"a": "yaba_bookshop",
+"b": "love",
+"code": "yaba_bookshop.interactwith(love){ love.receives(yaba_bookshop.receipt); love.remembers(bisola, 'senator receipt'); }",
+"text": "The love leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wt_67be5ab108",
+"ts": "2026-12-07T20:13:52-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
+"text": "ripple: juniorboys.receives(fire.whats); juniorboys.set('whats', 'what\\'s reichstag fire');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16"
+},
+{
+"id": "wt_80dcb447f0",
+"ts": "2026-12-07T20:13:52-0500",
+"a": null,
+"b": "danfo_speaker",
+"code": "danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
+"text": "ripple: danfo_speaker.receives(agbada.joke); danfo_speaker.set('joke', 'i\\'ll come dyeh');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16"
+},
+{
+"id": "wt_f45bafec3f",
+"ts": "2026-12-07T20:13:52-0500",
+"a": null,
+"b": "bicycle",
+"code": "bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
+"text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j16"
 }
 ],
 "memories": [
@@ -22991,5 +23013,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T20:06:27-0500"
+"updated": "2026-12-07T20:14:37-0500"
 }
