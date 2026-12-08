@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_e210ee2d45",
-"kind": "consequence",
-"text": "The matches now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "laptop.interactwith(matches){ matches.receives(laptop.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12",
-"other": "laptop"
-},
-{
 "id": "wf_73c0816374",
 "kind": "consequence",
 "text": "The matches now remembers the cell phone: Cell phone receives life.mid.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "w14",
 "other": "tie"
+},
+{
+"id": "wf_15e163ac36",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"code": "imm.interactwith(matches){ matches.receives(imm.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -2163,16 +2163,6 @@
 ],
 "laptop": [
 {
-"id": "wf_3f18519b72",
-"kind": "consequence",
-"text": "The laptop leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "ttb.interactwith(laptop){ laptop.receives(ttb.code); laptop.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "ttb"
-},
-{
 "id": "wf_fa43a9e610",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2181,6 +2171,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_6c346c88b9",
+"kind": "consequence",
+"text": "The laptop leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"code": "diss.interactwith(laptop){ laptop.receives(diss.change); laptop.remembers(taiwo, 'change'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9",
+"other": "diss"
 },
 {
 "id": "wt_00586a397c",
@@ -22576,28 +22576,6 @@
 },
 "consequences": [
 {
-"id": "wf_f1e21eb3f6",
-"ts": "2026-12-07T20:19:07-0500",
-"a": "yaba_bukka_counter",
-"b": "plastic_sheet",
-"code": "yaba_bukka_counter.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bukka_counter.rice); plastic_sheet.remembers(bisola, 'plate of jollof rice'); }",
-"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the plastic sheet, which is still wet.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
-"id": "wf_51ca11a476",
-"ts": "2026-12-07T20:20:04-0500",
-"a": "yaba_bukka_counter",
-"b": "oyinboman",
-"code": "yaba_bukka_counter.interactwith(oyinboman){ oyinboman.receives(yaba_bukka_counter.rice); oyinboman.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The oyinboman leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
 "id": "wf_07c0b08363",
 "ts": "2026-12-07T20:25:29-0500",
 "a": "diss",
@@ -23014,6 +22992,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j20"
+},
+{
+"id": "wf_6c346c88b9",
+"ts": "2026-12-07T22:37:12-0500",
+"a": "diss",
+"b": "laptop",
+"code": "diss.interactwith(laptop){ laptop.receives(diss.change); laptop.remembers(taiwo, 'change'); }",
+"text": "The laptop leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9"
+},
+{
+"id": "wf_15e163ac36",
+"ts": "2026-12-07T22:38:08-0500",
+"a": "imm",
+"b": "matches",
+"code": "imm.interactwith(matches){ matches.receives(imm.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23117,5 +23117,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T22:34:32-0500"
+"updated": "2026-12-07T22:38:08-0500"
 }
