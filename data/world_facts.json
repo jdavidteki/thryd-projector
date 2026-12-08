@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_dbb3f25c16",
-"kind": "consequence",
-"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "imm.interactwith(agbada){ agbada.receives(imm.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "imm"
-},
-{
 "id": "wt_da529c3587",
 "kind": "consequence",
 "text": "ripple: agbada.receives(bayo.joke); agbada.set('joke', 'bayo');",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j14",
 "other": null
+},
+{
+"id": "wf_d7bec15230",
+"kind": "consequence",
+"text": "The agbada now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(agbada){ agbada.receives(bus.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12",
+"other": "bus"
 }
 ],
 "danfo_speaker": [
@@ -2951,26 +2951,6 @@
 ],
 "laakl": [
 {
-"id": "wf_20e9c9e333",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the laakl, and Bisola reads the name twice.",
-"code": "reality.interactwith(laakl){ laakl.receives(reality.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "reality"
-},
-{
-"id": "wt_68314d6e6f",
-"kind": "func_call",
-"text": "The customer typed [[laakl]] on run-cf203b j31.",
-"code": "[[laakl]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j31",
-"other": null
-},
-{
 "id": "wt_f5c9f90772",
 "kind": "func_call",
 "text": "The customer typed [[laakl]] on run-cf203b j45.",
@@ -2999,6 +2979,26 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "called"
+},
+{
+"id": "wf_d91bbcbf6c",
+"kind": "consequence",
+"text": "The laakl now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(laakl){ laakl.receives(bus.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12",
+"other": "bus"
+},
+{
+"id": "wf_5d4c59a229",
+"kind": "consequence",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seen.interactwith(laakl){ laakl.receives(seen.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "seen"
 }
 ],
 "juniorboys": [
@@ -22438,39 +22438,6 @@
 },
 "consequences": [
 {
-"id": "wf_58bac9c02d",
-"ts": "2026-12-07T18:00:26-0500",
-"a": "mean",
-"b": "laptop",
-"code": "mean.interactwith(laptop){ laptop.receives(mean.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_e210ee2d45",
-"ts": "2026-12-07T18:04:05-0500",
-"a": "laptop",
-"b": "matches",
-"code": "laptop.interactwith(matches){ matches.receives(laptop.something); }",
-"text": "The matches now remembers the laptop: The laptop hears it (because person.rest(what=voice:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
-"id": "wf_b688d51b7a",
-"ts": "2026-12-07T18:07:46-0500",
-"a": "chair",
-"b": "streetlights",
-"code": "chair.interactwith(streetlights){ streetlights.receives(chair.something); }",
-"text": "The streetlights now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w18"
-},
-{
 "id": "wf_61a61d24fe",
 "ts": "2026-12-07T18:08:46-0500",
 "a": "imm",
@@ -22876,6 +22843,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j2"
+},
+{
+"id": "wf_d91bbcbf6c",
+"ts": "2026-12-07T19:45:21-0500",
+"a": "bus",
+"b": "laakl",
+"code": "bus.interactwith(laakl){ laakl.receives(bus.something); }",
+"text": "The laakl now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12"
+},
+{
+"id": "wf_5d4c59a229",
+"ts": "2026-12-07T19:46:21-0500",
+"a": "seen",
+"b": "laakl",
+"code": "seen.interactwith(laakl){ laakl.receives(seen.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_d7bec15230",
+"ts": "2026-12-07T19:49:58-0500",
+"a": "bus",
+"b": "agbada",
+"code": "bus.interactwith(agbada){ agbada.receives(bus.something); }",
+"text": "The agbada now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12"
 }
 ],
 "memories": [
@@ -22979,5 +22979,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T19:40:51-0500"
+"updated": "2026-12-07T19:49:58-0500"
 }
