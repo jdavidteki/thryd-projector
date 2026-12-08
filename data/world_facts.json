@@ -1285,16 +1285,6 @@
 ],
 "yaba_bukka_counter": [
 {
-"id": "wf_bbcb386306",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"code": "surulere_party_hall.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(surulere_party_hall.envelope); … }",
-"author": "cos",
-"run": "run-g1-B",
-"card": "j6",
-"other": "surulere_party_hall"
-},
-{
 "id": "wf_bf8373c572",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
@@ -1303,6 +1293,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "pdm"
+},
+{
+"id": "wf_cb9ed1ce5b",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"code": "game.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(game.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "game"
 },
 {
 "id": "wt_4e525b9c48",
@@ -22576,17 +22576,6 @@
 },
 "consequences": [
 {
-"id": "wf_e70c218757",
-"ts": "2026-12-07T20:28:15-0500",
-"a": "matches",
-"b": "oyinboman",
-"code": "matches.interactwith(oyinboman){ matches.db.copyto(oyinboman); oyinboman.keeps(matches, 'matches, still found'); }",
-"text": "The matches ends up with the oyinboman, still found.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w7"
-},
-{
 "id": "wf_de2932e1b9",
 "ts": "2026-12-07T20:30:09-0500",
 "a": "reality",
@@ -23014,6 +23003,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_cb9ed1ce5b",
+"ts": "2026-12-07T23:03:46-0500",
+"a": "game",
+"b": "yaba_bukka_counter",
+"code": "game.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(game.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23117,5 +23117,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-07T22:56:30-0500"
+"updated": "2026-12-07T23:03:46-0500"
 }
