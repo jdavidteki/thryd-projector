@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_b7f9798a28",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the matches, which is still found.",
-"code": "yaba_bookshop.interactwith(matches){ matches.receives(yaba_bookshop.receipt); matches.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_37f4a56456",
 "kind": "consequence",
 "text": "The matches now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wf_93a0f584b1",
+"kind": "consequence",
+"text": "The matches now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "bird.interactwith(matches){ matches.receives(bird.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "bird"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -2085,6 +2085,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "danfo_speaker"
+},
+{
+"id": "wf_92aaa69e46",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the wwgbtaycbmba, and Ejiro reads the name twice.",
+"code": "juss.interactwith(wwgbtaycbmba){ wwgbtaycbmba.receives(juss.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "juss"
 }
 ],
 "dez": [
@@ -23008,28 +23018,6 @@
 },
 "consequences": [
 {
-"id": "wf_b28035a452",
-"ts": "2026-12-08T20:41:31-0500",
-"a": "tie",
-"b": "hands",
-"code": "tie.interactwith(hands){ hands.receives(tie.something); }",
-"text": "The hands now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w14"
-},
-{
-"id": "wf_68e1561193",
-"ts": "2026-12-08T20:42:28-0500",
-"a": "reality",
-"b": "cup",
-"code": "reality.interactwith(cup){ cup.receives(reality.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_85ff5b3369",
 "ts": "2026-12-08T20:46:04-0500",
 "a": "wwgbtaycbmba",
@@ -23446,6 +23434,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_92aaa69e46",
+"ts": "2026-12-09T02:32:39-0500",
+"a": "juss",
+"b": "wwgbtaycbmba",
+"code": "juss.interactwith(wwgbtaycbmba){ wwgbtaycbmba.receives(juss.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the wwgbtaycbmba, and Ejiro reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_93a0f584b1",
+"ts": "2026-12-09T02:52:34-0500",
+"a": "bird",
+"b": "matches",
+"code": "bird.interactwith(matches){ matches.receives(bird.something); }",
+"text": "The matches now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23549,5 +23559,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T02:30:46-0500"
+"updated": "2026-12-09T02:52:34-0500"
 }
