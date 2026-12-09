@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_2ef523da00",
-"kind": "consequence",
-"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "juss.interactwith(agbada){ agbada.receives(juss.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
 "id": "wt_2db29042c0",
 "kind": "consequence",
 "text": "ripple: agbada.receives(bisola.state); agbada.set('state', 'data breach');",
@@ -905,6 +895,16 @@
 "run": "run-0bd7c0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_1cbd6ac98b",
+"kind": "consequence",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(agbada){ agbada.receives(yaba_bookshop.receipt); agbada.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "danfo_speaker": [
@@ -3093,16 +3093,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_4c82c46fa3",
-"kind": "state",
-"text": "Juniorboys tucks listening: listening to us",
-"code": "juniorboys.tucks(listening);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_493473a78b",
 "kind": "state",
 "text": "Juniorboys interacts with wife.",
@@ -3141,6 +3131,16 @@
 "run": "run-b9b963",
 "card": "j23",
 "other": "ejiro"
+},
+{
+"id": "wf_cd2bea82e0",
+"kind": "consequence",
+"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(juniorboys){ juniorboys.receives(sports_ball.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "bed": [
@@ -23228,28 +23228,6 @@
 },
 "consequences": [
 {
-"id": "wf_0e8ebcb2cc",
-"ts": "2026-12-09T04:15:55-0500",
-"a": "notnotnotnotyn_oct",
-"b": "excuse_me",
-"code": "notnotnotnotyn_oct.interactwith(excuse_me){ excuse_me.receives(notnotnotnotyn_oct.envelope); excuse_me.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the excuse me.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_cf53b94705",
-"ts": "2026-12-09T04:25:56-0500",
-"a": "mean",
-"b": "yaba_bukka_counter",
-"code": "mean.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(mean.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_91ff9e73e6",
 "ts": "2026-12-09T04:28:42-0500",
 "a": "isl",
@@ -23666,6 +23644,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j24"
+},
+{
+"id": "wf_1cbd6ac98b",
+"ts": "2026-12-09T10:47:33-0500",
+"a": "yaba_bookshop",
+"b": "agbada",
+"code": "yaba_bookshop.interactwith(agbada){ agbada.receives(yaba_bookshop.receipt); agbada.remembers(bisola, 'senator receipt'); }",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_cd2bea82e0",
+"ts": "2026-12-09T11:02:22-0500",
+"a": "sports_ball",
+"b": "juniorboys",
+"code": "sports_ball.interactwith(juniorboys){ juniorboys.receives(sports_ball.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
+"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23769,5 +23769,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T10:41:48-0500"
+"updated": "2026-12-09T11:02:22-0500"
 }
