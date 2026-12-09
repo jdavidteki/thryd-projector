@@ -2809,16 +2809,6 @@
 ],
 "chair": [
 {
-"id": "wt_d2c1e7bc10",
-"kind": "func_call",
-"text": "The chair hears it (because person.rest(what=lineage:Thing) from j32).",
-"code": "chair.hears(risk_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_69e26cefd0",
 "kind": "func_call",
 "text": "Someone at the projector saw the chair meets the tailoring shop gbagi.",
@@ -2847,6 +2837,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "ibidunni_oyelade"
+},
+{
+"id": "wf_8c23639f2a",
+"kind": "consequence",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "game.interactwith(chair){ chair.receives(game.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "game"
 },
 {
 "id": "wt_d7412f0d94",
@@ -3031,16 +3031,6 @@
 ],
 "laakl": [
 {
-"id": "wf_e1e2b019ab",
-"kind": "consequence",
-"text": "The laakl leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "wwgbtaycbmba.interactwith(laakl){ laakl.receives(wwgbtaycbmba.code); laakl.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "wwgbtaycbmba"
-},
-{
 "id": "wf_caf51d9bd8",
 "kind": "consequence",
 "text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3079,6 +3069,16 @@
 "run": "run-b9b963",
 "card": "j17",
 "other": "pure_water_cooler"
+},
+{
+"id": "wf_849eb13d7d",
+"kind": "consequence",
+"text": "The plastic sheet ends up with the laakl, still wet.",
+"code": "plastic_sheet.interactwith(laakl){ plastic_sheet.db.copyto(laakl); laakl.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w5",
+"other": "plastic_sheet"
 }
 ],
 "juniorboys": [
@@ -8007,16 +8007,6 @@
 ],
 "surulere_party_hall": [
 {
-"id": "wt_16378b7e18",
-"kind": "func_call",
-"text": "Someone at the projector saw the surulere party hall passes over the notnotnotnotyn mar figure.",
-"code": "surulere_party_hall.passes(notnotnotnotyn_mar_figure);",
-"author": "projector",
-"run": "run-93d6ff",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_a6444f1ba8",
 "kind": "func_call",
 "text": "Someone at the projector saw the surulere party hall gets tangled up with the notnotnotnotyn apr figure.",
@@ -8055,6 +8045,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": null
+},
+{
+"id": "wf_75b4235264",
+"kind": "consequence",
+"text": "The surulere party hall now remembers the zebra: Someone at the projector saw the zebra arrives at the yaba bookshop.",
+"code": "zebra.interactwith(surulere_party_hall){ surulere_party_hall.receives(zebra.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22",
+"other": "zebra"
 }
 ],
 "ikorodu_marina": [
@@ -23198,39 +23198,6 @@
 },
 "consequences": [
 {
-"id": "wf_0d3cbd6ddd",
-"ts": "2026-12-09T03:09:43-0500",
-"a": "mean",
-"b": "yaba_bookshop",
-"code": "mean.interactwith(yaba_bookshop){ yaba_bookshop.receives(mean.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_0a6b03f549",
-"ts": "2026-12-09T03:14:18-0500",
-"a": "pdm",
-"b": "streetlights",
-"code": "pdm.interactwith(streetlights){ streetlights.receives(pdm.code); streetlights.remembers(ejiro, 'juju code'); }",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the streetlights, which is still all dead since 7:35pm.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_dccd47f9fd",
-"ts": "2026-12-09T03:15:16-0500",
-"a": "yaba_bukka_counter",
-"b": "laakl",
-"code": "yaba_bukka_counter.interactwith(laakl){ laakl.receives(yaba_bukka_counter.rice); laakl.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The laakl leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
 "id": "wf_0283ad2850",
 "ts": "2026-12-09T03:18:02-0500",
 "a": "pure_water_cooler",
@@ -23636,6 +23603,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_849eb13d7d",
+"ts": "2026-12-09T05:34:59-0500",
+"a": "plastic_sheet",
+"b": "laakl",
+"code": "plastic_sheet.interactwith(laakl){ plastic_sheet.db.copyto(laakl); laakl.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
+"text": "The plastic sheet ends up with the laakl, still wet.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w5"
+},
+{
+"id": "wf_75b4235264",
+"ts": "2026-12-09T05:35:57-0500",
+"a": "zebra",
+"b": "surulere_party_hall",
+"code": "zebra.interactwith(surulere_party_hall){ surulere_party_hall.receives(zebra.something); }",
+"text": "The surulere party hall now remembers the zebra: Someone at the projector saw the zebra arrives at the yaba bookshop.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22"
+},
+{
+"id": "wf_8c23639f2a",
+"ts": "2026-12-09T05:40:31-0500",
+"a": "game",
+"b": "chair",
+"code": "game.interactwith(chair){ chair.receives(game.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23739,5 +23739,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T05:30:28-0500"
+"updated": "2026-12-09T05:40:31-0500"
 }
