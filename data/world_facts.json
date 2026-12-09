@@ -3011,16 +3011,6 @@
 ],
 "laakl": [
 {
-"id": "wf_1ac67d461d",
-"kind": "consequence",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "called.interactwith(laakl){ laakl.receives(called.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "called"
-},
-{
 "id": "wf_d91bbcbf6c",
 "kind": "consequence",
 "text": "The laakl now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
@@ -3059,6 +3049,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "wwgbtaycbmba"
+},
+{
+"id": "wf_caf51d9bd8",
+"kind": "consequence",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(laakl){ laakl.receives(sports_ball.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "juniorboys": [
@@ -22992,31 +22992,21 @@
 "card": "j24",
 "other": null
 }
+],
+"true_love": [
+{
+"id": "wf_90f0547914",
+"kind": "consequence",
+"text": "The true love leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(true_love){ true_love.receives(people_scene.envelope); true_love.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-175d",
+"card": "j6",
+"other": "people_scene"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_3dca0ae5b0",
-"ts": "2026-12-08T20:16:36-0500",
-"a": "cooler",
-"b": "flexes",
-"code": "cooler.interactwith(flexes){ flexes.receives(cooler.something); }",
-"text": "The flexes now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1"
-},
-{
-"id": "wf_dc64004684",
-"ts": "2026-12-08T20:23:46-0500",
-"a": "kerosene_lamp",
-"b": "play",
-"code": "kerosene_lamp.interactwith(play){ kerosene_lamp.db.copyto(play); play.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"text": "The kerosene lamp ends up with the play, still lit.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w7"
-},
 {
 "id": "wf_e804e91ee2",
 "ts": "2026-12-08T20:37:54-0500",
@@ -23434,6 +23424,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_90f0547914",
+"ts": "2026-12-09T02:07:10-0500",
+"a": "people_scene",
+"b": "true_love",
+"code": "people_scene.interactwith(true_love){ true_love.receives(people_scene.envelope); true_love.remembers(bisola, 'brown envelope'); }",
+"text": "The true love leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-175d",
+"card": "j6"
+},
+{
+"id": "wf_caf51d9bd8",
+"ts": "2026-12-09T02:14:26-0500",
+"a": "sports_ball",
+"b": "laakl",
+"code": "sports_ball.interactwith(laakl){ laakl.receives(sports_ball.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23537,5 +23549,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T02:05:19-0500"
+"updated": "2026-12-09T02:14:26-0500"
 }
