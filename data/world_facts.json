@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_889b3f4d40",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "pdm.interactwith(yaba_bookshop){ yaba_bookshop.receives(pdm.code); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "pdm"
-},
-{
 "id": "wf_0d3cbd6ddd",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "mean"
+},
+{
+"id": "wf_ef2a1edaed",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "called.interactwith(yaba_bookshop){ yaba_bookshop.receives(called.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "called"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_cbc90630ad",
-"kind": "consequence",
-"text": "The red white cap leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(red_white_cap){ red_white_cap.receives(yaba_bukka_counter.rice); red_white_cap.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_cd774a026a",
 "kind": "consequence",
 "text": "The red white cap leaves with an Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026.",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_8344c7ce1c",
+"kind": "consequence",
+"text": "The red white cap now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "cup.interactwith(red_white_cap){ red_white_cap.receives(cup.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "cup"
 },
 {
 "id": "wt_1115_2356_c",
@@ -2003,16 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wf_c8eec4222f",
-"kind": "consequence",
-"text": "The bird leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
-"code": "diss.interactwith(bird){ bird.receives(diss.change); bird.remembers(taiwo, 'change'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9",
-"other": "diss"
-},
-{
 "id": "wt_41247ee808",
 "kind": "func_call",
 "text": "The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -2031,6 +2021,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_d0e396dbeb",
+"kind": "consequence",
+"text": "The bird leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "pdm.interactwith(bird){ bird.receives(pdm.code); bird.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "pdm"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -2277,16 +2277,6 @@
 ],
 "sheep": [
 {
-"id": "wf_2256505437",
-"kind": "consequence",
-"text": "A Laptop note with Taiwo's name and 'lamp soot' on it, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"code": "tf_mom.interactwith(sheep){ sheep.receives(tf_mom.soot); sheep.remembers(taiwo, 'lamp soot'); sheep.tucks(tf_mom, 'laptop note into the scorched container number'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j7",
-"other": "tf_mom"
-},
-{
 "id": "wf_3dd50dc0e5",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
@@ -2315,6 +2305,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wf_1cd95868e0",
+"kind": "consequence",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"code": "isl.interactwith(sheep){ sheep.receives(isl.question); sheep.remembers(kunle, 'worm question'); sheep.tucks(isl, 'isl note into the scorched container number'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3",
+"other": "isl"
 },
 {
 "id": "wt_5dd9c9e121",
@@ -23116,50 +23116,6 @@
 },
 "consequences": [
 {
-"id": "wt_200378517f",
-"ts": "2026-12-09T01:43:11-0500",
-"a": null,
-"b": "danfo_speaker",
-"code": "danfo_speaker.receives(juniorboys.joke); danfo_speaker.set('joke', 'narekele means shut up your mouth, the chair is made of stds');",
-"text": "ripple: danfo_speaker.receives(juniorboys.joke); danfo_speaker.set('joke', 'narekele means shut up your mouth, the chair is made of stds');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24"
-},
-{
-"id": "wt_da0580861e",
-"ts": "2026-12-09T01:43:11-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(dugbe.radio); boy.set('radio', 'dead radio woke up singing');",
-"text": "ripple: boy.receives(dugbe.radio); boy.set('radio', 'dead radio woke up singing');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24"
-},
-{
-"id": "wt_db18822950",
-"ts": "2026-12-09T01:43:11-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(son.falz); boy.set('falz', 'make falz his son this time');",
-"text": "ripple: boy.receives(son.falz); boy.set('falz', 'make falz his son this time');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24"
-},
-{
-"id": "wf_6e097047d8",
-"ts": "2026-12-09T01:43:28-0500",
-"a": "ttb",
-"b": "agbada",
-"code": "ttb.interactwith(agbada){ agbada.receives(ttb.code); agbada.remembers(ejiro, 'juju code'); }",
-"text": "The agbada leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
 "id": "wf_b2f0453c6f",
 "ts": "2026-12-09T01:51:39-0500",
 "a": "wwgbtaycbmba",
@@ -23554,6 +23510,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j3"
+},
+{
+"id": "wf_d0e396dbeb",
+"ts": "2026-12-09T04:36:50-0500",
+"a": "pdm",
+"b": "bird",
+"code": "pdm.interactwith(bird){ bird.receives(pdm.code); bird.remembers(ejiro, 'juju code'); }",
+"text": "The bird leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wf_ef2a1edaed",
+"ts": "2026-12-09T04:38:41-0500",
+"a": "called",
+"b": "yaba_bookshop",
+"code": "called.interactwith(yaba_bookshop){ yaba_bookshop.receives(called.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_1cd95868e0",
+"ts": "2026-12-09T04:40:32-0500",
+"a": "isl",
+"b": "sheep",
+"code": "isl.interactwith(sheep){ sheep.receives(isl.question); sheep.remembers(kunle, 'worm question'); sheep.tucks(isl, 'isl note into the scorched container number'); }",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3"
+},
+{
+"id": "wf_8344c7ce1c",
+"ts": "2026-12-09T04:42:22-0500",
+"a": "cup",
+"b": "red_white_cap",
+"code": "cup.interactwith(red_white_cap){ red_white_cap.receives(cup.something); }",
+"text": "The red white cap now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23657,5 +23657,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T04:28:42-0500"
+"updated": "2026-12-09T04:42:23-0500"
 }
