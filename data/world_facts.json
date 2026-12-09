@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_cd774a026a",
-"kind": "consequence",
-"text": "The red white cap leaves with an Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026.",
-"code": "isl.interactwith(red_white_cap){ red_white_cap.receives(isl.question); red_white_cap.remembers(kunle, 'worm question'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3",
-"other": "isl"
-},
-{
 "id": "wf_21741dcac2",
 "kind": "consequence",
 "text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "w4",
 "other": "cup"
+},
+{
+"id": "wf_d78c9f67c5",
+"kind": "consequence",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "diss.interactwith(red_white_cap){ red_white_cap.receives(diss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "diss"
 },
 {
 "id": "wt_1115_2356_c",
@@ -23126,17 +23126,6 @@
 },
 "consequences": [
 {
-"id": "wf_91560d29a0",
-"ts": "2026-12-09T02:30:46-0500",
-"a": "diss",
-"b": "laakl",
-"code": "diss.interactwith(laakl){ laakl.receives(diss.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_92aaa69e46",
 "ts": "2026-12-09T02:32:39-0500",
 "a": "juss",
@@ -23564,6 +23553,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_d78c9f67c5",
+"ts": "2026-12-09T05:06:04-0500",
+"a": "diss",
+"b": "red_white_cap",
+"code": "diss.interactwith(red_white_cap){ red_white_cap.receives(diss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23667,5 +23667,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T04:57:57-0500"
+"updated": "2026-12-09T05:06:04-0500"
 }
