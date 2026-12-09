@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wf_0a9060027e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the pure-water cooler, which is still carried home through the flood.",
-"code": "notnotnotnotyn_nov.interactwith(pure_water_cooler){ pure_water_cooler.receives(notnotnotnotyn_nov.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6",
-"other": "notnotnotnotyn_nov"
-},
-{
 "id": "wt_b56a16bae5",
 "kind": "state",
 "text": "Pure water cooler interacts with cooler.",
@@ -843,6 +833,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": "laptop"
+},
+{
+"id": "wf_eb45e6a3ef",
+"kind": "consequence",
+"text": "The pure water cooler now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "bird.interactwith(pure_water_cooler){ pure_water_cooler.receives(bird.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "bird"
 },
 {
 "id": "wt_61e16c7796",
@@ -3851,16 +3851,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_de2932e1b9",
-"kind": "consequence",
-"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "reality.interactwith(oyinboman){ oyinboman.receives(reality.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "reality"
-},
-{
 "id": "wf_c1dad7c464",
 "kind": "consequence",
 "text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3899,6 +3889,16 @@
 "run": "run-b9b963",
 "card": "w14",
 "other": "tie"
+},
+{
+"id": "wf_710d62fd27",
+"kind": "consequence",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "diss.interactwith(oyinboman){ oyinboman.receives(diss.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "diss"
 }
 ],
 "mean": [
@@ -23218,28 +23218,6 @@
 },
 "consequences": [
 {
-"id": "wf_ff27764820",
-"ts": "2026-12-09T03:45:30-0500",
-"a": "diss",
-"b": "egbe",
-"code": "diss.interactwith(egbe){ egbe.receives(diss.envelope); egbe.remembers(bisola, 'brown envelope'); egbe.tucks(diss, 'yaba bookshop receipt into the boss joke'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_fc9d6e9dfc",
-"ts": "2026-12-09T03:50:54-0500",
-"a": "tiwa_savage_friends",
-"b": "motorcycle",
-"code": "tiwa_savage_friends.interactwith(motorcycle){ motorcycle.receives(tiwa_savage_friends.something); }",
-"text": "The motorcycle now remembers the tiwa savage friends: Someone at the projector saw the tiwa savage friends meet the motorcycle.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w26"
-},
-{
 "id": "wt_abb742910d",
 "ts": "2026-12-09T03:51:39-0500",
 "a": null,
@@ -23656,6 +23634,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j7"
+},
+{
+"id": "wf_710d62fd27",
+"ts": "2026-12-09T10:26:34-0500",
+"a": "diss",
+"b": "oyinboman",
+"code": "diss.interactwith(oyinboman){ oyinboman.receives(diss.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
+"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_eb45e6a3ef",
+"ts": "2026-12-09T10:29:24-0500",
+"a": "bird",
+"b": "pure_water_cooler",
+"code": "bird.interactwith(pure_water_cooler){ pure_water_cooler.receives(bird.something); }",
+"text": "The pure water cooler now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23759,5 +23759,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T06:14:12-0500"
+"updated": "2026-12-09T10:32:14-0500"
 }
