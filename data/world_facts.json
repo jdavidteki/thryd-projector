@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wt_200378517f",
-"kind": "consequence",
-"text": "ripple: danfo_speaker.receives(juniorboys.joke); danfo_speaker.set('joke', 'narekele means shut up your mouth, the chair is made of stds');",
-"code": "danfo_speaker.receives(juniorboys.joke); danfo_speaker.set('joke', 'narekele means shut up your mouth, the chair is made of stds');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24",
-"other": null
-},
-{
 "id": "wf_1a02230015",
 "kind": "consequence",
 "text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_b2b18359ef",
+"kind": "consequence",
+"text": "The juniors who pointed at the wall drag the old danfo speaker into Ejiro's yard and slap its side twice, so the speaker that sat dead under the stairs plays a slow highlife.",
+"code": "juniorboys.interactwith(danfo_speaker){ danfo_speaker.receives(juniorboys, 'wall'); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
+"other": "juniorboys"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_b688d51b7a",
-"kind": "consequence",
-"text": "The streetlights now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
-"code": "chair.interactwith(streetlights){ streetlights.receives(chair.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w18",
-"other": "chair"
-},
-{
 "id": "wf_6e0fbd26b1",
 "kind": "consequence",
 "text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1113,6 +1103,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "pdm"
+},
+{
+"id": "wf_0d58516204",
+"kind": "consequence",
+"text": "The streetlights now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(streetlights){ streetlights.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "kerosene_lamp": [
@@ -1847,16 +1847,6 @@
 ],
 "reality": [
 {
-"id": "wf_4d975a457a",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "plastic_sheet.interactwith(reality){ reality.receives(plastic_sheet.envelope); reality.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "plastic_sheet"
-},
-{
 "id": "wf_40bbce0a85",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the reality, and Bisola reads the name twice.",
@@ -1895,6 +1885,16 @@
 "run": "run-b9b963",
 "card": "w",
 "other": "kerosene_lamp"
+},
+{
+"id": "wf_9be509bd39",
+"kind": "consequence",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the reality, and Bisola reads the name twice.",
+"code": "isl.interactwith(reality){ reality.receives(isl.question); reality.remembers(kunle, 'worm question'); reality.tucks(isl, 'isl note into the brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3",
+"other": "isl"
 }
 ],
 "bicycle": [
@@ -3093,16 +3093,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_7918cb0123",
-"kind": "state",
-"text": "Juniorboys receives love.joke.",
-"code": "juniorboys.receives(love.joke);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_4c82c46fa3",
 "kind": "state",
 "text": "Juniorboys tucks listening: listening to us",
@@ -3141,6 +3131,16 @@
 "run": "run-b9b963",
 "card": "j17",
 "other": "pure_water_cooler"
+},
+{
+"id": "wf_670fde1f4b",
+"kind": "consequence",
+"text": "The younger boys swear they only copied what they saw, so the score Ejiro wrote on his palm is now written again, in his handwriting, on the wall by the door.",
+"code": "ejiro.interactwith(juniorboys){ juniorboys.receives(ejiro.palm); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
+"other": "ejiro"
 }
 ],
 "bed": [
@@ -3431,16 +3431,6 @@
 ],
 "love": [
 {
-"id": "wf_77506e9148",
-"kind": "consequence",
-"text": "The love leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(love){ love.receives(yaba_bukka_counter.rice); love.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_efe6fa25b8",
 "kind": "consequence",
 "text": "The love now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -3479,6 +3469,16 @@
 "run": "run-b9b963",
 "card": "w4",
 "other": "bird"
+},
+{
+"id": "wf_9732582b67",
+"kind": "consequence",
+"text": "The love now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"code": "danfo_speaker.interactwith(love){ love.receives(danfo_speaker.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j24",
+"other": "danfo_speaker"
 }
 ],
 "wser": [
@@ -6843,16 +6843,6 @@
 ],
 "god": [
 {
-"id": "wt_0f641c4a30",
-"kind": "func_call",
-"text": "The god hears it (because person.rest(what=funkeakindele:Thing) from j18).",
-"code": "god.hears(notnotnotnotyn_jan_figure, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w19",
-"other": null
-},
-{
 "id": "wt_8397c9bfcd",
 "kind": "state",
 "text": "God give author: not an author of confusion! teinz",
@@ -6891,6 +6881,16 @@
 "run": "run-b9b963",
 "card": "j25",
 "other": null
+},
+{
+"id": "wf_c4b05ef6d8",
+"kind": "consequence",
+"text": "The speaker is still warm when someone in the yard shouts that the night should be written down, so the notebook gets the log: the speaker coming back, the juniors cheering, Lateef dancing first.",
+"code": "danfo_speaker.interactwith(god){ god.receives(danfo_speaker, 'sound'); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j26",
+"other": "danfo_speaker"
 }
 ],
 "tnw": [
@@ -18999,16 +18999,6 @@
 ],
 "ejiro": [
 {
-"id": "wf_a89ee8e60f",
-"kind": "consequence",
-"text": "The ejiro leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(ejiro){ ejiro.receives(sports_ball.envelope); ejiro.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wt_0520bd85a9",
 "kind": "func_call",
 "text": "The ejiro hears it (because object.look(what=debby:Thing) from j16).",
@@ -19047,6 +19037,16 @@
 "run": "run-b9b963",
 "card": "j25",
 "other": "veryhigh"
+},
+{
+"id": "wf_feed834300",
+"kind": "consequence",
+"text": "Ejiro walks back into the yard where the juniors crowd around the speaker, and the boardroom door he came out of is left open behind him.",
+"code": "glass.interactwith(ejiro){ ejiro.receives(glass, 'door'); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j28",
+"other": "glass"
 }
 ],
 "trvotn": [
@@ -19591,6 +19591,16 @@
 "run": "run-b9b963",
 "card": "j26",
 "other": null
+},
+{
+"id": "wf_348545624e",
+"kind": "consequence",
+"text": "Inside the boardroom, going over the notebook, Ejiro hears Lateef knock on the sliding glass door, slides it open, and steps out into the yard, and the door stays open behind him.",
+"code": "god.interactwith(glass){ glass.receives(god, 'log'); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27",
+"other": "god"
 }
 ],
 "freak": [
@@ -23218,94 +23228,6 @@
 },
 "consequences": [
 {
-"id": "wt_abb742910d",
-"ts": "2026-12-09T03:51:39-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(glass.doors); boy.set('doors', 'sliding glass doors of your boardroom');",
-"text": "ripple: boy.receives(glass.doors); boy.set('doors', 'sliding glass doors of your boardroom');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26"
-},
-{
-"id": "wt_cd19c8df1e",
-"ts": "2026-12-09T03:51:39-0500",
-"a": null,
-"b": "man",
-"code": "man.receives(african.show); man.set('show', 'nobody wants');",
-"text": "ripple: man.receives(african.show); man.set('show', 'nobody wants');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26"
-},
-{
-"id": "wt_5ed4ffcc9b",
-"ts": "2026-12-09T03:51:39-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(man.show); boy.set('show', 'nobody wants');",
-"text": "ripple: boy.receives(man.show); boy.set('show', 'nobody wants');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26"
-},
-{
-"id": "wt_f3c8f38c03",
-"ts": "2026-12-09T03:51:39-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(juniorboys.juzzi); boy.set('juzzi', 'only if you are in d.c, nack wife jare');",
-"text": "ripple: boy.receives(juniorboys.juzzi); boy.set('juzzi', 'only if you are in d.c, nack wife jare');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26"
-},
-{
-"id": "wt_adec373224",
-"ts": "2026-12-09T03:51:39-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(african.mean); boy.set('mean', 'attempted some traditional african dance moves');",
-"text": "ripple: boy.receives(african.mean); boy.set('mean', 'attempted some traditional african dance moves');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26"
-},
-{
-"id": "wf_fe9edd0633",
-"ts": "2026-12-09T03:53:39-0500",
-"a": "bus",
-"b": "plastic_sheet",
-"code": "bus.interactwith(plastic_sheet){ plastic_sheet.receives(bus.something); }",
-"text": "The plastic sheet now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
-"id": "wt_530b71d727",
-"ts": "2026-12-09T04:14:58-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(juniorboys.biology); boy.set('biology', 'biology will soon fail him');",
-"text": "ripple: boy.receives(juniorboys.biology); boy.set('biology', 'biology will soon fail him');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j27"
-},
-{
-"id": "wt_ccf132735e",
-"ts": "2026-12-09T04:14:58-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(albftw.africans); boy.set('africans', 'africans loud');",
-"text": "ripple: boy.receives(albftw.africans); boy.set('africans', 'africans loud');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j27"
-},
-{
 "id": "wf_0e8ebcb2cc",
 "ts": "2026-12-09T04:15:55-0500",
 "a": "notnotnotnotyn_oct",
@@ -23656,6 +23578,94 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_670fde1f4b",
+"ts": "2026-12-09T10:34:35-0500",
+"a": "ejiro",
+"b": "juniorboys",
+"code": "ejiro.interactwith(juniorboys){ juniorboys.receives(ejiro.palm); … }",
+"text": "The younger boys swear they only copied what they saw, so the score Ejiro wrote on his palm is now written again, in his handwriting, on the wall by the door.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23"
+},
+{
+"id": "wf_b2b18359ef",
+"ts": "2026-12-09T10:34:35-0500",
+"a": "juniorboys",
+"b": "danfo_speaker",
+"code": "juniorboys.interactwith(danfo_speaker){ danfo_speaker.receives(juniorboys, 'wall'); … }",
+"text": "The juniors who pointed at the wall drag the old danfo speaker into Ejiro's yard and slap its side twice, so the speaker that sat dead under the stairs plays a slow highlife.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25"
+},
+{
+"id": "wf_c4b05ef6d8",
+"ts": "2026-12-09T10:34:35-0500",
+"a": "danfo_speaker",
+"b": "god",
+"code": "danfo_speaker.interactwith(god){ god.receives(danfo_speaker, 'sound'); … }",
+"text": "The speaker is still warm when someone in the yard shouts that the night should be written down, so the notebook gets the log: the speaker coming back, the juniors cheering, Lateef dancing first.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j26"
+},
+{
+"id": "wf_348545624e",
+"ts": "2026-12-09T10:34:35-0500",
+"a": "god",
+"b": "glass",
+"code": "god.interactwith(glass){ glass.receives(god, 'log'); … }",
+"text": "Inside the boardroom, going over the notebook, Ejiro hears Lateef knock on the sliding glass door, slides it open, and steps out into the yard, and the door stays open behind him.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27"
+},
+{
+"id": "wf_feed834300",
+"ts": "2026-12-09T10:34:35-0500",
+"a": "glass",
+"b": "ejiro",
+"code": "glass.interactwith(ejiro){ ejiro.receives(glass, 'door'); … }",
+"text": "Ejiro walks back into the yard where the juniors crowd around the speaker, and the boardroom door he came out of is left open behind him.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j28"
+},
+{
+"id": "wf_9be509bd39",
+"ts": "2026-12-09T10:39:42-0500",
+"a": "isl",
+"b": "reality",
+"code": "isl.interactwith(reality){ reality.receives(isl.question); reality.remembers(kunle, 'worm question'); reality.tucks(isl, 'isl note into the brown envelope'); }",
+"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the reality, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3"
+},
+{
+"id": "wf_0d58516204",
+"ts": "2026-12-09T10:40:44-0500",
+"a": "cell_phone",
+"b": "streetlights",
+"code": "cell_phone.interactwith(streetlights){ streetlights.receives(cell_phone.something); }",
+"text": "The streetlights now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wf_9732582b67",
+"ts": "2026-12-09T10:41:48-0500",
+"a": "danfo_speaker",
+"b": "love",
+"code": "danfo_speaker.interactwith(love){ love.receives(danfo_speaker.something); }",
+"text": "The love now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j24"
 }
 ],
 "memories": [
@@ -23759,5 +23769,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T10:32:14-0500"
+"updated": "2026-12-09T10:41:48-0500"
 }
