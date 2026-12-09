@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_2db29042c0",
-"kind": "consequence",
-"text": "ripple: agbada.receives(bisola.state); agbada.set('state', 'data breach');",
-"code": "agbada.receives(bisola.state); agbada.set('state', 'data breach');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_e3cd7dbc9b",
 "kind": "consequence",
 "text": "ripple: agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_22e12d85d4",
+"kind": "consequence",
+"text": "The kerosene lamp ends up with the agbada, still lit.",
+"code": "kerosene_lamp.interactwith(agbada){ kerosene_lamp.db.copyto(agbada); agbada.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w7",
+"other": "kerosene_lamp"
 }
 ],
 "danfo_speaker": [
@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_37f4a56456",
-"kind": "consequence",
-"text": "The matches now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
-"code": "tie.interactwith(matches){ matches.receives(tie.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w14",
-"other": "tie"
-},
-{
 "id": "wf_15e163ac36",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "w4",
 "other": "bird"
+},
+{
+"id": "wf_14a8c0ab59",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"code": "reality.interactwith(matches){ matches.receives(reality.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "reality"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23228,28 +23228,6 @@
 },
 "consequences": [
 {
-"id": "wf_91ff9e73e6",
-"ts": "2026-12-09T04:28:42-0500",
-"a": "isl",
-"b": "friend",
-"code": "isl.interactwith(friend){ friend.receives(isl.question); friend.remembers(kunle, 'worm question'); }",
-"text": "The friend leaves with an Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3"
-},
-{
-"id": "wf_d0e396dbeb",
-"ts": "2026-12-09T04:36:50-0500",
-"a": "pdm",
-"b": "bird",
-"code": "pdm.interactwith(bird){ bird.receives(pdm.code); bird.remembers(ejiro, 'juju code'); }",
-"text": "The bird leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
 "id": "wf_ef2a1edaed",
 "ts": "2026-12-09T04:38:41-0500",
 "a": "called",
@@ -23666,6 +23644,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_22e12d85d4",
+"ts": "2026-12-09T13:56:29-0500",
+"a": "kerosene_lamp",
+"b": "agbada",
+"code": "kerosene_lamp.interactwith(agbada){ kerosene_lamp.db.copyto(agbada); agbada.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"text": "The kerosene lamp ends up with the agbada, still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w7"
+},
+{
+"id": "wf_14a8c0ab59",
+"ts": "2026-12-09T14:00:12-0500",
+"a": "reality",
+"b": "matches",
+"code": "reality.interactwith(matches){ matches.receives(reality.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23769,5 +23769,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T11:02:22-0500"
+"updated": "2026-12-09T14:00:12-0500"
 }
