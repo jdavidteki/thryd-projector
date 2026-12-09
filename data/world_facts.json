@@ -857,46 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_0da33dfe96",
-"kind": "consequence",
-"text": "ripple: agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
-"code": "agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22",
-"other": null
-},
-{
-"id": "wt_da3a08e901",
-"kind": "consequence",
-"text": "ripple: agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
-"code": "agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23",
-"other": null
-},
-{
-"id": "wt_8981a1351d",
-"kind": "consequence",
-"text": "ripple: agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
-"code": "agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23",
-"other": null
-},
-{
-"id": "wf_6e097047d8",
-"kind": "consequence",
-"text": "The agbada leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "ttb.interactwith(agbada){ agbada.receives(ttb.code); agbada.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "ttb"
-},
-{
 "id": "wf_2ef523da00",
 "kind": "consequence",
 "text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -905,6 +865,46 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wt_2db29042c0",
+"kind": "consequence",
+"text": "ripple: agbada.receives(bisola.state); agbada.set('state', 'data breach');",
+"code": "agbada.receives(bisola.state); agbada.set('state', 'data breach');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_e3cd7dbc9b",
+"kind": "consequence",
+"text": "ripple: agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
+"code": "agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_8dd3c609a1",
+"kind": "consequence",
+"text": "ripple: agbada.receives(seniorboys.zuzu); agbada.set('zuzu', 'seniorboys see something');",
+"code": "agbada.receives(seniorboys.zuzu); agbada.set('zuzu', 'seniorboys see something');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_053b08f668",
+"kind": "consequence",
+"text": "ripple: agbada.receives(ats.grok); agbada.set('grok', 'happening');",
+"code": "agbada.receives(ats.grok); agbada.set('grok', 'happening');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
 }
 ],
 "danfo_speaker": [
@@ -4133,16 +4133,6 @@
 ],
 "ats": [
 {
-"id": "wf_63e1cc7ee7",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the ats, and Bisola reads the name twice.",
-"code": "morir_r.interactwith(ats){ ats.receives(morir_r.envelope); ats.remembers(bisola, 'brown envelope'); ats.tucks(morir_r, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "morir_r"
-},
-{
 "id": "wf_659678587c",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the ats, and Bisola reads the name twice.",
@@ -4171,6 +4161,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "bow"
+},
+{
+"id": "wt_5b14b593de",
+"kind": "state",
+"text": "Ats remembers grok: happening",
+"code": "ats.set('grok', 'happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
 },
 {
 "id": "wt_1e83690303",
@@ -4301,16 +4301,6 @@
 ],
 "bow": [
 {
-"id": "wf_90f4da8959",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
-"code": "namco.interactwith(bow){ bow.receives(namco.envelope); bow.remembers(bisola, 'brown envelope'); bow.tucks(namco, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "namco"
-},
-{
 "id": "wf_94ce359850",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
@@ -4349,6 +4339,16 @@
 "run": "run-2eb42d",
 "card": "j6",
 "other": "atp"
+},
+{
+"id": "wt_7d286fc6f2",
+"kind": "state",
+"text": "Bow receives ats.brown.",
+"code": "bow.receives(ats.brown);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
 }
 ],
 "crown": [
@@ -17277,16 +17277,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_44ea597750",
-"kind": "state",
-"text": "Seniorboys hide billionaires: yes seniorboys",
-"code": "seniorboys.hide(billionaires);",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_a2aba52ba1",
 "kind": "state",
 "text": "Seniorboys hide ywah: - now ywah just showing off",
@@ -17324,6 +17314,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j23",
+"other": null
+},
+{
+"id": "wt_85a3c1cec0",
+"kind": "state",
+"text": "Seniorboys tucks zuzu: seniorboys see something",
+"code": "seniorboys.tucks(zuzu);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
 "other": null
 }
 ],
@@ -22595,6 +22595,16 @@
 "run": "run-b9b963",
 "card": "j16",
 "other": null
+},
+{
+"id": "wt_38df2775d7",
+"kind": "state",
+"text": "Bisola interacts with bow.",
+"code": "bisola.interactwith(bow);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13",
+"other": null
 }
 ],
 "started": [
@@ -23116,50 +23126,6 @@
 },
 "consequences": [
 {
-"id": "wt_9a851e65aa",
-"ts": "2026-12-09T01:52:58-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(god.log); boy.set('log', 'and the log proves god moved');",
-"text": "ripple: boy.receives(god.log); boy.set('log', 'and the log proves god moved');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j25"
-},
-{
-"id": "wt_41e3cdd476",
-"ts": "2026-12-09T01:52:58-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(genius.bounces); boy.set('bounces', 'churches and not nearly enough schools, many bounces will make me a');",
-"text": "ripple: boy.receives(genius.bounces); boy.set('bounces', 'churches and not nearly enough schools, many bounces will make me a');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j25"
-},
-{
-"id": "wt_57e7e73997",
-"ts": "2026-12-09T01:52:58-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(sessy.juzzi); boy.set('juzzi', 'hits they call me the sheets');",
-"text": "ripple: boy.receives(sessy.juzzi); boy.set('juzzi', 'hits they call me the sheets');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j25"
-},
-{
-"id": "wt_c97cec1af0",
-"ts": "2026-12-09T01:52:58-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(juniorboys.listening); boy.set('listening', 'listening to us');",
-"text": "ripple: boy.receives(juniorboys.listening); boy.set('listening', 'listening to us');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j25"
-},
-{
 "id": "wf_aae727770d",
 "ts": "2026-12-09T02:05:19-0500",
 "a": "yaba_bukka_counter",
@@ -23554,6 +23520,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wt_2db29042c0",
+"ts": "2026-12-09T04:52:12-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(bisola.state); agbada.set('state', 'data breach');",
+"text": "ripple: agbada.receives(bisola.state); agbada.set('state', 'data breach');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13"
+},
+{
+"id": "wt_e3cd7dbc9b",
+"ts": "2026-12-09T04:52:12-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
+"text": "ripple: agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13"
+},
+{
+"id": "wt_8dd3c609a1",
+"ts": "2026-12-09T04:52:12-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(seniorboys.zuzu); agbada.set('zuzu', 'seniorboys see something');",
+"text": "ripple: agbada.receives(seniorboys.zuzu); agbada.set('zuzu', 'seniorboys see something');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13"
+},
+{
+"id": "wt_053b08f668",
+"ts": "2026-12-09T04:52:12-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(ats.grok); agbada.set('grok', 'happening');",
+"text": "ripple: agbada.receives(ats.grok); agbada.set('grok', 'happening');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j13"
 }
 ],
 "memories": [
@@ -23657,5 +23667,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T04:47:53-0500"
+"updated": "2026-12-09T04:52:23-0500"
 }

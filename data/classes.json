@@ -110,8 +110,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 858,
-   "arg_instances": 466,
+   "instances": 860,
+   "arg_instances": 469,
    "parent": null,
    "chain": [
     "Thing"
@@ -1122,6 +1122,22 @@
    ],
    "tweets": []
   },
+  "atsbrown": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0bd7c0",
+   "first_job": "j13",
+   "source": "pick",
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "tweets": [
+    {
+     "text": "#bta - ok, the line will soon pass [[here]]",
+     "year": "2025"
+    }
+   ]
+  },
   "author": {
    "class": "Thing",
    "cue": "default",
@@ -1998,8 +2014,8 @@
    "class": "Thing",
    "cue": "default",
    "first_run": "run-0bd7c0",
-   "first_job": null,
-   "source": "stage",
+   "first_job": "j13",
+   "source": "pick",
    "runs": [
     "run-0bd7c0",
     "run-2eb42d"
@@ -5547,7 +5563,8 @@
    "first_job": "j31",
    "source": "pick",
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-0bd7c0"
    ],
    "tweets": [
     {
@@ -15168,6 +15185,22 @@
     "run-9780ba"
    ],
    "tweets": []
+  },
+  "zuzu": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0bd7c0",
+   "first_job": "j13",
+   "source": "pick",
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "tweets": [
+    {
+     "text": "#seniorboys - if you see something",
+     "year": "2024"
+    }
+   ]
   }
  },
  "containers": {
@@ -20715,6 +20748,122 @@
     "stage"
    ]
   ],
+  "run-0bd7c0": [
+   [
+    "grok",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
+    "atsbrown",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
+    "zuzu",
+    "Thing",
+    "j13",
+    "pick"
+   ],
+   [
+    "morir",
+    "Thing",
+    "j4",
+    "typed"
+   ],
+   [
+    "bow",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "omo",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "cooler",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "ats",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "truth",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "wsr",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "agbada",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "let",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "speaker",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "kweshon",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "sheet",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "cap",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "streetlight",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "lamp",
+    "Thing",
+    null,
+    "stage"
+   ],
+   [
+    "matches",
+    "Thing",
+    null,
+    "stage"
+   ]
+  ],
   "run-f73e23": [
    [
     "delayall",
@@ -21171,104 +21320,6 @@
     "Thing",
     "j10",
     "typed"
-   ]
-  ],
-  "run-0bd7c0": [
-   [
-    "morir",
-    "Thing",
-    "j4",
-    "typed"
-   ],
-   [
-    "bow",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "omo",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "cooler",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "ats",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "truth",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "wsr",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "agbada",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "let",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "speaker",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "kweshon",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "sheet",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "cap",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "streetlight",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "lamp",
-    "Thing",
-    null,
-    "stage"
-   ],
-   [
-    "matches",
-    "Thing",
-    null,
-    "stage"
    ]
   ],
   "run-a19af0": [
@@ -23458,6 +23509,9 @@
   "african.tucks": "tucks(what: Thing)",
   "glass.set": "set(what: Thing)",
   "albftw.set": "set(what: Thing)",
+  "ats.remembers": "remembers(what: Thing)",
+  "bow.receives": "receives(what: Thing)",
+  "seniorboys.tucks": "tucks(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -24484,6 +24538,12 @@
    "woman",
    "yorubbbygehinny",
    "yupepu"
+  ],
+  "run-0bd7c0": [
+   "ats",
+   "bisola",
+   "bow",
+   "seniorboys"
   ]
  },
  "genre_types": {
@@ -24558,5 +24618,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-09T04:16:03-05:00"
+ "updated": "2026-12-09T04:52:27-05:00"
 }
