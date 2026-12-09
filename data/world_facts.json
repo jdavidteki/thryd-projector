@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_0c3fefb344",
+"id": "wf_acdcc71193",
 "kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
-"code": "mean.interactwith(kerosene_lamp){ kerosene_lamp.receives(mean.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the kerosene lamp, which is still lit.",
+"code": "yaba_bookshop.interactwith(kerosene_lamp){ kerosene_lamp.receives(yaba_bookshop.receipt); kerosene_lamp.remembers(bisola, 'senator receipt'); }",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j6",
-"other": "mean"
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -23018,17 +23018,6 @@
 },
 "consequences": [
 {
-"id": "wf_85ff5b3369",
-"ts": "2026-12-08T20:46:04-0500",
-"a": "wwgbtaycbmba",
-"b": "bed",
-"code": "wwgbtaycbmba.interactwith(bed){ bed.receives(wwgbtaycbmba.code); bed.remembers(ejiro, 'juju code'); }",
-"text": "The bed leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
 "id": "wf_efe6fa25b8",
 "ts": "2026-12-08T20:50:45-0500",
 "a": "cup",
@@ -23456,6 +23445,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_acdcc71193",
+"ts": "2026-12-09T03:06:57-0500",
+"a": "yaba_bookshop",
+"b": "kerosene_lamp",
+"code": "yaba_bookshop.interactwith(kerosene_lamp){ kerosene_lamp.receives(yaba_bookshop.receipt); kerosene_lamp.remembers(bisola, 'senator receipt'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
 }
 ],
 "memories": [
@@ -23559,5 +23559,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T02:52:34-0500"
+"updated": "2026-12-09T03:06:57-0500"
 }
