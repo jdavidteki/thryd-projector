@@ -3105,16 +3105,6 @@
 ],
 "bed": [
 {
-"id": "wf_ce28a33ce9",
-"kind": "consequence",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bicycle_scene.interactwith(bed){ bed.receives(bicycle_scene.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "j6",
-"other": "bicycle_scene"
-},
-{
 "id": "wt_b84663f26d",
 "kind": "consequence",
 "text": "ripple: bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
@@ -3143,6 +3133,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "wwgbtaycbmba"
+},
+{
+"id": "wf_cadb011659",
+"kind": "consequence",
+"text": "The bed leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"code": "diss.interactwith(bed){ bed.receives(diss.change); bed.remembers(taiwo, 'change'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9",
+"other": "diss"
 },
 {
 "id": "wt_740c0937a2",
@@ -3265,16 +3265,6 @@
 ],
 "called": [
 {
-"id": "wf_605efc54f8",
-"kind": "consequence",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
-"code": "juniorboys.interactwith(called){ called.receives(juniorboys.joke); called.remembers(bisola, 'boss joke'); called.tucks(juniorboys, 'egbe note into the brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1",
-"other": "juniorboys"
-},
-{
 "id": "wf_dfea543c67",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
@@ -3313,6 +3303,16 @@
 "run": "run-b9b963",
 "card": "j20",
 "other": null
+},
+{
+"id": "wf_6ed03419e7",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
+"code": "game.interactwith(called){ called.receives(game.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "game"
 }
 ],
 "notnotnotnotyn_dec": [
@@ -22908,28 +22908,6 @@
 },
 "consequences": [
 {
-"id": "wf_21741dcac2",
-"ts": "2026-12-08T01:56:04-0500",
-"a": "seen",
-"b": "red_white_cap",
-"code": "seen.interactwith(red_white_cap){ red_white_cap.receives(seen.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_684ccb9e7d",
-"ts": "2026-12-08T02:04:11-0500",
-"a": "sports_ball",
-"b": "friend",
-"code": "sports_ball.interactwith(friend){ friend.receives(sports_ball.envelope); friend.remembers(bisola, 'brown envelope'); }",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_185f9a68b4",
 "ts": "2026-12-08T02:05:09-0500",
 "a": "juss",
@@ -23346,6 +23324,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_cadb011659",
+"ts": "2026-12-08T22:00:38-0500",
+"a": "diss",
+"b": "bed",
+"code": "diss.interactwith(bed){ bed.receives(diss.change); bed.remembers(taiwo, 'change'); }",
+"text": "The bed leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j9"
+},
+{
+"id": "wf_6ed03419e7",
+"ts": "2026-12-08T22:11:25-0500",
+"a": "game",
+"b": "called",
+"code": "game.interactwith(called){ called.receives(game.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23449,5 +23449,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T21:57:00-0500"
+"updated": "2026-12-08T22:11:25-0500"
 }
