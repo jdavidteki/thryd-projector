@@ -2569,16 +2569,6 @@
 ],
 "hands": [
 {
-"id": "wf_8026b9cec1",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the hands, which is still washed before he ate with the elders.",
-"code": "laptop.interactwith(hands){ hands.receives(laptop.code); hands.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "laptop"
-},
-{
 "id": "wf_593c0e05c0",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the hands, and Ejiro reads the name twice.",
@@ -2617,6 +2607,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wf_b28035a452",
+"kind": "consequence",
+"text": "The hands now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"code": "tie.interactwith(hands){ hands.receives(tie.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w14",
+"other": "tie"
 }
 ],
 "seen": [
@@ -2727,16 +2727,6 @@
 ],
 "cup": [
 {
-"id": "wf_723cfa4f23",
-"kind": "consequence",
-"text": "The cup leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "wwgbtaycbmba.interactwith(cup){ cup.receives(wwgbtaycbmba.code); cup.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j2",
-"other": "wwgbtaycbmba"
-},
-{
 "id": "wf_72058ad1b5",
 "kind": "consequence",
 "text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2765,6 +2755,16 @@
 "run": "run-788e05",
 "card": "w4",
 "other": null
+},
+{
+"id": "wf_68e1561193",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "reality.interactwith(cup){ cup.receives(reality.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "reality"
 },
 {
 "id": "wt_9a530635c7",
@@ -3105,16 +3105,6 @@
 ],
 "bed": [
 {
-"id": "wf_60cf1d74e8",
-"kind": "consequence",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uncle_ebo.interactwith(bed){ bed.receives(uncle_ebo.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wf_ce28a33ce9",
 "kind": "consequence",
 "text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3143,6 +3133,16 @@
 "run": "run-b9b963",
 "card": "j10",
 "other": null
+},
+{
+"id": "wf_85ff5b3369",
+"kind": "consequence",
+"text": "The bed leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"code": "wwgbtaycbmba.interactwith(bed){ bed.receives(wwgbtaycbmba.code); bed.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "wwgbtaycbmba"
 },
 {
 "id": "wt_740c0937a2",
@@ -3391,16 +3391,6 @@
 ],
 "love": [
 {
-"id": "wt_d0345e1bfd",
-"kind": "func_call",
-"text": "The customer typed [[love]] on run-cf203b j57.",
-"code": "[[love]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j57",
-"other": null
-},
-{
 "id": "wt_95360eb3a2",
 "kind": "func_call",
 "text": "The customer typed [[love]] on run-606ed7 j3.",
@@ -3439,6 +3429,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "yaba_bukka_counter"
+},
+{
+"id": "wf_efe6fa25b8",
+"kind": "consequence",
+"text": "The love now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "cup.interactwith(love){ love.receives(cup.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "cup"
 }
 ],
 "wser": [
@@ -22848,50 +22848,6 @@
 },
 "consequences": [
 {
-"id": "wf_dc27e37e70",
-"ts": "2026-12-07T22:56:30-0500",
-"a": "hands",
-"b": "plastic_sheet",
-"code": "hands.interactwith(plastic_sheet){ hands.db.copyto(plastic_sheet); plastic_sheet.keeps(hands, 'hands, still washed before he ate with the elders'); }",
-"text": "The hands ends up with the plastic sheet, still washed before he ate with the elders.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_cb9ed1ce5b",
-"ts": "2026-12-07T23:03:46-0500",
-"a": "game",
-"b": "yaba_bukka_counter",
-"code": "game.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(game.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wt_1847d3c674",
-"ts": "2026-12-08T01:42:00-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(boss.lez); juniorboys.set('graduate', 'back to me being ure boss, a stop that no longer exists');",
-"text": "ripple: juniorboys.receives(boss.lez); juniorboys.set('graduate', 'back to me being ure boss, a stop that no longer exists');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j21"
-},
-{
-"id": "wt_a29735d0d9",
-"ts": "2026-12-08T01:42:00-0500",
-"a": null,
-"b": "bayo",
-"code": "bayo.receives(home.joke); bayo.set('joke', 'my stomach turns when i’m home');",
-"text": "ripple: bayo.receives(home.joke); bayo.set('joke', 'my stomach turns when i’m home');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j21"
-},
-{
 "id": "wt_5958901563",
 "ts": "2026-12-08T01:42:00-0500",
 "a": null,
@@ -23286,6 +23242,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j1"
+},
+{
+"id": "wf_b28035a452",
+"ts": "2026-12-08T20:41:31-0500",
+"a": "tie",
+"b": "hands",
+"code": "tie.interactwith(hands){ hands.receives(tie.something); }",
+"text": "The hands now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w14"
+},
+{
+"id": "wf_68e1561193",
+"ts": "2026-12-08T20:42:28-0500",
+"a": "reality",
+"b": "cup",
+"code": "reality.interactwith(cup){ cup.receives(reality.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_85ff5b3369",
+"ts": "2026-12-08T20:46:04-0500",
+"a": "wwgbtaycbmba",
+"b": "bed",
+"code": "wwgbtaycbmba.interactwith(bed){ bed.receives(wwgbtaycbmba.code); bed.remembers(ejiro, 'juju code'); }",
+"text": "The bed leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wf_efe6fa25b8",
+"ts": "2026-12-08T20:50:45-0500",
+"a": "cup",
+"b": "love",
+"code": "cup.interactwith(love){ love.receives(cup.something); }",
+"text": "The love now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23389,5 +23389,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T20:37:54-0500"
+"updated": "2026-12-08T20:50:46-0500"
 }
