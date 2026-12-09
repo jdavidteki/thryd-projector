@@ -2095,6 +2095,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_62f3fdada3",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wwgbtaycbmba, and Bisola reads the name twice.",
+"code": "game.interactwith(wwgbtaycbmba){ wwgbtaycbmba.receives(game.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "game"
 }
 ],
 "dez": [
@@ -2183,16 +2193,6 @@
 ],
 "laptop": [
 {
-"id": "wf_f2625ccf7f",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "game.interactwith(laptop){ laptop.receives(game.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "game"
-},
-{
 "id": "wf_0098174873",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2201,6 +2201,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "called"
+},
+{
+"id": "wf_0e3d4bd76c",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "pdm.interactwith(laptop){ laptop.receives(pdm.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "pdm"
 },
 {
 "id": "wt_00586a397c",
@@ -3083,16 +3093,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_02f9cc2ab6",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
-"code": "juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23",
-"other": null
-},
-{
 "id": "wt_7918cb0123",
 "kind": "state",
 "text": "Juniorboys receives love.joke.",
@@ -3131,6 +3131,16 @@
 "run": "run-b9b963",
 "card": "j27",
 "other": null
+},
+{
+"id": "wf_d0246ceed6",
+"kind": "consequence",
+"text": "The juniorboys now remembers the pure water cooler: Pure water cooler interacts with cooler.",
+"code": "pure_water_cooler.interactwith(juniorboys){ juniorboys.receives(pure_water_cooler.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": "pure_water_cooler"
 }
 ],
 "bed": [
@@ -4031,6 +4041,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "wwgbtaycbmba"
+},
+{
+"id": "wf_8c79d0dddb",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the pdm, and Ejiro reads the name twice.",
+"code": "imm.interactwith(pdm){ pdm.receives(imm.envelope); pdm.remembers(bisola, 'brown envelope'); pdm.tucks(imm, 'yaba bookshop receipt into the juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 }
 ],
 "ikeja_tailor_workshop": [
@@ -23198,50 +23218,6 @@
 },
 "consequences": [
 {
-"id": "wf_0283ad2850",
-"ts": "2026-12-09T03:18:02-0500",
-"a": "pure_water_cooler",
-"b": "laakl",
-"code": "pure_water_cooler.interactwith(laakl){ laakl.receives(pure_water_cooler.something); }",
-"text": "The laakl now remembers the pure water cooler: Pure water cooler interacts with cooler.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17"
-},
-{
-"id": "wf_1cbd9daecd",
-"ts": "2026-12-09T03:19:53-0500",
-"a": "game",
-"b": "cell_phone",
-"code": "game.interactwith(cell_phone){ cell_phone.receives(game.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_bf7db59ad6",
-"ts": "2026-12-09T03:24:28-0500",
-"a": "yaba_bookshop",
-"b": "bird",
-"code": "yaba_bookshop.interactwith(bird){ bird.receives(yaba_bookshop.receipt); bird.remembers(bisola, 'senator receipt'); }",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_9ece91d33d",
-"ts": "2026-12-09T03:25:26-0500",
-"a": "laptop",
-"b": "pure_water_cooler",
-"code": "laptop.interactwith(pure_water_cooler){ pure_water_cooler.receives(laptop.something); }",
-"text": "The pure water cooler now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w22"
-},
-{
 "id": "wf_2ef523da00",
 "ts": "2026-12-09T03:29:58-0500",
 "a": "juss",
@@ -23636,6 +23612,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_8c79d0dddb",
+"ts": "2026-12-09T05:44:11-0500",
+"a": "imm",
+"b": "pdm",
+"code": "imm.interactwith(pdm){ pdm.receives(imm.envelope); pdm.remembers(bisola, 'brown envelope'); pdm.tucks(imm, 'yaba bookshop receipt into the juju code'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the pdm, and Ejiro reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_0e3d4bd76c",
+"ts": "2026-12-09T05:46:02-0500",
+"a": "pdm",
+"b": "laptop",
+"code": "pdm.interactwith(laptop){ laptop.receives(pdm.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_62f3fdada3",
+"ts": "2026-12-09T05:47:02-0500",
+"a": "game",
+"b": "wwgbtaycbmba",
+"code": "game.interactwith(wwgbtaycbmba){ wwgbtaycbmba.receives(game.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wwgbtaycbmba, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_d0246ceed6",
+"ts": "2026-12-09T05:55:05-0500",
+"a": "pure_water_cooler",
+"b": "juniorboys",
+"code": "pure_water_cooler.interactwith(juniorboys){ juniorboys.receives(pure_water_cooler.something); }",
+"text": "The juniorboys now remembers the pure water cooler: Pure water cooler interacts with cooler.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
 }
 ],
 "memories": [
@@ -23739,5 +23759,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T05:40:31-0500"
+"updated": "2026-12-09T05:55:06-0500"
 }
