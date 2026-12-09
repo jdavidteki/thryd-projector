@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wt_eee9dff163",
-"kind": "state",
-"text": "Danfo speaker interacts with juniorboys.",
-"code": "danfo_speaker.interactwith(juniorboys);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_200378517f",
 "kind": "consequence",
 "text": "ripple: danfo_speaker.receives(juniorboys.joke); danfo_speaker.set('joke', 'narekele means shut up your mouth, the chair is made of stds');",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "reality"
+},
+{
+"id": "wf_20019a5a49",
+"kind": "consequence",
+"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(danfo_speaker){ danfo_speaker.receives(yaba_bookshop.receipt); danfo_speaker.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -23218,17 +23218,6 @@
 },
 "consequences": [
 {
-"id": "wf_1a02230015",
-"ts": "2026-12-09T03:40:03-0500",
-"a": "reality",
-"b": "danfo_speaker",
-"code": "reality.interactwith(danfo_speaker){ danfo_speaker.receives(reality.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
-"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_ff27764820",
 "ts": "2026-12-09T03:45:30-0500",
 "a": "diss",
@@ -23656,6 +23645,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_20019a5a49",
+"ts": "2026-12-09T06:14:11-0500",
+"a": "yaba_bookshop",
+"b": "danfo_speaker",
+"code": "yaba_bookshop.interactwith(danfo_speaker){ danfo_speaker.receives(yaba_bookshop.receipt); danfo_speaker.remembers(bisola, 'senator receipt'); }",
+"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
 }
 ],
 "memories": [
@@ -23759,5 +23759,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T06:06:03-0500"
+"updated": "2026-12-09T06:14:12-0500"
 }
