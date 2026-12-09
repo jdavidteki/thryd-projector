@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_879e84db74",
-"kind": "consequence",
-"text": "The agbada leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(agbada){ agbada.receives(yaba_bukka_counter.rice); agbada.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wt_5fa065e686",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -901,6 +891,16 @@
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
 "code": "agbada.hears(notnotnotnotyn_oct_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_e88878e424",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
+"code": "agbada.hears(yaba_bookshop_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -3053,16 +3053,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_5348cc733c",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(abeokutakodes.order); juniorboys.set('juzzi', 'structured in order to be understood, stupid man');",
-"code": "juniorboys.receives(abeokutakodes.order); juniorboys.set('juzzi', 'structured in order to be understood, stupid man');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_c5699f8c48",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(man.clueless); juniorboys.set('mean', 'excited white man! haha, stupid man');",
@@ -3101,6 +3091,16 @@
 "run": "run-b9b963",
 "card": "j21",
 "other": null
+},
+{
+"id": "wf_e804e91ee2",
+"kind": "consequence",
+"text": "The juniorboys leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"code": "egbe.interactwith(juniorboys){ juniorboys.receives(egbe.joke); juniorboys.remembers(bisola, 'boss joke'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1",
+"other": "egbe"
 }
 ],
 "bed": [
@@ -11879,16 +11879,6 @@
 ],
 "person": [
 {
-"id": "wt_b8bee5b3f8",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_1515376951",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cake by ocean figure and called person.rest(what=agbadajoke:Thing) from j21, first seated in run-788e05 j4.",
@@ -11923,6 +11913,16 @@
 "kind": "func_call",
 "text": "Someone at the projector tapped the notnotnotnotyn oct figure and called person.rest(what=agbadajoke:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('agbadajoke');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_787227e468",
+"kind": "func_call",
+"text": "Someone at the projector tapped the yaba bookshop subject third and called person.rest(what=egbe:Thing), first seated in run-788e05 j4.",
+"code": "person.rest('egbe');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -22713,16 +22713,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_a6ce6889df",
-"kind": "state",
-"text": "Abeokutakodes sets order: structured in order to be understood",
-"code": "abeokutakodes.set('order', 'structured in order to be understood');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_3018ebb9d4",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -22757,6 +22747,16 @@
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=agbadajoke:Thing) from j21).",
 "code": "abeokutakodes.hears(notnotnotnotyn_oct_figure, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_9fdd044b2e",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=egbe:Thing)).",
+"code": "abeokutakodes.hears(yaba_bookshop_subject_third, 'rest');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -22832,20 +22832,21 @@
 "card": "w22",
 "other": "bird"
 }
+],
+"yaba_bookshop_subject_second": [
+{
+"id": "wt_7bd2522f31",
+"kind": "func_call",
+"text": "The yaba bookshop subject second hears it (because person.rest(what=egbe:Thing)).",
+"code": "yaba_bookshop_subject_second.hears(yaba_bookshop_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_15e163ac36",
-"ts": "2026-12-07T22:38:08-0500",
-"a": "imm",
-"b": "matches",
-"code": "imm.interactwith(matches){ matches.receives(imm.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
 {
 "id": "wf_dc27e37e70",
 "ts": "2026-12-07T22:56:30-0500",
@@ -23274,6 +23275,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w7"
+},
+{
+"id": "wf_e804e91ee2",
+"ts": "2026-12-08T20:37:54-0500",
+"a": "egbe",
+"b": "juniorboys",
+"code": "egbe.interactwith(juniorboys){ juniorboys.receives(egbe.joke); juniorboys.remembers(bisola, 'boss joke'); }",
+"text": "The juniorboys leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1"
 }
 ],
 "memories": [
@@ -23377,5 +23389,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T20:23:46-0500"
+"updated": "2026-12-08T20:37:54-0500"
 }
