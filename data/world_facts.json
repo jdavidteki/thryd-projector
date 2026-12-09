@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_225b86eadd",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "reality.interactwith(yaba_bookshop){ yaba_bookshop.receives(reality.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "reality"
-},
-{
 "id": "wf_b0553a2560",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "notnotnotnotyn_sep"
+},
+{
+"id": "wf_889b3f4d40",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "pdm.interactwith(yaba_bookshop){ yaba_bookshop.receives(pdm.code); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "pdm"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -857,26 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_445f7e3cf9",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
-"code": "agbada.hears(yaba_bookshop_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_14e033c998",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "agbada.hears(notnotnotnotyn_mar_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_30073f1f19",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
@@ -904,6 +884,26 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_da3a08e901",
+"kind": "consequence",
+"text": "ripple: agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
+"code": "agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
+"other": null
+},
+{
+"id": "wt_8981a1351d",
+"kind": "consequence",
+"text": "ripple: agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
+"code": "agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
 "other": null
 }
 ],
@@ -3053,16 +3053,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_5958901563",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(woman.collect); juniorboys.set('juzzi', 'so i take collect your woman, a stop that no longer exists');",
-"code": "juniorboys.receives(woman.collect); juniorboys.set('juzzi', 'so i take collect your woman, a stop that no longer exists');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j21",
-"other": null
-},
-{
 "id": "wf_e804e91ee2",
 "kind": "consequence",
 "text": "The juniorboys leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
@@ -3100,6 +3090,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_02f9cc2ab6",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
+"code": "juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
 "other": null
 }
 ],
@@ -3811,16 +3811,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_e70c218757",
-"kind": "consequence",
-"text": "The matches ends up with the oyinboman, still found.",
-"code": "matches.interactwith(oyinboman){ matches.db.copyto(oyinboman); oyinboman.keeps(matches, 'matches, still found'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w7",
-"other": "matches"
-},
-{
 "id": "wf_de2932e1b9",
 "kind": "consequence",
 "text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3859,6 +3849,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_a2d61a25c3",
+"kind": "consequence",
+"text": "The oyinboman now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"code": "tie.interactwith(oyinboman){ oyinboman.receives(tie.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w14",
+"other": "tie"
 }
 ],
 "mean": [
@@ -8465,16 +8465,6 @@
 ],
 "lie": [
 {
-"id": "wt_f14875cbd3",
-"kind": "func_call",
-"text": "The customer typed [[lie]] on run-cf203b j77.",
-"code": "[[lie]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j77",
-"other": null
-},
-{
 "id": "wt_5895829a37",
 "kind": "state",
 "text": "Lie receives a_clerk.omaylt.",
@@ -8512,6 +8502,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_067ee7a45d",
+"kind": "state",
+"text": "Lie sets dog: every time he tried to lie”)",
+"code": "lie.set('dog', 'every time he tried to lie”)');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
 "other": null
 }
 ],
@@ -17247,16 +17247,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_6c039c7c1b",
-"kind": "consequence",
-"text": "ripple: seniorboys.receives(bed.straight); seniorboys.set('bill', 'i go wrong?? god…if only');",
-"code": "seniorboys.receives(bed.straight); seniorboys.set('bill', 'i go wrong?? god…if only');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j19",
-"other": null
-},
-{
 "id": "wt_44ea597750",
 "kind": "state",
 "text": "Seniorboys hide billionaires: yes seniorboys",
@@ -17294,6 +17284,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j24",
+"other": null
+},
+{
+"id": "wt_12e64f624d",
+"kind": "state",
+"text": "Seniorboys receives bicycle.state.",
+"code": "seniorboys.receives(bicycle.state);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
 "other": null
 }
 ],
@@ -22936,64 +22936,21 @@
 "card": "j22",
 "other": null
 }
+],
+"gbagi": [
+{
+"id": "wt_e37c765eb8",
+"kind": "state",
+"text": "Gbagi interacts with bicycle.",
+"code": "gbagi.interactwith(bicycle);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_f2625ccf7f",
-"ts": "2026-12-08T07:05:53-0500",
-"a": "game",
-"b": "laptop",
-"code": "game.interactwith(laptop){ laptop.receives(game.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_24f8c62dab",
-"ts": "2026-12-08T10:24:53-0500",
-"a": "yaba_bookshop",
-"b": "friend",
-"code": "yaba_bookshop.interactwith(friend){ friend.receives(yaba_bookshop.receipt); friend.remembers(bisola, 'senator receipt'); }",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_bc6cfd2036",
-"ts": "2026-12-08T10:34:47-0500",
-"a": "yaba_bukka_counter",
-"b": "friend",
-"code": "yaba_bukka_counter.interactwith(friend){ friend.receives(yaba_bukka_counter.rice); friend.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The friend leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
-"id": "wf_b3a549c5f6",
-"ts": "2026-12-08T10:44:40-0500",
-"a": "yaba_bookshop",
-"b": "pure_water_cooler",
-"code": "yaba_bookshop.interactwith(pure_water_cooler){ pure_water_cooler.receives(yaba_bookshop.receipt); pure_water_cooler.remembers(bisola, 'senator receipt'); }",
-"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_3a1462f787",
-"ts": "2026-12-08T10:48:28-0500",
-"a": "laakl",
-"b": "streetlights",
-"code": "laakl.interactwith(streetlights){ streetlights.receives(laakl.something); }",
-"text": "The streetlights now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
 {
 "id": "wf_62f123d51e",
 "ts": "2026-12-08T10:49:18-0500",
@@ -23378,6 +23335,61 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_a2d61a25c3",
+"ts": "2026-12-09T01:30:42-0500",
+"a": "tie",
+"b": "oyinboman",
+"code": "tie.interactwith(oyinboman){ oyinboman.receives(tie.something); }",
+"text": "The oyinboman now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w14"
+},
+{
+"id": "wf_889b3f4d40",
+"ts": "2026-12-09T01:34:22-0500",
+"a": "pdm",
+"b": "yaba_bookshop",
+"code": "pdm.interactwith(yaba_bookshop){ yaba_bookshop.receives(pdm.code); … }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wt_da3a08e901",
+"ts": "2026-12-09T01:36:51-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
+"text": "ripple: agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23"
+},
+{
+"id": "wt_02f9cc2ab6",
+"ts": "2026-12-09T01:36:51-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
+"text": "ripple: juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23"
+},
+{
+"id": "wt_8981a1351d",
+"ts": "2026-12-09T01:36:51-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
+"text": "ripple: agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j23"
 }
 ],
 "memories": [
@@ -23481,5 +23493,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T01:27:02-0500"
+"updated": "2026-12-09T01:37:05-0500"
 }
