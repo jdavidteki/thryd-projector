@@ -3779,16 +3779,6 @@
 ],
 "friend": [
 {
-"id": "wf_24f8c62dab",
-"kind": "consequence",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(friend){ friend.receives(yaba_bookshop.receipt); friend.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_bc6cfd2036",
 "kind": "consequence",
 "text": "The friend leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
@@ -3827,6 +3817,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "imm"
+},
+{
+"id": "wf_91ff9e73e6",
+"kind": "consequence",
+"text": "The friend leaves with an Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026.",
+"code": "isl.interactwith(friend){ friend.receives(isl.question); friend.remembers(kunle, 'worm question'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3",
+"other": "isl"
 }
 ],
 "oyinboman": [
@@ -23116,17 +23116,6 @@
 },
 "consequences": [
 {
-"id": "wt_d0a8eb0a28",
-"ts": "2026-12-09T01:43:11-0500",
-"a": null,
-"b": "boy",
-"code": "boy.receives(danfo_speaker.joke); boy.set('joke', 'dormant because his time hadn’t come, the chair is made of stds');",
-"text": "ripple: boy.receives(danfo_speaker.joke); boy.set('joke', 'dormant because his time hadn’t come, the chair is made of stds');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j24"
-},
-{
 "id": "wt_200378517f",
 "ts": "2026-12-09T01:43:11-0500",
 "a": null,
@@ -23554,6 +23543,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_91ff9e73e6",
+"ts": "2026-12-09T04:28:42-0500",
+"a": "isl",
+"b": "friend",
+"code": "isl.interactwith(friend){ friend.receives(isl.question); friend.remembers(kunle, 'worm question'); }",
+"text": "The friend leaves with an Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3"
 }
 ],
 "memories": [
@@ -23657,5 +23657,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T04:25:56-0500"
+"updated": "2026-12-09T04:28:42-0500"
 }
