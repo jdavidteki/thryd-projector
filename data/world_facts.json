@@ -3295,16 +3295,6 @@
 ],
 "called": [
 {
-"id": "wt_f88788c209",
-"kind": "consequence",
-"text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
-"code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_e8e7cd062d",
 "kind": "consequence",
 "text": "ripple: called.receives(juniorboys.juzzi); called.set('life', 'back small nashona');",
@@ -3343,6 +3333,16 @@
 "run": "run-b9b963",
 "card": "j22",
 "other": null
+},
+{
+"id": "wf_baeb7e1c17",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
+"code": "diss.interactwith(called){ called.receives(diss.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "diss"
 }
 ],
 "notnotnotnotyn_dec": [
@@ -11892,6 +11892,16 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j24",
+"other": null
+},
+{
+"id": "wt_b07010f7fb",
+"kind": "func_call",
+"text": "Someone at the projector tapped the laptop and called titi.listen(where=wall:Place) from j22 from its safe, first seated in run-g1-B j12.",
+"code": "titi.listen('wall');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "j12",
 "other": null
 }
 ],
@@ -22843,16 +22853,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_bbc35cd2d0",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=egbe:Thing)).",
-"code": "abeokutakodes.hears(yaba_bookshop_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_beee62022a",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -22890,6 +22890,16 @@
 "author": "projector",
 "run": "run-888ea9",
 "card": "w7",
+"other": null
+},
+{
+"id": "wt_2acfd69a0a",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because titi.listen(where=wall:Place) from j22).",
+"code": "abeokutakodes.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "j12",
 "other": null
 }
 ],
@@ -23045,6 +23055,16 @@
 "run": "run-888ea9",
 "card": "w7",
 "other": null
+},
+{
+"id": "wt_b3a4513099",
+"kind": "func_call",
+"text": "The accra hears it (because titi.listen(where=wall:Place) from j22).",
+"code": "accra.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "j12",
+"other": null
 }
 ],
 "gbagi": [
@@ -23162,20 +23182,21 @@
 "card": "j27",
 "other": null
 }
+],
+"internet_fraudster_figure": [
+{
+"id": "wt_a1f1ed550e",
+"kind": "func_call",
+"text": "The internet fraudster figure hears it (because titi.listen(where=wall:Place) from j22).",
+"code": "internet_fraudster_figure.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-g1-B",
+"card": "j12",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_acdcc71193",
-"ts": "2026-12-09T03:06:57-0500",
-"a": "yaba_bookshop",
-"b": "kerosene_lamp",
-"code": "yaba_bookshop.interactwith(kerosene_lamp){ kerosene_lamp.receives(yaba_bookshop.receipt); kerosene_lamp.remembers(bisola, 'senator receipt'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the kerosene lamp, which is still lit.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
 {
 "id": "wf_0d3cbd6ddd",
 "ts": "2026-12-09T03:09:43-0500",
@@ -23604,6 +23625,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_baeb7e1c17",
+"ts": "2026-12-09T05:30:28-0500",
+"a": "diss",
+"b": "called",
+"code": "diss.interactwith(called){ called.receives(diss.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23707,5 +23739,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T05:25:51-0500"
+"updated": "2026-12-09T05:30:28-0500"
 }
