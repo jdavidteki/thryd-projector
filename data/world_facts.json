@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_f1e21eb3f6",
-"kind": "consequence",
-"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the plastic sheet, which is still wet.",
-"code": "yaba_bukka_counter.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bukka_counter.rice); plastic_sheet.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_f411547393",
 "kind": "consequence",
 "text": "The plastic sheet now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
@@ -1009,6 +999,16 @@
 "run": "run-b9b963",
 "card": "w12",
 "other": "bus"
+},
+{
+"id": "wf_e5df2fa48d",
+"kind": "consequence",
+"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the plastic sheet, which is still wet.",
+"code": "egbe.interactwith(plastic_sheet){ plastic_sheet.receives(egbe.joke); plastic_sheet.remembers(bisola, 'boss joke'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1",
+"other": "egbe"
 }
 ],
 "red_white_cap": [
@@ -2819,16 +2819,6 @@
 ],
 "chair": [
 {
-"id": "wt_69e26cefd0",
-"kind": "func_call",
-"text": "Someone at the projector saw the chair meets the tailoring shop gbagi.",
-"code": "chair.meets(tailoring_shop_gbagi);",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w18",
-"other": null
-},
-{
 "id": "wf_4120bdf2e9",
 "kind": "consequence",
 "text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2857,6 +2847,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "game"
+},
+{
+"id": "wf_350cef5aea",
+"kind": "consequence",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "juss.interactwith(chair){ chair.receives(juss.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "juss"
 },
 {
 "id": "wt_d7412f0d94",
@@ -3005,6 +3005,26 @@
 "run": "run-10dc",
 "card": "w20",
 "other": null
+},
+{
+"id": "wt_d06655418a",
+"kind": "func_call",
+"text": "Someone at the projector saw the suitcase arrives at the yaba bookshop.",
+"code": "suitcase.arrivesat(yaba_bookshop);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": null
+},
+{
+"id": "wf_236d42a23a",
+"kind": "consequence",
+"text": "The suitcase leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(suitcase){ suitcase.receives(yaba_bookshop.receipt); suitcase.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "dele_woli_agba": [
@@ -23228,39 +23248,6 @@
 },
 "consequences": [
 {
-"id": "wf_a52079fabb",
-"ts": "2026-12-09T04:47:52-0500",
-"a": "seen",
-"b": "play",
-"code": "seen.interactwith(play){ play.receives(seen.envelope); play.remembers(bisola, 'brown envelope'); }",
-"text": "The play leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wt_2db29042c0",
-"ts": "2026-12-09T04:52:12-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bisola.state); agbada.set('state', 'data breach');",
-"text": "ripple: agbada.receives(bisola.state); agbada.set('state', 'data breach');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j13"
-},
-{
-"id": "wt_e3cd7dbc9b",
-"ts": "2026-12-09T04:52:12-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
-"text": "ripple: agbada.receives(bow.brown); agbada.set('brown', 'line will soon pass');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j13"
-},
-{
 "id": "wt_8dd3c609a1",
 "ts": "2026-12-09T04:52:12-0500",
 "a": null,
@@ -23666,6 +23653,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_236d42a23a",
+"ts": "2026-12-09T14:31:58-0500",
+"a": "yaba_bookshop",
+"b": "suitcase",
+"code": "yaba_bookshop.interactwith(suitcase){ suitcase.receives(yaba_bookshop.receipt); suitcase.remembers(bisola, 'senator receipt'); }",
+"text": "The suitcase leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_350cef5aea",
+"ts": "2026-12-09T14:32:57-0500",
+"a": "juss",
+"b": "chair",
+"code": "juss.interactwith(chair){ chair.receives(juss.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_e5df2fa48d",
+"ts": "2026-12-09T14:33:56-0500",
+"a": "egbe",
+"b": "plastic_sheet",
+"code": "egbe.interactwith(plastic_sheet){ plastic_sheet.receives(egbe.joke); plastic_sheet.remembers(bisola, 'boss joke'); }",
+"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the plastic sheet, which is still wet.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1"
 }
 ],
 "memories": [
@@ -23769,5 +23789,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T14:19:22-0500"
+"updated": "2026-12-09T14:33:56-0500"
 }
