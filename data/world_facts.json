@@ -1285,16 +1285,6 @@
 ],
 "yaba_bukka_counter": [
 {
-"id": "wf_8de7b047ef",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"code": "imm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(imm.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "imm"
-},
-{
 "id": "wf_cf53b94705",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
@@ -1303,6 +1293,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "mean"
+},
+{
+"id": "wf_22f0e49a24",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"code": "wwgbtaycbmba.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(wwgbtaycbmba.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "wwgbtaycbmba"
 },
 {
 "id": "wt_4e525b9c48",
@@ -3431,16 +3431,6 @@
 ],
 "love": [
 {
-"id": "wt_484c2bc993",
-"kind": "consequence",
-"text": "ripple: love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
-"code": "love.receives(danfo_speaker.joke); love.set('joke', 'the line wey make am come');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17",
-"other": null
-},
-{
 "id": "wf_77506e9148",
 "kind": "consequence",
 "text": "The love leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
@@ -3479,6 +3469,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_f56aee6f48",
+"kind": "consequence",
+"text": "The love now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "bird.interactwith(love){ love.receives(bird.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "bird"
 }
 ],
 "wser": [
@@ -23218,28 +23218,6 @@
 },
 "consequences": [
 {
-"id": "wf_ad469a0c50",
-"ts": "2026-12-09T03:32:43-0500",
-"a": "ttb",
-"b": "isl",
-"code": "ttb.interactwith(isl){ isl.receives(ttb.code); isl.remembers(ejiro, 'juju code'); isl.tucks(ttb, 'ttb note into the worm question'); }",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the worm question at the isl, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_5f15804c68",
-"ts": "2026-12-09T03:34:36-0500",
-"a": "imm",
-"b": "friend",
-"code": "imm.interactwith(friend){ friend.receives(imm.envelope); friend.remembers(bisola, 'brown envelope'); }",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_1a02230015",
 "ts": "2026-12-09T03:40:03-0500",
 "a": "reality",
@@ -23656,6 +23634,28 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j6"
+},
+{
+"id": "wf_22f0e49a24",
+"ts": "2026-12-09T06:04:11-0500",
+"a": "wwgbtaycbmba",
+"b": "yaba_bukka_counter",
+"code": "wwgbtaycbmba.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(wwgbtaycbmba.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_f56aee6f48",
+"ts": "2026-12-09T06:06:03-0500",
+"a": "bird",
+"b": "love",
+"code": "bird.interactwith(love){ love.receives(bird.something); }",
+"text": "The love now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23759,5 +23759,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T05:57:52-0500"
+"updated": "2026-12-09T06:06:03-0500"
 }
