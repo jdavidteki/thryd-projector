@@ -3061,16 +3061,6 @@
 ],
 "laakl": [
 {
-"id": "wf_caf51d9bd8",
-"kind": "consequence",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(laakl){ laakl.receives(sports_ball.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wf_91560d29a0",
 "kind": "consequence",
 "text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3109,6 +3099,16 @@
 "run": "run-b9b963",
 "card": "w5",
 "other": "plastic_sheet"
+},
+{
+"id": "wf_49d00f4401",
+"kind": "consequence",
+"text": "The laakl now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "bird.interactwith(laakl){ laakl.receives(bird.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "bird"
 }
 ],
 "juniorboys": [
@@ -23248,17 +23248,6 @@
 },
 "consequences": [
 {
-"id": "wt_8dd3c609a1",
-"ts": "2026-12-09T04:52:12-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(seniorboys.zuzu); agbada.set('zuzu', 'seniorboys see something');",
-"text": "ripple: agbada.receives(seniorboys.zuzu); agbada.set('zuzu', 'seniorboys see something');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j13"
-},
-{
 "id": "wt_053b08f668",
 "ts": "2026-12-09T04:52:12-0500",
 "a": null,
@@ -23686,6 +23675,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j1"
+},
+{
+"id": "wf_49d00f4401",
+"ts": "2026-12-09T14:43:05-0500",
+"a": "bird",
+"b": "laakl",
+"code": "bird.interactwith(laakl){ laakl.receives(bird.something); }",
+"text": "The laakl now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23789,5 +23789,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T14:33:56-0500"
+"updated": "2026-12-09T14:43:05-0500"
 }
