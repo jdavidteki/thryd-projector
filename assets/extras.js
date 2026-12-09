@@ -26,6 +26,13 @@
 //         incoming opening lines appeared ~12 s early while the outgoing vocal was still the one you heard. Lyrics now
 //         stay on the louder element and always use that element's currentTime (never the fade's wall-clock). A volume
 //         fade only changes volume.
+// v719 (Jesuye 8 Dec 2026 9:20 PM EST "make sound multi select so I can hear people talking and yoki at the same time"): the sound picker is now a
+//   toggle dropdown (#soundmulti + #soundpanel) - tap any of lofi / yoki / brown / people talking / rain to layer them; "sound off" clears all.
+//   Each extra layer is its OWN page in a hidden same-origin iframe (soundlayer.html?layer=<mode> at the site root, so its data/ and story/ fetches resolve, loads this same file with its own <audio>, watchdog,
+//   hidden-tab keep-alive and retries), so layers never stop each other. The page itself runs the highest-priority picked mode (talking > yoki > lofi > rain > brown):
+//   people talking stays in the page (its pill, YouTube and tweet emojis), while a yoki layer's credit and lyric line are mirrored onto #lofi_credit / #yoki_line.
+//   Talking sits at 0.65x under a yoki layer. The set is saved as thryd_sound_set (JSON); thryd_sound still holds the main mode and is read as the old single-mode key.
+//   The old <select id="sound"> stays in the DOM (hidden) for code that looks it up. window.thrydSound.set('talking+yoki') / set(['talking','yoki']) / state().modes.
 // Audio starts only from a user gesture (autoplay rules). The choice is saved as thryd_sound (migrated from thryd_mute, '0' = lofi);
 // a reload with a saved mode tries to resume, and if the browser refuses it waits for the next tap anywhere. One audio element,
 // so the modes never overlap. The player is a plain HTMLAudioElement (never a <video>, never paused on visibilitychange/pagehide).
@@ -73,6 +80,7 @@
 // Plus local "Add GIF" sprites (IndexedDB, this browser only)
 (()=>{
 const Q=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+const LAYER=(()=>{ const l=Q.get('layer'); return ['lofi','yoki','brown','rain'].indexOf(l)>=0?l:''; })(); // v719: set only inside assets/soundlayer.html (a hidden iframe that plays one extra layer)
 const SPEECH=Q.get('audio')==='speech'||Q.get('audio')==='clips';
 let muted=true, clips=null; // true until music really plays
 const btn=$('mute');
@@ -95,16 +103,26 @@ try{ const p=localStorage.getItem('thryd_talk_yt'); if(p==='yt'||p==='audio') TY
 const clipCfg=(m=mode)=>m==='rain'?RAIN:TALK;
 const MODES=['off','lofi','yoki','brown','talking','rain'], LABEL={off:'🔇 sound off', lofi:'🎧 lofi', yoki:'🎤 yoki', brown:'🟤 brown noise', talking:'🗣️ people talking', rain:'🌧️ rain on a roof'};
 const clipGain=()=>{ if(mode!=='rain'||!talkCur||talkCur.yt) return 1; const g=+talkCur.gain; return (g>0)?Math.max(.12,Math.min(3.3,g)):1; }; // v673: per-clip loudness trim from rain_roof.json
-const bedVol=()=>mode==='yoki'?YOKI.vol:isClipMode()?clipCfg().vol*clipGain():LOFI.vol;
+const PRIO=['talking','yoki','lofi','rain','brown']; // v719: which picked mode runs in the page; the rest run as iframe layers
+const SHORT={lofi:'🎧',yoki:'🎤',brown:'🟤',talking:'🗣️',rain:'🌧️'};
+let SET=[]; const layers={};
+const TALK_UNDER_YOKI=.65;
+const mixDuck=()=>(!LAYER&&mode==='talking'&&layers.yoki)?TALK_UNDER_YOKI:1; // people talking a bit quieter under a yoki layer
+const bedVol=()=>mode==='yoki'?YOKI.vol:isClipMode()?clipCfg().vol*clipGain()*mixDuck():LOFI.vol;
 const bedDuck=()=>isClipMode()?clipCfg().duck:LOFI.duck;
 let wdUserPause=false; // v669: the lock-screen/media-key pause is respected by the watchdog, not fought
 let mode='off', au=null, want=false, waitTap=false, tries=0, si=0, retryT=0, credit=null, lyr=null, lifeRow=null, lifePepu=null;
 let ylist=null, ybase='', ybag=[], ysong=null, yfail=0, ylrc=[], yreq=0;
 let talkFadeCur=null;
 let talkLists={talking:null, rain:null}, talkCur=null, talkRecents={talking:[], rain:[]}, talkHold=0, talkHoldUntil=0, talkTok=0, talkFails=0, talkPrev=null, talkWatch=0, talkBurst=0, talkBad=new Set(), talkSlow={}, talkFadeAt=0, _oggOk=null, talkNextClip=null, talkHanding=false, talkPre=null;
-function savedMode(){ try{ let m=localStorage.getItem('thryd_sound'); if(m==='market') m='talking'; if(MODES.indexOf(m)>=0) return m;
+function normSet(x){ const a=Array.isArray(x)?x:String(x==null?'':x).split(/[+,|\s]+/); const out={}; a.forEach(m=>{ m=String(m||'').trim(); if(m==='market') m='talking'; if(PRIO.indexOf(m)>=0) out[m]=1; }); return PRIO.filter(m=>out[m]); }
+const primaryOf=s=>PRIO.find(m=>s.indexOf(m)>=0)||'off';
+function savedSet(){ if(LAYER) return [LAYER]; const m=savedMode();
+  try{ const raw=localStorage.getItem('thryd_sound_set'); if(raw){ const a=normSet(JSON.parse(raw)); if(primaryOf(a)===m) return a; } }catch(e){}
+  return m==='off'?[]:[m]; }
+function savedMode(){ if(LAYER) return LAYER; try{ let m=localStorage.getItem('thryd_sound'); if(m==='market') m='talking'; if(MODES.indexOf(m)>=0) return m;
   return localStorage.getItem('thryd_mute')==='0'?'lofi':'off'; }catch(e){ return 'off'; } }
-function save(m){ try{ localStorage.setItem('thryd_sound',m); localStorage.setItem('thryd_mute',m==='off'?'1':'0'); }catch(e){}
+function save(m){ if(LAYER) return; try{ localStorage.setItem('thryd_sound',m); localStorage.setItem('thryd_mute',m==='off'?'1':'0'); localStorage.setItem('thryd_sound_set',JSON.stringify(SET)); }catch(e){}
   try{ if(window.ThrydKeep) ThrydKeep.saveSettings({mute: m==='off'?1:0}); }catch(e){} }
 // the select sits where the old button was; the old button stays in the DOM (hidden) for code that looks it up
 const sel=document.createElement('select'); sel.id='sound'; sel.title='Sound: off, lofi radio, africariyoki songs, brown noise, people talking or rain on a roof';
@@ -112,10 +130,10 @@ MODES.forEach(m=>{const o=document.createElement('option'); o.value=m; o.textCon
 sel.value='off'; sel.onclick=e=>e.stopPropagation(); sel.onpointerdown=e=>e.stopPropagation&&e.stopPropagation();
 if(btn){ btn.style.display='none'; btn.textContent='🔇 audio off'; if(btn.parentNode&&btn.parentNode.insertBefore) btn.parentNode.insertBefore(sel,btn.nextSibling); }
 const nxt=document.createElement('button'); nxt.id='soundnext'; nxt.type='button'; nxt.textContent='⏭'; nxt.title='Next'; nxt.style.display='none';
-nxt.onclick=e=>{ e&&e.stopPropagation&&e.stopPropagation(); nextSound(); };
+nxt.onclick=e=>{ e&&e.stopPropagation&&e.stopPropagation(); nextSound(); try{ Object.keys(layers).forEach(m=>layerCall(m,'next')); }catch(x){} };
 nxt.onpointerdown=e=>e.stopPropagation&&e.stopPropagation();
 if(sel.parentNode&&sel.parentNode.insertBefore) sel.parentNode.insertBefore(nxt,sel.nextSibling);
-const show=()=>{ sel.value=mode; if(nxt){ nxt.style.display=(mode==='lofi'||mode==='yoki'||isClipMode())?'':'none'; nxt.title=mode==='yoki'?'Next song':isClipMode()?'Next recording':'Next lofi station'; } if(btn) btn.textContent=muted?'🔇 audio off':'🔊 audio on'; };
+const show=()=>{ sel.value=mode; if(nxt){ const any=SET.some(m=>m==='lofi'||m==='yoki'||m==='talking'||m==='rain'); nxt.style.display=(any||mode==='lofi'||mode==='yoki'||isClipMode())?'':'none'; nxt.title=SET.length>1?'Next song / recording':mode==='yoki'?'Next song':isClipMode()?'Next recording':'Next lofi station'; } if(btn) btn.textContent=muted?'🔇 audio off':'🔊 audio on'; try{ showMulti(); }catch(e){} };
 function mkCredit(){ if(credit) return credit; credit=document.createElement('a'); credit.id='lofi_credit'; credit.target='_blank'; credit.rel='noopener';
   credit.onclick=e=>e.stopPropagation(); credit.className='off'; document.body.appendChild(credit);
   lyr=document.createElement('div'); lyr.id='yoki_line'; lyr.className='off'; document.body.appendChild(lyr); mkLifeRow(); return credit; }
@@ -216,7 +234,8 @@ function setCredit(){ const c=mkCredit();
     c.textContent='rain on a roof '+creditMarks().join(' '); }
   else if(mode==='yoki'&&ysong){ c.href=YOKI.site; c.textContent=(ysong.title||'song')+' · '+(ysong.artist||'')+' · africariyoki'; c.title='Song via africariyoki.com'; }
   c.className=(mode==='off'||muted||mode==='talking')?'off':''; if(lyr&&(mode!=='yoki'||muted)){lyr.className='off'; lyr.textContent='';}
-  try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(mode==='yoki'&&!muted&&want); }catch(e){} }
+  try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive((mode==='yoki'&&!muted&&want)||!!layers.yoki); }catch(e){}
+  try{ applyBridge(); }catch(e){} }
 
 try{ mkLifeRow(); }catch(e){}
 function wireMedia(a){ if(!a||a._wired||!a.addEventListener) return a; a._wired=true;
@@ -273,7 +292,7 @@ const YDJ=()=>window.thrydYokiDJ&&window.thrydYokiDJ.next?window.thrydYokiDJ:nul
 const PLAY_KEY='thryd_sound_pos';
 function peekPos(){ try{ const p=JSON.parse(sessionStorage.getItem(PLAY_KEY)||'null'); if(p&&p.id&&Date.now()-(+p.at||0)<6*3600*1000) return p; }catch(e){} return null; }
 function savePos(){ if(mode!=='yoki'||!want||!ysong||!au) return; try{ sessionStorage.setItem(PLAY_KEY, JSON.stringify({id:ysong.id, t:au.currentTime||0, at:Date.now()})); }catch(e){} }
-function setSession(){ try{ const ms=typeof navigator!=='undefined'&&navigator.mediaSession; if(!ms) return;
+function setSession(){ try{ if(LAYER) return; const ms=typeof navigator!=='undefined'&&navigator.mediaSession; if(!ms) return;
     if(mode==='off'||!want){ try{ ms.metadata=null; }catch(e){} try{ ms.playbackState='none'; }catch(e){} return; }
     let title='#thryd', artist='';
     if(mode==='yoki'&&ysong){ title=ysong.title||'yoki'; artist=ysong.artist||'africariyoki'; }
@@ -868,10 +887,71 @@ function start(fromTap){ want=true; wdUserPause=false; if(mode==='brown'){ if(re
   return Promise.resolve(p).then(()=>{waitTap=false; muted=false; show(); setCredit();}).catch(e=>played(e,fromTap)); }
 function stop(){ want=false; waitTap=false; tries=0; yfail=0; yokiClear(); talkTok++; talkCur=null; talkNextClip=null; talkHanding=false; talkDropPre(); rcStop(); if(TYT.on||TYT.pending||TYT.player) ytStop(); TYT.shadow=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
   muted=true; ylrc=[]; yreq++; ytok++; try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(false); }catch(e){} if(credit) credit.className='off'; if(lyr){lyr.className='off'; lyr.textContent='';} try{ setLifePepu(false); }catch(e){} setSession(); }
-function setMode(m, fromTap){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; stop(); TYT.fails=0; RD.direct=null; RD.yt=null; RD.local=null; mode=m; save(m); show();
+function setMode(m, fromTap, inSet){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; if(!inSet&&!LAYER){ SET=m==='off'?[]:[m]; syncLayers(); } stop(); TYT.fails=0; RD.direct=null; RD.yt=null; RD.local=null; mode=m; save(m); show();
   if(m==='off'){ if(window.speechSynthesis) speechSynthesis.cancel(); gate.classList.add('off'); return Promise.resolve(); }
   unlocked=true; gate.classList.add('off'); si=0; return Promise.resolve(start(!!fromTap)).then(r=>{ setSession(); return r; }); }
+// v719: several sounds at once. The page runs the main mode; every other picked mode is an iframe layer (own <audio>, watchdog, keep-alive).
+function setSet(list, fromTap){ const s=normSet(list);
+  if(LAYER) return setMode(s[0]||'off', fromTap, true);
+  const p=primaryOf(s);
+  if(p!=='off'&&p===mode&&want){ SET=s; save(mode); syncLayers(); try{ if(au&&isClipMode()&&!TYT.on&&!au.paused&&!TYT.fadeId) au.volume=bedVol(); }catch(e){} show(); try{ setCredit(); }catch(e){} return Promise.resolve(); } // main mode keeps playing; only layers change
+  SET=s; syncLayers(); return setMode(p, fromTap, true); }
+function layerCall(m, fn){ const L=layers[m]; if(!L) return; try{ const api=L.frame.contentWindow.thrydLayerApi; if(api&&api[fn]) return api[fn](); }catch(e){} }
+function addLayer(m){ try{ const f=document.createElement('iframe'); f.id='soundlayer_'+m; f.setAttribute('allow','autoplay'); f.setAttribute('aria-hidden','true'); f.tabIndex=-1; f.title='sound layer: '+m;
+    f.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;border:0;opacity:.01;pointer-events:none;z-index:-1';
+    f.src='soundlayer.html?layer='+m+'&t='+Date.now(); layers[m]={frame:f, info:null}; document.body.appendChild(f); }catch(e){ delete layers[m]; } }
+function dropLayer(m){ const L=layers[m]; if(!L) return; delete layers[m]; try{ L.frame.contentWindow.thrydLayerApi.stop(); }catch(e){} try{ L.frame.remove(); }catch(e){}
+  if(m==='yoki'){ try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive&&mode!=='yoki') window.thrydYokiDJ.setActive(false); }catch(e){} } }
+function syncLayers(){ if(LAYER) return; const p=primaryOf(SET), need=SET.filter(m=>m!==p);
+  Object.keys(layers).forEach(m=>{ if(need.indexOf(m)<0) dropLayer(m); });
+  need.forEach(m=>{ if(!layers[m]) addLayer(m); });
+  if(Object.keys(layers).length&&!layerPoll) layerPoll=setInterval(pollLayers,700);
+  else if(!Object.keys(layers).length&&layerPoll){ clearInterval(layerPoll); layerPoll=0; } }
+let layerPoll=0, whySeen='';
+function pollLayers(){ Object.keys(layers).forEach(m=>{ try{ layers[m].info=layers[m].frame.contentWindow.thrydLayerApi.info(); }catch(e){ layers[m].info=null; } }); try{ applyBridge(); }catch(e){} }
+function tapLayers(){ Object.keys(layers).forEach(m=>layerCall(m,'tap')); }
+// a layer has no screen of its own: when the page's main mode is people talking (credit lives in the life pill), the yoki / lofi / rain credit and the yoki lyric line are shown on the page
+function applyBridge(){ if(LAYER||mode!=='talking'||!want||!credit) return;
+  const order=['yoki','lofi','rain','brown']; let shown=false;
+  for(const m of order){ const L=layers[m], i=L&&L.info; if(!i||!i.credit||i.credit.cls==='off'||!i.credit.text) continue;
+    if(i.credit.href) credit.href=i.credit.href; else if(credit.removeAttribute) credit.removeAttribute('href');
+    credit.textContent=i.credit.text; credit.title=i.credit.title||''; credit.className=''; shown=true; break; }
+  const y=layers.yoki&&layers.yoki.info;
+  if(lyr){ if(y&&y.lyric&&y.lyric.text&&y.lyric.cls!=='off'){ lyr.textContent=y.lyric.text; lyr.className=''; } else { lyr.className='off'; lyr.textContent=''; } }
+  if(y&&y.why&&y.why!==whySeen){ whySeen=y.why; try{ window.thrydYokiDJ.showWhy({text:y.why}); }catch(e){} }
+  if(!shown) credit.className='off'; }
 sel.onchange=e=>{ e&&e.stopPropagation&&e.stopPropagation(); setMode(sel.value, true); };
+// compact toggle dropdown that replaces the visible select (same place in #modes); the panel is fixed to the body so it never hides behind the menu
+let msb=null, panel=null, panelOpen=false;
+function showMulti(){ if(!msb) return; const lab=!SET.length?LABEL.off:SET.length===1?LABEL[SET[0]]:SET.map(m=>SHORT[m]).join('+');
+  msb.textContent=lab+' ▾'; msb.title='Sound: tap several to play them together ('+(SET.length?SET.map(m=>LABEL[m]).join(' + '):'off')+')';
+  if(panel&&panel.children) Array.prototype.forEach.call(panel.children, b=>{ const m=b.getAttribute&&b.getAttribute('data-m'); if(!m) return; const on=m==='off'?!SET.length:SET.indexOf(m)>=0; b.setAttribute('aria-pressed',on?'true':'false'); b.className=on?'on':''; b.textContent=(on?'✓ ':'')+LABEL[m]; }); }
+function placePanel(){ if(!panel||!msb) return; const r=msb.getBoundingClientRect(), W=window.innerWidth||390, H=window.innerHeight||844, w=Math.min(250,W-16);
+  panel.style.width=w+'px'; const left=Math.max(8,Math.min(r.right-w,W-w-8)); panel.style.left=left+'px';
+  const h=panel.offsetHeight||240; let top=r.bottom+6; if(top+h>H-8) top=Math.max(8,r.top-h-6); panel.style.top=top+'px'; }
+function openPanel(on){ if(!panel) return; panelOpen=on; panel.style.display=on?'block':'none'; if(msb) msb.setAttribute('aria-expanded',on?'true':'false'); if(on){ showMulti(); placePanel(); } }
+function buildMulti(){ if(LAYER||!sel.parentNode||!document.head||!document.body) return;
+  const st=document.createElement('style'); st.textContent='#soundpanel{position:fixed;z-index:100000;display:none;box-sizing:border-box;padding:6px;background:#111e;color:#eee;border:1px solid #555;border-radius:10px;box-shadow:0 6px 24px #000a;font:13px system-ui,sans-serif}'
+    +'#soundpanel button{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 4px;padding:0 12px;height:38px;min-height:38px;font:inherit;color:#ddd;background:#0008;border:1px solid #444;border-radius:8px;cursor:pointer}'
+    +'#soundpanel button.on{color:#000;background:var(--acc,#ffd76a);border-color:var(--acc,#ffd76a)}#soundpanel small{display:block;opacity:.6;padding:2px 4px 0;font-size:11px}'
+    +'#soundmulti{flex:0 0 auto;white-space:nowrap}@media (max-width:1100px){body.menu-open #thryd-daily{visibility:hidden;pointer-events:none}}' // v719: the floating today pill sat on top of the menu buttons (incl. this one) while the menu is open
+    +'body.cerebro #soundmulti,body.lovemap #soundmulti,body.cerebro #soundpanel,body.lovemap #soundpanel{display:none!important}'; document.head.appendChild(st);
+  msb=document.createElement('button'); msb.id='soundmulti'; msb.type='button'; msb.setAttribute('aria-haspopup','true'); msb.setAttribute('aria-expanded','false');
+  msb.onpointerdown=e=>e.stopPropagation&&e.stopPropagation(); msb.onclick=e=>{ e&&e.stopPropagation&&e.stopPropagation(); openPanel(!panelOpen); };
+  sel.parentNode.insertBefore(msb,sel); sel.style.display='none'; sel.setAttribute('aria-hidden','true'); sel.tabIndex=-1;
+  panel=document.createElement('div'); panel.id='soundpanel'; panel.setAttribute('role','group'); panel.setAttribute('aria-label','Sounds (tap several)');
+  panel.onpointerdown=e=>e.stopPropagation&&e.stopPropagation(); panel.onclick=e=>e&&e.stopPropagation&&e.stopPropagation();
+  ['lofi','yoki','talking','rain','brown','off'].forEach(m=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('data-m',m); b.setAttribute('aria-pressed','false'); b.textContent=LABEL[m];
+    b.onclick=e=>{ e&&e.stopPropagation&&e.stopPropagation(); if(m==='off'){ setSet([],true); openPanel(false); return; }
+      const next=SET.indexOf(m)>=0?SET.filter(x=>x!==m):SET.concat([m]); setSet(next,true); showMulti(); setTimeout(placePanel,0); };
+    panel.appendChild(b); });
+  const hint=document.createElement('small'); hint.textContent='tap several to layer them · off clears all'; panel.appendChild(hint);
+  document.body.appendChild(panel);
+  addEventListener('pointerdown',e=>{ if(!panelOpen) return; const t=e.target; if(t===msb||(panel.contains&&panel.contains(t))) return; openPanel(false); },{capture:true});
+  addEventListener('keydown',e=>{ if(panelOpen&&e&&e.key==='Escape') openPanel(false); },{capture:true});
+  addEventListener('resize',()=>{ if(panelOpen) placePanel(); });
+  showMulti(); }
+try{ buildMulti(); }catch(e){}
 if(btn) btn.onclick=e=>{ e&&e.stopPropagation&&e.stopPropagation(); setMode(mode==='off'?'lofi':'off', true); }; // old button, kept working
 
 const loadClips=()=>fetch('data/audio.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(m=>{
@@ -889,7 +969,8 @@ function speakText(t){if(!SPEECH||muted||!unlocked||!('speechSynthesis' in windo
   const parts=(t.replace(/\[\[|\]\]/g,'').match(/[^.!?;,]{1,140}[.!?;,]?/g)||[t]).map(x=>x.trim()).filter(Boolean).slice(0,4);
   speechSynthesis.cancel();speechSynthesis.resume();
   parts.forEach(x=>{const u=new SpeechSynthesisUtterance(x);if(VOICE){u.voice=VOICE;u.lang=VOICE.lang;}else u.lang='en-US';u.rate=.95;u.pitch=.9;speechSynthesis.speak(u);});}
-const unlock=e=>{ if(waitTap&&want&&e&&e.target!==btn&&e.target!==sel&&e.target!==nxt){ gate.classList.add('off'); start(true); } // a saved "on" the browser held back
+const unlock=e=>{ try{ if(Object.keys(layers).length) tapLayers(); }catch(x){}
+  if(waitTap&&want&&e&&e.target!==btn&&e.target!==sel&&e.target!==nxt&&e.target!==msb){ gate.classList.add('off'); start(true); } // a saved "on" the browser held back
   if(muted||unlocked)return;unlocked=true;gate.classList.add('off');
   try{pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}
   if(SPEECH)setTimeout(()=>{try{speakOnce();}catch(e){}},2500);};
@@ -911,7 +992,7 @@ if(SPEECH&&'speechSynthesis' in window)(window.LH?LH.keep:setInterval)(()=>{if(a
   if(TYT.on&&TYT.player&&!TYT.fadeId){ try{ TYT.player.setVolume(Math.round((speechSynthesis.speaking?bedDuck():bedVol())*100)); }catch(e){} }
   if(BN.on&&BN.master){ const v=brownVol(); if(BN.duckV!==v){ BN.duckV=v; brownTo(v,.5); } }},500);
 // a reload with a saved mode: try to resume the same song and spot; if the browser says no, wait for the next tap
-{ const m0=savedMode(); if(m0!=='off'){ mode=m0; show(); want=true; waitTap=true; start(false); } }
+{ SET=savedSet(); const m0=primaryOf(SET); if(m0!=='off'){ mode=m0; show(); want=true; waitTap=true; start(false); try{ syncLayers(); }catch(e){} } }
 ['pagehide','visibilitychange','beforeunload'].forEach(ev=>addEventListener(ev,()=>{ if(ev!=='visibilitychange'||document.hidden) savePos(); },{passive:true}));
 // watchdog: playback that stops advancing for 20 s while it should play reconnects (lofi) or moves on (yoki), with the same backoff
 // ---------- v669 audio-output watchdog (Jesuye 3 Dec 2026: "people talking isn't playing ... the watch dog should be listening to make sure audio is coming out")
@@ -976,7 +1057,11 @@ window.__thrydAudioWatchdog.tick=wdTick;
 function brownLevel(){ if(!BN.ctx||!BN.master) return 0; if(!BN.an){ BN.an=BN.ctx.createAnalyser(); BN.an.fftSize=2048; BN.master.connect(BN.an); }
   const d=new Float32Array(BN.an.fftSize); BN.an.getFloatTimeDomainData(d); let s=0; for(let i=0;i<d.length;i++) s+=d[i]*d[i]; return Math.sqrt(s/d.length); }
 hookTweetPops();
-window.thrydLofi=window.thrydSound={level:brownLevel,set:m=>setMode(m,true),start:()=>start(true),stop:()=>setMode('off'),state:()=>({mode,want,waitTap,muted,tries,src:au&&au.src,paused:au?au.paused:true,t:au?au.currentTime:0,song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},songs:ylist?ylist.length:0,lrc:ylrc.length,station:mode==='lofi'&&lofiSt().name,clip:talkCur&&{id:talkCur.id,title:talkCur.title,creator:talkCur.creator,license:talkCur.license,yt:talkCur.yt||null},yt:TYT.on?(TYT.cur&&TYT.cur.yt):null,clips:(talkLists[mode==='rain'?'rain':'talking']||[]).length,bad:talkBad.size,slow:Object.keys(talkSlow).length,
+if(LAYER) window.thrydLayerApi={next:()=>nextSound(), stop:()=>{ try{ stop(); }catch(e){} },
+  tap:()=>{ if(!want) return; if(waitTap) return start(true); if(au&&au.paused&&!wdUserPause){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } },
+  info:()=>{ const c=credit, y=document.getElementById('yoki_why'); return {mode, want, waitTap, muted, playing:(mode==='brown')?!!(BN.on&&BN.ctx&&BN.ctx.state==='running'):!!(au&&!au.paused&&!au.ended&&(+au.currentTime||0)>0), paused:au?au.paused:true, t:au?au.currentTime:0, src:au&&au.src, volume:au?au.volume:0, song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},
+    credit:c?{text:c.textContent,href:(c.getAttribute&&c.getAttribute('href'))||'',title:c.title||'',cls:c.className}:null, lyric:lyr?{text:lyr.textContent,cls:lyr.className}:null, why:(y&&y.style&&y.style.opacity!=='0')?(y.textContent||''):'', wd:{recoveries:wd.recoveries,lastReason:wd.lastReason}}; } };
+window.thrydLofi=window.thrydSound={level:brownLevel,set:m=>((Array.isArray(m)||/[+,|]/.test(String(m)))?setSet(m,true):setMode(m,true)),toggle:m=>setSet(SET.indexOf(m)>=0?SET.filter(x=>x!==m):SET.concat([m]),true),layerInfo:()=>{ const o={}; Object.keys(layers).forEach(m=>{ o[m]=layers[m].info; }); return o; },start:()=>start(true),stop:()=>setMode('off'),state:()=>({mode,modes:SET.slice(),layers:Object.keys(layers),want,waitTap,muted,tries,src:au&&au.src,paused:au?au.paused:true,t:au?au.currentTime:0,song:ysong&&{id:ysong.id,title:ysong.title,artist:ysong.artist},songs:ylist?ylist.length:0,lrc:ylrc.length,station:mode==='lofi'&&lofiSt().name,clip:talkCur&&{id:talkCur.id,title:talkCur.title,creator:talkCur.creator,license:talkCur.license,yt:talkCur.yt||null},yt:TYT.on?(TYT.cur&&TYT.cur.yt):null,clips:(talkLists[mode==='rain'?'rain':'talking']||[]).length,bad:talkBad.size,slow:Object.keys(talkSlow).length,
   brown:BN.ctx?{ctx:BN.ctx.state,on:BN.on,worklet:BN.worklet,gain:BN.master?+BN.master.gain.value.toFixed(3):0}:null})};
 window.thrydSound.noteTweet=noteTweet; window.thrydSound.tweetEmojis=tweetEmojis; window.thrydSound.creditMarks=creditMarks; window.thrydSound.clipEmoji=clipEmoji; window.thrydSound.recentTweets=()=>recentTweetLines.slice();
 // ---------- Add GIF
@@ -1009,5 +1094,5 @@ async function addFiles(files){for(const f of files){if(!/^image\/(gif|webp|png)
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop');});
 addEventListener('dragleave',()=>document.body.classList.remove('drop'));
 addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');addFiles(e.dataTransfer.files);});
-all().then(gs=>gs.forEach(mount)).catch(()=>{});
+if(!LAYER) all().then(gs=>gs.forEach(mount)).catch(()=>{});
 })();

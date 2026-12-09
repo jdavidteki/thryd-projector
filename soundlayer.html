@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>#thryd sound layer</title><meta name="robots" content="noindex"></head>
+<body style="margin:0;background:transparent">
+<!-- v719: one extra sound layer (yoki / lofi / rain / brown noise) for the multi-select sound picker. Loaded by assets/extras.js in a hidden same-origin iframe
+     as soundlayer.html?layer=<mode>. It sits at the site root so data/ and story/ fetches resolve like on index.html. It runs the SAME extras.js (own <audio>,
+     watchdog, hidden-tab keep-alive, retries, credit) with that single mode; the page reads it through window.thrydLayerApi. No UI; never writes the saved choice. -->
+<script>(function(){var t=Date.now(),q=new URLSearchParams(location.search),m=q.get('layer')||'',f=(m==='yoki'?['yoki_dj.js?v=10']:[]).concat(['extras.js?v=78']);
+f.forEach(function(s){var e=document.createElement('script');e.src='assets/'+s+'&t='+t;e.async=false;document.body.appendChild(e);});})();</script>
+</body></html>
