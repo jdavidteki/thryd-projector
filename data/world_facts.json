@@ -649,16 +649,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_b0553a2560",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "notnotnotnotyn_sep.interactwith(yaba_bookshop){ yaba_bookshop.receives(notnotnotnotyn_sep.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "notnotnotnotyn_sep"
-},
-{
 "id": "wf_889b3f4d40",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -667,6 +657,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "pdm"
+},
+{
+"id": "wf_0d3cbd6ddd",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"code": "mean.interactwith(yaba_bookshop){ yaba_bookshop.receives(mean.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "mean"
 },
 {
 "id": "wt_ad3997f7d4",
@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_b6f7b3108d",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "icsh.interactwith(streetlights){ streetlights.receives(icsh.shirt); streetlights.remembers(bisola, 'green shirt'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j8",
-"other": "icsh"
-},
-{
 "id": "wf_b688d51b7a",
 "kind": "consequence",
 "text": "The streetlights now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
@@ -1113,6 +1103,16 @@
 "run": "run-b9b963",
 "card": "j4",
 "other": "laakl"
+},
+{
+"id": "wf_0a6b03f549",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the streetlights, which is still all dead since 7:35pm.",
+"code": "pdm.interactwith(streetlights){ streetlights.receives(pdm.code); streetlights.remembers(ejiro, 'juju code'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "pdm"
 }
 ],
 "kerosene_lamp": [
@@ -3021,26 +3021,6 @@
 ],
 "laakl": [
 {
-"id": "wf_5d4c59a229",
-"kind": "consequence",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "seen.interactwith(laakl){ laakl.receives(seen.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "seen"
-},
-{
-"id": "wf_0b10f6c668",
-"kind": "consequence",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(laakl){ laakl.receives(yaba_bookshop.receipt); laakl.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_e1e2b019ab",
 "kind": "consequence",
 "text": "The laakl leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
@@ -3069,6 +3049,26 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "diss"
+},
+{
+"id": "wf_dccd47f9fd",
+"kind": "consequence",
+"text": "The laakl leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"code": "yaba_bukka_counter.interactwith(laakl){ laakl.receives(yaba_bukka_counter.rice); laakl.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
+},
+{
+"id": "wf_0283ad2850",
+"kind": "consequence",
+"text": "The laakl now remembers the pure water cooler: Pure water cooler interacts with cooler.",
+"code": "pure_water_cooler.interactwith(laakl){ laakl.receives(pure_water_cooler.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": "pure_water_cooler"
 }
 ],
 "juniorboys": [
@@ -23018,50 +23018,6 @@
 },
 "consequences": [
 {
-"id": "wf_efe6fa25b8",
-"ts": "2026-12-08T20:50:45-0500",
-"a": "cup",
-"b": "love",
-"code": "cup.interactwith(love){ love.receives(cup.something); }",
-"text": "The love now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4"
-},
-{
-"id": "wf_6748e8a054",
-"ts": "2026-12-08T21:00:43-0500",
-"a": "yaba_bukka_counter",
-"b": "danfo_speaker",
-"code": "yaba_bukka_counter.interactwith(danfo_speaker){ danfo_speaker.receives(yaba_bukka_counter.rice); danfo_speaker.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The danfo speaker leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
-"id": "wf_8de7b047ef",
-"ts": "2026-12-08T21:25:16-0500",
-"a": "imm",
-"b": "yaba_bukka_counter",
-"code": "imm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(imm.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_b7ed6935c5",
-"ts": "2026-12-08T21:33:31-0500",
-"a": "cup",
-"b": "surulere",
-"code": "cup.interactwith(surulere){ surulere.receives(cup.something); }",
-"text": "The surulere now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4"
-},
-{
 "id": "wf_4f63df2c0b",
 "ts": "2026-12-08T21:38:57-0500",
 "a": "yaba_bookshop",
@@ -23456,6 +23412,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j7"
+},
+{
+"id": "wf_0d3cbd6ddd",
+"ts": "2026-12-09T03:09:43-0500",
+"a": "mean",
+"b": "yaba_bookshop",
+"code": "mean.interactwith(yaba_bookshop){ yaba_bookshop.receives(mean.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_0a6b03f549",
+"ts": "2026-12-09T03:14:18-0500",
+"a": "pdm",
+"b": "streetlights",
+"code": "pdm.interactwith(streetlights){ streetlights.receives(pdm.code); streetlights.remembers(ejiro, 'juju code'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the streetlights, which is still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wf_dccd47f9fd",
+"ts": "2026-12-09T03:15:16-0500",
+"a": "yaba_bukka_counter",
+"b": "laakl",
+"code": "yaba_bukka_counter.interactwith(laakl){ laakl.receives(yaba_bukka_counter.rice); laakl.remembers(bisola, 'plate of jollof rice'); }",
+"text": "The laakl leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
+},
+{
+"id": "wf_0283ad2850",
+"ts": "2026-12-09T03:18:02-0500",
+"a": "pure_water_cooler",
+"b": "laakl",
+"code": "pure_water_cooler.interactwith(laakl){ laakl.receives(pure_water_cooler.something); }",
+"text": "The laakl now remembers the pure water cooler: Pure water cooler interacts with cooler.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
 }
 ],
 "memories": [
@@ -23559,5 +23559,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T03:06:57-0500"
+"updated": "2026-12-09T03:18:02-0500"
 }
