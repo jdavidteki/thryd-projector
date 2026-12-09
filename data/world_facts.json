@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wt_b56a16bae5",
-"kind": "state",
-"text": "Pure water cooler interacts with cooler.",
-"code": "pure_water_cooler.interactwith(cooler);",
-"author": "cos",
-"run": "run-10dc",
-"card": "j17",
-"other": null
-},
-{
 "id": "wf_b3a549c5f6",
 "kind": "consequence",
 "text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
@@ -843,6 +833,16 @@
 "run": "run-b9b963",
 "card": "w4",
 "other": "bird"
+},
+{
+"id": "wf_2c05809fdd",
+"kind": "consequence",
+"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "mean.interactwith(pure_water_cooler){ pure_water_cooler.receives(mean.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "mean"
 },
 {
 "id": "wt_61e16c7796",
@@ -2537,16 +2537,6 @@
 ],
 "bus": [
 {
-"id": "wt_e679644b8f",
-"kind": "func_call",
-"text": "Someone at the projector saw the bus get tangled up with the chair.",
-"code": "bus.interactwith(chair);",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w18",
-"other": null
-},
-{
 "id": "wf_4ba1ae0b51",
 "kind": "consequence",
 "text": "The bus now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
@@ -2585,6 +2575,16 @@
 "run": "run-175d",
 "card": "j6",
 "other": "people_scene"
+},
+{
+"id": "wf_156f129280",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "mean.interactwith(bus){ bus.receives(mean.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "mean"
 }
 ],
 "hands": [
@@ -23228,28 +23228,6 @@
 },
 "consequences": [
 {
-"id": "wf_ef2a1edaed",
-"ts": "2026-12-09T04:38:41-0500",
-"a": "called",
-"b": "yaba_bookshop",
-"code": "called.interactwith(yaba_bookshop){ yaba_bookshop.receives(called.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_1cd95868e0",
-"ts": "2026-12-09T04:40:32-0500",
-"a": "isl",
-"b": "sheep",
-"code": "isl.interactwith(sheep){ sheep.receives(isl.question); sheep.remembers(kunle, 'worm question'); sheep.tucks(isl, 'isl note into the scorched container number'); }",
-"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3"
-},
-{
 "id": "wf_8344c7ce1c",
 "ts": "2026-12-09T04:42:22-0500",
 "a": "cup",
@@ -23666,6 +23644,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_156f129280",
+"ts": "2026-12-09T14:05:46-0500",
+"a": "mean",
+"b": "bus",
+"code": "mean.interactwith(bus){ bus.receives(mean.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_2c05809fdd",
+"ts": "2026-12-09T14:06:44-0500",
+"a": "mean",
+"b": "pure_water_cooler",
+"code": "mean.interactwith(pure_water_cooler){ pure_water_cooler.receives(mean.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
+"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23769,5 +23769,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T14:00:12-0500"
+"updated": "2026-12-09T14:06:44-0500"
 }
