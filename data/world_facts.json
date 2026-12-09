@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_73c0816374",
-"kind": "consequence",
-"text": "The matches now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(matches){ matches.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22",
-"other": "cell_phone"
-},
-{
 "id": "wf_9b101628d5",
 "kind": "consequence",
 "text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "imm"
+},
+{
+"id": "wf_60f2ea809c",
+"kind": "consequence",
+"text": "The matches now remembers the danfo speaker: Danfo speaker interacts with yupepu.",
+"code": "danfo_speaker.interactwith(matches){ matches.receives(danfo_speaker.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17",
+"other": "danfo_speaker"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -3053,16 +3053,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_c5699f8c48",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(man.clueless); juniorboys.set('mean', 'excited white man! haha, stupid man');",
-"code": "juniorboys.receives(man.clueless); juniorboys.set('mean', 'excited white man! haha, stupid man');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_ef23b37722",
 "kind": "state",
 "text": "Juniorboys interacts with man.",
@@ -3101,6 +3091,16 @@
 "run": "run-b9b963",
 "card": "j1",
 "other": "egbe"
+},
+{
+"id": "wf_6914397424",
+"kind": "consequence",
+"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "called.interactwith(juniorboys){ juniorboys.receives(called.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "called"
 }
 ],
 "bed": [
@@ -22908,28 +22908,6 @@
 },
 "consequences": [
 {
-"id": "wf_185f9a68b4",
-"ts": "2026-12-08T02:05:09-0500",
-"a": "juss",
-"b": "red_white_cap",
-"code": "juss.interactwith(red_white_cap){ red_white_cap.receives(juss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_bc4a6c5571",
-"ts": "2026-12-08T02:08:49-0500",
-"a": "mean",
-"b": "agbada",
-"code": "mean.interactwith(agbada){ agbada.receives(mean.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_0c3fefb344",
 "ts": "2026-12-08T02:17:47-0500",
 "a": "mean",
@@ -23346,6 +23324,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_6914397424",
+"ts": "2026-12-08T22:15:06-0500",
+"a": "called",
+"b": "juniorboys",
+"code": "called.interactwith(juniorboys){ juniorboys.receives(called.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
+"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_60f2ea809c",
+"ts": "2026-12-08T22:16:58-0500",
+"a": "danfo_speaker",
+"b": "matches",
+"code": "danfo_speaker.interactwith(matches){ matches.receives(danfo_speaker.something); }",
+"text": "The matches now remembers the danfo speaker: Danfo speaker interacts with yupepu.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j17"
 }
 ],
 "memories": [
@@ -23449,5 +23449,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T22:11:25-0500"
+"updated": "2026-12-08T22:16:58-0500"
 }
