@@ -2589,16 +2589,6 @@
 ],
 "hands": [
 {
-"id": "wf_7fc445704d",
-"kind": "consequence",
-"text": "The plastic sheet ends up with the hands, still wet.",
-"code": "plastic_sheet.interactwith(hands){ plastic_sheet.db.copyto(hands); hands.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w5",
-"other": "plastic_sheet"
-},
-{
 "id": "wf_3dca7b9cbf",
 "kind": "consequence",
 "text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the hands, which is still washed before he ate with the elders.",
@@ -2637,6 +2627,16 @@
 "run": "run-b9b963",
 "card": "w4",
 "other": "bird"
+},
+{
+"id": "wf_923caf8ced",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the hands, which is still washed before he ate with the elders.",
+"code": "seen.interactwith(hands){ hands.receives(seen.envelope); hands.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "seen"
 }
 ],
 "seen": [
@@ -23228,17 +23228,6 @@
 },
 "consequences": [
 {
-"id": "wf_8344c7ce1c",
-"ts": "2026-12-09T04:42:22-0500",
-"a": "cup",
-"b": "red_white_cap",
-"code": "cup.interactwith(red_white_cap){ red_white_cap.receives(cup.something); }",
-"text": "The red white cap now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4"
-},
-{
 "id": "wf_a52079fabb",
 "ts": "2026-12-09T04:47:52-0500",
 "a": "seen",
@@ -23666,6 +23655,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_923caf8ced",
+"ts": "2026-12-09T14:19:22-0500",
+"a": "seen",
+"b": "hands",
+"code": "seen.interactwith(hands){ hands.receives(seen.envelope); hands.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the hands, which is still washed before he ate with the elders.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23769,5 +23769,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T14:06:44-0500"
+"updated": "2026-12-09T14:19:22-0500"
 }
