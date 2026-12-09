@@ -312,7 +312,7 @@ const Q=new URLSearchParams(location.search);
 const SPEED=Math.max(1,parseFloat(Q.get('speed')||'8'))*1000, POLL=10000;
 const QA_MODE=Q.get('qa')==='1';
 const CUTS_WAIT_MS=4000;
-let MODE=(()=>{const m=(Q.get('mode')||'live').toLowerCase();return (m==='replay'||m==='lovemap')?m:'live';})();
+let MODE=(()=>{const m=(Q.get('mode')||'live').toLowerCase();return (m==='replay'||m==='mirror'||m==='lovemap')?(m==='mirror'?'replay':m):'live';})();   // v718: MIRROR; ?mode=replay alias
 const BAD=/sex|nasty|dirt|iud|adult|daddy|position|hookup|benefit|porn|nude|naked|horny|kiss|\bbed|breast|moan|lick|bang|thrust|sessy|\bhard\b|body|\bwet\b|strip|fuck|pussy|dick|cock|\bass\b|boob|bitch|nyash|prick|suck|condom|virgin|orgasm|<real/i;
 const ok=s=>!!s&&!BAD.test(s);
 const $=id=>document.getElementById(id);
@@ -1184,6 +1184,7 @@ async function loopTimeline(){
 // ---------- REPLAY
 async function replay(){
   reset(); const g=gen; $('mode').textContent='replay';
+  if(window.ThrydAgendaReplay&&window.ThrydAgendaReplay.wants()){ $('pick').style.display='none'; window.ThrydAgendaReplay.open(); return; }   // v718 MIRROR
   const pick=$('pick'); pick.style.display='';
   let R; try{R=await J('data/replays.json');}catch(e){R=null;}
   const runs=(R&&R.runs||[]).filter(r=>!r.live);
@@ -1211,7 +1212,7 @@ async function replay(){
 }
 window.thrydSay=say; window.thrydChoose=choose;
 // ---------- UI
-function setMode(m){if(m!=='live'&&m!=='replay'&&m!=='lovemap')m='live';
+function setMode(m){if(m==='mirror')m='replay';if(m!=='live'&&m!=='replay'&&m!=='lovemap')m='live';
   MODE=m;Q.set('mode',m);history.replaceState(null,'','?'+Q.toString());
   document.querySelectorAll('#modes button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('pick').style.display=m==='replay'?'':'none';
