@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_fa1ba84210",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"code": "b_md.interactwith(plastic_sheet){ plastic_sheet.receives(b_md.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "b_md"
-},
-{
 "id": "wf_59cc50aab5",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "hands"
+},
+{
+"id": "wf_ae6f41c01a",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the plastic sheet, which is still wet.",
+"code": "yaba_bookshop.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bookshop.receipt); plastic_sheet.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "red_white_cap": [
@@ -2569,16 +2569,6 @@
 ],
 "hands": [
 {
-"id": "wf_593c0e05c0",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the hands, and Ejiro reads the name twice.",
-"code": "plastic_sheet.interactwith(hands){ hands.receives(plastic_sheet.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "plastic_sheet"
-},
-{
 "id": "wf_1380192268",
 "kind": "consequence",
 "text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the hands, which is still washed before he ate with the elders.",
@@ -2617,6 +2607,16 @@
 "run": "run-b9b963",
 "card": "w14",
 "other": "tie"
+},
+{
+"id": "wf_4f63df2c0b",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the hands, which is still washed before he ate with the elders.",
+"code": "yaba_bookshop.interactwith(hands){ hands.receives(yaba_bookshop.receipt); hands.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 }
 ],
 "seen": [
@@ -22908,28 +22908,6 @@
 },
 "consequences": [
 {
-"id": "wf_414ea4dbb5",
-"ts": "2026-12-08T01:46:01-0500",
-"a": "imm",
-"b": "bird",
-"code": "imm.interactwith(bird){ bird.receives(imm.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_0b10f6c668",
-"ts": "2026-12-08T01:48:46-0500",
-"a": "yaba_bookshop",
-"b": "laakl",
-"code": "yaba_bookshop.interactwith(laakl){ laakl.receives(yaba_bookshop.receipt); laakl.remembers(bisola, 'senator receipt'); }",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
 "id": "wf_095ec1c44b",
 "ts": "2026-12-08T01:50:37-0500",
 "a": "yaba_bookshop",
@@ -23346,6 +23324,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_4f63df2c0b",
+"ts": "2026-12-08T21:38:57-0500",
+"a": "yaba_bookshop",
+"b": "hands",
+"code": "yaba_bookshop.interactwith(hands){ hands.receives(yaba_bookshop.receipt); hands.remembers(bisola, 'senator receipt'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the hands, which is still washed before he ate with the elders.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_ae6f41c01a",
+"ts": "2026-12-08T21:39:55-0500",
+"a": "yaba_bookshop",
+"b": "plastic_sheet",
+"code": "yaba_bookshop.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bookshop.receipt); plastic_sheet.remembers(bisola, 'senator receipt'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the plastic sheet, which is still wet.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
 }
 ],
 "memories": [
@@ -23449,5 +23449,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T21:33:31-0500"
+"updated": "2026-12-08T21:39:55-0500"
 }
