@@ -2375,16 +2375,6 @@
 ],
 "play": [
 {
-"id": "wf_976a295462",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the play, and Ejiro reads the name twice.",
-"code": "hands.interactwith(play){ play.receives(hands.envelope); play.remembers(bisola, 'brown envelope'); play.tucks(hands, 'yaba bookshop receipt into the juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "hands"
-},
-{
 "id": "wf_5b964cf49f",
 "kind": "consequence",
 "text": "A Kerosene lamp note with Ronke's name and 'plastic sheet' on it, turns up inside the brown envelope at the play, and Bisola reads the name twice.",
@@ -2423,6 +2413,16 @@
 "run": "run-b9b963",
 "card": "w7",
 "other": "kerosene_lamp"
+},
+{
+"id": "wf_a52079fabb",
+"kind": "consequence",
+"text": "The play leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seen.interactwith(play){ play.receives(seen.envelope); play.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "seen"
 }
 ],
 "freaky_freaky": [
@@ -23116,17 +23116,6 @@
 },
 "consequences": [
 {
-"id": "wf_b2f0453c6f",
-"ts": "2026-12-09T01:51:39-0500",
-"a": "wwgbtaycbmba",
-"b": "love",
-"code": "wwgbtaycbmba.interactwith(love){ love.receives(wwgbtaycbmba.code); love.remembers(ejiro, 'juju code'); }",
-"text": "The love leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
 "id": "wt_9a851e65aa",
 "ts": "2026-12-09T01:52:58-0500",
 "a": null,
@@ -23554,6 +23543,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_a52079fabb",
+"ts": "2026-12-09T04:47:52-0500",
+"a": "seen",
+"b": "play",
+"code": "seen.interactwith(play){ play.receives(seen.envelope); play.remembers(bisola, 'brown envelope'); }",
+"text": "The play leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23657,5 +23657,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T04:42:23-0500"
+"updated": "2026-12-09T04:47:53-0500"
 }
