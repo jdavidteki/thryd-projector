@@ -42723,11 +42723,13 @@
     "wen",
     "ppp",
     "agenda",
-    "money"
+    "money",
+    "log"
    ],
    "runs": [
     "run-2716",
-    "run-10dc"
+    "run-10dc",
+    "run-b9b963"
    ],
    "defined": {
     "run": "run-2716",
@@ -42737,8 +42739,29 @@
     "emoji": "🪬",
     "at": "2026-11-30T12:58:06-05:00"
    },
-   "calls": 10,
+   "calls": 11,
    "titles": [
+    {
+     "title": "god.set(log)",
+     "emoji": "☔",
+     "arg": "log",
+     "run": "run-b9b963",
+     "job": "j25",
+     "tweets": [],
+     "consequence": "📖 Now: By the end of the song, the log says plainly what everybody already saw, and Lateef does not cross it out.",
+     "consequence_job": "j26",
+     "resolved": "god.set(what=log:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "log",
+       "from_run": "run-b9b963",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.set(money)",
      "emoji": "🦟",
@@ -42918,32 +42941,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "god.set(life)",
-     "emoji": "🥥",
-     "arg": "life",
-     "run": "run-2716",
-     "job": "j16",
-     "tweets": [
-      {
-       "text": "- god in your #life [[when]] [[omaylt]] can be",
-       "year": "2024"
-      }
-     ],
-     "consequence": "The lines that landed: \"i want to be free to live this life for myself — oda #tyn - oda tin\", \"the spirit of God said don’t lie\", \"white people are not better than you\" and \"god in your #life [[when]] [[omaylt]] can be\".",
-     "consequence_job": "j17",
-     "resolved": "god.set(what=god:Thing) from j16",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "god",
-       "from_run": "run-2716",
-       "from_job": "j16",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -42963,35 +42960,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "nigeria.set",
-     "title": "nigeria.set(owns)",
-     "run": "run-10dc",
-     "job": "j42",
-     "at": "2026-12-04T03:18:05-05:00",
+     "id": "son.set",
+     "title": "son.set(falz)",
+     "run": "run-b9b963",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
      "why": "same method"
     },
     {
-     "id": "god.set",
-     "title": "god.set(agenda)",
-     "run": "run-10dc",
-     "job": "j41",
-     "at": "2026-12-04T02:18:36-05:00",
+     "id": "lie.set",
+     "title": "lie.set(dog)",
+     "run": "run-b9b963",
+     "job": "j23",
+     "at": "2026-12-09T01:36:51-05:00",
      "why": "same method"
     },
     {
-     "id": "money.set",
-     "title": "money.set(obaja)",
-     "run": "run-10dc",
-     "job": "j40",
-     "at": "2026-12-03T18:24:29-05:00",
+     "id": "third.set",
+     "title": "third.set(opalescent)",
+     "run": "run-b9b963",
+     "job": "j22",
+     "at": "2026-12-09T01:26:29-05:00",
      "why": "same method"
     },
     {
-     "id": "god.set",
-     "title": "god.set(ppp)",
-     "run": "run-10dc",
-     "job": "j39",
-     "at": "2026-12-03T18:24:27-05:00",
+     "id": "woman.set",
+     "title": "woman.set(collect)",
+     "run": "run-b9b963",
+     "job": "j21",
+     "at": "2026-12-08T01:41:59-05:00",
      "why": "same method"
     }
    ],
@@ -67796,7 +67793,8 @@
    "object": "juniorboys",
    "method": "tucks",
    "args": [
-    "life"
+    "life",
+    "listening"
    ],
    "runs": [
     "run-b9b963"
@@ -67809,8 +67807,35 @@
     "emoji": "🧱",
     "at": "2026-12-07T18:44:10-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "juniorboys.tucks(listening)",
+     "emoji": "🌙",
+     "arg": "listening",
+     "run": "run-b9b963",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "they are listening to us",
+       "year": "2022",
+       "id": "1564664104467533825"
+      }
+     ],
+     "consequence": "What just happened: The speaker is still warm when someone in the yard shouts that the night should be written down, so nobody can deny it later.",
+     "consequence_job": "j26",
+     "resolved": "juniorboys.tucks(what=log:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "log",
+       "from_run": "run-b9b963",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "juniorboys.tucks(life)",
      "emoji": "🧱",
@@ -67855,11 +67880,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "yupepu.tucks",
-     "title": "yupepu.tucks(love)",
+     "id": "dugbe.tucks",
+     "title": "dugbe.tucks(radio)",
      "run": "run-b9b963",
-     "job": "j10",
-     "at": "2026-12-07T18:24:06-05:00",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.tucks",
+     "title": "man.tucks(clueless)",
+     "run": "run-b9b963",
+     "job": "j20",
+     "at": "2026-12-07T22:34:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.tucks",
+     "title": "man.tucks(african)",
+     "run": "run-b9b963",
+     "job": "j19",
+     "at": "2026-12-07T22:17:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yorubbbygehinny.tucks",
+     "title": "yorubbbygehinny.tucks(brush)",
+     "run": "run-b9b963",
+     "job": "j18",
+     "at": "2026-12-07T22:07:24-05:00",
      "why": "same method"
     }
    ],
@@ -70653,6 +70702,104 @@
    ],
    "faded": false,
    "last_run": "run-b9b963"
+  },
+  "genius.interactwith": {
+   "object": "genius",
+   "method": "interactwith",
+   "args": [
+    "juniorboys"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j25",
+    "card": "w25",
+    "title": "genius.interactwith(juniorboys)",
+    "emoji": "⭐",
+    "at": "2026-12-09T01:52:57-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "genius.interactwith(juniorboys)",
+     "emoji": "⭐",
+     "arg": "juniorboys",
+     "run": "run-b9b963",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "This same country with so many churches and not nearly enough schools!",
+       "year": "2021"
+      }
+     ],
+     "consequence": "What just happened: The speaker is still warm when someone in the yard shouts that the night should be written down, so nobody can deny it later.",
+     "consequence_job": "j26",
+     "resolved": "genius.interactwith(who=man:Person) from j20",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "man",
+       "from_run": "run-b9b963",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "juniorboys",
+      "first_run": "run-cb805f",
+      "first_job": "j10"
+     }
+    ],
+    "text": "interactwith(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "danfo_speaker.interactwith",
+     "title": "danfo_speaker.interactwith(juniorboys)",
+     "run": "run-b9b963",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "gbagi.interactwith",
+     "title": "gbagi.interactwith(bicycle)",
+     "run": "run-b9b963",
+     "job": "j23",
+     "at": "2026-12-09T01:36:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "biyuiu.interactwith",
+     "title": "biyuiu.interactwith(juniorboys)",
+     "run": "run-b9b963",
+     "job": "j22",
+     "at": "2026-12-09T01:26:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "truth.interactwith",
+     "title": "truth.interactwith(juniorboys)",
+     "run": "run-b9b963",
+     "job": "j21",
+     "at": "2026-12-08T01:41:59-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -75940,7 +76087,8 @@
    "generative.rest"
   ],
   "genius": [
-   "genius.set"
+   "genius.set",
+   "genius.interactwith"
   ],
   "genius_figure": [
    "person.rest"
@@ -78462,6 +78610,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -78500,6 +78649,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -78770,6 +78920,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -78806,6 +78957,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -79085,6 +79237,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -79123,6 +79276,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -79481,6 +79635,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -79519,6 +79674,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -82857,6 +83013,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -82895,6 +83052,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -82906,6 +83064,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -82944,6 +83103,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -83763,6 +83923,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -83801,6 +83962,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -83937,6 +84099,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -83975,6 +84138,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -86085,6 +86249,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -86123,6 +86288,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -86236,6 +86402,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -86274,6 +86441,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -86660,6 +86828,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -86697,6 +86866,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -87348,6 +87518,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -87386,6 +87557,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -87738,6 +87910,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -87776,6 +87949,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -89485,6 +89659,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -89523,6 +89698,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -89906,6 +90082,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -89944,6 +90121,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -90182,6 +90360,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -90220,6 +90399,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -90268,6 +90448,7 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -90306,6 +90487,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -92019,6 +92201,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -92057,6 +92240,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -92154,6 +92338,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -92192,6 +92377,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -93102,6 +93288,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -93136,6 +93323,7 @@
      "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -93147,6 +93335,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -93185,6 +93374,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -93528,6 +93718,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -93566,6 +93757,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -93827,6 +94019,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -93865,6 +94058,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -94102,6 +94296,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -94140,6 +94335,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -95024,6 +95220,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -95062,6 +95259,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -97442,6 +97640,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -97480,6 +97679,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -97653,6 +97853,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -97691,6 +97892,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -100464,6 +100666,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -100500,6 +100703,7 @@
      "agbada.interactwith",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -100662,6 +100866,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -100700,6 +100905,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -101488,6 +101694,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -101526,6 +101733,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -101581,6 +101789,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -101619,6 +101828,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -102368,6 +102578,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -102406,6 +102617,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -103474,6 +103686,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -103512,6 +103725,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -103678,6 +103892,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -103716,6 +103931,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -104629,6 +104845,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -104667,6 +104884,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -104932,6 +105150,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -104970,6 +105189,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -105267,6 +105487,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -105305,6 +105526,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -105418,6 +105640,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -105456,6 +105679,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -105733,6 +105957,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -105771,6 +105996,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -105929,6 +106155,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -105967,6 +106194,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -108968,6 +109196,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -109006,6 +109235,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -110476,6 +110706,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -110514,6 +110745,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -110525,6 +110757,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -110563,6 +110796,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -110574,6 +110808,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -110612,6 +110847,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -110623,6 +110859,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -110661,6 +110898,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -110672,6 +110910,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -110710,6 +110949,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -110721,6 +110961,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "genius.interactwith",
      "son.set",
      "dugbe.tucks",
      "gbagi.interactwith",
@@ -110759,6 +111000,7 @@
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
+     "god.set",
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
@@ -111827,6 +112069,7 @@
     "home.receives",
     "thryd.receives",
     "seniorboys.receives",
+    "god.set",
     "juniorboys.receives",
     "lie.set",
     "oyinboman.receives",
@@ -111864,7 +112107,8 @@
     "third.set",
     "gbagi.interactwith",
     "dugbe.tucks",
-    "son.set"
+    "son.set",
+    "genius.interactwith"
    ]
   },
   "run-bd649b": {
@@ -113681,6 +113925,7 @@
     "home.receives",
     "thryd.receives",
     "seniorboys.receives",
+    "god.set",
     "juniorboys.receives",
     "lie.set",
     "oyinboman.receives",
@@ -113718,7 +113963,8 @@
     "third.set",
     "gbagi.interactwith",
     "dugbe.tucks",
-    "son.set"
+    "son.set",
+    "genius.interactwith"
    ],
    "runs": [
     "run-b9b963"
@@ -113917,7 +114163,8 @@
    "title": "God…why? God…if only!",
    "funcs": [
     "seniorboys.break",
-    "school.send"
+    "school.send",
+    "genius.interactwith"
    ],
    "runs": []
   },
@@ -120085,7 +120332,8 @@
    "generative.rest"
   ],
   "genius": [
-   "genius.set"
+   "genius.set",
+   "genius.interactwith"
   ],
   "get": [
    "get.off"
@@ -122601,6 +122849,7 @@
    "fly",
    "gbagi",
    "genius",
+   "god",
    "hayest",
    "home",
    "juniorboys",
@@ -122643,5 +122892,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-09T01:52:46-05:00"
+ "updated": "2026-12-09T01:53:40-05:00"
 }

@@ -3063,16 +3063,6 @@
 ],
 "juniorboys": [
 {
-"id": "wf_6914397424",
-"kind": "consequence",
-"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "called.interactwith(juniorboys){ juniorboys.receives(called.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "called"
-},
-{
 "id": "wt_f66577337d",
 "kind": "state",
 "text": "Juniorboys remembers wall: is from writing on the wall",
@@ -3110,6 +3100,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j24",
+"other": null
+},
+{
+"id": "wt_4c82c46fa3",
+"kind": "state",
+"text": "Juniorboys tucks listening: listening to us",
+"code": "juniorboys.tucks(listening);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
 "other": null
 }
 ],
@@ -4671,16 +4671,6 @@
 ],
 "sessy": [
 {
-"id": "wt_668c4c8313",
-"kind": "consequence",
-"text": "ripple: sessy.receives(nnb.negative); sessy.set('negative', 'blank nnb');",
-"code": "sessy.receives(nnb.negative); sessy.set('negative', 'blank nnb');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_c1d3e6ee58",
 "kind": "state",
 "text": "Sessy sets wood: would wood more",
@@ -4718,6 +4708,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_967adab4be",
+"kind": "state",
+"text": "Sessy receives juniorboys.juzzi.",
+"code": "sessy.receives(juniorboys.juzzi);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
 "other": null
 }
 ],
@@ -6803,16 +6803,6 @@
 ],
 "god": [
 {
-"id": "wt_53c9e4d6f7",
-"kind": "state",
-"text": "God hide uncle: sammy use depth first search o",
-"code": "god.hide(uncle);",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_0f641c4a30",
 "kind": "func_call",
 "text": "The god hears it (because person.rest(what=funkeakindele:Thing) from j18).",
@@ -6850,6 +6840,16 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_6c86801be2",
+"kind": "state",
+"text": "God sets log: and the log proves god moved",
+"code": "god.set('log', 'and the log proves god moved');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
 "other": null
 }
 ],
@@ -9471,6 +9471,16 @@
 "run": "run-b9b963",
 "card": "j19",
 "other": "line"
+},
+{
+"id": "wt_09153f91a6",
+"kind": "state",
+"text": "Genius interacts with juniorboys.",
+"code": "genius.interactwith(juniorboys);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
+"other": null
 }
 ],
 "carbohydrates_maggi": [
@@ -10655,43 +10665,43 @@
 ],
 "boy": [
 {
-"id": "wt_48ef581891",
-"kind": "state",
-"text": "Boy tucks kano: goes into a tissue for safekeeping",
-"code": "boy.tucks(kano);",
+"id": "wt_9a851e65aa",
+"kind": "consequence",
+"text": "ripple: boy.receives(god.log); boy.set('log', 'and the log proves god moved');",
+"code": "boy.receives(god.log); boy.set('log', 'and the log proves god moved');",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j17",
+"card": "j25",
 "other": null
 },
 {
-"id": "wt_d0a8eb0a28",
+"id": "wt_41e3cdd476",
 "kind": "consequence",
-"text": "ripple: boy.receives(danfo_speaker.joke); boy.set('joke', 'dormant because his time hadn’t come, the chair is made of stds');",
-"code": "boy.receives(danfo_speaker.joke); boy.set('joke', 'dormant because his time hadn’t come, the chair is made of stds');",
+"text": "ripple: boy.receives(genius.bounces); boy.set('bounces', 'churches and not nearly enough schools, many bounces will make me a');",
+"code": "boy.receives(genius.bounces); boy.set('bounces', 'churches and not nearly enough schools, many bounces will make me a');",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j24",
+"card": "j25",
 "other": null
 },
 {
-"id": "wt_da0580861e",
+"id": "wt_57e7e73997",
 "kind": "consequence",
-"text": "ripple: boy.receives(dugbe.radio); boy.set('radio', 'dead radio woke up singing');",
-"code": "boy.receives(dugbe.radio); boy.set('radio', 'dead radio woke up singing');",
+"text": "ripple: boy.receives(sessy.juzzi); boy.set('juzzi', 'hits they call me the sheets');",
+"code": "boy.receives(sessy.juzzi); boy.set('juzzi', 'hits they call me the sheets');",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j24",
+"card": "j25",
 "other": null
 },
 {
-"id": "wt_db18822950",
+"id": "wt_c97cec1af0",
 "kind": "consequence",
-"text": "ripple: boy.receives(son.falz); boy.set('falz', 'make falz his son this time');",
-"code": "boy.receives(son.falz); boy.set('falz', 'make falz his son this time');",
+"text": "ripple: boy.receives(juniorboys.listening); boy.set('listening', 'listening to us');",
+"code": "boy.receives(juniorboys.listening); boy.set('listening', 'listening to us');",
 "author": "cos",
 "run": "run-b9b963",
-"card": "j24",
+"card": "j25",
 "other": null
 },
 {
@@ -22986,50 +22996,6 @@
 },
 "consequences": [
 {
-"id": "wf_e1e2b019ab",
-"ts": "2026-12-08T16:09:47-0500",
-"a": "wwgbtaycbmba",
-"b": "laakl",
-"code": "wwgbtaycbmba.interactwith(laakl){ laakl.receives(wwgbtaycbmba.code); laakl.remembers(ejiro, 'juju code'); }",
-"text": "The laakl leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2"
-},
-{
-"id": "wf_2524f593ba",
-"ts": "2026-12-08T20:05:23-0500",
-"a": "mount_mercy",
-"b": "lagos",
-"code": "mount_mercy.interactwith(lagos){ lagos.receives(mount_mercy.something); }",
-"text": "The lagos now remembers the mount mercy: Someone at the projector saw the mount mercy meets the old men see.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12"
-},
-{
-"id": "wf_bb157e829c",
-"ts": "2026-12-08T20:07:25-0500",
-"a": "bird",
-"b": "put_safe",
-"code": "bird.interactwith(put_safe){ put_safe.receives(bird.something); }",
-"text": "The put safe now remembers the bird: Someone at the projector saw the bird arrives at the yaba bookshop.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w22"
-},
-{
-"id": "wf_4cc2f17627",
-"ts": "2026-12-08T20:12:00-0500",
-"a": "yaba_bookshop",
-"b": "zebra",
-"code": "yaba_bookshop.interactwith(zebra){ zebra.receives(yaba_bookshop.receipt); zebra.remembers(bisola, 'senator receipt'); }",
-"text": "The zebra leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
 "id": "wf_79c9119672",
 "ts": "2026-12-08T20:13:51-0500",
 "a": "love",
@@ -23424,6 +23390,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j2"
+},
+{
+"id": "wt_9a851e65aa",
+"ts": "2026-12-09T01:52:58-0500",
+"a": null,
+"b": "boy",
+"code": "boy.receives(god.log); boy.set('log', 'and the log proves god moved');",
+"text": "ripple: boy.receives(god.log); boy.set('log', 'and the log proves god moved');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25"
+},
+{
+"id": "wt_41e3cdd476",
+"ts": "2026-12-09T01:52:58-0500",
+"a": null,
+"b": "boy",
+"code": "boy.receives(genius.bounces); boy.set('bounces', 'churches and not nearly enough schools, many bounces will make me a');",
+"text": "ripple: boy.receives(genius.bounces); boy.set('bounces', 'churches and not nearly enough schools, many bounces will make me a');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25"
+},
+{
+"id": "wt_57e7e73997",
+"ts": "2026-12-09T01:52:58-0500",
+"a": null,
+"b": "boy",
+"code": "boy.receives(sessy.juzzi); boy.set('juzzi', 'hits they call me the sheets');",
+"text": "ripple: boy.receives(sessy.juzzi); boy.set('juzzi', 'hits they call me the sheets');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25"
+},
+{
+"id": "wt_c97cec1af0",
+"ts": "2026-12-09T01:52:58-0500",
+"a": null,
+"b": "boy",
+"code": "boy.receives(juniorboys.listening); boy.set('listening', 'listening to us');",
+"text": "ripple: boy.receives(juniorboys.listening); boy.set('listening', 'listening to us');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25"
 }
 ],
 "memories": [
@@ -23527,5 +23537,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T01:51:39-0500"
+"updated": "2026-12-09T01:53:35-0500"
 }
