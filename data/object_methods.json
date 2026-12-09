@@ -67527,12 +67527,12 @@
      ],
      "consequence": "Bayo comes in late, still in his work boots, and tells everyone he has already promised a neighbour the use of your car tomorrow.",
      "consequence_job": "j12",
-     "resolved": "bayo.receives(what=juzzi:Thing) from j11",
+     "resolved": "bayo.receives(what=life:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "juzzi",
+       "instance": "life",
        "from_run": "run-b9b963",
        "from_job": "j11",
        "source": "pick"
@@ -67625,12 +67625,12 @@
      ],
      "consequence": "What just happened: The younger boys turn up at the door with a speaker and a bag of suya, and before you can say no they have pulled you off the sofa.",
      "consequence_job": "j12",
-     "resolved": "bicycle.interactwith(what=juzzi:Thing) from j11",
+     "resolved": "bicycle.interactwith(what=life:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "juzzi",
+       "instance": "life",
        "from_run": "run-b9b963",
        "from_job": "j11",
        "source": "pick"
@@ -67724,12 +67724,12 @@
      ],
      "consequence": "What just happened: The younger boys turn up at the door with a speaker and a bag of suya, and before you can say no they have pulled you off the sofa.",
      "consequence_job": "j12",
-     "resolved": "fly.remembers(what=juzzi:Thing) from j11",
+     "resolved": "fly.remembers(what=life:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "juzzi",
+       "instance": "life",
        "from_run": "run-b9b963",
        "from_job": "j11",
        "source": "pick"
@@ -67794,7 +67794,8 @@
    "method": "tucks",
    "args": [
     "life",
-    "listening"
+    "listening",
+    "biology"
    ],
    "runs": [
     "run-b9b963"
@@ -67807,8 +67808,29 @@
     "emoji": "🧱",
     "at": "2026-12-07T18:44:10-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "juniorboys.tucks(biology)",
+     "emoji": "🦂",
+     "arg": "biology",
+     "run": "run-b9b963",
+     "job": "j27",
+     "tweets": [],
+     "consequence": "What just happened: Late in the night, a knock comes on the sliding glass door of the little office Ejiro built at the back of the house, the one he calls his boardroom.",
+     "consequence_job": "j27",
+     "resolved": "juniorboys.tucks(what=biology:Thing) from j27",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "biology",
+       "from_run": "run-b9b963",
+       "from_job": "j27",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "juniorboys.tucks(listening)",
      "emoji": "🌙",
@@ -67880,6 +67902,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "african.tucks",
+     "title": "african.tucks(show)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.tucks",
+     "title": "juniorboys.tucks(listening)",
+     "run": "run-b9b963",
+     "job": "j25",
+     "at": "2026-12-09T01:52:57-05:00",
+     "why": "same method"
+    },
+    {
      "id": "dugbe.tucks",
      "title": "dugbe.tucks(radio)",
      "run": "run-b9b963",
@@ -67893,22 +67931,6 @@
      "run": "run-b9b963",
      "job": "j20",
      "at": "2026-12-07T22:34:02-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "man.tucks",
-     "title": "man.tucks(african)",
-     "run": "run-b9b963",
-     "job": "j19",
-     "at": "2026-12-07T22:17:46-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "yorubbbygehinny.tucks",
-     "title": "yorubbbygehinny.tucks(brush)",
-     "run": "run-b9b963",
-     "job": "j18",
-     "at": "2026-12-07T22:07:24-05:00",
      "why": "same method"
     }
    ],
@@ -71116,6 +71138,105 @@
    ],
    "faded": false,
    "last_run": "run-b9b963"
+  },
+  "albftw.set": {
+   "object": "albftw",
+   "method": "set",
+   "args": [
+    "africans"
+   ],
+   "runs": [
+    "run-b9b963"
+   ],
+   "defined": {
+    "run": "run-b9b963",
+    "job": "j27",
+    "card": "w27",
+    "title": "albftw.set(africans)",
+    "emoji": "🦎",
+    "at": "2026-12-09T04:14:57-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "albftw.set(africans)",
+     "emoji": "🦎",
+     "arg": "africans",
+     "run": "run-b9b963",
+     "job": "j27",
+     "tweets": [
+      {
+       "text": "[[albftw]] - y are africans so loud?",
+       "year": "2026",
+       "id": "2024979264337015066"
+      }
+     ],
+     "consequence": "What just happened: Late in the night, a knock comes on the sliding glass door of the little office Ejiro built at the back of the house, the one he calls his boardroom.",
+     "consequence_job": "j27",
+     "resolved": "albftw.set(what=africans:Thing) from j27",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "africans",
+       "from_run": "run-b9b963",
+       "from_job": "j27",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "africans",
+      "first_run": "run-b9b963",
+      "first_job": "j27"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "glass.set",
+     "title": "glass.set(doors)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(log)",
+     "run": "run-b9b963",
+     "job": "j25",
+     "at": "2026-12-09T01:52:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "son.set",
+     "title": "son.set(falz)",
+     "run": "run-b9b963",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lie.set",
+     "title": "lie.set(dog)",
+     "run": "run-b9b963",
+     "job": "j23",
+     "at": "2026-12-09T01:36:51-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -75477,6 +75598,9 @@
   "ahan": [
    "ahan.wayayou"
   ],
+  "albftw": [
+   "albftw.set"
+  ],
   "all_nigerian_hormones_figure": [
    "person.rest"
   ],
@@ -75860,10 +75984,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -78931,6 +79055,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -79244,6 +79369,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -79564,6 +79690,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -79965,6 +80092,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -83346,6 +83474,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -83400,6 +83529,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -84262,6 +84392,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -84441,6 +84572,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -86594,6 +86726,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -86750,6 +86883,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -87179,6 +87313,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -87872,6 +88007,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -88267,6 +88403,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -90019,6 +90156,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -90445,6 +90583,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -90726,6 +90865,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -90817,6 +90957,7 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -92573,6 +92714,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -92713,6 +92855,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -93666,6 +93809,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -93716,6 +93860,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -94102,6 +94247,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -94406,6 +94552,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -94686,6 +94833,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -95613,6 +95761,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -98036,6 +98185,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -98252,6 +98402,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -101068,6 +101219,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -101271,6 +101423,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -102102,6 +102255,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -102200,6 +102354,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -102993,6 +103148,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -104104,6 +104260,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -104313,6 +104470,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -105269,6 +105427,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -105577,6 +105736,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -105917,6 +106077,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -106073,6 +106234,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -106393,6 +106555,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -106594,6 +106757,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -109638,6 +109802,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -111151,6 +111316,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -111205,6 +111371,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -111259,6 +111426,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -111313,6 +111481,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -111367,6 +111536,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -111421,6 +111591,7 @@
     "scope": "run",
     "from": "run-b9b963",
     "funcs": [
+     "albftw.set",
      "glass.set",
      "african.tucks",
      "african.receives",
@@ -112574,7 +112745,8 @@
     "genius.interactwith",
     "african.receives",
     "african.tucks",
-    "glass.set"
+    "glass.set",
+    "albftw.set"
    ]
   },
   "run-bd649b": {
@@ -114441,7 +114613,8 @@
     "genius.interactwith",
     "african.receives",
     "african.tucks",
-    "glass.set"
+    "glass.set",
+    "albftw.set"
    ],
    "runs": [
     "run-b9b963"
@@ -120306,6 +120479,9 @@
   "ahan": [
    "ahan.wayayou"
   ],
+  "albftw": [
+   "albftw.set"
+  ],
   "alorof": [
    "alorof.things"
   ],
@@ -122691,6 +122867,7 @@
   "dugbe": [],
   "son": [],
   "african": [],
+  "albftw": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -123323,6 +123500,7 @@
    "accra",
    "african",
    "agbada",
+   "albftw",
    "bayo",
    "bicycle",
    "bisola",
@@ -123381,5 +123559,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-09T04:15:02-05:00"
+ "updated": "2026-12-09T04:16:04-05:00"
 }

@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_59cc50aab5",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"code": "mlkahb.interactwith(plastic_sheet){ plastic_sheet.receives(mlkahb.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "mlkahb"
-},
-{
 "id": "wf_f1e21eb3f6",
 "kind": "consequence",
 "text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_fe9edd0633",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(plastic_sheet){ plastic_sheet.receives(bus.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12",
+"other": "bus"
 }
 ],
 "red_white_cap": [
@@ -3073,16 +3073,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_7f006647a7",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(third.opalescent); juniorboys.set('graduate', 'opalescent dusk of third mainland bridge, a stop that no longer exists');",
-"code": "juniorboys.receives(third.opalescent); juniorboys.set('graduate', 'opalescent dusk of third mainland bridge, a stop that no longer exists');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_02f9cc2ab6",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
@@ -3120,6 +3110,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j26",
+"other": null
+},
+{
+"id": "wt_595cc8230c",
+"kind": "state",
+"text": "Juniorboys tucks biology: biology will soon fail him",
+"code": "juniorboys.tucks(biology);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27",
 "other": null
 }
 ],
@@ -10675,26 +10675,6 @@
 ],
 "boy": [
 {
-"id": "wt_abb742910d",
-"kind": "consequence",
-"text": "ripple: boy.receives(glass.doors); boy.set('doors', 'sliding glass doors of your boardroom');",
-"code": "boy.receives(glass.doors); boy.set('doors', 'sliding glass doors of your boardroom');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26",
-"other": null
-},
-{
-"id": "wt_5ed4ffcc9b",
-"kind": "consequence",
-"text": "ripple: boy.receives(man.show); boy.set('show', 'nobody wants');",
-"code": "boy.receives(man.show); boy.set('show', 'nobody wants');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_f3c8f38c03",
 "kind": "consequence",
 "text": "ripple: boy.receives(juniorboys.juzzi); boy.set('juzzi', 'only if you are in d.c, nack wife jare');",
@@ -10712,6 +10692,26 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j26",
+"other": null
+},
+{
+"id": "wt_530b71d727",
+"kind": "consequence",
+"text": "ripple: boy.receives(juniorboys.biology); boy.set('biology', 'biology will soon fail him');",
+"code": "boy.receives(juniorboys.biology); boy.set('biology', 'biology will soon fail him');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_ccf132735e",
+"kind": "consequence",
+"text": "ripple: boy.receives(albftw.africans); boy.set('africans', 'africans loud');",
+"code": "boy.receives(albftw.africans); boy.set('africans', 'africans loud');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27",
 "other": null
 },
 {
@@ -21127,6 +21127,16 @@
 "run": "run-175d",
 "card": "w14",
 "other": "tie"
+},
+{
+"id": "wf_0e8ebcb2cc",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the excuse me.",
+"code": "notnotnotnotyn_oct.interactwith(excuse_me){ excuse_me.receives(notnotnotnotyn_oct.envelope); excuse_me.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "notnotnotnotyn_oct"
 }
 ],
 "cardi_king_women": [
@@ -23080,53 +23090,21 @@
 "card": "j26",
 "other": null
 }
+],
+"albftw": [
+{
+"id": "wt_7e4944dddd",
+"kind": "state",
+"text": "Albftw sets africans: africans loud",
+"code": "albftw.set('africans', 'africans loud');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_da3a08e901",
-"ts": "2026-12-09T01:36:51-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
-"text": "ripple: agbada.receives(bicycle.state); agbada.set('joke', 'rides in his shirt pocket now, think i have your time');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23"
-},
-{
-"id": "wt_02f9cc2ab6",
-"ts": "2026-12-09T01:36:51-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
-"text": "ripple: juniorboys.receives(lie.dog); juniorboys.set('juzzi', 'every time he tried to lie”), what\\\\\\'s reichstag fire');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23"
-},
-{
-"id": "wt_8981a1351d",
-"ts": "2026-12-09T01:36:51-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
-"text": "ripple: agbada.receives(seniorboys.state); agbada.set('state', 'seniorboys miss too');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23"
-},
-{
-"id": "wf_f5f9aa708a",
-"ts": "2026-12-09T01:40:41-0500",
-"a": "game",
-"b": "seen",
-"code": "game.interactwith(seen){ seen.receives(game.envelope); seen.remembers(bisola, 'brown envelope'); seen.tucks(game, 'yaba bookshop receipt into the brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the seen, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
 {
 "id": "wf_7b7bd10ffb",
 "ts": "2026-12-09T01:41:38-0500",
@@ -23522,6 +23500,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j26"
+},
+{
+"id": "wf_fe9edd0633",
+"ts": "2026-12-09T03:53:39-0500",
+"a": "bus",
+"b": "plastic_sheet",
+"code": "bus.interactwith(plastic_sheet){ plastic_sheet.receives(bus.something); }",
+"text": "The plastic sheet now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w12"
+},
+{
+"id": "wt_530b71d727",
+"ts": "2026-12-09T04:14:58-0500",
+"a": null,
+"b": "boy",
+"code": "boy.receives(juniorboys.biology); boy.set('biology', 'biology will soon fail him');",
+"text": "ripple: boy.receives(juniorboys.biology); boy.set('biology', 'biology will soon fail him');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27"
+},
+{
+"id": "wt_ccf132735e",
+"ts": "2026-12-09T04:14:58-0500",
+"a": null,
+"b": "boy",
+"code": "boy.receives(albftw.africans); boy.set('africans', 'africans loud');",
+"text": "ripple: boy.receives(albftw.africans); boy.set('africans', 'africans loud');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j27"
+},
+{
+"id": "wf_0e8ebcb2cc",
+"ts": "2026-12-09T04:15:55-0500",
+"a": "notnotnotnotyn_oct",
+"b": "excuse_me",
+"code": "notnotnotnotyn_oct.interactwith(excuse_me){ excuse_me.receives(notnotnotnotyn_oct.envelope); excuse_me.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the excuse me.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23625,5 +23647,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T03:51:51-0500"
+"updated": "2026-12-09T04:15:55-0500"
 }
