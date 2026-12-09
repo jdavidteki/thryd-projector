@@ -2365,16 +2365,6 @@
 ],
 "play": [
 {
-"id": "wf_93dd89624a",
-"kind": "consequence",
-"text": "The play leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "yaba_bukka_counter.interactwith(play){ play.receives(yaba_bukka_counter.code); play.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_976a295462",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the play, and Ejiro reads the name twice.",
@@ -2413,6 +2403,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": null
+},
+{
+"id": "wf_dc64004684",
+"kind": "consequence",
+"text": "The kerosene lamp ends up with the play, still lit.",
+"code": "kerosene_lamp.interactwith(play){ kerosene_lamp.db.copyto(play); play.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w7",
+"other": "kerosene_lamp"
 }
 ],
 "freaky_freaky": [
@@ -3759,16 +3759,6 @@
 ],
 "friend": [
 {
-"id": "wf_a735afeffb",
-"kind": "consequence",
-"text": "The friend now remembers the bird: Someone at the projector saw the bird gets tangled up with the people scene figure.",
-"code": "bird.interactwith(friend){ friend.receives(bird.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w23",
-"other": "bird"
-},
-{
 "id": "wf_684ccb9e7d",
 "kind": "consequence",
 "text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3807,6 +3797,16 @@
 "run": "run-b9b963",
 "card": "j9",
 "other": "diss"
+},
+{
+"id": "wf_79c9119672",
+"kind": "consequence",
+"text": "The friend now remembers the love: The customer typed [[love]] on run-606ed7 j3.",
+"code": "love.interactwith(friend){ friend.receives(love.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3",
+"other": "love"
 }
 ],
 "oyinboman": [
@@ -21045,6 +21045,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": "new_yuwa_running"
+},
+{
+"id": "wf_3dca0ae5b0",
+"kind": "consequence",
+"text": "The flexes now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(flexes){ flexes.receives(cooler.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1",
+"other": "cooler"
 }
 ],
 "excuse_me": [
@@ -22826,39 +22836,6 @@
 },
 "consequences": [
 {
-"id": "wt_c5699f8c48",
-"ts": "2026-12-07T22:34:02-0500",
-"a": null,
-"b": "juniorboys",
-"code": "juniorboys.receives(man.clueless); juniorboys.set('mean', 'excited white man! haha, stupid man');",
-"text": "ripple: juniorboys.receives(man.clueless); juniorboys.set('mean', 'excited white man! haha, stupid man');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20"
-},
-{
-"id": "wt_e8e7cd062d",
-"ts": "2026-12-07T22:34:02-0500",
-"a": null,
-"b": "called",
-"code": "called.receives(juniorboys.juzzi); called.set('life', 'back small nashona');",
-"text": "ripple: called.receives(juniorboys.juzzi); called.set('life', 'back small nashona');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20"
-},
-{
-"id": "wf_6c346c88b9",
-"ts": "2026-12-07T22:37:12-0500",
-"a": "diss",
-"b": "laptop",
-"code": "diss.interactwith(laptop){ laptop.receives(diss.change); laptop.remembers(taiwo, 'change'); }",
-"text": "The laptop leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9"
-},
-{
 "id": "wf_15e163ac36",
 "ts": "2026-12-07T22:38:08-0500",
 "a": "imm",
@@ -23264,6 +23241,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j7"
+},
+{
+"id": "wf_79c9119672",
+"ts": "2026-12-08T20:13:51-0500",
+"a": "love",
+"b": "friend",
+"code": "love.interactwith(friend){ friend.receives(love.something); }",
+"text": "The friend now remembers the love: The customer typed [[love]] on run-606ed7 j3.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j3"
+},
+{
+"id": "wf_3dca0ae5b0",
+"ts": "2026-12-08T20:16:36-0500",
+"a": "cooler",
+"b": "flexes",
+"code": "cooler.interactwith(flexes){ flexes.receives(cooler.something); }",
+"text": "The flexes now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j1"
+},
+{
+"id": "wf_dc64004684",
+"ts": "2026-12-08T20:23:46-0500",
+"a": "kerosene_lamp",
+"b": "play",
+"code": "kerosene_lamp.interactwith(play){ kerosene_lamp.db.copyto(play); play.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"text": "The kerosene lamp ends up with the play, still lit.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w7"
 }
 ],
 "memories": [
@@ -23367,5 +23377,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T20:12:00-0500"
+"updated": "2026-12-08T20:23:46-0500"
 }
