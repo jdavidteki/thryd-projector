@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wf_6748e8a054",
-"kind": "consequence",
-"text": "The danfo speaker leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(danfo_speaker){ danfo_speaker.receives(yaba_bukka_counter.rice); danfo_speaker.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wt_eee9dff163",
 "kind": "state",
 "text": "Danfo speaker interacts with juniorboys.",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j24",
 "other": null
+},
+{
+"id": "wf_1a02230015",
+"kind": "consequence",
+"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "reality.interactwith(danfo_speaker){ danfo_speaker.receives(reality.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "reality"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -1495,16 +1495,6 @@
 ],
 "egbe": [
 {
-"id": "wf_9bf272deb7",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
-"code": "laptop.interactwith(egbe){ egbe.receives(laptop.code); egbe.remembers(ejiro, 'juju code'); egbe.tucks(laptop, 'ttb note into the boss joke'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "laptop"
-},
-{
 "id": "wt_d4583bc3bd",
 "kind": "state",
 "text": "Egbe sets notyn: we never see for this industry",
@@ -1533,6 +1523,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_ff27764820",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
+"code": "diss.interactwith(egbe){ egbe.receives(diss.envelope); egbe.remembers(bisola, 'brown envelope'); egbe.tucks(diss, 'yaba bookshop receipt into the boss joke'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "diss"
 },
 {
 "id": "wt_22a5a9b2e2",
@@ -23018,28 +23018,6 @@
 },
 "consequences": [
 {
-"id": "wf_60f2ea809c",
-"ts": "2026-12-08T22:16:58-0500",
-"a": "danfo_speaker",
-"b": "matches",
-"code": "danfo_speaker.interactwith(matches){ matches.receives(danfo_speaker.something); }",
-"text": "The matches now remembers the danfo speaker: Danfo speaker interacts with yupepu.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17"
-},
-{
-"id": "wt_f73d5847f1",
-"ts": "2026-12-09T01:26:30-0500",
-"a": null,
-"b": "called",
-"code": "called.receives(juniorboys.wall); called.set('life', 'is from writing on the wall');",
-"text": "ripple: called.receives(juniorboys.wall); called.set('life', 'is from writing on the wall');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22"
-},
-{
 "id": "wt_f33f49fd2f",
 "ts": "2026-12-09T01:26:30-0500",
 "a": null,
@@ -23456,6 +23434,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_1a02230015",
+"ts": "2026-12-09T03:40:03-0500",
+"a": "reality",
+"b": "danfo_speaker",
+"code": "reality.interactwith(danfo_speaker){ danfo_speaker.receives(reality.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
+"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_ff27764820",
+"ts": "2026-12-09T03:45:30-0500",
+"a": "diss",
+"b": "egbe",
+"code": "diss.interactwith(egbe){ egbe.receives(diss.envelope); egbe.remembers(bisola, 'brown envelope'); egbe.tucks(diss, 'yaba bookshop receipt into the boss joke'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the boss joke at the egbe, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23559,5 +23559,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T03:34:36-0500"
+"updated": "2026-12-09T03:45:30-0500"
 }
