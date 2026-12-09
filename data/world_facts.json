@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_afc5893ed9",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
-"code": "agbada.hears(yaba_bookshop_subject_third, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_445f7e3cf9",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
@@ -904,6 +894,16 @@
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
+"other": null
+},
+{
+"id": "wt_0da33dfe96",
+"kind": "consequence",
+"text": "ripple: agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
+"code": "agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
 "other": null
 }
 ],
@@ -2569,16 +2569,6 @@
 ],
 "hands": [
 {
-"id": "wf_1380192268",
-"kind": "consequence",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up with the hands, which is still washed before he ate with the elders.",
-"code": "diss.interactwith(hands){ hands.receives(diss.change); hands.remembers(taiwo, 'change'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9",
-"other": "diss"
-},
-{
 "id": "wf_7fc445704d",
 "kind": "consequence",
 "text": "The plastic sheet ends up with the hands, still wet.",
@@ -2617,6 +2607,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_7825e7ba69",
+"kind": "consequence",
+"text": "The hands now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "bird.interactwith(hands){ hands.receives(bird.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4",
+"other": "bird"
 }
 ],
 "seen": [
@@ -3053,26 +3053,6 @@
 ],
 "juniorboys": [
 {
-"id": "wt_ef23b37722",
-"kind": "state",
-"text": "Juniorboys interacts with man.",
-"code": "juniorboys.interactwith(man);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20",
-"other": null
-},
-{
-"id": "wt_1847d3c674",
-"kind": "consequence",
-"text": "ripple: juniorboys.receives(boss.lez); juniorboys.set('graduate', 'back to me being ure boss, a stop that no longer exists');",
-"code": "juniorboys.receives(boss.lez); juniorboys.set('graduate', 'back to me being ure boss, a stop that no longer exists');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_5958901563",
 "kind": "consequence",
 "text": "ripple: juniorboys.receives(woman.collect); juniorboys.set('juzzi', 'so i take collect your woman, a stop that no longer exists');",
@@ -3101,6 +3081,26 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "called"
+},
+{
+"id": "wt_f66577337d",
+"kind": "state",
+"text": "Juniorboys remembers wall: is from writing on the wall",
+"code": "juniorboys.set('wall', 'is from writing on the wall, eez a ! i dont it');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_7f006647a7",
+"kind": "consequence",
+"text": "ripple: juniorboys.receives(third.opalescent); juniorboys.set('graduate', 'opalescent dusk of third mainland bridge, a stop that no longer exists');",
+"code": "juniorboys.receives(third.opalescent); juniorboys.set('graduate', 'opalescent dusk of third mainland bridge, a stop that no longer exists');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
 }
 ],
 "bed": [
@@ -3265,26 +3265,6 @@
 ],
 "called": [
 {
-"id": "wf_dfea543c67",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
-"code": "juss.interactwith(called){ called.receives(juss.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
-"id": "wt_fd8a40b542",
-"kind": "consequence",
-"text": "ripple: called.receives(juniorboys.life); called.set('life', 'it bring you back to life');",
-"code": "called.receives(juniorboys.life); called.set('life', 'it bring you back to life');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_f88788c209",
 "kind": "consequence",
 "text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'boat keeps rocking, make juzzi');",
@@ -3313,6 +3293,26 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "game"
+},
+{
+"id": "wt_f73d5847f1",
+"kind": "consequence",
+"text": "ripple: called.receives(juniorboys.wall); called.set('life', 'is from writing on the wall');",
+"code": "called.receives(juniorboys.wall); called.set('life', 'is from writing on the wall');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_f33f49fd2f",
+"kind": "consequence",
+"text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'understand. daz why i came back');",
+"code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'understand. daz why i came back');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
 }
 ],
 "notnotnotnotyn_dec": [
@@ -14561,6 +14561,16 @@
 "run": "run-606ed7",
 "card": "j2",
 "other": null
+},
+{
+"id": "wt_9c06066eb8",
+"kind": "state",
+"text": "Biyuiu interacts with juniorboys.",
+"code": "biyuiu.interactwith(juniorboys);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
 }
 ],
 "kemisister": [
@@ -22683,6 +22693,16 @@
 "run": "run-b9b963",
 "card": "j14",
 "other": null
+},
+{
+"id": "wt_8819aa45d1",
+"kind": "state",
+"text": "Third sets opalescent: opalescent dusk of third mainland bridge",
+"code": "third.set('opalescent', 'opalescent dusk of third mainland bridge');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
 }
 ],
 "reuters": [
@@ -22904,64 +22924,21 @@
 "card": "w4",
 "other": null
 }
+],
+"accra": [
+{
+"id": "wt_0d27fa7400",
+"kind": "state",
+"text": "Accra receives danfo_speaker.state.",
+"code": "accra.receives(danfo_speaker.state);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_0c3fefb344",
-"ts": "2026-12-08T02:17:47-0500",
-"a": "mean",
-"b": "kerosene_lamp",
-"code": "mean.interactwith(kerosene_lamp){ kerosene_lamp.receives(mean.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_663b24ed01",
-"ts": "2026-12-08T02:23:11-0500",
-"a": "laakl",
-"b": "danfo_speaker",
-"code": "laakl.interactwith(danfo_speaker){ danfo_speaker.receives(laakl.something); }",
-"text": "The danfo speaker now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
-"id": "wf_879e84db74",
-"ts": "2026-12-08T02:28:37-0500",
-"a": "yaba_bukka_counter",
-"b": "agbada",
-"code": "yaba_bukka_counter.interactwith(agbada){ agbada.receives(yaba_bukka_counter.rice); agbada.remembers(bisola, 'plate of jollof rice'); }",
-"text": "The agbada leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4"
-},
-{
-"id": "wf_ef556870de",
-"ts": "2026-12-08T02:30:28-0500",
-"a": "reality",
-"b": "ttb",
-"code": "reality.interactwith(ttb){ ttb.receives(reality.envelope); ttb.remembers(bisola, 'brown envelope'); ttb.tucks(reality, 'yaba bookshop receipt into the juju code'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the ttb, and Ejiro reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_8edac47dce",
-"ts": "2026-12-08T07:00:22-0500",
-"a": "notnotnotnotyn_may",
-"b": "laptop",
-"code": "notnotnotnotyn_may.interactwith(laptop){ laptop.receives(notnotnotnotyn_may.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
 {
 "id": "wf_f2625ccf7f",
 "ts": "2026-12-08T07:05:53-0500",
@@ -23346,6 +23323,61 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j17"
+},
+{
+"id": "wt_f73d5847f1",
+"ts": "2026-12-09T01:26:30-0500",
+"a": null,
+"b": "called",
+"code": "called.receives(juniorboys.wall); called.set('life', 'is from writing on the wall');",
+"text": "ripple: called.receives(juniorboys.wall); called.set('life', 'is from writing on the wall');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wt_f33f49fd2f",
+"ts": "2026-12-09T01:26:30-0500",
+"a": null,
+"b": "called",
+"code": "called.receives(juniorboys.juzzi); called.set('juzzi', 'understand. daz why i came back');",
+"text": "ripple: called.receives(juniorboys.juzzi); called.set('juzzi', 'understand. daz why i came back');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wt_0da33dfe96",
+"ts": "2026-12-09T01:26:30-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
+"text": "ripple: agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wt_7f006647a7",
+"ts": "2026-12-09T01:26:30-0500",
+"a": null,
+"b": "juniorboys",
+"code": "juniorboys.receives(third.opalescent); juniorboys.set('graduate', 'opalescent dusk of third mainland bridge, a stop that no longer exists');",
+"text": "ripple: juniorboys.receives(third.opalescent); juniorboys.set('graduate', 'opalescent dusk of third mainland bridge, a stop that no longer exists');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j22"
+},
+{
+"id": "wf_7825e7ba69",
+"ts": "2026-12-09T01:27:02-0500",
+"a": "bird",
+"b": "hands",
+"code": "bird.interactwith(hands){ hands.receives(bird.something); }",
+"text": "The hands now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w4"
 }
 ],
 "memories": [
@@ -23449,5 +23481,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T22:16:58-0500"
+"updated": "2026-12-09T01:27:02-0500"
 }

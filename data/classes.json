@@ -79,10 +79,10 @@
    "methods": [
     "give",
     "set",
-    "write"
+    "remembers"
    ],
-   "instances": 21,
-   "arg_instances": 15,
+   "instances": 23,
+   "arg_instances": 17,
    "parent": "Thing",
    "chain": [
     "Place",
@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 843,
-   "arg_instances": 454,
+   "instances": 844,
+   "arg_instances": 455,
    "parent": null,
    "chain": [
     "Thing"
@@ -3151,6 +3151,17 @@
      "year": "2022"
     }
    ]
+  },
+  "danfospeakerstate": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-b9b963",
+   "first_job": "j22",
+   "source": "pick",
+   "runs": [
+    "run-b9b963"
+   ],
+   "tweets": []
   },
   "dapo": {
    "class": "Person",
@@ -9629,6 +9640,22 @@
     }
    ]
   },
+  "opalescent": {
+   "class": "Place",
+   "cue": "tweet: in/at the ...",
+   "first_run": "run-b9b963",
+   "first_job": "j22",
+   "source": "pick",
+   "runs": [
+    "run-b9b963"
+   ],
+   "tweets": [
+    {
+     "text": "In the opalescent dusk of Third Mainland Bridge",
+     "year": "2025"
+    }
+   ]
+  },
   "open": {
    "class": "Thing",
    "cue": "default",
@@ -14171,6 +14198,23 @@
     {
      "text": "[[god]] - i don go praise",
      "year": "2024"
+    }
+   ]
+  },
+  "wall": {
+   "class": "Place",
+   "cue": "tweet: in/at the ...",
+   "first_run": "run-b9b963",
+   "first_job": "j22",
+   "source": "pick",
+   "runs": [
+    "run-b9b963"
+   ],
+   "tweets": [
+    {
+     "text": "#juniorboys - this is from writing on the wall",
+     "year": "2026",
+     "id": "2024980627531911503"
     }
    ]
   },
@@ -20147,6 +20191,24 @@
     "pick"
    ],
    [
+    "wall",
+    "Place",
+    "j22",
+    "pick"
+   ],
+   [
+    "danfospeakerstate",
+    "Thing",
+    "j22",
+    "pick"
+   ],
+   [
+    "opalescent",
+    "Place",
+    "j22",
+    "pick"
+   ],
+   [
     "amifat",
     "Thing",
     "j11",
@@ -23095,6 +23157,9 @@
   "boss.remembers": "remembers(what: Thing)",
   "truth.interactwith": "interactwith(who: Person)",
   "woman.set": "set(what: Thing)",
+  "accra.receives": "receives(what: Thing)",
+  "biyuiu.interactwith": "interactwith(who: Person)",
+  "third.set": "set(where: Place)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -24085,10 +24150,12 @@
   ],
   "run-b9b963": [
    "abeokutakodes",
+   "accra",
    "agbada",
    "bayo",
    "bicycle",
    "bisola",
+   "biyuiu",
    "boss",
    "boy",
    "children",
@@ -24185,5 +24252,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-08T01:42:28-05:00"
+ "updated": "2026-12-09T01:27:10-05:00"
 }
