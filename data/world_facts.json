@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wf_1a02230015",
-"kind": "consequence",
-"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "reality.interactwith(danfo_speaker){ danfo_speaker.receives(reality.envelope); danfo_speaker.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "reality"
-},
-{
 "id": "wf_20019a5a49",
 "kind": "consequence",
 "text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "j25",
 "other": "juniorboys"
+},
+{
+"id": "wf_75a99ceb01",
+"kind": "consequence",
+"text": "The danfo speaker now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"code": "chair.interactwith(danfo_speaker){ danfo_speaker.receives(chair.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w18",
+"other": "chair"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -2003,26 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wt_41247ee808",
-"kind": "func_call",
-"text": "The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "bird.hears(notnotnotnotyn_mar_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wf_bf7db59ad6",
-"kind": "consequence",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(bird){ bird.receives(yaba_bookshop.receipt); bird.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_d0e396dbeb",
 "kind": "consequence",
 "text": "The bird leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
@@ -2031,6 +2011,26 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "pdm"
+},
+{
+"id": "wt_0651de82fd",
+"kind": "func_call",
+"text": "Someone at the projector saw the bird meets the risk figure.",
+"code": "bird.meets(risk_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": null
+},
+{
+"id": "wf_b3f0f48b19",
+"kind": "consequence",
+"text": "The bird now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
+"code": "risk.interactwith(bird){ bird.receives(risk.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w14",
+"other": "risk"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -23248,28 +23248,6 @@
 },
 "consequences": [
 {
-"id": "wt_053b08f668",
-"ts": "2026-12-09T04:52:12-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(ats.grok); agbada.set('grok', 'happening');",
-"text": "ripple: agbada.receives(ats.grok); agbada.set('grok', 'happening');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j13"
-},
-{
-"id": "wf_0098174873",
-"ts": "2026-12-09T04:55:05-0500",
-"a": "called",
-"b": "laptop",
-"code": "called.interactwith(laptop){ laptop.receives(called.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_b8a5d4ac90",
 "ts": "2026-12-09T04:56:59-0500",
 "a": "seen",
@@ -23686,6 +23664,28 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w4"
+},
+{
+"id": "wf_b3f0f48b19",
+"ts": "2026-12-09T14:49:32-0500",
+"a": "risk",
+"b": "bird",
+"code": "risk.interactwith(bird){ bird.receives(risk.something); }",
+"text": "The bird now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w14"
+},
+{
+"id": "wf_75a99ceb01",
+"ts": "2026-12-09T14:51:26-0500",
+"a": "chair",
+"b": "danfo_speaker",
+"code": "chair.interactwith(danfo_speaker){ danfo_speaker.receives(chair.something); }",
+"text": "The danfo speaker now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w18"
 }
 ],
 "memories": [
@@ -23789,5 +23789,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T14:43:05-0500"
+"updated": "2026-12-09T14:51:26-0500"
 }
