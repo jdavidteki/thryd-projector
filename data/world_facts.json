@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_36e024dc3a",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "agbada.hears(cardi_king_women_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_fb3d1833ff",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -898,6 +888,16 @@
 },
 {
 "id": "wt_afc5893ed9",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
+"code": "agbada.hears(yaba_bookshop_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_445f7e3cf9",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=egbe:Thing)).",
 "code": "agbada.hears(yaba_bookshop_subject_third, 'rest');",
@@ -1285,16 +1285,6 @@
 ],
 "yaba_bukka_counter": [
 {
-"id": "wf_bf8373c572",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"code": "pdm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(pdm.code); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "pdm"
-},
-{
 "id": "wf_cb9ed1ce5b",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
@@ -1303,6 +1293,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "game"
+},
+{
+"id": "wf_8de7b047ef",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"code": "imm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(imm.envelope); … }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 },
 {
 "id": "wt_4e525b9c48",
@@ -11879,16 +11879,6 @@
 ],
 "person": [
 {
-"id": "wt_07a0518538",
-"kind": "func_call",
-"text": "Someone at the projector tapped the chair and called person.rest(what=agbadajoke:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('agbadajoke');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_9382d3f924",
 "kind": "func_call",
 "text": "Someone at the projector tapped the yaba bookshop subject third and called person.rest(what=egbe:Thing), first seated in run-788e05 j4.",
@@ -11923,6 +11913,16 @@
 "kind": "func_call",
 "text": "Someone at the projector tapped the cooler subject second and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
 "code": "person.rest('voice');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_45d9a675b2",
+"kind": "func_call",
+"text": "Someone at the projector tapped the yaba bookshop subject third and called person.rest(what=egbe:Thing), first seated in run-788e05 j4.",
+"code": "person.rest('egbe');",
 "author": "projector",
 "run": "run-788e05",
 "card": "w4",
@@ -22723,16 +22723,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_0e7b14b49f",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "abeokutakodes.hears(cardi_king_women_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_dcd81d1a15",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -22764,6 +22754,16 @@
 },
 {
 "id": "wt_0febb21d55",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=egbe:Thing)).",
+"code": "abeokutakodes.hears(yaba_bookshop_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_bbc35cd2d0",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=egbe:Thing)).",
 "code": "abeokutakodes.hears(yaba_bookshop_subject_third, 'rest');",
@@ -22893,21 +22893,20 @@
 "run": "run-788e05",
 "card": "w4",
 "other": null
+},
+{
+"id": "wt_43012742f8",
+"kind": "func_call",
+"text": "The yaba bookshop subject second hears it (because person.rest(what=egbe:Thing)).",
+"code": "yaba_bookshop_subject_second.hears(yaba_bookshop_subject_third, 'rest');",
+"author": "projector",
+"run": "run-788e05",
+"card": "w4",
+"other": null
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_b3f1805b59",
-"ts": "2026-12-08T01:42:00-0500",
-"a": null,
-"b": "family",
-"code": "family.receives(juniorboys.juzzi); family.set('juzzi', 'be truth and must no other');",
-"text": "ripple: family.receives(juniorboys.juzzi); family.set('juzzi', 'be truth and must no other');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j21"
-},
 {
 "id": "wf_cd774a026a",
 "ts": "2026-12-08T01:42:20-0500",
@@ -23336,6 +23335,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j4"
+},
+{
+"id": "wf_8de7b047ef",
+"ts": "2026-12-08T21:25:16-0500",
+"a": "imm",
+"b": "yaba_bukka_counter",
+"code": "imm.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(imm.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23439,5 +23449,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-08T21:03:42-0500"
+"updated": "2026-12-08T21:25:16-0500"
 }
