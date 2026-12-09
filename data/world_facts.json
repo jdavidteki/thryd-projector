@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_02391e1ff4",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "agbada.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_0da33dfe96",
 "kind": "consequence",
 "text": "ripple: agbada.receives(accra.state); agbada.set('joke', 'the bridge in a hamburg kitchen');",
@@ -905,6 +895,16 @@
 "run": "run-b9b963",
 "card": "j2",
 "other": "ttb"
+},
+{
+"id": "wf_2ef523da00",
+"kind": "consequence",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "juss.interactwith(agbada){ agbada.receives(juss.envelope); agbada.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "juss"
 }
 ],
 "danfo_speaker": [
@@ -1431,16 +1431,6 @@
 ],
 "isl": [
 {
-"id": "wt_1c3b8e260d",
-"kind": "func_call",
-"text": "The customer typed [[isl]] on run-cf203b j75.",
-"code": "[[isl]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j75",
-"other": null
-},
-{
 "id": "wt_677390c212",
 "kind": "func_call",
 "text": "The customer typed [[isl]] on run-606ed7 j1.",
@@ -1469,6 +1459,16 @@
 "run": "run-b9b963",
 "card": "j12",
 "other": null
+},
+{
+"id": "wf_ad469a0c50",
+"kind": "consequence",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the worm question at the isl, and Kunle reads the name twice.",
+"code": "ttb.interactwith(isl){ isl.receives(ttb.code); isl.remembers(ejiro, 'juju code'); isl.tucks(ttb, 'ttb note into the worm question'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2",
+"other": "ttb"
 },
 {
 "id": "wt_2ca7e23489",
@@ -3779,16 +3779,6 @@
 ],
 "friend": [
 {
-"id": "wf_684ccb9e7d",
-"kind": "consequence",
-"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(friend){ friend.receives(sports_ball.envelope); friend.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wf_24f8c62dab",
 "kind": "consequence",
 "text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
@@ -3827,6 +3817,16 @@
 "run": "run-b9b963",
 "card": "j3",
 "other": "love"
+},
+{
+"id": "wf_5f15804c68",
+"kind": "consequence",
+"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "imm.interactwith(friend){ friend.receives(imm.envelope); friend.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "imm"
 }
 ],
 "oyinboman": [
@@ -23018,39 +23018,6 @@
 },
 "consequences": [
 {
-"id": "wf_cadb011659",
-"ts": "2026-12-08T22:00:38-0500",
-"a": "diss",
-"b": "bed",
-"code": "diss.interactwith(bed){ bed.receives(diss.change); bed.remembers(taiwo, 'change'); }",
-"text": "The bed leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j9"
-},
-{
-"id": "wf_6ed03419e7",
-"ts": "2026-12-08T22:11:25-0500",
-"a": "game",
-"b": "called",
-"code": "game.interactwith(called){ called.receives(game.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_6914397424",
-"ts": "2026-12-08T22:15:06-0500",
-"a": "called",
-"b": "juniorboys",
-"code": "called.interactwith(juniorboys){ juniorboys.receives(called.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
-"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_60f2ea809c",
 "ts": "2026-12-08T22:16:58-0500",
 "a": "danfo_speaker",
@@ -23456,6 +23423,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w22"
+},
+{
+"id": "wf_2ef523da00",
+"ts": "2026-12-09T03:29:58-0500",
+"a": "juss",
+"b": "agbada",
+"code": "juss.interactwith(agbada){ agbada.receives(juss.envelope); agbada.remembers(bisola, 'brown envelope'); }",
+"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_ad469a0c50",
+"ts": "2026-12-09T03:32:43-0500",
+"a": "ttb",
+"b": "isl",
+"code": "ttb.interactwith(isl){ isl.receives(ttb.code); isl.remembers(ejiro, 'juju code'); isl.tucks(ttb, 'ttb note into the worm question'); }",
+"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the worm question at the isl, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j2"
+},
+{
+"id": "wf_5f15804c68",
+"ts": "2026-12-09T03:34:36-0500",
+"a": "imm",
+"b": "friend",
+"code": "imm.interactwith(friend){ friend.receives(imm.envelope); friend.remembers(bisola, 'brown envelope'); }",
+"text": "The friend leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23559,5 +23559,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T03:25:26-0500"
+"updated": "2026-12-09T03:34:36-0500"
 }
