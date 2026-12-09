@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_9b101628d5",
-"kind": "consequence",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the matches, which is still found.",
-"code": "egbe.interactwith(matches){ matches.receives(egbe.joke); matches.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1",
-"other": "egbe"
-},
-{
 "id": "wf_b7f9798a28",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "j17",
 "other": "danfo_speaker"
+},
+{
+"id": "wf_aae727770d",
+"kind": "consequence",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the matches, which is still found.",
+"code": "yaba_bukka_counter.interactwith(matches){ matches.receives(yaba_bukka_counter.rice); matches.remembers(bisola, 'plate of jollof rice'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4",
+"other": "yaba_bukka_counter"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -18939,26 +18939,6 @@
 ],
 "ejiro": [
 {
-"id": "wf_d0f331f32f",
-"kind": "consequence",
-"text": "The ejiro now remembers the laptop: Someone at the projector saw the laptop gets tangled up with Kunle.",
-"code": "laptop.interactwith(ejiro){ ejiro.receives(laptop.something); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "w6",
-"other": "laptop"
-},
-{
-"id": "wt_47421b4183",
-"kind": "func_call",
-"text": "The ejiro hears it (because person.rest(what=debby:Thing) from j16).",
-"code": "ejiro.hears(notnotnotnotyn_oct_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wf_a89ee8e60f",
 "kind": "consequence",
 "text": "The ejiro leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -18987,6 +18967,26 @@
 "run": "run-b9b963",
 "card": "j22",
 "other": "genius"
+},
+{
+"id": "wt_e06a49b35e",
+"kind": "state",
+"text": "Ejiro setoxytocins veryhigh. (state-only)",
+"code": "ejiro.setoxytocin('veryhigh');",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
+"other": null
+},
+{
+"id": "wt_46ba5f5b6e",
+"kind": "state",
+"text": "ejiro and veryhigh are entangled (contact, medium 0.58): what changes one shows lightly in the other.",
+"code": "ejiro.setoxytocin(veryhigh);",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j25",
+"other": "veryhigh"
 }
 ],
 "trvotn": [
@@ -22996,17 +22996,6 @@
 },
 "consequences": [
 {
-"id": "wf_79c9119672",
-"ts": "2026-12-08T20:13:51-0500",
-"a": "love",
-"b": "friend",
-"code": "love.interactwith(friend){ friend.receives(love.something); }",
-"text": "The friend now remembers the love: The customer typed [[love]] on run-606ed7 j3.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3"
-},
-{
 "id": "wf_3dca0ae5b0",
 "ts": "2026-12-08T20:16:36-0500",
 "a": "cooler",
@@ -23434,6 +23423,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j25"
+},
+{
+"id": "wf_aae727770d",
+"ts": "2026-12-09T02:05:19-0500",
+"a": "yaba_bukka_counter",
+"b": "matches",
+"code": "yaba_bukka_counter.interactwith(matches){ matches.receives(yaba_bukka_counter.rice); matches.remembers(bisola, 'plate of jollof rice'); }",
+"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j4"
 }
 ],
 "memories": [
@@ -23537,5 +23537,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T01:53:35-0500"
+"updated": "2026-12-09T02:05:19-0500"
 }
