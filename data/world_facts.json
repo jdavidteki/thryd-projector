@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wt_d3f339904c",
-"kind": "consequence",
-"text": "Ronke calls out the time, 9:46 pm, over the cooler, so the last sachets go before the hall is locked.",
-"code": "ronke.interactwith(pure_water_cooler){ ronke.calls(pure_water_cooler, 'closing time'); … }",
-"author": "cos",
-"run": "story-4b1689",
-"card": "j168",
-"other": "ronke"
-},
-{
 "id": "wf_0a9060027e",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the pure-water cooler, which is still carried home through the flood.",
@@ -843,6 +833,16 @@
 "run": "run-b9b963",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_9ece91d33d",
+"kind": "consequence",
+"text": "The pure water cooler now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"code": "laptop.interactwith(pure_water_cooler){ pure_water_cooler.receives(laptop.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22",
+"other": "laptop"
 },
 {
 "id": "wt_61e16c7796",
@@ -2003,16 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wt_5bd67274e3",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird arrives at the yaba bookshop.",
-"code": "bird.arrivesat(yaba_bookshop);",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w22",
-"other": null
-},
-{
 "id": "wf_c8eec4222f",
 "kind": "consequence",
 "text": "The bird leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
@@ -2031,6 +2021,16 @@
 "run": "run-788e05",
 "card": "w4",
 "other": null
+},
+{
+"id": "wf_bf7db59ad6",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(bird){ bird.receives(yaba_bookshop.receipt); bird.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -2851,16 +2851,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_cf63ff3a9d",
-"kind": "state",
-"text": "Cell phone sets technical: wove into a tapestry of tomorrow",
-"code": "cell_phone.set('technical', 'wove into a tapestry of tomorrow, fine. we will vote tomorrow');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_da0e03dfcd",
 "kind": "state",
 "text": "Cell phone receives life.mid.",
@@ -2889,6 +2879,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "uncle_ebo"
+},
+{
+"id": "wf_1cbd9daecd",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "game.interactwith(cell_phone){ cell_phone.receives(game.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "game"
 },
 {
 "id": "wt_775c701ecb",
@@ -23018,39 +23018,6 @@
 },
 "consequences": [
 {
-"id": "wf_4f63df2c0b",
-"ts": "2026-12-08T21:38:57-0500",
-"a": "yaba_bookshop",
-"b": "hands",
-"code": "yaba_bookshop.interactwith(hands){ hands.receives(yaba_bookshop.receipt); hands.remembers(bisola, 'senator receipt'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the hands, which is still washed before he ate with the elders.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_ae6f41c01a",
-"ts": "2026-12-08T21:39:55-0500",
-"a": "yaba_bookshop",
-"b": "plastic_sheet",
-"code": "yaba_bookshop.interactwith(plastic_sheet){ plastic_sheet.receives(yaba_bookshop.receipt); plastic_sheet.remembers(bisola, 'senator receipt'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the plastic sheet, which is still wet.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_0b19d8a2d2",
-"ts": "2026-12-08T21:57:00-0500",
-"a": "mean",
-"b": "sports_ball",
-"code": "mean.interactwith(sports_ball){ sports_ball.receives(mean.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sports ball, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_cadb011659",
 "ts": "2026-12-08T22:00:38-0500",
 "a": "diss",
@@ -23456,6 +23423,39 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j17"
+},
+{
+"id": "wf_1cbd9daecd",
+"ts": "2026-12-09T03:19:53-0500",
+"a": "game",
+"b": "cell_phone",
+"code": "game.interactwith(cell_phone){ cell_phone.receives(game.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
+},
+{
+"id": "wf_bf7db59ad6",
+"ts": "2026-12-09T03:24:28-0500",
+"a": "yaba_bookshop",
+"b": "bird",
+"code": "yaba_bookshop.interactwith(bird){ bird.receives(yaba_bookshop.receipt); bird.remembers(bisola, 'senator receipt'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j7"
+},
+{
+"id": "wf_9ece91d33d",
+"ts": "2026-12-09T03:25:26-0500",
+"a": "laptop",
+"b": "pure_water_cooler",
+"code": "laptop.interactwith(pure_water_cooler){ pure_water_cooler.receives(laptop.something); }",
+"text": "The pure water cooler now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22"
 }
 ],
 "memories": [
@@ -23559,5 +23559,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T03:18:02-0500"
+"updated": "2026-12-09T03:25:26-0500"
 }
