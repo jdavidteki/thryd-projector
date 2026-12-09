@@ -2537,16 +2537,6 @@
 ],
 "bus": [
 {
-"id": "wf_70b8c910d1",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bus, and Bisola reads the name twice.",
-"code": "fip.interactwith(bus){ bus.receives(fip.envelope); bus.remembers(bisola, 'brown envelope'); bus.tucks(fip, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6",
-"other": "fip"
-},
-{
 "id": "wt_e679644b8f",
 "kind": "func_call",
 "text": "Someone at the projector saw the bus get tangled up with the chair.",
@@ -2585,6 +2575,16 @@
 "run": "run-175d",
 "card": "w12",
 "other": null
+},
+{
+"id": "wf_ecd84a434d",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(bus){ bus.receives(people_scene.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-175d",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "hands": [
@@ -23218,17 +23218,6 @@
 },
 "consequences": [
 {
-"id": "wf_2ef523da00",
-"ts": "2026-12-09T03:29:58-0500",
-"a": "juss",
-"b": "agbada",
-"code": "juss.interactwith(agbada){ agbada.receives(juss.envelope); agbada.remembers(bisola, 'brown envelope'); }",
-"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_ad469a0c50",
 "ts": "2026-12-09T03:32:43-0500",
 "a": "ttb",
@@ -23656,6 +23645,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j17"
+},
+{
+"id": "wf_ecd84a434d",
+"ts": "2026-12-09T05:57:52-0500",
+"a": "people_scene",
+"b": "bus",
+"code": "people_scene.interactwith(bus){ bus.receives(people_scene.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-175d",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23759,5 +23759,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T05:55:06-0500"
+"updated": "2026-12-09T05:57:52-0500"
 }
