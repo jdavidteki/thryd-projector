@@ -3011,16 +3011,6 @@
 ],
 "laakl": [
 {
-"id": "wf_d91bbcbf6c",
-"kind": "consequence",
-"text": "The laakl now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(laakl){ laakl.receives(bus.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12",
-"other": "bus"
-},
-{
 "id": "wf_5d4c59a229",
 "kind": "consequence",
 "text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3059,6 +3049,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_91560d29a0",
+"kind": "consequence",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "diss.interactwith(laakl){ laakl.receives(diss.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6",
+"other": "diss"
 }
 ],
 "juniorboys": [
@@ -23008,17 +23008,6 @@
 },
 "consequences": [
 {
-"id": "wf_e804e91ee2",
-"ts": "2026-12-08T20:37:54-0500",
-"a": "egbe",
-"b": "juniorboys",
-"code": "egbe.interactwith(juniorboys){ juniorboys.receives(egbe.joke); juniorboys.remembers(bisola, 'boss joke'); }",
-"text": "The juniorboys leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1"
-},
-{
 "id": "wf_b28035a452",
 "ts": "2026-12-08T20:41:31-0500",
 "a": "tie",
@@ -23446,6 +23435,17 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j6"
+},
+{
+"id": "wf_91560d29a0",
+"ts": "2026-12-09T02:30:46-0500",
+"a": "diss",
+"b": "laakl",
+"code": "diss.interactwith(laakl){ laakl.receives(diss.envelope); laakl.remembers(bisola, 'brown envelope'); }",
+"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23549,5 +23549,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T02:14:26-0500"
+"updated": "2026-12-09T02:30:46-0500"
 }
