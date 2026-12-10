@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_14a8c0ab59",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"code": "reality.interactwith(matches){ matches.receives(reality.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "reality"
-},
-{
 "id": "wf_b0fa407e3a",
 "kind": "consequence",
 "text": "The plastic sheet ends up with the matches, still wet.",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "kweshon"
+},
+{
+"id": "wf_f60cdf50cf",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"code": "wsr.interactwith(matches){ matches.receives(wsr.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "wsr"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23796,17 +23796,6 @@
 },
 "consequences": [
 {
-"id": "wf_ef8bdb2f3f",
-"ts": "2026-12-10T05:58:35-0500",
-"a": "danfo_stuck_third",
-"b": "red_white_cap",
-"code": "danfo_stuck_third.interactwith(red_white_cap){ red_white_cap.receives(danfo_stuck_third.hand); red_white_cap.remembers(titi, 'hand'); }",
-"text": "The red white cap leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
 "id": "wt_bf9f2620b0",
 "ts": "2026-12-10T06:03:31-0500",
 "a": null,
@@ -24234,6 +24223,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w27"
+},
+{
+"id": "wf_f60cdf50cf",
+"ts": "2026-12-10T07:23:42-0500",
+"a": "wsr",
+"b": "matches",
+"code": "wsr.interactwith(matches){ matches.receives(wsr.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24337,5 +24337,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T07:15:23-0500"
+"updated": "2026-12-10T07:23:42-0500"
 }
