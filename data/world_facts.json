@@ -4391,16 +4391,6 @@
 ],
 "bow": [
 {
-"id": "wf_53181eb245",
-"kind": "consequence",
-"text": "The bow now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
-"code": "omo.interactwith(bow){ bow.receives(omo.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w27",
-"other": "omo"
-},
-{
 "id": "wt_cc88583888",
 "kind": "state",
 "text": "Bow interacts with ats.",
@@ -4439,6 +4429,16 @@
 "run": "run-0bd7c0",
 "card": "j11",
 "other": "red_white_cap"
+},
+{
+"id": "wf_9df672395f",
+"kind": "consequence",
+"text": "The bow now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
+"code": "laptop.interactwith(bow){ bow.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": "laptop"
 }
 ],
 "crown": [
@@ -21439,6 +21439,16 @@
 "run": "run-ff3591",
 "card": "w14",
 "other": "tie"
+},
+{
+"id": "wf_40f5cf99ba",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the cardi king women.",
+"code": "true_love.interactwith(cardi_king_women){ cardi_king_women.receives(true_love.envelope); cardi_king_women.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "true_love"
 }
 ],
 "old_men_see": [
@@ -23850,28 +23860,6 @@
 },
 "consequences": [
 {
-"id": "wt_1fc39ac97d",
-"ts": "2026-12-10T06:32:50-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(thryd.centimeters); zuzu.set('zuzu', 'to your left would be wrong, whistling without anyone catching the moment');",
-"text": "ripple: zuzu.receives(thryd.centimeters); zuzu.set('zuzu', 'to your left would be wrong, whistling without anyone catching the moment');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j30"
-},
-{
-"id": "wf_af3b0af98f",
-"ts": "2026-12-10T06:33:27-0500",
-"a": "kerosene_lamp",
-"b": "omo",
-"code": "kerosene_lamp.interactwith(omo){ kerosene_lamp.db.copyto(omo); omo.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"text": "The kerosene lamp ends up with the omo, still lit.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
 "id": "wf_156e895fbb",
 "ts": "2026-12-10T06:39:04-0500",
 "a": "danfo_speaker",
@@ -24288,6 +24276,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_40f5cf99ba",
+"ts": "2026-12-10T18:24:14-0500",
+"a": "true_love",
+"b": "cardi_king_women",
+"code": "true_love.interactwith(cardi_king_women){ cardi_king_women.receives(true_love.envelope); cardi_king_women.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the cardi king women.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
+},
+{
+"id": "wf_9df672395f",
+"ts": "2026-12-10T18:25:13-0500",
+"a": "laptop",
+"b": "bow",
+"code": "laptop.interactwith(bow){ bow.receives(laptop.something); }",
+"text": "The bow now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w33"
 }
 ],
 "memories": [
@@ -24391,5 +24401,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T18:22:22-0500"
+"updated": "2026-12-10T18:25:13-0500"
 }
