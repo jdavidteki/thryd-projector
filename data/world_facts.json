@@ -4183,16 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wf_75fb189fd0",
-"kind": "consequence",
-"text": "The ats leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"code": "sheep.interactwith(ats){ ats.receives(sheep.number); ats.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wt_e19efbb8f9",
 "kind": "consequence",
 "text": "ripple: ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
@@ -4221,6 +4211,16 @@
 "run": "run-0bd7c0",
 "card": "j22",
 "other": null
+},
+{
+"id": "wf_400386744b",
+"kind": "consequence",
+"text": "The ats now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"code": "laptop.interactwith(ats){ ats.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w22",
+"other": "laptop"
 },
 {
 "id": "wt_1e83690303",
@@ -4741,16 +4741,6 @@
 ],
 "sessy": [
 {
-"id": "wt_a857d6c47f",
-"kind": "state",
-"text": "Sessy love hawk: sessy hawk tuaahhh",
-"code": "sessy.love(hawk);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_fc0dc02ad8",
 "kind": "state",
 "text": "Sessy sets chair: the chair is made of stds",
@@ -4789,6 +4779,16 @@
 "run": "run-0bd7c0",
 "card": "j22",
 "other": null
+},
+{
+"id": "wf_ba89b4f726",
+"kind": "consequence",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "kweshon.interactwith(sessy){ sessy.receives(kweshon.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "kweshon"
 }
 ],
 "mushin_mechanic_bay": [
@@ -23532,28 +23532,6 @@
 },
 "consequences": [
 {
-"id": "wt_cd2eb99eb5",
-"ts": "2026-12-10T02:05:30-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.grok); ats.set('grok', 'juniorboys remember wan, happening, brown envelope');",
-"text": "ripple: ats.receives(apapa_container_yard.grok); ats.set('grok', 'juniorboys remember wan, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20"
-},
-{
-"id": "wt_530f022138",
-"ts": "2026-12-10T02:05:30-0500",
-"a": null,
-"b": "bird",
-"code": "bird.receives(ats.grok); bird.set('grok', 'juniorboys remember wan, happening, brown envelope');",
-"text": "ripple: bird.receives(ats.grok); bird.set('grok', 'juniorboys remember wan, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20"
-},
-{
 "id": "wt_5a5111653d",
 "ts": "2026-12-10T02:05:30-0500",
 "a": null,
@@ -23970,6 +23948,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j23"
+},
+{
+"id": "wf_400386744b",
+"ts": "2026-12-10T03:08:26-0500",
+"a": "laptop",
+"b": "ats",
+"code": "laptop.interactwith(ats){ ats.receives(laptop.something); }",
+"text": "The ats now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w22"
+},
+{
+"id": "wf_ba89b4f726",
+"ts": "2026-12-10T03:11:48-0500",
+"a": "kweshon",
+"b": "sessy",
+"code": "kweshon.interactwith(sessy){ sessy.receives(kweshon.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24073,5 +24073,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T03:07:31-0500"
+"updated": "2026-12-10T03:11:48-0500"
 }
