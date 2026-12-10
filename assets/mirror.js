@@ -1,6 +1,6 @@
-/* #thryd MIRROR (v720): agenda replay on autopilot. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
-   film/step modes, speed 0.25x-4x, scrub, keys [ ] . space, liveview GIFs on 🎥 picks, story-map path,
-   growth recap ("your control"), Hold only if recorded, fork, notes, auto-continue to the next agenda. */
+/* #thryd MIRROR (v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
+   [[god]] panel centred over the stage on autopilot: seat line, card, picked lines, typed code typing into the input,
+   sent ✓, story-map dots s → Hold, ⏪ ⏸ ⏩, scrub, speed 0.25x-4x, notes, Fork from here, lock recap, auto-continue. */
 (function(root){
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -8,99 +8,139 @@ function tokenFrom(search){var r='',m='';try{var q=new URLSearchParams(search||'
   if(m!=='mirror'&&m!=='replay')return '';if(!/^rp_[A-Za-z0-9_-]{8,80}$/.test(r))return '';return r;}
 function replayUrl(t){return 'data/replays/'+encodeURIComponent(t)+'.json';}
 function tc(ms){var s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function tc4(ms){var s=Math.floor(ms/1000),f=Math.floor((ms%1000)/40);function p(n){return String(n).padStart(2,'0');}return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+':'+p(f);}
 function stripNum(s){return String(s||'').replace(/\s+/g,' ').trim();}
-function isPick(label,picks){var L=stripNum(label).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim();
-  if(!L)return -1;
-  return picks.findIndex(function(p){var P=stripNum(p).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim();return P&&(P.indexOf(L)>=0||L.indexOf(P)>=0);});}
+function clean(s){return stripNum(s).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim();}
+function isPick(label,picks){var L=clean(label);if(!L){var RL=stripNum(label);if(!RL)return -1;return picks.findIndex(function(p){return stripNum(p)===RL;});}
+  return picks.findIndex(function(p){var P=clean(p);return P&&(P.indexOf(L)>=0||L.indexOf(P)>=0);});}
 var SPEEDS=[0.25,0.5,1,1.5,2,3,4];
 function nextSpeed(s,dir){var k=SPEEDS.indexOf(s);if(k<0)k=2;k=Math.max(0,Math.min(SPEEDS.length-1,k+dir));return SPEEDS[k];}
-function nextToken(idx,cur){var v=Object.keys(idx||{}).sort().map(function(k){return idx[k];});var k=v.indexOf(cur);if(k<0||v.length<2)return '';return v[(k+1)%v.length];}
-var api={esc:esc,tokenFrom:tokenFrom,replayUrl:replayUrl,tc:tc,isPick:isPick,nextSpeed:nextSpeed,nextToken:nextToken,SPEEDS:SPEEDS};
+function order(idx){return Array.isArray(idx)?idx.slice():Object.keys(idx||{}).sort().map(function(k){return idx[k];});}
+function nextToken(idx,cur){var v=order(idx);var k=v.indexOf(cur);if(k<0||v.length<2)return '';return v[(k+1)%v.length];}
+function tagsIn(s){return (String(s||'').match(/\[\[[^\]]+\]\]|#[A-Za-z0-9_]+/g)||[]);}
+function stats(D){var J=(D.steps||[]).filter(function(s){return s.kind==='job';}),tags={},calls=0,typed=0,lvp=0;
+  J.forEach(function(s){(s.picks||[]).concat([s.typed||'']).forEach(function(x){tagsIn(x).forEach(function(t){tags[t]=1;});});
+    if(s.typed){typed++;calls+=String(s.typed).split(';').filter(function(x){return x.trim();}).length;}
+    if(s.gif&&(s.picks||[]).some(function(p){return /🎥|📷/.test(p);}))lvp++;});
+  var g=D.growth||{};return {tags:Object.keys(tags).length,calls:calls,typed:typed,forced:g.forced,miracles:g.miracles,cr:g.changereality,lva:J.filter(function(s){return s.gif;}).length,lvp:lvp,picks:g.picks,jobs:J.length};}
+var api={esc:esc,tokenFrom:tokenFrom,replayUrl:replayUrl,tc:tc,tc4:tc4,isPick:isPick,nextSpeed:nextSpeed,nextToken:nextToken,stats:stats,SPEEDS:SPEEDS};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;}
 if(typeof document==='undefined')return;
-var D=null,TOK='',el=null,i=0,sub=0,timer=0,paused=false,speed=1,started=0,film=true,cd=0,cdT=0,IDX={};
+var AG=[],D=null,TOK='',el=null,i=0,sub=0,timer=0,paused=false,speed=1,started=0,cd=0,cdT=0,REC=[],stopAfter=false;
 var BOOT_SEARCH=location.search;
 function cur(){return tokenFrom(location.search)?location.search:BOOT_SEARCH;}
 function wants(){return !!tokenFrom(cur());}
 function hideDemo(){['pick','slide'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});document.body.classList.add('arp-on');}
 function $(q){return el&&el.querySelector(q);}
 function build(){el=document.createElement('div');el.id='arp';
-  el.innerHTML='<div class="arp-head"><span class="arp-badge">● REC</span><b>MIRROR</b><span class="arp-tc">00:00</span><button class="arp-min" data-a="min" title="minimise">▁</button></div>'+
-  '<div class="arp-meta"></div><div class="arp-body"></div>'+
-  '<div class="arp-deck"><div class="arp-map" title="story map: tap a card to jump"></div>'+
+  el.innerHTML='<div class="arp-head"><span class="arp-god">[[god]]</span><span class="arp-pill arp-recb"><i class="arp-recdot"></i> MIRROR · autopilot <span class="arp-tc">00:00:00:00</span></span><span class="arp-dots">······</span><span class="arp-pill arp-milk">🥛 milk</span><span class="arp-pill arp-spice">🔥 1</span><button class="arp-agbtn" data-a="agendas" title="all your agendas">▦ agendas</button><span class="arp-faint">Share</span><span class="arp-faint">Prev</span></div>'+
+  '<div class="arp-body"></div>'+
+  '<div class="arp-menu"><span>⊕ New</span><span>✎ Draw</span><span>✦ Prayers</span><span>⚖ Court</span><span>◎ Real life</span><span class="arp-menuag" data-a="agendas">▦ Agendas</span><span>··· More</span><span class="arp-livebtn">◉ Live</span></div>'+
+  '<div class="arp-menu arp-menu2"><span>🔒 Lock now</span><span>✧ Make the Hold</span><span>🐦 Show lines as tweets</span><span>📣 Publish</span></div>'+
+  '<div class="arp-mapwrap"><span class="arp-moves"></span><div class="arp-map"></div></div>'+
+  '<div class="arp-ctl"><button class="arp-sq" data-a="prev" title="back (← or [)">⏪</button><button class="arp-sq arp-pp" data-a="pp" title="play/pause (space)">⏸</button><button class="arp-sq" data-a="next" title="forward (→ or ])">⏩</button>'+
   '<input class="arp-scrub" type="range" min="1" max="1" value="1" aria-label="scrub">'+
-  '<div class="arp-ctl"><button data-a="prev" title="back ([)">⏮</button><button data-a="pp" title="play/pause (space)">⏸</button><button data-a="next" title="forward (])">⏭</button>'+
-  '<button data-a="mode" title="film plays on its own; step waits for ⏭ (.)">🎞 film</button>'+
-  '<label class="arp-sp">⏱ <input type="range" min="0" max="6" step="1" value="2" aria-label="speed"><span>1x</span></label>'+
-  '<span class="arp-prog"></span></div>'+
-  '<div class="arp-ctl2"><button data-a="fork" title="copy a fork line">🍴 fork</button><button data-a="note" title="your notes for this card (kept on this device)">📝 note</button></div></div>';
+  '<span class="arp-gap"></span><input class="arp-speed" type="range" min="0" max="6" step="1" value="2" aria-label="speed"><span class="arp-spv">1×</span>'+
+  '<button class="arp-tag" data-a="note">✎ notes</button><button class="arp-tag arp-fork" data-a="fork">⑂ Fork from here</button></div>';
   document.body.appendChild(el);
-  el.addEventListener('click',onClick);
+  el.addEventListener('click',onClick);el.addEventListener('change',onChange);
   $('.arp-scrub').addEventListener('input',function(e){go(parseInt(e.target.value,10)-1,true);});
-  $('.arp-sp input').addEventListener('input',function(e){speed=SPEEDS[+e.target.value]||1;$('.arp-sp span').textContent=speed+'x';});
+  $('.arp-speed').addEventListener('input',function(e){speed=SPEEDS[+e.target.value]||1;$('.arp-spv').textContent=speed+'×';});
   document.addEventListener('keydown',onKey);
-  setInterval(function(){if(!paused&&started&&el)$('.arp-tc').textContent=tc(Date.now()-started);},500);}
-function setSpeed(s){speed=s;var r=$('.arp-sp input');if(r)r.value=SPEEDS.indexOf(s);$('.arp-sp span').textContent=s+'x';}
+  setInterval(function(){if(!paused&&started&&el)$('.arp-tc').textContent=tc4(Date.now()-started);},80);}
+function setSpeed(s){speed=s;$('.arp-speed').value=SPEEDS.indexOf(s);$('.arp-spv').textContent=s+'×';}
 function onKey(e){if(!el||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
-  if(e.key==='['){go(Math.max(0,i-1),true);}else if(e.key===']'){go(i+1,true);}
+  if(e.key==='['||e.key==='ArrowLeft'){go(Math.max(0,i-1),true);}else if(e.key===']'||e.key==='ArrowRight'){go(i+1,true);}
   else if(e.key==='.'){step();}else if(e.key===' '){e.preventDefault();toggle();}
   else if(e.key==='-'){setSpeed(nextSpeed(speed,-1));}else if(e.key==='+'||e.key==='='){setSpeed(nextSpeed(speed,1));}}
-function toggle(){paused=!paused;$('[data-a=pp]').textContent=paused?'▶':'⏸';if(!paused)tick();}
+function toggle(){paused=!paused;$('.arp-pp').textContent=paused?'▶':'⏸';if(!paused)tick();else clearTimeout(timer);}
 function step(){var s=D.steps[i];if(sub<maxSub(s)){sub++;render();}else go(i+1,true);}
+function forkText(){var s=D.steps[i]||{};var J=D.steps.slice(0,i+1).filter(function(x){return x.kind==='job';});
+  return 'fork '+(D.run||'')+' from '+(s.card||'')+'\n'+JSON.stringify({parent_run:D.run,parent_token:TOK,from_card:s.card,seeded_through:J.map(function(x){return {card:x.card,picks:x.picks,typed:x.typed||undefined};})},null,1);}
 function onClick(e){var t=e.target.closest&&e.target.closest('[data-a],[data-go]');if(!t)return;
   if(t.dataset.go!=null){go(+t.dataset.go,true);return;}
   var a=t.dataset.a;
   if(a==='pp')toggle();else if(a==='next')go(i+1,true);else if(a==='prev')go(Math.max(0,i-1),true);
-  else if(a==='mode'){film=!film;t.textContent=film?'🎞 film':'👣 step';if(film&&!paused)tick();else clearTimeout(timer);}
-  else if(a==='min'){el.classList.toggle('arp-small');}
-  else if(a==='fork'){var line='fork '+(D.run||'')+' from '+((D.steps[i]||{}).card||'');try{navigator.clipboard.writeText(line);}catch(x){}t.textContent='✔ copied: '+line;setTimeout(function(){t.textContent='🍴 fork';},2500);}
-  else if(a==='note'){var k='thryd_mirror_note_'+TOK+'_'+((D.steps[i]||{}).card||'');var v=prompt('note for '+((D.steps[i]||{}).card||'')+' (kept on this device)',localStorage.getItem(k)||'');if(v!=null){localStorage.setItem(k,v);render();}}
-  else if(a==='stay'){cancelCd();}
-  else if(a==='goon'){cancelCd();nextAgenda();}}
+  else if(a==='fork'){var tx=forkText();try{navigator.clipboard.writeText(tx);}catch(x){}
+    var m=document.createElement('div');m.className='arp-modal';m.innerHTML='<div class="arp-mh">⑂ Fork from here</div><div class="arp-ms">Paste this in your #thryd chat. It starts a new agenda from this card and keeps everything before it.</div><pre>'+esc(tx)+'</pre><div><button data-a="mclose">Close</button> <span class="arp-ok">Copied</span></div>';el.appendChild(m);}
+  else if(a==='mclose'){var mm=$('.arp-modal');if(mm)mm.remove();}
+  else if(a==='note'){var k='thryd_mirror_note_'+TOK+'_'+((D.steps[i]||{}).card||'');var v=prompt('notes for '+((D.steps[i]||{}).card||'')+' (kept on this device)',localStorage.getItem(k)||'');if(v!=null){localStorage.setItem(k,v);render();}}
+  else if(a==='stay'){cancelCd();}else if(a==='goon'){cancelCd();nextAgenda();}
+  else if(a==='first'){cancelCd();switchTo(REC[0]);}
+  else if(a==='agendas'){picker();}
+  else if(a==='pick'){var pk=$('.arp-picker');if(pk)pk.remove();cancelCd();switchTo(t.dataset.t);}
+  else if(a==='pclose'){var pk2=$('.arp-picker');if(pk2)pk2.remove();}}
+function agLabel(t){var x=AG.find(function(a){return a.token===t;});return x?(x.run+' · '+String(x.played||'').slice(0,10)+' · '+(x.s||'?')+' → '+(x.d||'?')+' · '+x.jobs+' jobs'):t;}
+function picker(){var old=$('.arp-picker');if(old){old.remove();return;}var m=document.createElement('div');m.className='arp-picker';
+  m.innerHTML='<div class="arp-mh">▦ your agendas ('+REC.length+') <button data-a="pclose">×</button></div><div class="arp-ms">newest first · tap one to rematch it · autopilot runs on through all of them</div>'+REC.map(function(t,k){var x=AG.find(function(a){return a.token===t;})||{run:t};return '<button class="arp-agrow'+(t===TOK?' cur':'')+'" data-a="pick" data-t="'+esc(t)+'"><b>'+(k+1)+'</b><span>'+esc(x.run)+'</span><span>'+esc(String(x.played||'').slice(0,10))+'</span><span class="arp-agsd">'+esc((x.s||'?')+' → '+(x.d||'?'))+'</span><span>'+esc(x.jobs||'')+' jobs'+(x.hold?' · 🕊️':'')+(x.gifs?' · 🎥'+x.gifs:'')+'</span></button>';}).join('');
+  el.appendChild(m);var c=m.querySelector('.cur');if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'center'});}catch(e){}}
+function onChange(e){var t=e.target;if(t.classList.contains('arp-cmp')&&t.value){cancelCd();switchTo(t.value);}if(t.classList.contains('arp-stop')){stopAfter=t.checked;if(stopAfter)cancelCd();}}
 function note(s){try{return localStorage.getItem('thryd_mirror_note_'+TOK+'_'+s.card)||'';}catch(e){return '';}}
-function map(){var h=D.steps.map(function(s,k){var cls=(k<i?'done':'')+(k===i?' now':'')+(s.gif?' lv':'')+(s.typed?' ty':'');
-  return '<button class="arp-dot '+cls+'" data-go="'+k+'" title="'+esc(s.card+(s.when?' · '+s.when:''))+'">'+esc(s.card)+'</button>';}).join('<i></i>');
-  var m=$('.arp-map');m.innerHTML=h;var n=m.querySelector('.now');if(n&&n.scrollIntoView)try{n.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
-function recap(){var g=D.growth||{};var h='<div class="arp-card arp-recap"><div class="arp-when">lock · your control</div>'+
-  '<div class="arp-grow">'+[['jobs',g.jobs],['lines picked',g.picks],['typed code',g.typed],['forced !',g.forced],['miracles',g.miracles],['🎥 liveviews',g.liveviews],['changereality',g.changereality]].filter(function(x){return x[1]!=null;}).map(function(x){return '<div><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>';}).join('')+'</div>'+
-  '<div class="arp-hold"><div class="arp-when">🕊️ [[poetry]]</div>'+(D.hold?'<div class="arp-holdt">'+esc(D.hold)+'</div>':'<i>not recorded</i>')+'</div>';
-  var nt=nextToken(IDX,TOK);
-  if(nt&&film)h+='<div class="arp-cd">next agenda in <b>'+cd+'</b>s <button data-a="goon">go now</button> <button data-a="stay">cancel</button></div>';
-  return h+'</div>';}
+function map(){var N=D.steps.length,lo=Math.max(0,Math.min(i-5,N-11)),hi=Math.min(N,lo+11),idx=[];for(var k=lo;k<hi;k++)idx.push(k);
+  if(idx[0]!==0)idx[0]=0;if(idx[idx.length-1]!==N-1)idx[idx.length-1]=N-1;
+  var pct=idx.length>1?Math.max(0,idx.findIndex(function(k){return k>=i;}))/(idx.length-1)*100:0;
+  $('.arp-map').innerHTML='<i class="arp-line"><b style="width:'+pct+'%"></b></i>'+idx.map(function(k){var s=D.steps[k];var lab=s.kind==='lock'?'Hold':(s.card==='s'?'s:':s.card);
+    return '<button class="arp-dot '+(k<i?'done':'')+(k===i?' now':'')+(s.gif?' lv':'')+'" data-go="'+k+'" title="'+esc(s.card+(s.when?' · '+s.when:''))+'"><u></u><span>'+esc(lab)+'</span></button>';}).join('');
+  var s=D.steps[i]||{};$('.arp-moves').textContent=(D.counter||'Moves')+' '+(s.moves!=null?s.moves:seats(i));}
+function seats(n){var c=0;for(var k=0;k<=n&&k<D.steps.length;k++)c+=(D.steps[k].picks||[]).length;return c;}
+function cmpSelect(){return '<select class="arp-cmp"><option value="">compare with my earlier agenda…</option>'+REC.filter(function(t){return t!==TOK;}).map(function(t){return '<option value="'+esc(t)+'">'+esc(agLabel(t))+'</option>';}).join('')+'</select>';}
+function recap(){var S=stats(D);var rows=[['lines you picked',S.picks],['tags you used',S.tags],['code calls logged',S.calls],['code calls from your picks or notes',S.typed],['forced !',S.forced],['miracles logged',S.miracles],['changereality',S.cr],['🎥 liveviews',S.lva+' archived · '+S.lvp+' picked']];
+  var h='<div class="arp-recap"><div class="arp-rh">your control · '+esc(D.run||'')+'</div><table>'+rows.filter(function(r){return r[1]!=null;}).map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>'+
+    '<div class="arp-hold"><span class="arp-rh">🕊️ [[poetry]]</span> '+(D.hold?'<div class="arp-holdt">'+esc(String(D.hold).replace(/\*\*/g,''))+'</div>':'<i>not recorded</i>')+'</div>'+cmpSelect()+'</div>';
+  var nt=REC[REC.indexOf(TOK)+1];
+  if(nt&&!stopAfter)h+='<div class="arp-box"><div class="arp-rh">NEXT AGENDA IN <b class="arp-cdn">'+cd+'</b>s</div><button data-a="goon">▶ go now</button> <button data-a="stay">cancel</button></div>';
+  else h+='<div class="arp-box"><div class="arp-rh">THAT\'S ALL YOUR AGENDAS</div><button data-a="first">↺ play from the first again</button> <label><input type="checkbox" class="arp-stop"'+(stopAfter?' checked':'')+'> stop after this one</label></div>';
+  return h;}
 function render(){var s=D.steps[i];if(!s)return;var b=$('.arp-body'),h='';
-  $('.arp-meta').textContent=(D.run||'')+' · '+(D.s_word||'')+' → '+(D.d_word||'')+(D.spice?' · '+D.spice:'');
-  $('.arp-prog').textContent=(i+1)+'/'+D.steps.length;var sc=$('.arp-scrub');sc.max=D.steps.length;sc.value=i+1;
-  if(s.kind==='job'){var picks=s.picks||[],shown=Math.min(sub,picks.length);
-    h+='<div class="arp-card"><div class="arp-when">'+esc(s.card)+(s.when?' · '+esc(s.when):'')+(s.cast&&s.cast.length?' · '+esc(s.cast.join(', ')):'')+'</div><div class="arp-prompt">'+esc(s.prompt)+'</div>';
-    var opts=s.options||[];
-    h+='<ol class="arp-opts">'+opts.map(function(o){var k=isPick(o.label,picks.slice(0,shown));return '<li class="'+(k>=0?'on':'')+'">'+esc(o.label)+'</li>';}).join('')+'</ol>';
-    if(shown)h+='<div class="arp-picks">'+picks.slice(0,shown).map(function(p){return '<div>✔ '+esc(p)+'</div>';}).join('')+'</div>';
-    if(s.gif&&sub>=1)h+='<figure class="arp-lv"><img src="'+esc(s.gif)+'" alt="🎥 liveview '+esc(s.card)+'" loading="lazy"><figcaption>🎥 liveview · '+esc(s.card)+'</figcaption></figure>';
-    if(sub>picks.length&&s.typed){var full=String(s.typed),n=sub>picks.length+1?full.length:Math.max(1,Math.ceil(full.length*0.5));h+='<pre class="arp-code">&gt; '+esc(full.slice(0,n))+(n<full.length?'▍':'')+'</pre>';}
-    if(sub>picks.length+1&&s.narration)h+='<div class="arp-narr">'+esc(s.narration)+'</div>';
-    var nt=note(s);if(nt)h+='<div class="arp-note">📝 '+esc(nt)+'</div>';
-    h+='</div>';}
+  $('.arp-spice').textContent=(D.spice?String(D.spice).replace(/[^🌶️🔥]/gu,'').slice(0,6)||'🔥':'🔥')+' '+((D.steps.filter(function(x){return x.kind==='job';})).length);
+  var sc=$('.arp-scrub');sc.max=D.steps.length;sc.value=i+1;
+  if(s.kind==='job'){var picks=s.picks||[],shown=Math.min(sub,picks.length),J=D.steps.filter(function(x){return x.kind==='job';}),jn=J.indexOf(s)+1;
+    if(sub>picks.length+1)h+='<div class="arp-seat">✓ '+esc(s.card)+' seated · '+(s.cast&&s.cast.length?esc(s.cast.slice(0,2).join(' & '))+' · ':'')+'Moves: '+seats(i)+' · '+jn+'/'+J.length+' seated</div>'+(s.narration?'<div class="arp-note0">'+esc(s.narration)+'</div>':'');
+    var pr=String(s.prompt||'').replace(/^j\d+:\s*/,'');
+    h+='<div class="arp-card"><span class="arp-badge">'+esc(s.card)+'</span> '+esc(pr)+'</div>';
+    if(s.when)h+='<div class="arp-help">'+esc(s.when)+(s.cast&&s.cast.length?' · '+esc(s.cast.join(', ')):'')+'</div>';
+    h+='<div class="arp-opts">'+(s.options||[]).map(function(o){var k=isPick(o.label,picks.slice(0,shown));return '<div class="arp-opt'+(k>=0?' on':'')+(k>=0&&k===shown-1&&sub<=picks.length?' arp-land arp-newest':'')+(/🎥|📷/.test(o.label)?' arp-lvopt':'')+'"><span>'+esc(o.label)+'</span>'+(k>=0?'<b class="arp-ord">'+(k+1)+'</b>':'')+'</div>';}).join('')+'</div>';
+    if(s.gif&&shown)h+='<figure class="arp-lv"><img src="'+esc(s.gif)+'" alt="🎥 liveview '+esc(s.card)+'"><figcaption>🎥 liveview · '+esc(s.card)+'</figcaption></figure>';
+    var full=String(s.typed||''),n=sub>picks.length+1?full.length:(sub>picks.length?Math.ceil(full.length*0.5):0),sent=sub>picks.length+1;
+    h+='<div class="arp-input"><span class="arp-in'+(n?'':' ph')+'">'+(n?esc(full.slice(0,n))+(n<full.length?'▍':''):'or type your own line')+'</span>'+(sent?'<span class="arp-st">✓ seated'+(s.narration?' · '+esc(String(s.narration).slice(0,60)):' · seat message not recorded')+'</span><span class="arp-sent">sent ✓</span>':'<span class="arp-send">#thryd</span>')+'</div>';
+    if(full&&n)h+='<pre class="arp-codecol"><b>code</b>'+esc(full.split(';').filter(function(x){return x.trim();}).slice(0,sent?99:1).map(function(x){return x.trim()+';';}).join('\n'))+'</pre>';
+    if(sub>picks.length+2)h+='<div class="arp-why"><b>why the next card came up</b>'+(s.narration?esc(s.narration):'<i>not recorded</i>')+'</div>';
+    var nt=note(s);if(nt)h+='<div class="arp-mynote">✎ '+esc(nt)+'</div>';}
   else if(s.kind==='lock'){h+=recap();}
-  else{h+='<div class="arp-card"><div class="arp-when">'+esc(s.card)+':</div><div class="arp-prompt">'+esc(s.text||'')+'</div></div>';}
-  b.innerHTML=h;b.scrollTop=b.scrollHeight;map();}
+  else if(s.card==='s'){h+='<div class="arp-card"><span class="arp-badge">s:</span> '+esc(s.text||'')+'</div><div class="arp-mono">destination · d: '+esc((D.steps[1]||{}).text||'')+'</div><div class="arp-mono">'+esc(D.run||'')+' · m '+esc(((D.steps[2]||{}).text)||'')+'</div><div class="arp-mono">Your agenda, played back by the [[god]] panel on autopilot. ► plays it like a film; ← → step card by card.</div>';}
+  else{h+='<div class="arp-card"><span class="arp-badge">'+esc(s.card)+':</span> '+esc(s.text||'')+'</div>';}
+  b.innerHTML=h;b.scrollTop=(s.kind==='job'&&sub>((s.picks||[]).length+1))?b.scrollHeight:0;map();ghostTo(s);}
+var G=null;function ghost(){if(G)return G;G=document.createElement('div');G.className='arp-ghost';G.innerHTML='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2l14 9-6 1.2L8 19z" fill="#f0b35a" stroke="#1a1206" stroke-width="1.2"/></svg>';document.body.appendChild(G);return G;}
+function ghostTo(s){if(!el||!s||s.kind!=='job')return;var t=$('.arp-newest')||(sub===(s.picks||[]).length+2?$('.arp-sent'):null)||(sub===(s.picks||[]).length+1?$('.arp-in'):null);if(!t){if(G)G.classList.remove('on');return;}
+  var r=t.getBoundingClientRect(),x=r.left+Math.min(r.width-20,r.width*0.7),y=r.top+r.height/2,g=ghost();g.classList.add('on');g.style.transform='translate('+x+'px,'+y+'px)';
+  setTimeout(function(){g.classList.add('press');var rp=document.createElement('div');rp.className='arp-ripple';rp.style.left=(x+3)+'px';rp.style.top=(y+3)+'px';document.body.appendChild(rp);setTimeout(function(){rp.remove();g.classList.remove('press');},600);},560);}
 function maxSub(s){return s.kind==='job'?(s.picks||[]).length+3:1;}
-function cancelCd(){clearInterval(cdT);cdT=0;cd=0;var c=$('.arp-cd');if(c)c.textContent='auto-continue cancelled';}
-function nextAgenda(){var nt=nextToken(IDX,TOK);if(!nt)return;var q=new URLSearchParams(location.search);q.set('mode','mirror');q.set('r',nt);q.delete('step');
-  try{history.replaceState(null,'','?'+q.toString());}catch(e){}BOOT_SEARCH='?'+q.toString();load(nt);}
-function go(n,user){clearInterval(cdT);cdT=0;i=((n%D.steps.length)+D.steps.length)%D.steps.length;sub=user?0:0;render();if(user&&film&&!paused){clearTimeout(timer);timer=setTimeout(tick,1800/speed);}}
-function startCd(){if(cdT||!nextToken(IDX,TOK))return false;cd=5;render();cdT=setInterval(function(){cd--;var c=$('.arp-cd b');if(c)c.textContent=cd;if(cd<=0){clearInterval(cdT);cdT=0;nextAgenda();}},1000);return true;}
-function tick(){clearTimeout(timer);if(paused||!D||!film)return;var s=D.steps[i];
-  if(sub<maxSub(s)){sub++;}else if(s.kind==='lock'){if(startCd())return;i=0;sub=0;}else{i=(i+1)%D.steps.length;sub=0;}
-  render();if(D.steps[i].kind==='lock'&&startCd())return;timer=setTimeout(tick,(sub===0?2600:1500)/speed);}
-function load(t){TOK=t;clearTimeout(timer);$('.arp-body').textContent='loading mirror…';
+function cancelCd(){clearInterval(cdT);cdT=0;cd=0;}
+function switchTo(t){if(!t)return;var q=new URLSearchParams(location.search);q.set('mode','mirror');q.set('r',t);q.delete('step');
+  try{history.replaceState(null,'','?'+q.toString());}catch(e){}BOOT_SEARCH='?'+q.toString();load(t);}
+function nextAgenda(){switchTo(REC[REC.indexOf(TOK)+1]);}
+function go(n,user){cancelCd();i=((n%D.steps.length)+D.steps.length)%D.steps.length;sub=0;render();if(user&&!paused){clearTimeout(timer);timer=setTimeout(tick,1800/speed);}}
+function startCd(){if(cdT||stopAfter||!REC[REC.indexOf(TOK)+1])return false;cd=5;render();cdT=setInterval(function(){cd--;var c=$('.arp-cdn');if(c)c.textContent=cd;if(cd<=0){cancelCd();nextAgenda();}},1000);return true;}
+function tick(){clearTimeout(timer);if(paused||!D)return;var s=D.steps[i];
+  if(sub<maxSub(s)){sub++;}else if(s.kind==='lock'){if(cdT||startCd()||stopAfter||REC.length)return;i=0;sub=0;}else{i=(i+1)%D.steps.length;sub=0;}
+  render();if(D.steps[i].kind==='lock'){startCd();return;}timer=setTimeout(tick,(sub===0?2600:1500)/speed);}
+function load(t){TOK=t;clearTimeout(timer);cancelCd();$('.arp-body').textContent='loading…';
   fetch(replayUrl(t),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){D=j;i=0;sub=0;try{var st=parseInt(new URLSearchParams(cur()).get('step')||'0',10);if(st>0&&st<=D.steps.length){i=st-1;sub=99;}}catch(e){}started=Date.now();render();timer=setTimeout(tick,2600/speed);
-    var m=document.getElementById('mode');if(m)m.textContent='mirror';var rn=document.getElementById('run');if(rn)rn.textContent=j.run||'';})
+    var rn=document.getElementById('run');if(rn)rn.textContent=j.run||'';})
   .catch(function(){$('.arp-body').textContent='this mirror link is not valid';});}
-function open(){var t=tokenFrom(cur());if(!t)return false;hideDemo();if(!el)build();
-  fetch('data/replays/index.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).then(function(x){IDX=x||{};}).catch(function(){});
-  load(t);return true;}
-function close(){clearTimeout(timer);clearInterval(cdT);document.removeEventListener('keydown',onKey);if(el){el.remove();el=null;}document.body.classList.remove('arp-on');}
+function loadRec(){fetch('data/replays/agendas.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(x){AG=Array.isArray(x)?x:[];}).catch(function(){});
+  return fetch('data/replays/recent.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(x){REC=Array.isArray(x)?x:[];return REC;});}
+function open(){var t=tokenFrom(cur());if(!t)return false;hideDemo();if(!el)build();loadRec();load(t);return true;}
+function close(){if(G){G.remove();G=null;}clearTimeout(timer);cancelCd();document.removeEventListener('keydown',onKey);if(el){el.remove();el=null;}document.body.classList.remove('arp-on');}
 root.ThrydAgendaReplay={wants:wants,open:open,close:close,api:api};
-function boot(){if(wants()){open();setInterval(hideDemo,2000);}}
+// header menu: the REPLAY item is now MIRROR and opens the most recent mirror; LIVE leaves it.
+window.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#modes [data-m]');if(!b)return;
+  if(b.dataset.m==='replay'){e.preventDefault();e.stopImmediatePropagation();
+    (REC.length?Promise.resolve(REC):loadRec()).then(function(rec){var t=TOK||rec[0];if(!t)return;
+      var q=new URLSearchParams(location.search);q.set('mode','mirror');q.set('r',t);try{history.pushState(null,'','?'+q.toString());}catch(x){}BOOT_SEARCH='?'+q.toString();
+      if(!el){open();setTimeout(function(){if(el&&!$('.arp-picker'))picker();},900);}else picker();});}
+  else if(el){close();var q=new URLSearchParams(location.search);q.delete('r');q.delete('step');if(q.get('mode')==='mirror'||q.get('mode')==='replay')q.delete('mode');BOOT_SEARCH='?'+q.toString();try{history.pushState(null,'','?'+q.toString());}catch(x){}}},true);
+function label(){document.querySelectorAll('#modes [data-m=replay]').forEach(function(b){if(b.textContent!=='MIRROR')b.textContent='MIRROR';});}
+function boot(){label();if(wants()){open();setInterval(hideDemo,2000);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })(typeof window!=='undefined'?window:globalThis);

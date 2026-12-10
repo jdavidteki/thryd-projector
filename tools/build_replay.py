@@ -10,21 +10,53 @@ def J(p,d=None):
     try: return json.load(open(os.path.join(R,p)))
     except Exception: return d
 ans=J('answers.json',{}) or {}
+if isinstance(ans,list): ans={'entries':ans}
+if not any(re.fullmatch(r'j\d+',k) for k in ans):
+    # older answers shape: per-pick or per-card entries; read-only normalisation, the run folder is never written
+    for e in ans.get('entries') or []:
+        if not isinstance(e,dict): continue
+        cid=str(e.get('job') or e.get('card') or '')
+        m=re.fullmatch(r'[wj](\d+)',cid) or re.fullmatch(r'[wj](\d+)',str(e.get('card') or ''))
+        if not m or e.get('seated') is False: continue
+        k='j'+m.group(1); v=ans.setdefault(k,{'picks':[],'typed':''})
+        pk=e.get('picks') if isinstance(e.get('picks'),list) else [e.get('pick') or e.get('label')]
+        for x in pk:
+            if x and str(x) not in v['picks']: v['picks'].append(str(x))
+        ty=e.get('typed')
+        if isinstance(ty,list): ty='; '.join(str(t) for t in ty if t)
+        if ty and str(ty) not in v['typed']: v['typed']=(v['typed']+' ' if v['typed'] else '')+str(ty)
 idx=os.path.join(a.out,'index.json'); os.makedirs(a.out,exist_ok=True)
 try: IDX=json.load(open(idx))
 except Exception: IDX={}
 tok=a.token or (None if a.new_token else IDX.get(name)) or ('rp_'+secrets.token_urlsafe(18).replace('-','x').replace('_','y')[:24])
-def card(n):
-    for p in ('jobs/w%s.json'%n,'jobs/sent/w%s.json'%n,'jobs/j%s.json'%n,'jobs/sent/j%s.json'%n,'jobs/j%s_full.json'%n):
+def _labels(c):
+    return [str((o.get('label') if isinstance(o,dict) else o) or '') for o in ((c or {}).get('options') or [])]
+def _score(c,picks):
+    L=_labels(c); sc=0
+    for p in picks:
+        P=p.strip()[:24]
+        if any(P and (P in l or l.strip()[:24] in p) for l in L if l.strip() and l.strip()!='🎥'): sc+=1
+    return sc
+def card(n,picks=()):
+    best=None;bs=-1
+    for p in ('jobs/w%s.json'%n,'jobs/sent/w%s.json'%n,'jobs/j%s.json'%n,'jobs/sent/j%s.json'%n,'jobs/j%s_full.json'%n,'jobs/w%s_bank_options.json'%n):
         c=J(p)
-        if c and (c.get('options') or 'not on the box' not in str(c.get('prompt',''))): return c
-    return None
+        if not isinstance(c,dict) or not (c.get('options') or 'not on the box' not in str(c.get('prompt',''))): continue
+        sc=_score(c,picks)
+        if sc>bs: best,bs=c,sc
+        if picks and sc==len(picks): break
+    return best,bs
 def opts(c):
     out=[]
     for o in (c or {}).get('options',[]) or []:
         if isinstance(o,dict): out.append({'label':str(o.get('label') or o.get('title') or ''),'desc':str(o.get('description') or '')[:600]})
         else: out.append({'label':str(o),'desc':''})
-    return out
+    seen=set(); ded=[]
+    for o in out:
+        k=o['label'].strip()
+        if k in seen: continue
+        seen.add(k); ded.append(o)
+    return ded
 tl={}
 for e in (J('timeline.json',{}) or {}).get('entries',[]):
     if e.get('card'): tl.setdefault(e['card'],e)
@@ -36,8 +68,15 @@ steps.append({'kind':'m','card':'m','text':'%s jobs · %s'%(ans.get('m',''),ans.
 js=sorted([k for k in ans if re.fullmatch(r'j\d+',k)],key=lambda k:int(k[1:]))
 for k in js:
     n=int(k[1:]); v=ans[k] if isinstance(ans[k],dict) else {}
-    c=card(n); t=tl.get(k,{})
-    steps.append({'kind':'job','card':k,'prompt':str((c or {}).get('prompt') or k+':')[:900],'options':opts(c),
+    _pk=[str(x) for x in (v.get('picks') or v.get('lines') or [])]
+    c,_bs=card(n,_pk); t=tl.get(k,{})
+    if _pk and _bs<len(_pk):
+        _o=opts(c); _have=_labels(c)
+        for p in _pk:
+            if p.strip() in [l.strip() for l in _have]: continue
+            if not any(p.strip()[:24] in l or (l.strip()[:24] and l.strip()[:24] in p) for l in _have if l.strip() and l.strip()!='🎥'): _o.insert(len(_o)-1 if _o and _o[-1]['label'].strip()=='🎥' else len(_o),{'label':p,'desc':'(picked line; the card file on the box was rebuilt after the pick)'})
+        c=dict(c or {}); c['_opts']=_o
+    steps.append({'kind':'job','card':k,'prompt':str((c or {}).get('prompt') or k+':')[:900],'options':(c or {}).get('_opts') or opts(c),
       'picks':[str(x) for x in (v.get('picks') or v.get('lines') or [])],'typed':str(v.get('typed') or v.get('text') or ''),
       'seat':v.get('seat'),'when':t.get('in_world_date',''),'cast':t.get('characters',[]),'narration':t.get('event','')})
 ev={}
@@ -52,6 +91,7 @@ LV=os.path.join('assets/live_views',name)
 for st in steps:
     if st.get('kind')!='job': continue
     if (not st.get('narration') or re.match(r'^j\d+ seat:',st['narration'])) and ev.get(st['card']): st['narration']=ev[st['card']]
+    if st.get('narration') and re.match(r'^j\d+ seat:',st['narration']): st['narration']=None
     g=os.path.join(LV,st['card']+'.gif')
     st['gif']=g if os.path.isfile(g) else None
 steps.append({'kind':'lock','card':'lock','text':'agenda locked'})
