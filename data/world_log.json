@@ -7193,7 +7193,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "1976ecccb2",
+   "head": "0afc5824e6",
    "commits": [
     {
      "id": "a5da5f62b1",
@@ -10596,7 +10596,7 @@
      }
     },
     {
-     "id": "5d8c4071ab",
+     "id": "7fd14bf4e8",
      "parent": "28e9e344f2",
      "branch": "run-0bd7c0",
      "job": "j22",
@@ -10716,9 +10716,17 @@
         "code": "laptop.interactwith(truth){ truth.receives(laptop.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_400386744b",
+        "object": "ats",
+        "kind": "consequence",
+        "code": "laptop.interactwith(ats){ ats.receives(laptop.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 14,
+      "facts_total": 15,
       "functions": [
        {
         "func": "home.receives",
@@ -10740,11 +10748,11 @@
      }
     },
     {
-     "id": "7cf8df0a69",
-     "parent": "5d8c4071ab",
+     "id": "e07de6071c",
+     "parent": "7fd14bf4e8",
      "branch": "run-0bd7c0",
      "job": "j23",
-     "at": "2026-12-10T03:06:49-0500",
+     "at": "2026-12-10T03:06:49-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -10799,13 +10807,38 @@
        }
       ],
       "facts_total": 6,
-      "functions": [],
-      "instances": []
+      "functions": [
+       {
+        "func": "thryd.receives",
+        "title": "thryd.receives(seniorboys.name)",
+        "op": "call"
+       },
+       {
+        "func": "thryd.interactwith",
+        "title": "thryd.interactwith(agbada)",
+        "op": "call"
+       },
+       {
+        "func": "envelope.catch",
+        "title": "envelope.catch(moment)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "seniorboysname",
+        "Thing"
+       ],
+       [
+        "moment",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "cb5833b301",
-     "parent": "7cf8df0a69",
+     "id": "3a27f1ca0d",
+     "parent": "e07de6071c",
      "branch": "run-0bd7c0",
      "job": "j24",
      "at": "2026-12-09T21:07:08-0500",
@@ -10828,8 +10861,8 @@
      }
     },
     {
-     "id": "446b79eaf4",
-     "parent": "cb5833b301",
+     "id": "38ce963c2f",
+     "parent": "3a27f1ca0d",
      "branch": "run-0bd7c0",
      "job": "j25",
      "at": "2026-12-09T20:53:29-0500",
@@ -10852,8 +10885,8 @@
      }
     },
     {
-     "id": "1976ecccb2",
-     "parent": "446b79eaf4",
+     "id": "0afc5824e6",
+     "parent": "38ce963c2f",
      "branch": "run-0bd7c0",
      "job": "j27",
      "at": "2026-12-09T20:52:31-0500",
@@ -54008,7 +54041,7 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "dfc339258b",
-  "run-0bd7c0": "1976ecccb2",
+  "run-0bd7c0": "0afc5824e6",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
@@ -54040,5 +54073,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 460,
- "updated": "2026-12-10T03:07:36-05:00"
+ "updated": "2026-12-10T03:08:35-05:00"
 }
