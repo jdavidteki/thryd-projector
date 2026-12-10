@@ -109,7 +109,7 @@ function render(){var s=D.steps[i];if(!s)return;var b=$('.arp-body'),h='';
   else if(s.kind==='lock'){h+=recap();}
   else if(s.card==='s'){h+='<div class="arp-card"><span class="arp-badge">s:</span> '+esc(s.text||'')+'</div><div class="arp-mono">destination · d: '+esc((D.steps[1]||{}).text||'')+'</div><div class="arp-mono">'+esc(D.run||'')+' · m '+esc(((D.steps[2]||{}).text)||'')+'</div><div class="arp-mono">Your agenda, played back by the [[god]] panel on autopilot. ► plays it like a film; ← → step card by card.</div>';}
   else{h+='<div class="arp-card"><span class="arp-badge">'+esc(s.card)+':</span> '+esc(s.text||'')+'</div>';}
-  b.innerHTML=h;b.scrollTop=(s.kind==='job'&&sub>((s.picks||[]).length+1))?b.scrollHeight:0;map();ghostTo(s);}
+  b.innerHTML=h;b.scrollTop=0;map();ghostTo(s);}
 var G=null;function ghost(){if(G)return G;G=document.createElement('div');G.className='arp-ghost';G.innerHTML='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2l14 9-6 1.2L8 19z" fill="#f0b35a" stroke="#1a1206" stroke-width="1.2"/></svg>';document.body.appendChild(G);return G;}
 function ghostTo(s){if(!el||!s||s.kind!=='job')return;var t=$('.arp-newest')||(sub===(s.picks||[]).length+2?$('.arp-sent'):null)||(sub===(s.picks||[]).length+1?$('.arp-in'):null);if(!t){if(G)G.classList.remove('on');return;}
   var r=t.getBoundingClientRect(),x=r.left+Math.min(r.width-20,r.width*0.7),y=r.top+r.height/2,g=ghost();g.classList.add('on');g.style.transform='translate('+x+'px,'+y+'px)';
