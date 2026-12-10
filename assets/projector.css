@@ -474,3 +474,12 @@ body.arp-on #modes [data-m=replay]{background:#e8a33a!important;color:#2a1a00!im
 @media (max-height:520px){#arp .arp-menu{display:none}}
 #arp .arp-ctl .arp-tag{white-space:nowrap;flex:0 0 auto}
 #arp .arp-ctl .arp-sq{flex:0 0 auto}
+
+/* v723 MIRROR: each option shows all the lines of its safe; the seated line is highlighted, the rest dimmed but visible */
+#arp .arp-opt{align-items:flex-start}
+#arp .arp-olines{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#arp .arp-otitle{font-size:10px;opacity:.55;letter-spacing:.03em;margin-bottom:2px}
+#arp .arp-oline{white-space:pre-wrap;overflow-wrap:anywhere;padding:1px 6px;border-radius:6px;border:1px solid transparent;opacity:.5}
+#arp .arp-opt.on .arp-oline{opacity:.6}
+#arp .arp-oline.seated{opacity:1!important;border-color:#f0c35a;background:rgba(240,195,90,.14);color:#fff;font-weight:700}
+#arp .arp-opt .arp-ord{margin-top:2px}

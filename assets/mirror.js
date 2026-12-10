@@ -1,4 +1,4 @@
-/* #thryd MIRROR (v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
+/* #thryd MIRROR (v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
    [[god]] panel centred over the stage on autopilot: seat line, card, picked lines, typed code typing into the input,
    sent ✓, story-map dots s → Hold, ⏪ ⏸ ⏩, scrub, speed 0.25x-4x, notes, Fork from here, lock recap, auto-continue. */
 (function(root){
@@ -13,6 +13,18 @@ function stripNum(s){return String(s||'').replace(/\s+/g,' ').trim();}
 function clean(s){return stripNum(s).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim();}
 function isPick(label,picks){var L=clean(label);if(!L){var RL=stripNum(label);if(!RL)return -1;return picks.findIndex(function(p){return stripNum(p)===RL;});}
   return picks.findIndex(function(p){var P=clean(p);return P&&(P.indexOf(L)>=0||L.indexOf(P)>=0);});}
+// v723: every option shows all the lines of its safe description (numbered lines split on " / " or newlines), not just its label.
+function descLines(desc){var s=String(desc||'').replace(/\s+$/,'');if(!s||/^\(picked line;/.test(s))return null;
+  var year='';var ym=s.match(/\s+((?:19|20)\d{2})$/);if(ym){year=ym[1];s=s.slice(0,ym.index);}
+  var title='',body=s;
+  if(s.indexOf('\n')>=0){var L=s.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(L.length>1&&!/^\d+\.\s/.test(L[0])){title=L[0].replace(/[:\s]+$/,'');L=L.slice(1);}return {title:title,rows:L};}
+  var m=s.match(/:\s+(?=\d+\.\s)/);if(m){title=s.slice(0,m.index).trim();body=s.slice(m.index+m[0].length);}
+  else{var m2=s.match(/\s(?=1\.\s)/);if(m2){title=s.slice(0,m2.index).trim();body=s.slice(m2.index+1);}}
+  var rows=body.split(' / ').map(function(x){return x.trim();}).filter(Boolean);
+  if(year)title=title?title+' \u00b7 '+year:year;
+  return {title:title,rows:rows};}
+function lineKey(x){return clean(String(x||'').replace(/^\d+\.\s*/,'').replace(/[\u00ab\u00bb]/g,''));}
 var SPEEDS=[0.1,0.25,0.5,1,1.5,2,3,4];   // v722: down to 0.1x
 // v722 reading time: ~230 wpm for the card text + its option lines, floor 4 s, at 1x.
 function wordsOf(s){var t=[s.prompt||s.text||'',s.narration||'',s.typed||''].concat((s.options||[]).map(function(o){return o.label||'';})).join(' ');
@@ -142,7 +154,14 @@ function render(){var s=D.steps[i];if(!s)return;var b=$('.arp-body'),h='';
     var pr=String(s.prompt||'').replace(/^j\d+:\s*/,'');
     h+='<div class="arp-card"><span class="arp-badge">'+esc(s.card)+'</span> '+esc(pr)+'</div>';
     if(s.when)h+='<div class="arp-help">'+esc(s.when)+(s.cast&&s.cast.length?' · '+esc(s.cast.join(', ')):'')+'</div>';
-    h+='<div class="arp-opts">'+(s.options||[]).map(function(o){var k=isPick(o.label,picks.slice(0,shown));return '<div class="arp-opt'+(k>=0?' on':'')+(k>=0&&k===shown-1&&sub<=picks.length?' arp-land arp-newest':'')+(/🎥|📷/.test(o.label)?' arp-lvopt':'')+'"><span>'+esc(o.label)+'</span>'+(k>=0?'<b class="arp-ord">'+(k+1)+'</b>':'')+'</div>';}).join('')+'</div>';
+    h+='<div class="arp-opts">'+(s.options||[]).map(function(o){var sp=picks.slice(0,shown);var k=isPick(o.label,sp);var cls='arp-opt'+(k>=0?' on':'')+(k>=0&&k===shown-1&&sub<=picks.length?' arp-land arp-newest':'')+(/🎥|📷/.test(o.label)?' arp-lvopt':'');
+      var dl=descLines(o.desc);var inner;
+      if(dl&&dl.rows.length>1){var LK=lineKey(o.label);var seatIdx=-1;
+        dl.rows.forEach(function(r,ix){if(seatIdx<0&&/«[\s\S]*»/.test(r))seatIdx=ix;});
+        if(seatIdx<0)dl.rows.forEach(function(r,ix){var R=lineKey(r);if(seatIdx<0&&LK&&R&&(R.indexOf(LK)>=0||LK.indexOf(R)>=0))seatIdx=ix;});
+        inner='<div class="arp-olines">'+(dl.title?'<div class="arp-otitle">'+esc(dl.title)+'</div>':'')+dl.rows.map(function(r,ix){var st=k>=0&&ix===seatIdx;return '<div class="arp-oline'+(st?' seated':'')+'">'+esc(r)+'</div>';}).join('')+'</div>';}
+      else inner='<span'+(k>=0?' class="arp-oline seated"':'')+'>'+esc(o.label)+'</span>';
+      return '<div class="'+cls+'">'+inner+(k>=0?'<b class="arp-ord">'+(k+1)+'</b>':'')+'</div>';}).join('')+'</div>';
     if(s.gif&&shown)h+='<figure class="arp-lv"><img src="'+esc(s.gif)+'" alt="🎥 liveview '+esc(s.card)+'"><figcaption>🎥 liveview · '+esc(s.card)+'</figcaption></figure>';
     var full=String(s.typed||''),n=sub>picks.length+1?full.length:(sub>picks.length?Math.ceil(full.length*0.5):0),sent=sub>picks.length+1;
     if(deferTyping&&full&&n)n=0;   // v722: typed out only after the input is in view

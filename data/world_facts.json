@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_a2e76e8b1a",
-"kind": "consequence",
-"text": "The red white cap now remembers the agbada: Agbada interacts with seniorboys.",
-"code": "agbada.interactwith(red_white_cap){ red_white_cap.receives(agbada.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j17",
-"other": "agbada"
-},
-{
 "id": "wf_497ad53a56",
 "kind": "consequence",
 "text": "The red white cap leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
@@ -1051,6 +1041,16 @@
 "run": "run-0bd7c0",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_10b9a13668",
+"kind": "consequence",
+"text": "The red white cap now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"code": "danfo_speaker.interactwith(red_white_cap){ red_white_cap.receives(danfo_speaker.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j24",
+"other": "danfo_speaker"
 },
 {
 "id": "wt_1115_2356_c",
@@ -4339,16 +4339,6 @@
 ],
 "truth": [
 {
-"id": "wt_34fc03e648",
-"kind": "state",
-"text": "Truth interacts with juniorboys.",
-"code": "truth.interactwith(juniorboys);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j21",
-"other": null
-},
-{
 "id": "wf_a7c3cca6c1",
 "kind": "consequence",
 "text": "The truth now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
@@ -4377,6 +4367,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "lekki_pharmacy"
+},
+{
+"id": "wf_bb532be531",
+"kind": "consequence",
+"text": "The truth leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(truth){ truth.receives(danfo_stuck_third.hand); truth.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 },
 {
 "id": "wt_d8bf4e2285",
@@ -10489,16 +10489,6 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_c41354e433",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure meets the excuse me figure.",
-"code": "people_scene_figure.meets(excuse_me_figure);",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
 "id": "wt_5abdb54438",
 "kind": "func_call",
 "text": "Someone at the projector saw the people scene figure meets the old men see.",
@@ -10536,6 +10526,16 @@
 "author": "projector",
 "run": "run-b9b963",
 "card": "w22",
+"other": null
+},
+{
+"id": "wt_36c87bd2e7",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure gets tangled up with the notnotnotnotyn jan figure.",
+"code": "people_scene_figure.interactwith(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
 "other": null
 }
 ],
@@ -23834,31 +23834,21 @@
 "card": "j20",
 "other": null
 }
+],
+"true_love_figure": [
+{
+"id": "wt_b066f587ac",
+"kind": "func_call",
+"text": "Someone at the projector saw the true love figure meets the cardi king women.",
+"code": "true_love_figure.meets(cardi_king_women);",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_b19372185f",
-"ts": "2026-12-10T06:32:50-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(envelope.name); agbada.set('zuzu', 'you\\'re gonna make a mess');",
-"text": "ripple: agbada.receives(envelope.name); agbada.set('zuzu', 'you\\'re gonna make a mess');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j30"
-},
-{
-"id": "wt_67ace844ce",
-"ts": "2026-12-10T06:32:50-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.state); apapa_container_yard.set('zuzu', 'i just start dey 💃');",
-"text": "ripple: apapa_container_yard.receives(agbada.state); apapa_container_yard.set('zuzu', 'i just start dey 💃');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j30"
-},
 {
 "id": "wt_1fc39ac97d",
 "ts": "2026-12-10T06:32:50-0500",
@@ -24276,6 +24266,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_10b9a13668",
+"ts": "2026-12-10T18:15:49-0500",
+"a": "danfo_speaker",
+"b": "red_white_cap",
+"code": "danfo_speaker.interactwith(red_white_cap){ red_white_cap.receives(danfo_speaker.something); }",
+"text": "The red white cap now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j24"
+},
+{
+"id": "wf_bb532be531",
+"ts": "2026-12-10T18:16:49-0500",
+"a": "danfo_stuck_third",
+"b": "truth",
+"code": "danfo_stuck_third.interactwith(truth){ truth.receives(danfo_stuck_third.hand); truth.remembers(titi, 'hand'); }",
+"text": "The truth leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24379,5 +24391,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T18:03:50-0500"
+"updated": "2026-12-10T18:22:22-0500"
 }
