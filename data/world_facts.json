@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_6e0fbd26b1",
-"kind": "consequence",
-"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "yaba_bukka_counter.interactwith(streetlights){ streetlights.receives(yaba_bukka_counter.rice); streetlights.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_cbaf21dfb5",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1113,6 +1103,16 @@
 "run": "run-b9b963",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_a679dc4785",
+"kind": "consequence",
+"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
+"code": "apapa_container_yard.interactwith(streetlights){ streetlights.receives(apapa_container_yard.note); streetlights.remembers(taiwo, 'egbe note'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6",
+"other": "apapa_container_yard"
 }
 ],
 "kerosene_lamp": [
@@ -23532,17 +23532,6 @@
 },
 "consequences": [
 {
-"id": "wt_5a5111653d",
-"ts": "2026-12-10T02:05:30-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(seniorboys.infact); agbada.set('zuzu', 'that’s way to do it, seniorboys see something');",
-"text": "ripple: agbada.receives(seniorboys.infact); agbada.set('zuzu', 'that’s way to do it, seniorboys see something');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20"
-},
-{
 "id": "wt_1e9948b409",
 "ts": "2026-12-10T02:05:30-0500",
 "a": null,
@@ -23970,6 +23959,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_a679dc4785",
+"ts": "2026-12-10T03:15:31-0500",
+"a": "apapa_container_yard",
+"b": "streetlights",
+"code": "apapa_container_yard.interactwith(streetlights){ streetlights.receives(apapa_container_yard.note); streetlights.remembers(taiwo, 'egbe note'); }",
+"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6"
 }
 ],
 "memories": [
@@ -24073,5 +24073,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T03:11:48-0500"
+"updated": "2026-12-10T03:15:31-0500"
 }
