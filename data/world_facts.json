@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wf_2c05809fdd",
-"kind": "consequence",
-"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "mean.interactwith(pure_water_cooler){ pure_water_cooler.receives(mean.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "mean"
-},
-{
 "id": "wf_a1da681c53",
 "kind": "consequence",
 "text": "The pure water cooler leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
@@ -843,6 +833,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "kerosene_lamp"
+},
+{
+"id": "wf_95e84c140b",
+"kind": "consequence",
+"text": "The pure water cooler leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(pure_water_cooler){ pure_water_cooler.receives(danfo_stuck_third.hand); pure_water_cooler.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 },
 {
 "id": "wt_61e16c7796",
@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_1a622012e2",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"code": "kweshon.interactwith(plastic_sheet){ plastic_sheet.receives(kweshon.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "kweshon"
-},
-{
 "id": "wf_a495d1652f",
 "kind": "consequence",
 "text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-0bd7c0",
 "card": "w33",
 "other": "laptop"
+},
+{
+"id": "wf_8c90ea20f5",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the truth: Truth interacts with juniorboys.",
+"code": "truth.interactwith(plastic_sheet){ plastic_sheet.receives(truth.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j21",
+"other": "truth"
 }
 ],
 "red_white_cap": [
@@ -4391,16 +4391,6 @@
 ],
 "bow": [
 {
-"id": "wf_1b348fb6a0",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
-"code": "atp.interactwith(bow){ bow.receives(atp.envelope); bow.remembers(bisola, 'brown envelope'); bow.tucks(atp, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "atp"
-},
-{
 "id": "wt_7d286fc6f2",
 "kind": "state",
 "text": "Bow receives ats.brown.",
@@ -4439,6 +4429,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_2afdd220c2",
+"kind": "consequence",
+"text": "The bow leaves with a Morir note with Kunle's name and 'container number' on it.",
+"code": "morir.interactwith(bow){ bow.receives(morir.number); bow.remembers(kunle, 'container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 }
 ],
 "crown": [
@@ -4771,16 +4771,6 @@
 ],
 "sessy": [
 {
-"id": "wf_e7a1fcc50e",
-"kind": "consequence",
-"text": "The sessy leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"code": "lekki_pharmacy.interactwith(sessy){ sessy.receives(lekki_pharmacy.bag); sessy.remembers(bisola, 'paper bag'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
-},
-{
 "id": "wt_5a62e0c0d1",
 "kind": "state",
 "text": "Sessy sets collect: came back to collect the rest",
@@ -4819,6 +4809,16 @@
 "run": "run-0bd7c0",
 "card": "j29",
 "other": null
+},
+{
+"id": "wf_2b8b9df689",
+"kind": "consequence",
+"text": "The sessy now remembers the agbada: Agbada give nollywood: generates $1 billion.",
+"code": "agbada.interactwith(sessy){ sessy.receives(agbada.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": "agbada"
 }
 ],
 "mushin_mechanic_bay": [
@@ -23806,50 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_1f9d26091b",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agenda_scene.zuzu); apapa_container_yard.set('asking', '- na her ex be dat, set the update');",
-"text": "ripple: apapa_container_yard.receives(agenda_scene.zuzu); apapa_container_yard.set('asking', '- na her ex be dat, set the update');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
-"id": "wt_327596ee11",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bird.state); agbada.set('zuzu', 'fake now even something as, set the update, can see through the dark now');",
-"text": "ripple: agbada.receives(bird.state); agbada.set('zuzu', 'fake now even something as, set the update, can see through the dark now');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
-"id": "wt_5b3f25d95d",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "agenda_scene",
-"code": "agenda_scene.receives(agbada.zuzu); agenda_scene.set('zuzu', 'fake now even something as');",
-"text": "ripple: agenda_scene.receives(agbada.zuzu); agenda_scene.set('zuzu', 'fake now even something as');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
-"id": "wt_f52ee7b02c",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agenda_scene.zuzu); apapa_container_yard.set('grok', 'fake now even something as, can see through the dark now');",
-"text": "ripple: apapa_container_yard.receives(agenda_scene.zuzu); apapa_container_yard.set('grok', 'fake now even something as, can see through the dark now');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
 "id": "wf_d66cb31a63",
 "ts": "2026-12-10T06:05:52-0500",
 "a": "let",
@@ -24244,6 +24200,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w22"
+},
+{
+"id": "wf_2afdd220c2",
+"ts": "2026-12-10T07:58:05-0500",
+"a": "morir",
+"b": "bow",
+"code": "morir.interactwith(bow){ bow.receives(morir.number); bow.remembers(kunle, 'container number'); }",
+"text": "The bow leaves with a Morir note with Kunle's name and 'container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_95e84c140b",
+"ts": "2026-12-10T07:59:04-0500",
+"a": "danfo_stuck_third",
+"b": "pure_water_cooler",
+"code": "danfo_stuck_third.interactwith(pure_water_cooler){ pure_water_cooler.receives(danfo_stuck_third.hand); pure_water_cooler.remembers(titi, 'hand'); }",
+"text": "The pure water cooler leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_8c90ea20f5",
+"ts": "2026-12-10T08:00:04-0500",
+"a": "truth",
+"b": "plastic_sheet",
+"code": "truth.interactwith(plastic_sheet){ plastic_sheet.receives(truth.something); }",
+"text": "The plastic sheet now remembers the truth: Truth interacts with juniorboys.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j21"
+},
+{
+"id": "wf_2b8b9df689",
+"ts": "2026-12-10T08:08:24-0500",
+"a": "agbada",
+"b": "sessy",
+"code": "agbada.interactwith(sessy){ sessy.receives(agbada.something); }",
+"text": "The sessy now remembers the agbada: Agbada give nollywood: generates $1 billion.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T07:53:28-0500"
+"updated": "2026-12-10T08:08:24-0500"
 }
