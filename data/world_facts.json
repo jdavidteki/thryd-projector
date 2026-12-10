@@ -4183,16 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wt_79e7091e47",
-"kind": "func_call",
-"text": "The ats hears it (because person.rest(what=bta:Thing) from j17).",
-"code": "ats.hears(cake_by_ocean_figure, 'rest');",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w28",
-"other": null
-},
-{
 "id": "wt_f3075f1740",
 "kind": "func_call",
 "text": "The ats hears it (because person.rest(what=bta:Thing) from j17).",
@@ -4221,6 +4211,16 @@
 "run": "run-0bd7c0",
 "card": "j21",
 "other": null
+},
+{
+"id": "wf_75fb189fd0",
+"kind": "consequence",
+"text": "The ats leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "sheep.interactwith(ats){ ats.receives(sheep.number); ats.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "sheep"
 },
 {
 "id": "wt_1e83690303",
@@ -23502,17 +23502,6 @@
 },
 "consequences": [
 {
-"id": "wf_bd1063fa0a",
-"ts": "2026-12-09T21:59:21-0500",
-"a": "bus",
-"b": "kerosene_lamp",
-"code": "bus.interactwith(kerosene_lamp){ kerosene_lamp.receives(bus.something); }",
-"text": "The kerosene lamp now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w12"
-},
-{
 "id": "wf_800ba82e70",
 "ts": "2026-12-09T22:01:11-0500",
 "a": "morir",
@@ -23940,6 +23929,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j21"
+},
+{
+"id": "wf_75fb189fd0",
+"ts": "2026-12-10T02:26:06-0500",
+"a": "sheep",
+"b": "ats",
+"code": "sheep.interactwith(ats){ ats.receives(sheep.number); ats.remembers(kunle, 'scorched container number'); }",
+"text": "The ats leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -24043,5 +24043,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T02:25:08-0500"
+"updated": "2026-12-10T02:26:07-0500"
 }
