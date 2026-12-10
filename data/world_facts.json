@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wf_20019a5a49",
-"kind": "consequence",
-"text": "The danfo speaker leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(danfo_speaker){ danfo_speaker.receives(yaba_bookshop.receipt); danfo_speaker.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_b2b18359ef",
 "kind": "consequence",
 "text": "The juniors who pointed at the wall drag the old danfo speaker into Ejiro's yard and slap its side twice, so the speaker that sat dead under the stairs plays a slow highlife.",
@@ -937,6 +927,16 @@
 "run": "run-b9b963",
 "card": "w18",
 "other": "chair"
+},
+{
+"id": "wf_ad312d3cf8",
+"kind": "consequence",
+"text": "The danfo speaker now remembers the sessy: Sessy receives juniorboys.juzzi.",
+"code": "sessy.interactwith(danfo_speaker){ danfo_speaker.receives(sessy.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j25",
+"other": "sessy"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_acdcc71193",
+"id": "wf_23f7a0d1c2",
 "kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the kerosene lamp, which is still lit.",
-"code": "yaba_bookshop.interactwith(kerosene_lamp){ kerosene_lamp.receives(yaba_bookshop.receipt); kerosene_lamp.remembers(bisola, 'senator receipt'); }",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up with the kerosene lamp, which is still lit.",
+"code": "morir.interactwith(kerosene_lamp){ kerosene_lamp.receives(morir.number); kerosene_lamp.remembers(kunle, 'container number'); }",
 "author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -2003,16 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wf_d0e396dbeb",
-"kind": "consequence",
-"text": "The bird leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "pdm.interactwith(bird){ bird.receives(pdm.code); bird.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "pdm"
-},
-{
 "id": "wt_0651de82fd",
 "kind": "func_call",
 "text": "Someone at the projector saw the bird meets the risk figure.",
@@ -2031,6 +2021,16 @@
 "run": "run-b9b963",
 "card": "w14",
 "other": "risk"
+},
+{
+"id": "wt_aab7793ecf",
+"kind": "func_call",
+"text": "Someone at the projector saw the bird gets tangled up with the mouth big figure.",
+"code": "bird.interactwith(mouth_big_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": null
 },
 {
 "id": "wt_c6ff1d186b",
@@ -4351,16 +4351,6 @@
 ],
 "bow": [
 {
-"id": "wf_94ce359850",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
-"code": "love.interactwith(bow){ bow.receives(love.envelope); bow.remembers(bisola, 'brown envelope'); bow.tucks(love, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "love"
-},
-{
 "id": "wf_8d72f24dbf",
 "kind": "consequence",
 "text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
@@ -4399,6 +4389,16 @@
 "run": "run-0bd7c0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wf_53181eb245",
+"kind": "consequence",
+"text": "The bow now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"code": "omo.interactwith(bow){ bow.receives(omo.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27",
+"other": "omo"
 }
 ],
 "crown": [
@@ -6526,6 +6526,16 @@
 "author": "projector",
 "run": "run-606ed7",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_5042cc0a1f",
+"kind": "func_call",
+"text": "Someone at the projector saw the clock passes over the put safe figure.",
+"code": "clock.passes(put_safe_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
 "other": null
 }
 ],
@@ -12559,16 +12569,6 @@
 ],
 "ikorodu": [
 {
-"id": "wt_a05c34c8c4",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikorodu meets the africans heaven figure.",
-"code": "ikorodu.meets(africans_heaven_figure);",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w22",
-"other": null
-},
-{
 "id": "wt_40ff10caae",
 "kind": "func_call",
 "text": "Someone at the projector saw the ikorodu gets tangled up with the africans heaven figure.",
@@ -12607,6 +12607,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": null
+},
+{
+"id": "wf_4d9c4a0ca5",
+"kind": "consequence",
+"text": "The ikorodu now remembers the lagos: Someone at the projector saw the lagos get tangled up with the mount mercy.",
+"code": "lagos.interactwith(ikorodu){ ikorodu.receives(lagos.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22",
+"other": "lagos"
 }
 ],
 "ngozi": [
@@ -17767,26 +17777,6 @@
 ],
 "notnotnotnotyn_nov_figure": [
 {
-"id": "wt_5e210ca623",
-"kind": "consequence",
-"text": "ripple: notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.blue); notnotnotnotyn_nov_figure.set('blue', 'us to praise him. lol! seniorboys');",
-"code": "notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.blue); notnotnotnotyn_nov_figure.set('blue', 'us to praise him. lol! seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j19",
-"other": null
-},
-{
-"id": "wt_a8f23e578a",
-"kind": "consequence",
-"text": "ripple: notnotnotnotyn_nov_figure.receives(carbohydrates_maggi_figure.state); notnotnotnotyn_nov_figure.set('state', 'frustrating');",
-"code": "notnotnotnotyn_nov_figure.receives(carbohydrates_maggi_figure.state); notnotnotnotyn_nov_figure.set('state', 'frustrating');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j19",
-"other": null
-},
-{
 "id": "wt_dfeb258248",
 "kind": "consequence",
 "text": "ripple: notnotnotnotyn_nov_figure.receives(notnotnotnotyn_nov.pure_water_cooler); notnotnotnotyn_nov_figure.set('pure_water_cooler', 'bug ttb - what happened there');",
@@ -17814,6 +17804,26 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_5c40cae90a",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure gets tangled up with the put safe figure.",
+"code": "notnotnotnotyn_nov_figure.interactwith(put_safe_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": null
+},
+{
+"id": "wt_2e44bc3a6e",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure meets the bird.",
+"code": "notnotnotnotyn_nov_figure.meets(bird);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
 "other": null
 }
 ],
@@ -18744,6 +18754,16 @@
 "author": "projector",
 "run": "run-g1-B",
 "card": "w10",
+"other": null
+},
+{
+"id": "wt_e98374ce0f",
+"kind": "func_call",
+"text": "Someone at the projector saw the risk figure meets the bowl.",
+"code": "risk_figure.meets(bowl);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
 "other": null
 }
 ],
@@ -20191,6 +20211,16 @@
 "run": "run-10dc",
 "card": "w8",
 "other": "bowl"
+},
+{
+"id": "wt_e60cf45a83",
+"kind": "func_call",
+"text": "Someone at the projector saw the give me money gets tangled up with the notnotnotnotyn jan figure.",
+"code": "give_me_money.interactwith(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": null
 }
 ],
 "culture": [
@@ -23338,53 +23368,21 @@
 "card": "w14",
 "other": null
 }
+],
+"whatever_happens_me": [
+{
+"id": "wt_6492750432",
+"kind": "func_call",
+"text": "Someone at the projector saw the whatever happens me meets the carbohydrates maggi figure.",
+"code": "whatever_happens_me.meets(carbohydrates_maggi_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_baeb7e1c17",
-"ts": "2026-12-09T05:30:28-0500",
-"a": "diss",
-"b": "called",
-"code": "diss.interactwith(called){ called.receives(diss.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the called, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_849eb13d7d",
-"ts": "2026-12-09T05:34:59-0500",
-"a": "plastic_sheet",
-"b": "laakl",
-"code": "plastic_sheet.interactwith(laakl){ plastic_sheet.db.copyto(laakl); laakl.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
-"text": "The plastic sheet ends up with the laakl, still wet.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w5"
-},
-{
-"id": "wf_75b4235264",
-"ts": "2026-12-09T05:35:57-0500",
-"a": "zebra",
-"b": "surulere_party_hall",
-"code": "zebra.interactwith(surulere_party_hall){ surulere_party_hall.receives(zebra.something); }",
-"text": "The surulere party hall now remembers the zebra: Someone at the projector saw the zebra arrives at the yaba bookshop.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w22"
-},
-{
-"id": "wf_8c23639f2a",
-"ts": "2026-12-09T05:40:31-0500",
-"a": "game",
-"b": "chair",
-"code": "game.interactwith(chair){ chair.receives(game.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
 {
 "id": "wf_8c79d0dddb",
 "ts": "2026-12-09T05:44:11-0500",
@@ -23780,6 +23778,50 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "w22"
+},
+{
+"id": "wf_4d9c4a0ca5",
+"ts": "2026-12-09T20:50:41-0500",
+"a": "lagos",
+"b": "ikorodu",
+"code": "lagos.interactwith(ikorodu){ ikorodu.receives(lagos.something); }",
+"text": "The ikorodu now remembers the lagos: Someone at the projector saw the lagos get tangled up with the mount mercy.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22"
+},
+{
+"id": "wf_53181eb245",
+"ts": "2026-12-09T20:52:31-0500",
+"a": "omo",
+"b": "bow",
+"code": "omo.interactwith(bow){ bow.receives(omo.something); }",
+"text": "The bow now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27"
+},
+{
+"id": "wf_ad312d3cf8",
+"ts": "2026-12-09T20:53:29-0500",
+"a": "sessy",
+"b": "danfo_speaker",
+"code": "sessy.interactwith(danfo_speaker){ danfo_speaker.receives(sessy.something); }",
+"text": "The danfo speaker now remembers the sessy: Sessy receives juniorboys.juzzi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j25"
+},
+{
+"id": "wf_23f7a0d1c2",
+"ts": "2026-12-09T20:56:14-0500",
+"a": "morir",
+"b": "kerosene_lamp",
+"code": "morir.interactwith(kerosene_lamp){ kerosene_lamp.receives(morir.number); kerosene_lamp.remembers(kunle, 'container number'); }",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -23883,5 +23925,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T20:47:53-0500"
+"updated": "2026-12-09T20:56:14-0500"
 }
