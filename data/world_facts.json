@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_516d3504b2",
-"kind": "state",
-"text": "Agbada interacts with zuzu.",
-"code": "agbada.interactwith(zuzu);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j26",
-"other": null
-},
-{
 "id": "wf_95a03943b5",
 "kind": "consequence",
 "text": "The agbada now remembers the cell phone: Cell phone receives life.mid.",
@@ -905,6 +895,16 @@
 "run": "run-0bd7c0",
 "card": "j27",
 "other": null
+},
+{
+"id": "wf_4bc9bdf75f",
+"kind": "consequence",
+"text": "The agbada now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"code": "tie.interactwith(agbada){ agbada.receives(tie.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28",
+"other": "tie"
 }
 ],
 "danfo_speaker": [
@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_cbaf21dfb5",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "yaba_bookshop.interactwith(streetlights){ streetlights.receives(yaba_bookshop.receipt); streetlights.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_3a1462f787",
 "kind": "consequence",
 "text": "The streetlights now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
@@ -1113,6 +1103,16 @@
 "run": "run-0bd7c0",
 "card": "w6",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_c3ccf2f24f",
+"kind": "consequence",
+"text": "The streetlights now remembers the bird: Someone at the projector saw the bird gets tangled up with the mouth big figure.",
+"code": "bird.interactwith(streetlights){ streetlights.receives(bird.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w14",
+"other": "bird"
 }
 ],
 "kerosene_lamp": [
@@ -23610,28 +23610,6 @@
 },
 "consequences": [
 {
-"id": "wt_8e74af43ae",
-"ts": "2026-12-10T02:44:15-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
-{
-"id": "wt_891285e213",
-"ts": "2026-12-10T02:44:15-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
-"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
-{
 "id": "wt_19faa06037",
 "ts": "2026-12-10T02:44:15-0500",
 "a": null,
@@ -24048,6 +24026,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_c3ccf2f24f",
+"ts": "2026-12-10T04:43:35-0500",
+"a": "bird",
+"b": "streetlights",
+"code": "bird.interactwith(streetlights){ streetlights.receives(bird.something); }",
+"text": "The streetlights now remembers the bird: Someone at the projector saw the bird gets tangled up with the mouth big figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w14"
+},
+{
+"id": "wf_4bc9bdf75f",
+"ts": "2026-12-10T05:26:50-0500",
+"a": "tie",
+"b": "agbada",
+"code": "tie.interactwith(agbada){ agbada.receives(tie.something); }",
+"text": "The agbada now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28"
 }
 ],
 "memories": [
@@ -24151,5 +24151,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T04:37:16-0500"
+"updated": "2026-12-10T05:26:50-0500"
 }
