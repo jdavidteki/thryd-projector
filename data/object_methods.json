@@ -39488,7 +39488,8 @@
     "bed.unanswered",
     "bed.mid",
     "isl.mean",
-    "ats.envelope"
+    "ats.envelope",
+    "seniorboys.name"
    ],
    "runs": [
     "run-606ed7",
@@ -39505,8 +39506,34 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 12,
+   "calls": 13,
    "titles": [
+    {
+     "title": "thryd.receives(seniorboys.name)",
+     "emoji": "🧿",
+     "arg": "seniorboys.name",
+     "run": "run-0bd7c0",
+     "job": "j23",
+     "tweets": [
+      {
+       "text": "- before #thryd, people used to do tourism",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are the wife's younger sister, along for the trip, sitting on a plastic chair in the lobby of the Accra guesthouse.",
+     "consequence_job": "j24",
+     "resolved": "thryd.receives(what=seniorboysname:Thing) from j23",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "seniorboysname",
+       "from_run": "run-0bd7c0",
+       "from_job": "j23",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(ats.envelope)",
      "emoji": "🔑",
@@ -39684,32 +39711,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "thryd.receives(nigeria.broken)",
-     "emoji": "🦀",
-     "arg": "nigeria.broken",
-     "run": "run-10dc",
-     "job": "j15",
-     "tweets": [
-      {
-       "text": "#thryd - so [[when]] these two ideas collide",
-       "year": "2024"
-      }
-     ],
-     "consequence": "because see now 😔\", \"[[tsc]] - this politician happened tomorrow\", \"#thryd - so [[when]] these two ideas collide\" and \"see all this wahala, [[when]] they say something\".",
-     "consequence_job": "j16",
-     "resolved": "thryd.receives(what=wahala:Thing) from j15",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "wahala",
-       "from_run": "run-10dc",
-       "from_job": "j15",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39729,35 +39730,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(ats.envelope)",
+     "id": "home.receives",
+     "title": "home.receives(agbada.state)",
      "run": "run-0bd7c0",
-     "job": "j14",
-     "at": "2026-12-09T20:47:30-05:00",
+     "job": "j22",
+     "at": "2026-12-10T02:44:15-05:00",
      "why": "same method"
     },
     {
-     "id": "bow.receives",
-     "title": "bow.receives(ats.brown)",
+     "id": "wife.receives",
+     "title": "wife.receives(agbada.zuzu)",
      "run": "run-0bd7c0",
-     "job": "j13",
-     "at": "2026-12-09T04:52:12-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "african.receives",
-     "title": "african.receives(juniorboys.mean)",
-     "run": "run-b9b963",
-     "job": "j26",
-     "at": "2026-12-09T03:51:39-05:00",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
      "why": "same method"
     },
     {
      "id": "juniorboys.receives",
-     "title": "juniorboys.receives(love.joke)",
-     "run": "run-b9b963",
-     "job": "j24",
-     "at": "2026-12-09T01:43:11-05:00",
+     "title": "juniorboys.receives(agbada.grok)",
+     "run": "run-0bd7c0",
+     "job": "j20",
+     "at": "2026-12-10T02:05:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.receives",
+     "title": "agbada.receives(ats.grok)",
+     "run": "run-0bd7c0",
+     "job": "j19",
+     "at": "2026-12-10T02:05:29-05:00",
      "why": "same method"
     }
    ],
@@ -53101,11 +53102,13 @@
    "method": "interactwith",
    "args": [
     "nigeria",
-    "taiwo"
+    "taiwo",
+    "agbada"
    ],
    "runs": [
     "run-10dc",
-    "run-ff3591"
+    "run-ff3591",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-10dc",
@@ -53115,8 +53118,34 @@
     "emoji": "🐃",
     "at": "2026-12-02T23:45:28-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "thryd.interactwith(agbada)",
+     "emoji": "🏮",
+     "arg": "agbada",
+     "run": "run-0bd7c0",
+     "job": "j23",
+     "tweets": [
+      {
+       "text": "- people are now #thryd:ing",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You are the wife's younger sister, along for the trip, sitting on a plastic chair in the lobby of the Accra guesthouse.",
+     "consequence_job": "j24",
+     "resolved": "thryd.interactwith(what=seniorboysname:Thing) from j23",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "seniorboysname",
+       "from_run": "run-0bd7c0",
+       "from_job": "j23",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.interactwith(taiwo)",
      "emoji": "🪷",
@@ -53187,35 +53216,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "bed.interactwith",
-     "title": "bed.interactwith(taiwo)",
-     "run": "run-ff3591",
-     "job": "j12",
-     "at": "2026-12-05T15:30:53-05:00",
+     "id": "outside.interactwith",
+     "title": "outside.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j22",
+     "at": "2026-12-10T02:44:15-05:00",
      "why": "same method"
     },
     {
-     "id": "red_white_cap.interactwith",
-     "title": "red_white_cap.interactwith(titi)",
-     "run": "run-ff3591",
-     "job": "j11",
-     "at": "2026-12-05T03:36:15-05:00",
+     "id": "zuzu.interactwith",
+     "title": "zuzu.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j20",
+     "at": "2026-12-10T02:05:30-05:00",
      "why": "same method"
     },
     {
-     "id": "taiwo.interactwith",
-     "title": "taiwo.interactwith(bed)",
-     "run": "run-ff3591",
-     "job": "j10",
-     "at": "2026-12-05T03:20:54-05:00",
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j18",
+     "at": "2026-12-10T02:05:28-05:00",
      "why": "same method"
     },
     {
-     "id": "nigeria.interactwith",
-     "title": "nigeria.interactwith(freak)",
-     "run": "run-10dc",
-     "job": "j44",
-     "at": "2026-12-04T19:03:52-05:00",
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(seniorboys)",
+     "run": "run-0bd7c0",
+     "job": "j17",
+     "at": "2026-12-09T21:29:38-05:00",
      "why": "same method"
     }
    ],
@@ -73304,6 +73333,66 @@
    "faded": false,
    "last_run": "run-0bd7c0"
   },
+  "envelope.catch": {
+   "object": "envelope",
+   "method": "catch",
+   "args": [
+    "moment"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j23",
+    "card": "w23",
+    "title": "envelope.catch(moment)",
+    "emoji": "🎐",
+    "at": "2026-12-10T03:06:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "envelope.catch(moment)",
+     "emoji": "🎐",
+     "arg": "moment",
+     "run": "run-0bd7c0",
+     "job": "j23",
+     "tweets": [],
+     "consequence": "The woman at the front desk keeps an envelope under her palm all morning, nudging it a little closer each time your sister mentions the English number.",
+     "consequence_job": "j24",
+     "resolved": "envelope.catch(what=moment:Thing) from j23",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "moment",
+       "from_run": "run-0bd7c0",
+       "from_job": "j23",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "moment",
+      "first_run": "run-0bd7c0",
+      "first_job": "j23"
+     }
+    ],
+    "text": "catch(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -78063,10 +78152,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -78387,6 +78476,9 @@
   "english_not_too_figure": [
    "person.rest"
   ],
+  "envelope": [
+   "envelope.catch"
+  ],
   "even": [
    "even.feels",
    "even.ask",
@@ -78568,6 +78660,9 @@
   ],
   "front_step_house_subject_fifth": [
    "person.rest"
+  ],
+  "front_step_house_subject_fourth": [
+   "envelope.catch"
   ],
   "front_step_house_subject_third": [
    "car.setlocation"
@@ -79119,6 +79214,9 @@
   ],
   "lekki_pharmacy_subject_second": [
    "car.setlocation"
+  ],
+  "lekki_rooftop_subject_fourth": [
+   "envelope.catch"
   ],
   "lekki_rooftop_subject_third": [
    "person.rest"
@@ -81368,6 +81466,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "african.hears",
      "accra.rest",
@@ -81384,6 +81483,7 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -81880,6 +81980,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -81900,6 +82001,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -81916,6 +82018,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -81936,6 +82039,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -82261,6 +82365,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -82279,6 +82384,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -82333,6 +82439,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -82353,6 +82460,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -82432,6 +82540,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -82452,6 +82561,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -83289,6 +83399,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -83307,6 +83418,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -86846,6 +86958,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -86866,6 +86979,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -89044,6 +89158,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -89064,6 +89179,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -89324,6 +89440,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -89344,6 +89461,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -89695,6 +89813,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -89715,6 +89834,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -90003,6 +90123,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -90023,6 +90144,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -90039,6 +90161,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -90059,6 +90182,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -96812,6 +96936,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -96832,6 +96957,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -97220,6 +97346,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -97240,6 +97367,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -97469,6 +97597,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -97489,6 +97618,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -97858,6 +97988,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -97878,6 +98009,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -97894,6 +98026,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -97914,6 +98047,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -97930,6 +98064,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -97950,6 +98085,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -97966,6 +98102,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -97986,6 +98123,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -98177,6 +98315,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -98197,6 +98336,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -101036,6 +101176,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -101056,6 +101197,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -101499,6 +101641,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -101519,6 +101662,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -103046,6 +103190,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -103066,6 +103211,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -103082,6 +103228,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -103102,6 +103249,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -103281,6 +103429,7 @@
     "from": "0b65b4bd69d4",
     "title": "1226. the mr. jollof of nollywood",
     "funcs": [
+     "thryd.interactwith",
      "also.vlogs"
     ]
    }
@@ -103489,6 +103638,7 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -103509,6 +103659,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -104229,6 +104380,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -104249,6 +104401,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -105340,6 +105493,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -105360,6 +105514,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -106269,6 +106424,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -106289,6 +106445,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -107626,6 +107783,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -107646,6 +107804,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -108889,6 +109048,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -108909,6 +109069,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -108961,6 +109122,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -108981,6 +109143,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -109384,6 +109547,7 @@
     "from": "94e1b60daa74",
     "title": "527. buy naija",
     "funcs": [
+     "thryd.receives",
      "rikwaya.any"
     ]
    },
@@ -109495,6 +109659,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -109515,6 +109680,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -109842,6 +110008,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -109862,6 +110029,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -110071,6 +110239,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -110091,6 +110260,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -113015,6 +113185,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -113035,6 +113206,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -114664,6 +114836,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "envelope.catch",
      "outside.interactwith",
      "agbada.set",
      "african.hears",
@@ -114684,6 +114857,7 @@
      "bisola.interactwith",
      "agbada.receives",
      "agbada.interactwith",
+     "thryd.interactwith",
      "juniorboys.receives",
      "inside.set",
      "seniorboys.receives",
@@ -115608,6 +115782,7 @@
     "seniorboys.receives",
     "inside.set",
     "juniorboys.receives",
+    "thryd.interactwith",
     "agbada.interactwith",
     "agbada.receives",
     "bisola.interactwith",
@@ -115627,7 +115802,8 @@
     "accra.rest",
     "african.hears",
     "agbada.set",
-    "outside.interactwith"
+    "outside.interactwith",
+    "envelope.catch"
    ]
   },
   "run-10dc": {
@@ -117026,7 +117202,8 @@
   "0b65b4bd69d4": {
    "title": "1226. the mr. jollof of nollywood",
    "funcs": [
-    "also.vlogs"
+    "also.vlogs",
+    "thryd.interactwith"
    ],
    "runs": []
   },
@@ -118353,6 +118530,7 @@
     "seniorboys.receives",
     "inside.set",
     "juniorboys.receives",
+    "thryd.interactwith",
     "agbada.interactwith",
     "agbada.receives",
     "bisola.interactwith",
@@ -118372,7 +118550,8 @@
     "accra.rest",
     "african.hears",
     "agbada.set",
-    "outside.interactwith"
+    "outside.interactwith",
+    "envelope.catch"
    ],
    "runs": [
     "run-0bd7c0"
@@ -119277,7 +119456,8 @@
   "94e1b60daa74": {
    "title": "527. buy naija",
    "funcs": [
-    "rikwaya.any"
+    "rikwaya.any",
+    "thryd.receives"
    ],
    "runs": []
   },
@@ -124668,6 +124848,9 @@
    "endsars.interactwith",
    "endsars.give"
   ],
+  "envelope": [
+   "envelope.catch"
+  ],
   "even": [
    "even.feels",
    "even.ask",
@@ -126682,6 +126865,7 @@
   "shift": [],
   "outside": [],
   "zuzu": [],
+  "envelope": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -127292,6 +127476,7 @@
    "ats",
    "bisola",
    "bow",
+   "envelope",
    "home",
    "iae",
    "inside",
@@ -127395,5 +127580,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T03:05:49-05:00"
+ "updated": "2026-12-10T03:07:37-05:00"
 }
