@@ -39148,11 +39148,13 @@
     "ive",
     "last",
     "two",
-    "scene"
+    "scene",
+    "name"
    ],
    "runs": [
     "run-606ed7",
-    "run-10dc"
+    "run-10dc",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -39162,8 +39164,34 @@
     "emoji": "🎳",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 9,
+   "calls": 10,
    "titles": [
+    {
+     "title": "seniorboys.set(name)",
+     "emoji": "🎈",
+     "arg": "name",
+     "run": "run-0bd7c0",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "#seniorboys — stranger. still don't know my name.",
+       "year": "2024"
+      }
+     ],
+     "consequence": "At the edge of the crowd stands the young man from abroad, still a stranger to them after all these weeks, his name never once asked.",
+     "consequence_job": "j17",
+     "resolved": "seniorboys.set(what=name:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "name",
+       "from_run": "run-0bd7c0",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.set(scene)",
      "emoji": "🌿",
@@ -39331,33 +39359,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "seniorboys.set(hip)",
-     "emoji": "🦈",
-     "arg": "hip",
-     "run": "run-606ed7",
-     "job": "j18",
-     "tweets": [
-      {
-       "text": "eez giving love nd hip-hop #seniorboys",
-       "year": "2023",
-       "id": "1659054943523729410"
-      }
-     ],
-     "consequence": "What just happened: The last run ended on \"see see @jollz - but kasala burst wild,\", \"eez good to come back [[home]] and see\", \"only select lines you believe in\" and \"eez giving love nd hip-hop #seniorboys\".",
-     "consequence_job": "j19",
-     "resolved": "seniorboys.set(what=hip:Thing) from j18",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "hip",
-       "from_run": "run-606ed7",
-       "from_job": "j18",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39377,40 +39378,40 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "albftw.set",
+     "title": "albftw.set(africans)",
+     "run": "run-b9b963",
+     "job": "j27",
+     "at": "2026-12-09T04:14:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "glass.set",
+     "title": "glass.set(doors)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
      "id": "god.set",
-     "title": "god.set(wen)",
-     "run": "run-10dc",
-     "job": "j36",
-     "at": "2026-12-03T01:55:19-05:00",
+     "title": "god.set(log)",
+     "run": "run-b9b963",
+     "job": "j25",
+     "at": "2026-12-09T01:52:57-05:00",
      "why": "same method"
     },
     {
-     "id": "oyinboman.set",
-     "title": "oyinboman.set(money)",
-     "run": "run-10dc",
-     "job": "j35",
-     "at": "2026-12-03T01:41:09-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.set",
-     "title": "god.set(omaylt)",
-     "run": "run-10dc",
-     "job": "j34",
-     "at": "2026-12-03T01:16:42-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(money)",
-     "run": "run-10dc",
-     "job": "j33",
-     "at": "2026-12-03T01:16:41-05:00",
+     "id": "son.set",
+     "title": "son.set(falz)",
+     "run": "run-b9b963",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-10dc"
+   "faded": false,
+   "last_run": "run-0bd7c0"
   },
   "thryd.receives": {
    "object": "thryd",
@@ -67063,10 +67064,12 @@
    "object": "agbada",
    "method": "interactwith",
    "args": [
-    "bicycle"
+    "bicycle",
+    "seniorboys"
    ],
    "runs": [
-    "run-b9b963"
+    "run-b9b963",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-b9b963",
@@ -67076,8 +67079,29 @@
     "emoji": "🪬",
     "at": "2026-12-07T18:24:06-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "agbada.interactwith(seniorboys)",
+     "emoji": "🪤",
+     "arg": "seniorboys",
+     "run": "run-0bd7c0",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "What just happened: You watch from the hall's side door as the doorkeeper finally slits open the envelope under the security light.",
+     "consequence_job": "j17",
+     "resolved": "agbada.interactwith(what=name:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "name",
+       "from_run": "run-0bd7c0",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agbada.interactwith(bicycle)",
      "emoji": "🧯",
@@ -67175,40 +67199,40 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "bow.interactwith",
+     "title": "bow.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "at": "2026-12-09T21:02:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ats.interactwith",
+     "title": "ats.interactwith(bow)",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    },
+    {
      "id": "bisola.interactwith",
-     "title": "bisola.interactwith(agbada)",
-     "run": "run-b9b963",
+     "title": "bisola.interactwith(bow)",
+     "run": "run-0bd7c0",
      "job": "j13",
-     "at": "2026-12-07T19:21:58-05:00",
+     "at": "2026-12-09T04:52:12-05:00",
      "why": "same method"
     },
     {
-     "id": "bicycle.interactwith",
-     "title": "bicycle.interactwith(agbada)",
+     "id": "juniorboys.interactwith",
+     "title": "juniorboys.interactwith(wife)",
      "run": "run-b9b963",
-     "job": "j11",
-     "at": "2026-12-07T18:44:10-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "church.interactwith",
-     "title": "church.interactwith(the_draughtsman)",
-     "run": "run-175d",
-     "job": "j20",
-     "at": "2026-12-07T17:32:23-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "started.interactwith",
-     "title": "started.interactwith(funmi)",
-     "run": "run-175d",
-     "job": "j17",
-     "at": "2026-12-07T16:33:55-05:00",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
      "why": "same method"
     }
    ],
    "faded": false,
-   "last_run": "run-b9b963"
+   "last_run": "run-0bd7c0"
   },
   "bicycle.receives": {
    "object": "bicycle",
@@ -71508,7 +71532,8 @@
    "object": "seniorboys",
    "method": "tucks",
    "args": [
-    "zuzu"
+    "zuzu",
+    "change"
    ],
    "runs": [
     "run-0bd7c0"
@@ -71521,8 +71546,34 @@
     "emoji": "🪞",
     "at": "2026-12-09T04:52:12-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorboys.tucks(change)",
+     "emoji": "🫖",
+     "arg": "change",
+     "run": "run-0bd7c0",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "#seniorboys — anything that change the nashoral function of your brain",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You watch from the hall's side door as the doorkeeper finally slits open the envelope under the security light.",
+     "consequence_job": "j17",
+     "resolved": "seniorboys.tucks(what=name:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "name",
+       "from_run": "run-0bd7c0",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.tucks(zuzu)",
      "emoji": "🪞",
@@ -71567,35 +71618,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "outside.tucks",
+     "title": "outside.tucks(oyinboman)",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "at": "2026-12-09T21:02:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.tucks",
+     "title": "oyinboman.tucks(fresh)",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.tucks",
+     "title": "seniorboys.tucks(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
      "id": "juniorboys.tucks",
      "title": "juniorboys.tucks(biology)",
      "run": "run-b9b963",
      "job": "j27",
      "at": "2026-12-09T04:14:57-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "african.tucks",
-     "title": "african.tucks(show)",
-     "run": "run-b9b963",
-     "job": "j26",
-     "at": "2026-12-09T03:51:39-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "juniorboys.tucks",
-     "title": "juniorboys.tucks(listening)",
-     "run": "run-b9b963",
-     "job": "j25",
-     "at": "2026-12-09T01:52:57-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "dugbe.tucks",
-     "title": "dugbe.tucks(radio)",
-     "run": "run-b9b963",
-     "job": "j24",
-     "at": "2026-12-09T01:43:11-05:00",
      "why": "same method"
     }
    ],
@@ -80151,7 +80202,8 @@
      "ats.remembers",
      "bisola.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -80651,8 +80703,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -80670,8 +80724,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -80996,8 +81052,10 @@
      "seniorboys.tucks",
      "bow.receives",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -81053,8 +81111,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -81135,8 +81195,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -81973,8 +82035,10 @@
      "seniorboys.tucks",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -85515,8 +85579,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -85664,7 +85730,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -86914,6 +86979,16 @@
     ]
    }
   ],
+  "close_figure": [
+   {
+    "scope": "safe",
+    "from": "aa22bc15fb16",
+    "title": "close",
+    "funcs": [
+     "seniorboys.set"
+    ]
+   }
+  ],
   "club_terrace_admiralty_subject": [
    {
     "scope": "run",
@@ -87690,8 +87765,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -87832,7 +87909,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -87957,8 +88033,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -88311,8 +88389,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -88459,7 +88539,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -88606,8 +88685,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -88625,8 +88706,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -95370,8 +95453,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -95519,7 +95604,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -95765,8 +95849,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -95997,8 +96083,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -96146,7 +96234,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -96373,8 +96460,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -96392,8 +96481,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -96411,8 +96502,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -96430,8 +96523,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -96624,8 +96719,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -99466,8 +99563,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -99615,7 +99714,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -99916,8 +100014,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -101446,8 +101546,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -101465,8 +101567,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -101855,8 +101959,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -102578,8 +102684,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -103671,8 +103779,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -103820,7 +103930,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -104587,8 +104696,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -104736,7 +104847,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -105931,8 +106041,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -106080,7 +106192,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -107181,8 +107292,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -107236,8 +107349,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -107385,7 +107500,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -107757,8 +107871,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -107905,7 +108021,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -108091,8 +108206,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -108240,7 +108357,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -108307,8 +108423,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    },
    {
@@ -108456,7 +108574,6 @@
      "yupepu.tucks",
      "oyinboman.remembers",
      "bicycle.receives",
-     "agbada.interactwith",
      "oyinboman.receives",
      "lie.set",
      "juniorboys.receives",
@@ -111238,8 +111355,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -112870,8 +112989,10 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
+     "agbada.interactwith",
      "seniorboys.receives",
-     "thryd.receives"
+     "thryd.receives",
+     "seniorboys.set"
     ]
    }
   ],
@@ -113780,8 +113901,10 @@
   "run-0bd7c0": {
    "safe": "607ddf1a0207",
    "funcs": [
+    "seniorboys.set",
     "thryd.receives",
     "seniorboys.receives",
+    "agbada.interactwith",
     "bisola.interactwith",
     "ats.remembers",
     "bow.receives",
@@ -116478,8 +116601,10 @@
   "607ddf1a0207": {
    "title": "303. new heaven",
    "funcs": [
+    "seniorboys.set",
     "thryd.receives",
     "seniorboys.receives",
+    "agbada.interactwith",
     "bisola.interactwith",
     "ats.remembers",
     "bow.receives",
@@ -116550,6 +116675,13 @@
    "funcs": [
     "forgive.oloriburuku",
     "seniorgehs.interactwith"
+   ],
+   "runs": []
+  },
+  "65c0f1ce8f77": {
+   "title": "903. junkie wey him brain don fry!",
+   "funcs": [
+    "seniorboys.tucks"
    ],
    "runs": []
   },
@@ -117787,6 +117919,13 @@
    "funcs": [
     "daughter.hide",
     "parents.receives"
+   ],
+   "runs": []
+  },
+  "aa22bc15fb16": {
+   "title": "close",
+   "funcs": [
+    "seniorboys.set"
    ],
    "runs": []
   },
@@ -119968,6 +120107,7 @@
    "13a473b1fb2c"
   ],
   "1*-fAa-aXs6li6B0mWeG-CwQ.gif": [
+   "65c0f1ce8f77",
    "10c2b1bfaede"
   ],
   "1*Xcl0wMA3Pz5BqENoXtc1DA.gif": [
@@ -120559,6 +120699,9 @@
   "1*6aKiM29-1_KKVxtLtMSI-A.gif": [
    "9dec7ea80046",
    "18e7e8824901"
+  ],
+  "1*NjvxgpzvlaIyQbyi907O5w.gif": [
+   "aa22bc15fb16"
   ],
   "1*WrFSJNCz11JO3t2O2D_Y-w.gif": [
    "f7873beb34b8"
@@ -121877,6 +122020,12 @@
    "runs": [],
    "safes": [
     "7031937aab0a"
+   ]
+  },
+  "1*NjvxgpzvlaIyQbyi907O5w.gif": {
+   "runs": [],
+   "safes": [
+    "aa22bc15fb16"
    ]
   },
   "1*bvGksBnUGY8APjvlhhkHng.gif": {
@@ -125381,6 +125530,7 @@
    "yupepu"
   ],
   "run-0bd7c0": [
+   "agbada",
    "ats",
    "bisola",
    "bow",
@@ -125416,5 +125566,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-09T21:20:44-05:00"
+ "updated": "2026-12-09T21:24:19-05:00"
 }
