@@ -2557,16 +2557,6 @@
 ],
 "bus": [
 {
-"id": "wf_4ba1ae0b51",
-"kind": "consequence",
-"text": "The bus now remembers the chair: The chair hears it (because person.rest(what=lineage:Thing) from j32).",
-"code": "chair.interactwith(bus){ bus.receives(chair.something); }",
-"author": "cos",
-"run": "run-17efb0",
-"card": "w4",
-"other": "chair"
-},
-{
 "id": "wf_d5f55c15cd",
 "kind": "consequence",
 "text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2605,6 +2595,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "mean"
+},
+{
+"id": "wf_d66cb31a63",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "let.interactwith(bus){ bus.receives(let.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "let"
 }
 ],
 "hands": [
@@ -23630,17 +23630,6 @@
 },
 "consequences": [
 {
-"id": "wt_acbb2da15a",
-"ts": "2026-12-10T03:48:54-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(inside.mad); agbada.set('zuzu', 'dey inside mad man brain rn, dey for inside desert dey somiso');",
-"text": "ripple: agbada.receives(inside.mad); agbada.set('zuzu', 'dey inside mad man brain rn, dey for inside desert dey somiso');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24"
-},
-{
 "id": "wt_2e30e63e4f",
 "ts": "2026-12-10T03:48:54-0500",
 "a": null,
@@ -24068,6 +24057,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j28"
+},
+{
+"id": "wf_d66cb31a63",
+"ts": "2026-12-10T06:05:52-0500",
+"a": "let",
+"b": "bus",
+"code": "let.interactwith(bus){ bus.receives(let.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24171,5 +24171,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T06:04:03-0500"
+"updated": "2026-12-10T06:05:52-0500"
 }
