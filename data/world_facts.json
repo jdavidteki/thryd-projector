@@ -4183,16 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wt_e19efbb8f9",
-"kind": "consequence",
-"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
-"code": "ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_891285e213",
 "kind": "consequence",
 "text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
@@ -4221,6 +4211,16 @@
 "run": "run-0bd7c0",
 "card": "w22",
 "other": "laptop"
+},
+{
+"id": "wf_cb84947383",
+"kind": "consequence",
+"text": "The ats now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"code": "omo.interactwith(ats){ ats.receives(omo.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27",
+"other": "omo"
 },
 {
 "id": "wt_1e83690303",
@@ -23540,20 +23540,43 @@
 "card": "j25",
 "other": null
 }
+],
+"meeting": [
+{
+"id": "wt_179f9928e6",
+"kind": "state",
+"text": "Meeting setstarttimes fourpmtomorrow. (state-only)",
+"code": "meeting.setstarttime('fourpmtomorrow');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j25",
+"other": null
+},
+{
+"id": "wt_9a73132c59",
+"kind": "state",
+"text": "meeting and fourpmtomorrow are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "meeting.setstarttime(fourpmtomorrow);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j25",
+"other": "fourpmtomorrow"
+}
+],
+"google": [
+{
+"id": "wt_bfb10aab05",
+"kind": "state",
+"text": "Google calls zuzufamily out loud; the people nearby hear it. (state-only)",
+"code": "google.call('zuzufamily');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j25",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_42ae999c04",
-"ts": "2026-12-10T02:25:06-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.update); ats.set('grok', 'set the update');",
-"text": "ripple: ats.receives(apapa_container_yard.update); ats.set('grok', 'set the update');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21"
-},
 {
 "id": "wt_29342d5a95",
 "ts": "2026-12-10T02:25:06-0500",
@@ -23982,6 +24005,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j25"
+},
+{
+"id": "wf_cb84947383",
+"ts": "2026-12-10T04:07:24-0500",
+"a": "omo",
+"b": "ats",
+"code": "omo.interactwith(ats){ ats.receives(omo.something); }",
+"text": "The ats now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27"
 }
 ],
 "memories": [
@@ -24085,5 +24119,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T04:06:30-0500"
+"updated": "2026-12-10T04:07:24-0500"
 }
