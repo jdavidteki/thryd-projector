@@ -7193,7 +7193,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "55938688bb",
+   "head": "3f9dff266e",
    "commits": [
     {
      "id": "a5da5f62b1",
@@ -10596,7 +10596,7 @@
      }
     },
     {
-     "id": "dfd390eebd",
+     "id": "21858d93c6",
      "parent": "34ad962840",
      "branch": "run-0bd7c0",
      "job": "j22",
@@ -10724,9 +10724,17 @@
         "code": "laptop.interactwith(ats){ ats.receives(laptop.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_fc847dd91a",
+        "object": "omo",
+        "kind": "consequence",
+        "code": "laptop.interactwith(omo){ omo.receives(laptop.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 15,
+      "facts_total": 16,
       "functions": [
        {
         "func": "home.receives",
@@ -10748,8 +10756,8 @@
      }
     },
     {
-     "id": "7373d4ebd0",
-     "parent": "dfd390eebd",
+     "id": "5dfe6ccf63",
+     "parent": "21858d93c6",
      "branch": "run-0bd7c0",
      "job": "j23",
      "at": "2026-12-10T03:06:49-05:00",
@@ -10837,11 +10845,11 @@
      }
     },
     {
-     "id": "c4188a9cbc",
-     "parent": "7373d4ebd0",
+     "id": "b8f85e7cad",
+     "parent": "5dfe6ccf63",
      "branch": "run-0bd7c0",
      "job": "j24",
-     "at": "2026-12-09T21:07:08-0500",
+     "at": "2026-12-10T03:48:53-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -10853,21 +10861,127 @@
         "code": "danfo_speaker.interactwith(ats){ ats.receives(danfo_speaker.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_89beef351f",
+        "object": "inside",
+        "kind": "state",
+        "code": "inside.set('mad', 'dey inside mad man brain rn, dey for inside desert dey somiso');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_acbb2da15a",
+        "object": "agbada",
+        "kind": "consequence",
+        "code": "agbada.receives(inside.mad); agbada.set('zuzu', 'dey inside mad man brain rn, dey for inside desert dey somiso');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2e30e63e4f",
+        "object": "zuzu",
+        "kind": "consequence",
+        "code": "zuzu.receives(agbada.zuzu); zuzu.set('zuzu', 'dey inside mad man brain rn, dey for inside desert dey somiso');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_065efa0f84",
+        "object": "zuzu",
+        "kind": "state",
+        "code": "zuzu.interactwith(agbada);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dd73ba145f",
+        "object": "apapa_container_yard",
+        "kind": "consequence",
+        "code": "apapa_container_yard.receives(zuzu.zuzu); apapa_container_yard.set('grok', 'awa president dat, dey for inside desert dey somiso');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_87138e528a",
+        "object": "agbada",
+        "kind": "state",
+        "code": "agbada.give(understood);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9efec77837",
+        "object": "zuzu",
+        "kind": "consequence",
+        "code": "zuzu.receives(agbada.understood); zuzu.set('state', 'your people did to my people, dey for inside desert dey somiso');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8ddc3e1742",
+        "object": "lagos",
+        "kind": "state",
+        "code": "lagos.receives(inside.bta);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8d2f63920c",
+        "object": "agbada",
+        "kind": "consequence",
+        "code": "agbada.receives(lagos.bta); agbada.set('zuzu', 'a caller who never hung up, left, seniorboys see something');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
-      "functions": [],
-      "instances": []
+      "facts_total": 10,
+      "functions": [
+       {
+        "func": "inside.set",
+        "title": "inside.set(mad)",
+        "op": "call"
+       },
+       {
+        "func": "zuzu.interactwith",
+        "title": "zuzu.interactwith(agbada)",
+        "op": "call"
+       },
+       {
+        "func": "agbada.give",
+        "title": "agbada.give(understood)",
+        "op": "define"
+       },
+       {
+        "func": "lagos.receives",
+        "title": "lagos.receives(inside.bta)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "mad",
+        "Thing"
+       ],
+       [
+        "understood",
+        "Thing"
+       ],
+       [
+        "insidebta",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "52e5a91e1a",
-     "parent": "c4188a9cbc",
+     "id": "1467eefc88",
+     "parent": "b8f85e7cad",
      "branch": "run-0bd7c0",
      "job": "j25",
      "at": "2026-12-09T20:53:29-0500",
-     "genre": null,
-     "beat": null,
+     "genre": "rising",
+     "beat": "now",
      "diff": {
       "facts": [
        {
@@ -10885,8 +10999,8 @@
      }
     },
     {
-     "id": "55938688bb",
-     "parent": "52e5a91e1a",
+     "id": "3f9dff266e",
+     "parent": "1467eefc88",
      "branch": "run-0bd7c0",
      "job": "j27",
      "at": "2026-12-09T20:52:31-0500",
@@ -54041,7 +54155,7 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "dfc339258b",
-  "run-0bd7c0": "55938688bb",
+  "run-0bd7c0": "3f9dff266e",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
@@ -54073,5 +54187,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 460,
- "updated": "2026-12-10T03:15:39-05:00"
+ "updated": "2026-12-10T03:51:04-05:00"
 }
