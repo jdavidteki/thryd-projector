@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_87138e528a",
-"kind": "state",
-"text": "Agbada give understood: your people did to my people",
-"code": "agbada.give(understood);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_8d2f63920c",
 "kind": "consequence",
 "text": "ripple: agbada.receives(lagos.bta); agbada.set('zuzu', 'a caller who never hung up, left, seniorboys see something');",
@@ -904,6 +894,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_516d3504b2",
+"kind": "state",
+"text": "Agbada interacts with zuzu.",
+"code": "agbada.interactwith(zuzu);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
 "other": null
 }
 ],
@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_60f2ea809c",
-"kind": "consequence",
-"text": "The matches now remembers the danfo speaker: Danfo speaker interacts with yupepu.",
-"code": "danfo_speaker.interactwith(matches){ matches.receives(danfo_speaker.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17",
-"other": "danfo_speaker"
-},
-{
 "id": "wf_aae727770d",
 "kind": "consequence",
 "text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "w5",
 "other": "plastic_sheet"
+},
+{
+"id": "wf_464354318b",
+"kind": "consequence",
+"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the matches, which is still found.",
+"code": "danfo_stuck_third.interactwith(matches){ matches.receives(danfo_stuck_third.hand); matches.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -4741,16 +4741,6 @@
 ],
 "sessy": [
 {
-"id": "wt_fc0dc02ad8",
-"kind": "state",
-"text": "Sessy sets chair: the chair is made of stds",
-"code": "sessy.set('chair', 'the chair is made of stds');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_967adab4be",
 "kind": "state",
 "text": "Sessy receives juniorboys.juzzi.",
@@ -4789,6 +4779,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "kweshon"
+},
+{
+"id": "wf_0e9e454f58",
+"kind": "consequence",
+"text": "The sessy now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"code": "tie.interactwith(sessy){ sessy.receives(tie.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28",
+"other": "tie"
 }
 ],
 "mushin_mechanic_bay": [
@@ -4857,16 +4857,6 @@
 ],
 "apapa_container_yard": [
 {
-"id": "wt_8e74af43ae",
-"kind": "consequence",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_19faa06037",
 "kind": "consequence",
 "text": "ripple: apapa_container_yard.receives(home.state); apapa_container_yard.set('state', 'been close before he went home');",
@@ -4894,6 +4884,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_d7076c1e45",
+"kind": "consequence",
+"text": "ripple: apapa_container_yard.receives(agbada.state); apapa_container_yard.set('asking', 'can\\'t understand');",
+"code": "apapa_container_yard.receives(agbada.state); apapa_container_yard.set('asking', 'can\\'t understand');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
 "other": null
 },
 {
@@ -17377,16 +17377,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_b1da94190a",
-"kind": "state",
-"text": "Seniorboys tucks change: the nashoral function of your brain",
-"code": "seniorboys.tucks(change);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_e0655ba7c3",
 "kind": "state",
 "text": "Seniorboys sets name: stranger. still don't know my name",
@@ -17424,6 +17414,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_cebdecc98d",
+"kind": "state",
+"text": "Seniorboys give wahala: i dont wana look",
+"code": "seniorboys.give(wahala);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
 "other": null
 }
 ],
@@ -19538,6 +19538,16 @@
 "author": "cos",
 "run": "run-9780ba",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_214fe5fcff",
+"kind": "state",
+"text": "Safe sets click: the frame to see waz happening",
+"code": "safe.set('click', 'the frame to see waz happening');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
 "other": null
 }
 ],
@@ -23445,26 +23455,6 @@
 ],
 "zuzu": [
 {
-"id": "wt_065efa0f84",
-"kind": "state",
-"text": "Zuzu interacts with agbada.",
-"code": "zuzu.interactwith(agbada);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": null
-},
-{
-"id": "wt_9efec77837",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(agbada.understood); zuzu.set('state', 'your people did to my people, dey for inside desert dey somiso');",
-"code": "zuzu.receives(agbada.understood); zuzu.set('state', 'your people did to my people, dey for inside desert dey somiso');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_c77032e94b",
 "kind": "state",
 "text": "Zuzu interacts with agbada.",
@@ -23492,6 +23482,26 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_c34a3d1b0b",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(safe.click); zuzu.set('zuzu', 'the frame to see waz happening, that’s way to do it');",
+"code": "zuzu.receives(safe.click); zuzu.set('zuzu', 'the frame to see waz happening, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
+"other": null
+},
+{
+"id": "wt_f83d3b5d48",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(seniorboys.wahala); zuzu.set('state', 'i dont wana look, that’s way to do it');",
+"code": "zuzu.receives(seniorboys.wahala); zuzu.set('state', 'i dont wana look, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
 "other": null
 }
 ],
@@ -23574,64 +23584,21 @@
 "card": "j25",
 "other": null
 }
+],
+"doorframe": [
+{
+"id": "wt_ef24e01b0e",
+"kind": "state",
+"text": "Doorframe straights 60. (state-only)",
+"code": "doorframe.straight('60');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_29342d5a95",
-"ts": "2026-12-10T02:25:06-0500",
-"a": null,
-"b": "bird",
-"code": "bird.receives(ats.grok); bird.set('grok', 'set the update');",
-"text": "ripple: bird.receives(ats.grok); bird.set('grok', 'set the update');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21"
-},
-{
-"id": "wf_75fb189fd0",
-"ts": "2026-12-10T02:26:06-0500",
-"a": "sheep",
-"b": "ats",
-"code": "sheep.interactwith(ats){ ats.receives(sheep.number); ats.remembers(kunle, 'scorched container number'); }",
-"text": "The ats leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
-"id": "wf_cbf59abd1e",
-"ts": "2026-12-10T02:29:46-0500",
-"a": "lekki_pharmacy",
-"b": "danfo_speaker",
-"code": "lekki_pharmacy.interactwith(danfo_speaker){ danfo_speaker.receives(lekki_pharmacy.bag); danfo_speaker.remembers(bisola, 'paper bag'); }",
-"text": "The danfo speaker leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_a6a0307e6e",
-"ts": "2026-12-10T02:31:41-0500",
-"a": "lekki_pharmacy",
-"b": "pure_water_cooler",
-"code": "lekki_pharmacy.interactwith(pure_water_cooler){ pure_water_cooler.receives(lekki_pharmacy.bag); pure_water_cooler.remembers(bisola, 'paper bag'); }",
-"text": "The pure water cooler leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_497ad53a56",
-"ts": "2026-12-10T02:32:40-0500",
-"a": "lekki_pharmacy",
-"b": "red_white_cap",
-"code": "lekki_pharmacy.interactwith(red_white_cap){ red_white_cap.receives(lekki_pharmacy.bag); red_white_cap.remembers(bisola, 'paper bag'); }",
-"text": "The red white cap leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
 {
 "id": "wf_c0abf787a9",
 "ts": "2026-12-10T02:33:40-0500",
@@ -24016,6 +23983,61 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w27"
+},
+{
+"id": "wt_c34a3d1b0b",
+"ts": "2026-12-10T04:17:32-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(safe.click); zuzu.set('zuzu', 'the frame to see waz happening, that’s way to do it');",
+"text": "ripple: zuzu.receives(safe.click); zuzu.set('zuzu', 'the frame to see waz happening, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26"
+},
+{
+"id": "wt_d7076c1e45",
+"ts": "2026-12-10T04:17:32-0500",
+"a": null,
+"b": "apapa_container_yard",
+"code": "apapa_container_yard.receives(agbada.state); apapa_container_yard.set('asking', 'can\\'t understand');",
+"text": "ripple: apapa_container_yard.receives(agbada.state); apapa_container_yard.set('asking', 'can\\'t understand');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26"
+},
+{
+"id": "wt_f83d3b5d48",
+"ts": "2026-12-10T04:17:32-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(seniorboys.wahala); zuzu.set('state', 'i dont wana look, that’s way to do it');",
+"text": "ripple: zuzu.receives(seniorboys.wahala); zuzu.set('state', 'i dont wana look, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j26"
+},
+{
+"id": "wf_464354318b",
+"ts": "2026-12-10T04:18:13-0500",
+"a": "danfo_stuck_third",
+"b": "matches",
+"code": "danfo_stuck_third.interactwith(matches){ matches.receives(danfo_stuck_third.hand); matches.remembers(titi, 'hand'); }",
+"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_0e9e454f58",
+"ts": "2026-12-10T04:22:44-0500",
+"a": "tie",
+"b": "sessy",
+"code": "tie.interactwith(sessy){ sessy.receives(tie.something); }",
+"text": "The sessy now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28"
 }
 ],
 "memories": [
@@ -24119,5 +24141,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T04:07:24-0500"
+"updated": "2026-12-10T04:22:44-0500"
 }
