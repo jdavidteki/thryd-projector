@@ -4183,16 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wf_37af7dd9f5",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the ats, and Bisola reads the name twice.",
-"code": "bow.interactwith(ats){ ats.receives(bow.envelope); ats.remembers(bisola, 'brown envelope'); ats.tucks(bow, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "bow"
-},
-{
 "id": "wt_5b14b593de",
 "kind": "state",
 "text": "Ats remembers grok: happening",
@@ -4221,6 +4211,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": null
+},
+{
+"id": "wf_12663813ab",
+"kind": "consequence",
+"text": "The ats now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"code": "danfo_speaker.interactwith(ats){ ats.receives(danfo_speaker.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j24",
+"other": "danfo_speaker"
 },
 {
 "id": "wt_1e83690303",
@@ -23396,17 +23396,6 @@
 },
 "consequences": [
 {
-"id": "wf_ecd84a434d",
-"ts": "2026-12-09T05:57:52-0500",
-"a": "people_scene",
-"b": "bus",
-"code": "people_scene.interactwith(bus){ bus.receives(people_scene.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-175d",
-"card": "j6"
-},
-{
 "id": "wf_22f0e49a24",
 "ts": "2026-12-09T06:04:11-0500",
 "a": "wwgbtaycbmba",
@@ -23834,6 +23823,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j15"
+},
+{
+"id": "wf_12663813ab",
+"ts": "2026-12-09T21:07:08-0500",
+"a": "danfo_speaker",
+"b": "ats",
+"code": "danfo_speaker.interactwith(ats){ ats.receives(danfo_speaker.something); }",
+"text": "The ats now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j24"
 }
 ],
 "memories": [
@@ -23937,5 +23937,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T21:02:36-0500"
+"updated": "2026-12-09T21:07:08-0500"
 }
