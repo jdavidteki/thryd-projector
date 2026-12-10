@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wf_b3a549c5f6",
-"kind": "consequence",
-"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(pure_water_cooler){ pure_water_cooler.receives(yaba_bookshop.receipt); pure_water_cooler.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_9ece91d33d",
 "kind": "consequence",
 "text": "The pure water cooler now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
@@ -845,6 +835,16 @@
 "other": "mean"
 },
 {
+"id": "wf_a1da681c53",
+"kind": "consequence",
+"text": "The pure water cooler leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "sheep.interactwith(pure_water_cooler){ pure_water_cooler.receives(sheep.number); pure_water_cooler.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "sheep"
+},
+{
 "id": "wt_61e16c7796",
 "kind": "consequence",
 "text": "The pure water cooler is set down beside a container at the Apapa yard, and when Kunle lifts it again the container number has printed in sweat on its base, the same number pencilled inside the brown envelope.",
@@ -856,16 +856,6 @@
 }
 ],
 "agbada": [
-{
-"id": "wt_5ed512d761",
-"kind": "consequence",
-"text": "ripple: agbada.receives(oyinboman.fresh); agbada.set('fresh', 'oyinboman something fresh');",
-"code": "agbada.receives(oyinboman.fresh); agbada.set('fresh', 'oyinboman something fresh');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j14",
-"other": null
-},
 {
 "id": "wt_36f372a1c2",
 "kind": "consequence",
@@ -905,6 +895,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": null
+},
+{
+"id": "wf_6b2acd0f83",
+"kind": "consequence",
+"text": "The agbada now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"code": "laptop.interactwith(agbada){ agbada.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w22",
+"other": "laptop"
 }
 ],
 "danfo_speaker": [
@@ -23396,28 +23396,6 @@
 },
 "consequences": [
 {
-"id": "wf_22f0e49a24",
-"ts": "2026-12-09T06:04:11-0500",
-"a": "wwgbtaycbmba",
-"b": "yaba_bukka_counter",
-"code": "wwgbtaycbmba.interactwith(yaba_bukka_counter){ yaba_bukka_counter.receives(wwgbtaycbmba.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the plate of jollof rice at the yaba bukka counter, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_f56aee6f48",
-"ts": "2026-12-09T06:06:03-0500",
-"a": "bird",
-"b": "love",
-"code": "bird.interactwith(love){ love.receives(bird.something); }",
-"text": "The love now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4"
-},
-{
 "id": "wf_20019a5a49",
 "ts": "2026-12-09T06:14:11-0500",
 "a": "yaba_bookshop",
@@ -23834,6 +23812,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j24"
+},
+{
+"id": "wf_a1da681c53",
+"ts": "2026-12-09T21:11:39-0500",
+"a": "sheep",
+"b": "pure_water_cooler",
+"code": "sheep.interactwith(pure_water_cooler){ pure_water_cooler.receives(sheep.number); pure_water_cooler.remembers(kunle, 'scorched container number'); }",
+"text": "The pure water cooler leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_6b2acd0f83",
+"ts": "2026-12-09T21:12:36-0500",
+"a": "laptop",
+"b": "agbada",
+"code": "laptop.interactwith(agbada){ agbada.receives(laptop.something); }",
+"text": "The agbada now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w22"
 }
 ],
 "memories": [
@@ -23937,5 +23937,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T21:07:08-0500"
+"updated": "2026-12-09T21:12:36-0500"
 }
