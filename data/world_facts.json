@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_464354318b",
-"kind": "consequence",
-"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the matches, which is still found.",
-"code": "danfo_stuck_third.interactwith(matches){ matches.receives(danfo_stuck_third.hand); matches.remembers(titi, 'hand'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "danfo_stuck_third"
-},
-{
 "id": "wf_437d78e3e9",
 "kind": "consequence",
 "text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "kerosene_lamp"
+},
+{
+"id": "wf_f32912e1c9",
+"kind": "consequence",
+"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the matches, which is still found.",
+"code": "lekki_pharmacy.interactwith(matches){ matches.receives(lekki_pharmacy.bag); matches.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23806,17 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_87142842cf",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bird.state); agbada.set('zuzu', 'been close before he went home');",
-"text": "ripple: agbada.receives(bird.state); agbada.set('zuzu', 'been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
 "id": "wt_33e33000a0",
 "ts": "2026-12-10T06:14:15-0500",
 "a": null,
@@ -24244,6 +24233,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j22"
+},
+{
+"id": "wf_f32912e1c9",
+"ts": "2026-12-10T11:23:23-0500",
+"a": "lekki_pharmacy",
+"b": "matches",
+"code": "lekki_pharmacy.interactwith(matches){ matches.receives(lekki_pharmacy.bag); matches.remembers(bisola, 'paper bag'); }",
+"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T11:17:08-0500"
+"updated": "2026-12-10T11:23:23-0500"
 }
