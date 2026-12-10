@@ -4351,16 +4351,6 @@
 ],
 "bow": [
 {
-"id": "wf_b0cb1ed5f1",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the bow, and Bisola reads the name twice.",
-"code": "again.interactwith(bow){ bow.receives(again.envelope); bow.remembers(bisola, 'brown envelope'); bow.tucks(again, 'yaba bookshop receipt into the green shirt'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "again"
-},
-{
 "id": "wf_1b348fb6a0",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
@@ -4399,6 +4389,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": null
+},
+{
+"id": "wf_8dd013b864",
+"kind": "consequence",
+"text": "The bow leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "sheep.interactwith(bow){ bow.receives(sheep.number); bow.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "crown": [
@@ -23450,17 +23450,6 @@
 },
 "consequences": [
 {
-"id": "wf_cd2bea82e0",
-"ts": "2026-12-09T11:02:22-0500",
-"a": "sports_ball",
-"b": "juniorboys",
-"code": "sports_ball.interactwith(juniorboys){ juniorboys.receives(sports_ball.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
-"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_22e12d85d4",
 "ts": "2026-12-09T13:56:29-0500",
 "a": "kerosene_lamp",
@@ -23888,6 +23877,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_8dd013b864",
+"ts": "2026-12-09T21:38:50-0500",
+"a": "sheep",
+"b": "bow",
+"code": "sheep.interactwith(bow){ bow.receives(sheep.number); bow.remembers(kunle, 'scorched container number'); }",
+"text": "The bow leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -23991,5 +23991,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T21:36:07-0500"
+"updated": "2026-12-09T21:38:50-0500"
 }
