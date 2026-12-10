@@ -7193,7 +7193,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "1439672032",
+   "head": "f11f56937c",
    "commits": [
     {
      "id": "a5da5f62b1",
@@ -10974,20 +10974,16 @@
        [
         "understood",
         "Thing"
-       ],
-       [
-        "insidebta",
-        "Thing"
        ]
       ]
      }
     },
     {
-     "id": "a008cfebc8",
+     "id": "0c29220434",
      "parent": "c06dd2b152",
      "branch": "run-0bd7c0",
      "job": "j25",
-     "at": "2026-12-09T20:53:29-0500",
+     "at": "2026-12-10T04:06:02-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -11071,16 +11067,74 @@
         "code": "agbada.receives(juniorboys.water); agbada.set('zuzu', 'put d water inside my locker, put 20 mil inside that song');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_179f9928e6",
+        "object": "meeting",
+        "kind": "state",
+        "code": "meeting.setstarttime('fourpmtomorrow');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bfb10aab05",
+        "object": "google",
+        "kind": "state",
+        "code": "google.call('zuzufamily');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9a73132c59",
+        "object": "meeting",
+        "kind": "state",
+        "code": "meeting.setstarttime(fourpmtomorrow);",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 10,
-      "functions": [],
-      "instances": []
+      "facts_total": 13,
+      "functions": [
+       {
+        "func": "juniorboys.set",
+        "title": "juniorboys.set(water)",
+        "op": "call"
+       },
+       {
+        "func": "zuzu.interactwith",
+        "title": "zuzu.interactwith(agbada)",
+        "op": "call"
+       },
+       {
+        "func": "agbada.give",
+        "title": "agbada.give(juniorboys)",
+        "op": "call"
+       },
+       {
+        "func": "music.receives",
+        "title": "music.receives(inside.bta)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "water",
+        "Thing"
+       ],
+       [
+        "juniorboys",
+        "Person"
+       ],
+       [
+        "insidebta",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "1439672032",
-     "parent": "a008cfebc8",
+     "id": "f11f56937c",
+     "parent": "0c29220434",
      "branch": "run-0bd7c0",
      "job": "j27",
      "at": "2026-12-09T20:52:31-0500",
@@ -11095,9 +11149,17 @@
         "code": "omo.interactwith(bow){ bow.receives(omo.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_cb84947383",
+        "object": "ats",
+        "kind": "consequence",
+        "code": "omo.interactwith(ats){ ats.receives(omo.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
+      "facts_total": 2,
       "functions": [],
       "instances": []
      }
@@ -54235,7 +54297,7 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "dfc339258b",
-  "run-0bd7c0": "1439672032",
+  "run-0bd7c0": "f11f56937c",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
@@ -54267,5 +54329,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 460,
- "updated": "2026-12-10T04:06:34-05:00"
+ "updated": "2026-12-10T04:07:32-05:00"
 }
