@@ -857,46 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_8d2f63920c",
-"kind": "consequence",
-"text": "ripple: agbada.receives(lagos.bta); agbada.set('zuzu', 'a caller who never hung up, left, seniorboys see something');",
-"code": "agbada.receives(lagos.bta); agbada.set('zuzu', 'a caller who never hung up, left, seniorboys see something');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": null
-},
-{
-"id": "wt_eacf56385e",
-"kind": "consequence",
-"text": "ripple: agbada.receives(music.bta); agbada.set('zuzu', 'make sure she doesn\\'t, that’s way to do it');",
-"code": "agbada.receives(music.bta); agbada.set('zuzu', 'make sure she doesn\\'t, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
-"id": "wt_8594d220d6",
-"kind": "state",
-"text": "Agbada give juniorboys: like too",
-"code": "agbada.give(juniorboys);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
-"id": "wt_d4be633acf",
-"kind": "consequence",
-"text": "ripple: agbada.receives(juniorboys.water); agbada.set('zuzu', 'put d water inside my locker, put 20 mil inside that song');",
-"code": "agbada.receives(juniorboys.water); agbada.set('zuzu', 'put d water inside my locker, put 20 mil inside that song');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_516d3504b2",
 "kind": "state",
 "text": "Agbada interacts with zuzu.",
@@ -904,6 +864,46 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j26",
+"other": null
+},
+{
+"id": "wf_95a03943b5",
+"kind": "consequence",
+"text": "The agbada now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(agbada){ agbada.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": "cell_phone"
+},
+{
+"id": "wt_0d37c58ce7",
+"kind": "consequence",
+"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('zuzu', 'dey do the something wey go, that’s way to do it');",
+"code": "agbada.receives(zuzu.zuzu); agbada.set('zuzu', 'dey do the something wey go, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_99edbaa085",
+"kind": "state",
+"text": "Agbada ask asking: watch me",
+"code": "agbada.ask(asking);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_45bd5ff719",
+"kind": "consequence",
+"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('alot', 'will never see a like that, that’s way to do it');",
+"code": "agbada.receives(zuzu.zuzu); agbada.set('alot', 'will never see a like that, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
 "other": null
 }
 ],
@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_aae727770d",
-"kind": "consequence",
-"text": "A Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am, turns up with the matches, which is still found.",
-"code": "yaba_bukka_counter.interactwith(matches){ matches.receives(yaba_bukka_counter.rice); matches.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_93a0f584b1",
 "kind": "consequence",
 "text": "The matches now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "danfo_stuck_third"
+},
+{
+"id": "wf_437d78e3e9",
+"kind": "consequence",
+"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the matches, which is still found.",
+"code": "apapa_container_yard.interactwith(matches){ matches.receives(apapa_container_yard.note); matches.remembers(taiwo, 'egbe note'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6",
+"other": "apapa_container_yard"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -4805,16 +4805,6 @@
 ],
 "danfo_stuck_third": [
 {
-"id": "wf_9a66dfa744",
-"kind": "consequence",
-"text": "An Ats note with Bisola's name and 'brown envelope' on it, turns up inside the egbe note at the danfo stuck third, and Titi reads the name twice.",
-"code": "ats.interactwith(danfo_stuck_third){ danfo_stuck_third.receives(ats.envelope); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j2",
-"other": "ats"
-},
-{
 "id": "wf_00a3087111",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the danfo stuck third, and Titi reads the name twice.",
@@ -4833,6 +4823,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "plastic_sheet"
+},
+{
+"id": "wf_f48209ead7",
+"kind": "consequence",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the hand at the danfo stuck third, and Titi reads the name twice.",
+"code": "morir.interactwith(danfo_stuck_third){ danfo_stuck_third.receives(morir.number); … }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 },
 {
 "id": "wt_1115_2356_a",
@@ -9257,16 +9257,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_b1cf348e0c",
-"kind": "state",
-"text": "Seniorgehs love held: seniorgehs loved their own",
-"code": "seniorgehs.love(held);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_6de7a71590",
 "kind": "consequence",
 "text": "ripple: seniorgehs.receives(held.freedoms); seniorgehs.set('freedoms', 'yoki');",
@@ -9304,6 +9294,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_5402dc9747",
+"kind": "state",
+"text": "Seniorgehs receives seniorboys.infact.",
+"code": "seniorgehs.receives(seniorboys.infact);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
 "other": null
 }
 ],
@@ -18003,6 +18003,16 @@
 "run": "run-606ed7",
 "card": "j2",
 "other": null
+},
+{
+"id": "wt_d80801bf5a",
+"kind": "state",
+"text": "Eiass interacts with zuzu.",
+"code": "eiass.interactwith(zuzu);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
+"other": null
 }
 ],
 "sithol": [
@@ -23455,36 +23465,6 @@
 ],
 "zuzu": [
 {
-"id": "wt_c77032e94b",
-"kind": "state",
-"text": "Zuzu interacts with agbada.",
-"code": "zuzu.interactwith(agbada);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
-"id": "wt_cef1145414",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(agbada.zuzu); zuzu.set('zuzu', 'make sure she doesn\\'t, that’s way to do it');",
-"code": "zuzu.receives(agbada.zuzu); zuzu.set('zuzu', 'make sure she doesn\\'t, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
-"id": "wt_978cb547ee",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'like too, that’s way to do it');",
-"code": "zuzu.receives(agbada.state); zuzu.set('state', 'like too, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_c34a3d1b0b",
 "kind": "consequence",
 "text": "ripple: zuzu.receives(safe.click); zuzu.set('zuzu', 'the frame to see waz happening, that’s way to do it');",
@@ -23502,6 +23482,36 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j26",
+"other": null
+},
+{
+"id": "wt_eab1d8c3f3",
+"kind": "state",
+"text": "Zuzu give juniorboys: dey do the something wey go",
+"code": "zuzu.give(juniorboys);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_3c146471cf",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
+"code": "zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_292605698f",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
+"code": "zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27",
 "other": null
 }
 ],
@@ -23599,83 +23609,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_c0abf787a9",
-"ts": "2026-12-10T02:33:40-0500",
-"a": "lekki_pharmacy",
-"b": "plastic_sheet",
-"code": "lekki_pharmacy.interactwith(plastic_sheet){ plastic_sheet.receives(lekki_pharmacy.bag); plastic_sheet.remembers(bisola, 'paper bag'); }",
-"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the plastic sheet, which is still wet.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_3c50eda7e7",
-"ts": "2026-12-10T02:36:28-0500",
-"a": "danfo_stuck_third",
-"b": "omo",
-"code": "danfo_stuck_third.interactwith(omo){ omo.receives(danfo_stuck_third.hand); omo.remembers(titi, 'hand'); }",
-"text": "The omo leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_613bd240f7",
-"ts": "2026-12-10T02:43:43-0500",
-"a": "danfo_stuck_third",
-"b": "kerosene_lamp",
-"code": "danfo_stuck_third.interactwith(kerosene_lamp){ kerosene_lamp.receives(danfo_stuck_third.hand); kerosene_lamp.remembers(titi, 'hand'); }",
-"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the kerosene lamp, which is still lit.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wt_5283cc41d8",
-"ts": "2026-12-10T02:44:15-0500",
-"a": null,
-"b": "oyinboman",
-"code": "oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
-"text": "ripple: oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
-{
-"id": "wt_177ec869bf",
-"ts": "2026-12-10T02:44:15-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
-"text": "ripple: apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
-{
-"id": "wt_e19efbb8f9",
-"ts": "2026-12-10T02:44:15-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
-"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
-{
-"id": "wt_222eb9ffd0",
-"ts": "2026-12-10T02:44:15-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(sessy.collect); agbada.set('zuzu', 'came back to collect the rest, nobody can collect that');",
-"text": "ripple: agbada.receives(sessy.collect); agbada.set('zuzu', 'came back to collect the rest, nobody can collect that');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
 {
 "id": "wt_8e74af43ae",
 "ts": "2026-12-10T02:44:15-0500",
@@ -24038,6 +23971,83 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w28"
+},
+{
+"id": "wf_437d78e3e9",
+"ts": "2026-12-10T04:31:45-0500",
+"a": "apapa_container_yard",
+"b": "matches",
+"code": "apapa_container_yard.interactwith(matches){ matches.receives(apapa_container_yard.note); matches.remembers(taiwo, 'egbe note'); }",
+"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6"
+},
+{
+"id": "wf_95a03943b5",
+"ts": "2026-12-10T04:34:29-0500",
+"a": "cell_phone",
+"b": "agbada",
+"code": "cell_phone.interactwith(agbada){ agbada.receives(cell_phone.something); }",
+"text": "The agbada now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_0d37c58ce7",
+"ts": "2026-12-10T04:34:58-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(zuzu.zuzu); agbada.set('zuzu', 'dey do the something wey go, that’s way to do it');",
+"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('zuzu', 'dey do the something wey go, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27"
+},
+{
+"id": "wt_3c146471cf",
+"ts": "2026-12-10T04:34:58-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
+"text": "ripple: zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27"
+},
+{
+"id": "wt_292605698f",
+"ts": "2026-12-10T04:34:58-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
+"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27"
+},
+{
+"id": "wt_45bd5ff719",
+"ts": "2026-12-10T04:34:58-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(zuzu.zuzu); agbada.set('alot', 'will never see a like that, that’s way to do it');",
+"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('alot', 'will never see a like that, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j27"
+},
+{
+"id": "wf_f48209ead7",
+"ts": "2026-12-10T04:37:16-0500",
+"a": "morir",
+"b": "danfo_stuck_third",
+"code": "morir.interactwith(danfo_stuck_third){ danfo_stuck_third.receives(morir.number); … }",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the hand at the danfo stuck third, and Titi reads the name twice.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -24141,5 +24151,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T04:22:44-0500"
+"updated": "2026-12-10T04:37:16-0500"
 }
