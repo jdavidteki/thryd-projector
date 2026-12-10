@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_0c97b800bb",
-"kind": "consequence",
-"text": "ripple: agbada.receives(yorubbbygehinny.grok); agbada.set('zuzu', '- na her ex be dat, set the update');",
-"code": "agbada.receives(yorubbbygehinny.grok); agbada.set('zuzu', '- na her ex be dat, set the update');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28",
-"other": null
-},
-{
 "id": "wt_327596ee11",
 "kind": "consequence",
 "text": "ripple: agbada.receives(bird.state); agbada.set('zuzu', 'fake now even something as, set the update, can see through the dark now');",
@@ -905,6 +895,16 @@
 "run": "run-0bd7c0",
 "card": "j29",
 "other": null
+},
+{
+"id": "wf_0af7b25644",
+"kind": "consequence",
+"text": "The agbada leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(agbada){ agbada.receives(danfo_stuck_third.hand); agbada.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "danfo_speaker": [
@@ -3195,16 +3195,6 @@
 ],
 "bed": [
 {
-"id": "wt_b84663f26d",
-"kind": "consequence",
-"text": "ripple: bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
-"code": "bed.receives(family.car); bed.set('car', 'leaving the family on foot');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_997373736a",
 "kind": "consequence",
 "text": "ripple: bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
@@ -3233,6 +3223,16 @@
 "run": "run-b9b963",
 "card": "j9",
 "other": "diss"
+},
+{
+"id": "wf_25c7b85e82",
+"kind": "consequence",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "wsr.interactwith(bed){ bed.receives(wsr.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "wsr"
 },
 {
 "id": "wt_740c0937a2",
@@ -3901,16 +3901,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_095ec1c44b",
-"kind": "consequence",
-"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(oyinboman){ oyinboman.receives(yaba_bookshop.receipt); oyinboman.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_a2d61a25c3",
 "kind": "consequence",
 "text": "The oyinboman now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
@@ -3948,6 +3938,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_670139b6fa",
+"kind": "state",
+"text": "Oyinboman setages 25. (state-only)",
+"code": "oyinboman.setage('25');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29",
 "other": null
 }
 ],
@@ -23658,31 +23658,43 @@
 "card": "j29",
 "other": null
 }
+],
+"spiritualwarfare": [
+{
+"id": "wt_5ea4249fc3",
+"kind": "state",
+"text": "A spiritualwarfare appears in the hall and the boys look at it. (typed as spiritualwarfare) (strong)",
+"code": "spiritualwarfare.appear('hall');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29",
+"other": null
+},
+{
+"id": "wt_97d073ec70",
+"kind": "state",
+"text": "(withdrawn) the typed name spiritualwarfare is the object spiritual_warfare; see cmdfx:cx_236f45e0cb",
+"code": "spiritualwarfare.remembers('cmdfx:cx_6c28126aaa');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29",
+"other": null
+}
+],
+"spiritual_warfare": [
+{
+"id": "wt_d6dbd4a935",
+"kind": "state",
+"text": "Spiritual Warfare is raised in the hall; the boys argue about it. (typed as spiritualwarfare) (strong)",
+"code": "spiritual_warfare.raise('hall');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_d4be633acf",
-"ts": "2026-12-10T04:06:02-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(juniorboys.water); agbada.set('zuzu', 'put d water inside my locker, put 20 mil inside that song');",
-"text": "ripple: agbada.receives(juniorboys.water); agbada.set('zuzu', 'put d water inside my locker, put 20 mil inside that song');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25"
-},
-{
-"id": "wf_cb84947383",
-"ts": "2026-12-10T04:07:24-0500",
-"a": "omo",
-"b": "ats",
-"code": "omo.interactwith(ats){ ats.receives(omo.something); }",
-"text": "The ats now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w27"
-},
 {
 "id": "wt_c34a3d1b0b",
 "ts": "2026-12-10T04:17:32-0500",
@@ -24100,6 +24112,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j29"
+},
+{
+"id": "wf_0af7b25644",
+"ts": "2026-12-10T06:16:57-0500",
+"a": "danfo_stuck_third",
+"b": "agbada",
+"code": "danfo_stuck_third.interactwith(agbada){ agbada.receives(danfo_stuck_third.hand); agbada.remembers(titi, 'hand'); }",
+"text": "The agbada leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_25c7b85e82",
+"ts": "2026-12-10T06:18:50-0500",
+"a": "wsr",
+"b": "bed",
+"code": "wsr.interactwith(bed){ bed.receives(wsr.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24203,5 +24237,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T06:15:03-0500"
+"updated": "2026-12-10T06:19:50-0500"
 }
