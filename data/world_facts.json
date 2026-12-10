@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_d78c9f67c5",
-"kind": "consequence",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "diss.interactwith(red_white_cap){ red_white_cap.receives(diss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "diss"
-},
-{
 "id": "wf_a2e76e8b1a",
 "kind": "consequence",
 "text": "The red white cap now remembers the agbada: Agbada interacts with seniorboys.",
@@ -1053,6 +1043,16 @@
 "other": "danfo_stuck_third"
 },
 {
+"id": "wf_46e32fc0f8",
+"kind": "consequence",
+"text": "The red white cap now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(red_white_cap){ red_white_cap.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": "cell_phone"
+},
+{
 "id": "wt_1115_2356_c",
 "kind": "consequence",
 "text": "Taiwo turns the kerosene lamp low and tucks the egbe note under the red white cap's brim, so whoever wears it home tomorrow carries the meeting time without knowing it.",
@@ -1064,16 +1064,6 @@
 }
 ],
 "streetlights": [
-{
-"id": "wf_0a6b03f549",
-"kind": "consequence",
-"text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "pdm.interactwith(streetlights){ streetlights.receives(pdm.code); streetlights.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "pdm"
-},
 {
 "id": "wf_0d58516204",
 "kind": "consequence",
@@ -1113,6 +1103,16 @@
 "run": "run-0bd7c0",
 "card": "w12",
 "other": "bus"
+},
+{
+"id": "wf_83d4142941",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
+"code": "morir_r.interactwith(streetlights){ streetlights.receives(morir_r.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "morir_r"
 }
 ],
 "kerosene_lamp": [
@@ -4287,16 +4287,6 @@
 ],
 "omo": [
 {
-"id": "wf_2e17ceab55",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the omo, and Bisola reads the name twice.",
-"code": "agbada.interactwith(omo){ omo.receives(agbada.envelope); omo.remembers(bisola, 'brown envelope'); omo.tucks(agbada, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "agbada"
-},
-{
 "id": "wt_435d347b98",
 "kind": "func_call",
 "text": "Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27, first seated in run-5a58c4 j27.",
@@ -4335,6 +4325,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "kerosene_lamp"
+},
+{
+"id": "wf_0cef62d603",
+"kind": "consequence",
+"text": "The omo leaves with an Apapa container yard note with Taiwo's name and 'egbe note' on it.",
+"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.note); omo.remembers(taiwo, 'egbe note'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6",
+"other": "apapa_container_yard"
 }
 ],
 "truth": [
@@ -23806,39 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_ac3c393991",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'kind enough to grace the occasion, been close before he went home');",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'kind enough to grace the occasion, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wt_8c049fccdc",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "agenda_scene",
-"code": "agenda_scene.receives(apapa_container_yard.zuzu); agenda_scene.set('zuzu', 'kind enough to grace the occasion');",
-"text": "ripple: agenda_scene.receives(apapa_container_yard.zuzu); agenda_scene.set('zuzu', 'kind enough to grace the occasion');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wt_ef0e40afe2",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(room.led); zuzu.set('zuzu', 'him in before retiring to hers');",
-"text": "ripple: zuzu.receives(room.led); zuzu.set('zuzu', 'him in before retiring to hers');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
 "id": "wt_87142842cf",
 "ts": "2026-12-10T06:14:15-0500",
 "a": null,
@@ -24244,6 +24211,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j32"
+},
+{
+"id": "wf_0cef62d603",
+"ts": "2026-12-10T11:11:03-0500",
+"a": "apapa_container_yard",
+"b": "omo",
+"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.note); omo.remembers(taiwo, 'egbe note'); }",
+"text": "The omo leaves with an Apapa container yard note with Taiwo's name and 'egbe note' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6"
+},
+{
+"id": "wf_83d4142941",
+"ts": "2026-12-10T11:16:06-0500",
+"a": "morir_r",
+"b": "streetlights",
+"code": "morir_r.interactwith(streetlights){ streetlights.receives(morir_r.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
+},
+{
+"id": "wf_46e32fc0f8",
+"ts": "2026-12-10T11:17:08-0500",
+"a": "cell_phone",
+"b": "red_white_cap",
+"code": "cell_phone.interactwith(red_white_cap){ red_white_cap.receives(cell_phone.something); }",
+"text": "The red white cap now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T10:42:15-0500"
+"updated": "2026-12-10T11:17:08-0500"
 }
