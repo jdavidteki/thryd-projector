@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_613bd240f7",
+"id": "wf_472ddf30e8",
 "kind": "consequence",
-"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the kerosene lamp, which is still lit.",
-"code": "danfo_stuck_third.interactwith(kerosene_lamp){ kerosene_lamp.receives(danfo_stuck_third.hand); kerosene_lamp.remembers(titi, 'hand'); }",
+"text": "The kerosene lamp now remembers the red white cap: Red white cap interacts with titi.",
+"code": "red_white_cap.interactwith(kerosene_lamp){ kerosene_lamp.receives(red_white_cap.something); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "j9",
-"other": "danfo_stuck_third"
+"card": "j11",
+"other": "red_white_cap"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -4287,16 +4287,6 @@
 ],
 "omo": [
 {
-"id": "wt_435d347b98",
-"kind": "func_call",
-"text": "Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27, first seated in run-5a58c4 j27.",
-"code": "omo.fold('like');",
-"author": "projector",
-"run": "run-5a58c4",
-"card": "w27",
-"other": null
-},
-{
 "id": "wf_3c50eda7e7",
 "kind": "consequence",
 "text": "The omo leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
@@ -4335,6 +4325,16 @@
 "run": "run-0bd7c0",
 "card": "w6",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_14f88ae732",
+"kind": "consequence",
+"text": "The omo leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(omo){ omo.receives(lekki_pharmacy.bag); omo.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 }
 ],
 "truth": [
@@ -23806,28 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_33e33000a0",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'been close before he went home');",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wt_76c0e2c349",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
-"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
 "id": "wf_0af7b25644",
 "ts": "2026-12-10T06:16:57-0500",
 "a": "danfo_stuck_third",
@@ -24244,6 +24222,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_472ddf30e8",
+"ts": "2026-12-10T11:32:59-0500",
+"a": "red_white_cap",
+"b": "kerosene_lamp",
+"code": "red_white_cap.interactwith(kerosene_lamp){ kerosene_lamp.receives(red_white_cap.something); }",
+"text": "The kerosene lamp now remembers the red white cap: Red white cap interacts with titi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j11"
+},
+{
+"id": "wf_14f88ae732",
+"ts": "2026-12-10T11:34:10-0500",
+"a": "lekki_pharmacy",
+"b": "omo",
+"code": "lekki_pharmacy.interactwith(omo){ omo.receives(lekki_pharmacy.bag); omo.remembers(bisola, 'paper bag'); }",
+"text": "The omo leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T11:23:23-0500"
+"updated": "2026-12-10T11:34:10-0500"
 }
