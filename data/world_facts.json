@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_c0abf787a9",
-"kind": "consequence",
-"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the plastic sheet, which is still wet.",
-"code": "lekki_pharmacy.interactwith(plastic_sheet){ plastic_sheet.receives(lekki_pharmacy.bag); plastic_sheet.remembers(bisola, 'paper bag'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
-},
-{
 "id": "wf_1a622012e2",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-0bd7c0",
 "card": "w27",
 "other": "omo"
+},
+{
+"id": "wf_0d21327907",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
+"code": "laptop.interactwith(plastic_sheet){ plastic_sheet.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": "laptop"
 }
 ],
 "red_white_cap": [
@@ -6577,6 +6577,16 @@
 "run": "run-0bd7c0",
 "card": "w14",
 "other": null
+},
+{
+"id": "wf_54a9e41509",
+"kind": "consequence",
+"text": "The clock now remembers the put safe: The put safe now remembers the bird: Someone at the projector saw the bird arrives at the.",
+"code": "put_safe.interactwith(clock){ clock.receives(put_safe.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22",
+"other": "put_safe"
 }
 ],
 "most_romance_reaching": [
@@ -23796,28 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_0c97b800bb",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(yorubbbygehinny.grok); agbada.set('zuzu', '- na her ex be dat, set the update');",
-"text": "ripple: agbada.receives(yorubbbygehinny.grok); agbada.set('zuzu', '- na her ex be dat, set the update');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
-"id": "wt_754a6e32ff",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "agenda_scene",
-"code": "agenda_scene.receives(agbada.zuzu); agenda_scene.set('zuzu', '- na her ex be dat');",
-"text": "ripple: agenda_scene.receives(agbada.zuzu); agenda_scene.set('zuzu', '- na her ex be dat');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
 "id": "wt_1f9d26091b",
 "ts": "2026-12-10T06:03:31-0500",
 "a": null,
@@ -24234,6 +24222,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_0d21327907",
+"ts": "2026-12-10T07:49:41-0500",
+"a": "laptop",
+"b": "plastic_sheet",
+"code": "laptop.interactwith(plastic_sheet){ plastic_sheet.receives(laptop.something); }",
+"text": "The plastic sheet now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w33"
+},
+{
+"id": "wf_54a9e41509",
+"ts": "2026-12-10T07:53:27-0500",
+"a": "put_safe",
+"b": "clock",
+"code": "put_safe.interactwith(clock){ clock.receives(put_safe.something); }",
+"text": "The clock now remembers the put safe: The put safe now remembers the bird: Someone at the projector saw the bird arrives at the.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22"
 }
 ],
 "memories": [
@@ -24337,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T07:45:04-0500"
+"updated": "2026-12-10T07:53:28-0500"
 }
