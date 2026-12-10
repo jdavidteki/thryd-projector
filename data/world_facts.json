@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wf_eb45e6a3ef",
-"kind": "consequence",
-"text": "The pure water cooler now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "bird.interactwith(pure_water_cooler){ pure_water_cooler.receives(bird.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4",
-"other": "bird"
-},
-{
 "id": "wf_2c05809fdd",
 "kind": "consequence",
 "text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -843,6 +833,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "lekki_pharmacy"
+},
+{
+"id": "wf_08fd6767e4",
+"kind": "consequence",
+"text": "The kerosene lamp ends up with the pure water cooler, still lit.",
+"code": "kerosene_lamp.interactwith(pure_water_cooler){ kerosene_lamp.db.copyto(pure_water_cooler); pure_water_cooler.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "kerosene_lamp"
 },
 {
 "id": "wt_61e16c7796",
@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_72c16907f2",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"code": "morir_r.interactwith(plastic_sheet){ plastic_sheet.receives(morir_r.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "morir_r"
-},
-{
 "id": "wf_c0abf787a9",
 "kind": "consequence",
 "text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_e5b2e30206",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"code": "omo.interactwith(plastic_sheet){ plastic_sheet.receives(omo.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27",
+"other": "omo"
 }
 ],
 "red_white_cap": [
@@ -23796,28 +23796,6 @@
 },
 "consequences": [
 {
-"id": "wf_28be7c4320",
-"ts": "2026-12-10T05:52:53-0500",
-"a": "apapa_container_yard",
-"b": "danfo_speaker",
-"code": "apapa_container_yard.interactwith(danfo_speaker){ danfo_speaker.receives(apapa_container_yard.note); danfo_speaker.remembers(taiwo, 'egbe note'); }",
-"text": "The danfo speaker leaves with an Apapa container yard note with Taiwo's name and 'egbe note' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6"
-},
-{
-"id": "wf_1a622012e2",
-"ts": "2026-12-10T05:54:44-0500",
-"a": "kweshon",
-"b": "plastic_sheet",
-"code": "kweshon.interactwith(plastic_sheet){ plastic_sheet.receives(kweshon.envelope); plastic_sheet.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wf_ef8bdb2f3f",
 "ts": "2026-12-10T05:58:35-0500",
 "a": "danfo_stuck_third",
@@ -24234,6 +24212,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j15"
+},
+{
+"id": "wf_08fd6767e4",
+"ts": "2026-12-10T07:14:21-0500",
+"a": "kerosene_lamp",
+"b": "pure_water_cooler",
+"code": "kerosene_lamp.interactwith(pure_water_cooler){ kerosene_lamp.db.copyto(pure_water_cooler); pure_water_cooler.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"text": "The kerosene lamp ends up with the pure water cooler, still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_e5b2e30206",
+"ts": "2026-12-10T07:15:23-0500",
+"a": "omo",
+"b": "plastic_sheet",
+"code": "omo.interactwith(plastic_sheet){ plastic_sheet.receives(omo.something); }",
+"text": "The plastic sheet now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27"
 }
 ],
 "memories": [
@@ -24337,5 +24337,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T07:11:31-0500"
+"updated": "2026-12-10T07:15:23-0500"
 }
