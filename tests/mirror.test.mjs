@@ -40,11 +40,23 @@ test('mirrors not in the public #pick list', () => {
 test('v720: speed steps 0.25x-4x and next-agenda token', async () => {
   const m = (await import('node:module')).createRequire(import.meta.url)('../assets/mirror.js');
   const assert = (await import('node:assert/strict')).default;
-  assert.equal(m.nextSpeed(0.25,-1),0.25); assert.equal(m.nextSpeed(4,1),4); assert.equal(m.nextSpeed(1,1),1.5);
+  assert.equal(m.nextSpeed(0.25,-1),0.1); assert.equal(m.nextSpeed(0.1,-1),0.1); assert.equal(m.nextSpeed(4,1),4); assert.equal(m.nextSpeed(1,1),1.5);
   assert.equal(m.nextToken({'run-a':'rp_a','run-b':'rp_b'},'rp_b'),'rp_a');
   const fs = await import('node:fs');
   const idx = JSON.parse(fs.readFileSync(new URL('../data/replays/index.json', import.meta.url)));
   assert.ok(idx['run-0bd7c0']);
   for (const t of Object.values(idx)) { const d = JSON.parse(fs.readFileSync(new URL('../data/replays/'+t+'.json', import.meta.url)));
     for (const s of d.steps) if (s.gif) assert.ok(fs.existsSync(new URL('../'+s.gif, import.meta.url)), s.gif); }
+});
+
+test('v722: reading-time estimate and no #thryd send button in mirror', async () => {
+  const m = (await import('node:module')).createRequire(import.meta.url)('../assets/mirror.js');
+  const assert = (await import('node:assert/strict')).default;
+  const fs = await import('node:fs');
+  assert.equal(m.SPEEDS[0], 0.1);
+  assert.ok(m.readingMs({prompt: 'one two three'}) >= 4000);
+  const long = Array(200).fill('word').join(' ');
+  assert.ok(m.readingMs({prompt: long}) > 40000);
+  const src = fs.readFileSync(new URL('../assets/mirror.js', import.meta.url), 'utf8');
+  assert.ok(!src.includes('arp-send'));
 });

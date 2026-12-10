@@ -459,3 +459,18 @@ body.arp-on #modes [data-m=replay]{background:#e8a33a!important;color:#2a1a00!im
 @media (max-width:600px){#arp .arp-agrow{grid-template-columns:20px 1fr 1fr;}#arp .arp-agrow .arp-agsd{grid-column:2/4}}
 
 @media (max-width:600px){#arp .arp-head{flex-wrap:wrap;row-gap:4px}#arp .arp-head .arp-rec,#arp .arp-recb{max-width:100%;overflow:hidden}}
+
+/* v722 MIRROR: draggable [[god]] panel (header handle), option scan highlight, read/step mode */
+#arp .arp-head{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#arp.arp-dragging .arp-head{cursor:grabbing}
+#arp.arp-dragging{box-shadow:0 10px 40px rgba(0,0,0,.55)}
+#arp .arp-opt.arp-scan{opacity:.95;border-color:rgba(240,195,90,.6);background:rgba(240,195,90,.10);transition:all .2s}
+#arp .arp-read.on{background:#f0c35a;color:#2a1a00;border-color:#f0c35a;font-weight:700}
+#arp .arp-nextstep{display:none}
+#arp.arp-readmode .arp-nextstep{display:inline-block;background:#f0c35a;color:#2a1a00;border-color:#f0c35a;font-weight:700}
+/* v722: keep the mirror transport row on one line */
+#arp .arp-read,#arp .arp-nextstep{white-space:nowrap}
+@media (max-width:600px){#arp .arp-ctl{flex-wrap:wrap;row-gap:5px}}
+@media (max-height:520px){#arp .arp-menu{display:none}}
+#arp .arp-ctl .arp-tag{white-space:nowrap;flex:0 0 auto}
+#arp .arp-ctl .arp-sq{flex:0 0 auto}
