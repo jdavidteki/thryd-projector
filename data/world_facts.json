@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_19d2a4d05b",
-"kind": "state",
-"text": "Agbada interacts with seniorboys.",
-"code": "agbada.interactwith(seniorboys);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_0a5012242b",
 "kind": "consequence",
 "text": "ripple: agbada.receives(seniorboys.name); agbada.set('zuzu', 'stranger. still don\\'t know my name, seniorboys see something');",
@@ -904,6 +894,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_618383fa98",
+"kind": "state",
+"text": "Agbada tucks unfortunate: what is happening on our campus",
+"code": "agbada.tucks(unfortunate);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
 "other": null
 }
 ],
@@ -1013,16 +1013,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_21741dcac2",
-"kind": "consequence",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "seen.interactwith(red_white_cap){ red_white_cap.receives(seen.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "seen"
-},
-{
 "id": "wf_185f9a68b4",
 "kind": "consequence",
 "text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -1051,6 +1041,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "diss"
+},
+{
+"id": "wf_a2e76e8b1a",
+"kind": "consequence",
+"text": "The red white cap now remembers the agbada: Agbada interacts with seniorboys.",
+"code": "agbada.interactwith(red_white_cap){ red_white_cap.receives(agbada.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j17",
+"other": "agbada"
 },
 {
 "id": "wt_1115_2356_c",
@@ -2003,26 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wf_b3f0f48b19",
-"kind": "consequence",
-"text": "The bird now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
-"code": "risk.interactwith(bird){ bird.receives(risk.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w14",
-"other": "risk"
-},
-{
-"id": "wt_aab7793ecf",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird gets tangled up with the mouth big figure.",
-"code": "bird.interactwith(mouth_big_figure);",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_3594b6f25f",
 "kind": "consequence",
 "text": "ripple: bird.receives(ats.grok); bird.set('state', 'man hembelembe inec, happening, brown envelope');",
@@ -2030,6 +2010,26 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_7cc2e88ea8",
+"kind": "consequence",
+"text": "ripple: bird.receives(ats.grok); bird.set('state', 'what is happening on our campus, happening, brown envelope');",
+"code": "bird.receives(ats.grok); bird.set('state', 'what is happening on our campus, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_a711ee1929",
+"kind": "consequence",
+"text": "ripple: bird.receives(ats.grok); bird.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"code": "bird.receives(ats.grok); bird.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
 "other": null
 },
 {
@@ -4183,26 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wt_27b7fb3f4a",
-"kind": "state",
-"text": "Ats interacts with bow.",
-"code": "ats.interactwith(bow);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_8c8afec6d1",
-"kind": "state",
-"text": "Ats remembers alot: alot things happening",
-"code": "ats.set('alot', 'alot things happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15",
-"other": null
-},
-{
 "id": "wf_12663813ab",
 "kind": "consequence",
 "text": "The ats now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
@@ -4220,6 +4200,26 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_9e79071fd0",
+"kind": "consequence",
+"text": "ripple: ats.receives(apapa_container_yard.unfortunate); ats.set('grok', 'what is happening on our campus, happening, brown envelope');",
+"code": "ats.receives(apapa_container_yard.unfortunate); ats.set('grok', 'what is happening on our campus, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_c9b64823e8",
+"kind": "consequence",
+"text": "ripple: ats.receives(apapa_container_yard.grok); ats.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"code": "ats.receives(apapa_container_yard.grok); ats.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
 "other": null
 },
 {
@@ -4667,16 +4667,6 @@
 ],
 "wsr": [
 {
-"id": "wf_f8e7a85b5f",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
-"code": "morir_r.interactwith(wsr){ wsr.receives(morir_r.envelope); wsr.remembers(bisola, 'brown envelope'); wsr.tucks(morir_r, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "morir_r"
-},
-{
 "id": "wf_9f9c1bf943",
 "kind": "consequence",
 "text": "A Danfo speaker note with Bisola's name and 'egbe note' on it, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
@@ -4715,6 +4705,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "let"
+},
+{
+"id": "wf_800ba82e70",
+"kind": "consequence",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
+"code": "morir.interactwith(wsr){ wsr.receives(morir.number); wsr.remembers(kunle, 'container number'); wsr.tucks(morir, 'morir note into the brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 }
 ],
 "eyes_viral_figure": [
@@ -4730,16 +4730,6 @@
 }
 ],
 "sessy": [
-{
-"id": "wt_c1d3e6ee58",
-"kind": "state",
-"text": "Sessy sets wood: would wood more",
-"code": "sessy.set('wood', 'would wood more');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j14",
-"other": null
-},
 {
 "id": "wt_5e4211fc83",
 "kind": "state",
@@ -4779,6 +4769,16 @@
 "run": "run-b9b963",
 "card": "j25",
 "other": null
+},
+{
+"id": "wf_e7a1fcc50e",
+"kind": "consequence",
+"text": "The sessy leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(sessy){ sessy.receives(lekki_pharmacy.bag); sessy.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 }
 ],
 "mushin_mechanic_bay": [
@@ -4847,26 +4847,6 @@
 ],
 "apapa_container_yard": [
 {
-"id": "wf_0ccd565b39",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the apapa container yard, and Taiwo reads the name twice.",
-"code": "plastic_sheet.interactwith(apapa_container_yard){ apapa_container_yard.receives(plastic_sheet.envelope); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "plastic_sheet"
-},
-{
-"id": "wf_edd058d6e9",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the apapa container yard, and Taiwo reads the name twice.",
-"code": "wsr.interactwith(apapa_container_yard){ apapa_container_yard.receives(wsr.envelope); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "wsr"
-},
-{
 "id": "wf_97073bb970",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the apapa container yard, and Taiwo reads the name twice.",
@@ -4884,6 +4864,26 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_960bf9abcc",
+"kind": "consequence",
+"text": "ripple: apapa_container_yard.receives(agbada.unfortunate); apapa_container_yard.set('unfortunate', 'what is happening on our campus');",
+"code": "apapa_container_yard.receives(agbada.unfortunate); apapa_container_yard.set('unfortunate', 'what is happening on our campus');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_4496462a44",
+"kind": "consequence",
+"text": "ripple: apapa_container_yard.receives(yorubbbygehinny.grok); apapa_container_yard.set('grok', 'yorubbbygehinny');",
+"code": "apapa_container_yard.receives(yorubbbygehinny.grok); apapa_container_yard.set('grok', 'yorubbbygehinny');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
 "other": null
 },
 {
@@ -9345,16 +9345,6 @@
 ],
 "yorubbbygehinny": [
 {
-"id": "wt_eaef22b291",
-"kind": "func_call",
-"text": "Someone at the projector tapped the computer village subject and called yorubbbygehinny.getAgenda() from its agenda run-2eb42d, first seated in run-2eb42d j17.",
-"code": "yorubbbygehinny.getAgenda();",
-"author": "projector",
-"run": "run-2eb42d",
-"card": "w17",
-"other": null
-},
-{
 "id": "wt_6aec52082d",
 "kind": "func_call",
 "text": "Someone at the projector tapped the the groundnut boy and called yorubbbygehinny.getAgenda() from its agenda run-2eb42d, first seated in run-2eb42d j17.",
@@ -9391,6 +9381,16 @@
 "code": "yorubbbygehinny.tucks(brush);",
 "author": "cos",
 "run": "run-b9b963",
+"card": "j18",
+"other": null
+},
+{
+"id": "wt_b5f2c58aee",
+"kind": "state",
+"text": "Yorubbbygehinny receives agbada.grok.",
+"code": "yorubbbygehinny.receives(agbada.grok);",
+"author": "cos",
+"run": "run-0bd7c0",
 "card": "j18",
 "other": null
 }
@@ -17357,16 +17357,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_12e64f624d",
-"kind": "state",
-"text": "Seniorboys receives bicycle.state.",
-"code": "seniorboys.receives(bicycle.state);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j23",
-"other": null
-},
-{
 "id": "wt_85a3c1cec0",
 "kind": "state",
 "text": "Seniorboys tucks zuzu: seniorboys see something",
@@ -17404,6 +17394,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j16",
+"other": null
+},
+{
+"id": "wt_eb7968f749",
+"kind": "state",
+"text": "Seniorboys interacts with agbada.",
+"code": "seniorboys.interactwith(agbada);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
 "other": null
 }
 ],
@@ -23433,6 +23433,16 @@
 "run": "run-0bd7c0",
 "card": "j17",
 "other": null
+},
+{
+"id": "wt_aca614e609",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'say streets never forget\" to climax, data breach');",
+"code": "zuzu.receives(agbada.state); zuzu.set('state', 'say streets never forget\" to climax, data breach');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18",
+"other": null
 }
 ],
 "jacket": [
@@ -23449,116 +23459,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_156f129280",
-"ts": "2026-12-09T14:05:46-0500",
-"a": "mean",
-"b": "bus",
-"code": "mean.interactwith(bus){ bus.receives(mean.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_2c05809fdd",
-"ts": "2026-12-09T14:06:44-0500",
-"a": "mean",
-"b": "pure_water_cooler",
-"code": "mean.interactwith(pure_water_cooler){ pure_water_cooler.receives(mean.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
-"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_923caf8ced",
-"ts": "2026-12-09T14:19:22-0500",
-"a": "seen",
-"b": "hands",
-"code": "seen.interactwith(hands){ hands.receives(seen.envelope); hands.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the hands, which is still washed before he ate with the elders.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_236d42a23a",
-"ts": "2026-12-09T14:31:58-0500",
-"a": "yaba_bookshop",
-"b": "suitcase",
-"code": "yaba_bookshop.interactwith(suitcase){ suitcase.receives(yaba_bookshop.receipt); suitcase.remembers(bisola, 'senator receipt'); }",
-"text": "The suitcase leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
-"id": "wf_350cef5aea",
-"ts": "2026-12-09T14:32:57-0500",
-"a": "juss",
-"b": "chair",
-"code": "juss.interactwith(chair){ chair.receives(juss.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_e5df2fa48d",
-"ts": "2026-12-09T14:33:56-0500",
-"a": "egbe",
-"b": "plastic_sheet",
-"code": "egbe.interactwith(plastic_sheet){ plastic_sheet.receives(egbe.joke); plastic_sheet.remembers(bisola, 'boss joke'); }",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the plastic sheet, which is still wet.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1"
-},
-{
-"id": "wf_49d00f4401",
-"ts": "2026-12-09T14:43:05-0500",
-"a": "bird",
-"b": "laakl",
-"code": "bird.interactwith(laakl){ laakl.receives(bird.something); }",
-"text": "The laakl now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4"
-},
-{
-"id": "wf_b3f0f48b19",
-"ts": "2026-12-09T14:49:32-0500",
-"a": "risk",
-"b": "bird",
-"code": "risk.interactwith(bird){ bird.receives(risk.something); }",
-"text": "The bird now remembers the risk: The risk now remembers the lagos: Someone at the projector saw the lagos get tangled up.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w14"
-},
-{
-"id": "wf_75a99ceb01",
-"ts": "2026-12-09T14:51:26-0500",
-"a": "chair",
-"b": "danfo_speaker",
-"code": "chair.interactwith(danfo_speaker){ danfo_speaker.receives(chair.something); }",
-"text": "The danfo speaker now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w18"
-},
-{
-"id": "wt_0c4857d2c3",
-"ts": "2026-12-09T20:47:31-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(ats.state); agbada.set('state', '6 months now');",
-"text": "ripple: agbada.receives(ats.state); agbada.set('state', '6 months now');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j14"
-},
 {
 "id": "wt_ca5c0c9d5e",
 "ts": "2026-12-09T20:47:31-0500",
@@ -23888,6 +23788,116 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w12"
+},
+{
+"id": "wf_800ba82e70",
+"ts": "2026-12-09T22:01:11-0500",
+"a": "morir",
+"b": "wsr",
+"code": "morir.interactwith(wsr){ wsr.receives(morir.number); wsr.remembers(kunle, 'container number'); wsr.tucks(morir, 'morir note into the brown envelope'); }",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_a2e76e8b1a",
+"ts": "2026-12-09T22:02:11-0500",
+"a": "agbada",
+"b": "red_white_cap",
+"code": "agbada.interactwith(red_white_cap){ red_white_cap.receives(agbada.something); }",
+"text": "The red white cap now remembers the agbada: Agbada interacts with seniorboys.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j17"
+},
+{
+"id": "wt_960bf9abcc",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "apapa_container_yard",
+"code": "apapa_container_yard.receives(agbada.unfortunate); apapa_container_yard.set('unfortunate', 'what is happening on our campus');",
+"text": "ripple: apapa_container_yard.receives(agbada.unfortunate); apapa_container_yard.set('unfortunate', 'what is happening on our campus');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wt_9e79071fd0",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "ats",
+"code": "ats.receives(apapa_container_yard.unfortunate); ats.set('grok', 'what is happening on our campus, happening, brown envelope');",
+"text": "ripple: ats.receives(apapa_container_yard.unfortunate); ats.set('grok', 'what is happening on our campus, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wt_7cc2e88ea8",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "bird",
+"code": "bird.receives(ats.grok); bird.set('state', 'what is happening on our campus, happening, brown envelope');",
+"text": "ripple: bird.receives(ats.grok); bird.set('state', 'what is happening on our campus, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wt_aca614e609",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(agbada.state); zuzu.set('state', 'say streets never forget\" to climax, data breach');",
+"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'say streets never forget\" to climax, data breach');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wt_4496462a44",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "apapa_container_yard",
+"code": "apapa_container_yard.receives(yorubbbygehinny.grok); apapa_container_yard.set('grok', 'yorubbbygehinny');",
+"text": "ripple: apapa_container_yard.receives(yorubbbygehinny.grok); apapa_container_yard.set('grok', 'yorubbbygehinny');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wt_c9b64823e8",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "ats",
+"code": "ats.receives(apapa_container_yard.grok); ats.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"text": "ripple: ats.receives(apapa_container_yard.grok); ats.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wt_a711ee1929",
+"ts": "2026-12-10T02:05:28-0500",
+"a": null,
+"b": "bird",
+"code": "bird.receives(ats.grok); bird.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"text": "ripple: bird.receives(ats.grok); bird.set('grok', 'yorubbbygehinny, happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j18"
+},
+{
+"id": "wf_e7a1fcc50e",
+"ts": "2026-12-10T02:05:29-0500",
+"a": "lekki_pharmacy",
+"b": "sessy",
+"code": "lekki_pharmacy.interactwith(sessy){ sessy.receives(lekki_pharmacy.bag); sessy.remembers(bisola, 'paper bag'); }",
+"text": "The sessy leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -23991,5 +24001,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T21:59:21-0500"
+"updated": "2026-12-10T02:05:29-0500"
 }
