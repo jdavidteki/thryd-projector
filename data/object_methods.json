@@ -50504,10 +50504,12 @@
    "method": "set",
    "args": [
     "inside",
-    "two"
+    "two",
+    "water"
    ],
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-10dc",
@@ -50517,8 +50519,34 @@
     "emoji": "🧸",
     "at": "2026-12-01T20:02:49-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "juniorboys.set(water)",
+     "emoji": "🛶",
+     "arg": "water",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "#juniorboys - put d water inside my locker",
+       "year": "2025"
+      }
+     ],
+     "consequence": "Nobody says why, but everybody understands: whoever comes home after a long road should find cold water waiting.",
+     "consequence_job": "j26",
+     "resolved": "juniorboys.set(where=inside:Place) from j32",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "inside",
+       "from_run": "run-5a58c4",
+       "from_job": "j32",
+       "source": "original"
+      }
+     ]
+    },
     {
      "title": "juniorboys.set(two)",
      "emoji": "🪰",
@@ -50591,34 +50619,34 @@
    "prior": [
     {
      "id": "inside.set",
-     "title": "inside.set(baby)",
-     "run": "run-10dc",
-     "job": "j27",
-     "at": "2026-12-02T04:53:20-05:00",
+     "title": "inside.set(mad)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.set",
+     "title": "agbada.set(update)",
+     "run": "run-0bd7c0",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
      "why": "same method"
     },
     {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(money)",
-     "run": "run-10dc",
-     "job": "j26",
-     "at": "2026-12-02T02:21:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "lie.set",
-     "title": "lie.set(wwhm)",
-     "run": "run-10dc",
-     "job": "j25",
-     "at": "2026-12-02T01:56:26-05:00",
+     "title": "seniorboys.set(infact)",
+     "run": "run-0bd7c0",
+     "job": "j20",
+     "at": "2026-12-10T02:05:30-05:00",
      "why": "same method"
     },
     {
      "id": "inside.set",
-     "title": "inside.set(hot)",
-     "run": "run-10dc",
-     "job": "j24",
-     "at": "2026-12-02T01:16:03-05:00",
+     "title": "inside.set(bta)",
+     "run": "run-0bd7c0",
+     "job": "j19",
+     "at": "2026-12-10T02:05:29-05:00",
      "why": "same method"
     }
    ],
@@ -72878,8 +72906,34 @@
     "emoji": "🦉",
     "at": "2026-12-10T02:05:29-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "zuzu.interactwith(agbada)",
+     "emoji": "♟️",
+     "arg": "agbada",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "tweets": [
+      {
+       "text": "i hear a voice: “google the most painless way to die.”",
+       "year": "2023"
+      }
+     ],
+     "consequence": "You lean on the doorframe and realise the whole crew has quietly started getting the place ready, as if Zuzu might walk in any night now.",
+     "consequence_job": "j26",
+     "resolved": "zuzu.interactwith(what=water:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "water",
+       "from_run": "run-0bd7c0",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "zuzu.interactwith(agbada)",
      "emoji": "🧸",
@@ -73451,7 +73505,8 @@
    "object": "agbada",
    "method": "give",
    "args": [
-    "understood"
+    "understood",
+    "juniorboys"
    ],
    "runs": [
     "run-0bd7c0"
@@ -73464,8 +73519,29 @@
     "emoji": "🧩",
     "at": "2026-12-10T03:48:53-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "agbada.give(juniorboys)",
+     "emoji": "🎳",
+     "arg": "juniorboys",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "tweets": [],
+     "consequence": "What just happened: Back at the hall, you watch the junior boys crowd around the old lockers while the wife's messages keep landing from Accra.",
+     "consequence_job": "j26",
+     "resolved": "agbada.give(what=water:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "water",
+       "from_run": "run-0bd7c0",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agbada.give(understood)",
      "emoji": "🧩",
@@ -73510,6 +73586,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "agbada.give",
+     "title": "agbada.give(understood)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
+     "why": "same method"
+    },
+    {
      "id": "funmi.give",
      "title": "funmi.give(woze)",
      "run": "run-175d",
@@ -73531,14 +73615,6 @@
      "run": "run-175d",
      "job": "j12",
      "at": "2026-12-07T07:00:53-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oyinboman.give",
-     "title": "oyinboman.give(ttb)",
-     "run": "run-6fb0c0",
-     "job": "j22",
-     "at": "2026-12-07T01:05:26-05:00",
      "why": "same method"
     }
    ],
@@ -73573,12 +73649,12 @@
      "tweets": [],
      "consequence": "What just happened: You are next door in Accra, three nights into the rented room the family booked, when the wife knocks on your wall with Zuzu's jacket over her arm.",
      "consequence_job": "j25",
-     "resolved": "lagos.receives(what=insidebta:Thing) from j24",
+     "resolved": "lagos.receives(what=mad:Thing) from j24",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "insidebta",
+       "instance": "mad",
        "from_run": "run-0bd7c0",
        "from_job": "j24",
        "source": "pick"
@@ -73637,6 +73713,99 @@
    ],
    "faded": false,
    "last_run": "run-0bd7c0"
+  },
+  "music.receives": {
+   "object": "music",
+   "method": "receives",
+   "args": [
+    "inside.bta"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j25",
+    "card": "w25",
+    "title": "music.receives(inside.bta)",
+    "emoji": "🚲",
+    "at": "2026-12-10T04:06:02-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "music.receives(inside.bta)",
+     "emoji": "🚲",
+     "arg": "inside.bta",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "tweets": [],
+     "consequence": "What just happened: Back at the hall, you watch the junior boys crowd around the old lockers while the wife's messages keep landing from Accra.",
+     "consequence_job": "j26",
+     "resolved": "music.receives(what=insidebta:Thing) from j25",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "insidebta",
+       "from_run": "run-0bd7c0",
+       "from_job": "j25",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "insidebta",
+      "first_run": "run-0bd7c0",
+      "first_job": "j24"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "lagos.receives",
+     "title": "lagos.receives(inside.bta)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(seniorboys.name)",
+     "run": "run-0bd7c0",
+     "job": "j23",
+     "at": "2026-12-10T03:06:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "home.receives",
+     "title": "home.receives(agbada.state)",
+     "run": "run-0bd7c0",
+     "job": "j22",
+     "at": "2026-12-10T02:44:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wife.receives",
+     "title": "wife.receives(agbada.zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -78490,8 +78659,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -79699,6 +79868,9 @@
    "mummy.set",
    "mummy.give",
    "mummy.receives"
+  ],
+  "music": [
+   "music.receives"
   ],
   "namco": [
    "namco.nawa",
@@ -81715,6 +81887,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "envelope.catch",
      "outside.interactwith",
@@ -81735,6 +81908,7 @@
      "bisola.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -82230,6 +82404,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -82255,6 +82430,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -82270,6 +82446,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -82295,6 +82472,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -82619,6 +82797,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -82642,6 +82821,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -82695,6 +82875,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -82720,6 +82901,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -82798,6 +82980,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -82823,6 +83006,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -83659,6 +83843,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -83682,6 +83867,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -87220,6 +87406,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -87245,6 +87432,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -89422,6 +89610,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -89447,6 +89636,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -89706,6 +89896,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -89731,6 +89922,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -90081,6 +90273,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -90106,6 +90299,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -90393,6 +90587,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -90418,6 +90613,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -90433,6 +90629,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -90458,6 +90655,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -92127,6 +92325,14 @@
     "title": "1128. communication",
     "funcs": [
      "thrill.know"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "a33e55ed600d",
+    "title": "524. still baba keke?",
+    "funcs": [
+     "juniorboys.set"
     ]
    }
   ],
@@ -97218,6 +97424,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -97243,6 +97450,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -97630,6 +97838,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -97655,6 +97864,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -97883,6 +98093,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -97908,6 +98119,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -98276,6 +98488,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -98301,6 +98514,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -98316,6 +98530,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -98341,6 +98556,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -98356,6 +98572,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -98381,6 +98598,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -98396,6 +98614,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -98421,6 +98640,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -98611,6 +98831,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -98636,6 +98857,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -101474,6 +101696,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -101499,6 +101722,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -101941,6 +102165,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -101966,6 +102191,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -103492,6 +103718,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -103517,6 +103744,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -103532,6 +103760,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -103557,6 +103786,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -103944,6 +104174,7 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -103969,6 +104200,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -104688,6 +104920,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -104713,6 +104946,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -105803,6 +106037,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -105828,6 +106063,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -106736,6 +106972,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -106761,6 +106998,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -108097,6 +108335,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -108122,6 +108361,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -109364,6 +109604,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -109389,6 +109630,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -109440,6 +109682,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -109465,6 +109708,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -109979,6 +110223,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -110004,6 +110249,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -110330,6 +110576,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -110355,6 +110602,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -110563,6 +110811,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -110588,6 +110837,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -113511,6 +113761,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -113536,6 +113787,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -115164,6 +115416,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "music.receives",
      "lagos.receives",
      "agbada.give",
      "envelope.catch",
@@ -115189,6 +115442,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "juniorboys.receives",
+     "juniorboys.set",
      "inside.set",
      "seniorboys.receives",
      "wife.receives",
@@ -116111,6 +116365,7 @@
     "wife.receives",
     "seniorboys.receives",
     "inside.set",
+    "juniorboys.set",
     "juniorboys.receives",
     "thryd.interactwith",
     "agbada.interactwith",
@@ -116135,7 +116390,8 @@
     "outside.interactwith",
     "envelope.catch",
     "agbada.give",
-    "lagos.receives"
+    "lagos.receives",
+    "music.receives"
    ]
   },
   "run-10dc": {
@@ -118293,6 +118549,13 @@
    ],
    "runs": []
   },
+  "3fe64f5433be": {
+   "title": "the definition of life",
+   "funcs": [
+    "zuzu.interactwith"
+   ],
+   "runs": []
+  },
   "4087b0c6add2": {
    "title": "810. you fake a** nigerian!",
    "funcs": [
@@ -118868,6 +119131,7 @@
     "wife.receives",
     "seniorboys.receives",
     "inside.set",
+    "juniorboys.set",
     "juniorboys.receives",
     "thryd.interactwith",
     "agbada.interactwith",
@@ -118892,7 +119156,8 @@
     "outside.interactwith",
     "envelope.catch",
     "agbada.give",
-    "lagos.receives"
+    "lagos.receives",
+    "music.receives"
    ],
    "runs": [
     "run-0bd7c0"
@@ -120128,6 +120393,13 @@
    "runs": [
     "run-3a15d2"
    ]
+  },
+  "a33e55ed600d": {
+   "title": "524. still baba keke?",
+   "funcs": [
+    "juniorboys.set"
+   ],
+   "runs": []
   },
   "a3c7cfa0eefe": {
    "title": "1118. the sowore complex",
@@ -122000,6 +122272,7 @@
    "40cc9ba32586"
   ],
   "1*SxvMtm4EZ8xJ3nw9tl5L_w.gif": [
+   "a33e55ed600d",
    "37496dea1aa3"
   ],
   "1*q0hfDA8xcra7qX-9n4EuNw.gif": [
@@ -122593,6 +122866,9 @@
   ],
   "1*oQ9No_rDivLD4TNtwuAuYw.png": [
    "9a09c0829830"
+  ],
+  "1*ot9Y1rbBXqPfftNiqhPlcg.jpeg": [
+   "3fe64f5433be"
   ],
   "1*SNbsW-hujgunkFpKN9thvA.gif": [
    "039e6d09b0d6"
@@ -123603,6 +123879,7 @@
   "1*SxvMtm4EZ8xJ3nw9tl5L_w.gif": {
    "runs": [],
    "safes": [
+    "a33e55ed600d",
     "37496dea1aa3"
    ]
   },
@@ -125818,6 +126095,9 @@
    "mummy.give",
    "mummy.receives"
   ],
+  "music": [
+   "music.receives"
+  ],
   "namco": [
    "namco.nawa",
    "namco.give"
@@ -127224,6 +127504,7 @@
   "zuzu": [],
   "envelope": [],
   "lagos": [],
+  "music": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -127841,6 +128122,7 @@
    "juniorboys",
    "lagos",
    "man",
+   "music",
    "outside",
    "oyinboman",
    "seniorboys",
@@ -127939,5 +128221,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T04:05:41-05:00"
+ "updated": "2026-12-10T04:06:35-05:00"
 }
