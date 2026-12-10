@@ -857,26 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_b19372185f",
-"kind": "consequence",
-"text": "ripple: agbada.receives(envelope.name); agbada.set('zuzu', 'you\\'re gonna make a mess');",
-"code": "agbada.receives(envelope.name); agbada.set('zuzu', 'you\\'re gonna make a mess');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j30",
-"other": null
-},
-{
-"id": "wt_b73df190b0",
-"kind": "state",
-"text": "Agbada interacts with zuzu.",
-"code": "agbada.interactwith(zuzu);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j30",
-"other": null
-},
-{
 "id": "wf_156e895fbb",
 "kind": "consequence",
 "text": "The agbada now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
@@ -905,6 +885,26 @@
 "run": "run-0bd7c0",
 "card": "j31",
 "other": null
+},
+{
+"id": "wt_6eac6f1595",
+"kind": "state",
+"text": "Agbada give nollywood: generates $1 billion",
+"code": "agbada.give(nollywood);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": null
+},
+{
+"id": "wf_18147f78be",
+"kind": "consequence",
+"text": "The agbada leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(agbada){ agbada.receives(lekki_pharmacy.bag); agbada.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 }
 ],
 "danfo_speaker": [
@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_fe9edd0633",
-"kind": "consequence",
-"text": "The plastic sheet now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(plastic_sheet){ plastic_sheet.receives(bus.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w12",
-"other": "bus"
-},
-{
 "id": "wf_e5df2fa48d",
 "kind": "consequence",
 "text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "kweshon"
+},
+{
+"id": "wf_a495d1652f",
+"kind": "consequence",
+"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the plastic sheet, which is still wet.",
+"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.note); plastic_sheet.remembers(taiwo, 'egbe note'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6",
+"other": "apapa_container_yard"
 }
 ],
 "red_white_cap": [
@@ -18967,6 +18967,16 @@
 "run": "run-2716",
 "card": "j15",
 "other": null
+},
+{
+"id": "wt_e0fb34895c",
+"kind": "state",
+"text": "Key sets longer: to his locker over his neck",
+"code": "key.set('longer', 'to his locker over his neck');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": null
 }
 ],
 "evidence": [
@@ -20175,16 +20185,6 @@
 ],
 "inside": [
 {
-"id": "wt_3748b1933f",
-"kind": "state",
-"text": "Inside give thryd: thryd inside engine",
-"code": "inside.give(thryd);",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_780e57461d",
 "kind": "consequence",
 "text": "ripple: inside.receives(thryd.safe); inside.set('safe', 'internet fun engine');",
@@ -20222,6 +20222,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j24",
+"other": null
+},
+{
+"id": "wt_b40a7c5913",
+"kind": "state",
+"text": "Inside interacts with agbada.",
+"code": "inside.interactwith(agbada);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
 "other": null
 }
 ],
@@ -23525,36 +23535,6 @@
 ],
 "zuzu": [
 {
-"id": "wt_3c146471cf",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
-"code": "zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j27",
-"other": null
-},
-{
-"id": "wt_292605698f",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
-"code": "zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j27",
-"other": null
-},
-{
-"id": "wt_ef0e40afe2",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(room.led); zuzu.set('zuzu', 'him in before retiring to hers');",
-"code": "zuzu.receives(room.led); zuzu.set('zuzu', 'him in before retiring to hers');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29",
-"other": null
-},
-{
 "id": "wt_1fc39ac97d",
 "kind": "consequence",
 "text": "ripple: zuzu.receives(thryd.centimeters); zuzu.set('zuzu', 'to your left would be wrong, whistling without anyone catching the moment');",
@@ -23572,6 +23552,36 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j31",
+"other": null
+},
+{
+"id": "wt_3e637c0801",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(key.longer); zuzu.set('name', 'to his locker over his neck, like too, that’s way to do it');",
+"code": "zuzu.receives(key.longer); zuzu.set('name', 'to his locker over his neck, like too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": null
+},
+{
+"id": "wt_cf888ed13e",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(inside.bta); zuzu.set('state', 'hand inside anointing, like too, that’s way to do it');",
+"code": "zuzu.receives(inside.bta); zuzu.set('state', 'hand inside anointing, like too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": null
+},
+{
+"id": "wt_4d2dbc45e4",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(agbada.nollywood); zuzu.set('nollywood', 'generates $1 billion, like too, that’s way to do it');",
+"code": "zuzu.receives(agbada.nollywood); zuzu.set('nollywood', 'generates $1 billion, like too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
 "other": null
 }
 ],
@@ -23770,64 +23780,21 @@
 "card": "j6",
 "other": "notnotnotnotyn_nov"
 }
+],
+"asiwajubyruger": [
+{
+"id": "wt_9dec92d497",
+"kind": "state",
+"text": "An asiwajubyruger appears in the yard and the doorkeeper look at it. (typed as asiwajubyruger) (strong)",
+"code": "asiwajubyruger.appear('yard');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_3c146471cf",
-"ts": "2026-12-10T04:34:58-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
-"text": "ripple: zuzu.receives(seniorgehs.infact); zuzu.set('zuzu', 'seniorgehs talks too, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j27"
-},
-{
-"id": "wt_292605698f",
-"ts": "2026-12-10T04:34:58-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
-"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'watch me, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j27"
-},
-{
-"id": "wt_45bd5ff719",
-"ts": "2026-12-10T04:34:58-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(zuzu.zuzu); agbada.set('alot', 'will never see a like that, that’s way to do it');",
-"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('alot', 'will never see a like that, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j27"
-},
-{
-"id": "wf_f48209ead7",
-"ts": "2026-12-10T04:37:16-0500",
-"a": "morir",
-"b": "danfo_stuck_third",
-"code": "morir.interactwith(danfo_stuck_third){ danfo_stuck_third.receives(morir.number); … }",
-"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the hand at the danfo stuck third, and Titi reads the name twice.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
-"id": "wf_c3ccf2f24f",
-"ts": "2026-12-10T04:43:35-0500",
-"a": "bird",
-"b": "streetlights",
-"code": "bird.interactwith(streetlights){ streetlights.receives(bird.something); }",
-"text": "The streetlights now remembers the bird: Someone at the projector saw the bird gets tangled up with the mouth big figure.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w14"
-},
 {
 "id": "wf_4bc9bdf75f",
 "ts": "2026-12-10T05:26:50-0500",
@@ -24212,6 +24179,61 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j31"
+},
+{
+"id": "wt_3e637c0801",
+"ts": "2026-12-10T06:51:38-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(key.longer); zuzu.set('name', 'to his locker over his neck, like too, that’s way to do it');",
+"text": "ripple: zuzu.receives(key.longer); zuzu.set('name', 'to his locker over his neck, like too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32"
+},
+{
+"id": "wt_cf888ed13e",
+"ts": "2026-12-10T06:51:38-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(inside.bta); zuzu.set('state', 'hand inside anointing, like too, that’s way to do it');",
+"text": "ripple: zuzu.receives(inside.bta); zuzu.set('state', 'hand inside anointing, like too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32"
+},
+{
+"id": "wt_4d2dbc45e4",
+"ts": "2026-12-10T06:51:38-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(agbada.nollywood); zuzu.set('nollywood', 'generates $1 billion, like too, that’s way to do it');",
+"text": "ripple: zuzu.receives(agbada.nollywood); zuzu.set('nollywood', 'generates $1 billion, like too, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32"
+},
+{
+"id": "wf_18147f78be",
+"ts": "2026-12-10T06:53:08-0500",
+"a": "lekki_pharmacy",
+"b": "agbada",
+"code": "lekki_pharmacy.interactwith(agbada){ agbada.receives(lekki_pharmacy.bag); agbada.remembers(bisola, 'paper bag'); }",
+"text": "The agbada leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_a495d1652f",
+"ts": "2026-12-10T06:54:07-0500",
+"a": "apapa_container_yard",
+"b": "plastic_sheet",
+"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.note); plastic_sheet.remembers(taiwo, 'egbe note'); }",
+"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the plastic sheet, which is still wet.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6"
 }
 ],
 "memories": [
@@ -24315,5 +24337,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T06:44:57-0500"
+"updated": "2026-12-10T06:54:07-0500"
 }

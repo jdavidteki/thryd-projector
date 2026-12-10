@@ -73662,7 +73662,8 @@
    "method": "give",
    "args": [
     "understood",
-    "juniorboys"
+    "juniorboys",
+    "nollywood"
    ],
    "runs": [
     "run-0bd7c0"
@@ -73675,8 +73676,34 @@
     "emoji": "🧩",
     "at": "2026-12-10T03:48:53-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "agbada.give(nollywood)",
+     "emoji": "🕸️",
+     "arg": "nollywood",
+     "run": "run-0bd7c0",
+     "job": "j32",
+     "tweets": [
+      {
+       "text": "Nollywood, producing 2,500 films annually, generates $1 billion",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The family is close to bringing Zuzu home.",
+     "consequence_job": "j33",
+     "resolved": "agbada.give(what=nollywood:Thing) from j32",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nollywood",
+       "from_run": "run-0bd7c0",
+       "from_job": "j32",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agbada.give(juniorboys)",
      "emoji": "🎳",
@@ -73742,35 +73769,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "agbada.give",
-     "title": "agbada.give(understood)",
+     "id": "bird.give",
+     "title": "bird.give(enough)",
      "run": "run-0bd7c0",
-     "job": "j24",
-     "at": "2026-12-10T03:48:53-05:00",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
      "why": "same method"
     },
     {
-     "id": "funmi.give",
-     "title": "funmi.give(woze)",
-     "run": "run-175d",
-     "job": "j14",
-     "at": "2026-12-07T15:17:31-05:00",
+     "id": "ats.give",
+     "title": "ats.give(dye)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorgehs.give",
-     "title": "seniorgehs.give(anger)",
-     "run": "run-175d",
-     "job": "j13",
-     "at": "2026-12-07T15:12:49-05:00",
+     "id": "zuzu.give",
+     "title": "zuzu.give(juniorboys)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
      "why": "same method"
     },
     {
-     "id": "the_draughtsman.give",
-     "title": "the_draughtsman.give(souls)",
-     "run": "run-175d",
-     "job": "j12",
-     "at": "2026-12-07T07:00:53-05:00",
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(wahala)",
+     "run": "run-0bd7c0",
+     "job": "j26",
+     "at": "2026-12-10T04:17:31-05:00",
      "why": "same method"
     }
    ],
@@ -75065,6 +75092,202 @@
    },
    "receiver_class": "Thing",
    "prior": [],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
+  "inside.interactwith": {
+   "object": "inside",
+   "method": "interactwith",
+   "args": [
+    "agbada"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j32",
+    "card": "w32",
+    "title": "inside.interactwith(agbada)",
+    "emoji": "🪰",
+    "at": "2026-12-10T06:51:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "inside.interactwith(agbada)",
+     "emoji": "🪰",
+     "arg": "agbada",
+     "run": "run-0bd7c0",
+     "job": "j32",
+     "tweets": [
+      {
+       "text": "- pls do your hand inside anointing [[oil]]",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The family is close to bringing Zuzu home.",
+     "consequence_job": "j33",
+     "resolved": "inside.interactwith(what=nollywood:Thing) from j32",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nollywood",
+       "from_run": "run-0bd7c0",
+       "from_job": "j32",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "agbada",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "lait.interactwith",
+     "title": "lait.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j31",
+     "at": "2026-12-10T06:44:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "at": "2026-12-10T06:32:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "flow.interactwith",
+     "title": "flow.interactwith(bird)",
+     "run": "run-0bd7c0",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bird.interactwith",
+     "title": "bird.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
+  "key.set": {
+   "object": "key",
+   "method": "set",
+   "args": [
+    "longer"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j32",
+    "card": "w32",
+    "title": "key.set(longer)",
+    "emoji": "🦗",
+    "at": "2026-12-10T06:51:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "key.set(longer)",
+     "emoji": "🦗",
+     "arg": "longer",
+     "run": "run-0bd7c0",
+     "job": "j32",
+     "tweets": [
+      {
+       "text": "He no longer hung the key to his locker over his neck.",
+       "year": "2024"
+      }
+     ],
+     "consequence": "You and Zuzu come back to longer, and neither of them says it quite the same way.",
+     "consequence_job": "j33",
+     "resolved": "key.set(what=longer:Thing) from j32",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "longer",
+       "from_run": "run-0bd7c0",
+       "from_job": "j32",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "longer",
+      "first_run": "run-0bd7c0",
+      "first_job": "j32"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "room.set",
+     "title": "room.set(led)",
+     "run": "run-0bd7c0",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "safe.set",
+     "title": "safe.set(click)",
+     "run": "run-0bd7c0",
+     "job": "j26",
+     "at": "2026-12-10T04:17:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.set",
+     "title": "juniorboys.set(water)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "inside.set",
+     "title": "inside.set(mad)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
+     "why": "same method"
+    }
+   ],
    "faded": false,
    "last_run": "run-0bd7c0"
   },
@@ -79926,8 +80149,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -80691,7 +80914,8 @@
    "inside.set",
    "inside.receives",
    "inside.give",
-   "inside.keep"
+   "inside.keep",
+   "inside.interactwith"
   ],
   "inside_vase_figure": [
    "person.rest"
@@ -80813,7 +81037,8 @@
    "kemisister.getname"
   ],
   "key": [
-   "key.receives"
+   "key.receives",
+   "key.set"
   ],
   "key_person_figure": [
    "person.rest"
@@ -83170,6 +83395,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -83701,6 +83928,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -83758,6 +83987,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -84124,6 +84355,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -84216,6 +84449,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -84336,6 +84571,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -85214,6 +85451,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -88792,6 +89031,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -91011,6 +91252,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -91312,6 +91555,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -91704,6 +91949,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -92033,6 +92280,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -92090,6 +92339,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -98901,6 +99152,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -99331,6 +99584,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -99601,6 +99856,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -100011,6 +100268,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -100068,6 +100327,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -100125,6 +100386,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -100182,6 +100445,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -100414,6 +100679,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -103294,6 +103561,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -103778,6 +104047,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -105346,6 +105617,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -105403,6 +105676,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -105832,6 +106107,8 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -106593,6 +106870,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -107725,6 +108004,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -108675,6 +108956,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -110053,6 +110336,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -111338,6 +111623,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -111431,6 +111718,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -111987,6 +112276,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -112355,6 +112646,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -112605,6 +112898,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -115578,6 +115873,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -117249,6 +117546,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "key.set",
+     "inside.interactwith",
      "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
@@ -118254,7 +118553,9 @@
     "room.set",
     "envelope.receives",
     "thryd.catch",
-    "zuzu.smile"
+    "zuzu.smile",
+    "inside.interactwith",
+    "key.set"
    ]
   },
   "run-10dc": {
@@ -120939,7 +121240,8 @@
   "5bf0fb35a8d4": {
    "title": "juniorboys.thryd(jbx)",
    "funcs": [
-    "billionaires.break"
+    "billionaires.break",
+    "key.set"
    ],
    "runs": []
   },
@@ -121046,7 +121348,9 @@
     "room.set",
     "envelope.receives",
     "thryd.catch",
-    "zuzu.smile"
+    "zuzu.smile",
+    "inside.interactwith",
+    "key.set"
    ],
    "runs": [
     "run-0bd7c0"
@@ -121821,7 +122125,8 @@
   "8c5a827468bc": {
    "title": "agenda1: compel reality",
    "funcs": [
-    "goldman.love"
+    "goldman.love",
+    "agbada.give"
    ],
    "runs": []
   },
@@ -127719,7 +128024,8 @@
    "inside.set",
    "inside.receives",
    "inside.give",
-   "inside.keep"
+   "inside.keep",
+   "inside.interactwith"
   ],
   "investor": [
    "investor.sign",
@@ -127814,7 +128120,8 @@
    "kemisister.getname"
   ],
   "key": [
-   "key.receives"
+   "key.receives",
+   "key.set"
   ],
   "king": [
    "king.remembers",
@@ -129982,6 +130289,7 @@
    "iae",
    "inside",
    "juniorboys",
+   "key",
    "lagos",
    "lait",
    "man",
@@ -130172,5 +130480,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T06:49:37-05:00"
+ "updated": "2026-12-10T06:57:51-05:00"
 }
