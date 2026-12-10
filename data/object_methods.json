@@ -41695,13 +41695,15 @@
     "freak.blue",
     "bed.mid",
     "bed.unanswered",
-    "bicycle.state"
+    "bicycle.state",
+    "ats.envelope"
    ],
    "runs": [
     "run-606ed7",
     "run-10dc",
     "run-ff3591",
-    "run-b9b963"
+    "run-b9b963",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -41711,8 +41713,29 @@
     "emoji": "🐆",
     "at": "2026-11-30T02:26:31-05:00"
    },
-   "calls": 6,
+   "calls": 7,
    "titles": [
+    {
+     "title": "seniorboys.receives(ats.envelope)",
+     "emoji": "🐟",
+     "arg": "ats.envelope",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "What just happened: You live in the flat above the hall, and from your window you watch the back exit swing open under the security light.",
+     "consequence_job": "j15",
+     "resolved": "seniorboys.receives(what=atsenvelope:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "atsenvelope",
+       "from_run": "run-0bd7c0",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.receives(bicycle.state)",
      "emoji": "🧪",
@@ -41905,35 +41928,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "accra.receives",
-     "title": "accra.receives(danfo_speaker.state)",
-     "run": "run-b9b963",
-     "job": "j22",
-     "at": "2026-12-09T01:26:29-05:00",
+     "id": "bow.receives",
+     "title": "bow.receives(ats.brown)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
      "why": "same method"
     },
     {
-     "id": "home.receives",
-     "title": "home.receives(agbada.joke)",
+     "id": "african.receives",
+     "title": "african.receives(juniorboys.mean)",
      "run": "run-b9b963",
-     "job": "j21",
-     "at": "2026-12-08T01:41:59-05:00",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
      "why": "same method"
     },
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(isl.mean)",
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(love.joke)",
      "run": "run-b9b963",
-     "job": "j19",
-     "at": "2026-12-07T22:17:46-05:00",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
      "why": "same method"
     },
     {
-     "id": "children.receives",
-     "title": "children.receives(danfo_speaker.love)",
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(bicycle.state)",
      "run": "run-b9b963",
-     "job": "j17",
-     "at": "2026-12-07T21:52:36-05:00",
+     "job": "j23",
+     "at": "2026-12-09T01:36:51-05:00",
      "why": "same method"
     }
    ],
@@ -71550,6 +71573,301 @@
    "faded": false,
    "last_run": "run-0bd7c0"
   },
+  "ats.interactwith": {
+   "object": "ats",
+   "method": "interactwith",
+   "args": [
+    "bow"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j14",
+    "card": "w14",
+    "title": "ats.interactwith(bow)",
+    "emoji": "",
+    "at": "2026-12-09T20:47:30-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "ats.interactwith(bow)",
+     "emoji": "",
+     "arg": "bow",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "- its been 6 months now",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You live in the flat above the hall, and from your window you watch the back exit swing open under the security light.",
+     "consequence_job": "j15",
+     "resolved": "ats.interactwith(what=atsenvelope:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "atsenvelope",
+       "from_run": "run-0bd7c0",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bow",
+      "first_run": "run-0bd7c0",
+      "first_job": "j13"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "bisola.interactwith",
+     "title": "bisola.interactwith(bow)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.interactwith",
+     "title": "juniorboys.interactwith(wife)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "genius.interactwith",
+     "title": "genius.interactwith(juniorboys)",
+     "run": "run-b9b963",
+     "job": "j25",
+     "at": "2026-12-09T01:52:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "danfo_speaker.interactwith",
+     "title": "danfo_speaker.interactwith(juniorboys)",
+     "run": "run-b9b963",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "oyinboman.tucks": {
+   "object": "oyinboman",
+   "method": "tucks",
+   "args": [
+    "fresh"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j14",
+    "card": "w14",
+    "title": "oyinboman.tucks(fresh)",
+    "emoji": "🧾",
+    "at": "2026-12-09T20:47:30-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "oyinboman.tucks(fresh)",
+     "emoji": "🧾",
+     "arg": "fresh",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "#oyinboman - something fresh",
+       "year": "2026",
+       "id": "2026007048110965051"
+      }
+     ],
+     "consequence": "The doorkeeper turns the collar over and shows him a fresh bus ticket tucked inside, dated this week.",
+     "consequence_job": "j15",
+     "resolved": "oyinboman.tucks(what=fresh:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "fresh",
+       "from_run": "run-0bd7c0",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "fresh",
+      "first_run": "run-0bd7c0",
+      "first_job": "j14"
+     }
+    ],
+    "text": "tucks(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorboys.tucks",
+     "title": "seniorboys.tucks(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.tucks",
+     "title": "juniorboys.tucks(biology)",
+     "run": "run-b9b963",
+     "job": "j27",
+     "at": "2026-12-09T04:14:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "african.tucks",
+     "title": "african.tucks(show)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.tucks",
+     "title": "juniorboys.tucks(listening)",
+     "run": "run-b9b963",
+     "job": "j25",
+     "at": "2026-12-09T01:52:57-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "shift.remembers": {
+   "object": "shift",
+   "method": "remembers",
+   "args": [
+    "chot"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j14",
+    "card": "w14",
+    "title": "shift.remembers(chot)",
+    "emoji": "🧱",
+    "at": "2026-12-09T20:47:30-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "shift.remembers(chot)",
+     "emoji": "🧱",
+     "arg": "chot",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "[[shift]] - you see why i no fit keep keep chot?",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You live in the flat above the hall, and from your window you watch the back exit swing open under the security light.",
+     "consequence_job": "j15",
+     "resolved": "shift.remembers(what=chot:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "chot",
+       "from_run": "run-0bd7c0",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "chot",
+      "first_run": "run-0bd7c0",
+      "first_job": "j14"
+     }
+    ],
+    "text": "remembers(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "ats.remembers",
+     "title": "ats.remembers(grok)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.remembers",
+     "title": "juniorboys.remembers(wall)",
+     "run": "run-b9b963",
+     "job": "j22",
+     "at": "2026-12-09T01:26:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "boss.remembers",
+     "title": "boss.remembers(lez)",
+     "run": "run-b9b963",
+     "job": "j21",
+     "at": "2026-12-08T01:41:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "reuters.remembers",
+     "title": "reuters.remembers(reports)",
+     "run": "run-b9b963",
+     "job": "j15",
+     "at": "2026-12-07T19:56:00-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -75980,7 +76298,8 @@
    "ashc.give"
   ],
   "ats": [
-   "ats.remembers"
+   "ats.remembers",
+   "ats.interactwith"
   ],
   "att": [
    "att.set"
@@ -77802,7 +78121,8 @@
    "oyinboman.give",
    "oyinboman.ask",
    "oyinboman.interactwith",
-   "oyinboman.remembers"
+   "oyinboman.remembers",
+   "oyinboman.tucks"
   ],
   "pai": [
    "pai.receives"
@@ -78142,6 +78462,9 @@
   ],
   "shi": [
    "shi.gbogbo"
+  ],
+  "shift": [
+   "shift.remembers"
   ],
   "shoot": [
    "shoot.him"
@@ -79422,6 +79745,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "african_genzs_better_subject": [
@@ -79585,10 +79916,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -79739,7 +80074,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -80066,6 +80400,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "apapa_container_yard_subject": [
@@ -80073,10 +80415,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -80085,10 +80431,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -80406,9 +80756,12 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
      "seniorboys.tucks",
      "bow.receives",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -80455,10 +80808,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -80515,6 +80872,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "b5": [
@@ -80522,10 +80887,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -81355,9 +81724,13 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -83918,6 +84291,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "c4": [
@@ -83972,6 +84353,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -84836,6 +85225,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "can_model_hear_figure": [
@@ -84865,10 +85262,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -85021,7 +85422,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -87035,10 +87435,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -87184,7 +87588,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -87297,10 +87700,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -87392,6 +87799,14 @@
      "thryd.give",
      "god.hide",
      "quickly.realize"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -87636,10 +88051,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -87791,7 +88210,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -87926,10 +88344,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -87938,10 +88360,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -88514,6 +88940,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "divine": [
@@ -88909,6 +89343,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -90663,6 +91105,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "friends_bad_people_figure": [
@@ -91090,6 +91540,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "generation_subject": [
@@ -91408,6 +91866,14 @@
      "god.hide",
      "quickly.realize"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "happiness_juss_texted_figure": [
@@ -91416,6 +91882,7 @@
     "from": "55f46fe3bc3b",
     "title": "923. happiness is juss texted me today",
     "funcs": [
+     "shift.remembers",
      "albftw.set",
      "glass.set",
      "african.tucks",
@@ -93221,6 +93688,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "immc": [
@@ -93361,6 +93836,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -94312,6 +94795,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "juss": [
@@ -94366,6 +94857,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -94603,10 +95102,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -94759,7 +95262,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -94993,10 +95495,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -95079,6 +95585,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -95210,10 +95724,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -95366,7 +95884,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -95581,10 +96098,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -95593,10 +96114,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -95605,10 +96130,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -95617,10 +96146,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -95804,10 +96337,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -96409,6 +96946,14 @@
     "title": "829. a day in the life of god",
     "funcs": [
      "[nau,god].map"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -98631,10 +99176,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -98787,7 +99336,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -98843,6 +99391,7 @@
     "from": "9a3a7cd2c055",
     "title": "1211. the new wave",
     "funcs": [
+     "ats.interactwith",
      "deya.set",
      "teo.hide"
     ]
@@ -99008,6 +99557,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "mellie_grant": [
@@ -99067,10 +99624,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -100590,10 +101151,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -100602,10 +101167,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -100985,10 +101554,14 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -101701,10 +102274,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -101883,6 +102460,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -102089,6 +102674,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -102771,10 +103364,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -102927,7 +103524,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -103029,6 +103625,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -103673,10 +104277,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -103829,7 +104437,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -104953,6 +105560,14 @@
     "funcs": [
      "[nau,god].map"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "really_democracy_subject": [
@@ -105004,10 +105619,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -105160,7 +105779,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -106121,6 +106739,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "seniorgehs": [
@@ -106241,10 +106867,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -106289,10 +106919,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -106445,7 +107079,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -106790,6 +107423,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "speaker": [
@@ -106797,10 +107438,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -106952,7 +107597,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -107126,10 +107770,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -107282,7 +107930,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -107337,10 +107984,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    },
    {
@@ -107493,7 +108144,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "seniorboys.receives",
      "thryd.receives",
      "home.receives"
     ]
@@ -110263,10 +110913,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -110561,6 +111215,14 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -111880,10 +112542,14 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "shift.remembers",
+     "oyinboman.tucks",
+     "ats.interactwith",
      "seniorboys.tucks",
      "bow.receives",
      "ats.remembers",
-     "bisola.interactwith"
+     "bisola.interactwith",
+     "seniorboys.receives"
     ]
    }
   ],
@@ -112080,6 +112746,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "yaba_bookshop_subject": [
@@ -112134,6 +112808,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -112190,6 +112872,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "yaba_bookshop_subject_third": [
@@ -112244,6 +112934,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -112300,6 +112998,14 @@
      "thryd.receives",
      "home.receives"
     ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
+    ]
    }
   ],
   "yaba_bukka_counter_subject_second": [
@@ -112354,6 +113060,14 @@
      "seniorboys.receives",
      "thryd.receives",
      "home.receives"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "55f46fe3bc3b",
+    "title": "923. happiness is juss texted me today",
+    "funcs": [
+     "shift.remembers"
     ]
    }
   ],
@@ -112744,10 +113458,14 @@
   "run-0bd7c0": {
    "safe": "607ddf1a0207",
    "funcs": [
+    "seniorboys.receives",
     "bisola.interactwith",
     "ats.remembers",
     "bow.receives",
-    "seniorboys.tucks"
+    "seniorboys.tucks",
+    "ats.interactwith",
+    "oyinboman.tucks",
+    "shift.remembers"
    ]
   },
   "run-10dc": {
@@ -115340,7 +116058,8 @@
     "african.receives",
     "african.tucks",
     "glass.set",
-    "albftw.set"
+    "albftw.set",
+    "shift.remembers"
    ],
    "runs": [
     "run-b9b963"
@@ -115434,10 +116153,14 @@
   "607ddf1a0207": {
    "title": "303. new heaven",
    "funcs": [
+    "seniorboys.receives",
     "bisola.interactwith",
     "ats.remembers",
     "bow.receives",
-    "seniorboys.tucks"
+    "seniorboys.tucks",
+    "ats.interactwith",
+    "oyinboman.tucks",
+    "shift.remembers"
    ],
    "runs": [
     "run-0bd7c0"
@@ -116495,7 +117218,8 @@
    "title": "1211. the new wave",
    "funcs": [
     "teo.hide",
-    "deya.set"
+    "deya.set",
+    "ats.interactwith"
    ],
    "runs": []
   },
@@ -119621,20 +120345,28 @@
   ]
  },
  "scene_env": {
-  "live:run-b9b963:j7": {
+  "live:run-0bd7c0:j9": {
    "runs": [
-    "run-b9b963"
+    "run-0bd7c0"
    ],
    "safes": [
-    "55f46fe3bc3b"
+    "607ddf1a0207"
    ]
   },
-  "live:run-b9b963:j4": {
+  "live:run-0bd7c0:j8": {
    "runs": [
-    "run-b9b963"
+    "run-0bd7c0"
    ],
    "safes": [
-    "55f46fe3bc3b"
+    "607ddf1a0207"
+   ]
+  },
+  "live:run-0bd7c0:j12": {
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "safes": [
+    "607ddf1a0207"
    ]
   },
   "live:run-2eb42d:j22·3": {
@@ -119789,28 +120521,20 @@
     "e5d714f5593c"
    ]
   },
-  "live:run-0bd7c0:j9": {
+  "live:run-b9b963:j7": {
    "runs": [
-    "run-0bd7c0"
+    "run-b9b963"
    ],
    "safes": [
-    "607ddf1a0207"
+    "55f46fe3bc3b"
    ]
   },
-  "live:run-0bd7c0:j8": {
+  "live:run-b9b963:j4": {
    "runs": [
-    "run-0bd7c0"
+    "run-b9b963"
    ],
    "safes": [
-    "607ddf1a0207"
-   ]
-  },
-  "live:run-0bd7c0:j12": {
-   "runs": [
-    "run-0bd7c0"
-   ],
-   "safes": [
-    "607ddf1a0207"
+    "55f46fe3bc3b"
    ]
   },
   "live:run-5a58c4:j6": {
@@ -121295,7 +122019,8 @@
    "ashc.give"
   ],
   "ats": [
-   "ats.remembers"
+   "ats.remembers",
+   "ats.interactwith"
   ],
   "att": [
    "att.set"
@@ -122371,7 +123096,8 @@
    "oyinboman.give",
    "oyinboman.ask",
    "oyinboman.interactwith",
-   "oyinboman.remembers"
+   "oyinboman.remembers",
+   "oyinboman.tucks"
   ],
   "pai": [
    "pai.receives"
@@ -122598,6 +123324,9 @@
   ],
   "shi": [
    "shi.gbogbo"
+  ],
+  "shift": [
+   "shift.remembers"
   ],
   "shoot": [
    "shoot.him"
@@ -123650,6 +124379,7 @@
   "albftw": [],
   "ats": [],
   "bow": [],
+  "shift": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -124320,7 +125050,9 @@
    "ats",
    "bisola",
    "bow",
-   "seniorboys"
+   "oyinboman",
+   "seniorboys",
+   "shift"
   ]
  },
  "gc": {
@@ -124348,5 +125080,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-09T14:52:54-05:00"
+ "updated": "2026-12-09T20:48:03-05:00"
 }
