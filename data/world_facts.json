@@ -4391,16 +4391,6 @@
 ],
 "bow": [
 {
-"id": "wt_7d286fc6f2",
-"kind": "state",
-"text": "Bow receives ats.brown.",
-"code": "bow.receives(ats.brown);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j13",
-"other": null
-},
-{
 "id": "wf_53181eb245",
 "kind": "consequence",
 "text": "The bow now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
@@ -4439,6 +4429,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "morir"
+},
+{
+"id": "wf_303a3d7350",
+"kind": "consequence",
+"text": "The bow now remembers the red white cap: Red white cap interacts with titi.",
+"code": "red_white_cap.interactwith(bow){ bow.receives(red_white_cap.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j11",
+"other": "red_white_cap"
 }
 ],
 "crown": [
@@ -23806,17 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_94d8ae471d",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'for 64 years before i came, been close before he went home, came back to collect the rest');",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'for 64 years before i came, been close before he went home, came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
 "id": "wt_6b79bd0f9f",
 "ts": "2026-12-10T06:14:15-0500",
 "a": null,
@@ -24244,6 +24233,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w12"
+},
+{
+"id": "wf_303a3d7350",
+"ts": "2026-12-10T10:37:59-0500",
+"a": "red_white_cap",
+"b": "bow",
+"code": "red_white_cap.interactwith(bow){ bow.receives(red_white_cap.something); }",
+"text": "The bow now remembers the red white cap: Red white cap interacts with titi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j11"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T08:19:29-0500"
+"updated": "2026-12-10T10:37:59-0500"
 }
