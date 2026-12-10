@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_a2150ef22e",
-"kind": "consequence",
-"text": "ripple: agbada.receives(bird.enough); agbada.set('zuzu', 'kind enough to grace the occasion');",
-"code": "agbada.receives(bird.enough); agbada.set('zuzu', 'kind enough to grace the occasion');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29",
-"other": null
-},
-{
 "id": "wt_87142842cf",
 "kind": "consequence",
 "text": "ripple: agbada.receives(bird.state); agbada.set('zuzu', 'been close before he went home');",
@@ -905,6 +895,16 @@
 "run": "run-0bd7c0",
 "card": "j30",
 "other": null
+},
+{
+"id": "wf_156e895fbb",
+"kind": "consequence",
+"text": "The agbada now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"code": "danfo_speaker.interactwith(agbada){ agbada.receives(danfo_speaker.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j24",
+"other": "danfo_speaker"
 }
 ],
 "danfo_speaker": [
@@ -7951,16 +7951,6 @@
 ],
 "oke_ayo_bus": [
 {
-"id": "wf_ccc9f918ac",
-"kind": "consequence",
-"text": "The oke ayo bus now remembers the wynwood: Wynwood love love: i love him.",
-"code": "wynwood.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(wynwood.something); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j25",
-"other": "wynwood"
-},
-{
 "id": "wt_395870853a",
 "kind": "func_call",
 "text": "Someone at the projector saw the oke ayo bus arrive at the cooler.",
@@ -7998,6 +7988,16 @@
 "author": "projector",
 "run": "run-b9b963",
 "card": "w22",
+"other": null
+},
+{
+"id": "wt_a1ae5f1e30",
+"kind": "func_call",
+"text": "Someone at the projector saw the oke ayo bus arrive at the cooler.",
+"code": "oke_ayo_bus.arrivesat(cooler);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w31",
 "other": null
 }
 ],
@@ -23738,31 +23738,31 @@
 "card": "j30",
 "other": null
 }
+],
+"abeokuta": [
+{
+"id": "wt_1d0f937e38",
+"kind": "func_call",
+"text": "Someone at the projector saw the abeokuta gets tangled up with the notnotnotnotyn nov figure.",
+"code": "abeokuta.interactwith(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w31",
+"other": null
+},
+{
+"id": "wf_4ef827c1ad",
+"kind": "consequence",
+"text": "The abeokuta leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(abeokuta){ abeokuta.receives(notnotnotnotyn_nov.envelope); abeokuta.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_0e9e454f58",
-"ts": "2026-12-10T04:22:44-0500",
-"a": "tie",
-"b": "sessy",
-"code": "tie.interactwith(sessy){ sessy.receives(tie.something); }",
-"text": "The sessy now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28"
-},
-{
-"id": "wf_437d78e3e9",
-"ts": "2026-12-10T04:31:45-0500",
-"a": "apapa_container_yard",
-"b": "matches",
-"code": "apapa_container_yard.interactwith(matches){ matches.receives(apapa_container_yard.note); matches.remembers(taiwo, 'egbe note'); }",
-"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6"
-},
 {
 "id": "wf_95a03943b5",
 "ts": "2026-12-10T04:34:29-0500",
@@ -24180,6 +24180,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_156e895fbb",
+"ts": "2026-12-10T06:39:04-0500",
+"a": "danfo_speaker",
+"b": "agbada",
+"code": "danfo_speaker.interactwith(agbada){ agbada.receives(danfo_speaker.something); }",
+"text": "The agbada now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j24"
+},
+{
+"id": "wf_4ef827c1ad",
+"ts": "2026-12-10T06:40:03-0500",
+"a": "notnotnotnotyn_nov",
+"b": "abeokuta",
+"code": "notnotnotnotyn_nov.interactwith(abeokuta){ abeokuta.receives(notnotnotnotyn_nov.envelope); abeokuta.remembers(bisola, 'brown envelope'); }",
+"text": "The abeokuta leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24283,5 +24305,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T06:33:27-0500"
+"updated": "2026-12-10T06:40:03-0500"
 }
