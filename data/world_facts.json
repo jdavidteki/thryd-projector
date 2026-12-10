@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_15e163ac36",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"code": "imm.interactwith(matches){ matches.receives(imm.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "imm"
-},
-{
 "id": "wf_60f2ea809c",
 "kind": "consequence",
 "text": "The matches now remembers the danfo speaker: Danfo speaker interacts with yupepu.",
@@ -1217,6 +1207,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "reality"
+},
+{
+"id": "wf_b0fa407e3a",
+"kind": "consequence",
+"text": "The plastic sheet ends up with the matches, still wet.",
+"code": "plastic_sheet.interactwith(matches){ plastic_sheet.db.copyto(matches); matches.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w5",
+"other": "plastic_sheet"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23522,17 +23522,6 @@
 },
 "consequences": [
 {
-"id": "wt_e2eb0dff9a",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "bisola",
-"code": "bisola.receives(bird.state); bisola.set('state', 'omo');",
-"text": "ripple: bisola.receives(bird.state); bisola.set('state', 'omo');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
-{
 "id": "wt_ae67cfb7c2",
 "ts": "2026-12-10T02:05:29-0500",
 "a": null,
@@ -23960,6 +23949,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j22"
+},
+{
+"id": "wf_b0fa407e3a",
+"ts": "2026-12-10T02:56:22-0500",
+"a": "plastic_sheet",
+"b": "matches",
+"code": "plastic_sheet.interactwith(matches){ plastic_sheet.db.copyto(matches); matches.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
+"text": "The plastic sheet ends up with the matches, still wet.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w5"
 }
 ],
 "memories": [
@@ -24063,5 +24063,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T02:44:42-0500"
+"updated": "2026-12-10T02:56:22-0500"
 }
