@@ -72873,7 +72873,8 @@
    "object": "yorubbbygehinny",
    "method": "receives",
    "args": [
-    "agbada.grok"
+    "agbada.grok",
+    "bird.grok"
    ],
    "runs": [
     "run-0bd7c0"
@@ -72886,8 +72887,35 @@
     "emoji": "🪜",
     "at": "2026-12-10T02:05:28-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "yorubbbygehinny.receives(bird.grok)",
+     "emoji": "🌵",
+     "arg": "bird.grok",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "tweets": [
+      {
+       "text": "#yorubbbygehinny - na her ex be dat",
+       "year": "2026",
+       "id": "2025328811173101800"
+      }
+     ],
+     "consequence": "What just happened: You are holding the hall door with the doorkeeper when one of the girls from the back row leans over the old man's phone and laughs at the paused clip.",
+     "consequence_job": "j29",
+     "resolved": "yorubbbygehinny.receives(what=birdgrok:Thing) from j28",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "birdgrok",
+       "from_run": "run-0bd7c0",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "yorubbbygehinny.receives(agbada.grok)",
      "emoji": "🪜",
@@ -72933,35 +72961,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "man.receives",
-     "title": "man.receives(agbada.grok)",
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(seniorboys.infact)",
      "run": "run-0bd7c0",
-     "job": "j17",
-     "at": "2026-12-09T21:29:38-05:00",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "music.receives",
+     "title": "music.receives(inside.bta)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lagos.receives",
+     "title": "lagos.receives(inside.bta)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
      "why": "same method"
     },
     {
      "id": "thryd.receives",
-     "title": "thryd.receives(ats.envelope)",
+     "title": "thryd.receives(seniorboys.name)",
      "run": "run-0bd7c0",
-     "job": "j15",
-     "at": "2026-12-09T21:02:20-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(ats.envelope)",
-     "run": "run-0bd7c0",
-     "job": "j14",
-     "at": "2026-12-09T20:47:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "bow.receives",
-     "title": "bow.receives(ats.brown)",
-     "run": "run-0bd7c0",
-     "job": "j13",
-     "at": "2026-12-09T04:52:12-05:00",
+     "job": "j23",
+     "at": "2026-12-10T03:06:49-05:00",
      "why": "same method"
     }
    ],
@@ -74267,6 +74295,197 @@
      "run": "run-175d",
      "job": "j14",
      "at": "2026-12-07T15:17:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
+  "ats.give": {
+   "object": "ats",
+   "method": "give",
+   "args": [
+    "dye"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j28",
+    "card": "w28",
+    "title": "ats.give(dye)",
+    "emoji": "🍁",
+    "at": "2026-12-10T06:03:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "ats.give(dye)",
+     "emoji": "🍁",
+     "arg": "dye",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "tweets": [],
+     "consequence": "Somebody cracks that Zuzu would sooner dye her hair green than go back to him, and the laugh runs around the hall until even the senior boys give in.",
+     "consequence_job": "j29",
+     "resolved": "ats.give(what=dye:Thing) from j28",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "dye",
+       "from_run": "run-0bd7c0",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "dye",
+      "first_run": "run-ff3591",
+      "first_job": "j10"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "zuzu.give",
+     "title": "zuzu.give(juniorboys)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(wahala)",
+     "run": "run-0bd7c0",
+     "job": "j26",
+     "at": "2026-12-10T04:17:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.give",
+     "title": "agbada.give(juniorboys)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.give",
+     "title": "agbada.give(understood)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
+  "bird.interactwith": {
+   "object": "bird",
+   "method": "interactwith",
+   "args": [
+    "ats"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j28",
+    "card": "w28",
+    "title": "bird.interactwith(ats)",
+    "emoji": "🏝️",
+    "at": "2026-12-10T06:03:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bird.interactwith(ats)",
+     "emoji": "🏝️",
+     "arg": "ats",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "tweets": [
+      {
+       "text": "we are so fake now even something as",
+       "year": "2021"
+      }
+     ],
+     "consequence": "Then a grey bird drops onto the railing outside, hops toward the girl, and she feeds it a crumb from her pocket without looking.",
+     "consequence_job": "j29",
+     "resolved": "bird.interactwith(what=birdgrok:Thing) from j28",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "birdgrok",
+       "from_run": "run-0bd7c0",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ats",
+      "first_run": "run-0bd7c0",
+      "first_job": "j15"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "eiass.interactwith",
+     "title": "eiass.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j26",
+     "at": "2026-12-10T04:17:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "zuzu.interactwith",
+     "title": "zuzu.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.interactwith",
+     "title": "thryd.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j23",
+     "at": "2026-12-10T03:06:49-05:00",
      "why": "same method"
     }
    ],
@@ -78710,7 +78929,8 @@
   ],
   "ats": [
    "ats.remembers",
-   "ats.interactwith"
+   "ats.interactwith",
+   "ats.give"
   ],
   "att": [
    "att.set"
@@ -78806,6 +79026,9 @@
   ],
   "bimbo": [
    "bimbo.live"
+  ],
+  "bird": [
+   "bird.interactwith"
   ],
   "bisola": [
    "bisola.interactwith"
@@ -79126,8 +79349,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -82361,6 +82584,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "safe.set",
@@ -82883,6 +83108,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -82931,6 +83158,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -83288,6 +83517,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -83372,6 +83602,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -83483,6 +83715,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -84352,6 +84586,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -87921,6 +88157,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -90131,6 +90369,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -90423,6 +90663,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -90806,6 +91048,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -91126,6 +91370,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -91174,6 +91420,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -97976,6 +98224,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -98397,6 +98647,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -98658,6 +98910,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -99059,6 +99313,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -99107,6 +99363,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -99155,6 +99413,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -99203,6 +99463,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -99426,6 +99688,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -102297,6 +102561,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -102772,6 +103038,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -104331,6 +104599,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -104379,6 +104649,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -104799,6 +105071,8 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -105551,6 +105825,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -106674,6 +106950,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -107615,6 +107893,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -108984,6 +109264,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -110260,6 +110542,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -110344,6 +110628,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -110891,6 +111177,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -111250,6 +111538,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -111491,6 +111781,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -114455,6 +114747,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -116116,6 +116410,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "bird.interactwith",
+     "ats.give",
      "zuzu.give",
      "eiass.interactwith",
      "agbada.ask",
@@ -117103,7 +117399,9 @@
     "safe.set",
     "agbada.ask",
     "eiass.interactwith",
-    "zuzu.give"
+    "zuzu.give",
+    "ats.give",
+    "bird.interactwith"
    ]
   },
   "run-10dc": {
@@ -119461,7 +119759,8 @@
     "friends.grow",
     "pure_water_cooler.interactwith",
     "wynwood.interactwith",
-    "temptation.love"
+    "temptation.love",
+    "bird.interactwith"
    ],
    "runs": []
   },
@@ -119878,7 +120177,9 @@
     "safe.set",
     "agbada.ask",
     "eiass.interactwith",
-    "zuzu.give"
+    "zuzu.give",
+    "ats.give",
+    "bird.interactwith"
    ],
    "runs": [
     "run-0bd7c0"
@@ -125851,7 +126152,8 @@
   ],
   "ats": [
    "ats.remembers",
-   "ats.interactwith"
+   "ats.interactwith",
+   "ats.give"
   ],
   "att": [
    "att.set"
@@ -125907,6 +126209,9 @@
   ],
   "bimbo": [
    "bimbo.live"
+  ],
+  "bird": [
+   "bird.interactwith"
   ],
   "bisola": [
    "bisola.interactwith"
@@ -128245,6 +128550,7 @@
   "music": [],
   "safe": [],
   "eiass": [],
+  "bird": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -128768,6 +129074,7 @@
    "african",
    "agbada",
    "ats",
+   "bird",
    "bisola",
    "bow",
    "eiass",
@@ -128964,5 +129271,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T06:03:14-05:00"
+ "updated": "2026-12-10T06:05:02-05:00"
 }
