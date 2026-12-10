@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_3a1462f787",
-"kind": "consequence",
-"text": "The streetlights now remembers the laakl: The customer typed [[laakl]] on run-606ed7 j4.",
-"code": "laakl.interactwith(streetlights){ streetlights.receives(laakl.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "laakl"
-},
-{
 "id": "wf_0a6b03f549",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1113,6 +1103,16 @@
 "run": "run-0bd7c0",
 "card": "w14",
 "other": "bird"
+},
+{
+"id": "wf_5722e28fba",
+"kind": "consequence",
+"text": "The streetlights now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(streetlights){ streetlights.receives(bus.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12",
+"other": "bus"
 }
 ],
 "kerosene_lamp": [
@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_b0fa407e3a",
-"kind": "consequence",
-"text": "The plastic sheet ends up with the matches, still wet.",
-"code": "plastic_sheet.interactwith(matches){ plastic_sheet.db.copyto(matches); matches.keeps(plastic_sheet, 'plastic sheet, still wet'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w5",
-"other": "plastic_sheet"
-},
-{
 "id": "wf_464354318b",
 "kind": "consequence",
 "text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "wsr"
+},
+{
+"id": "wf_b2d875b023",
+"kind": "consequence",
+"text": "The kerosene lamp ends up with the matches, still lit.",
+"code": "kerosene_lamp.interactwith(matches){ kerosene_lamp.db.copyto(matches); matches.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "kerosene_lamp"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23806,28 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wf_d66cb31a63",
-"ts": "2026-12-10T06:05:52-0500",
-"a": "let",
-"b": "bus",
-"code": "let.interactwith(bus){ bus.receives(let.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
-"id": "wt_fff81ae866",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(sessy.state); agbada.set('zuzu', 'for 64 years before i came, came back to collect the rest');",
-"text": "ripple: agbada.receives(sessy.state); agbada.set('zuzu', 'for 64 years before i came, came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
 "id": "wt_94d8ae471d",
 "ts": "2026-12-10T06:14:15-0500",
 "a": null,
@@ -24244,6 +24222,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j32"
+},
+{
+"id": "wf_b2d875b023",
+"ts": "2026-12-10T08:13:01-0500",
+"a": "kerosene_lamp",
+"b": "matches",
+"code": "kerosene_lamp.interactwith(matches){ kerosene_lamp.db.copyto(matches); matches.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"text": "The kerosene lamp ends up with the matches, still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_5722e28fba",
+"ts": "2026-12-10T08:19:29-0500",
+"a": "bus",
+"b": "streetlights",
+"code": "bus.interactwith(streetlights){ streetlights.receives(bus.something); }",
+"text": "The streetlights now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T08:08:24-0500"
+"updated": "2026-12-10T08:19:29-0500"
 }
