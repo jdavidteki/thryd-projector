@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_a495d1652f",
-"kind": "consequence",
-"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the plastic sheet, which is still wet.",
-"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.note); plastic_sheet.remembers(taiwo, 'egbe note'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6",
-"other": "apapa_container_yard"
-},
-{
 "id": "wf_65ec2df1bd",
 "kind": "consequence",
 "text": "The plastic sheet now remembers the bicycle: Bicycle receives agbada.joke.",
@@ -1009,6 +999,16 @@
 "run": "run-0bd7c0",
 "card": "j21",
 "other": "truth"
+},
+{
+"id": "wf_3051f2333d",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the agbada: Agbada give nollywood: generates $1 billion.",
+"code": "agbada.interactwith(plastic_sheet){ plastic_sheet.receives(agbada.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": "agbada"
 }
 ],
 "red_white_cap": [
@@ -2223,16 +2223,6 @@
 ],
 "laptop": [
 {
-"id": "wt_07f8c2fe8b",
-"kind": "func_call",
-"text": "Someone at the projector saw the laptop arrives at the cooler.",
-"code": "laptop.arrivesat(cooler);",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": null
-},
-{
 "id": "wf_02a4c52848",
 "kind": "consequence",
 "text": "The laptop now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
@@ -2241,6 +2231,16 @@
 "run": "run-0bd7c0",
 "card": "j1",
 "other": "cooler"
+},
+{
+"id": "wf_f2c39c319d",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "wsr.interactwith(laptop){ laptop.receives(wsr.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "wsr"
 },
 {
 "id": "wt_00586a397c",
@@ -23806,28 +23806,6 @@
 },
 "consequences": [
 {
-"id": "wt_6b79bd0f9f",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.zuzu); ats.set('alot', 'for 64 years before i came, been close before he went home');",
-"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('alot', 'for 64 years before i came, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wt_a2150ef22e",
-"ts": "2026-12-10T06:14:15-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(bird.enough); agbada.set('zuzu', 'kind enough to grace the occasion');",
-"text": "ripple: agbada.receives(bird.enough); agbada.set('zuzu', 'kind enough to grace the occasion');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
 "id": "wt_ac3c393991",
 "ts": "2026-12-10T06:14:15-0500",
 "a": null,
@@ -24244,6 +24222,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j11"
+},
+{
+"id": "wf_f2c39c319d",
+"ts": "2026-12-10T10:39:55-0500",
+"a": "wsr",
+"b": "laptop",
+"code": "wsr.interactwith(laptop){ laptop.receives(wsr.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
+},
+{
+"id": "wf_3051f2333d",
+"ts": "2026-12-10T10:42:15-0500",
+"a": "agbada",
+"b": "plastic_sheet",
+"code": "agbada.interactwith(plastic_sheet){ plastic_sheet.receives(agbada.something); }",
+"text": "The plastic sheet now remembers the agbada: Agbada give nollywood: generates $1 billion.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32"
 }
 ],
 "memories": [
@@ -24347,5 +24347,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T10:37:59-0500"
+"updated": "2026-12-10T10:42:15-0500"
 }
