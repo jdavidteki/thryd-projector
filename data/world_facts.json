@@ -2193,16 +2193,6 @@
 ],
 "laptop": [
 {
-"id": "wf_0098174873",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "called.interactwith(laptop){ laptop.receives(called.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "called"
-},
-{
 "id": "wf_0e3d4bd76c",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2211,6 +2201,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "pdm"
+},
+{
+"id": "wf_940b3c8cad",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "morir_r.interactwith(laptop){ laptop.receives(morir_r.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "morir_r"
 },
 {
 "id": "wt_00586a397c",
@@ -4309,16 +4309,6 @@
 ],
 "truth": [
 {
-"id": "wf_a81bdf6307",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the truth, and Titi reads the name twice.",
-"code": "sessy.interactwith(truth){ truth.receives(sessy.envelope); truth.remembers(bisola, 'brown envelope'); truth.tucks(sessy, 'yaba bookshop receipt into the egbe note'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "sessy"
-},
-{
 "id": "wf_229c80496b",
 "kind": "consequence",
 "text": "A Pure water cooler note with Kunle's name and 'container number' on it, 9:20am, turns up inside the egbe note at the truth, and Titi reads the name twice.",
@@ -4347,6 +4337,16 @@
 "run": "run-b9b963",
 "card": "j21",
 "other": null
+},
+{
+"id": "wf_a7c3cca6c1",
+"kind": "consequence",
+"text": "The truth now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"code": "laptop.interactwith(truth){ truth.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w22",
+"other": "laptop"
 },
 {
 "id": "wt_d8bf4e2285",
@@ -21509,16 +21509,6 @@
 ],
 "victoria_island": [
 {
-"id": "wf_c1bd6f52ef",
-"kind": "consequence",
-"text": "The victoria island leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "can_model_hear.interactwith(victoria_island){ victoria_island.receives(can_model_hear.code); victoria_island.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j2",
-"other": "can_model_hear"
-},
-{
 "id": "wt_44edc7fd4e",
 "kind": "func_call",
 "text": "Someone at the projector saw the victoria island gets tangled up with the zebra.",
@@ -21557,6 +21547,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": null
+},
+{
+"id": "wf_ee23189d8b",
+"kind": "consequence",
+"text": "The victoria island now remembers the zebra: Someone at the projector saw the zebra arrives at the yaba bookshop.",
+"code": "zebra.interactwith(victoria_island){ victoria_island.receives(zebra.something); }",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22",
+"other": "zebra"
 }
 ],
 "oiatotm": [
@@ -23522,39 +23522,6 @@
 },
 "consequences": [
 {
-"id": "wt_ae67cfb7c2",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(inside.bta); agbada.set('zuzu', 'put 20 mil inside that song, seniorboys see something');",
-"text": "ripple: agbada.receives(inside.bta); agbada.set('zuzu', 'put 20 mil inside that song, seniorboys see something');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
-{
-"id": "wt_73547962b4",
-"ts": "2026-12-10T02:05:30-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.asking); apapa_container_yard.set('asking', 'whether her voice learned the city');",
-"text": "ripple: apapa_container_yard.receives(agbada.asking); apapa_container_yard.set('asking', 'whether her voice learned the city');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20"
-},
-{
-"id": "wt_bf2776e6d7",
-"ts": "2026-12-10T02:05:30-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.asking); ats.set('grok', 'whether her voice learned the city, happening, brown envelope');",
-"text": "ripple: ats.receives(apapa_container_yard.asking); ats.set('grok', 'whether her voice learned the city, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20"
-},
-{
 "id": "wt_c2e33247f5",
 "ts": "2026-12-10T02:05:30-0500",
 "a": null,
@@ -23960,6 +23927,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w5"
+},
+{
+"id": "wf_ee23189d8b",
+"ts": "2026-12-10T02:58:14-0500",
+"a": "zebra",
+"b": "victoria_island",
+"code": "zebra.interactwith(victoria_island){ victoria_island.receives(zebra.something); }",
+"text": "The victoria island now remembers the zebra: Someone at the projector saw the zebra arrives at the yaba bookshop.",
+"author": "cos",
+"run": "run-b9b963",
+"card": "w22"
+},
+{
+"id": "wf_940b3c8cad",
+"ts": "2026-12-10T02:59:13-0500",
+"a": "morir_r",
+"b": "laptop",
+"code": "morir_r.interactwith(laptop){ laptop.receives(morir_r.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
+},
+{
+"id": "wf_a7c3cca6c1",
+"ts": "2026-12-10T03:01:07-0500",
+"a": "laptop",
+"b": "truth",
+"code": "laptop.interactwith(truth){ truth.receives(laptop.something); }",
+"text": "The truth now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w22"
 }
 ],
 "memories": [
@@ -24063,5 +24063,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T02:56:22-0500"
+"updated": "2026-12-10T03:01:07-0500"
 }
