@@ -15,7 +15,7 @@ try: IDX=json.load(open(idx))
 except Exception: IDX={}
 tok=a.token or (None if a.new_token else IDX.get(name)) or ('rp_'+secrets.token_urlsafe(18).replace('-','x').replace('_','y')[:24])
 def card(n):
-    for p in ('jobs/w%s.json'%n,'jobs/sent/w%s.json'%n,'jobs/j%s.json'%n):
+    for p in ('jobs/w%s.json'%n,'jobs/sent/w%s.json'%n,'jobs/j%s.json'%n,'jobs/sent/j%s.json'%n,'jobs/j%s_full.json'%n):
         c=J(p)
         if c and (c.get('options') or 'not on the box' not in str(c.get('prompt',''))): return c
     return None
@@ -40,11 +40,37 @@ for k in js:
     steps.append({'kind':'job','card':k,'prompt':str((c or {}).get('prompt') or k+':')[:900],'options':opts(c),
       'picks':[str(x) for x in (v.get('picks') or v.get('lines') or [])],'typed':str(v.get('typed') or v.get('text') or ''),
       'seat':v.get('seat'),'when':t.get('in_world_date',''),'cast':t.get('characters',[]),'narration':t.get('event','')})
+ev={}
+try:
+    for ln in open(os.path.join(R,'events.jsonl')):
+        try: e=json.loads(ln.strip().rstrip('}')+'}' if ln.strip().endswith('}}') else ln)
+        except Exception: continue
+        k=e.get('job') or e.get('card')
+        if k and e.get('note') and e.get('status') in ('seated','woven'): ev.setdefault(k,str(e['note'])[:600])
+except Exception: pass
+LV=os.path.join('assets/live_views',name)
+for st in steps:
+    if st.get('kind')!='job': continue
+    if (not st.get('narration') or re.match(r'^j\d+ seat:',st['narration'])) and ev.get(st['card']): st['narration']=ev[st['card']]
+    g=os.path.join(LV,st['card']+'.gif')
+    st['gif']=g if os.path.isfile(g) else None
 steps.append({'kind':'lock','card':'lock','text':'agenda locked'})
+hold=None
+try:
+    h=open(os.path.join(R,'hold.md')).read().strip()
+    if h: hold=h[:4000]
+except Exception: pass
+J_=[x for x in steps if x.get('kind')=='job']
+growth={'jobs':len(J_),'picks':sum(len(x.get('picks') or []) for x in J_),
+  'typed':sum(1 for x in J_ if x.get('typed')),
+  'forced':sum(1 for x in J_ if '!' in (x.get('typed') or '')),
+  'miracles':sum(len(re.findall(r'miracle\.log',x.get('typed') or '')) for x in J_),
+  'liveviews':sum(1 for x in J_ if x.get('gif')),
+  'changereality':sum(1 for x in J_ if 'changereality' in (x.get('typed') or ''))}
 gifs=[]
 gd=os.path.join('assets/replays',name)
 if os.path.isdir(gd): gifs=sorted('assets/replays/%s/%s'%(name,f) for f in os.listdir(gd) if f.endswith(('.gif','.jpg')))
-D={'v':718,'token':tok,'run':name,'s_word':ans.get('s_word'),'d_word':ans.get('d_word'),'spice':ans.get('spice'),
+D={'v':720,'hold':hold,'growth':growth,'token':tok,'run':name,'s_word':ans.get('s_word'),'d_word':ans.get('d_word'),'spice':ans.get('spice'),
    'cast':sorted({c for s in steps for c in s.get('cast',[])}),'steps':steps,'liveviews':gifs}
 json.dump(D,open(os.path.join(a.out,tok+'.json'),'w'),ensure_ascii=False,indent=1)
 IDX[name]=tok; json.dump(IDX,open(idx,'w'),indent=1,sort_keys=True)

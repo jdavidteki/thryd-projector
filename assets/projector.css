@@ -345,3 +345,35 @@ body.stage-white #life_pepu,body.stage-white #moodstream{color:#111!important;ba
 #arp .arp-prog{margin-left:auto;font-size:11px;opacity:.7}
 body.arp-on #pick,body.arp-on #slide{display:none!important}
 @media (max-width:600px){#arp{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:52vh}}
+
+/* v720 MIRROR deck */
+body.arp-on #upd,body.arp-on #modes button[data-m=live]{display:none!important}
+#arp{width:min(460px,calc(100vw - 24px))}
+#arp.arp-small .arp-body,#arp.arp-small .arp-meta,#arp.arp-small .arp-map,#arp.arp-small .arp-ctl2{display:none}
+#arp .arp-min{background:none;border:0;color:#fff;cursor:pointer;opacity:.7}
+#arp .arp-deck{border-top:1px solid rgba(255,255,255,.12)}
+#arp .arp-map{display:flex;align-items:center;overflow-x:auto;gap:0;padding:6px 10px 2px;scrollbar-width:thin}
+#arp .arp-map i{flex:0 0 10px;height:2px;background:rgba(255,255,255,.2)}
+#arp .arp-dot{flex:0 0 auto;font:10px ui-monospace,monospace;background:#1a1a22;color:#bbb;border:1px solid #444;border-radius:10px;padding:1px 5px;cursor:pointer}
+#arp .arp-dot.done{border-color:#7cf29a;color:#7cf29a}
+#arp .arp-dot.now{background:#7cf29a;color:#000;font-weight:700}
+#arp .arp-dot.lv::after{content:' 🎥'}
+#arp .arp-dot.ty{box-shadow:inset 0 -2px 0 #9ef}
+#arp .arp-scrub{width:calc(100% - 20px);margin:4px 10px 0;accent-color:#7cf29a}
+#arp .arp-sp{font-size:11px;display:flex;align-items:center;gap:3px}
+#arp .arp-sp input{width:70px;accent-color:#7cf29a}
+#arp .arp-ctl2{display:flex;gap:6px;padding:0 10px 8px}
+#arp .arp-ctl2 button{background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px}
+#arp .arp-lv{margin:6px 0}
+#arp .arp-lv img{width:100%;border-radius:8px;display:block}
+#arp .arp-lv figcaption{font-size:11px;opacity:.7}
+#arp .arp-note{margin-top:6px;color:#ffd479;font-size:12px}
+#arp .arp-grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin:6px 0}
+#arp .arp-grow div{background:#16161e;border:1px solid #333;border-radius:8px;padding:6px;text-align:center}
+#arp .arp-grow b{display:block;font-size:20px;color:#7cf29a}
+#arp .arp-grow span{font-size:11px;opacity:.75}
+#arp .arp-holdt{white-space:pre-wrap;font-style:italic;max-height:30vh;overflow:auto}
+#arp .arp-cd{margin-top:8px;padding:6px;border:1px dashed #7cf29a;border-radius:8px}
+#arp .arp-cd button{background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:2px 8px;cursor:pointer}
+@media (max-width:600px){#arp{max-height:62vh}#arp .arp-sp input{width:54px}}
+
