@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_23f7a0d1c2",
+"id": "wf_bd1063fa0a",
 "kind": "consequence",
-"text": "A Morir note with Kunle's name and 'container number' on it, turns up with the kerosene lamp, which is still lit.",
-"code": "morir.interactwith(kerosene_lamp){ kerosene_lamp.receives(morir.number); kerosene_lamp.remembers(kunle, 'container number'); }",
+"text": "The kerosene lamp now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(kerosene_lamp){ kerosene_lamp.receives(bus.something); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "w7",
-"other": "morir"
+"card": "w12",
+"other": "bus"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -23450,28 +23450,6 @@
 },
 "consequences": [
 {
-"id": "wf_22e12d85d4",
-"ts": "2026-12-09T13:56:29-0500",
-"a": "kerosene_lamp",
-"b": "agbada",
-"code": "kerosene_lamp.interactwith(agbada){ kerosene_lamp.db.copyto(agbada); agbada.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"text": "The kerosene lamp ends up with the agbada, still lit.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w7"
-},
-{
-"id": "wf_14a8c0ab59",
-"ts": "2026-12-09T14:00:12-0500",
-"a": "reality",
-"b": "matches",
-"code": "reality.interactwith(matches){ matches.receives(reality.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
 "id": "wf_156f129280",
 "ts": "2026-12-09T14:05:46-0500",
 "a": "mean",
@@ -23888,6 +23866,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_76c622121c",
+"ts": "2026-12-09T21:53:06-0500",
+"a": "wsr",
+"b": "kerosene_lamp",
+"code": "wsr.interactwith(kerosene_lamp){ kerosene_lamp.receives(wsr.envelope); kerosene_lamp.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
+},
+{
+"id": "wf_bd1063fa0a",
+"ts": "2026-12-09T21:59:21-0500",
+"a": "bus",
+"b": "kerosene_lamp",
+"code": "bus.interactwith(kerosene_lamp){ kerosene_lamp.receives(bus.something); }",
+"text": "The kerosene lamp now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12"
 }
 ],
 "memories": [
@@ -23991,5 +23991,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T21:38:50-0500"
+"updated": "2026-12-09T21:59:21-0500"
 }
