@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_93a0f584b1",
-"kind": "consequence",
-"text": "The matches now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "bird.interactwith(matches){ matches.receives(bird.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w4",
-"other": "bird"
-},
-{
 "id": "wf_14a8c0ab59",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "w6",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_9dcf967118",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"code": "kweshon.interactwith(matches){ matches.receives(kweshon.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "kweshon"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23796,17 +23796,6 @@
 },
 "consequences": [
 {
-"id": "wf_4bc9bdf75f",
-"ts": "2026-12-10T05:26:50-0500",
-"a": "tie",
-"b": "agbada",
-"code": "tie.interactwith(agbada){ agbada.receives(tie.something); }",
-"text": "The agbada now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28"
-},
-{
 "id": "wf_d235ea0d9f",
 "ts": "2026-12-10T05:34:59-0500",
 "a": "cardi_king_women",
@@ -24234,6 +24223,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w6"
+},
+{
+"id": "wf_9dcf967118",
+"ts": "2026-12-10T06:58:43-0500",
+"a": "kweshon",
+"b": "matches",
+"code": "kweshon.interactwith(matches){ matches.receives(kweshon.envelope); matches.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24337,5 +24337,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T06:54:07-0500"
+"updated": "2026-12-10T06:58:43-0500"
 }
