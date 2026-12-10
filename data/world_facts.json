@@ -805,16 +805,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wf_9ece91d33d",
-"kind": "consequence",
-"text": "The pure water cooler now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
-"code": "laptop.interactwith(pure_water_cooler){ pure_water_cooler.receives(laptop.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w22",
-"other": "laptop"
-},
-{
 "id": "wf_eb45e6a3ef",
 "kind": "consequence",
 "text": "The pure water cooler now remembers the bird: The bird hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -843,6 +833,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_a6a0307e6e",
+"kind": "consequence",
+"text": "The pure water cooler leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(pure_water_cooler){ pure_water_cooler.receives(lekki_pharmacy.bag); pure_water_cooler.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 },
 {
 "id": "wt_61e16c7796",
@@ -909,16 +909,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wf_b2b18359ef",
-"kind": "consequence",
-"text": "The juniors who pointed at the wall drag the old danfo speaker into Ejiro's yard and slap its side twice, so the speaker that sat dead under the stairs plays a slow highlife.",
-"code": "juniorboys.interactwith(danfo_speaker){ danfo_speaker.receives(juniorboys, 'wall'); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j25",
-"other": "juniorboys"
-},
-{
 "id": "wf_75a99ceb01",
 "kind": "consequence",
 "text": "The danfo speaker now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
@@ -937,6 +927,16 @@
 "run": "run-0bd7c0",
 "card": "j25",
 "other": "sessy"
+},
+{
+"id": "wf_cbf59abd1e",
+"kind": "consequence",
+"text": "The danfo speaker leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(danfo_speaker){ danfo_speaker.receives(lekki_pharmacy.bag); danfo_speaker.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -23502,28 +23502,6 @@
 },
 "consequences": [
 {
-"id": "wf_800ba82e70",
-"ts": "2026-12-09T22:01:11-0500",
-"a": "morir",
-"b": "wsr",
-"code": "morir.interactwith(wsr){ wsr.receives(morir.number); wsr.remembers(kunle, 'container number'); wsr.tucks(morir, 'morir note into the brown envelope'); }",
-"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
-"id": "wf_a2e76e8b1a",
-"ts": "2026-12-09T22:02:11-0500",
-"a": "agbada",
-"b": "red_white_cap",
-"code": "agbada.interactwith(red_white_cap){ red_white_cap.receives(agbada.something); }",
-"text": "The red white cap now remembers the agbada: Agbada interacts with seniorboys.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j17"
-},
-{
 "id": "wt_960bf9abcc",
 "ts": "2026-12-10T02:05:28-0500",
 "a": null,
@@ -23940,6 +23918,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_cbf59abd1e",
+"ts": "2026-12-10T02:29:46-0500",
+"a": "lekki_pharmacy",
+"b": "danfo_speaker",
+"code": "lekki_pharmacy.interactwith(danfo_speaker){ danfo_speaker.receives(lekki_pharmacy.bag); danfo_speaker.remembers(bisola, 'paper bag'); }",
+"text": "The danfo speaker leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_a6a0307e6e",
+"ts": "2026-12-10T02:31:41-0500",
+"a": "lekki_pharmacy",
+"b": "pure_water_cooler",
+"code": "lekki_pharmacy.interactwith(pure_water_cooler){ pure_water_cooler.receives(lekki_pharmacy.bag); pure_water_cooler.remembers(bisola, 'paper bag'); }",
+"text": "The pure water cooler leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24043,5 +24043,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T02:26:07-0500"
+"updated": "2026-12-10T02:31:41-0500"
 }
