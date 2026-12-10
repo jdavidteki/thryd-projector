@@ -67389,8 +67389,29 @@
     "emoji": "🪬",
     "at": "2026-12-07T18:24:06-05:00"
    },
-   "calls": 5,
+   "calls": 6,
    "titles": [
+    {
+     "title": "agbada.interactwith(zuzu)",
+     "emoji": "🐢",
+     "arg": "zuzu",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "tweets": [],
+     "consequence": "What just happened: You are by the hall door when the courier hands the doorkeeper a thin envelope with Zuzu's name on the front, in the same young handwriting from the Accra receipt.",
+     "consequence_job": "j31",
+     "resolved": "agbada.interactwith(what=zuzu:Thing) from j30",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "zuzu",
+       "from_run": "run-0bd7c0",
+       "from_job": "j30",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agbada.interactwith(zuzu)",
      "emoji": "🗝️",
@@ -67561,35 +67582,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "flow.interactwith",
+     "title": "flow.interactwith(bird)",
+     "run": "run-0bd7c0",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bird.interactwith",
+     "title": "bird.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "eiass.interactwith",
+     "title": "eiass.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    },
+    {
      "id": "zuzu.interactwith",
      "title": "zuzu.interactwith(agbada)",
      "run": "run-0bd7c0",
      "job": "j25",
      "at": "2026-12-10T04:06:02-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.interactwith",
-     "title": "thryd.interactwith(agbada)",
-     "run": "run-0bd7c0",
-     "job": "j23",
-     "at": "2026-12-10T03:06:49-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "outside.interactwith",
-     "title": "outside.interactwith(agbada)",
-     "run": "run-0bd7c0",
-     "job": "j22",
-     "at": "2026-12-10T02:44:15-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.interactwith",
-     "title": "seniorboys.interactwith(agbada)",
-     "run": "run-0bd7c0",
-     "job": "j18",
-     "at": "2026-12-10T02:05:28-05:00",
      "why": "same method"
     }
    ],
@@ -74138,12 +74159,12 @@
      ],
      "consequence": "Zuzu has sent them a short voice note of her own, grateful for the cold water left in the locker, because the wife told her about it in Accra.",
      "consequence_job": "j28",
-     "resolved": "eiass.interactwith(what=zuzu:Thing) from j27",
+     "resolved": "eiass.interactwith(what=seniorboysinfact:Thing) from j27",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "zuzu",
+       "instance": "seniorboysinfact",
        "from_run": "run-0bd7c0",
        "from_job": "j27",
        "source": "pick"
@@ -74776,6 +74797,178 @@
      "run": "run-0bd7c0",
      "job": "j21",
      "at": "2026-12-10T02:25:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
+  "envelope.receives": {
+   "object": "envelope",
+   "method": "receives",
+   "args": [
+    "zuzu.name"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j30",
+    "card": "w30",
+    "title": "envelope.receives(zuzu.name)",
+    "emoji": "🦩",
+    "at": "2026-12-10T06:32:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "envelope.receives(zuzu.name)",
+     "emoji": "🦩",
+     "arg": "zuzu.name",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "tweets": [
+      {
+       "text": "- bby, you're gonna make a mess!",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are by the hall door when the courier hands the doorkeeper a thin envelope with Zuzu's name on the front, in the same young handwriting from the Accra receipt.",
+     "consequence_job": "j31",
+     "resolved": "envelope.receives(what=zuzuname:Thing) from j30",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "zuzuname",
+       "from_run": "run-0bd7c0",
+       "from_job": "j30",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "zuzuname",
+      "first_run": "run-0bd7c0",
+      "first_job": "j30"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "yorubbbygehinny.receives",
+     "title": "yorubbbygehinny.receives(bird.grok)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(seniorboys.infact)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "music.receives",
+     "title": "music.receives(inside.bta)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lagos.receives",
+     "title": "lagos.receives(inside.bta)",
+     "run": "run-0bd7c0",
+     "job": "j24",
+     "at": "2026-12-10T03:48:53-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
+  "thryd.catch": {
+   "object": "thryd",
+   "method": "catch",
+   "args": [
+    "centimeters"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j30",
+    "card": "w30",
+    "title": "thryd.catch(centimeters)",
+    "emoji": "🐊",
+    "at": "2026-12-10T06:32:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.catch(centimeters)",
+     "emoji": "🐊",
+     "arg": "centimeters",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "tweets": [
+      {
+       "text": "even 2 centimeters to your left would be wrong!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "Inside is a strip of paper with a phone number and a pencil mark measured in centimeters, the height she used to mark on the storeroom door frame.",
+     "consequence_job": "j31",
+     "resolved": "thryd.catch(amount=centimeters:Quantity) from j30",
+     "injected": [
+      {
+       "param": "amount",
+       "class": "Quantity",
+       "instance": "centimeters",
+       "from_run": "run-0bd7c0",
+       "from_job": "j30",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "amount",
+      "class": "Quantity",
+      "default": "centimeters",
+      "first_run": "run-0bd7c0",
+      "first_job": "j30"
+     }
+    ],
+    "text": "catch(amount: Quantity)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "envelope.catch",
+     "title": "envelope.catch(moment)",
+     "run": "run-0bd7c0",
+     "job": "j23",
+     "at": "2026-12-10T03:06:49-05:00",
      "why": "same method"
     }
    ],
@@ -79548,10 +79741,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -79876,7 +80069,8 @@
    "person.rest"
   ],
   "envelope": [
-   "envelope.catch"
+   "envelope.catch",
+   "envelope.receives"
   ],
   "even": [
    "even.feels",
@@ -80064,7 +80258,8 @@
    "person.rest"
   ],
   "front_step_house_subject_fourth": [
-   "envelope.catch"
+   "envelope.catch",
+   "envelope.receives"
   ],
   "front_step_house_subject_third": [
    "car.setlocation"
@@ -80621,7 +80816,8 @@
    "car.setlocation"
   ],
   "lekki_rooftop_subject_fourth": [
-   "envelope.catch"
+   "envelope.catch",
+   "envelope.receives"
   ],
   "lekki_rooftop_subject_third": [
    "person.rest"
@@ -81727,6 +81923,7 @@
    "thryd.draw",
    "thryd.give",
    "thryd.remembers",
+   "thryd.catch",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -82879,6 +83076,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -83406,6 +83605,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -83459,6 +83660,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -83821,6 +84024,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -83909,6 +84114,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -84025,6 +84232,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -84899,6 +85108,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -88473,6 +88684,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -90688,6 +90901,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -90985,6 +91200,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -91373,6 +91590,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -91698,6 +91917,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -91751,6 +91972,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -98558,6 +98781,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -98984,6 +99209,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -99250,6 +99477,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -99656,6 +99885,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -99709,6 +99940,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -99762,6 +99995,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -99815,6 +100050,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -100043,6 +100280,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -102919,6 +103158,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -103399,6 +103640,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -104963,6 +105206,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -105016,6 +105261,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -105441,6 +105688,8 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -106198,6 +106447,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -107326,6 +107577,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -108272,6 +108525,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -109646,6 +109901,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -110927,6 +111184,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -111016,6 +111275,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -111568,6 +111829,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -111932,6 +112195,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -112178,6 +112443,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -115147,6 +115414,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -116229,6 +116498,7 @@
     "from": "db02d908b461",
     "title": "823. your wife will understand",
     "funcs": [
+     "envelope.receives",
      "woman.set",
      "seniorgehs.give",
      "eez.like",
@@ -116813,6 +117083,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "thryd.catch",
+     "envelope.receives",
      "room.set",
      "flow.interactwith",
      "bird.give",
@@ -117810,7 +118082,9 @@
     "bird.interactwith",
     "bird.give",
     "flow.interactwith",
-    "room.set"
+    "room.set",
+    "envelope.receives",
+    "thryd.catch"
    ]
   },
   "run-10dc": {
@@ -120364,6 +120638,13 @@
    ],
    "runs": []
   },
+  "52f0ee0f6c45": {
+   "title": "even 2 centimeters to your left would be wrong!",
+   "funcs": [
+    "thryd.catch"
+   ],
+   "runs": []
+  },
   "53f30f3b0bb1": {
    "title": "powerhouses1: ojuelegba",
    "funcs": [
@@ -120591,7 +120872,9 @@
     "bird.interactwith",
     "bird.give",
     "flow.interactwith",
-    "room.set"
+    "room.set",
+    "envelope.receives",
+    "thryd.catch"
    ],
    "runs": [
     "run-0bd7c0"
@@ -122751,7 +123034,8 @@
     "yuwa.best",
     "eez.like",
     "seniorgehs.give",
-    "woman.set"
+    "woman.set",
+    "envelope.receives"
    ],
    "runs": []
   },
@@ -126942,7 +127226,8 @@
    "endsars.give"
   ],
   "envelope": [
-   "envelope.catch"
+   "envelope.catch",
+   "envelope.receives"
   ],
   "even": [
    "even.feels",
@@ -128106,6 +128391,7 @@
    "thryd.draw",
    "thryd.give",
    "thryd.remembers",
+   "thryd.catch",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -129701,5 +129987,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T06:31:44-05:00"
+ "updated": "2026-12-10T06:36:18-05:00"
 }

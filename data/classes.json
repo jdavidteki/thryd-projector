@@ -110,8 +110,8 @@
     "interactwith",
     "set"
    ],
-   "instances": 892,
-   "arg_instances": 495,
+   "instances": 894,
+   "arg_instances": 496,
    "parent": null,
    "chain": [
     "Thing"
@@ -133,8 +133,8 @@
     "add",
     "call"
    ],
-   "instances": 13,
-   "arg_instances": 13,
+   "instances": 14,
+   "arg_instances": 14,
    "parent": "Thing",
    "chain": [
     "Quantity",
@@ -2674,6 +2674,22 @@
     }
    ]
   },
+  "centimeters": {
+   "class": "Quantity",
+   "cue": "tweet: a number before it",
+   "first_run": "run-0bd7c0",
+   "first_job": "j30",
+   "source": "pick",
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "tweets": [
+    {
+     "text": "even 2 centimeters to your left would be wrong!",
+     "year": "2024"
+    }
+   ]
+  },
   "centralperk": {
    "class": "Thing",
    "cue": "default",
@@ -4786,10 +4802,11 @@
   "familyguy": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-0ae93c",
-   "first_job": null,
+   "first_run": "run-0bd7c0",
+   "first_job": "j30",
    "source": "typed",
    "runs": [
+    "run-0bd7c0",
     "run-0ae93c"
    ],
    "tweets": []
@@ -7543,6 +7560,17 @@
    "source": "pick",
    "runs": [
     "run-b9b963"
+   ],
+   "tweets": []
+  },
+  "karashika": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0bd7c0",
+   "first_job": "j30",
+   "source": "typed",
+   "runs": [
+    "run-0bd7c0"
    ],
    "tweets": []
   },
@@ -15725,6 +15753,22 @@
     "run-0bd7c0"
    ],
    "tweets": []
+  },
+  "zuzuname": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0bd7c0",
+   "first_job": "j30",
+   "source": "pick",
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "tweets": [
+    {
+     "text": "- bby, you're gonna make a mess!",
+     "year": "2025"
+    }
+   ]
   }
  },
  "containers": {
@@ -21466,12 +21510,6 @@
     "pick"
    ],
    [
-    "zuzu",
-    "Thing",
-    "j27",
-    "pick"
-   ],
-   [
     "juniorboys",
     "Person",
     "j27",
@@ -21505,6 +21543,24 @@
     "led",
     "Thing",
     "j29",
+    "pick"
+   ],
+   [
+    "zuzu",
+    "Thing",
+    "j30",
+    "pick"
+   ],
+   [
+    "zuzuname",
+    "Thing",
+    "j30",
+    "pick"
+   ],
+   [
+    "centimeters",
+    "Quantity",
+    "j30",
     "pick"
    ],
    [
@@ -21565,6 +21621,18 @@
     "lovejones",
     "Thing",
     "j28",
+    "typed"
+   ],
+   [
+    "familyguy",
+    "Thing",
+    "j30",
+    "typed"
+   ],
+   [
+    "karashika",
+    "Thing",
+    "j30",
     "typed"
    ],
    [
@@ -24339,6 +24407,8 @@
   "bird.give": "give(amount: Quantity)",
   "flow.interactwith": "interactwith(what: Thing)",
   "room.set": "set(what: Thing)",
+  "envelope.receives": "receives(what: Thing)",
+  "thryd.catch": "catch(amount: Quantity)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -25469,5 +25539,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-10T06:15:08-05:00"
+ "updated": "2026-12-10T06:33:35-05:00"
 }
