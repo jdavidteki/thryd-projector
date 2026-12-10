@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_e5df2fa48d",
-"kind": "consequence",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up with the plastic sheet, which is still wet.",
-"code": "egbe.interactwith(plastic_sheet){ plastic_sheet.receives(egbe.joke); plastic_sheet.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1",
-"other": "egbe"
-},
-{
 "id": "wf_72c16907f2",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the plastic sheet, which is still wet.",
@@ -1009,6 +999,16 @@
 "run": "run-0bd7c0",
 "card": "w6",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_65ec2df1bd",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the bicycle: Bicycle receives agbada.joke.",
+"code": "bicycle.interactwith(plastic_sheet){ plastic_sheet.receives(bicycle.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": "bicycle"
 }
 ],
 "red_white_cap": [
@@ -23796,17 +23796,6 @@
 },
 "consequences": [
 {
-"id": "wf_d235ea0d9f",
-"ts": "2026-12-10T05:34:59-0500",
-"a": "cardi_king_women",
-"b": "bird",
-"code": "cardi_king_women.interactwith(bird){ bird.receives(cardi_king_women.something); }",
-"text": "The bird now remembers the cardi king women: The cardi king women now remembers the tie: Someone at the projector saw the tie meets.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w14"
-},
-{
 "id": "wf_28be7c4320",
 "ts": "2026-12-10T05:52:53-0500",
 "a": "apapa_container_yard",
@@ -24234,6 +24223,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_65ec2df1bd",
+"ts": "2026-12-10T07:11:31-0500",
+"a": "bicycle",
+"b": "plastic_sheet",
+"code": "bicycle.interactwith(plastic_sheet){ plastic_sheet.receives(bicycle.something); }",
+"text": "The plastic sheet now remembers the bicycle: Bicycle receives agbada.joke.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
 }
 ],
 "memories": [
@@ -24337,5 +24337,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T06:58:43-0500"
+"updated": "2026-12-10T07:11:31-0500"
 }
