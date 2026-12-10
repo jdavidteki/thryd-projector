@@ -39424,13 +39424,15 @@
     "freak.blue",
     "bed.unanswered",
     "bed.mid",
-    "isl.mean"
+    "isl.mean",
+    "ats.envelope"
    ],
    "runs": [
     "run-606ed7",
     "run-10dc",
     "run-ff3591",
-    "run-b9b963"
+    "run-b9b963",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -39440,8 +39442,34 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 11,
+   "calls": 12,
    "titles": [
+    {
+     "title": "thryd.receives(ats.envelope)",
+     "emoji": "🔑",
+     "arg": "ats.envelope",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "#thryd - ok, i see this line eez",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The story is heading toward finding Zuzu.",
+     "consequence_job": "j16",
+     "resolved": "thryd.receives(what=atsenvelope:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "atsenvelope",
+       "from_run": "run-0bd7c0",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(isl.mean)",
      "emoji": "🧿",
@@ -39619,32 +39647,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "thryd.receives(football.care)",
-     "emoji": "🫏",
-     "arg": "football.care",
-     "run": "run-606ed7",
-     "job": "j19",
-     "tweets": [
-      {
-       "text": "#thryd - ok, i see this line eez",
-       "year": "2024"
-      }
-     ],
-     "consequence": "The lines that landed: \"Back story juju bring life, hearing us\", \"who is a good manager- he can manage even bad employees#ttb\", \"#thryd - ok, i see this line eez\" and \"⁸1223.",
-     "consequence_job": "j20",
-     "resolved": "thryd.receives(what=footballcare:Thing) from j19",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "footballcare",
-       "from_run": "run-606ed7",
-       "from_job": "j19",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39664,35 +39666,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "children.receives",
-     "title": "children.receives(danfo_speaker.love)",
-     "run": "run-b9b963",
-     "job": "j17",
-     "at": "2026-12-07T21:52:36-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "agbada.receives",
-     "title": "agbada.receives(bicycle.joke)",
-     "run": "run-b9b963",
-     "job": "j16",
-     "at": "2026-12-07T20:13:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "bicycle.receives",
-     "title": "bicycle.receives(agbada.joke)",
-     "run": "run-b9b963",
-     "job": "j15",
-     "at": "2026-12-07T19:56:00-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oyinboman.receives",
-     "title": "oyinboman.receives(bicycle.joke)",
-     "run": "run-b9b963",
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(ats.envelope)",
+     "run": "run-0bd7c0",
      "job": "j14",
-     "at": "2026-12-07T19:36:59-05:00",
+     "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bow.receives",
+     "title": "bow.receives(ats.brown)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "african.receives",
+     "title": "african.receives(juniorboys.mean)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(love.joke)",
+     "run": "run-b9b963",
+     "job": "j24",
+     "at": "2026-12-09T01:43:11-05:00",
      "why": "same method"
     }
    ],
@@ -41724,12 +41726,12 @@
      "tweets": [],
      "consequence": "What just happened: You live in the flat above the hall, and from your window you watch the back exit swing open under the security light.",
      "consequence_job": "j15",
-     "resolved": "seniorboys.receives(what=atsenvelope:Thing) from j14",
+     "resolved": "seniorboys.receives(what=fresh:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "atsenvelope",
+       "instance": "fresh",
        "from_run": "run-0bd7c0",
        "from_job": "j14",
        "source": "pick"
@@ -71288,7 +71290,8 @@
    "object": "ats",
    "method": "remembers",
    "args": [
-    "grok"
+    "grok",
+    "alot"
    ],
    "runs": [
     "run-0bd7c0"
@@ -71301,8 +71304,34 @@
     "emoji": "🧊",
     "at": "2026-12-09T04:52:12-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "ats.remembers(alot)",
+     "emoji": "🪁",
+     "arg": "alot",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "- alot of things is happening [[here]]",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The story is heading toward finding Zuzu.",
+     "consequence_job": "j16",
+     "resolved": "ats.remembers(what=atsenvelope:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "atsenvelope",
+       "from_run": "run-0bd7c0",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "ats.remembers(grok)",
      "emoji": "🧊",
@@ -71342,6 +71371,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "shift.remembers",
+     "title": "shift.remembers(chot)",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ats.remembers",
+     "title": "ats.remembers(grok)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
      "id": "juniorboys.remembers",
      "title": "juniorboys.remembers(wall)",
      "run": "run-b9b963",
@@ -71355,22 +71400,6 @@
      "run": "run-b9b963",
      "job": "j21",
      "at": "2026-12-08T01:41:59-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "reuters.remembers",
-     "title": "reuters.remembers(reports)",
-     "run": "run-b9b963",
-     "job": "j15",
-     "at": "2026-12-07T19:56:00-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "hayest.remembers",
-     "title": "hayest.remembers(graduate)",
-     "run": "run-b9b963",
-     "job": "j14",
-     "at": "2026-12-07T19:36:59-05:00",
      "why": "same method"
     }
    ],
@@ -71606,12 +71635,12 @@
      ],
      "consequence": "What just happened: You live in the flat above the hall, and from your window you watch the back exit swing open under the security light.",
      "consequence_job": "j15",
-     "resolved": "ats.interactwith(what=atsenvelope:Thing) from j14",
+     "resolved": "ats.interactwith(what=fresh:Thing) from j14",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "atsenvelope",
+       "instance": "fresh",
        "from_run": "run-0bd7c0",
        "from_job": "j14",
        "source": "pick"
@@ -71867,6 +71896,198 @@
    ],
    "faded": false,
    "last_run": "run-0bd7c0"
+  },
+  "bow.interactwith": {
+   "object": "bow",
+   "method": "interactwith",
+   "args": [
+    "ats"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j15",
+    "card": "w15",
+    "title": "bow.interactwith(ats)",
+    "emoji": "🧵",
+    "at": "2026-12-09T21:02:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bow.interactwith(ats)",
+     "emoji": "🧵",
+     "arg": "ats",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "tweets": [],
+     "consequence": "What just happened: The story is heading toward finding Zuzu.",
+     "consequence_job": "j16",
+     "resolved": "bow.interactwith(what=atsenvelope:Thing) from j15",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "atsenvelope",
+       "from_run": "run-0bd7c0",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ats",
+      "first_run": "run-0bd7c0",
+      "first_job": "j15"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "ats.interactwith",
+     "title": "ats.interactwith(bow)",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bisola.interactwith",
+     "title": "bisola.interactwith(bow)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.interactwith",
+     "title": "juniorboys.interactwith(wife)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "genius.interactwith",
+     "title": "genius.interactwith(juniorboys)",
+     "run": "run-b9b963",
+     "job": "j25",
+     "at": "2026-12-09T01:52:57-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "outside.tucks": {
+   "object": "outside",
+   "method": "tucks",
+   "args": [
+    "oyinboman"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j15",
+    "card": "w15",
+    "title": "outside.tucks(oyinboman)",
+    "emoji": "🕯️",
+    "at": "2026-12-09T21:02:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "outside.tucks(oyinboman)",
+     "emoji": "🕯️",
+     "arg": "oyinboman",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "tweets": [
+      {
+       "text": "[[so]] - where did u find this wan? #oyinboman - outside",
+       "year": "2026",
+       "id": "2023713103574188065"
+      }
+     ],
+     "consequence": "You and Last turn the talk to happening, oyinboman, collect, and each of them holds on to a different piece of it.",
+     "consequence_job": "j16",
+     "resolved": "outside.tucks(who=oyinboman:Person) from j15",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "oyinboman",
+       "from_run": "run-0bd7c0",
+       "from_job": "j15",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "oyinboman",
+      "first_run": "run-0bd7c0",
+      "first_job": "j15"
+     }
+    ],
+    "text": "tucks(who: Person)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "oyinboman.tucks",
+     "title": "oyinboman.tucks(fresh)",
+     "run": "run-0bd7c0",
+     "job": "j14",
+     "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.tucks",
+     "title": "seniorboys.tucks(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j13",
+     "at": "2026-12-09T04:52:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.tucks",
+     "title": "juniorboys.tucks(biology)",
+     "run": "run-b9b963",
+     "job": "j27",
+     "at": "2026-12-09T04:14:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "african.tucks",
+     "title": "african.tucks(show)",
+     "run": "run-b9b963",
+     "job": "j26",
+     "at": "2026-12-09T03:51:39-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -76421,7 +76642,8 @@
    "boss.remembers"
   ],
   "bow": [
-   "bow.receives"
+   "bow.receives",
+   "bow.interactwith"
   ],
   "bow_charter_boat_subject": [
    "person.rest"
@@ -76713,8 +76935,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -78108,6 +78330,9 @@
   ],
   "otilor_thing_mind_figure": [
    "person.rest"
+  ],
+  "outside": [
+   "outside.tucks"
   ],
   "own": [
    "own.going"
@@ -79916,6 +80141,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -79923,7 +80150,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -80074,7 +80302,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -80415,6 +80642,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -80422,7 +80651,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -80431,6 +80661,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -80438,7 +80670,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -80756,12 +80989,15 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "seniorboys.tucks",
      "bow.receives",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -80808,6 +81044,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -80815,7 +81053,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -80887,6 +81126,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -80894,7 +81135,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -81724,13 +81966,15 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
      "seniorboys.tucks",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -85262,6 +85506,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -85269,7 +85515,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -85422,7 +85669,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -87435,6 +87681,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -87442,7 +87690,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -87588,7 +87837,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -87700,6 +87948,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -87707,7 +87957,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -88051,6 +88302,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -88058,7 +88311,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -88210,7 +88464,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -88344,6 +88597,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -88351,7 +88606,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -88360,6 +88616,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -88367,7 +88625,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -95102,6 +95361,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -95109,7 +95370,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -95262,7 +95524,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -95495,6 +95756,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -95502,7 +95765,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -95724,6 +95988,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -95731,7 +95997,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -95884,7 +96151,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -96098,6 +96364,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -96105,7 +96373,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -96114,6 +96383,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -96121,7 +96392,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -96130,6 +96402,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -96137,7 +96411,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -96146,6 +96421,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -96153,7 +96430,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -96337,6 +96615,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -96344,7 +96624,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -99176,6 +99457,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -99183,7 +99466,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -99336,7 +99620,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -99624,6 +99907,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -99631,7 +99916,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -101151,6 +101437,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -101158,7 +101446,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -101167,6 +101456,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -101174,7 +101465,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -101554,6 +101846,8 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -101561,7 +101855,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -102274,6 +102569,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -102281,7 +102578,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -103364,6 +103662,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -103371,7 +103671,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -103524,7 +103825,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -103782,6 +104082,7 @@
     "from": "9aa1737aecfa",
     "title": "830. everybody in the industry",
     "funcs": [
+     "ats.remembers",
      "mamn.give",
      "daddy.set",
      "teo.know"
@@ -104277,6 +104578,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -104284,7 +104587,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -104437,7 +104741,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -105619,6 +105922,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -105626,7 +105931,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -105779,7 +106085,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -106867,6 +107172,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -106874,7 +107181,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -106919,6 +107227,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -106926,7 +107236,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -107079,7 +107390,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -107438,6 +107748,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -107445,7 +107757,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -107597,7 +107910,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -107770,6 +108082,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -107777,7 +108091,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -107930,7 +108245,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -107984,6 +108298,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -107991,7 +108307,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    },
    {
@@ -108144,7 +108461,6 @@
      "lie.set",
      "juniorboys.receives",
      "god.set",
-     "thryd.receives",
      "home.receives"
     ]
    },
@@ -110913,6 +111229,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -110920,7 +111238,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -112542,6 +112861,8 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.tucks",
+     "bow.interactwith",
      "shift.remembers",
      "oyinboman.tucks",
      "ats.interactwith",
@@ -112549,7 +112870,8 @@
      "bow.receives",
      "ats.remembers",
      "bisola.interactwith",
-     "seniorboys.receives"
+     "seniorboys.receives",
+     "thryd.receives"
     ]
    }
   ],
@@ -113458,6 +113780,7 @@
   "run-0bd7c0": {
    "safe": "607ddf1a0207",
    "funcs": [
+    "thryd.receives",
     "seniorboys.receives",
     "bisola.interactwith",
     "ats.remembers",
@@ -113465,7 +113788,9 @@
     "seniorboys.tucks",
     "ats.interactwith",
     "oyinboman.tucks",
-    "shift.remembers"
+    "shift.remembers",
+    "bow.interactwith",
+    "outside.tucks"
    ]
   },
   "run-10dc": {
@@ -116153,6 +116478,7 @@
   "607ddf1a0207": {
    "title": "303. new heaven",
    "funcs": [
+    "thryd.receives",
     "seniorboys.receives",
     "bisola.interactwith",
     "ats.remembers",
@@ -116160,7 +116486,9 @@
     "seniorboys.tucks",
     "ats.interactwith",
     "oyinboman.tucks",
-    "shift.remembers"
+    "shift.remembers",
+    "bow.interactwith",
+    "outside.tucks"
    ],
    "runs": [
     "run-0bd7c0"
@@ -117235,7 +117563,8 @@
    "funcs": [
     "teo.know",
     "daddy.set",
-    "mamn.give"
+    "mamn.give",
+    "ats.remembers"
    ],
    "runs": []
   },
@@ -122097,7 +122426,8 @@
    "boss.remembers"
   ],
   "bow": [
-   "bow.receives"
+   "bow.receives",
+   "bow.interactwith"
   ],
   "boy": [
    "boy.tucks",
@@ -123083,6 +123413,9 @@
   ],
   "ori": [
    "ori.la"
+  ],
+  "outside": [
+   "outside.tucks"
   ],
   "own": [
    "own.going"
@@ -124380,6 +124713,7 @@
   "ats": [],
   "bow": [],
   "shift": [],
+  "outside": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -125050,9 +125384,11 @@
    "ats",
    "bisola",
    "bow",
+   "outside",
    "oyinboman",
    "seniorboys",
-   "shift"
+   "shift",
+   "thryd"
   ]
  },
  "gc": {
@@ -125080,5 +125416,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-09T20:59:57-05:00"
+ "updated": "2026-12-09T21:02:41-05:00"
 }

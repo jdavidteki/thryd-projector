@@ -30,7 +30,7 @@
     "give"
    ],
    "instances": 71,
-   "arg_instances": 32,
+   "arg_instances": 33,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -110,8 +110,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 864,
-   "arg_instances": 472,
+   "instances": 865,
+   "arg_instances": 474,
    "parent": null,
    "chain": [
     "Thing"
@@ -854,6 +854,22 @@
    ],
    "tweets": []
   },
+  "alot": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0bd7c0",
+   "first_job": "j15",
+   "source": "pick",
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "tweets": [
+    {
+     "text": "- alot of things is happening [[here]]",
+     "year": "2025"
+    }
+   ]
+  },
   "ambience": {
    "class": "Thing",
    "cue": "default",
@@ -1126,8 +1142,8 @@
    "class": "Thing",
    "cue": "default",
    "first_run": "run-0bd7c0",
-   "first_job": null,
-   "source": "stage",
+   "first_job": "j15",
+   "source": "pick",
    "runs": [
     "run-0bd7c0"
    ],
@@ -1158,7 +1174,12 @@
    "runs": [
     "run-0bd7c0"
    ],
-   "tweets": []
+   "tweets": [
+    {
+     "text": "#thryd - ok, i see this line eez",
+     "year": "2024"
+    }
+   ]
   },
   "author": {
    "class": "Thing",
@@ -9984,14 +10005,21 @@
   "oyinboman": {
    "class": "Person",
    "cue": "word",
-   "first_run": "run-b9b963",
-   "first_job": null,
-   "source": "stage",
+   "first_run": "run-0bd7c0",
+   "first_job": "j15",
+   "source": "pick",
    "runs": [
+    "run-0bd7c0",
     "run-b9b963",
     "run-9e3e84"
    ],
-   "tweets": []
+   "tweets": [
+    {
+     "text": "[[so]] - where did u find this wan? #oyinboman - outside",
+     "year": "2026",
+     "id": "2023713103574188065"
+    }
+   ]
   },
   "pai": {
    "class": "Thing",
@@ -20828,12 +20856,6 @@
     "pick"
    ],
    [
-    "atsenvelope",
-    "Thing",
-    "j14",
-    "pick"
-   ],
-   [
     "fresh",
     "Thing",
     "j14",
@@ -20843,6 +20865,24 @@
     "chot",
     "Thing",
     "j14",
+    "pick"
+   ],
+   [
+    "atsenvelope",
+    "Thing",
+    "j15",
+    "pick"
+   ],
+   [
+    "alot",
+    "Thing",
+    "j15",
+    "pick"
+   ],
+   [
+    "oyinboman",
+    "Person",
+    "j15",
     "pick"
    ],
    [
@@ -23599,6 +23639,8 @@
   "ats.interactwith": "interactwith(what: Thing)",
   "oyinboman.tucks": "tucks(what: Thing)",
   "shift.remembers": "remembers(what: Thing)",
+  "bow.interactwith": "interactwith(what: Thing)",
+  "outside.tucks": "tucks(who: Person)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -24630,9 +24672,11 @@
    "ats",
    "bisola",
    "bow",
+   "outside",
    "oyinboman",
    "seniorboys",
-   "shift"
+   "shift",
+   "thryd"
   ]
  },
  "genre_types": {
@@ -24707,5 +24751,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-09T20:48:02-05:00"
+ "updated": "2026-12-09T21:02:40-05:00"
 }

@@ -857,46 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_22e12d85d4",
-"kind": "consequence",
-"text": "The kerosene lamp ends up with the agbada, still lit.",
-"code": "kerosene_lamp.interactwith(agbada){ kerosene_lamp.db.copyto(agbada); agbada.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w7",
-"other": "kerosene_lamp"
-},
-{
-"id": "wt_0c4857d2c3",
-"kind": "consequence",
-"text": "ripple: agbada.receives(ats.state); agbada.set('state', '6 months now');",
-"code": "agbada.receives(ats.state); agbada.set('state', '6 months now');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_ca5c0c9d5e",
-"kind": "consequence",
-"text": "ripple: agbada.receives(seniorboys.envelope); agbada.set('envelope', '- ayav seen so many things');",
-"code": "agbada.receives(seniorboys.envelope); agbada.set('envelope', '- ayav seen so many things');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_0c432843da",
-"kind": "consequence",
-"text": "ripple: agbada.receives(shift.chot); agbada.set('chot', 'i no fit keep keep chot');",
-"code": "agbada.receives(shift.chot); agbada.set('chot', 'i no fit keep keep chot');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_5ed512d761",
 "kind": "consequence",
 "text": "ripple: agbada.receives(oyinboman.fresh); agbada.set('fresh', 'oyinboman something fresh');",
@@ -904,6 +864,46 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_36f372a1c2",
+"kind": "consequence",
+"text": "ripple: agbada.receives(ats.alot); agbada.set('alot', 'alot things happening');",
+"code": "agbada.receives(ats.alot); agbada.set('alot', 'alot things happening');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_fb8cb0e567",
+"kind": "consequence",
+"text": "ripple: agbada.receives(outside.oyinboman); agbada.set('oyinboman', 'find this wan? oyinboman - outside');",
+"code": "agbada.receives(outside.oyinboman); agbada.set('oyinboman', 'find this wan? oyinboman - outside');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_81698c8af7",
+"kind": "consequence",
+"text": "ripple: agbada.receives(thryd.envelope); agbada.set('envelope', 'i see this line eez');",
+"code": "agbada.receives(thryd.envelope); agbada.set('envelope', 'i see this line eez');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_a166213d40",
+"kind": "consequence",
+"text": "ripple: agbada.receives(ats.state); agbada.set('state', 'nobody can collect that');",
+"code": "agbada.receives(ats.state); agbada.set('state', 'nobody can collect that');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
 "other": null
 }
 ],
@@ -4183,16 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wf_90f435984a",
-"kind": "consequence",
-"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the ats, and Bisola reads the name twice.",
-"code": "morir.interactwith(ats){ ats.receives(morir.number); ats.remembers(kunle, 'container number'); ats.tucks(morir, 'morir note into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "morir"
-},
-{
 "id": "wf_37af7dd9f5",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the ats, and Bisola reads the name twice.",
@@ -4220,6 +4210,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_8c8afec6d1",
+"kind": "state",
+"text": "Ats remembers alot: alot things happening",
+"code": "ats.set('alot', 'alot things happening, brown envelope');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
 "other": null
 },
 {
@@ -4351,16 +4351,6 @@
 ],
 "bow": [
 {
-"id": "wf_8d72f24dbf",
-"kind": "consequence",
-"text": "An Ikeja laundromat receipt with Bisola's name and 'green shirt' on it, 10:15am, turns up inside the brown envelope at the bow, and Bisola reads the name twice.",
-"code": "lady.interactwith(bow){ bow.receives(lady.shirt); bow.remembers(bisola, 'green shirt'); bow.tucks(lady, 'ikeja laundromat receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j8",
-"other": "lady"
-},
-{
 "id": "wf_b0cb1ed5f1",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the green shirt at the bow, and Bisola reads the name twice.",
@@ -4399,6 +4389,16 @@
 "run": "run-0bd7c0",
 "card": "w27",
 "other": "omo"
+},
+{
+"id": "wt_cc88583888",
+"kind": "state",
+"text": "Bow interacts with ats.",
+"code": "bow.interactwith(ats);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": null
 }
 ],
 "crown": [
@@ -8701,16 +8701,6 @@
 ],
 "thryd": [
 {
-"id": "wt_9647d95959",
-"kind": "state",
-"text": "Thryd sets code: life is code",
-"code": "thryd.set('code', 'life is code');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_6ce514223d",
 "kind": "state",
 "text": "Thryd sets date: na the exact time and date",
@@ -8738,6 +8728,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_9930a15d5e",
+"kind": "state",
+"text": "Thryd receives ats.envelope.",
+"code": "thryd.receives(ats.envelope);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
 "other": null
 },
 {
@@ -23380,53 +23380,21 @@
 "card": "w14",
 "other": null
 }
+],
+"outside": [
+{
+"id": "wt_13cfc6ad71",
+"kind": "state",
+"text": "Outside tucks oyinboman: find this wan? oyinboman - outside",
+"code": "outside.tucks(oyinboman);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_8c79d0dddb",
-"ts": "2026-12-09T05:44:11-0500",
-"a": "imm",
-"b": "pdm",
-"code": "imm.interactwith(pdm){ pdm.receives(imm.envelope); pdm.remembers(bisola, 'brown envelope'); pdm.tucks(imm, 'yaba bookshop receipt into the juju code'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the pdm, and Ejiro reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_0e3d4bd76c",
-"ts": "2026-12-09T05:46:02-0500",
-"a": "pdm",
-"b": "laptop",
-"code": "pdm.interactwith(laptop){ laptop.receives(pdm.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_62f3fdada3",
-"ts": "2026-12-09T05:47:02-0500",
-"a": "game",
-"b": "wwgbtaycbmba",
-"code": "game.interactwith(wwgbtaycbmba){ wwgbtaycbmba.receives(game.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wwgbtaycbmba, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6"
-},
-{
-"id": "wf_d0246ceed6",
-"ts": "2026-12-09T05:55:05-0500",
-"a": "pure_water_cooler",
-"b": "juniorboys",
-"code": "pure_water_cooler.interactwith(juniorboys){ juniorboys.receives(pure_water_cooler.something); }",
-"text": "The juniorboys now remembers the pure water cooler: Pure water cooler interacts with cooler.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17"
-},
 {
 "id": "wf_ecd84a434d",
 "ts": "2026-12-09T05:57:52-0500",
@@ -23822,6 +23790,50 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wt_36f372a1c2",
+"ts": "2026-12-09T21:02:20-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(ats.alot); agbada.set('alot', 'alot things happening');",
+"text": "ripple: agbada.receives(ats.alot); agbada.set('alot', 'alot things happening');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
+},
+{
+"id": "wt_fb8cb0e567",
+"ts": "2026-12-09T21:02:20-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(outside.oyinboman); agbada.set('oyinboman', 'find this wan? oyinboman - outside');",
+"text": "ripple: agbada.receives(outside.oyinboman); agbada.set('oyinboman', 'find this wan? oyinboman - outside');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
+},
+{
+"id": "wt_81698c8af7",
+"ts": "2026-12-09T21:02:20-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(thryd.envelope); agbada.set('envelope', 'i see this line eez');",
+"text": "ripple: agbada.receives(thryd.envelope); agbada.set('envelope', 'i see this line eez');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
+},
+{
+"id": "wt_a166213d40",
+"ts": "2026-12-09T21:02:20-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(ats.state); agbada.set('state', 'nobody can collect that');",
+"text": "ripple: agbada.receives(ats.state); agbada.set('state', 'nobody can collect that');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
 }
 ],
 "memories": [
@@ -23925,5 +23937,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T20:56:14-0500"
+"updated": "2026-12-09T21:02:36-0500"
 }
