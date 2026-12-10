@@ -52538,10 +52538,12 @@
    "object": "lait",
    "method": "interactwith",
    "args": [
-    "last"
+    "last",
+    "zuzu"
    ],
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-10dc",
@@ -52551,8 +52553,34 @@
     "emoji": "🐳",
     "at": "2026-12-02T06:58:19-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "lait.interactwith(zuzu)",
+     "emoji": "🐍",
+     "arg": "zuzu",
+     "run": "run-0bd7c0",
+     "job": "j31",
+     "tweets": [
+      {
+       "text": "[[lait]] - me am going to look at [[it]]! you put it",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The family is close to bringing Zuzu home.",
+     "consequence_job": "j32",
+     "resolved": "lait.interactwith(what=zuzu:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "zuzu",
+       "from_run": "run-0bd7c0",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "lait.interactwith(last)",
      "emoji": "🐳",
@@ -52597,40 +52625,40 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(thryd)",
-     "run": "run-10dc",
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "at": "2026-12-10T06:32:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "flow.interactwith",
+     "title": "flow.interactwith(bird)",
+     "run": "run-0bd7c0",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bird.interactwith",
+     "title": "bird.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "eiass.interactwith",
+     "title": "eiass.interactwith(zuzu)",
+     "run": "run-0bd7c0",
      "job": "j27",
-     "at": "2026-12-02T04:53:20-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "nigeria.interactwith",
-     "title": "nigeria.interactwith(freak)",
-     "run": "run-10dc",
-     "job": "j26",
-     "at": "2026-12-02T02:21:52-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "freak.interactwith",
-     "title": "freak.interactwith(nigeria)",
-     "run": "run-10dc",
-     "job": "j25",
-     "at": "2026-12-02T01:56:26-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "broken.interactwith",
-     "title": "broken.interactwith(freak)",
-     "run": "run-10dc",
-     "job": "j24",
-     "at": "2026-12-02T01:16:03-05:00",
+     "at": "2026-12-10T04:34:58-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-10dc"
+   "faded": false,
+   "last_run": "run-0bd7c0"
   },
   "seniorgehs.receives": {
    "object": "seniorgehs",
@@ -67400,12 +67428,12 @@
      "tweets": [],
      "consequence": "What just happened: You are by the hall door when the courier hands the doorkeeper a thin envelope with Zuzu's name on the front, in the same young handwriting from the Accra receipt.",
      "consequence_job": "j31",
-     "resolved": "agbada.interactwith(what=zuzu:Thing) from j30",
+     "resolved": "agbada.interactwith(what=zuzuname:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "zuzu",
+       "instance": "zuzuname",
        "from_run": "run-0bd7c0",
        "from_job": "j30",
        "source": "pick"
@@ -74975,6 +75003,71 @@
    "faded": false,
    "last_run": "run-0bd7c0"
   },
+  "zuzu.smile": {
+   "object": "zuzu",
+   "method": "smile",
+   "args": [
+    "pats"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j31",
+    "card": "w31",
+    "title": "zuzu.smile(pats)",
+    "emoji": "🐞",
+    "at": "2026-12-10T06:44:26-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "zuzu.smile(pats)",
+     "emoji": "🐞",
+     "arg": "pats",
+     "run": "run-0bd7c0",
+     "job": "j31",
+     "tweets": [
+      {
+       "text": "Toké smiles and pats the young man’s hand.",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: The family is close to bringing Zuzu home.",
+     "consequence_job": "j32",
+     "resolved": "zuzu.smile(what=pats:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "pats",
+       "from_run": "run-0bd7c0",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "pats",
+      "first_run": "run-0bd7c0",
+      "first_job": "j31"
+     }
+    ],
+    "text": "smile(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [],
+   "faded": false,
+   "last_run": "run-0bd7c0"
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -79833,8 +79926,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -82276,7 +82369,8 @@
   ],
   "zuzu": [
    "zuzu.interactwith",
-   "zuzu.give"
+   "zuzu.give",
+   "zuzu.smile"
   ]
  },
  "inherit": {
@@ -83076,6 +83170,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -83107,6 +83202,7 @@
      "bisola.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -83605,6 +83701,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -83642,6 +83739,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -83660,6 +83758,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -83697,6 +83796,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -84024,6 +84124,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -84058,6 +84159,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -84114,6 +84216,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -84151,6 +84254,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -84232,6 +84336,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -84269,6 +84374,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -85108,6 +85214,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -85143,6 +85250,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -88684,6 +88792,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -88721,6 +88830,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -90901,6 +91011,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -90938,6 +91049,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -91200,6 +91312,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -91237,6 +91350,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -91590,6 +91704,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -91627,6 +91742,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -91917,6 +92033,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -91954,6 +92071,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -91972,6 +92090,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -92009,6 +92128,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -98781,6 +98901,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -98818,6 +98939,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -99209,6 +99331,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -99246,6 +99369,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -99477,6 +99601,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -99514,6 +99639,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -99885,6 +100011,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -99922,6 +100049,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -99940,6 +100068,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -99977,6 +100106,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -99995,6 +100125,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -100032,6 +100163,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -100050,6 +100182,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -100087,6 +100220,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -100280,6 +100414,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -100317,6 +100452,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -103158,6 +103294,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -103195,6 +103332,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -103640,6 +103778,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -103677,6 +103816,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -105206,6 +105346,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -105243,6 +105384,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -105261,6 +105403,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -105298,6 +105441,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -105688,6 +105832,7 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -105725,6 +105870,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -106447,6 +106593,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -106484,6 +106631,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -107577,6 +107725,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -107614,6 +107763,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -108525,6 +108675,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -108562,6 +108713,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -109901,6 +110053,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -109938,6 +110091,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -111184,6 +111338,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -111221,6 +111376,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -111275,6 +111431,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -111312,6 +111469,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -111829,6 +111987,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -111866,6 +112025,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -112195,6 +112355,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -112232,6 +112393,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -112443,6 +112605,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -112480,6 +112643,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -115414,6 +115578,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -115451,6 +115616,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -117083,6 +117249,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "zuzu.smile",
      "thryd.catch",
      "envelope.receives",
      "room.set",
@@ -117120,6 +117287,7 @@
      "agbada.interactwith",
      "thryd.interactwith",
      "seniorgehs.receives",
+     "lait.interactwith",
      "juniorboys.receives",
      "juniorboys.set",
      "inside.set",
@@ -118048,6 +118216,7 @@
     "inside.set",
     "juniorboys.set",
     "juniorboys.receives",
+    "lait.interactwith",
     "seniorgehs.receives",
     "thryd.interactwith",
     "agbada.interactwith",
@@ -118084,7 +118253,8 @@
     "flow.interactwith",
     "room.set",
     "envelope.receives",
-    "thryd.catch"
+    "thryd.catch",
+    "zuzu.smile"
    ]
   },
   "run-10dc": {
@@ -120838,6 +121008,7 @@
     "inside.set",
     "juniorboys.set",
     "juniorboys.receives",
+    "lait.interactwith",
     "seniorgehs.receives",
     "thryd.interactwith",
     "agbada.interactwith",
@@ -120874,7 +121045,8 @@
     "flow.interactwith",
     "room.set",
     "envelope.receives",
-    "thryd.catch"
+    "thryd.catch",
+    "zuzu.smile"
    ],
    "runs": [
     "run-0bd7c0"
@@ -121313,6 +121485,13 @@
    "title": "the football match",
    "funcs": [
     "map.which"
+   ],
+   "runs": []
+  },
+  "7591fa8a5b89": {
+   "title": "toké’s pedagogy",
+   "funcs": [
+    "zuzu.smile"
    ],
    "runs": []
   },
@@ -122209,7 +122388,8 @@
   "a9007b49e731": {
    "title": "come outside, i promise, i won't kill you",
    "funcs": [
-    "thryd.set"
+    "thryd.set",
+    "lait.interactwith"
    ],
    "runs": []
   },
@@ -124473,6 +124653,9 @@
   ],
   "1*nm6YAew9EpjYUYW1K831ew.gif": [
    "f1b3962ddaf6"
+  ],
+  "1*V-GHPb6BQ6rusrV2YT2dKw.png": [
+   "7591fa8a5b89"
   ],
   "1*ft_vQIL64b_sqlDV-XhDBw.gif": [
    "14f807b2bcaa"
@@ -128633,7 +128816,8 @@
   ],
   "zuzu": [
    "zuzu.interactwith",
-   "zuzu.give"
+   "zuzu.give",
+   "zuzu.smile"
   ]
  },
  "implements": {
@@ -129799,6 +129983,7 @@
    "inside",
    "juniorboys",
    "lagos",
+   "lait",
    "man",
    "music",
    "outside",
@@ -129987,5 +130172,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T06:44:08-05:00"
+ "updated": "2026-12-10T06:47:45-05:00"
 }
