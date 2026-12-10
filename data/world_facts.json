@@ -857,53 +857,53 @@
 ],
 "agbada": [
 {
-"id": "wt_944f6237ae",
-"kind": "consequence",
-"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('brown', 'look at ! you put it, a caller who never hung up');",
-"code": "agbada.receives(zuzu.zuzu); agbada.set('brown', 'look at ! you put it, a caller who never hung up');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j31",
-"other": null
-},
-{
-"id": "wt_6eac6f1595",
-"kind": "state",
-"text": "Agbada give nollywood: generates $1 billion",
-"code": "agbada.give(nollywood);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j32",
-"other": null
-},
-{
-"id": "wf_18147f78be",
-"kind": "consequence",
-"text": "The agbada leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"code": "lekki_pharmacy.interactwith(agbada){ agbada.receives(lekki_pharmacy.bag); agbada.remembers(bisola, 'paper bag'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
-},
-{
-"id": "wt_e8222099bf",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=nollywood:Thing) from j32).",
-"code": "agbada.hears(notnotnotnotyn_apr_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": null
-},
-{
-"id": "wt_64b19ce4f1",
+"id": "wt_a0782976ea",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
 "code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
 "author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_8f2f76c11c",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_084055af6e",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_3b5df516a3",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_4a74171f52",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
 "other": null
 }
 ],
@@ -4339,16 +4339,6 @@
 ],
 "truth": [
 {
-"id": "wf_7a23ebd431",
-"kind": "consequence",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the egbe note at the truth, and Titi reads the name twice.",
-"code": "kerosene_lamp.interactwith(truth){ truth.receives(kerosene_lamp.change); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w",
-"other": "kerosene_lamp"
-},
-{
 "id": "wt_34fc03e648",
 "kind": "state",
 "text": "Truth interacts with juniorboys.",
@@ -4377,6 +4367,16 @@
 "run": "run-0bd7c0",
 "card": "w14",
 "other": "bird"
+},
+{
+"id": "wf_2a1be50f57",
+"kind": "consequence",
+"text": "The truth leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(truth){ truth.receives(lekki_pharmacy.bag); truth.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 },
 {
 "id": "wt_d8bf4e2285",
@@ -4771,16 +4771,6 @@
 ],
 "sessy": [
 {
-"id": "wt_5a62e0c0d1",
-"kind": "state",
-"text": "Sessy sets collect: came back to collect the rest",
-"code": "sessy.set('collect', 'came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22",
-"other": null
-},
-{
 "id": "wf_ba89b4f726",
 "kind": "consequence",
 "text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -4819,6 +4809,16 @@
 "run": "run-0bd7c0",
 "card": "j32",
 "other": "agbada"
+},
+{
+"id": "wf_02f482399a",
+"kind": "consequence",
+"text": "The sessy now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(sessy){ sessy.receives(bus.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12",
+"other": "bus"
 }
 ],
 "mushin_mechanic_bay": [
@@ -10687,13 +10687,13 @@
 ],
 "boat": [
 {
-"id": "wt_a29e666ac0",
+"id": "wt_78e4ccbc96",
 "kind": "func_call",
-"text": "Someone at the projector tapped the bird and called boat.lift(what=longing:Thing) from j23 from its safe, first seated in run-2eb42d j36.",
-"code": "boat.lift('longing');",
+"text": "The boat hears it (because kazeem.lift(what=only:Thing) from j44).",
+"code": "boat.hears(kazeem, 'lift');",
 "author": "projector",
-"run": "run-9780ba",
-"card": "w11",
+"run": "run-175d",
+"card": "w21",
 "other": null
 },
 {
@@ -12049,53 +12049,53 @@
 ],
 "person": [
 {
-"id": "wt_c973e5733d",
-"kind": "state",
-"text": "Person stops for seniorboysinfact: a pause in what they were doing. (light)",
-"code": "person.rest('seniorboysinfact');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28",
-"other": null
-},
-{
-"id": "wt_a6b55b675e",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn apr figure and called person.rest(what=nollywood:Thing) from j32, first seated in run-788e05 j4.",
-"code": "person.rest('nollywood');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": null
-},
-{
-"id": "wt_de3bcc16b0",
-"kind": "state",
-"text": "Person stops for nollywood: a pause in what they were doing. (strong)",
-"code": "person.rest('nollywood');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j33",
-"other": null
-},
-{
-"id": "wt_16d87137ea",
-"kind": "func_call",
-"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
-"code": "person.rest('morir');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": null
-},
-{
-"id": "wt_af302919fb",
+"id": "wt_9ce666d5e7",
 "kind": "state",
 "text": "Person stops for morir: a pause in what they were doing. (light)",
 "code": "person.rest('morir');",
 "author": "cos",
-"run": "run-0bd7c0",
-"card": "j33",
+"run": "run-175d",
+"card": "j21",
+"other": null
+},
+{
+"id": "wt_dc7f6f952d",
+"kind": "func_call",
+"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
+"code": "person.rest('morir');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_aef6cb9722",
+"kind": "func_call",
+"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
+"code": "person.rest('morir');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_02c7ab2998",
+"kind": "func_call",
+"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
+"code": "person.rest('morir');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_c12b393ac8",
+"kind": "func_call",
+"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
+"code": "person.rest('morir');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
 "other": null
 }
 ],
@@ -14043,6 +14043,16 @@
 "run": "run-888ea9",
 "card": "w11",
 "other": null
+},
+{
+"id": "wt_d0dbd09668",
+"kind": "func_call",
+"text": "The attendant hears it (because kazeem.lift(what=only:Thing) from j44).",
+"code": "attendant.hears(kazeem, 'lift');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
 }
 ],
 "buy": [
@@ -14064,6 +14074,16 @@
 "author": "projector",
 "run": "run-cf203b",
 "card": "w42",
+"other": null
+},
+{
+"id": "wt_7989d5fb08",
+"kind": "func_call",
+"text": "The buy hears it (because kazeem.lift(what=only:Thing) from j44).",
+"code": "buy.hears(kazeem, 'lift');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
 "other": null
 }
 ],
@@ -23287,53 +23307,53 @@
 ],
 "accra": [
 {
-"id": "wt_c94501dc7e",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=biology:Thing) from j27).",
-"code": "accra.hears(actual_end_boredom_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
-"id": "wt_a54a740c4d",
-"kind": "state",
-"text": "Accra rest nnb: - even peru no para laidis",
-"code": "accra.rest(nnb);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_3135eeb3f0",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=seniorboysinfact:Thing) from j27).",
-"code": "accra.hears(old_men_see_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w28",
-"other": null
-},
-{
-"id": "wt_9d4a82b918",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=nollywood:Thing) from j32).",
-"code": "accra.hears(notnotnotnotyn_apr_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": null
-},
-{
-"id": "wt_605b80d436",
+"id": "wt_3d6ac5eb02",
 "kind": "func_call",
 "text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
 "code": "accra.hears(danfo_stuck_third_subject, 'rest');",
 "author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_02fc03246f",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_894d335fa9",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_bf8f1dcd72",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_b2745e4fab",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
 "other": null
 }
 ],
@@ -23411,53 +23431,53 @@
 ],
 "african": [
 {
-"id": "wt_8af3387abd",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=biology:Thing) from j27).",
-"code": "african.hears(actual_end_boredom_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
-"id": "wt_89b1391b10",
-"kind": "state",
-"text": "African hears person.",
-"code": "african.hears(person);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_485206b03c",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=seniorboysinfact:Thing) from j27).",
-"code": "african.hears(old_men_see_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w28",
-"other": null
-},
-{
-"id": "wt_714c88d87e",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=nollywood:Thing) from j32).",
-"code": "african.hears(notnotnotnotyn_apr_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": null
-},
-{
-"id": "wt_3a47ea593d",
+"id": "wt_b407723ddc",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
 "code": "african.hears(danfo_stuck_third_subject, 'rest');",
 "author": "projector",
-"run": "run-0bd7c0",
-"card": "w33",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_122c2b9939",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "african.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_36ffce01d4",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "african.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_e57909228b",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "african.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
+"other": null
+},
+{
+"id": "wt_73259f83eb",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "african.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-175d",
+"card": "w21",
 "other": null
 }
 ],
@@ -23802,31 +23822,21 @@
 "card": "j32",
 "other": null
 }
+],
+"howtogetawaywithmurder": [
+{
+"id": "wt_0a89302ba4",
+"kind": "state",
+"text": "A howtogetawaywithmurder appears at the gate and the girls look at it. (typed as howtogetawaywithmurder) (strong)",
+"code": "howtogetawaywithmurder.appear('gate');",
+"author": "cos",
+"run": "run-175d",
+"card": "j20",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_0af7b25644",
-"ts": "2026-12-10T06:16:57-0500",
-"a": "danfo_stuck_third",
-"b": "agbada",
-"code": "danfo_stuck_third.interactwith(agbada){ agbada.receives(danfo_stuck_third.hand); agbada.remembers(titi, 'hand'); }",
-"text": "The agbada leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_25c7b85e82",
-"ts": "2026-12-10T06:18:50-0500",
-"a": "wsr",
-"b": "bed",
-"code": "wsr.interactwith(bed){ bed.receives(wsr.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
 {
 "id": "wt_b19372185f",
 "ts": "2026-12-10T06:32:50-0500",
@@ -24244,6 +24254,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_02f482399a",
+"ts": "2026-12-10T17:59:58-0500",
+"a": "bus",
+"b": "sessy",
+"code": "bus.interactwith(sessy){ sessy.receives(bus.something); }",
+"text": "The sessy now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12"
+},
+{
+"id": "wf_2a1be50f57",
+"ts": "2026-12-10T18:03:50-0500",
+"a": "lekki_pharmacy",
+"b": "truth",
+"code": "lekki_pharmacy.interactwith(truth){ truth.receives(lekki_pharmacy.bag); truth.remembers(bisola, 'paper bag'); }",
+"text": "The truth leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24347,5 +24379,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T11:34:10-0500"
+"updated": "2026-12-10T18:03:50-0500"
 }
