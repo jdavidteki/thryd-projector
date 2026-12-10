@@ -1169,16 +1169,6 @@
 ],
 "matches": [
 {
-"id": "wf_437d78e3e9",
-"kind": "consequence",
-"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the matches, which is still found.",
-"code": "apapa_container_yard.interactwith(matches){ matches.receives(apapa_container_yard.note); matches.remembers(taiwo, 'egbe note'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6",
-"other": "apapa_container_yard"
-},
-{
 "id": "wf_9dcf967118",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
@@ -1217,6 +1207,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "lekki_pharmacy"
+},
+{
+"id": "wf_dba6146175",
+"kind": "consequence",
+"text": "The matches now remembers the agbada: Agbada give nollywood: generates $1 billion.",
+"code": "agbada.interactwith(matches){ matches.receives(agbada.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32",
+"other": "agbada"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -23860,17 +23860,6 @@
 },
 "consequences": [
 {
-"id": "wf_156e895fbb",
-"ts": "2026-12-10T06:39:04-0500",
-"a": "danfo_speaker",
-"b": "agbada",
-"code": "danfo_speaker.interactwith(agbada){ agbada.receives(danfo_speaker.something); }",
-"text": "The agbada now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24"
-},
-{
 "id": "wf_4ef827c1ad",
 "ts": "2026-12-10T06:40:03-0500",
 "a": "notnotnotnotyn_nov",
@@ -24298,6 +24287,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w33"
+},
+{
+"id": "wf_dba6146175",
+"ts": "2026-12-10T18:42:32-0500",
+"a": "agbada",
+"b": "matches",
+"code": "agbada.interactwith(matches){ matches.receives(agbada.something); }",
+"text": "The matches now remembers the agbada: Agbada give nollywood: generates $1 billion.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j32"
 }
 ],
 "memories": [
@@ -24401,5 +24401,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T18:25:13-0500"
+"updated": "2026-12-10T18:42:32-0500"
 }
