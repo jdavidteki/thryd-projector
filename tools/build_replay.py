@@ -93,7 +93,7 @@ for st in steps:
     if (not st.get('narration') or re.match(r'^j\d+ seat:',st['narration'])) and ev.get(st['card']): st['narration']=ev[st['card']]
     if st.get('narration') and re.match(r'^j\d+ seat:',st['narration']): st['narration']=None
     g=os.path.join(LV,st['card']+'.gif')
-    st['gif']=g if os.path.isfile(g) else None
+    st['gif']=('https://jdavidteki.github.io/thryd-media/'+g.replace(os.sep,'/')) if os.path.isfile(g) else None  # live-view GIFs are served from jdavidteki/thryd-media (Pages 1 GB limit)
 steps.append({'kind':'lock','card':'lock','text':'agenda locked'})
 hold=None
 try:

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert';
 import {readFileSync, existsSync} from 'node:fs';
 import {createContext, runInContext} from 'node:vm';
+const onMedia = f => /^https:\/\/jdavidteki\.github\.io\/thryd-media\//.test(f || ''); // media moved to jdavidteki/thryd-media (Pages 1 GB limit)
 
 const here = new URL('..', import.meta.url);
 const rd = p => readFileSync(new URL(p, here), 'utf8');
@@ -67,8 +68,8 @@ test('uses the public Lightricks LTX space over a CDN @gradio/client, never a pa
 test('twenty pilot candidates are published with png + prompt + sizes; v646 cuts are real files keyed by medium id + cut', ()=>{
   assert.equal(anim.candidates.length, 20);
   for(const c of (anim.cuts || [])){
-    assert.ok(c.medium_image_id && c.cut && /^assets\/anim_cuts\/[^/]+\.gif$/.test(c.anim));
-    assert.ok(existsSync(new URL(c.anim, here)), 'anim file shipped: ' + c.anim);
+    assert.ok(c.medium_image_id && c.cut && /^(https:\/\/jdavidteki\.github\.io\/thryd-media\/)?assets\/anim_cuts\/[^/]+\.gif$/.test(c.anim));
+    assert.ok(onMedia(c.anim) || existsSync(new URL(c.anim, here)), 'anim file shipped: ' + c.anim);
     assert.ok(c.bytes > 0 && c.bytes < 2.2e6, 'GIF stays under ~2 MB');
   }
   for(const c of anim.candidates){

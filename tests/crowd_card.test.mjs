@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import test from 'node:test';
+const onMedia = f => /^https:\/\/jdavidteki\.github\.io\/thryd-media\//.test(f || ''); // media moved to jdavidteki/thryd-media (Pages 1 GB limit)
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const src = fs.readFileSync(path.join(root, 'assets/crowd_card.js'), 'utf8');
@@ -70,15 +71,15 @@ test('pool: 30+ clips, every clip is a real file, an h264 mp4 with a poster, a C
   const ids = new Set();
   for(const c of doc.clips){
     assert.ok(!ids.has(c.id), 'unique id ' + c.id); ids.add(c.id);
-    assert.ok(fs.existsSync(path.join(root, c.file)), c.file);
-    assert.ok(fs.existsSync(path.join(root, c.poster)), c.poster);
-    assert.ok(fs.statSync(path.join(root, c.file)).size > 20000, 'not empty ' + c.file);
+    assert.ok(onMedia(c.file) || fs.existsSync(path.join(root, c.file)), c.file);
+    assert.ok(onMedia(c.poster) || fs.existsSync(path.join(root, c.poster)), c.poster);
+    if(!onMedia(c.file)) assert.ok(fs.statSync(path.join(root, c.file)).size > 20000, 'not empty ' + c.file);
     assert.match(c.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
     assert.match(c.license, OK_LIC, c.id + ' licence ' + c.license);
     assert.ok(c.artist && c.artist.length > 1, 'author credit ' + c.id);
     assert.ok(Array.isArray(c.tags) && c.tags.length, 'tags ' + c.id);
-    const head = fs.readFileSync(path.join(root, c.file)).subarray(0, 32).toString('latin1');
-    assert.match(head, /ftyp/, 'mp4 container ' + c.id);
+    if(!onMedia(c.file)){ const head = fs.readFileSync(path.join(root, c.file)).subarray(0, 32).toString('latin1');
+    assert.match(head, /ftyp/, 'mp4 container ' + c.id); }
   }
   const tags = new Set(doc.clips.flatMap(c => c.tags));
   for(const t of ['lagos', 'club', 'beach', 'market', 'street']) assert.ok(tags.has(t), 'has ' + t + ' clips');
@@ -88,6 +89,7 @@ test('pool: 30+ clips, every clip is a real file, an h264 mp4 with a poster, a C
 
 test('clips carry no audio track (mp4 has a single video track)', () => {
   for(const c of doc.clips){
+    if(onMedia(c.file)) continue;
     const buf = fs.readFileSync(path.join(root, c.file));
     assert.ok(!buf.includes(Buffer.from('soun')), 'no sound handler in ' + c.id);
   }
@@ -109,7 +111,7 @@ test('card boots with a muted looping clip and no visible text or credits link',
   const {card, body} = await load();
   const v = card.video();
   assert.equal(v.muted, true); assert.equal(v.volume, 0); assert.equal(v.loop, true); assert.equal(v.autoplay, true); assert.equal(v.controls, false);
-  assert.match(v.src, /^crowd\/media\/.+\.mp4$/);
+  assert.match(v.src, /^(https:\/\/jdavidteki\.github\.io\/thryd-media\/)?crowd\/media\/.+\.mp4$/);
   assert.equal(v.caption, undefined); assert.equal(v.credit, undefined);
   assert.equal(card.el.hidden, false); assert.equal(card.el.id, 'crowdcard');
   assert.ok(body.children.includes(card.el));
@@ -193,7 +195,7 @@ test('rotation: an error, ended, or two loops move to the next clip', async () =
 test('reduced motion: a still poster only, no playback', async () => {
   const {card} = await load({reduce: true});
   const v = card.video();
-  assert.equal(v.reduced, true); assert.equal(v.src, ''); assert.match(v.poster, /^crowd\/media\/.+\.jpg$/);
+  assert.equal(v.reduced, true); assert.equal(v.src, ''); assert.match(v.poster, /^(https:\/\/jdavidteki\.github\.io\/thryd-media\/)?crowd\/media\/.+\.jpg$/);
   assert.equal(v.autoplay, false); assert.equal(v.paused, true);
 });
 

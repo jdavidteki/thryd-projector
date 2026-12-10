@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import test from 'node:test';
+const onMedia = f => /^https:\/\/jdavidteki\.github\.io\/thryd-media\//.test(f || ''); // media moved to jdavidteki/thryd-media (Pages 1 GB limit)
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const src = fs.readFileSync(path.join(root, 'assets/video_card.js'), 'utf8');
@@ -57,7 +58,7 @@ test('pool: the free people/crowd catalog (crowd/crowd.json), files present, no 
   assert.ok(pool.videos.length >= 275, 'crowd clips ' + pool.videos.length);
   const ids = new Set(), shas = new Set();
   for(const v of pool.videos){
-    assert.ok(fs.existsSync(path.join(root, v.file || v.video)), v.file || v.video);
+    assert.ok(onMedia(v.file || v.video) || fs.existsSync(path.join(root, v.file || v.video)), v.file || v.video);
     assert.ok(!ids.has(v.id), 'dup id ' + v.id); ids.add(v.id);
     const h = v.src_sha256 || v.sha256 || v.file || v.video; assert.ok(!shas.has(h), 'dup content ' + v.id); shas.add(h);
   }

@@ -26,3 +26,6 @@ Serve the repo root (a `.nojekyll` file is included). All paths are relative. `e
 
 ## Wall layout (v5)
 The current scene's GIF plays large in the centre (object-fit: contain) and crossfades whenever the scene changes. It also rotates about every 60s, and GIFs you add join the rotation. Characters and objects appear as small chips grouped by place in the left and right gutters, so they never cover the GIF. Chips drift and swap every 4–6s, held items sit under whoever holds them, and the most recently changed item pulses. Clicking a chip only highlights it. Speech bubbles grow out of a chip toward the GIF's edge. The top bar hides after 3s of no mouse movement.
+
+## Heavy media lives in jdavidteki/thryd-media (2026-12-10)
+GitHub Pages rejects artifacts over 1 GB, so live-view GIFs (assets/live_views/**/*.gif), animated cuts (assets/anim_cuts), X stills (assets/x_media), crowd clips (crowd/media) and podcast web copies (podcasts/media) are served from https://jdavidteki.github.io/thryd-media/ with the same relative paths (CORS *). data/*.json reference them by absolute URL. pip wheels that were committed at the repo root are in the release media-v1. Nothing was deleted; older commits still hold the files. Writers: export_live_views.py emits the media URL, and /workspace/thryd-media-sync/sync_media.sh mirrors new files to the media repo.
