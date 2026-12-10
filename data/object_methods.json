@@ -38782,11 +38782,13 @@
     "football.care",
     "match.care",
     "baba.care",
-    "agbada.joke"
+    "agbada.joke",
+    "agbada.state"
    ],
    "runs": [
     "run-606ed7",
-    "run-b9b963"
+    "run-b9b963",
+    "run-0bd7c0"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -38796,8 +38798,34 @@
     "emoji": "♟️",
     "at": "2026-11-29T13:55:04-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "home.receives(agbada.state)",
+     "emoji": "🪗",
+     "arg": "agbada.state",
+     "run": "run-0bd7c0",
+     "job": "j22",
+     "tweets": [
+      {
+       "text": "No, they hadn’t been close before he went home",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: You are carrying a bucket past the hall gate at dawn when you catch the man in the agbada outside, seeing his wife onto the early bus with the jacket folded in a nylon bag.",
+     "consequence_job": "j23",
+     "resolved": "home.receives(what=agbadastate:Thing) from j22",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agbadastate",
+       "from_run": "run-0bd7c0",
+       "from_job": "j22",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "home.receives(agbada.joke)",
      "emoji": "🛶",
@@ -38936,35 +38964,35 @@
    "receiver_class": "Place",
    "prior": [
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(isl.mean)",
-     "run": "run-b9b963",
-     "job": "j19",
-     "at": "2026-12-07T22:17:46-05:00",
+     "id": "wife.receives",
+     "title": "wife.receives(agbada.zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
      "why": "same method"
     },
     {
-     "id": "children.receives",
-     "title": "children.receives(danfo_speaker.love)",
-     "run": "run-b9b963",
-     "job": "j17",
-     "at": "2026-12-07T21:52:36-05:00",
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(agbada.grok)",
+     "run": "run-0bd7c0",
+     "job": "j20",
+     "at": "2026-12-10T02:05:30-05:00",
      "why": "same method"
     },
     {
      "id": "agbada.receives",
-     "title": "agbada.receives(bicycle.joke)",
-     "run": "run-b9b963",
-     "job": "j16",
-     "at": "2026-12-07T20:13:52-05:00",
+     "title": "agbada.receives(ats.grok)",
+     "run": "run-0bd7c0",
+     "job": "j19",
+     "at": "2026-12-10T02:05:29-05:00",
      "why": "same method"
     },
     {
-     "id": "bicycle.receives",
-     "title": "bicycle.receives(agbada.joke)",
-     "run": "run-b9b963",
-     "job": "j15",
-     "at": "2026-12-07T19:56:00-05:00",
+     "id": "yorubbbygehinny.receives",
+     "title": "yorubbbygehinny.receives(agbada.grok)",
+     "run": "run-0bd7c0",
+     "job": "j18",
+     "at": "2026-12-10T02:05:28-05:00",
      "why": "same method"
     }
    ],
@@ -73178,6 +73206,104 @@
    "faded": false,
    "last_run": "run-0bd7c0"
   },
+  "outside.interactwith": {
+   "object": "outside",
+   "method": "interactwith",
+   "args": [
+    "agbada"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j22",
+    "card": "w22",
+    "title": "outside.interactwith(agbada)",
+    "emoji": "🔮",
+    "at": "2026-12-10T02:44:15-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "outside.interactwith(agbada)",
+     "emoji": "🔮",
+     "arg": "agbada",
+     "run": "run-0bd7c0",
+     "job": "j22",
+     "tweets": [
+      {
+       "text": "querying: sans constraints, what edifice would you erect?",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are carrying a bucket past the hall gate at dawn when you catch the man in the agbada outside, seeing his wife onto the early bus with the jacket folded in a nylon bag.",
+     "consequence_job": "j23",
+     "resolved": "outside.interactwith(what=agbadastate:Thing) from j22",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agbadastate",
+       "from_run": "run-0bd7c0",
+       "from_job": "j22",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "agbada",
+      "first_run": "run-b9b963",
+      "first_job": "j11"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "zuzu.interactwith",
+     "title": "zuzu.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j20",
+     "at": "2026-12-10T02:05:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j18",
+     "at": "2026-12-10T02:05:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(seniorboys)",
+     "run": "run-0bd7c0",
+     "job": "j17",
+     "at": "2026-12-09T21:29:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bow.interactwith",
+     "title": "bow.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j15",
+     "at": "2026-12-09T21:02:20-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -79428,7 +79554,8 @@
    "person.rest"
   ],
   "outside": [
-   "outside.tucks"
+   "outside.tucks",
+   "outside.interactwith"
   ],
   "own": [
    "own.going"
@@ -81241,6 +81368,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "african.hears",
      "accra.rest",
      "zuzu.interactwith",
@@ -81262,6 +81390,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -81411,8 +81540,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -81752,6 +81880,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -81777,6 +81906,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -81786,6 +81916,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -81811,6 +81942,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -82129,6 +82261,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -82152,6 +82285,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -82199,6 +82333,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -82224,6 +82359,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -82296,6 +82432,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -82321,6 +82458,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -83151,6 +83289,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -83174,6 +83313,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -86706,6 +86846,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -86731,6 +86872,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -86880,8 +87022,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -88903,6 +89044,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -88928,6 +89070,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -89070,8 +89213,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -89182,6 +89324,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -89207,6 +89350,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -89551,6 +89695,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -89576,6 +89721,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -89724,8 +89870,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -89858,6 +90003,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -89883,6 +90029,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -89892,6 +90039,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -89917,6 +90065,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -96663,6 +96812,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -96688,6 +96838,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -96837,8 +96988,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -97070,6 +97220,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -97095,6 +97246,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -97317,6 +97469,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -97342,6 +97495,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -97491,8 +97645,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -97705,6 +97858,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -97730,6 +97884,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -97739,6 +97894,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -97764,6 +97920,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -97773,6 +97930,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -97798,6 +97956,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -97807,6 +97966,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -97832,6 +97992,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -98016,6 +98177,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -98041,6 +98203,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -100873,6 +101036,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -100898,6 +101062,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -101047,8 +101212,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -101335,6 +101499,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -101360,6 +101525,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -102880,6 +103046,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -102905,6 +103072,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -102914,6 +103082,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -102939,6 +103108,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -103319,6 +103489,7 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -103344,6 +103515,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -104057,6 +104229,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -104082,6 +104255,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -105166,6 +105340,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -105191,6 +105366,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -105340,8 +105516,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -106094,6 +106269,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -106119,6 +106295,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -106268,8 +106445,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -107450,6 +107626,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -107475,6 +107652,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -107624,8 +107802,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -108712,6 +108889,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -108737,6 +108915,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -108782,6 +108961,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -108807,6 +108987,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -108956,8 +109137,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -109315,6 +109495,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -109340,6 +109521,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -109488,8 +109670,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -109661,6 +109842,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -109686,6 +109868,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -109835,8 +110018,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -109889,6 +110071,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -109914,6 +110097,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    },
@@ -110063,8 +110247,7 @@
      "bicycle.receives",
      "oyinboman.receives",
      "lie.set",
-     "god.set",
-     "home.receives"
+     "god.set"
     ]
    },
    {
@@ -112832,6 +113015,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -112857,6 +113041,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -114479,6 +114664,7 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "outside.interactwith",
      "agbada.set",
      "african.hears",
      "accra.rest",
@@ -114504,6 +114690,7 @@
      "wife.receives",
      "thryd.receives",
      "seniorboys.set",
+     "home.receives",
      "seniorboys.interactwith"
     ]
    }
@@ -115414,6 +115601,7 @@
    "safe": "607ddf1a0207",
    "funcs": [
     "seniorboys.interactwith",
+    "home.receives",
     "seniorboys.set",
     "thryd.receives",
     "wife.receives",
@@ -115438,7 +115626,8 @@
     "zuzu.interactwith",
     "accra.rest",
     "african.hears",
-    "agbada.set"
+    "agbada.set",
+    "outside.interactwith"
    ]
   },
   "run-10dc": {
@@ -118157,6 +118346,7 @@
    "title": "303. new heaven",
    "funcs": [
     "seniorboys.interactwith",
+    "home.receives",
     "seniorboys.set",
     "thryd.receives",
     "wife.receives",
@@ -118181,7 +118371,8 @@
     "zuzu.interactwith",
     "accra.rest",
     "african.hears",
-    "agbada.set"
+    "agbada.set",
+    "outside.interactwith"
    ],
    "runs": [
     "run-0bd7c0"
@@ -118918,6 +119109,13 @@
    ],
    "runs": []
   },
+  "8a63b71295e6": {
+   "title": "715. trees must grow in heaven 2",
+   "funcs": [
+    "outside.interactwith"
+   ],
+   "runs": []
+  },
   "8b8bdca4c4ac": {
    "title": "810. cybersecurity software for autonomous vehicles",
    "funcs": [
@@ -118998,6 +119196,13 @@
     "run-7fd0",
     "run-g2-B"
    ]
+  },
+  "8fd7e4d10094": {
+   "title": "#juniorboys.thryd(jbg)",
+   "funcs": [
+    "home.receives"
+   ],
+   "runs": []
   },
   "905da6fa5518": {
    "title": "723. do nothing",
@@ -121718,7 +121923,8 @@
    "4393c459791d"
   ],
   "1*miUFRJcn29-lfqOd2zmVjg.gif": [
-   "a81bb2664da8"
+   "a81bb2664da8",
+   "8a63b71295e6"
   ],
   "1*7yNmLh5pfyB9DeVwCBisQA.jpeg": [
    "a81bb2664da8"
@@ -122220,6 +122426,9 @@
   ],
   "1*q-H9D1Yp5i44MM28t4-itg.gif": [
    "c2726954f534"
+  ],
+  "1*yNku_c763NNooNvDTpj5qQ.jpeg": [
+   "8fd7e4d10094"
   ],
   "1*HDXHjvkilN3YoB-j91W6UQ.gif": [
    "62b37391b821"
@@ -125168,7 +125377,8 @@
    "ori.la"
   ],
   "outside": [
-   "outside.tucks"
+   "outside.tucks",
+   "outside.interactwith"
   ],
   "own": [
    "own.going"
@@ -127082,6 +127292,7 @@
    "ats",
    "bisola",
    "bow",
+   "home",
    "iae",
    "inside",
    "juniorboys",
@@ -127184,5 +127395,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T02:43:52-05:00"
+ "updated": "2026-12-10T02:44:47-05:00"
 }

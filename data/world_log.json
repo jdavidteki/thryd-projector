@@ -7185,7 +7185,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "bc29458457",
+   "head": "a8af655e99",
    "commits": [
     {
      "id": "a5da5f62b1",
@@ -10580,7 +10580,7 @@
      }
     },
     {
-     "id": "d58f71a5ba",
+     "id": "d5c3e4ef08",
      "parent": "3f78010dd7",
      "branch": "run-0bd7c0",
      "job": "j22",
@@ -10596,16 +10596,112 @@
         "code": "laptop.interactwith(agbada){ agbada.receives(laptop.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_b2078557e6",
+        "object": "outside",
+        "kind": "state",
+        "code": "outside.interactwith(agbada);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5283cc41d8",
+        "object": "oyinboman",
+        "kind": "consequence",
+        "code": "oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_177ec869bf",
+        "object": "apapa_container_yard",
+        "kind": "consequence",
+        "code": "apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e19efbb8f9",
+        "object": "ats",
+        "kind": "consequence",
+        "code": "ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5a62e0c0d1",
+        "object": "sessy",
+        "kind": "state",
+        "code": null,
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_222eb9ffd0",
+        "object": "agbada",
+        "kind": "consequence",
+        "code": null,
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8e74af43ae",
+        "object": "apapa_container_yard",
+        "kind": "consequence",
+        "code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_891285e213",
+        "object": "ats",
+        "kind": "consequence",
+        "code": "ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_6b9d26c55e",
+        "object": "home",
+        "kind": "state",
+        "code": "home.receives(agbada.state);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_19faa06037",
+        "object": "apapa_container_yard",
+        "kind": "consequence",
+        "code": "apapa_container_yard.receives(home.state); apapa_container_yard.set('state', 'been close before he went home');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_04e17f6019",
+        "object": "ats",
+        "kind": "consequence",
+        "code": "ats.receives(apapa_container_yard.state); ats.set('state', 'been close before he went home');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2a3c4ff3ab",
+        "object": "bird",
+        "kind": "consequence",
+        "code": "bird.receives(ats.state); bird.set('state', 'been close before he went home');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
+      "facts_total": 13,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "cc3090dcef",
-     "parent": "d58f71a5ba",
+     "id": "b3ea3600b0",
+     "parent": "d5c3e4ef08",
      "branch": "run-0bd7c0",
      "job": "j24",
      "at": "2026-12-09T21:07:08-0500",
@@ -10628,8 +10724,8 @@
      }
     },
     {
-     "id": "deaeb3d229",
-     "parent": "cc3090dcef",
+     "id": "a44cbf6cae",
+     "parent": "b3ea3600b0",
      "branch": "run-0bd7c0",
      "job": "j25",
      "at": "2026-12-09T20:53:29-0500",
@@ -10652,8 +10748,8 @@
      }
     },
     {
-     "id": "bc29458457",
-     "parent": "deaeb3d229",
+     "id": "a8af655e99",
+     "parent": "a44cbf6cae",
      "branch": "run-0bd7c0",
      "job": "j27",
      "at": "2026-12-09T20:52:31-0500",
@@ -53808,7 +53904,7 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "100b76a022",
-  "run-0bd7c0": "bc29458457",
+  "run-0bd7c0": "a8af655e99",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "564dd5acda",
   "run-bd649b": "30c7bb6f36",
@@ -53840,5 +53936,5 @@
   "run-6fb0c0": "fd2bb901e6"
  },
  "commits": 459,
- "updated": "2026-12-10T02:43:51-05:00"
+ "updated": "2026-12-10T02:44:46-05:00"
 }

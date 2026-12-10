@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_6d9427982c",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=bta:Thing) from j17).",
-"code": "agbada.hears(notnotnotnotyn_apr_figure, 'rest');",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w28",
-"other": null
-},
-{
 "id": "wt_bd89a1ab2d",
 "kind": "func_call",
 "text": "The agbada hears it (because person.rest(what=bta:Thing) from j17).",
@@ -904,6 +894,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_222eb9ffd0",
+"kind": "consequence",
+"text": "ripple: agbada.receives(sessy.collect); agbada.set('zuzu', 'came back to collect the rest, nobody can collect that');",
+"code": "agbada.receives(sessy.collect); agbada.set('zuzu', 'came back to collect the rest, nobody can collect that');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
 "other": null
 }
 ],
@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_bd1063fa0a",
+"id": "wf_613bd240f7",
 "kind": "consequence",
-"text": "The kerosene lamp now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(kerosene_lamp){ kerosene_lamp.receives(bus.something); }",
+"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the kerosene lamp, which is still lit.",
+"code": "danfo_stuck_third.interactwith(kerosene_lamp){ kerosene_lamp.receives(danfo_stuck_third.hand); kerosene_lamp.remembers(titi, 'hand'); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "w12",
-"other": "bus"
+"card": "j9",
+"other": "danfo_stuck_third"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -2003,16 +2003,6 @@
 ],
 "bird": [
 {
-"id": "wt_530f022138",
-"kind": "consequence",
-"text": "ripple: bird.receives(ats.grok); bird.set('grok', 'juniorboys remember wan, happening, brown envelope');",
-"code": "bird.receives(ats.grok); bird.set('grok', 'juniorboys remember wan, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_104fc9af2c",
 "kind": "consequence",
 "text": "ripple: bird.receives(ats.grok); bird.set('state', 'can see through the dark now');",
@@ -2030,6 +2020,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_2a3c4ff3ab",
+"kind": "consequence",
+"text": "ripple: bird.receives(ats.state); bird.set('state', 'been close before he went home');",
+"code": "bird.receives(ats.state); bird.set('state', 'been close before he went home');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
 "other": null
 },
 {
@@ -3871,16 +3871,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_6f522a6b66",
-"kind": "consequence",
-"text": "The danfo speaker ends up with the oyinboman, still playing the same love song.",
-"code": "danfo_speaker.interactwith(oyinboman){ danfo_speaker.db.copyto(oyinboman); oyinboman.keeps(danfo_speaker, 'danfo speaker, still playing the same love song'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w5",
-"other": "danfo_speaker"
-},
-{
 "id": "wf_095ec1c44b",
 "kind": "consequence",
 "text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
@@ -3918,6 +3908,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_5283cc41d8",
+"kind": "consequence",
+"text": "ripple: oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
+"code": "oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
 "other": null
 }
 ],
@@ -4183,36 +4183,6 @@
 ],
 "ats": [
 {
-"id": "wt_f3075f1740",
-"kind": "func_call",
-"text": "The ats hears it (because person.rest(what=bta:Thing) from j17).",
-"code": "ats.hears(good_pastor_figure, 'rest');",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w28",
-"other": null
-},
-{
-"id": "wt_a5fbd6aa76",
-"kind": "consequence",
-"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('grok', 'can see through the dark now');",
-"code": "ats.receives(apapa_container_yard.state); ats.set('grok', 'can see through the dark now');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_42ae999c04",
-"kind": "consequence",
-"text": "ripple: ats.receives(apapa_container_yard.update); ats.set('grok', 'set the update');",
-"code": "ats.receives(apapa_container_yard.update); ats.set('grok', 'set the update');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
 "id": "wf_75fb189fd0",
 "kind": "consequence",
 "text": "The ats leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
@@ -4221,6 +4191,36 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wt_e19efbb8f9",
+"kind": "consequence",
+"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
+"code": "ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_891285e213",
+"kind": "consequence",
+"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
+"code": "ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_04e17f6019",
+"kind": "consequence",
+"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('state', 'been close before he went home');",
+"code": "ats.receives(apapa_container_yard.state); ats.set('state', 'been close before he went home');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
 },
 {
 "id": "wt_1e83690303",
@@ -4741,16 +4741,6 @@
 ],
 "sessy": [
 {
-"id": "wt_5e4211fc83",
-"kind": "state",
-"text": "Sessy give tob: sessy make kwakwa",
-"code": "sessy.give(tob);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_a857d6c47f",
 "kind": "state",
 "text": "Sessy love hawk: sessy hawk tuaahhh",
@@ -4789,6 +4779,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "lekki_pharmacy"
+},
+{
+"id": "wt_5a62e0c0d1",
+"kind": "state",
+"text": "Sessy sets collect: came back to collect the rest",
+"code": "sessy.set('collect', 'came back to collect the rest');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
 }
 ],
 "mushin_mechanic_bay": [
@@ -4857,36 +4857,6 @@
 ],
 "apapa_container_yard": [
 {
-"id": "wt_4f8ed8edbf",
-"kind": "consequence",
-"text": "ripple: apapa_container_yard.receives(agbada.state); apapa_container_yard.set('state', 'my way out of this misery');",
-"code": "apapa_container_yard.receives(agbada.state); apapa_container_yard.set('state', 'my way out of this misery');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20",
-"other": null
-},
-{
-"id": "wt_c6ae35036b",
-"kind": "consequence",
-"text": "ripple: apapa_container_yard.receives(juniorboys.grok); apapa_container_yard.set('grok', 'juniorboys remember wan');",
-"code": "apapa_container_yard.receives(juniorboys.grok); apapa_container_yard.set('grok', 'juniorboys remember wan');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j20",
-"other": null
-},
-{
-"id": "wt_fda9909643",
-"kind": "consequence",
-"text": "ripple: apapa_container_yard.receives(wife.state); apapa_container_yard.set('state', 'can see through the dark now, egbe');",
-"code": "apapa_container_yard.receives(wife.state); apapa_container_yard.set('state', 'can see through the dark now, egbe');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_d25044961c",
 "kind": "consequence",
 "text": "ripple: apapa_container_yard.receives(agbada.update); apapa_container_yard.set('update', 'set the update');",
@@ -4894,6 +4864,36 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_177ec869bf",
+"kind": "consequence",
+"text": "ripple: apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
+"code": "apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_8e74af43ae",
+"kind": "consequence",
+"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
+"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
+},
+{
+"id": "wt_19faa06037",
+"kind": "consequence",
+"text": "ripple: apapa_container_yard.receives(home.state); apapa_container_yard.set('state', 'been close before he went home');",
+"code": "apapa_container_yard.receives(home.state); apapa_container_yard.set('state', 'been close before he went home');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
 "other": null
 },
 {
@@ -16047,16 +16047,6 @@
 ],
 "home": [
 {
-"id": "wt_e0db2a839c",
-"kind": "state",
-"text": "Home receives match.setwatery.",
-"code": "home.receives(match.setwatery);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_6b2ea1ad65",
 "kind": "state",
 "text": "Home receives football.care.",
@@ -16094,6 +16084,16 @@
 "author": "cos",
 "run": "run-b9b963",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_6b9d26c55e",
+"kind": "state",
+"text": "Home receives agbada.state.",
+"code": "home.receives(agbada.state);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
 "other": null
 }
 ],
@@ -23421,6 +23421,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": null
+},
+{
+"id": "wt_b2078557e6",
+"kind": "state",
+"text": "Outside interacts with agbada.",
+"code": "outside.interactwith(agbada);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": null
 }
 ],
 "zuzu": [
@@ -23511,116 +23521,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_aca614e609",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(agbada.state); zuzu.set('state', 'say streets never forget\" to climax, data breach');",
-"text": "ripple: zuzu.receives(agbada.state); zuzu.set('state', 'say streets never forget\" to climax, data breach');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
-"id": "wt_4496462a44",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(yorubbbygehinny.grok); apapa_container_yard.set('grok', 'yorubbbygehinny');",
-"text": "ripple: apapa_container_yard.receives(yorubbbygehinny.grok); apapa_container_yard.set('grok', 'yorubbbygehinny');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
-"id": "wt_c9b64823e8",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.grok); ats.set('grok', 'yorubbbygehinny, happening, brown envelope');",
-"text": "ripple: ats.receives(apapa_container_yard.grok); ats.set('grok', 'yorubbbygehinny, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
-"id": "wt_a711ee1929",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "bird",
-"code": "bird.receives(ats.grok); bird.set('grok', 'yorubbbygehinny, happening, brown envelope');",
-"text": "ripple: bird.receives(ats.grok); bird.set('grok', 'yorubbbygehinny, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
-"id": "wf_e7a1fcc50e",
-"ts": "2026-12-10T02:05:29-0500",
-"a": "lekki_pharmacy",
-"b": "sessy",
-"code": "lekki_pharmacy.interactwith(sessy){ sessy.receives(lekki_pharmacy.bag); sessy.remembers(bisola, 'paper bag'); }",
-"text": "The sessy leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wt_161e0c5105",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(seniorboys.jbm); agbada.set('zuzu', 'make way make way i show, seniorboys see something');",
-"text": "ripple: agbada.receives(seniorboys.jbm); agbada.set('zuzu', 'make way make way i show, seniorboys see something');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
-{
-"id": "wt_0824c1e4d3",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(agbada.zuzu); zuzu.set('zuzu', 'make way make way i show, seniorboys see something');",
-"text": "ripple: zuzu.receives(agbada.zuzu); zuzu.set('zuzu', 'make way make way i show, seniorboys see something');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
-{
-"id": "wt_57d54f41d4",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.state); apapa_container_yard.set('state', 'saaayyyy eat pray');",
-"text": "ripple: apapa_container_yard.receives(agbada.state); apapa_container_yard.set('state', 'saaayyyy eat pray');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
-{
-"id": "wt_4c9b2f2745",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.grok); apapa_container_yard.set('grok', 'omo, happening');",
-"text": "ripple: apapa_container_yard.receives(agbada.grok); apapa_container_yard.set('grok', 'omo, happening');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
-{
-"id": "wt_df37d2e917",
-"ts": "2026-12-10T02:05:29-0500",
-"a": null,
-"b": "bird",
-"code": "bird.receives(apapa_container_yard.grok); bird.set('state', 'omo');",
-"text": "ripple: bird.receives(apapa_container_yard.grok); bird.set('state', 'omo');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j19"
-},
 {
 "id": "wt_e2eb0dff9a",
 "ts": "2026-12-10T02:05:29-0500",
@@ -23950,6 +23850,116 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_613bd240f7",
+"ts": "2026-12-10T02:43:43-0500",
+"a": "danfo_stuck_third",
+"b": "kerosene_lamp",
+"code": "danfo_stuck_third.interactwith(kerosene_lamp){ kerosene_lamp.receives(danfo_stuck_third.hand); kerosene_lamp.remembers(titi, 'hand'); }",
+"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wt_5283cc41d8",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "oyinboman",
+"code": "oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
+"text": "ripple: oyinboman.receives(agbada.state); oyinboman.set('state', 'edifice would you erect, nobody can collect that');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_177ec869bf",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "apapa_container_yard",
+"code": "apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
+"text": "ripple: apapa_container_yard.receives(oyinboman.state); apapa_container_yard.set('state', 'edifice would you erect');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_e19efbb8f9",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "ats",
+"code": "ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
+"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('alot', 'edifice would you erect');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_222eb9ffd0",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(sessy.collect); agbada.set('zuzu', 'came back to collect the rest, nobody can collect that');",
+"text": "ripple: agbada.receives(sessy.collect); agbada.set('zuzu', 'came back to collect the rest, nobody can collect that');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_8e74af43ae",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "apapa_container_yard",
+"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
+"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'came back to collect the rest');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_891285e213",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "ats",
+"code": "ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
+"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_19faa06037",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "apapa_container_yard",
+"code": "apapa_container_yard.receives(home.state); apapa_container_yard.set('state', 'been close before he went home');",
+"text": "ripple: apapa_container_yard.receives(home.state); apapa_container_yard.set('state', 'been close before he went home');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_04e17f6019",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "ats",
+"code": "ats.receives(apapa_container_yard.state); ats.set('state', 'been close before he went home');",
+"text": "ripple: ats.receives(apapa_container_yard.state); ats.set('state', 'been close before he went home');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
+},
+{
+"id": "wt_2a3c4ff3ab",
+"ts": "2026-12-10T02:44:15-0500",
+"a": null,
+"b": "bird",
+"code": "bird.receives(ats.state); bird.set('state', 'been close before he went home');",
+"text": "ripple: bird.receives(ats.state); bird.set('state', 'been close before he went home');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
 }
 ],
 "memories": [
@@ -24053,5 +24063,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T02:36:28-0500"
+"updated": "2026-12-10T02:44:42-0500"
 }
