@@ -857,26 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wf_156e895fbb",
-"kind": "consequence",
-"text": "The agbada now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
-"code": "danfo_speaker.interactwith(agbada){ agbada.receives(danfo_speaker.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": "danfo_speaker"
-},
-{
-"id": "wt_f5f094df49",
-"kind": "consequence",
-"text": "ripple: agbada.receives(zuzu.pats); agbada.set('alot', 'and pats the young man’s hand, dey inside mad man brain rn');",
-"code": "agbada.receives(zuzu.pats); agbada.set('alot', 'and pats the young man’s hand, dey inside mad man brain rn');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j31",
-"other": null
-},
-{
 "id": "wt_944f6237ae",
 "kind": "consequence",
 "text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('brown', 'look at ! you put it, a caller who never hung up');",
@@ -905,6 +885,26 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "lekki_pharmacy"
+},
+{
+"id": "wt_e8222099bf",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=nollywood:Thing) from j32).",
+"code": "agbada.hears(notnotnotnotyn_apr_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
+},
+{
+"id": "wt_64b19ce4f1",
+"kind": "func_call",
+"text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
 }
 ],
 "danfo_speaker": [
@@ -2223,24 +2223,24 @@
 ],
 "laptop": [
 {
-"id": "wf_0e3d4bd76c",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "pdm.interactwith(laptop){ laptop.receives(pdm.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "pdm"
+"id": "wt_07f8c2fe8b",
+"kind": "func_call",
+"text": "Someone at the projector saw the laptop arrives at the cooler.",
+"code": "laptop.arrivesat(cooler);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
 },
 {
-"id": "wf_940b3c8cad",
+"id": "wf_02a4c52848",
 "kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "morir_r.interactwith(laptop){ laptop.receives(morir_r.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"code": "cooler.interactwith(laptop){ laptop.receives(cooler.something); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "j6",
-"other": "morir_r"
+"card": "j1",
+"other": "cooler"
 },
 {
 "id": "wt_00586a397c",
@@ -7783,26 +7783,6 @@
 ],
 "ikeja": [
 {
-"id": "wt_5ae62ef11e",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikeja meets the notnotnotnotyn mar figure.",
-"code": "ikeja.meets(notnotnotnotyn_mar_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
-"id": "wt_c30cb4b2d6",
-"kind": "func_call",
-"text": "Someone at the projector saw the ikeja meets the always take forever.",
-"code": "ikeja.meets(always_take_forever);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w29",
-"other": null
-},
-{
 "id": "wf_f1ef8f72c2",
 "kind": "consequence",
 "text": "The ikeja leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -7831,6 +7811,26 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": null
+},
+{
+"id": "wt_838d80606a",
+"kind": "func_call",
+"text": "Someone at the projector saw the ikeja arrives at the danfo stuck third.",
+"code": "ikeja.arrivesat(danfo_stuck_third);",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
+},
+{
+"id": "wf_37b91437a1",
+"kind": "consequence",
+"text": "The ikeja leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(ikeja){ ikeja.receives(danfo_stuck_third.hand); ikeja.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "surulere": [
@@ -12039,46 +12039,6 @@
 ],
 "person": [
 {
-"id": "wt_5d7a15c3d3",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cake by ocean figure and called person.rest(what=bta:Thing) from j17, first seated in run-788e05 j4.",
-"code": "person.rest('bta');",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w28",
-"other": null
-},
-{
-"id": "wt_f3414d99e8",
-"kind": "func_call",
-"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=bta:Thing) from j17, first seated in run-788e05 j4.",
-"code": "person.rest('bta');",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w28",
-"other": null
-},
-{
-"id": "wt_e7fd540f35",
-"kind": "state",
-"text": "Person stops for bta: a pause in what they were doing. (light)",
-"code": "person.rest('bta');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j28",
-"other": null
-},
-{
-"id": "wt_4cad188de2",
-"kind": "func_call",
-"text": "Someone at the projector tapped the old men see figure and called person.rest(what=seniorboysinfact:Thing) from j27, first seated in run-788e05 j4.",
-"code": "person.rest('seniorboysinfact');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w28",
-"other": null
-},
-{
 "id": "wt_c973e5733d",
 "kind": "state",
 "text": "Person stops for seniorboysinfact: a pause in what they were doing. (light)",
@@ -12086,6 +12046,46 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_a6b55b675e",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn apr figure and called person.rest(what=nollywood:Thing) from j32, first seated in run-788e05 j4.",
+"code": "person.rest('nollywood');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
+},
+{
+"id": "wt_de3bcc16b0",
+"kind": "state",
+"text": "Person stops for nollywood: a pause in what they were doing. (strong)",
+"code": "person.rest('nollywood');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j33",
+"other": null
+},
+{
+"id": "wt_16d87137ea",
+"kind": "func_call",
+"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
+"code": "person.rest('morir');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
+},
+{
+"id": "wt_af302919fb",
+"kind": "state",
+"text": "Person stops for morir: a pause in what they were doing. (light)",
+"code": "person.rest('morir');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j33",
 "other": null
 }
 ],
@@ -23277,26 +23277,6 @@
 ],
 "accra": [
 {
-"id": "wt_296c1aef86",
-"kind": "func_call",
-"text": "The accra hears it (because wife.set(what=egbe:Thing)).",
-"code": "accra.hears(yaba_bookshop_subject_second, 'set');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
-"id": "wt_49ed223f05",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=biology:Thing) from j27).",
-"code": "accra.hears(notnotnotnotyn_may_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_c94501dc7e",
 "kind": "func_call",
 "text": "The accra hears it (because person.rest(what=biology:Thing) from j27).",
@@ -23324,6 +23304,26 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w28",
+"other": null
+},
+{
+"id": "wt_9d4a82b918",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=nollywood:Thing) from j32).",
+"code": "accra.hears(notnotnotnotyn_apr_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
+},
+{
+"id": "wt_605b80d436",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
 "other": null
 }
 ],
@@ -23401,26 +23401,6 @@
 ],
 "african": [
 {
-"id": "wt_9d970af0c1",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=biology:Thing) from j27).",
-"code": "african.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_a65b1831d2",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=biology:Thing) from j27).",
-"code": "african.hears(notnotnotnotyn_may_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_8af3387abd",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=biology:Thing) from j27).",
@@ -23448,6 +23428,26 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w28",
+"other": null
+},
+{
+"id": "wt_714c88d87e",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=nollywood:Thing) from j32).",
+"code": "african.hears(notnotnotnotyn_apr_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
+"other": null
+},
+{
+"id": "wt_3a47ea593d",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
+"code": "african.hears(danfo_stuck_third_subject, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w33",
 "other": null
 }
 ],
@@ -23795,28 +23795,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_bf9f2620b0",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(ats.dye); agbada.set('zuzu', 'now. 🤣🤣🤣🤣! she won\\'t go dye');",
-"text": "ripple: agbada.receives(ats.dye); agbada.set('zuzu', 'now. 🤣🤣🤣🤣! she won\\'t go dye');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
-"id": "wt_d32661348b",
-"ts": "2026-12-10T06:03:31-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('asking', 'now. 🤣🤣🤣🤣! she won\\'t go dye, can see through the dark now');",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('asking', 'now. 🤣🤣🤣🤣! she won\\'t go dye, can see through the dark now');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
 {
 "id": "wt_f40809cc62",
 "ts": "2026-12-10T06:03:31-0500",
@@ -24234,6 +24212,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_37b91437a1",
+"ts": "2026-12-10T07:28:23-0500",
+"a": "danfo_stuck_third",
+"b": "ikeja",
+"code": "danfo_stuck_third.interactwith(ikeja){ ikeja.receives(danfo_stuck_third.hand); ikeja.remembers(titi, 'hand'); }",
+"text": "The ikeja leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_02a4c52848",
+"ts": "2026-12-10T07:30:21-0500",
+"a": "cooler",
+"b": "laptop",
+"code": "cooler.interactwith(laptop){ laptop.receives(cooler.something); }",
+"text": "The laptop now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j1"
 }
 ],
 "memories": [
@@ -24337,5 +24337,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T07:23:42-0500"
+"updated": "2026-12-10T07:30:21-0500"
 }
