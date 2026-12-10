@@ -4667,16 +4667,6 @@
 ],
 "wsr": [
 {
-"id": "wf_458640e712",
-"kind": "consequence",
-"text": "A Kerosene lamp note with Taiwo's name and 'change' on it, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
-"code": "kerosene_lamp.interactwith(wsr){ wsr.receives(kerosene_lamp.change); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w",
-"other": "kerosene_lamp"
-},
-{
 "id": "wf_f8e7a85b5f",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
@@ -4715,6 +4705,16 @@
 "run": "run-0bd7c0",
 "card": "w",
 "other": "kerosene_lamp"
+},
+{
+"id": "wf_2329f7a1f1",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
+"code": "let.interactwith(wsr){ wsr.receives(let.envelope); wsr.remembers(bisola, 'brown envelope'); wsr.tucks(let, 'yaba bookshop receipt into the brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "let"
 }
 ],
 "eyes_viral_figure": [
@@ -23450,17 +23450,6 @@
 },
 "consequences": [
 {
-"id": "wf_1cbd6ac98b",
-"ts": "2026-12-09T10:47:33-0500",
-"a": "yaba_bookshop",
-"b": "agbada",
-"code": "yaba_bookshop.interactwith(agbada){ agbada.receives(yaba_bookshop.receipt); agbada.remembers(bisola, 'senator receipt'); }",
-"text": "The agbada leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j7"
-},
-{
 "id": "wf_cd2bea82e0",
 "ts": "2026-12-09T11:02:22-0500",
 "a": "sports_ball",
@@ -23888,6 +23877,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17"
+},
+{
+"id": "wf_2329f7a1f1",
+"ts": "2026-12-09T21:36:07-0500",
+"a": "let",
+"b": "wsr",
+"code": "let.interactwith(wsr){ wsr.receives(let.envelope); wsr.remembers(bisola, 'brown envelope'); wsr.tucks(let, 'yaba bookshop receipt into the brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the wsr, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -23991,5 +23991,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-09T21:30:45-0500"
+"updated": "2026-12-09T21:36:07-0500"
 }
