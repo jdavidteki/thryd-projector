@@ -961,16 +961,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_dc27e37e70",
-"kind": "consequence",
-"text": "The hands ends up with the plastic sheet, still washed before he ate with the elders.",
-"code": "hands.interactwith(plastic_sheet){ hands.db.copyto(plastic_sheet); plastic_sheet.keeps(hands, 'hands, still washed before he ate with the elders'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "hands"
-},
-{
 "id": "wf_ae6f41c01a",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'senator receipt' on it, turns up with the plastic sheet, which is still wet.",
@@ -1009,19 +999,19 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "morir_r"
+},
+{
+"id": "wf_c0abf787a9",
+"kind": "consequence",
+"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the plastic sheet, which is still wet.",
+"code": "lekki_pharmacy.interactwith(plastic_sheet){ plastic_sheet.receives(lekki_pharmacy.bag); plastic_sheet.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 }
 ],
 "red_white_cap": [
-{
-"id": "wf_185f9a68b4",
-"kind": "consequence",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "juss.interactwith(red_white_cap){ red_white_cap.receives(juss.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
 {
 "id": "wf_8344c7ce1c",
 "kind": "consequence",
@@ -1051,6 +1041,16 @@
 "run": "run-0bd7c0",
 "card": "j17",
 "other": "agbada"
+},
+{
+"id": "wf_497ad53a56",
+"kind": "consequence",
+"text": "The red white cap leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(red_white_cap){ red_white_cap.receives(lekki_pharmacy.bag); red_white_cap.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 },
 {
 "id": "wt_1115_2356_c",
@@ -4295,6 +4295,16 @@
 "run": "run-5a58c4",
 "card": "w27",
 "other": null
+},
+{
+"id": "wf_3c50eda7e7",
+"kind": "consequence",
+"text": "The omo leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(omo){ omo.receives(danfo_stuck_third.hand); omo.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "truth": [
@@ -23502,39 +23512,6 @@
 },
 "consequences": [
 {
-"id": "wt_960bf9abcc",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.unfortunate); apapa_container_yard.set('unfortunate', 'what is happening on our campus');",
-"text": "ripple: apapa_container_yard.receives(agbada.unfortunate); apapa_container_yard.set('unfortunate', 'what is happening on our campus');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
-"id": "wt_9e79071fd0",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(apapa_container_yard.unfortunate); ats.set('grok', 'what is happening on our campus, happening, brown envelope');",
-"text": "ripple: ats.receives(apapa_container_yard.unfortunate); ats.set('grok', 'what is happening on our campus, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
-"id": "wt_7cc2e88ea8",
-"ts": "2026-12-10T02:05:28-0500",
-"a": null,
-"b": "bird",
-"code": "bird.receives(ats.grok); bird.set('state', 'what is happening on our campus, happening, brown envelope');",
-"text": "ripple: bird.receives(ats.grok); bird.set('state', 'what is happening on our campus, happening, brown envelope');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j18"
-},
-{
 "id": "wt_aca614e609",
 "ts": "2026-12-10T02:05:28-0500",
 "a": null,
@@ -23940,6 +23917,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_497ad53a56",
+"ts": "2026-12-10T02:32:40-0500",
+"a": "lekki_pharmacy",
+"b": "red_white_cap",
+"code": "lekki_pharmacy.interactwith(red_white_cap){ red_white_cap.receives(lekki_pharmacy.bag); red_white_cap.remembers(bisola, 'paper bag'); }",
+"text": "The red white cap leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_c0abf787a9",
+"ts": "2026-12-10T02:33:40-0500",
+"a": "lekki_pharmacy",
+"b": "plastic_sheet",
+"code": "lekki_pharmacy.interactwith(plastic_sheet){ plastic_sheet.receives(lekki_pharmacy.bag); plastic_sheet.remembers(bisola, 'paper bag'); }",
+"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the plastic sheet, which is still wet.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_3c50eda7e7",
+"ts": "2026-12-10T02:36:28-0500",
+"a": "danfo_stuck_third",
+"b": "omo",
+"code": "danfo_stuck_third.interactwith(omo){ omo.receives(danfo_stuck_third.hand); omo.remembers(titi, 'hand'); }",
+"text": "The omo leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24043,5 +24053,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-10T02:31:41-0500"
+"updated": "2026-12-10T02:36:28-0500"
 }
