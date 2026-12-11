@@ -904,16 +904,6 @@
 ],
 "danfo_speaker": [
 {
-"id": "wf_cbf59abd1e",
-"kind": "consequence",
-"text": "The danfo speaker leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"code": "lekki_pharmacy.interactwith(danfo_speaker){ danfo_speaker.receives(lekki_pharmacy.bag); danfo_speaker.remembers(bisola, 'paper bag'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
-},
-{
 "id": "wf_28be7c4320",
 "kind": "consequence",
 "text": "The danfo speaker leaves with an Apapa container yard note with Taiwo's name and 'egbe note' on it.",
@@ -932,6 +922,16 @@
 "run": "run-0bd7c0",
 "card": "w4",
 "other": "cup"
+},
+{
+"id": "wf_c6ee32fc29",
+"kind": "consequence",
+"text": "The kerosene lamp ends up with the danfo speaker, still lit.",
+"code": "kerosene_lamp.interactwith(danfo_speaker){ kerosene_lamp.db.copyto(danfo_speaker); danfo_speaker.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "kerosene_lamp"
 },
 {
 "id": "wt_c1a9e05d21",
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wf_960f18a96f",
-"kind": "consequence",
-"text": "The ats now remembers the bed: Bed give seniorgehs: should it go.",
-"code": "bed.interactwith(ats){ ats.receives(bed.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22",
-"other": "bed"
-},
-{
 "id": "wf_99800895d7",
 "kind": "consequence",
 "text": "The ats now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -4276,6 +4266,16 @@
 "run": "run-0bd7c0",
 "card": "j37",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_e38ec22efe",
+"kind": "consequence",
+"text": "The ats now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"code": "tie.interactwith(ats){ ats.receives(tie.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28",
+"other": "tie"
 },
 {
 "id": "wt_1e83690303",
@@ -24495,28 +24495,6 @@
 },
 "consequences": [
 {
-"id": "wf_172edbadee",
-"ts": "2026-12-11T06:05:38-0500",
-"a": "kweshon",
-"b": "bicycle",
-"code": "kweshon.interactwith(bicycle){ bicycle.receives(kweshon.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
-"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
-"id": "wf_960f18a96f",
-"ts": "2026-12-11T06:12:59-0500",
-"a": "bed",
-"b": "ats",
-"code": "bed.interactwith(ats){ ats.receives(bed.something); }",
-"text": "The ats now remembers the bed: Bed give seniorgehs: should it go.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22"
-},
-{
 "id": "wf_1802646002",
 "ts": "2026-12-11T06:14:56-0500",
 "a": "wsr",
@@ -24933,6 +24911,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j38"
+},
+{
+"id": "wf_e38ec22efe",
+"ts": "2026-12-11T18:42:42-0500",
+"a": "tie",
+"b": "ats",
+"code": "tie.interactwith(ats){ ats.receives(tie.something); }",
+"text": "The ats now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28"
+},
+{
+"id": "wf_c6ee32fc29",
+"ts": "2026-12-11T18:46:26-0500",
+"a": "kerosene_lamp",
+"b": "danfo_speaker",
+"code": "kerosene_lamp.interactwith(danfo_speaker){ kerosene_lamp.db.copyto(danfo_speaker); danfo_speaker.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"text": "The kerosene lamp ends up with the danfo speaker, still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -25036,5 +25036,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T18:37:06-0500"
+"updated": "2026-12-11T18:46:26-0500"
 }
