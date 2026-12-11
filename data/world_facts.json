@@ -35,13 +35,6 @@
 "front_pew_mushin_subject_third": "front_pew_mushin",
 "burial_reception_hall_subject": "burial_reception_hall",
 "burial_reception_hall_subject_second": "burial_reception_hall",
-"beach_lummus_park_subject": "beach_lummus_park",
-"beach_lummus_park_subject_second": "beach_lummus_park",
-"beach_lummus_park_figure": "beach_lummus_park",
-"beach_lummus_park_figure_second": "beach_lummus_park",
-"beach_lummus_park_figure_third": "beach_lummus_park",
-"bow_charter_boat_subject": "bow_charter_boat",
-"bow_charter_boat_figure": "bow_charter_boat",
 "back_row_chemistry_subject": "back_row_chemistry",
 "back_row_chemistry_subject_second": "back_row_chemistry",
 "back_row_chemistry_subject_third": "back_row_chemistry",
@@ -130,6 +123,8 @@
 "me_boy_same_subject": "me_boy_same",
 "flirting_pidgin_subject": "flirting_pidgin",
 "flirting_pidgin_figure": "flirting_pidgin",
+"flirting_pidgin_figure_second": "flirting_pidgin",
+"flirting_pidgin_figure_third": "flirting_pidgin",
 "famous_clean_subject": "famous_clean",
 "doing_anyhow_subject": "doing_anyhow",
 "fail_subject": "fail",
@@ -1899,16 +1894,6 @@
 ],
 "bicycle": [
 {
-"id": "wf_10495bd633",
-"kind": "consequence",
-"text": "The bicycle leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "wwgbtaycbmba.interactwith(bicycle){ bicycle.receives(wwgbtaycbmba.code); bicycle.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "wwgbtaycbmba"
-},
-{
 "id": "wt_f45bafec3f",
 "kind": "consequence",
 "text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
@@ -1947,6 +1932,16 @@
 "run": "run-0bd7c0",
 "card": "j36",
 "other": null
+},
+{
+"id": "wf_172edbadee",
+"kind": "consequence",
+"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "kweshon.interactwith(bicycle){ bicycle.receives(kweshon.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "kweshon"
 }
 ],
 "ronke": [
@@ -24204,17 +24199,6 @@
 },
 "consequences": [
 {
-"id": "wt_49b197031b",
-"ts": "2026-12-11T03:52:01-0500",
-"a": null,
-"b": "music",
-"code": "music.receives(lagos.alot); music.set('alot', 'carry your bag go inside chamber');",
-"text": "ripple: music.receives(lagos.alot); music.set('alot', 'carry your bag go inside chamber');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j33"
-},
-{
 "id": "wf_01ba1292f8",
 "ts": "2026-12-11T04:44:09-0500",
 "a": "bed",
@@ -24642,6 +24626,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j39"
+},
+{
+"id": "wf_172edbadee",
+"ts": "2026-12-11T06:05:38-0500",
+"a": "kweshon",
+"b": "bicycle",
+"code": "kweshon.interactwith(bicycle){ bicycle.receives(kweshon.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
+"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24745,5 +24740,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T06:04:42-0500"
+"updated": "2026-12-11T06:06:37-0500"
 }
