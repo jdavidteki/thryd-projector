@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_267fc15fd0",
-"kind": "consequence",
-"text": "ripple: agbada.receives(letter.grok); agbada.set('zuzu', 'a letter from a real ministry, been close before he went home');",
-"code": "agbada.receives(letter.grok); agbada.set('zuzu', 'a letter from a real ministry, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36",
-"other": null
-},
-{
 "id": "wt_f463325bc2",
 "kind": "consequence",
 "text": "ripple: agbada.receives(zuzu.spiritual); agbada.set('zuzu', 'cutting off her words');",
@@ -905,6 +895,16 @@
 "run": "run-0bd7c0",
 "card": "j38",
 "other": null
+},
+{
+"id": "wf_2b663ab05b",
+"kind": "consequence",
+"text": "The matches ends up with the agbada, still found.",
+"code": "matches.interactwith(agbada){ matches.db.copyto(agbada); agbada.keeps(matches, 'matches, still found'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "matches"
 }
 ],
 "danfo_speaker": [
@@ -24160,17 +24160,6 @@
 },
 "consequences": [
 {
-"id": "wf_dba6146175",
-"ts": "2026-12-10T18:42:32-0500",
-"a": "agbada",
-"b": "matches",
-"code": "agbada.interactwith(matches){ matches.receives(agbada.something); }",
-"text": "The matches now remembers the agbada: Agbada give nollywood: generates $1 billion.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j32"
-},
-{
 "id": "wf_c5d64ec4d4",
 "ts": "2026-12-10T18:48:03-0500",
 "a": "let",
@@ -24598,6 +24587,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j38"
+},
+{
+"id": "wf_2b663ab05b",
+"ts": "2026-12-11T05:53:36-0500",
+"a": "matches",
+"b": "agbada",
+"code": "matches.interactwith(agbada){ matches.db.copyto(agbada); agbada.keeps(matches, 'matches, still found'); }",
+"text": "The matches ends up with the agbada, still found.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -24701,5 +24701,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T05:42:36-0500"
+"updated": "2026-12-11T05:53:36-0500"
 }
