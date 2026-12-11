@@ -1060,16 +1060,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_a679dc4785",
-"kind": "consequence",
-"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "apapa_container_yard.interactwith(streetlights){ streetlights.receives(apapa_container_yard.note); streetlights.remembers(taiwo, 'egbe note'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6",
-"other": "apapa_container_yard"
-},
-{
 "id": "wf_c3ccf2f24f",
 "kind": "consequence",
 "text": "The streetlights now remembers the bird: Someone at the projector saw the bird gets tangled up with the mouth big figure.",
@@ -1108,6 +1098,16 @@
 "run": "run-0bd7c0",
 "card": "j38",
 "other": "agbada"
+},
+{
+"id": "wf_213b3898cb",
+"kind": "consequence",
+"text": "The streetlights now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"code": "apapa_container_yard.interactwith(streetlights){ streetlights.receives(apapa_container_yard.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37",
+"other": "apapa_container_yard"
 }
 ],
 "kerosene_lamp": [
@@ -24307,17 +24307,6 @@
 },
 "consequences": [
 {
-"id": "wt_273c788a8b",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "notnotnotnotyn_may_figure",
-"code": "notnotnotnotyn_may_figure.receives(actual_end_boredom_figure.nnb); notnotnotnotyn_may_figure.set('nnb', 'abeokutakodes tenk');",
-"text": "ripple: notnotnotnotyn_may_figure.receives(actual_end_boredom_figure.nnb); notnotnotnotyn_may_figure.set('nnb', 'abeokutakodes tenk');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
 "id": "wt_f96613fe39",
 "ts": "2026-12-11T05:09:54-0500",
 "a": null,
@@ -24745,6 +24734,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_213b3898cb",
+"ts": "2026-12-11T07:35:30-0500",
+"a": "apapa_container_yard",
+"b": "streetlights",
+"code": "apapa_container_yard.interactwith(streetlights){ streetlights.receives(apapa_container_yard.something); }",
+"text": "The streetlights now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37"
 }
 ],
 "memories": [
@@ -24848,5 +24848,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T06:53:17-0500"
+"updated": "2026-12-11T07:35:30-0500"
 }
