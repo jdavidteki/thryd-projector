@@ -4218,16 +4218,6 @@
 ],
 "ats": [
 {
-"id": "wt_76c0e2c349",
-"kind": "consequence",
-"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
-"code": "ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29",
-"other": null
-},
-{
 "id": "wt_21b341b5cc",
 "kind": "consequence",
 "text": "ripple: ats.receives(mjon.dye); ats.set('alot', 'before cook dye');",
@@ -4256,6 +4246,16 @@
 "run": "run-0bd7c0",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_f4b0525ad4",
+"kind": "consequence",
+"text": "The ats now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "cup.interactwith(ats){ ats.receives(cup.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w4",
+"other": "cup"
 },
 {
 "id": "wt_1e83690303",
@@ -4291,16 +4291,6 @@
 }
 ],
 "omo": [
-{
-"id": "wf_14f88ae732",
-"kind": "consequence",
-"text": "The omo leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
-"code": "lekki_pharmacy.interactwith(omo){ omo.receives(lekki_pharmacy.bag); omo.remembers(bisola, 'paper bag'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
-},
 {
 "id": "wf_01ba1292f8",
 "kind": "consequence",
@@ -4340,6 +4330,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_83e1f88561",
+"kind": "consequence",
+"text": "The omo now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(omo){ omo.receives(bus.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12",
+"other": "bus"
 }
 ],
 "truth": [
@@ -24307,28 +24307,6 @@
 },
 "consequences": [
 {
-"id": "wt_f96613fe39",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "yaba_bookshop_subject_second",
-"code": "yaba_bookshop_subject_second.receives(notnotnotnotyn_may_figure.nnb); yaba_bookshop_subject_second.set('nnb', 'abeokutakodes tenk');",
-"text": "ripple: yaba_bookshop_subject_second.receives(notnotnotnotyn_may_figure.nnb); yaba_bookshop_subject_second.set('nnb', 'abeokutakodes tenk');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
-"id": "wt_267fc15fd0",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(letter.grok); agbada.set('zuzu', 'a letter from a real ministry, been close before he went home');",
-"text": "ripple: agbada.receives(letter.grok); agbada.set('zuzu', 'a letter from a real ministry, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
 "id": "wt_d4660273ea",
 "ts": "2026-12-11T05:09:54-0500",
 "a": null,
@@ -24745,6 +24723,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j37"
+},
+{
+"id": "wf_83e1f88561",
+"ts": "2026-12-11T07:46:38-0500",
+"a": "bus",
+"b": "omo",
+"code": "bus.interactwith(omo){ omo.receives(bus.something); }",
+"text": "The omo now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12"
+},
+{
+"id": "wf_f4b0525ad4",
+"ts": "2026-12-11T07:51:18-0500",
+"a": "cup",
+"b": "ats",
+"code": "cup.interactwith(ats){ ats.receives(cup.something); }",
+"text": "The ats now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w4"
 }
 ],
 "memories": [
@@ -24848,5 +24848,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T07:35:30-0500"
+"updated": "2026-12-11T07:51:18-0500"
 }
