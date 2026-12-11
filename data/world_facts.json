@@ -2176,16 +2176,6 @@
 ],
 "tie": [
 {
-"id": "wt_64f9c606b4",
-"kind": "func_call",
-"text": "Someone at the projector saw the tie meets the cardi king women.",
-"code": "tie.meets(cardi_king_women);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w14",
-"other": null
-},
-{
 "id": "wf_d45018ad6f",
 "kind": "consequence",
 "text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2224,6 +2214,16 @@
 "run": "run-b9b963",
 "card": "w28",
 "other": null
+},
+{
+"id": "wf_957c60ab53",
+"kind": "consequence",
+"text": "The tie leaves with a Morir note with Kunle's name and 'container number' on it.",
+"code": "morir.interactwith(tie){ tie.receives(morir.number); tie.remembers(kunle, 'container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 }
 ],
 "laptop": [
@@ -4292,16 +4292,6 @@
 ],
 "omo": [
 {
-"id": "wf_01ba1292f8",
-"kind": "consequence",
-"text": "The omo now remembers the bed: Bed give seniorgehs: should it go.",
-"code": "bed.interactwith(omo){ omo.receives(bed.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22",
-"other": "bed"
-},
-{
 "id": "wf_018f537dba",
 "kind": "consequence",
 "text": "The omo now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
@@ -4340,6 +4330,16 @@
 "run": "run-0bd7c0",
 "card": "w12",
 "other": "bus"
+},
+{
+"id": "wf_78702d7fb6",
+"kind": "consequence",
+"text": "The omo now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "cup.interactwith(omo){ omo.receives(cup.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w4",
+"other": "cup"
 }
 ],
 "truth": [
@@ -24369,28 +24369,6 @@
 },
 "consequences": [
 {
-"id": "wt_21b341b5cc",
-"ts": "2026-12-11T05:19:58-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(mjon.dye); ats.set('alot', 'before cook dye');",
-"text": "ripple: ats.receives(mjon.dye); ats.set('alot', 'before cook dye');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wt_f65ac4b980",
-"ts": "2026-12-11T05:19:58-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(ats.alot); zuzu.set('name', 'before cook dye, to your left would be wrong');",
-"text": "ripple: zuzu.receives(ats.alot); zuzu.set('name', 'before cook dye, to your left would be wrong');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
 "id": "wt_f463325bc2",
 "ts": "2026-12-11T05:19:58-0500",
 "a": null,
@@ -24807,6 +24785,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j4"
+},
+{
+"id": "wf_957c60ab53",
+"ts": "2026-12-11T08:23:37-0500",
+"a": "morir",
+"b": "tie",
+"code": "morir.interactwith(tie){ tie.receives(morir.number); tie.remembers(kunle, 'container number'); }",
+"text": "The tie leaves with a Morir note with Kunle's name and 'container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_78702d7fb6",
+"ts": "2026-12-11T08:29:13-0500",
+"a": "cup",
+"b": "omo",
+"code": "cup.interactwith(omo){ omo.receives(cup.something); }",
+"text": "The omo now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w4"
 }
 ],
 "memories": [
@@ -24910,5 +24910,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T08:16:13-0500"
+"updated": "2026-12-11T08:29:13-0500"
 }
