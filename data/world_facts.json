@@ -1164,16 +1164,6 @@
 ],
 "matches": [
 {
-"id": "wf_9dcf967118",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"code": "kweshon.interactwith(matches){ matches.receives(kweshon.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "kweshon"
-},
-{
 "id": "wf_f60cdf50cf",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
@@ -1212,6 +1202,16 @@
 "run": "run-0bd7c0",
 "card": "j32",
 "other": "agbada"
+},
+{
+"id": "wf_67aae0150a",
+"kind": "consequence",
+"text": "The matches now remembers the bow: Bow interacts with ats.",
+"code": "bow.interactwith(matches){ matches.receives(bow.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": "bow"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -4218,16 +4218,6 @@
 ],
 "ats": [
 {
-"id": "wt_21b341b5cc",
-"kind": "consequence",
-"text": "ripple: ats.receives(mjon.dye); ats.set('alot', 'before cook dye');",
-"code": "ats.receives(mjon.dye); ats.set('alot', 'before cook dye');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37",
-"other": null
-},
-{
 "id": "wf_960f18a96f",
 "kind": "consequence",
 "text": "The ats now remembers the bed: Bed give seniorgehs: should it go.",
@@ -4256,6 +4246,16 @@
 "run": "run-0bd7c0",
 "card": "w4",
 "other": "cup"
+},
+{
+"id": "wf_b009aa85c3",
+"kind": "consequence",
+"text": "The ats now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"code": "apapa_container_yard.interactwith(ats){ ats.receives(apapa_container_yard.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37",
+"other": "apapa_container_yard"
 },
 {
 "id": "wt_1e83690303",
@@ -4396,16 +4396,6 @@
 ],
 "bow": [
 {
-"id": "wf_8dd013b864",
-"kind": "consequence",
-"text": "The bow leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"code": "sheep.interactwith(bow){ bow.receives(sheep.number); bow.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_2afdd220c2",
 "kind": "consequence",
 "text": "The bow leaves with a Morir note with Kunle's name and 'container number' on it.",
@@ -4444,6 +4434,16 @@
 "run": "run-0bd7c0",
 "card": "w4",
 "other": "cup"
+},
+{
+"id": "wf_238705a933",
+"kind": "consequence",
+"text": "The bow now remembers the bicycle: Bicycle receives agbada.joke.",
+"code": "bicycle.interactwith(bow){ bow.receives(bicycle.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15",
+"other": "bicycle"
 }
 ],
 "crown": [
@@ -24369,39 +24369,6 @@
 },
 "consequences": [
 {
-"id": "wf_018f537dba",
-"ts": "2026-12-11T05:21:24-0500",
-"a": "apapa_container_yard",
-"b": "omo",
-"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.something); }",
-"text": "The omo now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wf_ff364fc9c9",
-"ts": "2026-12-11T05:23:19-0500",
-"a": "morir",
-"b": "chair",
-"code": "morir.interactwith(chair){ chair.receives(morir.number); chair.remembers(kunle, 'container number'); }",
-"text": "The chair leaves with a Morir note with Kunle's name and 'container number' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
-"id": "wf_92998c0994",
-"ts": "2026-12-11T05:39:48-0500",
-"a": "bow",
-"b": "agbada",
-"code": "bow.interactwith(agbada){ agbada.receives(bow.something); }",
-"text": "The agbada now remembers the bow: Bow interacts with ats.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15"
-},
-{
 "id": "wt_3aabce2c92",
 "ts": "2026-12-11T05:42:34-0500",
 "a": null,
@@ -24807,6 +24774,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_b009aa85c3",
+"ts": "2026-12-11T08:56:14-0500",
+"a": "apapa_container_yard",
+"b": "ats",
+"code": "apapa_container_yard.interactwith(ats){ ats.receives(apapa_container_yard.something); }",
+"text": "The ats now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37"
+},
+{
+"id": "wf_238705a933",
+"ts": "2026-12-11T08:59:04-0500",
+"a": "bicycle",
+"b": "bow",
+"code": "bicycle.interactwith(bow){ bow.receives(bicycle.something); }",
+"text": "The bow now remembers the bicycle: Bicycle receives agbada.joke.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
+},
+{
+"id": "wf_67aae0150a",
+"ts": "2026-12-11T09:01:55-0500",
+"a": "bow",
+"b": "matches",
+"code": "bow.interactwith(matches){ matches.receives(bow.something); }",
+"text": "The matches now remembers the bow: Bow interacts with ats.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j15"
 }
 ],
 "memories": [
@@ -24910,5 +24910,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T08:36:51-0500"
+"updated": "2026-12-11T09:01:55-0500"
 }
