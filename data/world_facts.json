@@ -1008,16 +1008,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_ef8bdb2f3f",
-"kind": "consequence",
-"text": "The red white cap leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"code": "danfo_stuck_third.interactwith(red_white_cap){ red_white_cap.receives(danfo_stuck_third.hand); red_white_cap.remembers(titi, 'hand'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "danfo_stuck_third"
-},
-{
 "id": "wf_46e32fc0f8",
 "kind": "consequence",
 "text": "The red white cap now remembers the cell phone: Cell phone receives life.mid.",
@@ -1046,6 +1036,16 @@
 "run": "run-0bd7c0",
 "card": "w18",
 "other": "chair"
+},
+{
+"id": "wf_14b7f68a76",
+"kind": "consequence",
+"text": "The red white cap now remembers the ats: Ats give dye: now. 🤣🤣🤣🤣! she won't go dye.",
+"code": "ats.interactwith(red_white_cap){ red_white_cap.receives(ats.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j28",
+"other": "ats"
 },
 {
 "id": "wt_1115_2356_c",
@@ -4292,16 +4292,6 @@
 ],
 "omo": [
 {
-"id": "wf_018f537dba",
-"kind": "consequence",
-"text": "The omo now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37",
-"other": "apapa_container_yard"
-},
-{
 "id": "wf_7596281175",
 "kind": "consequence",
 "text": "The streetlights ends up with the omo, still all dead since 7:35pm.",
@@ -4340,6 +4330,16 @@
 "run": "run-0bd7c0",
 "card": "w4",
 "other": "cup"
+},
+{
+"id": "wf_453208920e",
+"kind": "consequence",
+"text": "The omo leaves with a Morir note with Kunle's name and 'container number' on it.",
+"code": "morir.interactwith(omo){ omo.receives(morir.number); omo.remembers(kunle, 'container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 }
 ],
 "truth": [
@@ -24369,28 +24369,6 @@
 },
 "consequences": [
 {
-"id": "wt_f463325bc2",
-"ts": "2026-12-11T05:19:58-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(zuzu.spiritual); agbada.set('zuzu', 'cutting off her words');",
-"text": "ripple: agbada.receives(zuzu.spiritual); agbada.set('zuzu', 'cutting off her words');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wt_42934a5749",
-"ts": "2026-12-11T05:19:58-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(apapa_container_yard.abi); zuzu.set('state', 'dey see am too abi, to your left would be wrong');",
-"text": "ripple: zuzu.receives(apapa_container_yard.abi); zuzu.set('state', 'dey see am too abi, to your left would be wrong');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
 "id": "wf_018f537dba",
 "ts": "2026-12-11T05:21:24-0500",
 "a": "apapa_container_yard",
@@ -24807,6 +24785,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w4"
+},
+{
+"id": "wf_14b7f68a76",
+"ts": "2026-12-11T08:32:10-0500",
+"a": "ats",
+"b": "red_white_cap",
+"code": "ats.interactwith(red_white_cap){ red_white_cap.receives(ats.something); }",
+"text": "The red white cap now remembers the ats: Ats give dye: now. 🤣🤣🤣🤣! she won't go dye.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j28"
+},
+{
+"id": "wf_453208920e",
+"ts": "2026-12-11T08:36:51-0500",
+"a": "morir",
+"b": "omo",
+"code": "morir.interactwith(omo){ omo.receives(morir.number); omo.remembers(kunle, 'container number'); }",
+"text": "The omo leaves with a Morir note with Kunle's name and 'container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -24910,5 +24910,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T08:29:13-0500"
+"updated": "2026-12-11T08:36:51-0500"
 }
