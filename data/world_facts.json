@@ -4396,16 +4396,6 @@
 ],
 "bow": [
 {
-"id": "wf_2afdd220c2",
-"kind": "consequence",
-"text": "The bow leaves with a Morir note with Kunle's name and 'container number' on it.",
-"code": "morir.interactwith(bow){ bow.receives(morir.number); bow.remembers(kunle, 'container number'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "morir"
-},
-{
 "id": "wf_303a3d7350",
 "kind": "consequence",
 "text": "The bow now remembers the red white cap: Red white cap interacts with titi.",
@@ -4444,6 +4434,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_ff4a5c0d1f",
+"kind": "consequence",
+"text": "The bow leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(bow){ bow.receives(danfo_stuck_third.hand); bow.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "crown": [
@@ -24369,17 +24369,6 @@
 },
 "consequences": [
 {
-"id": "wt_3cc2e76c25",
-"ts": "2026-12-11T05:42:34-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(zuzu.zuzu); apapa_container_yard.set('zuzu', 'used to be');",
-"text": "ripple: apapa_container_yard.receives(zuzu.zuzu); apapa_container_yard.set('zuzu', 'used to be');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38"
-},
-{
 "id": "wt_7e50f81d6c",
 "ts": "2026-12-11T05:42:34-0500",
 "a": null,
@@ -24807,6 +24796,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17"
+},
+{
+"id": "wf_ff4a5c0d1f",
+"ts": "2026-12-11T12:07:25-0500",
+"a": "danfo_stuck_third",
+"b": "bow",
+"code": "danfo_stuck_third.interactwith(bow){ bow.receives(danfo_stuck_third.hand); bow.remembers(titi, 'hand'); }",
+"text": "The bow leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -24910,5 +24910,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T10:31:53-0500"
+"updated": "2026-12-11T12:07:25-0500"
 }
