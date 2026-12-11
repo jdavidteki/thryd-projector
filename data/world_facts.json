@@ -1060,16 +1060,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_c3ccf2f24f",
-"kind": "consequence",
-"text": "The streetlights now remembers the bird: Someone at the projector saw the bird gets tangled up with the mouth big figure.",
-"code": "bird.interactwith(streetlights){ streetlights.receives(bird.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": "bird"
-},
-{
 "id": "wf_5722e28fba",
 "kind": "consequence",
 "text": "The streetlights now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
@@ -1108,18 +1098,28 @@
 "run": "run-0bd7c0",
 "card": "j37",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_dc93f1b017",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
+"code": "wsr.interactwith(streetlights){ streetlights.receives(wsr.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "wsr"
 }
 ],
 "kerosene_lamp": [
 {
-"id": "wf_56a45aaf58",
+"id": "wf_f43a448e00",
 "kind": "consequence",
-"text": "The kerosene lamp now remembers the ats: Ats give dye: now. 🤣🤣🤣🤣! she won't go dye.",
-"code": "ats.interactwith(kerosene_lamp){ kerosene_lamp.receives(ats.something); }",
+"text": "The kerosene lamp now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"code": "apapa_container_yard.interactwith(kerosene_lamp){ kerosene_lamp.receives(apapa_container_yard.something); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "j28",
-"other": "ats"
+"card": "j37",
+"other": "apapa_container_yard"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -24409,28 +24409,6 @@
 },
 "consequences": [
 {
-"id": "wt_6717164fdb",
-"ts": "2026-12-11T05:42:34-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(apapa_container_yard.asking); zuzu.set('state', 'has some bright ideas for us');",
-"text": "ripple: zuzu.receives(apapa_container_yard.asking); zuzu.set('state', 'has some bright ideas for us');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38"
-},
-{
-"id": "wf_2b663ab05b",
-"ts": "2026-12-11T05:53:36-0500",
-"a": "matches",
-"b": "agbada",
-"code": "matches.interactwith(agbada){ matches.db.copyto(agbada); agbada.keeps(matches, 'matches, still found'); }",
-"text": "The matches ends up with the agbada, still found.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
 "id": "wf_f2b951f8b9",
 "ts": "2026-12-11T05:55:29-0500",
 "a": "agbada",
@@ -24847,6 +24825,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w28"
+},
+{
+"id": "wf_f43a448e00",
+"ts": "2026-12-11T16:52:31-0500",
+"a": "apapa_container_yard",
+"b": "kerosene_lamp",
+"code": "apapa_container_yard.interactwith(kerosene_lamp){ kerosene_lamp.receives(apapa_container_yard.something); }",
+"text": "The kerosene lamp now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37"
+},
+{
+"id": "wf_dc93f1b017",
+"ts": "2026-12-11T16:54:26-0500",
+"a": "wsr",
+"b": "streetlights",
+"code": "wsr.interactwith(streetlights){ streetlights.receives(wsr.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24950,5 +24950,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T16:32:17-0500"
+"updated": "2026-12-11T16:54:26-0500"
 }
