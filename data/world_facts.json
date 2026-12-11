@@ -800,16 +800,6 @@
 ],
 "pure_water_cooler": [
 {
-"id": "wf_a1da681c53",
-"kind": "consequence",
-"text": "The pure water cooler leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"code": "sheep.interactwith(pure_water_cooler){ pure_water_cooler.receives(sheep.number); pure_water_cooler.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_a6a0307e6e",
 "kind": "consequence",
 "text": "The pure water cooler leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
@@ -838,6 +828,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "danfo_stuck_third"
+},
+{
+"id": "wf_b33a63d5fb",
+"kind": "consequence",
+"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "wsr.interactwith(pure_water_cooler){ pure_water_cooler.receives(wsr.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "wsr"
 },
 {
 "id": "wt_61e16c7796",
@@ -24277,17 +24277,6 @@
 },
 "consequences": [
 {
-"id": "wt_a91cef4b82",
-"ts": "2026-12-11T04:55:45-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(echo.act); zuzu.set('zuzu', 'modern reverberations');",
-"text": "ripple: zuzu.receives(echo.act); zuzu.set('zuzu', 'modern reverberations');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j35"
-},
-{
 "id": "wt_eef938282b",
 "ts": "2026-12-11T04:55:45-0500",
 "a": null,
@@ -24715,6 +24704,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j37"
+},
+{
+"id": "wf_b33a63d5fb",
+"ts": "2026-12-11T06:35:33-0500",
+"a": "wsr",
+"b": "pure_water_cooler",
+"code": "wsr.interactwith(pure_water_cooler){ pure_water_cooler.receives(wsr.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
+"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24818,5 +24818,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T06:27:17-0500"
+"updated": "2026-12-11T06:35:34-0500"
 }
