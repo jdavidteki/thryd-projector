@@ -77345,12 +77345,12 @@
      ],
      "consequence": "The talk turns back to defensive, and somebody asks if that is the real reason.",
      "consequence_job": "j2",
-     "resolved": "story.love(what=defensive:Thing) from j1",
+     "resolved": "story.love(what=isl:Thing) from j1",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "defensive",
+       "instance": "isl",
        "from_run": "run-fa5946",
        "from_job": "j1",
        "source": "pick"
@@ -77742,7 +77742,7 @@
     }
    ],
    "faded": false,
-   "last_run": null
+   "last_run": "run-fa5946"
   },
   "story.fight": {
    "object": "story",
@@ -77816,7 +77816,7 @@
     }
    ],
    "faded": false,
-   "last_run": null
+   "last_run": "run-fa5946"
   },
   "story.find": {
    "object": "story",
@@ -77914,7 +77914,7 @@
     }
    ],
    "faded": false,
-   "last_run": null
+   "last_run": "run-fa5946"
   },
   "twgs.give": {
    "object": "twgs",
@@ -78009,6 +78009,295 @@
      "run": "run-0bd7c0",
      "job": "j35",
      "at": "2026-12-11T04:55:45-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-fa5946"
+  },
+  "key.meets": {
+   "object": "key",
+   "method": "meets",
+   "args": [
+    "defensive"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j4",
+    "card": "w4",
+    "title": "key.meets(defensive)",
+    "emoji": "🐌",
+    "at": "2026-12-11T08:16:11-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "key.meets(defensive)",
+     "emoji": "🐌",
+     "arg": "defensive",
+     "run": "run-fa5946",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "you talk about love as if (with key)",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You are perched on the arm of the couch, the cassette still in Titi's hand, when the doorbell rings at seven sharp.",
+     "consequence_job": "j5",
+     "resolved": "key.meets(what=defensive:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "defensive",
+       "from_run": "run-fa5946",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "defensive",
+      "first_run": "run-fa5946",
+      "first_job": "j1"
+     }
+    ],
+    "text": "meets(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "freak.meets",
+     "title": "freak.meets(broken)",
+     "run": "run-10dc",
+     "job": "j24",
+     "at": "2026-12-02T01:16:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "production.meets",
+     "title": "production.meets(pure_water_cooler)",
+     "run": "run-10dc",
+     "job": "j20",
+     "at": "2026-12-01T22:41:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.meets",
+     "title": "god.meets(pure_water_cooler)",
+     "run": "run-10dc",
+     "job": "j19",
+     "at": "2026-12-01T20:02:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.meets",
+     "title": "seniorboys.meets(pure_water_cooler)",
+     "run": "run-10dc",
+     "job": "j18",
+     "at": "2026-12-01T19:53:43-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "letter.love": {
+   "object": "letter",
+   "method": "love",
+   "args": [
+    "read"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j4",
+    "card": "w4",
+    "title": "letter.love(read)",
+    "emoji": "🧂",
+    "at": "2026-12-11T08:16:11-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "letter.love(read)",
+     "emoji": "🧂",
+     "arg": "read",
+     "run": "run-fa5946",
+     "job": "j4",
+     "tweets": [],
+     "consequence": "📖 Now: He turns it over, reads the faded label, and says he knows exactly where it came from.",
+     "consequence_job": "j5",
+     "resolved": "letter.love(what=read:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "read",
+       "from_run": "run-fa5946",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "read",
+      "first_run": "run-fa5946",
+      "first_job": "j4"
+     }
+    ],
+    "text": "love(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "story.love",
+     "title": "story.love(defensive)",
+     "run": "run-fa5946",
+     "job": "j1",
+     "at": "2026-12-11T06:25:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "goldman.love",
+     "title": "goldman.love(sachs)",
+     "run": "run-6fb0c0",
+     "job": "j25",
+     "at": "2026-12-07T03:56:18-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "humble.love",
+     "title": "humble.love(loop)",
+     "run": "run-6fb0c0",
+     "job": "j24",
+     "at": "2026-12-07T02:54:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "family.love",
+     "title": "family.love(car)",
+     "run": "run-6fb0c0",
+     "job": "j22",
+     "at": "2026-12-07T01:05:26-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "oyinboman.arrivesat": {
+   "object": "oyinboman",
+   "method": "arrivesat",
+   "args": [
+    "broda"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j4",
+    "card": "w4",
+    "title": "oyinboman.arrivesat(broda)",
+    "emoji": "🦀",
+    "at": "2026-12-11T08:16:11-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "oyinboman.arrivesat(broda)",
+     "emoji": "🦀",
+     "arg": "broda",
+     "run": "run-fa5946",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "- my broda pls are you an #oyinboman?",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: You are perched on the arm of the couch, the cassette still in Titi's hand, when the doorbell rings at seven sharp.",
+     "consequence_job": "j5",
+     "resolved": "oyinboman.arrivesat(what=broda:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "broda",
+       "from_run": "run-fa5946",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "broda",
+      "first_run": "run-fa5946",
+      "first_job": "j4"
+     }
+    ],
+    "text": "arrivesat(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "god.arrivesat",
+     "title": "god.arrivesat(seniorgehs)",
+     "run": "run-10dc",
+     "job": "j27",
+     "at": "2026-12-02T04:53:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.arrivesat",
+     "title": "thryd.arrivesat(juniorboys)",
+     "run": "run-10dc",
+     "job": "j20",
+     "at": "2026-12-01T22:41:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "msbr.arrivesat",
+     "title": "msbr.arrivesat(biology)",
+     "run": "run-10dc",
+     "job": "j19",
+     "at": "2026-12-01T20:02:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wynwood.arrivesat",
+     "title": "wynwood.arrivesat(hugging)",
+     "run": "run-10dc",
+     "job": "j17",
+     "at": "2026-12-01T19:46:29-05:00",
      "why": "same method"
     }
    ],
@@ -83780,7 +84069,8 @@
   ],
   "key": [
    "key.receives",
-   "key.set"
+   "key.set",
+   "key.meets"
   ],
   "key_person_figure": [
    "person.rest"
@@ -83884,7 +84174,8 @@
   ],
   "letter": [
    "letter.hide",
-   "letter.receives"
+   "letter.receives",
+   "letter.love"
   ],
   "lez": [
    "lez.anada",
@@ -84341,7 +84632,8 @@
    "oyinboman.ask",
    "oyinboman.interactwith",
    "oyinboman.remembers",
-   "oyinboman.tucks"
+   "oyinboman.tucks",
+   "oyinboman.arrivesat"
   ],
   "pai": [
    "pai.receives"
@@ -88541,6 +88833,14 @@
     "title": "426. 360⁰",
     "funcs": [
      "something.fill"
+    ]
+   },
+   {
+    "scope": "safe",
+    "from": "5368d7219260",
+    "title": "1205. rokokun",
+    "funcs": [
+     "oyinboman.arrivesat"
     ]
    },
    {
@@ -110859,6 +111159,9 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "oyinboman.arrivesat",
+     "letter.love",
+     "key.meets",
      "twgs.give",
      "story.find",
      "story.fight",
@@ -114221,6 +114524,16 @@
     ]
    }
   ],
+  "rokokun_figure": [
+   {
+    "scope": "safe",
+    "from": "5368d7219260",
+    "title": "1205. rokokun",
+    "funcs": [
+     "oyinboman.arrivesat"
+    ]
+   }
+  ],
   "ronke": [
    {
     "scope": "run",
@@ -114865,6 +115178,9 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "oyinboman.arrivesat",
+     "letter.love",
+     "key.meets",
      "twgs.give",
      "story.find",
      "story.fight",
@@ -116911,6 +117227,16 @@
     "title": "829. a day in the life of god",
     "funcs": [
      "[nau,god].map"
+    ]
+   }
+  ],
+  "talk_about_love_figure": [
+   {
+    "scope": "safe",
+    "from": "e0a32c5d1c51",
+    "title": "you talk about love as if",
+    "funcs": [
+     "key.meets"
     ]
    }
   ],
@@ -123240,7 +123566,10 @@
     "story.dance",
     "story.fight",
     "story.find",
-    "twgs.give"
+    "twgs.give",
+    "key.meets",
+    "letter.love",
+    "oyinboman.arrivesat"
    ]
   },
   "run-febe": {
@@ -123400,7 +123729,10 @@
     "story.dance",
     "story.fight",
     "story.find",
-    "twgs.give"
+    "twgs.give",
+    "key.meets",
+    "letter.love",
+    "oyinboman.arrivesat"
    ],
    "runs": [
     "run-fa5946"
@@ -124821,6 +125153,13 @@
    "title": "even 2 centimeters to your left would be wrong!",
    "funcs": [
     "thryd.catch"
+   ],
+   "runs": []
+  },
+  "5368d7219260": {
+   "title": "1205. rokokun",
+   "funcs": [
+    "oyinboman.arrivesat"
    ],
    "runs": []
   },
@@ -127362,6 +127701,13 @@
    ],
    "runs": []
   },
+  "e0a32c5d1c51": {
+   "title": "you talk about love as if",
+   "funcs": [
+    "key.meets"
+   ],
+   "runs": []
+  },
   "e11e462c320c": {
    "title": "515. picture perfect",
    "funcs": [
@@ -128510,6 +128856,9 @@
   "1*DUBqUOO0slEd39P9RiD30Q.gif": [
    "ef623c79ddb7"
   ],
+  "1*y2OblDRMr03XlxqOvyRH8A.gif": [
+   "e0a32c5d1c51"
+  ],
   "1*MMxIXU2wvk9kjvRzMy31qA.gif": [
    "e654ba2df27a"
   ],
@@ -129185,6 +129534,9 @@
   ],
   "1*11oRJiih2OeYmE4v5HAF7A.gif": [
    "290e162c303f"
+  ],
+  "1*cXwOvJ7-We01zeu9VAQQ3A.gif": [
+   "5368d7219260"
   ],
   "1*TRunYSSz66HL7NO-ZkLOtg.gif": [
    "55f46fe3bc3b"
@@ -130483,6 +130835,12 @@
     "290a2a042a07"
    ]
   },
+  "1*cXwOvJ7-We01zeu9VAQQ3A.gif": {
+   "runs": [],
+   "safes": [
+    "5368d7219260"
+   ]
+  },
   "1*yGiZLqk4a8lrxbZRYoRMiA.gif": {
    "runs": [],
    "safes": [
@@ -130517,6 +130875,12 @@
    "runs": [],
    "safes": [
     "7cc3dcbddb18"
+   ]
+  },
+  "1*y2OblDRMr03XlxqOvyRH8A.gif": {
+   "runs": [],
+   "safes": [
+    "e0a32c5d1c51"
    ]
   },
   "1*lswoY_MumGtBibYjg9n9NQ.gif": {
@@ -131944,7 +132308,8 @@
   ],
   "key": [
    "key.receives",
-   "key.set"
+   "key.set",
+   "key.meets"
   ],
   "king": [
    "king.remembers",
@@ -132007,7 +132372,8 @@
   ],
   "letter": [
    "letter.hide",
-   "letter.receives"
+   "letter.receives",
+   "letter.love"
   ],
   "lez": [
    "lez.anada",
@@ -132285,7 +132651,8 @@
    "oyinboman.ask",
    "oyinboman.interactwith",
    "oyinboman.remembers",
-   "oyinboman.tucks"
+   "oyinboman.tucks",
+   "oyinboman.arrivesat"
   ],
   "pai": [
    "pai.receives"
@@ -134337,6 +134704,9 @@
   ],
   "run-fa5946": [
    "eiti",
+   "key",
+   "letter",
+   "oyinboman",
    "room",
    "story",
    "twgs"
@@ -134368,5 +134738,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-11T08:04:17-05:00"
+ "updated": "2026-12-11T08:16:19-05:00"
 }

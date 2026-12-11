@@ -3906,16 +3906,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_a2d61a25c3",
-"kind": "consequence",
-"text": "The oyinboman now remembers the tie: Someone at the projector saw the tie meets the cardi king women.",
-"code": "tie.interactwith(oyinboman){ oyinboman.receives(tie.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w14",
-"other": "tie"
-},
-{
 "id": "wf_710d62fd27",
 "kind": "consequence",
 "text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3953,6 +3943,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j29",
+"other": null
+},
+{
+"id": "wt_ab1b2c50d7",
+"kind": "state",
+"text": "Oyinboman arrivesat broda: broda pls are you an oyinboman",
+"code": "oyinboman.arrivesat(broda);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
 "other": null
 }
 ],
@@ -4396,16 +4396,6 @@
 ],
 "bow": [
 {
-"id": "wt_cc88583888",
-"kind": "state",
-"text": "Bow interacts with ats.",
-"code": "bow.interactwith(ats);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15",
-"other": null
-},
-{
 "id": "wf_8dd013b864",
 "kind": "consequence",
 "text": "The bow leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
@@ -4444,6 +4434,16 @@
 "run": "run-0bd7c0",
 "card": "w33",
 "other": "laptop"
+},
+{
+"id": "wf_710ece83fc",
+"kind": "consequence",
+"text": "The bow now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"code": "cup.interactwith(bow){ bow.receives(cup.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w4",
+"other": "cup"
 }
 ],
 "crown": [
@@ -7544,6 +7544,16 @@
 "other": null
 },
 {
+"id": "wt_24b4fca102",
+"kind": "state",
+"text": "Letter love read: out loud to an empty deck",
+"code": "letter.love(read);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
+},
+{
 "id": "wt_8ef6f98172",
 "kind": "consequence",
 "text": "Marisol's letter is no longer in her bag. It has ended up in Dez's room, folded, still unopened.",
@@ -10044,26 +10054,6 @@
 ],
 "cooler": [
 {
-"id": "wt_b8b0059069",
-"kind": "consequence",
-"text": "At the office the cooler lid stays shut: Mama Ronke, who sniffed the cooler at the border the day before, keeps a hand on it through 11 rests in one meeting.",
-"code": "mamaronke.interactwith(cooler){ cooler.receives(mamaronke.sniff); cooler.set('lid','shut, Mama Ronke kept a hand on it through 11 rests in one meeting'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24",
-"other": "mamaronke"
-},
-{
-"id": "wt_7adce09874",
-"kind": "consequence",
-"text": "The draughtsman carries the envelope back to the office still sealed, so Mama Ronke lifts the cooler lid again and pours water for the visitors.",
-"code": "the_draughtsman.interactwith(cooler){ cooler.receives(the_draughtsman.envelope); … }",
-"author": "cos",
-"run": "run-175d",
-"card": "j13",
-"other": "draughtsman"
-},
-{
 "id": "wt_9ccbe9f4c4",
 "kind": "consequence",
 "text": "ripple: cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
@@ -10092,6 +10082,26 @@
 "run": "run-b9b963",
 "card": "j22",
 "other": "ejiro"
+},
+{
+"id": "wt_2e2f5b48cc",
+"kind": "consequence",
+"text": "ripple: cooler.receives(oyinboman.broda); cooler.set('broda', 'broda pls are you an oyinboman');",
+"code": "cooler.receives(oyinboman.broda); cooler.set('broda', 'broda pls are you an oyinboman');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_0544956d2d",
+"kind": "consequence",
+"text": "ripple: cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
+"code": "cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
 }
 ],
 "teach": [
@@ -12084,26 +12094,6 @@
 ],
 "person": [
 {
-"id": "wt_3818c26f04",
-"kind": "func_call",
-"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
-"code": "person.rest('morir');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
-"id": "wt_07a627df2d",
-"kind": "func_call",
-"text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
-"code": "person.rest('morir');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
 "id": "wt_9bf1d430b1",
 "kind": "func_call",
 "text": "Someone at the projector tapped the danfo stuck third subject and called person.rest(what=morir:Thing) from j4, first seated in run-788e05 j4.",
@@ -12131,6 +12121,26 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w33",
+"other": null
+},
+{
+"id": "wt_42ebcbbd4b",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cardi king women figure and called person.rest(what=ignite:Thing) from j39, first seated in run-788e05 j4.",
+"code": "person.rest('ignite');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_2815f9cb30",
+"kind": "state",
+"text": "Person stops for ignite: a pause in what they were doing. (light)",
+"code": "person.rest('ignite');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
 "other": null
 }
 ],
@@ -19112,6 +19122,16 @@
 "run": "run-0bd7c0",
 "card": "j39",
 "other": null
+},
+{
+"id": "wt_a4431c5049",
+"kind": "state",
+"text": "Key meets defensive.",
+"code": "key.meets(defensive);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
 }
 ],
 "evidence": [
@@ -21208,36 +21228,6 @@
 ],
 "man": [
 {
-"id": "wt_758035f536",
-"kind": "state",
-"text": "Man tucks clueless: excited white man! haha",
-"code": "man.tucks(clueless);",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j20",
-"other": null
-},
-{
-"id": "wt_cd19c8df1e",
-"kind": "consequence",
-"text": "ripple: man.receives(african.show); man.set('show', 'nobody wants');",
-"code": "man.receives(african.show); man.set('show', 'nobody wants');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26",
-"other": null
-},
-{
-"id": "wt_5dafd3c3bc",
-"kind": "state",
-"text": "Man receives agbada.grok.",
-"code": "man.receives(agbada.grok);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_04011c5546",
 "kind": "state",
 "text": "Man sets young: has some bright ideas for us",
@@ -21256,6 +21246,36 @@
 "run": "run-0bd7c0",
 "card": "j39",
 "other": null
+},
+{
+"id": "wt_e492b5e981",
+"kind": "func_call",
+"text": "Someone at the projector tapped the danfo stuck third subject and called man.set(what=morir:Thing) from j4 from its agenda run-0bd7c0, first seated in run-0bd7c0 j38.",
+"code": "man.set('morir');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_b0dfe4d3ac",
+"kind": "state",
+"text": "Man sets morir. (state-only)",
+"code": "man.set('morir');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_27cd898b58",
+"kind": "state",
+"text": "man and morir are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "man.set('morir');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": "morir"
 }
 ],
 "you": [
@@ -23278,26 +23298,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_5e9600e148",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=biology:Thing) from j27).",
-"code": "abeokutakodes.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_c04e420ad1",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because wife.set(what=egbe:Thing)).",
-"code": "abeokutakodes.hears(yaba_bookshop_subject_second, 'set');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_92cf22e564",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=biology:Thing) from j27).",
@@ -23325,6 +23325,26 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j36",
+"other": null
+},
+{
+"id": "wt_ea86723b4f",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because man.set(what=morir:Thing) from j4).",
+"code": "abeokutakodes.hears(danfo_stuck_third_subject, 'set');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_2e7e02f77c",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=ignite:Thing) from j39).",
+"code": "abeokutakodes.hears(cardi_king_women_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
 "other": null
 }
 ],
@@ -23462,26 +23482,6 @@
 ],
 "accra": [
 {
-"id": "wt_b0843a49d1",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
-"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
-"id": "wt_3a7438a371",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
-"code": "accra.hears(danfo_stuck_third_subject, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
 "id": "wt_b1616ad1e3",
 "kind": "func_call",
 "text": "The accra hears it (because person.rest(what=morir:Thing) from j4).",
@@ -23509,6 +23509,26 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w33",
+"other": null
+},
+{
+"id": "wt_0d267b6740",
+"kind": "func_call",
+"text": "The accra hears it (because man.set(what=morir:Thing) from j4).",
+"code": "accra.hears(danfo_stuck_third_subject, 'set');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_78cec3e033",
+"kind": "func_call",
+"text": "The accra hears it (because person.rest(what=ignite:Thing) from j39).",
+"code": "accra.hears(cardi_king_women_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
 "other": null
 }
 ],
@@ -23586,26 +23606,6 @@
 ],
 "african": [
 {
-"id": "wt_9192f58f7b",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
-"code": "african.hears(danfo_stuck_third_subject, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
-"id": "wt_3909ae448b",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
-"code": "african.hears(danfo_stuck_third_subject, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
 "id": "wt_cc9073fba0",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=morir:Thing) from j4).",
@@ -23633,6 +23633,26 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w33",
+"other": null
+},
+{
+"id": "wt_f38de1917d",
+"kind": "func_call",
+"text": "The african hears it (because man.set(what=morir:Thing) from j4).",
+"code": "african.hears(danfo_stuck_third_subject, 'set');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
+"other": null
+},
+{
+"id": "wt_500e96e727",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=ignite:Thing) from j39).",
+"code": "african.hears(cardi_king_women_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w4",
 "other": null
 }
 ],
@@ -24272,16 +24292,6 @@
 ],
 "story": [
 {
-"id": "wt_7f151cbbc3",
-"kind": "state",
-"text": "Story leave longing: dey where you leave us",
-"code": "story.leave(longing);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j2",
-"other": null
-},
-{
 "id": "wt_9d6c2c0069",
 "kind": "state",
 "text": "Story give pride: oluwa say neva",
@@ -24320,6 +24330,16 @@
 "run": "run-fa5946",
 "card": "j3",
 "other": null
+},
+{
+"id": "wt_b7aa087506",
+"kind": "consequence",
+"text": "ripple: story.receives(key.defensive); story.set('defensive', 'about love as if (with key)');",
+"code": "story.receives(key.defensive); story.set('defensive', 'about love as if (with key)');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
 }
 ],
 "dapo_just_won": [
@@ -24333,53 +24353,21 @@
 "card": "j6",
 "other": "notnotnotnotyn_dec"
 }
+],
+"dust": [
+{
+"id": "wt_1fa67fc1bc",
+"kind": "state",
+"text": "Dust setnumparticleses 67900. (state-only)",
+"code": "dust.setnumparticles('67900');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_d4660273ea",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "apapa_container_yard",
-"code": "apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'a letter from a real ministry, been close before he went home');",
-"text": "ripple: apapa_container_yard.receives(agbada.zuzu); apapa_container_yard.set('zuzu', 'a letter from a real ministry, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
-"id": "wt_0b030e3484",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "bicycle",
-"code": "bicycle.receives(apapa_container_yard.zuzu); bicycle.set('asking', 'a letter from a real ministry, been close before he went home');",
-"text": "ripple: bicycle.receives(apapa_container_yard.zuzu); bicycle.set('asking', 'a letter from a real ministry, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
-"id": "wf_a7f7342006",
-"ts": "2026-12-11T05:10:23-0500",
-"a": "chair",
-"b": "red_white_cap",
-"code": "chair.interactwith(red_white_cap){ red_white_cap.receives(chair.something); }",
-"text": "The red white cap now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w18"
-},
-{
-"id": "wt_855b11c824",
-"ts": "2026-12-11T05:19:58-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(poetry.centimeters); zuzu.set('zuzu', 'now you can see, to your left would be wrong');",
-"text": "ripple: zuzu.receives(poetry.centimeters); zuzu.set('zuzu', 'now you can see, to your left would be wrong');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
 {
 "id": "wt_21b341b5cc",
 "ts": "2026-12-11T05:19:58-0500",
@@ -24775,6 +24763,50 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w4"
+},
+{
+"id": "wf_710ece83fc",
+"ts": "2026-12-11T08:10:37-0500",
+"a": "cup",
+"b": "bow",
+"code": "cup.interactwith(bow){ bow.receives(cup.something); }",
+"text": "The bow now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w4"
+},
+{
+"id": "wt_2e2f5b48cc",
+"ts": "2026-12-11T08:16:12-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(oyinboman.broda); cooler.set('broda', 'broda pls are you an oyinboman');",
+"text": "ripple: cooler.receives(oyinboman.broda); cooler.set('broda', 'broda pls are you an oyinboman');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4"
+},
+{
+"id": "wt_b7aa087506",
+"ts": "2026-12-11T08:16:12-0500",
+"a": null,
+"b": "story",
+"code": "story.receives(key.defensive); story.set('defensive', 'about love as if (with key)');",
+"text": "ripple: story.receives(key.defensive); story.set('defensive', 'about love as if (with key)');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4"
+},
+{
+"id": "wt_0544956d2d",
+"ts": "2026-12-11T08:16:12-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
+"text": "ripple: cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j4"
 }
 ],
 "memories": [
@@ -24878,5 +24910,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T08:04:11-0500"
+"updated": "2026-12-11T08:16:13-0500"
 }
