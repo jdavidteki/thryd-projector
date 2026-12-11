@@ -7201,7 +7201,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "18757f9e43",
+   "head": "d0087a3996",
    "commits": [
     {
      "id": "85c87cb225",
@@ -13085,7 +13085,7 @@
      }
     },
     {
-     "id": "4e595a51ef",
+     "id": "2c6d037a90",
      "parent": "6d79378d42",
      "branch": "run-0bd7c0",
      "job": "j37",
@@ -13229,9 +13229,17 @@
         "code": "apapa_container_yard.interactwith(kerosene_lamp){ kerosene_lamp.receives(apapa_container_yard.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_c4ae6ed65c",
+        "object": "agbada",
+        "kind": "consequence",
+        "code": "apapa_container_yard.interactwith(agbada){ agbada.receives(apapa_container_yard.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 17,
+      "facts_total": 18,
       "functions": [
        {
         "func": "apapa_container_yard.appear",
@@ -13275,8 +13283,8 @@
      }
     },
     {
-     "id": "500424ead3",
-     "parent": "4e595a51ef",
+     "id": "e3445156ce",
+     "parent": "2c6d037a90",
      "branch": "run-0bd7c0",
      "job": "j38",
      "at": "2026-12-11T05:42:34-05:00",
@@ -13395,9 +13403,17 @@
         "code": "agbada.interactwith(kerosene_lamp){ kerosene_lamp.receives(agbada.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_9df4753135",
+        "object": "truth",
+        "kind": "consequence",
+        "code": "agbada.interactwith(truth){ truth.receives(agbada.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 14,
+      "facts_total": 15,
       "functions": [
        {
         "func": "zuzu.interactwith",
@@ -13437,8 +13453,8 @@
      }
     },
     {
-     "id": "18757f9e43",
-     "parent": "500424ead3",
+     "id": "d0087a3996",
+     "parent": "e3445156ce",
      "branch": "run-0bd7c0",
      "job": "j39",
      "at": "2026-12-11T06:03:56-05:00",
@@ -16029,7 +16045,7 @@
   },
   "run-fa5946": {
    "forked_from": "safe:0387a0088f62",
-   "head": "a39087b41a",
+   "head": "1c5b1f5ee2",
    "commits": [
     {
      "id": "eedea48d29",
@@ -16436,11 +16452,11 @@
      }
     },
     {
-     "id": "672f3d2b60",
+     "id": "de30d6e61a",
      "parent": "468ec2f65a",
      "branch": "run-fa5946",
      "job": "j5",
-     "at": "2026-12-11T13:16:35-0500",
+     "at": "2026-12-11T18:28:45-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -16788,16 +16804,340 @@
         "code": "beforesunrise.appear('yard');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_80314e44c1",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('morir');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 43,
+      "facts_total": 44,
+      "functions": [
+       {
+        "func": "mouth_big_figure.arrivesat",
+        "title": "mouth_big_figure.arrivesat(born)",
+        "op": "define"
+       },
+       {
+        "func": "true_love_figure.love",
+        "title": "true_love_figure.love(love)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "born",
+        "Thing"
+       ],
+       [
+        "love",
+        "Feeling"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d6fd481455",
+     "parent": "de30d6e61a",
+     "branch": "run-fa5946",
+     "job": "j6",
+     "at": "2026-12-11T18:29:39-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_ab79a80e1b",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('voice');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_2791a5b040",
+        "object": "anyway",
+        "kind": "func_call",
+        "code": "anyway.hears(cooler_subject_second, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_ab79a80e1b"
+       },
+       {
+        "id": "wt_e0a9532934",
+        "object": "baba",
+        "kind": "func_call",
+        "code": "baba.hears(cooler_subject_second, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_ab79a80e1b"
+       },
+       {
+        "id": "wt_b429e4f277",
+        "object": "because",
+        "kind": "func_call",
+        "code": "because.hears(cooler_subject_second, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_ab79a80e1b"
+       },
+       {
+        "id": "wt_bb58e06b25",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('voice');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0d959a6230",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('ignite');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_c0dd6a160b",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(pain_suffering_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_0d959a6230"
+       },
+       {
+        "id": "wt_1c0977f27f",
+        "object": "accra",
+        "kind": "func_call",
+        "code": "accra.hears(pain_suffering_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_0d959a6230"
+       },
+       {
+        "id": "wt_49da9c2f49",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(pain_suffering_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_0d959a6230"
+       },
+       {
+        "id": "wt_e245a14a7e",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('voice');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_13e472e332",
+        "object": "cooler_subject_second",
+        "kind": "func_call",
+        "code": "cooler_subject_second.hears(cooler_subject_third, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_e245a14a7e"
+       },
+       {
+        "id": "wt_bea38ff6b5",
+        "object": "anyway",
+        "kind": "func_call",
+        "code": "anyway.hears(cooler_subject_third, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_e245a14a7e"
+       },
+       {
+        "id": "wt_81e9668b07",
+        "object": "baba",
+        "kind": "func_call",
+        "code": "baba.hears(cooler_subject_third, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_e245a14a7e"
+       },
+       {
+        "id": "wt_21ad1cfdba",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('ignite');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_da7bcd7764",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(people_scene_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_21ad1cfdba"
+       },
+       {
+        "id": "wt_f654b3e6f6",
+        "object": "accra",
+        "kind": "func_call",
+        "code": "accra.hears(people_scene_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_21ad1cfdba"
+       },
+       {
+        "id": "wt_a3fce76706",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(people_scene_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_21ad1cfdba"
+       },
+       {
+        "id": "wt_a567d882ae",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('ignite');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_8eeaf32ff1",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(actual_end_boredom_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_a567d882ae"
+       },
+       {
+        "id": "wt_be0356a514",
+        "object": "accra",
+        "kind": "func_call",
+        "code": "accra.hears(actual_end_boredom_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_a567d882ae"
+       },
+       {
+        "id": "wt_7f01e2e754",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(actual_end_boredom_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_a567d882ae"
+       },
+       {
+        "id": "wt_758bbc8128",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('nigeria');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_3f42dd99eb",
+        "object": "blender",
+        "kind": "func_call",
+        "code": "blender.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_758bbc8128"
+       },
+       {
+        "id": "wt_e0111b72b9",
+        "object": "calla",
+        "kind": "func_call",
+        "code": "calla.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_758bbc8128"
+       },
+       {
+        "id": "wt_b3e67f952e",
+        "object": "code",
+        "kind": "func_call",
+        "code": "code.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_758bbc8128"
+       },
+       {
+        "id": "wt_13c841f31b",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('nigeria');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_166e2e9486",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('ignite');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_a5eed816da",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(omo_mummy_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_166e2e9486"
+       },
+       {
+        "id": "wt_aab435ca70",
+        "object": "accra",
+        "kind": "func_call",
+        "code": "accra.hears(omo_mummy_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_166e2e9486"
+       },
+       {
+        "id": "wt_0fe4c208e8",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(omo_mummy_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_166e2e9486"
+       },
+       {
+        "id": "wt_cf8ad1b989",
+        "object": "dez",
+        "kind": "func_call",
+        "code": "dez.stay('inside');",
+        "scope": "env",
+        "cause_id": null
+       },
+       {
+        "id": "wt_63df22185e",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(cell_phone, 'stay');",
+        "scope": "ripple",
+        "cause_id": "wt_cf8ad1b989"
+       },
+       {
+        "id": "wt_07c3c34d97",
+        "object": "accra",
+        "kind": "func_call",
+        "code": "accra.hears(cell_phone, 'stay');",
+        "scope": "ripple",
+        "cause_id": "wt_cf8ad1b989"
+       },
+       {
+        "id": "wt_665a8c8677",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(cell_phone, 'stay');",
+        "scope": "ripple",
+        "cause_id": "wt_cf8ad1b989"
+       },
+       {
+        "id": "wt_f285b2e94e",
+        "object": "dez",
+        "kind": "state",
+        "code": "dez.stay('inside');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 35,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "a39087b41a",
-     "parent": "672f3d2b60",
+     "id": "1c5b1f5ee2",
+     "parent": "d6fd481455",
      "branch": "run-fa5946",
      "job": "j14",
      "at": "2026-11-17T10:27:09-0500",
@@ -58162,9 +58502,9 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "1efc9a3f81",
-  "run-0bd7c0": "18757f9e43",
+  "run-0bd7c0": "d0087a3996",
   "run-ff3591": "fd4dae5a08",
-  "run-fa5946": "a39087b41a",
+  "run-fa5946": "1c5b1f5ee2",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
   "run-5a58c4": "98a1d231d4",
@@ -58193,6 +58533,6 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73"
  },
- "commits": 479,
- "updated": "2026-12-11T18:28:49-05:00"
+ "commits": 480,
+ "updated": "2026-12-11T18:37:16-05:00"
 }
