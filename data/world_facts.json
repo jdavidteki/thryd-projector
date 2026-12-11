@@ -1164,16 +1164,6 @@
 ],
 "matches": [
 {
-"id": "wf_f60cdf50cf",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"code": "wsr.interactwith(matches){ matches.receives(wsr.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "wsr"
-},
-{
 "id": "wf_b2d875b023",
 "kind": "consequence",
 "text": "The kerosene lamp ends up with the matches, still lit.",
@@ -1212,6 +1202,16 @@
 "run": "run-0bd7c0",
 "card": "j15",
 "other": "bow"
+},
+{
+"id": "wf_101519acd0",
+"kind": "consequence",
+"text": "The matches now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"code": "omo.interactwith(matches){ matches.receives(omo.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27",
+"other": "omo"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -24409,17 +24409,6 @@
 },
 "consequences": [
 {
-"id": "wf_f2b951f8b9",
-"ts": "2026-12-11T05:55:29-0500",
-"a": "agbada",
-"b": "streetlights",
-"code": "agbada.interactwith(streetlights){ streetlights.receives(agbada.something); }",
-"text": "The streetlights now remembers the agbada: Agbada remembers instead.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38"
-},
-{
 "id": "wf_7596281175",
 "ts": "2026-12-11T06:00:59-0500",
 "a": "streetlights",
@@ -24847,6 +24836,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_101519acd0",
+"ts": "2026-12-11T17:21:04-0500",
+"a": "omo",
+"b": "matches",
+"code": "omo.interactwith(matches){ matches.receives(omo.something); }",
+"text": "The matches now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w27"
 }
 ],
 "memories": [
@@ -24950,5 +24950,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T16:54:26-0500"
+"updated": "2026-12-11T17:21:04-0500"
 }
