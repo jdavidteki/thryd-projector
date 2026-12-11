@@ -2859,16 +2859,6 @@
 ],
 "chair": [
 {
-"id": "wf_4120bdf2e9",
-"kind": "consequence",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uncle_ebo.interactwith(chair){ chair.receives(uncle_ebo.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wf_75b1ff6f3e",
 "kind": "consequence",
 "text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2897,6 +2887,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "juss"
+},
+{
+"id": "wf_ff364fc9c9",
+"kind": "consequence",
+"text": "The chair leaves with a Morir note with Kunle's name and 'container number' on it.",
+"code": "morir.interactwith(chair){ chair.receives(morir.number); chair.remembers(kunle, 'container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 },
 {
 "id": "wt_d7412f0d94",
@@ -4297,16 +4297,6 @@
 ],
 "omo": [
 {
-"id": "wf_fc847dd91a",
-"kind": "consequence",
-"text": "The omo now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
-"code": "laptop.interactwith(omo){ omo.receives(laptop.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w22",
-"other": "laptop"
-},
-{
 "id": "wf_af3b0af98f",
 "kind": "consequence",
 "text": "The kerosene lamp ends up with the omo, still lit.",
@@ -4345,6 +4335,16 @@
 "run": "run-0bd7c0",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_018f537dba",
+"kind": "consequence",
+"text": "The omo now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37",
+"other": "apapa_container_yard"
 }
 ],
 "truth": [
@@ -24126,28 +24126,6 @@
 },
 "consequences": [
 {
-"id": "wf_f32912e1c9",
-"ts": "2026-12-10T11:23:23-0500",
-"a": "lekki_pharmacy",
-"b": "matches",
-"code": "lekki_pharmacy.interactwith(matches){ matches.receives(lekki_pharmacy.bag); matches.remembers(bisola, 'paper bag'); }",
-"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_472ddf30e8",
-"ts": "2026-12-10T11:32:59-0500",
-"a": "red_white_cap",
-"b": "kerosene_lamp",
-"code": "red_white_cap.interactwith(kerosene_lamp){ kerosene_lamp.receives(red_white_cap.something); }",
-"text": "The kerosene lamp now remembers the red white cap: Red white cap interacts with titi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j11"
-},
-{
 "id": "wf_14f88ae732",
 "ts": "2026-12-10T11:34:10-0500",
 "a": "lekki_pharmacy",
@@ -24564,6 +24542,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j37"
+},
+{
+"id": "wf_018f537dba",
+"ts": "2026-12-11T05:21:24-0500",
+"a": "apapa_container_yard",
+"b": "omo",
+"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.something); }",
+"text": "The omo now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37"
+},
+{
+"id": "wf_ff364fc9c9",
+"ts": "2026-12-11T05:23:19-0500",
+"a": "morir",
+"b": "chair",
+"code": "morir.interactwith(chair){ chair.receives(morir.number); chair.remembers(kunle, 'container number'); }",
+"text": "The chair leaves with a Morir note with Kunle's name and 'container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -24667,5 +24667,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T05:20:28-0500"
+"updated": "2026-12-11T05:23:19-0500"
 }
