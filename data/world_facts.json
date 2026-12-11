@@ -1894,16 +1894,6 @@
 ],
 "bicycle": [
 {
-"id": "wt_f45bafec3f",
-"kind": "consequence",
-"text": "ripple: bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
-"code": "bicycle.receives(bisola.state); bicycle.set('state', 'think i have your time, boss joke');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j16",
-"other": null
-},
-{
 "id": "wf_b8a5d4ac90",
 "kind": "consequence",
 "text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -1942,6 +1932,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "kweshon"
+},
+{
+"id": "wf_057b8cfec9",
+"kind": "consequence",
+"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "morir_r.interactwith(bicycle){ bicycle.receives(morir_r.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "morir_r"
 }
 ],
 "ronke": [
@@ -4218,16 +4218,6 @@
 ],
 "ats": [
 {
-"id": "wt_6b79bd0f9f",
-"kind": "consequence",
-"text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('alot', 'for 64 years before i came, been close before he went home');",
-"code": "ats.receives(apapa_container_yard.zuzu); ats.set('alot', 'for 64 years before i came, been close before he went home');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29",
-"other": null
-},
-{
 "id": "wt_76c0e2c349",
 "kind": "consequence",
 "text": "ripple: ats.receives(apapa_container_yard.zuzu); ats.set('grok', 'came back to collect the rest');",
@@ -4256,6 +4246,16 @@
 "run": "run-0bd7c0",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_99800895d7",
+"kind": "consequence",
+"text": "The ats now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(ats){ ats.receives(bird.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29",
+"other": "bird"
 },
 {
 "id": "wt_1e83690303",
@@ -24307,28 +24307,6 @@
 },
 "consequences": [
 {
-"id": "wt_0e91be3ea7",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(ats.state); zuzu.set('name', 'who dey zuzu for dye false, him in before retiring to hers');",
-"text": "ripple: zuzu.receives(ats.state); zuzu.set('name', 'who dey zuzu for dye false, him in before retiring to hers');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
-"id": "wt_865691b25e",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(abeokutakodes.tenk); actual_end_boredom_figure.set('nnb', 'abeokutakodes tenk');",
-"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.tenk); actual_end_boredom_figure.set('nnb', 'abeokutakodes tenk');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
 "id": "wt_273c788a8b",
 "ts": "2026-12-11T05:09:54-0500",
 "a": null,
@@ -24745,6 +24723,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j37"
+},
+{
+"id": "wf_99800895d7",
+"ts": "2026-12-11T06:51:23-0500",
+"a": "bird",
+"b": "ats",
+"code": "bird.interactwith(ats){ ats.receives(bird.something); }",
+"text": "The ats now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29"
+},
+{
+"id": "wf_057b8cfec9",
+"ts": "2026-12-11T06:53:17-0500",
+"a": "morir_r",
+"b": "bicycle",
+"code": "morir_r.interactwith(bicycle){ bicycle.receives(morir_r.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
+"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24848,5 +24848,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T06:41:26-0500"
+"updated": "2026-12-11T06:53:17-0500"
 }
