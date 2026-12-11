@@ -857,16 +857,6 @@
 ],
 "agbada": [
 {
-"id": "wt_7d2660bf03",
-"kind": "func_call",
-"text": "The agbada hears it (because person.rest(what=morir:Thing) from j4).",
-"code": "agbada.hears(danfo_stuck_third_subject, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
 "id": "wt_793a322baa",
 "kind": "consequence",
 "text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('zuzu', 'everybody know, the frame to see waz happening');",
@@ -904,6 +894,16 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w33",
+"other": null
+},
+{
+"id": "wt_dc54e90f11",
+"kind": "consequence",
+"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('alot', 'can\\'t look, will never see a like that, seniorgehs talks too');",
+"code": "agbada.receives(zuzu.zuzu); agbada.set('alot', 'can\\'t look, will never see a like that, seniorgehs talks too');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -1117,14 +1117,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_472ddf30e8",
+"id": "wf_f8facdc50e",
 "kind": "consequence",
-"text": "The kerosene lamp now remembers the red white cap: Red white cap interacts with titi.",
-"code": "red_white_cap.interactwith(kerosene_lamp){ kerosene_lamp.receives(red_white_cap.something); }",
+"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the kerosene lamp, which is still lit.",
+"code": "lekki_pharmacy.interactwith(kerosene_lamp){ kerosene_lamp.receives(lekki_pharmacy.bag); kerosene_lamp.remembers(bisola, 'paper bag'); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "j11",
-"other": "red_white_cap"
+"card": "j9",
+"other": "lekki_pharmacy"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -4339,16 +4339,6 @@
 ],
 "truth": [
 {
-"id": "wf_a7c3cca6c1",
-"kind": "consequence",
-"text": "The truth now remembers the laptop: Someone at the projector saw the laptop passes over the notnotnotnotyn may figure.",
-"code": "laptop.interactwith(truth){ truth.receives(laptop.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w22",
-"other": "laptop"
-},
-{
 "id": "wf_6684337325",
 "kind": "consequence",
 "text": "The truth now remembers the bird: Someone at the projector saw the bird gets tangled up with the mouth big figure.",
@@ -4377,6 +4367,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "danfo_stuck_third"
+},
+{
+"id": "wf_f0b35277b3",
+"kind": "consequence",
+"text": "The truth now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"code": "tie.interactwith(truth){ truth.receives(tie.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28",
+"other": "tie"
 },
 {
 "id": "wt_d8bf4e2285",
@@ -4507,16 +4507,6 @@
 ],
 "let": [
 {
-"id": "wf_5bdfc47d53",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the let, and Bisola reads the name twice.",
-"code": "streetlights.interactwith(let){ let.receives(streetlights.envelope); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "streetlights"
-},
-{
 "id": "wf_fba4e2177d",
 "kind": "consequence",
 "text": "A Danfo speaker note with Bisola's name and 'egbe note' on it, turns up inside the brown envelope at the let, and Bisola reads the name twice.",
@@ -4555,6 +4545,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "morir_r"
+},
+{
+"id": "wf_54f9501b99",
+"kind": "consequence",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the let, and Bisola reads the name twice.",
+"code": "morir.interactwith(let){ let.receives(morir.number); let.remembers(kunle, 'container number'); let.tucks(morir, 'morir note into the brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 }
 ],
 "morir": [
@@ -21817,16 +21817,6 @@
 ],
 "camera": [
 {
-"id": "wt_f5c3381a53",
-"kind": "func_call",
-"text": "The camera hears it (because person.rest(what=ywah:Thing) from j19).",
-"code": "camera.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_bc75b7f3dd",
 "kind": "func_call",
 "text": "The camera hears it (because person.rest(what=ywah:Thing) from j19).",
@@ -21864,6 +21854,16 @@
 "author": "projector",
 "run": "run-175d",
 "card": "w13",
+"other": null
+},
+{
+"id": "wt_7af3815e52",
+"kind": "state",
+"text": "Camera sets become: ai tv / clone any voice",
+"code": "camera.set('become', 'ai tv / clone any voice');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -23625,26 +23625,6 @@
 ],
 "zuzu": [
 {
-"id": "wt_3e637c0801",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(key.longer); zuzu.set('name', 'to his locker over his neck, like too, that’s way to do it');",
-"code": "zuzu.receives(key.longer); zuzu.set('name', 'to his locker over his neck, like too, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j32",
-"other": null
-},
-{
-"id": "wt_cf888ed13e",
-"kind": "consequence",
-"text": "ripple: zuzu.receives(inside.bta); zuzu.set('state', 'hand inside anointing, like too, that’s way to do it');",
-"code": "zuzu.receives(inside.bta); zuzu.set('state', 'hand inside anointing, like too, that’s way to do it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j32",
-"other": null
-},
-{
 "id": "wt_4d2dbc45e4",
 "kind": "consequence",
 "text": "ripple: zuzu.receives(agbada.nollywood); zuzu.set('nollywood', 'generates $1 billion, like too, that’s way to do it');",
@@ -23672,6 +23652,26 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j33",
+"other": null
+},
+{
+"id": "wt_94f7e68c7b",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(camera.become); zuzu.set('zuzu', 'ai tv / clone any voice, seniorgehs talks too');",
+"code": "zuzu.receives(camera.become); zuzu.set('zuzu', 'ai tv / clone any voice, seniorgehs talks too');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_e55a73e463",
+"kind": "consequence",
+"text": "ripple: zuzu.receives(scene.alot); zuzu.set('name', 'facing forward, watch me, that’s way to do it');",
+"code": "zuzu.receives(scene.alot); zuzu.set('name', 'facing forward, watch me, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -23964,75 +23964,33 @@
 "card": "j25",
 "other": null
 }
+],
+"mrs": [
+{
+"id": "wt_60d543df4f",
+"kind": "state",
+"text": "Mrs interacts with zuzu.",
+"code": "mrs.interactwith(zuzu);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34",
+"other": null
+}
+],
+"scene": [
+{
+"id": "wt_8b3d8e1f7d",
+"kind": "state",
+"text": "Scene receives agbada.alot.",
+"code": "scene.receives(agbada.alot);",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_a495d1652f",
-"ts": "2026-12-10T06:54:07-0500",
-"a": "apapa_container_yard",
-"b": "plastic_sheet",
-"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.note); plastic_sheet.remembers(taiwo, 'egbe note'); }",
-"text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the plastic sheet, which is still wet.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6"
-},
-{
-"id": "wf_9dcf967118",
-"ts": "2026-12-10T06:58:43-0500",
-"a": "kweshon",
-"b": "matches",
-"code": "kweshon.interactwith(matches){ matches.receives(kweshon.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
-"id": "wf_65ec2df1bd",
-"ts": "2026-12-10T07:11:31-0500",
-"a": "bicycle",
-"b": "plastic_sheet",
-"code": "bicycle.interactwith(plastic_sheet){ plastic_sheet.receives(bicycle.something); }",
-"text": "The plastic sheet now remembers the bicycle: Bicycle receives agbada.joke.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15"
-},
-{
-"id": "wf_08fd6767e4",
-"ts": "2026-12-10T07:14:21-0500",
-"a": "kerosene_lamp",
-"b": "pure_water_cooler",
-"code": "kerosene_lamp.interactwith(pure_water_cooler){ kerosene_lamp.db.copyto(pure_water_cooler); pure_water_cooler.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"text": "The kerosene lamp ends up with the pure water cooler, still lit.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
-"id": "wf_e5b2e30206",
-"ts": "2026-12-10T07:15:23-0500",
-"a": "omo",
-"b": "plastic_sheet",
-"code": "omo.interactwith(plastic_sheet){ plastic_sheet.receives(omo.something); }",
-"text": "The plastic sheet now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w27"
-},
-{
-"id": "wf_f60cdf50cf",
-"ts": "2026-12-10T07:23:42-0500",
-"a": "wsr",
-"b": "matches",
-"code": "wsr.interactwith(matches){ matches.receives(wsr.envelope); matches.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the matches, which is still found.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
 {
 "id": "wf_37b91437a1",
 "ts": "2026-12-10T07:28:23-0500",
@@ -24406,6 +24364,72 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j22"
+},
+{
+"id": "wt_94f7e68c7b",
+"ts": "2026-12-11T04:44:14-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(camera.become); zuzu.set('zuzu', 'ai tv / clone any voice, seniorgehs talks too');",
+"text": "ripple: zuzu.receives(camera.become); zuzu.set('zuzu', 'ai tv / clone any voice, seniorgehs talks too');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34"
+},
+{
+"id": "wt_dc54e90f11",
+"ts": "2026-12-11T04:44:14-0500",
+"a": null,
+"b": "agbada",
+"code": "agbada.receives(zuzu.zuzu); agbada.set('alot', 'can\\'t look, will never see a like that, seniorgehs talks too');",
+"text": "ripple: agbada.receives(zuzu.zuzu); agbada.set('alot', 'can\\'t look, will never see a like that, seniorgehs talks too');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34"
+},
+{
+"id": "wt_e55a73e463",
+"ts": "2026-12-11T04:44:14-0500",
+"a": null,
+"b": "zuzu",
+"code": "zuzu.receives(scene.alot); zuzu.set('name', 'facing forward, watch me, that’s way to do it');",
+"text": "ripple: zuzu.receives(scene.alot); zuzu.set('name', 'facing forward, watch me, that’s way to do it');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j34"
+},
+{
+"id": "wf_f8facdc50e",
+"ts": "2026-12-11T04:45:13-0500",
+"a": "lekki_pharmacy",
+"b": "kerosene_lamp",
+"code": "lekki_pharmacy.interactwith(kerosene_lamp){ kerosene_lamp.receives(lekki_pharmacy.bag); kerosene_lamp.remembers(bisola, 'paper bag'); }",
+"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the kerosene lamp, which is still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
+},
+{
+"id": "wf_54f9501b99",
+"ts": "2026-12-11T04:46:12-0500",
+"a": "morir",
+"b": "let",
+"code": "morir.interactwith(let){ let.receives(morir.number); let.remembers(kunle, 'container number'); let.tucks(morir, 'morir note into the brown envelope'); }",
+"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the let, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_f0b35277b3",
+"ts": "2026-12-11T04:47:11-0500",
+"a": "tie",
+"b": "truth",
+"code": "tie.interactwith(truth){ truth.receives(tie.something); }",
+"text": "The truth now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w28"
 }
 ],
 "memories": [
@@ -24509,5 +24533,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T04:44:09-0500"
+"updated": "2026-12-11T04:47:11-0500"
 }
