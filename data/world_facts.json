@@ -1112,14 +1112,14 @@
 ],
 "kerosene_lamp": [
 {
-"id": "wf_f8facdc50e",
+"id": "wf_1dd805e198",
 "kind": "consequence",
-"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the kerosene lamp, which is still lit.",
-"code": "lekki_pharmacy.interactwith(kerosene_lamp){ kerosene_lamp.receives(lekki_pharmacy.bag); kerosene_lamp.remembers(bisola, 'paper bag'); }",
+"text": "The kerosene lamp now remembers the agbada: Agbada remembers instead.",
+"code": "agbada.interactwith(kerosene_lamp){ kerosene_lamp.receives(agbada.something); }",
 "author": "cos",
 "run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
+"card": "j38",
+"other": "agbada"
 },
 {
 "id": "wt_7a2b23aa13",
@@ -4292,16 +4292,6 @@
 ],
 "omo": [
 {
-"id": "wf_0cef62d603",
-"kind": "consequence",
-"text": "The omo leaves with an Apapa container yard note with Taiwo's name and 'egbe note' on it.",
-"code": "apapa_container_yard.interactwith(omo){ omo.receives(apapa_container_yard.note); omo.remembers(taiwo, 'egbe note'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6",
-"other": "apapa_container_yard"
-},
-{
 "id": "wf_14f88ae732",
 "kind": "consequence",
 "text": "The omo leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
@@ -4340,6 +4330,16 @@
 "run": "run-0bd7c0",
 "card": "w6",
 "other": "streetlights"
+},
+{
+"id": "wf_af838cfb1b",
+"kind": "consequence",
+"text": "The omo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "sheep.interactwith(omo){ omo.receives(sheep.number); omo.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "truth": [
@@ -4776,16 +4776,6 @@
 ],
 "sessy": [
 {
-"id": "wf_0e9e454f58",
-"kind": "consequence",
-"text": "The sessy now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"code": "tie.interactwith(sessy){ sessy.receives(tie.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28",
-"other": "tie"
-},
-{
 "id": "wt_8b4503970d",
 "kind": "state",
 "text": "Sessy receives bird.state.",
@@ -4824,6 +4814,16 @@
 "run": "run-cf203b",
 "card": "j79",
 "other": null
+},
+{
+"id": "wf_60987f99ef",
+"kind": "consequence",
+"text": "The sessy now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"code": "apapa_container_yard.interactwith(sessy){ sessy.receives(apapa_container_yard.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37",
+"other": "apapa_container_yard"
 }
 ],
 "mushin_mechanic_bay": [
@@ -24277,39 +24277,6 @@
 },
 "consequences": [
 {
-"id": "wt_eef938282b",
-"ts": "2026-12-11T04:55:45-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(apapa_container_yard.grok); zuzu.set('name', 'dear, fake now even something as');",
-"text": "ripple: zuzu.receives(apapa_container_yard.grok); zuzu.set('name', 'dear, fake now even something as');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j35"
-},
-{
-"id": "wt_6887a686c5",
-"ts": "2026-12-11T04:55:45-0500",
-"a": null,
-"b": "agbada",
-"code": "agbada.receives(agenda_scene.jeff); agbada.set('zuzu', 'sef dey yext, fake now even something as');",
-"text": "ripple: agbada.receives(agenda_scene.jeff); agbada.set('zuzu', 'sef dey yext, fake now even something as');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j35"
-},
-{
-"id": "wt_05789c12fb",
-"ts": "2026-12-11T05:09:54-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(tunjis.incident); zuzu.set('zuzu', 'before the incident with tunji’s father, him in before retiring to hers');",
-"text": "ripple: zuzu.receives(tunjis.incident); zuzu.set('zuzu', 'before the incident with tunji’s father, him in before retiring to hers');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j36"
-},
-{
 "id": "wt_0e91be3ea7",
 "ts": "2026-12-11T05:09:54-0500",
 "a": null,
@@ -24715,6 +24682,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_1dd805e198",
+"ts": "2026-12-11T06:37:30-0500",
+"a": "agbada",
+"b": "kerosene_lamp",
+"code": "agbada.interactwith(kerosene_lamp){ kerosene_lamp.receives(agbada.something); }",
+"text": "The kerosene lamp now remembers the agbada: Agbada remembers instead.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j38"
+},
+{
+"id": "wf_af838cfb1b",
+"ts": "2026-12-11T06:38:29-0500",
+"a": "sheep",
+"b": "omo",
+"code": "sheep.interactwith(omo){ omo.receives(sheep.number); omo.remembers(kunle, 'scorched container number'); }",
+"text": "The omo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
+},
+{
+"id": "wf_60987f99ef",
+"ts": "2026-12-11T06:40:24-0500",
+"a": "apapa_container_yard",
+"b": "sessy",
+"code": "apapa_container_yard.interactwith(sessy){ sessy.receives(apapa_container_yard.something); }",
+"text": "The sessy now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37"
 }
 ],
 "memories": [
@@ -24818,5 +24818,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T06:35:34-0500"
+"updated": "2026-12-11T06:40:24-0500"
 }
