@@ -24249,20 +24249,33 @@
 "card": "j6",
 "other": "true_love"
 }
+],
+"story": [
+{
+"id": "wt_6a46ab55a1",
+"kind": "state",
+"text": "Story love defensive: a fight",
+"code": "story.love(defensive);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j1",
+"other": null
+}
+],
+"dapo_just_won": [
+{
+"id": "wf_00ff13685c",
+"kind": "consequence",
+"text": "The dapo just won leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_dec.interactwith(dapo_just_won){ dapo_just_won.receives(notnotnotnotyn_dec.envelope); dapo_just_won.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "notnotnotnotyn_dec"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_54f9501b99",
-"ts": "2026-12-11T04:46:12-0500",
-"a": "morir",
-"b": "let",
-"code": "morir.interactwith(let){ let.receives(morir.number); let.remembers(kunle, 'container number'); let.tucks(morir, 'morir note into the brown envelope'); }",
-"text": "A Morir note with Kunle's name and 'container number' on it, turns up inside the brown envelope at the let, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
 {
 "id": "wf_f0b35277b3",
 "ts": "2026-12-11T04:47:11-0500",
@@ -24691,6 +24704,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j1"
+},
+{
+"id": "wf_00ff13685c",
+"ts": "2026-12-11T06:26:16-0500",
+"a": "notnotnotnotyn_dec",
+"b": "dapo_just_won",
+"code": "notnotnotnotyn_dec.interactwith(dapo_just_won){ dapo_just_won.receives(notnotnotnotyn_dec.envelope); dapo_just_won.remembers(bisola, 'brown envelope'); }",
+"text": "The dapo just won leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -24794,5 +24818,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T06:25:15-0500"
+"updated": "2026-12-11T06:26:16-0500"
 }
