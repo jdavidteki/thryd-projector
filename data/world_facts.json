@@ -4292,16 +4292,6 @@
 ],
 "omo": [
 {
-"id": "wf_7596281175",
-"kind": "consequence",
-"text": "The streetlights ends up with the omo, still all dead since 7:35pm.",
-"code": "streetlights.interactwith(omo){ streetlights.db.copyto(omo); omo.keeps(streetlights, 'streetlights, still all dead since 7:35pm'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6",
-"other": "streetlights"
-},
-{
 "id": "wf_af838cfb1b",
 "kind": "consequence",
 "text": "The omo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
@@ -4340,6 +4330,16 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "morir"
+},
+{
+"id": "wf_57ebde3475",
+"kind": "consequence",
+"text": "The omo now remembers the pure water cooler: Pure water cooler interacts with cooler.",
+"code": "pure_water_cooler.interactwith(omo){ omo.receives(pure_water_cooler.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j17",
+"other": "pure_water_cooler"
 }
 ],
 "truth": [
@@ -24369,17 +24369,6 @@
 },
 "consequences": [
 {
-"id": "wt_3aabce2c92",
-"ts": "2026-12-11T05:42:34-0500",
-"a": null,
-"b": "zuzu",
-"code": "zuzu.receives(aisha.alot); zuzu.set('zuzu', 'now a wanderer of worlds');",
-"text": "ripple: zuzu.receives(aisha.alot); zuzu.set('zuzu', 'now a wanderer of worlds');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38"
-},
-{
 "id": "wt_3cc2e76c25",
 "ts": "2026-12-11T05:42:34-0500",
 "a": null,
@@ -24807,6 +24796,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j15"
+},
+{
+"id": "wf_57ebde3475",
+"ts": "2026-12-11T10:31:53-0500",
+"a": "pure_water_cooler",
+"b": "omo",
+"code": "pure_water_cooler.interactwith(omo){ omo.receives(pure_water_cooler.something); }",
+"text": "The omo now remembers the pure water cooler: Pure water cooler interacts with cooler.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j17"
 }
 ],
 "memories": [
@@ -24910,5 +24910,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T09:01:55-0500"
+"updated": "2026-12-11T10:31:53-0500"
 }
