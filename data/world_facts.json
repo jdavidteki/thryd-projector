@@ -1065,16 +1065,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_0d58516204",
-"kind": "consequence",
-"text": "The streetlights now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(streetlights){ streetlights.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22",
-"other": "cell_phone"
-},
-{
 "id": "wf_a679dc4785",
 "kind": "consequence",
 "text": "An Apapa container yard note with Taiwo's name and 'egbe note' on it, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1113,6 +1103,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "morir_r"
+},
+{
+"id": "wf_f2b951f8b9",
+"kind": "consequence",
+"text": "The streetlights now remembers the agbada: Agbada remembers instead.",
+"code": "agbada.interactwith(streetlights){ streetlights.receives(agbada.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j38",
+"other": "agbada"
 }
 ],
 "kerosene_lamp": [
@@ -24160,17 +24160,6 @@
 },
 "consequences": [
 {
-"id": "wf_c5d64ec4d4",
-"ts": "2026-12-10T18:48:03-0500",
-"a": "let",
-"b": "sheep",
-"code": "let.interactwith(sheep){ sheep.receives(let.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wt_793a322baa",
 "ts": "2026-12-11T03:52:01-0500",
 "a": null,
@@ -24598,6 +24587,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_f2b951f8b9",
+"ts": "2026-12-11T05:55:29-0500",
+"a": "agbada",
+"b": "streetlights",
+"code": "agbada.interactwith(streetlights){ streetlights.receives(agbada.something); }",
+"text": "The streetlights now remembers the agbada: Agbada remembers instead.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j38"
 }
 ],
 "memories": [
@@ -24701,5 +24701,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T05:53:36-0500"
+"updated": "2026-12-11T05:55:29-0500"
 }
