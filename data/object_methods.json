@@ -52569,12 +52569,12 @@
      ],
      "consequence": "What just happened: The family is close to bringing Zuzu home.",
      "consequence_job": "j32",
-     "resolved": "lait.interactwith(what=zuzu:Thing) from j31",
+     "resolved": "lait.interactwith(what=pats:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "zuzu",
+       "instance": "pats",
        "from_run": "run-0bd7c0",
        "from_job": "j31",
        "source": "pick"
@@ -73049,7 +73049,8 @@
    "object": "zuzu",
    "method": "interactwith",
    "args": [
-    "agbada"
+    "agbada",
+    "seniorboys"
    ],
    "runs": [
     "run-0bd7c0"
@@ -73062,8 +73063,29 @@
     "emoji": "🦉",
     "at": "2026-12-10T02:05:29-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "zuzu.interactwith(seniorboys)",
+     "emoji": "🦐",
+     "arg": "seniorboys",
+     "run": "run-0bd7c0",
+     "job": "j33",
+     "tweets": [],
+     "consequence": "What just happened: Just after dark, the wife climbs out of a taxi with Zuzu beside her, and you watch from your doorway next door as the senior boys stop arguing mid-sentence.",
+     "consequence_job": "j34",
+     "resolved": "zuzu.interactwith(what=apapacontaineryardasking:Thing) from j33",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "apapacontaineryardasking",
+       "from_run": "run-0bd7c0",
+       "from_job": "j33",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "zuzu.interactwith(agbada)",
      "emoji": "♟️",
@@ -73182,35 +73204,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "thryd.interactwith",
-     "title": "thryd.interactwith(agbada)",
+     "id": "inside.interactwith",
+     "title": "inside.interactwith(agbada)",
      "run": "run-0bd7c0",
-     "job": "j23",
-     "at": "2026-12-10T03:06:49-05:00",
+     "job": "j32",
+     "at": "2026-12-10T06:51:37-05:00",
      "why": "same method"
     },
     {
-     "id": "outside.interactwith",
-     "title": "outside.interactwith(agbada)",
+     "id": "lait.interactwith",
+     "title": "lait.interactwith(zuzu)",
      "run": "run-0bd7c0",
-     "job": "j22",
-     "at": "2026-12-10T02:44:15-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.interactwith",
-     "title": "seniorboys.interactwith(agbada)",
-     "run": "run-0bd7c0",
-     "job": "j18",
-     "at": "2026-12-10T02:05:28-05:00",
+     "job": "j31",
+     "at": "2026-12-10T06:44:26-05:00",
      "why": "same method"
     },
     {
      "id": "agbada.interactwith",
-     "title": "agbada.interactwith(seniorboys)",
+     "title": "agbada.interactwith(zuzu)",
      "run": "run-0bd7c0",
-     "job": "j17",
-     "at": "2026-12-09T21:29:38-05:00",
+     "job": "j30",
+     "at": "2026-12-10T06:32:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "flow.interactwith",
+     "title": "flow.interactwith(bird)",
+     "run": "run-0bd7c0",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
      "why": "same method"
     }
    ],
@@ -75290,6 +75312,467 @@
    ],
    "faded": false,
    "last_run": "run-0bd7c0"
+  },
+  "bag.straight": {
+   "object": "bag",
+   "method": "straight",
+   "args": [
+    "inside"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j33",
+    "card": "w33",
+    "title": "bag.straight(inside)",
+    "emoji": "🦞",
+    "at": "2026-12-11T03:52:01-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bag.straight(inside)",
+     "emoji": "🦞",
+     "arg": "inside",
+     "run": "run-0bd7c0",
+     "job": "j33",
+     "tweets": [
+      {
+       "text": "“make i help you carry your bag go inside chamber”",
+       "year": "2022"
+      }
+     ],
+     "consequence": "The tall one who used to wear his locker key around his neck takes her bag without a word and carries it straight into the back room, as if he has been practising for six months.",
+     "consequence_job": "j34",
+     "resolved": "bag.straight(where=inside:Place) from j33",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "inside",
+       "from_run": "run-0bd7c0",
+       "from_job": "j33",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "where",
+      "class": "Place",
+      "default": "inside",
+      "first_run": "run-5a58c4",
+      "first_job": "j32"
+     }
+    ],
+    "text": "straight(where: Place)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "seniorgehs.straight",
+     "title": "seniorgehs.straight(line)",
+     "run": "run-788e05",
+     "job": "j10",
+     "at": "2026-11-28T01:38:51-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "world.receives": {
+   "object": "world",
+   "method": "receives",
+   "args": [
+    "apapa_container_yard.asking"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j33",
+    "card": "w33",
+    "title": "world.receives(apapa_container_yard.asking)",
+    "emoji": "🦑",
+    "at": "2026-12-11T03:52:01-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "world.receives(apapa_container_yard.asking)",
+     "emoji": "🦑",
+     "arg": "apapa_container_yard.asking",
+     "run": "run-0bd7c0",
+     "job": "j33",
+     "tweets": [
+      {
+       "text": "You are building a world that only we can live in, and I promise you",
+       "year": "2026"
+      }
+     ],
+     "consequence": "What just happened: Just after dark, the wife climbs out of a taxi with Zuzu beside her, and you watch from your doorway next door as the senior boys stop arguing mid-sentence.",
+     "consequence_job": "j34",
+     "resolved": "world.receives(what=apapacontaineryardasking:Thing) from j33",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "apapacontaineryardasking",
+       "from_run": "run-0bd7c0",
+       "from_job": "j33",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "apapacontaineryardasking",
+      "first_run": "run-0bd7c0",
+      "first_job": "j33"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "envelope.receives",
+     "title": "envelope.receives(zuzu.name)",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "at": "2026-12-10T06:32:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yorubbbygehinny.receives",
+     "title": "yorubbbygehinny.receives(bird.grok)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(seniorboys.infact)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "music.receives",
+     "title": "music.receives(inside.bta)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "camera.set": {
+   "object": "camera",
+   "method": "set",
+   "args": [
+    "become"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j34",
+    "card": "w34",
+    "title": "camera.set(become)",
+    "emoji": "🫏",
+    "at": "2026-12-11T04:44:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "camera.set(become)",
+     "emoji": "🫏",
+     "arg": "become",
+     "run": "run-0bd7c0",
+     "job": "j34",
+     "tweets": [
+      {
+       "text": "Become an author in 3 clicks",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: You are in your doorway next door when a junior boy props his phone against the water locker, aims it at the back-room door and flips it from watching to recording.",
+     "consequence_job": "j35",
+     "resolved": "camera.set(what=become:Thing) from j34",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "become",
+       "from_run": "run-0bd7c0",
+       "from_job": "j34",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "become",
+      "first_run": "run-3a15d2",
+      "first_job": "j17"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "key.set",
+     "title": "key.set(longer)",
+     "run": "run-0bd7c0",
+     "job": "j32",
+     "at": "2026-12-10T06:51:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "room.set",
+     "title": "room.set(led)",
+     "run": "run-0bd7c0",
+     "job": "j29",
+     "at": "2026-12-10T06:14:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "safe.set",
+     "title": "safe.set(click)",
+     "run": "run-0bd7c0",
+     "job": "j26",
+     "at": "2026-12-10T04:17:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.set",
+     "title": "juniorboys.set(water)",
+     "run": "run-0bd7c0",
+     "job": "j25",
+     "at": "2026-12-10T04:06:02-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "mrs.interactwith": {
+   "object": "mrs",
+   "method": "interactwith",
+   "args": [
+    "zuzu"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j34",
+    "card": "w34",
+    "title": "mrs.interactwith(zuzu)",
+    "emoji": "🐠",
+    "at": "2026-12-11T04:44:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "mrs.interactwith(zuzu)",
+     "emoji": "🐠",
+     "arg": "zuzu",
+     "run": "run-0bd7c0",
+     "job": "j34",
+     "tweets": [
+      {
+       "text": "[[because]] - you can't look, the [[mrs]]",
+       "year": "2025"
+      }
+     ],
+     "consequence": "The wife steps between Zuzu and the open door, turns Zuzu's chair to face the wall and presses a cup of tea into her hands.",
+     "consequence_job": "j35",
+     "resolved": "mrs.interactwith(what=zuzu:Thing) from j34",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "zuzu",
+       "from_run": "run-0bd7c0",
+       "from_job": "j34",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "zuzu",
+      "first_run": "run-0bd7c0",
+      "first_job": "j13"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "zuzu.interactwith",
+     "title": "zuzu.interactwith(seniorboys)",
+     "run": "run-0bd7c0",
+     "job": "j33",
+     "at": "2026-12-11T03:52:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "inside.interactwith",
+     "title": "inside.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j32",
+     "at": "2026-12-10T06:51:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lait.interactwith",
+     "title": "lait.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j31",
+     "at": "2026-12-10T06:44:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "agbada.interactwith",
+     "title": "agbada.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "at": "2026-12-10T06:32:49-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "scene.receives": {
+   "object": "scene",
+   "method": "receives",
+   "args": [
+    "agbada.alot"
+   ],
+   "runs": [
+    "run-0bd7c0"
+   ],
+   "defined": {
+    "run": "run-0bd7c0",
+    "job": "j34",
+    "card": "w34",
+    "title": "scene.receives(agbada.alot)",
+    "emoji": "🪿",
+    "at": "2026-12-11T04:44:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "scene.receives(agbada.alot)",
+     "emoji": "🪿",
+     "arg": "agbada.alot",
+     "run": "run-0bd7c0",
+     "job": "j34",
+     "tweets": [],
+     "consequence": "What just happened: You are in your doorway next door when a junior boy props his phone against the water locker, aims it at the back-room door and flips it from watching to recording.",
+     "consequence_job": "j35",
+     "resolved": "scene.receives(what=agbadaalot:Thing) from j34",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agbadaalot",
+       "from_run": "run-0bd7c0",
+       "from_job": "j34",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "agbadaalot",
+      "first_run": "run-0bd7c0",
+      "first_job": "j34"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "world.receives",
+     "title": "world.receives(apapa_container_yard.asking)",
+     "run": "run-0bd7c0",
+     "job": "j33",
+     "at": "2026-12-11T03:52:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "envelope.receives",
+     "title": "envelope.receives(zuzu.name)",
+     "run": "run-0bd7c0",
+     "job": "j30",
+     "at": "2026-12-10T06:32:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yorubbbygehinny.receives",
+     "title": "yorubbbygehinny.receives(bird.grok)",
+     "run": "run-0bd7c0",
+     "job": "j28",
+     "at": "2026-12-10T06:03:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(seniorboys.infact)",
+     "run": "run-0bd7c0",
+     "job": "j27",
+     "at": "2026-12-10T04:34:58-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -79769,6 +80252,9 @@
   "back_row_chemistry_subject_third": [
    "person.rest"
   ],
+  "bag": [
+   "bag.straight"
+  ],
   "bayo": [
    "bayo.receives"
   ],
@@ -79935,7 +80421,8 @@
   ],
   "camera": [
    "camera.hide",
-   "camera.break"
+   "camera.break",
+   "camera.set"
   ],
   "can": [
    "can.see",
@@ -81362,6 +81849,9 @@
   "mouth_big_figure": [
    "person.rest"
   ],
+  "mrs": [
+   "mrs.interactwith"
+  ],
   "msbr": [
    "msbr.arrivesat"
   ],
@@ -81874,6 +82364,9 @@
   ],
   "sbk": [
    "sbk.interactwith"
+  ],
+  "scene": [
+   "scene.receives"
   ],
   "school": [
    "school.send"
@@ -82521,7 +83014,8 @@
    "world.interactwith",
    "world.give",
    "world.remembers",
-   "world.set"
+   "world.set",
+   "world.receives"
   ],
   "world_has_finished_figure": [
    "person.rest"
@@ -83395,6 +83889,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -83928,6 +84427,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -83987,6 +84491,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -84355,6 +84864,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -84449,6 +84963,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -84571,6 +85090,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -85451,6 +85975,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -89031,6 +89560,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -91252,6 +91786,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -91555,6 +92094,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -91949,6 +92493,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -92280,6 +92829,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -92339,6 +92893,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -99152,6 +99711,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -99584,6 +100148,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -99856,6 +100425,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -100268,6 +100842,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -100327,6 +100906,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -100386,6 +100970,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -100445,6 +101034,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -100679,6 +101273,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -103561,6 +104160,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -104047,6 +104651,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -105617,6 +106226,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -105676,6 +106290,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -106107,6 +106726,11 @@
     "from": "607ddf1a0207",
     "title": "303. new heaven",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -106870,6 +107494,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -108004,6 +108633,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -108956,6 +109590,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -110336,6 +110975,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -111623,6 +112267,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -111718,6 +112367,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -112276,6 +112930,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -112646,6 +113305,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -112898,6 +113562,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -113893,6 +114562,14 @@
    }
   ],
   "tend_think_africans_figure": [
+   {
+    "scope": "safe",
+    "from": "77cd5c8885b1",
+    "title": "805. we tend to think africans are stupid",
+    "funcs": [
+     "mrs.interactwith"
+    ]
+   },
    {
     "scope": "safe",
     "from": "7dda41b0801a",
@@ -115873,6 +116550,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -117546,6 +118228,11 @@
     "scope": "run",
     "from": "run-0bd7c0",
     "funcs": [
+     "scene.receives",
+     "mrs.interactwith",
+     "camera.set",
+     "world.receives",
+     "bag.straight",
      "key.set",
      "inside.interactwith",
      "zuzu.smile",
@@ -118555,7 +119242,12 @@
     "thryd.catch",
     "zuzu.smile",
     "inside.interactwith",
-    "key.set"
+    "key.set",
+    "bag.straight",
+    "world.receives",
+    "camera.set",
+    "mrs.interactwith",
+    "scene.receives"
    ]
   },
   "run-10dc": {
@@ -120542,6 +121234,13 @@
    ],
    "runs": []
   },
+  "354f20231f13": {
+   "title": "what fifth wall?",
+   "funcs": [
+    "camera.set"
+   ],
+   "runs": []
+  },
   "35b341a4bf19": {
    "title": "924. hungry for something new",
    "funcs": [
@@ -121350,7 +122049,12 @@
     "thryd.catch",
     "zuzu.smile",
     "inside.interactwith",
-    "key.set"
+    "key.set",
+    "bag.straight",
+    "world.receives",
+    "camera.set",
+    "mrs.interactwith",
+    "scene.receives"
    ],
    "runs": [
     "run-0bd7c0"
@@ -121395,6 +122099,13 @@
    "title": "108. exotic",
    "funcs": [
     "lie.receives"
+   ],
+   "runs": []
+  },
+  "650d2142db0a": {
+   "title": "higherups: alignment",
+   "funcs": [
+    "bag.straight"
    ],
    "runs": []
   },
@@ -121846,6 +122557,13 @@
    "title": "1115. not all of dem are bad",
    "funcs": [
     "a_clerk.interactwith"
+   ],
+   "runs": []
+  },
+  "77cd5c8885b1": {
+   "title": "805. we tend to think africans are stupid",
+   "funcs": [
+    "mrs.interactwith"
    ],
    "runs": []
   },
@@ -123033,7 +123751,8 @@
    "title": "every [[sin]] + [[glee]] inch of it",
    "funcs": [
     "titi.keep",
-    "agbada.interactwith"
+    "agbada.interactwith",
+    "world.receives"
    ],
    "runs": []
   },
@@ -124318,6 +125037,7 @@
    "84e8c6d5e4ea"
   ],
   "1*7Ea6TQgtrQt4K5eAvnhTCQ.gif": [
+   "77cd5c8885b1",
    "7e2c731868fa",
    "7dda41b0801a"
   ],
@@ -125355,6 +126075,9 @@
    "a156d8576d06",
    "46985e3af2ae"
   ],
+  "1*PkExzaUcXuQqyLgycuS19w.png": [
+   "650d2142db0a"
+  ],
   "1*3RBno1MIDLv6YeAAeDHq8Q.gif": [
    "9525b78aa7f3",
    "08ae9d49aa5e"
@@ -125604,6 +126327,9 @@
   ],
   "1*WWSkafHXKBpRpaNBpTkkfg.png": [
    "c5bf8584077e"
+  ],
+  "1*p255X746WQSFIABELoUO9g.jpeg": [
+   "354f20231f13"
   ],
   "1*e-SnOIDdPIdhrmb-NxqUpA.jpeg": [
    "64557048489a"
@@ -126654,6 +127380,7 @@
   "1*7Ea6TQgtrQt4K5eAvnhTCQ.gif": {
    "runs": [],
    "safes": [
+    "77cd5c8885b1",
     "7e2c731868fa",
     "7dda41b0801a"
    ]
@@ -127368,6 +128095,9 @@
    "baba.bring",
    "baba.set"
   ],
+  "bag": [
+   "bag.straight"
+  ],
   "bayo": [
    "bayo.receives"
   ],
@@ -127480,7 +128210,8 @@
   ],
   "camera": [
    "camera.hide",
-   "camera.break"
+   "camera.break",
+   "camera.set"
   ],
   "can": [
    "can.see",
@@ -128327,6 +129058,9 @@
    "mother.keep",
    "mother.die"
   ],
+  "mrs": [
+   "mrs.interactwith"
+  ],
   "msbr": [
    "msbr.arrivesat"
   ],
@@ -128630,6 +129364,9 @@
   ],
   "sbk": [
    "sbk.interactwith"
+  ],
+  "scene": [
+   "scene.receives"
   ],
   "school": [
    "school.send"
@@ -129068,7 +129805,8 @@
    "world.interactwith",
    "world.give",
    "world.remembers",
-   "world.set"
+   "world.set",
+   "world.receives"
   ],
   "worry": [
    "worry.have"
@@ -129756,6 +130494,9 @@
   "eiass": [],
   "bird": [],
   "flow": [],
+  "bag": [],
+  "mrs": [],
+  "scene": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -130279,9 +131020,11 @@
    "african",
    "agbada",
    "ats",
+   "bag",
    "bird",
    "bisola",
    "bow",
+   "camera",
    "eiass",
    "envelope",
    "flow",
@@ -130293,16 +131036,19 @@
    "lagos",
    "lait",
    "man",
+   "mrs",
    "music",
    "outside",
    "oyinboman",
    "room",
    "safe",
+   "scene",
    "seniorboys",
    "seniorgehs",
    "shift",
    "thryd",
    "wife",
+   "world",
    "yorubbbygehinny",
    "zuzu"
   ],
@@ -130480,5 +131226,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-10T18:45:25-05:00"
+ "updated": "2026-12-11T04:44:19-05:00"
 }
