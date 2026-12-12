@@ -16069,7 +16069,7 @@
   },
   "run-fa5946": {
    "forked_from": "safe:0387a0088f62",
-   "head": "1c5b1f5ee2",
+   "head": "31e3e0af20",
    "commits": [
     {
      "id": "eedea48d29",
@@ -16864,7 +16864,7 @@
      }
     },
     {
-     "id": "d6fd481455",
+     "id": "9e1c85a2f3",
      "parent": "de30d6e61a",
      "branch": "run-fa5946",
      "job": "j6",
@@ -17152,16 +17152,96 @@
         "code": "dez.stay('inside');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_7fafa5f952",
+        "object": "true_love_figure",
+        "kind": "state",
+        "code": "true_love_figure.arrivesat(love);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7c0574dde9",
+        "object": "mouth_big_figure",
+        "kind": "consequence",
+        "code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_424ccbcdd7",
+        "object": "truth",
+        "kind": "state",
+        "code": "truth.meets(defensive);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fcde0d7efd",
+        "object": "story",
+        "kind": "consequence",
+        "code": "story.receives(truth.defensive); story.set('defensive', 'u say make');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0d0f6aca34",
+        "object": "defensive",
+        "kind": "state",
+        "code": "defensive.set('con', 'con dey tok say');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0829416bff",
+        "object": "story",
+        "kind": "consequence",
+        "code": "story.receives(defensive.con); story.set('con', 'con dey tok say');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7c580f9d93",
+        "object": "church",
+        "kind": "state",
+        "code": "church.love(preach);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_90988cfc5c",
+        "object": "cooler",
+        "kind": "consequence",
+        "code": "cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_620fb32b4f",
+        "object": "timemagazine",
+        "kind": "state",
+        "code": "timemagazine.appear('yard');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3f19d6b000",
+        "object": "kevinhaart",
+        "kind": "state",
+        "code": "kevinhaart.appear('yard');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 35,
+      "facts_total": 45,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "1c5b1f5ee2",
-     "parent": "d6fd481455",
+     "id": "31e3e0af20",
+     "parent": "9e1c85a2f3",
      "branch": "run-fa5946",
      "job": "j14",
      "at": "2026-11-17T10:27:09-0500",
@@ -58528,7 +58608,7 @@
   "run-b9b963": "1efc9a3f81",
   "run-0bd7c0": "6df35e21a8",
   "run-ff3591": "fd4dae5a08",
-  "run-fa5946": "1c5b1f5ee2",
+  "run-fa5946": "31e3e0af20",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
   "run-5a58c4": "98a1d231d4",
@@ -58558,5 +58638,5 @@
   "run-6fb0c0": "f8c715df73"
  },
  "commits": 480,
- "updated": "2026-12-11T19:03:11-05:00"
+ "updated": "2026-12-11T19:11:29-05:00"
 }

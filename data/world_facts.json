@@ -4364,16 +4364,6 @@
 ],
 "truth": [
 {
-"id": "wf_bb532be531",
-"kind": "consequence",
-"text": "The truth leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"code": "danfo_stuck_third.interactwith(truth){ truth.receives(danfo_stuck_third.hand); truth.remembers(titi, 'hand'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "danfo_stuck_third"
-},
-{
 "id": "wf_f0b35277b3",
 "kind": "consequence",
 "text": "The truth now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
@@ -4402,6 +4392,16 @@
 "run": "run-0bd7c0",
 "card": "j38",
 "other": "agbada"
+},
+{
+"id": "wt_424ccbcdd7",
+"kind": "state",
+"text": "Truth meets defensive.",
+"code": "truth.meets(defensive);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
 },
 {
 "id": "wt_d8bf4e2285",
@@ -10094,16 +10094,6 @@
 ],
 "cooler": [
 {
-"id": "wt_9ccbe9f4c4",
-"kind": "consequence",
-"text": "ripple: cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
-"code": "cooler.receives(the_draughtsman.lamp); cooler.set('lid', 'won\\'t follow him to church');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_1f47ee7511",
 "kind": "consequence",
 "text": "ripple: cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
@@ -10141,6 +10131,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j4",
+"other": null
+},
+{
+"id": "wt_90988cfc5c",
+"kind": "consequence",
+"text": "ripple: cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
+"code": "cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
 "other": null
 }
 ],
@@ -23176,6 +23176,16 @@
 "run": "run-175d",
 "card": "j20",
 "other": null
+},
+{
+"id": "wt_7c580f9d93",
+"kind": "state",
+"text": "Church love preach: i preach in this church now",
+"code": "church.love(preach);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
 }
 ],
 "anger": [
@@ -24130,6 +24140,16 @@
 "run": "run-fa5946",
 "card": "j5",
 "other": null
+},
+{
+"id": "wt_7fafa5f952",
+"kind": "state",
+"text": "True love figure arrivesat love: even me",
+"code": "true_love_figure.arrivesat(love);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
 }
 ],
 "lekki_pharmacy_subject_second": [
@@ -24372,26 +24392,6 @@
 ],
 "story": [
 {
-"id": "wt_9d6c2c0069",
-"kind": "state",
-"text": "Story give pride: oluwa say neva",
-"code": "story.give(pride);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j2",
-"other": null
-},
-{
-"id": "wt_5acdcedcd8",
-"kind": "state",
-"text": "Story find doubt: omo find wan",
-"code": "story.find(doubt);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j3",
-"other": null
-},
-{
 "id": "wt_061c11ffb5",
 "kind": "state",
 "text": "Story dance great: having a great time",
@@ -24419,6 +24419,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j4",
+"other": null
+},
+{
+"id": "wt_fcde0d7efd",
+"kind": "consequence",
+"text": "ripple: story.receives(truth.defensive); story.set('defensive', 'u say make');",
+"code": "story.receives(truth.defensive); story.set('defensive', 'u say make');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
+},
+{
+"id": "wt_0829416bff",
+"kind": "consequence",
+"text": "ripple: story.receives(defensive.con); story.set('con', 'con dey tok say');",
+"code": "story.receives(defensive.con); story.set('con', 'con dey tok say');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
 "other": null
 }
 ],
@@ -24466,6 +24486,16 @@
 "run": "run-fa5946",
 "card": "j5",
 "other": null
+},
+{
+"id": "wt_7c0574dde9",
+"kind": "consequence",
+"text": "ripple: mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
+"code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
 }
 ],
 "frenchaccent": [
@@ -24491,53 +24521,45 @@
 "card": "j5",
 "other": null
 }
+],
+"defensive": [
+{
+"id": "wt_0d0f6aca34",
+"kind": "state",
+"text": "Defensive sets con: con dey tok say",
+"code": "defensive.set('con', 'con dey tok say');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
+}
+],
+"timemagazine": [
+{
+"id": "wt_620fb32b4f",
+"kind": "state",
+"text": "A timemagazine appears in the yard and the people nearby look at it. (typed as timemagazine) (strong)",
+"code": "timemagazine.appear('yard');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
+}
+],
+"kevinhaart": [
+{
+"id": "wt_3f19d6b000",
+"kind": "state",
+"text": "A kevinhaart appears in the yard and the people nearby look at it. (typed as kevinhaart) (strong)",
+"code": "kevinhaart.appear('yard');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_741efda6d3",
-"ts": "2026-12-11T06:15:56-0500",
-"a": "cup",
-"b": "danfo_speaker",
-"code": "cup.interactwith(danfo_speaker){ danfo_speaker.receives(cup.something); }",
-"text": "The danfo speaker now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w4"
-},
-{
-"id": "wf_312c250dfe",
-"ts": "2026-12-11T06:24:15-0500",
-"a": "true_love",
-"b": "mouth_big",
-"code": "true_love.interactwith(mouth_big){ mouth_big.receives(true_love.envelope); mouth_big.remembers(bisola, 'brown envelope'); }",
-"text": "The mouth big leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
-"id": "wf_91e43b026d",
-"ts": "2026-12-11T06:25:15-0500",
-"a": "cooler",
-"b": "old_men_see",
-"code": "cooler.interactwith(old_men_see){ old_men_see.receives(cooler.something); }",
-"text": "The old men see now remembers the cooler: The customer typed cooler.getdatemanufactured() on run-qa j1.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j1"
-},
-{
-"id": "wf_00ff13685c",
-"ts": "2026-12-11T06:26:16-0500",
-"a": "notnotnotnotyn_dec",
-"b": "dapo_just_won",
-"code": "notnotnotnotyn_dec.interactwith(dapo_just_won){ dapo_just_won.receives(notnotnotnotyn_dec.envelope); dapo_just_won.remembers(bisola, 'brown envelope'); }",
-"text": "The dapo just won leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
 {
 "id": "wf_1f8bf1ca35",
 "ts": "2026-12-11T06:27:17-0500",
@@ -24933,6 +24955,50 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j37"
+},
+{
+"id": "wt_7c0574dde9",
+"ts": "2026-12-11T19:11:17-0500",
+"a": null,
+"b": "mouth_big_figure",
+"code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
+"text": "ripple: mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wt_fcde0d7efd",
+"ts": "2026-12-11T19:11:17-0500",
+"a": null,
+"b": "story",
+"code": "story.receives(truth.defensive); story.set('defensive', 'u say make');",
+"text": "ripple: story.receives(truth.defensive); story.set('defensive', 'u say make');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wt_0829416bff",
+"ts": "2026-12-11T19:11:17-0500",
+"a": null,
+"b": "story",
+"code": "story.receives(defensive.con); story.set('con', 'con dey tok say');",
+"text": "ripple: story.receives(defensive.con); story.set('con', 'con dey tok say');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wt_90988cfc5c",
+"ts": "2026-12-11T19:11:17-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
+"text": "ripple: cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25036,5 +25102,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T19:03:01-0500"
+"updated": "2026-12-11T19:11:24-0500"
 }
