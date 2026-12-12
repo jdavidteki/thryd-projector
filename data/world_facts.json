@@ -1164,16 +1164,6 @@
 ],
 "matches": [
 {
-"id": "wf_b2d875b023",
-"kind": "consequence",
-"text": "The kerosene lamp ends up with the matches, still lit.",
-"code": "kerosene_lamp.interactwith(matches){ kerosene_lamp.db.copyto(matches); matches.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "kerosene_lamp"
-},
-{
 "id": "wf_f32912e1c9",
 "kind": "consequence",
 "text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the matches, which is still found.",
@@ -1212,6 +1202,16 @@
 "run": "run-0bd7c0",
 "card": "w27",
 "other": "omo"
+},
+{
+"id": "wf_db6cabefc7",
+"kind": "consequence",
+"text": "The matches now remembers the bed: Bed give seniorgehs: should it go.",
+"code": "bed.interactwith(matches){ matches.receives(bed.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22",
+"other": "bed"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -24681,17 +24681,6 @@
 },
 "consequences": [
 {
-"id": "wf_957c60ab53",
-"ts": "2026-12-11T08:23:37-0500",
-"a": "morir",
-"b": "tie",
-"code": "morir.interactwith(tie){ tie.receives(morir.number); tie.remembers(kunle, 'container number'); }",
-"text": "The tie leaves with a Morir note with Kunle's name and 'container number' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
 "id": "wf_78702d7fb6",
 "ts": "2026-12-11T08:29:13-0500",
 "a": "cup",
@@ -25119,6 +25108,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w5"
+},
+{
+"id": "wf_db6cabefc7",
+"ts": "2026-12-11T20:31:04-0500",
+"a": "bed",
+"b": "matches",
+"code": "bed.interactwith(matches){ matches.receives(bed.something); }",
+"text": "The matches now remembers the bed: Bed give seniorgehs: should it go.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j22"
 }
 ],
 "memories": [
@@ -25222,5 +25222,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T20:27:21-0500"
+"updated": "2026-12-11T20:31:04-0500"
 }
