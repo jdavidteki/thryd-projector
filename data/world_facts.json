@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wt_8b4503970d",
-"kind": "state",
-"text": "Sessy receives bird.state.",
-"code": "sessy.receives(bird.state);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29",
-"other": null
-},
-{
 "id": "wf_2b8b9df689",
 "kind": "consequence",
 "text": "The sessy now remembers the agbada: Agbada give nollywood: generates $1 billion.",
@@ -4844,6 +4834,16 @@
 "run": "run-0bd7c0",
 "card": "j37",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_c007e503b8",
+"kind": "consequence",
+"text": "The sessy leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(sessy){ sessy.receives(danfo_stuck_third.hand); sessy.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "mushin_mechanic_bay": [
@@ -24561,17 +24561,6 @@
 },
 "consequences": [
 {
-"id": "wf_1f8bf1ca35",
-"ts": "2026-12-11T06:27:17-0500",
-"a": "apapa_container_yard",
-"b": "truth",
-"code": "apapa_container_yard.interactwith(truth){ truth.receives(apapa_container_yard.something); }",
-"text": "The truth now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
 "id": "wf_b33a63d5fb",
 "ts": "2026-12-11T06:35:33-0500",
 "a": "wsr",
@@ -24999,6 +24988,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6"
+},
+{
+"id": "wf_c007e503b8",
+"ts": "2026-12-11T19:12:20-0500",
+"a": "danfo_stuck_third",
+"b": "sessy",
+"code": "danfo_stuck_third.interactwith(sessy){ sessy.receives(danfo_stuck_third.hand); sessy.remembers(titi, 'hand'); }",
+"text": "The sessy leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -25102,5 +25102,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T19:11:24-0500"
+"updated": "2026-12-11T19:12:20-0500"
 }
