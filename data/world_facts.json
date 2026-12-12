@@ -4584,16 +4584,6 @@
 ],
 "morir": [
 {
-"id": "wf_18a261489d",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the morir, and Bisola reads the name twice.",
-"code": "omo.interactwith(morir){ morir.receives(omo.envelope); morir.remembers(bisola, 'brown envelope'); morir.tucks(omo, 'yaba bookshop receipt into the brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "omo"
-},
-{
 "id": "wf_f4ba87f047",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the morir, and Bisola reads the name twice.",
@@ -4622,6 +4612,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "streetlights"
+},
+{
+"id": "wf_49bf55e3c5",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the container number at the morir, and Kunle reads the name twice.",
+"code": "kweshon.interactwith(morir){ morir.receives(kweshon.envelope); … }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "kweshon"
 },
 {
 "id": "wt_c13dbe4391",
@@ -24681,17 +24681,6 @@
 },
 "consequences": [
 {
-"id": "wf_453208920e",
-"ts": "2026-12-11T08:36:51-0500",
-"a": "morir",
-"b": "omo",
-"code": "morir.interactwith(omo){ omo.receives(morir.number); omo.remembers(kunle, 'container number'); }",
-"text": "The omo leaves with a Morir note with Kunle's name and 'container number' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
 "id": "wf_b009aa85c3",
 "ts": "2026-12-11T08:56:14-0500",
 "a": "apapa_container_yard",
@@ -25119,6 +25108,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wf_49bf55e3c5",
+"ts": "2026-12-11T23:12:43-0500",
+"a": "kweshon",
+"b": "morir",
+"code": "kweshon.interactwith(morir){ morir.receives(kweshon.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the container number at the morir, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25222,5 +25222,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T20:53:05-0500"
+"updated": "2026-12-11T23:12:43-0500"
 }
