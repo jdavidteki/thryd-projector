@@ -78996,15 +78996,15 @@
      ],
      "consequence": "What just happened: You come back after a week away, and Titi and Lateef are waiting, not the people from last time.",
      "consequence_job": "j9",
-     "resolved": "mouth_big_figure.interactwith(what=story:Thing) from j8",
+     "resolved": "mouth_big_figure.interactwith(what=asurebanger:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "story",
+       "instance": "asurebanger",
        "from_run": "run-fa5946",
        "from_job": "j8",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -80020,6 +80020,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "mfiamm.interactwith": {
+   "object": "mfiamm",
+   "method": "interactwith",
+   "args": [
+    "story"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j14",
+    "card": "w14",
+    "title": "mfiamm.interactwith(story)",
+    "emoji": "🐏",
+    "at": "2026-12-11T23:44:06-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "mfiamm.interactwith(story)",
+     "emoji": "🐏",
+     "arg": "story",
+     "run": "run-fa5946",
+     "job": "j14",
+     "tweets": [
+      {
+       "text": "[[mfiamm]] - con tok say make you return am",
+       "year": "2024"
+      }
+     ],
+     "consequence": "Titi and Lateef come back to mfiamm, and neither of them says it quite the same way.",
+     "consequence_job": "j15",
+     "resolved": "mfiamm.interactwith(what=story:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "story",
+       "from_run": "run-fa5946",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "story",
+      "first_run": "run-5a58c4",
+      "first_job": "j63"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "mouth_big_figure.interactwith",
+     "title": "mouth_big_figure.interactwith(story)",
+     "run": "run-fa5946",
+     "job": "j8",
+     "at": "2026-12-11T19:52:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "piano.interactwith",
+     "title": "piano.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j39",
+     "at": "2026-12-11T06:03:56-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "zuzu.interactwith",
+     "title": "zuzu.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j38",
+     "at": "2026-12-11T05:42:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j36",
+     "at": "2026-12-11T05:09:53-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -84803,10 +84901,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -86083,6 +86181,9 @@
   "mentalhealth": [
    "mentalhealth.arrive"
   ],
+  "mfiamm": [
+   "mfiamm.interactwith"
+  ],
   "miami_subject_2_third": [
    "person.rest"
   ],
@@ -86128,9 +86229,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -88063,6 +88164,7 @@
     "from": "fbefa77f1ea8",
     "title": "1005. african picasso",
     "funcs": [
+     "mfiamm.interactwith",
      "mother.keep",
      "folake.keep"
     ]
@@ -112910,6 +113012,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "mfiamm.interactwith",
      "preach.receives",
      "lie.love",
      "iae.set",
@@ -116947,6 +117050,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "mfiamm.interactwith",
      "preach.receives",
      "lie.love",
      "iae.set",
@@ -125376,7 +125480,8 @@
     "beforesunrise.love",
     "iae.set",
     "lie.love",
-    "preach.receives"
+    "preach.receives",
+    "mfiamm.interactwith"
    ]
   },
   "run-febe": {
@@ -125557,7 +125662,8 @@
     "beforesunrise.love",
     "iae.set",
     "lie.love",
-    "preach.receives"
+    "preach.receives",
+    "mfiamm.interactwith"
    ],
    "runs": [
     "run-fa5946"
@@ -130182,7 +130288,8 @@
    "title": "1005. african picasso",
    "funcs": [
     "folake.keep",
-    "mother.keep"
+    "mother.keep",
+    "mfiamm.interactwith"
    ],
    "runs": []
   },
@@ -134389,6 +134496,9 @@
   "mentalhealth": [
    "mentalhealth.arrive"
   ],
+  "mfiamm": [
+   "mfiamm.interactwith"
+  ],
   "mjon": [
    "mjon.set"
   ],
@@ -135904,6 +136014,7 @@
   "pastor": [],
   "beforesunrise": [],
   "preach": [],
+  "mfiamm": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -136626,6 +136737,7 @@
    "key",
    "letter",
    "lie",
+   "mfiamm",
    "mouth_big_figure",
    "oyinboman",
    "pastor",
@@ -136666,5 +136778,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-11T23:43:36-05:00"
+ "updated": "2026-12-11T23:44:34-05:00"
 }
