@@ -80765,7 +80765,8 @@
    "object": "defensive",
    "method": "appear",
    "args": [
-    "vess"
+    "vess",
+    "naw"
    ],
    "runs": [
     "run-fa5946"
@@ -80778,8 +80779,34 @@
     "emoji": "🍆",
     "at": "2026-12-12T04:45:47-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "defensive.appear(naw)",
+     "emoji": "🫑",
+     "arg": "naw",
+     "run": "run-fa5946",
+     "job": "j22",
+     "tweets": [
+      {
+       "text": "- no, the line dey naw! if you no sabi",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: On Sunday night Iya Bose from the fourth floor opens her parlour to everyone who came down for the dancing, and you bring the speaker because you always bring the speaker.",
+     "consequence_job": "j23",
+     "resolved": "defensive.appear(what=naw:Thing) from j22",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "naw",
+       "from_run": "run-fa5946",
+       "from_job": "j22",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "defensive.appear(vess)",
      "emoji": "🍆",
@@ -80824,6 +80851,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "defensive.appear",
+     "title": "defensive.appear(vess)",
+     "run": "run-fa5946",
+     "job": "j21",
+     "at": "2026-12-12T04:45:47-05:00",
+     "why": "same method"
+    },
+    {
      "id": "apapa_container_yard.appear",
      "title": "apapa_container_yard.appear(abi)",
      "run": "run-0bd7c0",
@@ -80834,6 +80869,99 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "boses.love": {
+   "object": "boses",
+   "method": "love",
+   "args": [
+    "sunday"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j22",
+    "card": "w22",
+    "title": "boses.love(sunday)",
+    "emoji": "🍈",
+    "at": "2026-12-12T04:54:24-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "boses.love(sunday)",
+     "emoji": "🍈",
+     "arg": "sunday",
+     "run": "run-fa5946",
+     "job": "j22",
+     "tweets": [],
+     "consequence": "What just happened: On Sunday night Iya Bose from the fourth floor opens her parlour to everyone who came down for the dancing, and you bring the speaker because you always bring the speaker.",
+     "consequence_job": "j23",
+     "resolved": "boses.love(what=sunday:Thing) from j22",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "sunday",
+       "from_run": "run-fa5946",
+       "from_job": "j22",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "sunday",
+      "first_run": "run-fa5946",
+      "first_job": "j22"
+     }
+    ],
+    "text": "love(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "lie.love",
+     "title": "lie.love(tob)",
+     "run": "run-fa5946",
+     "job": "j21",
+     "at": "2026-12-12T04:45:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "slipper.love",
+     "title": "slipper.love(cover)",
+     "run": "run-fa5946",
+     "job": "j19",
+     "at": "2026-12-12T04:19:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cooler.love",
+     "title": "cooler.love(collapse)",
+     "run": "run-fa5946",
+     "job": "j17",
+     "at": "2026-12-12T03:57:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cooler.love",
+     "title": "cooler.love(ankaras)",
+     "run": "run-fa5946",
+     "job": "j16",
+     "at": "2026-12-12T02:52:45-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -85416,6 +85544,9 @@
   "bobo": [
    "bobo.on"
   ],
+  "boses": [
+   "boses.love"
+  ],
   "boss": [
    "boss.remembers"
   ],
@@ -85621,10 +85752,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -87961,9 +88092,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -113741,6 +113872,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "boses.love",
      "defensive.appear",
      "slipper.love",
      "hard.iswet",
@@ -117788,6 +117920,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "boses.love",
      "defensive.appear",
      "slipper.love",
      "hard.iswet",
@@ -126235,7 +126368,8 @@
     "sister.set",
     "hard.iswet",
     "slipper.love",
-    "defensive.appear"
+    "defensive.appear",
+    "boses.love"
    ]
   },
   "run-febe": {
@@ -126425,7 +126559,8 @@
     "sister.set",
     "hard.iswet",
     "slipper.love",
-    "defensive.appear"
+    "defensive.appear",
+    "boses.love"
    ],
    "runs": [
     "run-fa5946"
@@ -126578,7 +126713,8 @@
    "title": "1203. thirsty",
    "funcs": [
     "calla.draw",
-    "jesus.hears"
+    "jesus.hears",
+    "defensive.appear"
    ],
    "runs": []
   },
@@ -134390,6 +134526,9 @@
   "bobo": [
    "bobo.on"
   ],
+  "boses": [
+   "boses.love"
+  ],
   "boss": [
    "boss.remembers"
   ],
@@ -136828,6 +136967,7 @@
   "ankara": [],
   "sister": [],
   "slipper": [],
+  "boses": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -137543,6 +137683,7 @@
   "run-fa5946": [
    "ankara",
    "beforesunrise",
+   "boses",
    "church",
    "cooler",
    "defensive",
@@ -137596,5 +137737,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-12T04:54:28-05:00"
+ "updated": "2026-12-12T04:55:25-05:00"
 }
