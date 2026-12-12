@@ -4416,16 +4416,6 @@
 ],
 "bow": [
 {
-"id": "wf_710ece83fc",
-"kind": "consequence",
-"text": "The bow now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "cup.interactwith(bow){ bow.receives(cup.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w4",
-"other": "cup"
-},
-{
 "id": "wf_238705a933",
 "kind": "consequence",
 "text": "The bow now remembers the bicycle: Bicycle receives agbada.joke.",
@@ -4464,6 +4454,16 @@
 "run": "run-0bd7c0",
 "card": "w18",
 "other": "chair"
+},
+{
+"id": "wf_3cfe6851e9",
+"kind": "consequence",
+"text": "The bow now remembers the truth: Truth meets defensive.",
+"code": "truth.interactwith(bow){ bow.receives(truth.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "truth"
 }
 ],
 "crown": [
@@ -24815,17 +24815,6 @@
 },
 "consequences": [
 {
-"id": "wf_c6ee32fc29",
-"ts": "2026-12-11T18:46:26-0500",
-"a": "kerosene_lamp",
-"b": "danfo_speaker",
-"code": "kerosene_lamp.interactwith(danfo_speaker){ kerosene_lamp.db.copyto(danfo_speaker); danfo_speaker.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"text": "The kerosene lamp ends up with the danfo speaker, still lit.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
-{
 "id": "wf_a082ff4ac3",
 "ts": "2026-12-11T19:03:01-0500",
 "a": "apapa_container_yard",
@@ -25253,6 +25242,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w12"
+},
+{
+"id": "wf_3cfe6851e9",
+"ts": "2026-12-12T00:07:31-0500",
+"a": "truth",
+"b": "bow",
+"code": "truth.interactwith(bow){ bow.receives(truth.something); }",
+"text": "The bow now remembers the truth: Truth meets defensive.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25356,5 +25356,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T00:04:43-0500"
+"updated": "2026-12-12T00:07:31-0500"
 }
