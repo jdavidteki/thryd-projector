@@ -78336,7 +78336,8 @@
    "object": "mouth_big_figure",
    "method": "arrivesat",
    "args": [
-    "born"
+    "born",
+    "total"
    ],
    "runs": [
     "run-fa5946"
@@ -78349,8 +78350,29 @@
     "emoji": "♟️",
     "at": "2026-12-11T18:28:45-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "mouth_big_figure.arrivesat(total)",
+     "emoji": "🐃",
+     "arg": "total",
+     "run": "run-fa5946",
+     "job": "j13",
+     "tweets": [],
+     "consequence": "What just happened: Lateef finally washes the plates, every greasy one, and holds up his wet hands like a man who has paid the whole bill without flinching.",
+     "consequence_job": "j14",
+     "resolved": "mouth_big_figure.arrivesat(what=total:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "total",
+       "from_run": "run-fa5946",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "mouth_big_figure.arrivesat(born)",
      "emoji": "♟️",
@@ -78395,6 +78417,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "true_love_figure.arrivesat",
+     "title": "true_love_figure.arrivesat(love)",
+     "run": "run-fa5946",
+     "job": "j7",
+     "at": "2026-12-11T19:52:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mouth_big_figure.arrivesat",
+     "title": "mouth_big_figure.arrivesat(born)",
+     "run": "run-fa5946",
+     "job": "j5",
+     "at": "2026-12-11T18:28:45-05:00",
+     "why": "same method"
+    },
+    {
      "id": "oyinboman.arrivesat",
      "title": "oyinboman.arrivesat(broda)",
      "run": "run-fa5946",
@@ -78408,22 +78446,6 @@
      "run": "run-10dc",
      "job": "j27",
      "at": "2026-12-02T04:53:20-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.arrivesat",
-     "title": "thryd.arrivesat(juniorboys)",
-     "run": "run-10dc",
-     "job": "j20",
-     "at": "2026-12-01T22:41:01-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "msbr.arrivesat",
-     "title": "msbr.arrivesat(biology)",
-     "run": "run-10dc",
-     "job": "j19",
-     "at": "2026-12-01T20:02:49-05:00",
      "why": "same method"
     }
    ],
@@ -79802,6 +79824,202 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "lie.love": {
+   "object": "lie",
+   "method": "love",
+   "args": [
+    "ashc"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j13",
+    "card": "w13",
+    "title": "lie.love(ashc)",
+    "emoji": "🦍",
+    "at": "2026-12-11T23:27:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "lie.love(ashc)",
+     "emoji": "🦍",
+     "arg": "ashc",
+     "run": "run-fa5946",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "[[ashc]] - omo iya mi! i no go [[lie]] you",
+       "year": "2025"
+      }
+     ],
+     "consequence": "From the sofa, shoes off, you catch Titi leaning over to tell you, the way only a friend this close can, that she won't lie to you: after all these years she still wants that man, badly.",
+     "consequence_job": "j14",
+     "resolved": "lie.love(what=ashc:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ashc",
+       "from_run": "run-fa5946",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ashc",
+      "first_run": "run-fa5946",
+      "first_job": "j13"
+     }
+    ],
+    "text": "love(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "beforesunrise.love",
+     "title": "beforesunrise.love(awa)",
+     "run": "run-fa5946",
+     "job": "j12",
+     "at": "2026-12-11T23:14:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "pastor.love",
+     "title": "pastor.love(god)",
+     "run": "run-fa5946",
+     "job": "j11",
+     "at": "2026-12-11T20:19:25-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "swallow.love",
+     "title": "swallow.love(juniorgirls)",
+     "run": "run-fa5946",
+     "job": "j9",
+     "at": "2026-12-11T19:59:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "church.love",
+     "title": "church.love(preach)",
+     "run": "run-fa5946",
+     "job": "j6",
+     "at": "2026-12-11T19:11:16-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "preach.receives": {
+   "object": "preach",
+   "method": "receives",
+   "args": [
+    "story.defensive"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j13",
+    "card": "w13",
+    "title": "preach.receives(story.defensive)",
+    "emoji": "🦧",
+    "at": "2026-12-11T23:27:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "preach.receives(story.defensive)",
+     "emoji": "🦧",
+     "arg": "story.defensive",
+     "run": "run-fa5946",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "i can only copy and paste it?",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: Lateef finally washes the plates, every greasy one, and holds up his wet hands like a man who has paid the whole bill without flinching.",
+     "consequence_job": "j14",
+     "resolved": "preach.receives(what=storydefensive:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "storydefensive",
+       "from_run": "run-fa5946",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "storydefensive",
+      "first_run": "run-fa5946",
+      "first_job": "j13"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "aisha.receives",
+     "title": "aisha.receives(agbada.alot)",
+     "run": "run-0bd7c0",
+     "job": "j38",
+     "at": "2026-12-11T05:42:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "poetry.receives",
+     "title": "poetry.receives(thryd.centimeters)",
+     "run": "run-0bd7c0",
+     "job": "j37",
+     "at": "2026-12-11T05:19:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "letter.receives",
+     "title": "letter.receives(ats.grok)",
+     "run": "run-0bd7c0",
+     "job": "j36",
+     "at": "2026-12-11T05:09:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "scene.receives",
+     "title": "scene.receives(agbada.alot)",
+     "run": "run-0bd7c0",
+     "job": "j34",
+     "at": "2026-12-11T04:44:14-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -84677,8 +84895,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -85697,7 +85915,8 @@
    "lie.receives",
    "lie.fall",
    "lie.set",
-   "lie.tucks"
+   "lie.tucks",
+   "lie.love"
   ],
   "lie_figure": [
    "person.rest"
@@ -86227,6 +86446,9 @@
   ],
   "poty": [
    "poty.asin"
+  ],
+  "preach": [
+   "preach.receives"
   ],
   "precision": [
    "precision.accuracy"
@@ -86909,9 +87131,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -112688,6 +112910,8 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "preach.receives",
+     "lie.love",
      "iae.set",
      "beforesunrise.love",
      "pastor.love",
@@ -116723,6 +116947,8 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "preach.receives",
+     "lie.love",
      "iae.set",
      "beforesunrise.love",
      "pastor.love",
@@ -125148,7 +125374,9 @@
     "letter.setnumparticles",
     "pastor.love",
     "beforesunrise.love",
-    "iae.set"
+    "iae.set",
+    "lie.love",
+    "preach.receives"
    ]
   },
   "run-febe": {
@@ -125327,7 +125555,9 @@
     "letter.setnumparticles",
     "pastor.love",
     "beforesunrise.love",
-    "iae.set"
+    "iae.set",
+    "lie.love",
+    "preach.receives"
    ],
    "runs": [
     "run-fa5946"
@@ -126727,6 +126957,13 @@
    ],
    "runs": []
   },
+  "50ffe653e9d6": {
+   "title": "hello colonizer […] hi!",
+   "funcs": [
+    "preach.receives"
+   ],
+   "runs": []
+  },
   "5184b9d553e1": {
    "title": "i hate it here 😔",
    "funcs": [
@@ -127751,7 +127988,8 @@
    "title": "1012. before eez too late",
    "funcs": [
     "nobody.weigh",
-    "cake.set"
+    "cake.set",
+    "lie.love"
    ],
    "runs": []
   },
@@ -130877,6 +131115,9 @@
   ],
   "1*o7tPggOxvxXl0C3c9ilfzA.png": [
    "f4e584f1fa52"
+  ],
+  "1*g6iADbqWT2lBi_O_WcgCXg.png": [
+   "50ffe653e9d6"
   ],
   "1*BiRPdRqsYp7KBNTKPU6WUg.gif": [
    "a3d083db0935"
@@ -134030,7 +134271,8 @@
    "lie.receives",
    "lie.fall",
    "lie.set",
-   "lie.tucks"
+   "lie.tucks",
+   "lie.love"
   ],
   "life": [
    "life.give",
@@ -134356,6 +134598,9 @@
   ],
   "poty": [
    "poty.asin"
+  ],
+  "preach": [
+   "preach.receives"
   ],
   "precision": [
    "precision.accuracy"
@@ -135658,6 +135903,7 @@
   "swallow": [],
   "pastor": [],
   "beforesunrise": [],
+  "preach": [],
   "cooler": [],
   "kazeem.goodqualities": [],
   "app": [],
@@ -136379,9 +136625,11 @@
    "iae",
    "key",
    "letter",
+   "lie",
    "mouth_big_figure",
    "oyinboman",
    "pastor",
+   "preach",
    "room",
    "story",
    "swallow",
@@ -136418,5 +136666,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-11T23:27:42-05:00"
+ "updated": "2026-12-11T23:28:36-05:00"
 }
