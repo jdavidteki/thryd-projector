@@ -956,16 +956,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_0d21327907",
-"kind": "consequence",
-"text": "The plastic sheet now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
-"code": "laptop.interactwith(plastic_sheet){ plastic_sheet.receives(laptop.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w33",
-"other": "laptop"
-},
-{
 "id": "wf_8c90ea20f5",
 "kind": "consequence",
 "text": "The plastic sheet now remembers the truth: Truth interacts with juniorboys.",
@@ -1004,6 +994,16 @@
 "run": "run-0bd7c0",
 "card": "j37",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_4216cff64c",
+"kind": "consequence",
+"text": "The kerosene lamp ends up with the plastic sheet, still lit.",
+"code": "kerosene_lamp.interactwith(plastic_sheet){ kerosene_lamp.db.copyto(plastic_sheet); plastic_sheet.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "kerosene_lamp"
 }
 ],
 "red_white_cap": [
@@ -24771,17 +24771,6 @@
 },
 "consequences": [
 {
-"id": "wf_dc93f1b017",
-"ts": "2026-12-11T16:54:26-0500",
-"a": "wsr",
-"b": "streetlights",
-"code": "wsr.interactwith(streetlights){ streetlights.receives(wsr.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wf_101519acd0",
 "ts": "2026-12-11T17:21:04-0500",
 "a": "omo",
@@ -25209,6 +25198,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w6"
+},
+{
+"id": "wf_4216cff64c",
+"ts": "2026-12-11T23:36:58-0500",
+"a": "kerosene_lamp",
+"b": "plastic_sheet",
+"code": "kerosene_lamp.interactwith(plastic_sheet){ kerosene_lamp.db.copyto(plastic_sheet); plastic_sheet.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
+"text": "The kerosene lamp ends up with the plastic sheet, still lit.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -25312,5 +25312,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T23:33:12-0500"
+"updated": "2026-12-11T23:36:59-0500"
 }
