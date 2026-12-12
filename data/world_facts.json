@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wf_99800895d7",
-"kind": "consequence",
-"text": "The ats now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"code": "bird.interactwith(ats){ ats.receives(bird.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29",
-"other": "bird"
-},
-{
 "id": "wf_f4b0525ad4",
 "kind": "consequence",
 "text": "The ats now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -4276,6 +4266,16 @@
 "run": "run-0bd7c0",
 "card": "w28",
 "other": "tie"
+},
+{
+"id": "wf_0e32dac47e",
+"kind": "consequence",
+"text": "The ats leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"code": "danfo_stuck_third.interactwith(ats){ ats.receives(danfo_stuck_third.hand); ats.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 },
 {
 "id": "wt_1e83690303",
@@ -24737,17 +24737,6 @@
 },
 "consequences": [
 {
-"id": "wf_67aae0150a",
-"ts": "2026-12-11T09:01:55-0500",
-"a": "bow",
-"b": "matches",
-"code": "bow.interactwith(matches){ matches.receives(bow.something); }",
-"text": "The matches now remembers the bow: Bow interacts with ats.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15"
-},
-{
 "id": "wf_57ebde3475",
 "ts": "2026-12-11T10:31:53-0500",
 "a": "pure_water_cooler",
@@ -25175,6 +25164,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j12"
+},
+{
+"id": "wf_0e32dac47e",
+"ts": "2026-12-11T23:18:20-0500",
+"a": "danfo_stuck_third",
+"b": "ats",
+"code": "danfo_stuck_third.interactwith(ats){ ats.receives(danfo_stuck_third.hand); ats.remembers(titi, 'hand'); }",
+"text": "The ats leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -25278,5 +25278,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T23:15:35-0500"
+"updated": "2026-12-11T23:18:20-0500"
 }
