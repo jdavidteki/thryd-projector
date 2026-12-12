@@ -80174,7 +80174,8 @@
    "object": "cooler",
    "method": "love",
    "args": [
-    "ankaras"
+    "ankaras",
+    "collapse"
    ],
    "runs": [
     "run-fa5946"
@@ -80187,8 +80188,29 @@
     "emoji": "🦊",
     "at": "2026-12-12T02:52:45-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "cooler.love(collapse)",
+     "emoji": "🐛",
+     "arg": "collapse",
+     "run": "run-fa5946",
+     "job": "j17",
+     "tweets": [],
+     "consequence": "What just happened: You take Titi's phone off the table, scroll to the old Ankara playlist, and press play yourself before either of them can argue.",
+     "consequence_job": "j18",
+     "resolved": "cooler.love(what=collapse:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "collapse",
+       "from_run": "run-fa5946",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "cooler.love(ankaras)",
      "emoji": "🦊",
@@ -80233,6 +80255,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "cooler.love",
+     "title": "cooler.love(ankaras)",
+     "run": "run-fa5946",
+     "job": "j16",
+     "at": "2026-12-12T02:52:45-05:00",
+     "why": "same method"
+    },
+    {
      "id": "lie.love",
      "title": "lie.love(ashc)",
      "run": "run-fa5946",
@@ -80255,18 +80285,100 @@
      "job": "j11",
      "at": "2026-12-11T20:19:25-05:00",
      "why": "same method"
-    },
-    {
-     "id": "swallow.love",
-     "title": "swallow.love(juniorgirls)",
-     "run": "run-fa5946",
-     "job": "j9",
-     "at": "2026-12-11T19:59:27-05:00",
-     "why": "same method"
     }
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "ankara.dance": {
+   "object": "ankara",
+   "method": "dance",
+   "args": [
+    "nagasaki"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j17",
+    "card": "w17",
+    "title": "ankara.dance(nagasaki)",
+    "emoji": "🪱",
+    "at": "2026-12-12T03:57:30-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "ankara.dance(nagasaki)",
+     "emoji": "🪱",
+     "arg": "nagasaki",
+     "run": "run-fa5946",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "I will push play on Ankara and…and even Nagasaki will be a joke!",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: You take Titi's phone off the table, scroll to the old Ankara playlist, and press play yourself before either of them can argue.",
+     "consequence_job": "j18",
+     "resolved": "ankara.dance(what=nagasaki:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nagasaki",
+       "from_run": "run-fa5946",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "nagasaki",
+      "first_run": "run-fa5946",
+      "first_job": "j17"
+     }
+    ],
+    "text": "dance(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "yorubbbygehinny.dance",
+     "title": "yorubbbygehinny.dance(ive)",
+     "run": "run-fa5946",
+     "job": "j10",
+     "at": "2026-12-11T20:12:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "story.dance",
+     "title": "story.dance(great)",
+     "run": "run-fa5946",
+     "job": "j3",
+     "at": "2026-12-11T08:03:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.dance",
+     "title": "life.dance(save)",
+     "run": "run-9780ba",
+     "job": "j11",
+     "at": "2026-11-30T21:23:33-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -84678,6 +84790,9 @@
   "and": [
    "and.not"
   ],
+  "ankara": [
+   "ankara.dance"
+  ],
   "anxiety_figure": [
    "person.rest"
   ],
@@ -85051,10 +85166,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -85143,8 +85258,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -87382,9 +87497,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -113162,6 +113277,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "ankara.dance",
      "cooler.love",
      "mfiamm.interactwith",
      "preach.receives",
@@ -117202,6 +117318,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "ankara.dance",
      "cooler.love",
      "mfiamm.interactwith",
      "preach.receives",
@@ -125637,7 +125754,8 @@
     "lie.love",
     "preach.receives",
     "mfiamm.interactwith",
-    "cooler.love"
+    "cooler.love",
+    "ankara.dance"
    ]
   },
   "run-febe": {
@@ -125821,7 +125939,8 @@
     "lie.love",
     "preach.receives",
     "mfiamm.interactwith",
-    "cooler.love"
+    "cooler.love",
+    "ankara.dance"
    ],
    "runs": [
     "run-fa5946"
@@ -126815,6 +126934,13 @@
    "title": "804. magic",
    "funcs": [
     "feel.shame"
+   ],
+   "runs": []
+  },
+  "3e237e936f09": {
+   "title": "osuofia in london",
+   "funcs": [
+    "ankara.dance"
    ],
    "runs": []
   },
@@ -130733,6 +130859,9 @@
   "1*A1Wc3k-vILBUf9Vh-NuiGA.gif": [
    "94e1b60daa74"
   ],
+  "1*gDxXnQPsjMNEW4eCXDJJoA.png": [
+   "3e237e936f09"
+  ],
   "1*Q6jMyXR4H9B-QWk3Nv60FQ.jpeg": [
    "9b2bfc6cde13"
   ],
@@ -133651,6 +133780,9 @@
   "and": [
    "and.not"
   ],
+  "ankara": [
+   "ankara.dance"
+  ],
   "anyway": [
    "anyway.click"
   ],
@@ -136185,6 +136317,7 @@
   "preach": [],
   "mfiamm": [],
   "cooler": [],
+  "ankara": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -136898,6 +137031,7 @@
    "yupepu"
   ],
   "run-fa5946": [
+   "ankara",
    "beforesunrise",
    "church",
    "cooler",
@@ -136949,5 +137083,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-12T03:53:42-05:00"
+ "updated": "2026-12-12T03:58:26-05:00"
 }
