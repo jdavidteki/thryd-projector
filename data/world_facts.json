@@ -4636,16 +4636,6 @@
 ],
 "sports_ball": [
 {
-"id": "wf_ab62a79e69",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sports ball, and Bisola reads the name twice.",
-"code": "bow.interactwith(sports_ball){ sports_ball.receives(bow.envelope); … }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "bow"
-},
-{
 "id": "wf_7088a8f1f1",
 "kind": "consequence",
 "text": "A Laptop note with Taiwo's name and 'lamp soot' on it, turns up inside the brown envelope at the sports ball, and Bisola reads the name twice.",
@@ -4684,6 +4674,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "mean"
+},
+{
+"id": "wf_4506eeb94d",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sports ball, and Bisola reads the name twice.",
+"code": "kweshon.interactwith(sports_ball){ sports_ball.receives(kweshon.envelope); … }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "kweshon"
 }
 ],
 "danfo_stuck": [
@@ -24102,26 +24102,6 @@
 ],
 "true_love_figure": [
 {
-"id": "wt_b066f587ac",
-"kind": "func_call",
-"text": "Someone at the projector saw the true love figure meets the cardi king women.",
-"code": "true_love_figure.meets(cardi_king_women);",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
-"id": "wt_bdba5983bc",
-"kind": "func_call",
-"text": "Someone at the projector saw the true love figure meets the mouth big figure.",
-"code": "true_love_figure.meets(mouth_big_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w1",
-"other": null
-},
-{
 "id": "wt_54c286978e",
 "kind": "consequence",
 "text": "ripple: true_love_figure.receives(mouth_big_figure.born); true_love_figure.set('born', '· 14 jobs · 32 lines');",
@@ -24149,6 +24129,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6",
+"other": null
+},
+{
+"id": "wt_5fd2e76459",
+"kind": "state",
+"text": "True love figure arrivesat love: love me when i am not",
+"code": "true_love_figure.arrivesat(love);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7",
+"other": null
+},
+{
+"id": "wt_31a4e44ec6",
+"kind": "consequence",
+"text": "ripple: true_love_figure.receives(mouth_big_figure.state); true_love_figure.set('state', 'i wouldn\\'t fight u');",
+"code": "true_love_figure.receives(mouth_big_figure.state); true_love_figure.set('state', 'i wouldn\\'t fight u');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j8",
 "other": null
 }
 ],
@@ -24496,6 +24496,26 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": null
+},
+{
+"id": "wt_09bc10dad5",
+"kind": "consequence",
+"text": "ripple: mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'love me when i am not');",
+"code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'love me when i am not');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7",
+"other": null
+},
+{
+"id": "wt_3bcdbb9c36",
+"kind": "state",
+"text": "Mouth big figure interacts with story.",
+"code": "mouth_big_figure.interactwith(story);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j8",
+"other": null
 }
 ],
 "frenchaccent": [
@@ -24560,39 +24580,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_b33a63d5fb",
-"ts": "2026-12-11T06:35:33-0500",
-"a": "wsr",
-"b": "pure_water_cooler",
-"code": "wsr.interactwith(pure_water_cooler){ pure_water_cooler.receives(wsr.envelope); pure_water_cooler.remembers(bisola, 'brown envelope'); }",
-"text": "The pure water cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
-"id": "wf_1dd805e198",
-"ts": "2026-12-11T06:37:30-0500",
-"a": "agbada",
-"b": "kerosene_lamp",
-"code": "agbada.interactwith(kerosene_lamp){ kerosene_lamp.receives(agbada.something); }",
-"text": "The kerosene lamp now remembers the agbada: Agbada remembers instead.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38"
-},
-{
-"id": "wf_af838cfb1b",
-"ts": "2026-12-11T06:38:29-0500",
-"a": "sheep",
-"b": "omo",
-"code": "sheep.interactwith(omo){ omo.receives(sheep.number); omo.remembers(kunle, 'scorched container number'); }",
-"text": "The omo leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7"
-},
 {
 "id": "wf_60987f99ef",
 "ts": "2026-12-11T06:40:24-0500",
@@ -24999,6 +24986,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j9"
+},
+{
+"id": "wt_09bc10dad5",
+"ts": "2026-12-11T19:52:52-0500",
+"a": null,
+"b": "mouth_big_figure",
+"code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'love me when i am not');",
+"text": "ripple: mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'love me when i am not');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7"
+},
+{
+"id": "wt_31a4e44ec6",
+"ts": "2026-12-11T19:52:53-0500",
+"a": null,
+"b": "true_love_figure",
+"code": "true_love_figure.receives(mouth_big_figure.state); true_love_figure.set('state', 'i wouldn\\'t fight u');",
+"text": "ripple: true_love_figure.receives(mouth_big_figure.state); true_love_figure.set('state', 'i wouldn\\'t fight u');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j8"
+},
+{
+"id": "wf_4506eeb94d",
+"ts": "2026-12-11T19:52:59-0500",
+"a": "kweshon",
+"b": "sports_ball",
+"code": "kweshon.interactwith(sports_ball){ sports_ball.receives(kweshon.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the sports ball, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25102,5 +25122,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T19:12:20-0500"
+"updated": "2026-12-11T19:52:59-0500"
 }

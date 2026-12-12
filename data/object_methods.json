@@ -78713,8 +78713,34 @@
     "emoji": "🔭",
     "at": "2026-12-11T19:11:16-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "true_love_figure.arrivesat(love)",
+     "emoji": "⭐",
+     "arg": "love",
+     "run": "run-fa5946",
+     "job": "j7",
+     "tweets": [
+      {
+       "text": "you do not love me when i am not",
+       "year": "2021"
+      }
+     ],
+     "consequence": "Titi listens for half a minute, then says quietly that he only seems to love her on her good days, never on the ones when she is tired, broke or sharp-tongued.",
+     "consequence_job": "j8",
+     "resolved": "true_love_figure.arrivesat(feeling=love:Feeling) from j7",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "love",
+       "from_run": "run-fa5946",
+       "from_job": "j7",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "true_love_figure.arrivesat(love)",
      "emoji": "🔭",
@@ -78729,14 +78755,14 @@
      ],
      "consequence": "She asks him, flat out, whether he loves her at all, and he reminds her she was the one who begged for honesty, and now that he gives it she calls it a fight.",
      "consequence_job": "j7",
-     "resolved": "true_love_figure.arrivesat(feeling=love:Feeling) from j6",
+     "resolved": "true_love_figure.arrivesat(feeling=pride:Feeling) from j2",
      "injected": [
       {
        "param": "feeling",
        "class": "Feeling",
-       "instance": "love",
+       "instance": "pride",
        "from_run": "run-fa5946",
-       "from_job": "j6",
+       "from_job": "j2",
        "source": "pick"
       }
      ]
@@ -78886,6 +78912,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "mouth_big_figure.interactwith": {
+   "object": "mouth_big_figure",
+   "method": "interactwith",
+   "args": [
+    "story"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j8",
+    "card": "w8",
+    "title": "mouth_big_figure.interactwith(story)",
+    "emoji": "🦎",
+    "at": "2026-12-11T19:52:53-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "mouth_big_figure.interactwith(story)",
+     "emoji": "🦎",
+     "arg": "story",
+     "run": "run-fa5946",
+     "job": "j8",
+     "tweets": [
+      {
+       "text": "[[un]] - you know, i wouldn't fight u",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You come back after a week away, and Titi and Lateef are waiting, not the people from last time.",
+     "consequence_job": "j9",
+     "resolved": "mouth_big_figure.interactwith(what=story:Thing) from j8",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "story",
+       "from_run": "run-fa5946",
+       "from_job": "j8",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "story",
+      "first_run": "run-5a58c4",
+      "first_job": "j63"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "piano.interactwith",
+     "title": "piano.interactwith(zuzu)",
+     "run": "run-0bd7c0",
+     "job": "j39",
+     "at": "2026-12-11T06:03:56-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "zuzu.interactwith",
+     "title": "zuzu.interactwith(agbada)",
+     "run": "run-0bd7c0",
+     "job": "j38",
+     "at": "2026-12-11T05:42:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(ats)",
+     "run": "run-0bd7c0",
+     "job": "j36",
+     "at": "2026-12-11T05:09:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "apapa_container_yard.interactwith",
+     "title": "apapa_container_yard.interactwith(agenda_scene)",
+     "run": "run-0bd7c0",
+     "job": "j35",
+     "at": "2026-12-11T04:55:45-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -83758,8 +83882,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -84986,8 +85110,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
-   "mouth_big_figure.arrivesat"
+   "mouth_big_figure.arrivesat",
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -109948,6 +110073,7 @@
     "from": "d184b52bcb49",
     "title": "1025. becoming a witch is easy — lemme show you how!",
     "funcs": [
+     "mouth_big_figure.interactwith",
      "hard.interactwith",
      "hand.go"
     ]
@@ -111752,6 +111878,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "mouth_big_figure.interactwith",
      "truth.meets",
      "true_love_figure.arrivesat",
      "defensive.set",
@@ -115777,6 +115904,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "mouth_big_figure.interactwith",
      "truth.meets",
      "true_love_figure.arrivesat",
      "defensive.set",
@@ -124181,7 +124309,8 @@
     "church.love",
     "defensive.set",
     "true_love_figure.arrivesat",
-    "truth.meets"
+    "truth.meets",
+    "mouth_big_figure.interactwith"
    ]
   },
   "run-febe": {
@@ -124350,7 +124479,8 @@
     "church.love",
     "defensive.set",
     "true_love_figure.arrivesat",
-    "truth.meets"
+    "truth.meets",
+    "mouth_big_figure.interactwith"
    ],
    "runs": [
     "run-fa5946"
@@ -125348,6 +125478,13 @@
    "title": "men that don't talk when they are angry",
    "funcs": [
     "then.wanted"
+   ],
+   "runs": []
+  },
+  "3fcbc20fe65c": {
+   "title": "when you cum inside me",
+   "funcs": [
+    "true_love_figure.arrivesat"
    ],
    "runs": []
   },
@@ -128075,7 +128212,8 @@
    "title": "1025. becoming a witch is easy — lemme show you how!",
    "funcs": [
     "hand.go",
-    "hard.interactwith"
+    "hard.interactwith",
+    "mouth_big_figure.interactwith"
    ],
    "runs": []
   },
@@ -129655,6 +129793,9 @@
   ],
   "1*DcUkqPUWFlDdVaFCW_yLtw.png": [
    "6b7eac05a951"
+  ],
+  "1*4YpH57PGhql4sZ7svK5z9A.png": [
+   "3fcbc20fe65c"
   ],
   "1*nC4xjokQNta7cOcuY15NrA.gif": [
    "61ae7008a5f0"
@@ -133150,7 +133291,8 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "mouth_big_figure.arrivesat"
+   "mouth_big_figure.arrivesat",
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -135381,5 +135523,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-11T19:28:06-05:00"
+ "updated": "2026-12-11T19:53:10-05:00"
 }
