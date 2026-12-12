@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wt_e09d25cb89",
-"kind": "state",
-"text": "A sessy appears in the yard and the people nearby look at it. (typed as sessy) (strong)",
-"code": "sessy.appear('yard');",
-"author": "cos",
-"run": "run-cf203b",
-"card": "j79",
-"other": null
-},
-{
 "id": "wf_60987f99ef",
 "kind": "consequence",
 "text": "The sessy now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
@@ -4844,6 +4834,16 @@
 "run": "run-0bd7c0",
 "card": "w6",
 "other": "streetlights"
+},
+{
+"id": "wf_89670722ed",
+"kind": "consequence",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(sessy){ sessy.receives(sports_ball.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "mushin_mechanic_bay": [
@@ -24815,17 +24815,6 @@
 },
 "consequences": [
 {
-"id": "wt_2143712d34",
-"ts": "2026-12-11T18:28:45-0500",
-"a": null,
-"b": "mouth_big_figure",
-"code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'only reason');",
-"text": "ripple: mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'only reason');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j5"
-},
-{
 "id": "wf_c4ae6ed65c",
 "ts": "2026-12-11T18:34:18-0500",
 "a": "apapa_container_yard",
@@ -25253,6 +25242,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j14"
+},
+{
+"id": "wf_89670722ed",
+"ts": "2026-12-11T23:45:23-0500",
+"a": "sports_ball",
+"b": "sessy",
+"code": "sports_ball.interactwith(sessy){ sessy.receives(sports_ball.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25356,5 +25356,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T23:44:28-0500"
+"updated": "2026-12-11T23:45:23-0500"
 }
