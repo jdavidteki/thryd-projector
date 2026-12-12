@@ -1060,16 +1060,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_83d4142941",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
-"code": "morir_r.interactwith(streetlights){ streetlights.receives(morir_r.envelope); streetlights.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "morir_r"
-},
-{
 "id": "wf_f2b951f8b9",
 "kind": "consequence",
 "text": "The streetlights now remembers the agbada: Agbada remembers instead.",
@@ -1108,6 +1098,16 @@
 "run": "run-0bd7c0",
 "card": "w5",
 "other": "laptop"
+},
+{
+"id": "wf_20084f0f32",
+"kind": "consequence",
+"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the streetlights, which is still all dead since 7:35pm.",
+"code": "danfo_stuck_third.interactwith(streetlights){ streetlights.receives(danfo_stuck_third.hand); streetlights.remembers(titi, 'hand'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "danfo_stuck_third"
 }
 ],
 "kerosene_lamp": [
@@ -24681,17 +24681,6 @@
 },
 "consequences": [
 {
-"id": "wf_14b7f68a76",
-"ts": "2026-12-11T08:32:10-0500",
-"a": "ats",
-"b": "red_white_cap",
-"code": "ats.interactwith(red_white_cap){ red_white_cap.receives(ats.something); }",
-"text": "The red white cap now remembers the ats: Ats give dye: now. 🤣🤣🤣🤣! she won't go dye.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28"
-},
-{
 "id": "wf_453208920e",
 "ts": "2026-12-11T08:36:51-0500",
 "a": "morir",
@@ -25119,6 +25108,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j29"
+},
+{
+"id": "wf_20084f0f32",
+"ts": "2026-12-11T20:53:05-0500",
+"a": "danfo_stuck_third",
+"b": "streetlights",
+"code": "danfo_stuck_third.interactwith(streetlights){ streetlights.receives(danfo_stuck_third.hand); streetlights.remembers(titi, 'hand'); }",
+"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the streetlights, which is still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -25222,5 +25222,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T20:49:22-0500"
+"updated": "2026-12-11T20:53:05-0500"
 }
