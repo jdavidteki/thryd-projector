@@ -1008,16 +1008,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_10b9a13668",
-"kind": "consequence",
-"text": "The red white cap now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
-"code": "danfo_speaker.interactwith(red_white_cap){ red_white_cap.receives(danfo_speaker.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": "danfo_speaker"
-},
-{
 "id": "wf_a7f7342006",
 "kind": "consequence",
 "text": "The red white cap now remembers the chair: Someone at the projector saw the chair meets the tailoring shop gbagi.",
@@ -1046,6 +1036,16 @@
 "run": "run-0bd7c0",
 "card": "w5",
 "other": "laptop"
+},
+{
+"id": "wf_c256b05cf2",
+"kind": "consequence",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "wsr.interactwith(red_white_cap){ red_white_cap.receives(wsr.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "wsr"
 },
 {
 "id": "wt_1115_2356_c",
@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_02f482399a",
-"kind": "consequence",
-"text": "The sessy now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(sessy){ sessy.receives(bus.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w12",
-"other": "bus"
-},
-{
 "id": "wt_e09d25cb89",
 "kind": "state",
 "text": "A sessy appears in the yard and the people nearby look at it. (typed as sessy) (strong)",
@@ -4844,6 +4834,16 @@
 "run": "run-0bd7c0",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_6451766215",
+"kind": "consequence",
+"text": "The streetlights ends up with the sessy, still all dead since 7:35pm.",
+"code": "streetlights.interactwith(sessy){ streetlights.db.copyto(sessy); sessy.keeps(streetlights, 'streetlights, still all dead since 7:35pm'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6",
+"other": "streetlights"
 }
 ],
 "mushin_mechanic_bay": [
@@ -24771,28 +24771,6 @@
 },
 "consequences": [
 {
-"id": "wf_4dc396d32d",
-"ts": "2026-12-11T16:32:17-0500",
-"a": "tie",
-"b": "plastic_sheet",
-"code": "tie.interactwith(plastic_sheet){ plastic_sheet.receives(tie.something); }",
-"text": "The plastic sheet now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28"
-},
-{
-"id": "wf_f43a448e00",
-"ts": "2026-12-11T16:52:31-0500",
-"a": "apapa_container_yard",
-"b": "kerosene_lamp",
-"code": "apapa_container_yard.interactwith(kerosene_lamp){ kerosene_lamp.receives(apapa_container_yard.something); }",
-"text": "The kerosene lamp now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
 "id": "wf_dc93f1b017",
 "ts": "2026-12-11T16:54:26-0500",
 "a": "wsr",
@@ -25209,6 +25187,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j13"
+},
+{
+"id": "wf_c256b05cf2",
+"ts": "2026-12-11T23:30:22-0500",
+"a": "wsr",
+"b": "red_white_cap",
+"code": "wsr.interactwith(red_white_cap){ red_white_cap.receives(wsr.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
+"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
+},
+{
+"id": "wf_6451766215",
+"ts": "2026-12-11T23:33:12-0500",
+"a": "streetlights",
+"b": "sessy",
+"code": "streetlights.interactwith(sessy){ streetlights.db.copyto(sessy); sessy.keeps(streetlights, 'streetlights, still all dead since 7:35pm'); }",
+"text": "The streetlights ends up with the sessy, still all dead since 7:35pm.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w6"
 }
 ],
 "memories": [
@@ -25312,5 +25312,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T23:28:31-0500"
+"updated": "2026-12-11T23:33:12-0500"
 }
