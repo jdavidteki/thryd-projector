@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wf_b009aa85c3",
-"kind": "consequence",
-"text": "The ats now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"code": "apapa_container_yard.interactwith(ats){ ats.receives(apapa_container_yard.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37",
-"other": "apapa_container_yard"
-},
-{
 "id": "wf_e38ec22efe",
 "kind": "consequence",
 "text": "The ats now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
@@ -4276,6 +4266,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "kweshon"
+},
+{
+"id": "wf_a058f58856",
+"kind": "consequence",
+"text": "The ats now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"code": "bus.interactwith(ats){ ats.receives(bus.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12",
+"other": "bus"
 },
 {
 "id": "wt_1e83690303",
@@ -24815,17 +24815,6 @@
 },
 "consequences": [
 {
-"id": "wf_e38ec22efe",
-"ts": "2026-12-11T18:42:42-0500",
-"a": "tie",
-"b": "ats",
-"code": "tie.interactwith(ats){ ats.receives(tie.something); }",
-"text": "The ats now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28"
-},
-{
 "id": "wf_c6ee32fc29",
 "ts": "2026-12-11T18:46:26-0500",
 "a": "kerosene_lamp",
@@ -25253,6 +25242,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_a058f58856",
+"ts": "2026-12-12T00:04:43-0500",
+"a": "bus",
+"b": "ats",
+"code": "bus.interactwith(ats){ ats.receives(bus.something); }",
+"text": "The ats now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w12"
 }
 ],
 "memories": [
@@ -25356,5 +25356,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T00:02:46-0500"
+"updated": "2026-12-12T00:04:43-0500"
 }
