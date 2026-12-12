@@ -1060,16 +1060,6 @@
 ],
 "streetlights": [
 {
-"id": "wf_5722e28fba",
-"kind": "consequence",
-"text": "The streetlights now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.interactwith(streetlights){ streetlights.receives(bus.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w12",
-"other": "bus"
-},
-{
 "id": "wf_83d4142941",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the streetlights, which is still all dead since 7:35pm.",
@@ -1108,6 +1098,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "wsr"
+},
+{
+"id": "wf_1eefc7f0d1",
+"kind": "consequence",
+"text": "The streetlights now remembers the laptop: Someone at the projector saw the laptop gets tangled up with the grok aunty figure.",
+"code": "laptop.interactwith(streetlights){ streetlights.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w5",
+"other": "laptop"
 }
 ],
 "kerosene_lamp": [
@@ -4416,16 +4416,6 @@
 ],
 "bow": [
 {
-"id": "wf_303a3d7350",
-"kind": "consequence",
-"text": "The bow now remembers the red white cap: Red white cap interacts with titi.",
-"code": "red_white_cap.interactwith(bow){ bow.receives(red_white_cap.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j11",
-"other": "red_white_cap"
-},
-{
 "id": "wf_9df672395f",
 "kind": "consequence",
 "text": "The bow now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
@@ -4464,6 +4454,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "danfo_stuck_third"
+},
+{
+"id": "wf_2d5949f4a9",
+"kind": "consequence",
+"text": "The bow leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"code": "lekki_pharmacy.interactwith(bow){ bow.receives(lekki_pharmacy.bag); bow.remembers(bisola, 'paper bag'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9",
+"other": "lekki_pharmacy"
 }
 ],
 "crown": [
@@ -24605,28 +24605,6 @@
 },
 "consequences": [
 {
-"id": "wf_213b3898cb",
-"ts": "2026-12-11T07:35:30-0500",
-"a": "apapa_container_yard",
-"b": "streetlights",
-"code": "apapa_container_yard.interactwith(streetlights){ streetlights.receives(apapa_container_yard.something); }",
-"text": "The streetlights now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wf_83e1f88561",
-"ts": "2026-12-11T07:46:38-0500",
-"a": "bus",
-"b": "omo",
-"code": "bus.interactwith(omo){ omo.receives(bus.something); }",
-"text": "The omo now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w12"
-},
-{
 "id": "wf_f4b0525ad4",
 "ts": "2026-12-11T07:51:18-0500",
 "a": "cup",
@@ -25043,6 +25021,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j9"
+},
+{
+"id": "wf_1eefc7f0d1",
+"ts": "2026-12-11T20:02:19-0500",
+"a": "laptop",
+"b": "streetlights",
+"code": "laptop.interactwith(streetlights){ streetlights.receives(laptop.something); }",
+"text": "The streetlights now remembers the laptop: Someone at the projector saw the laptop gets tangled up with the grok aunty figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w5"
+},
+{
+"id": "wf_2d5949f4a9",
+"ts": "2026-12-11T20:04:14-0500",
+"a": "lekki_pharmacy",
+"b": "bow",
+"code": "lekki_pharmacy.interactwith(bow){ bow.receives(lekki_pharmacy.bag); bow.remembers(bisola, 'paper bag'); }",
+"text": "The bow leaves with a Lekki pharmacy receipt with Bisola's name and 'paper bag' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j9"
 }
 ],
 "memories": [
@@ -25146,5 +25146,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T19:59:31-0500"
+"updated": "2026-12-11T20:04:15-0500"
 }
