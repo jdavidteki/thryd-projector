@@ -956,16 +956,6 @@
 ],
 "plastic_sheet": [
 {
-"id": "wf_e5b2e30206",
-"kind": "consequence",
-"text": "The plastic sheet now remembers the omo: Someone at the projector tapped the omo and called omo.fold(how=like:Manner) from j27,.",
-"code": "omo.interactwith(plastic_sheet){ plastic_sheet.receives(omo.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w27",
-"other": "omo"
-},
-{
 "id": "wf_0d21327907",
 "kind": "consequence",
 "text": "The plastic sheet now remembers the laptop: Someone at the projector saw the laptop arrives at the cooler.",
@@ -1004,6 +994,16 @@
 "run": "run-0bd7c0",
 "card": "w28",
 "other": "tie"
+},
+{
+"id": "wf_a082ff4ac3",
+"kind": "consequence",
+"text": "The plastic sheet now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37",
+"other": "apapa_container_yard"
 }
 ],
 "red_white_cap": [
@@ -24495,17 +24495,6 @@
 },
 "consequences": [
 {
-"id": "wf_1802646002",
-"ts": "2026-12-11T06:14:56-0500",
-"a": "wsr",
-"b": "cup",
-"code": "wsr.interactwith(cup){ cup.receives(wsr.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wf_741efda6d3",
 "ts": "2026-12-11T06:15:56-0500",
 "a": "cup",
@@ -24933,6 +24922,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wf_a082ff4ac3",
+"ts": "2026-12-11T19:03:01-0500",
+"a": "apapa_container_yard",
+"b": "plastic_sheet",
+"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.something); }",
+"text": "The plastic sheet now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j37"
 }
 ],
 "memories": [
@@ -25036,5 +25036,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T18:46:26-0500"
+"updated": "2026-12-11T19:03:01-0500"
 }
