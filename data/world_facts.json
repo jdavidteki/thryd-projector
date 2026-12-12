@@ -10094,26 +10094,6 @@
 ],
 "cooler": [
 {
-"id": "wt_1f47ee7511",
-"kind": "consequence",
-"text": "ripple: cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
-"code": "cooler.receives(the_draughtsman.joy); cooler.set('joy', 'could never make him this happy');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20",
-"other": null
-},
-{
-"id": "wf_4c19791d75",
-"kind": "consequence",
-"text": "While j22 waits, two figures arrive at the cooler, so the cooler, whose lid was opened again for visitors in run-175d, counts two arrivals.",
-"code": "ejiro.interactwith(cooler){ cooler.receives(ejiro, 'palm_score'); cooler.set('arrivals', '2 figures arrived at the cooler while j22 was open'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j22",
-"other": "ejiro"
-},
-{
 "id": "wt_2e2f5b48cc",
 "kind": "consequence",
 "text": "ripple: cooler.receives(oyinboman.broda); cooler.set('broda', 'broda pls are you an oyinboman');",
@@ -10141,6 +10121,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6",
+"other": null
+},
+{
+"id": "wt_8e3c3fa671",
+"kind": "consequence",
+"text": "ripple: cooler.receives(swallow.juniorgirls); cooler.set('juniorgirls', 'juniorgirls');",
+"code": "cooler.receives(swallow.juniorgirls); cooler.set('juniorgirls', 'juniorgirls');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9",
+"other": null
+},
+{
+"id": "wt_f6d3dd72c2",
+"kind": "consequence",
+"text": "ripple: cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
+"code": "cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9",
 "other": null
 }
 ],
@@ -12060,16 +12060,6 @@
 ],
 "titi": [
 {
-"id": "wt_7af47caa41",
-"kind": "func_call",
-"text": "Someone at the projector tapped the laptop and called titi.listen(where=image:Place) from j14 from its safe, first seated in run-g1-B j12.",
-"code": "titi.listen('image');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_19f32eb0e5",
 "kind": "state",
 "text": "Titi listens image out loud; the people nearby hear it. (light)",
@@ -12107,6 +12097,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_d204ed11b7",
+"kind": "state",
+"text": "Titi give mama: \" and kennedy",
+"code": "titi.give(mama);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9",
 "other": null
 }
 ],
@@ -22154,16 +22154,6 @@
 ],
 "room": [
 {
-"id": "wt_e14e03c866",
-"kind": "state",
-"text": "Room break four: things are few and far between",
-"code": "room.break(four);",
-"author": "cos",
-"run": "run-17efb0",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_ef32f60a2c",
 "kind": "state",
 "text": "Room ask happened: room answered yes",
@@ -22201,6 +22191,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j2",
+"other": null
+},
+{
+"id": "wt_ad1865321a",
+"kind": "state",
+"text": "Room meets defensive.",
+"code": "room.meets(defensive);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9",
 "other": null
 }
 ],
@@ -24577,42 +24577,33 @@
 "card": "j6",
 "other": null
 }
+],
+"swallow": [
+{
+"id": "wt_ce96336bbe",
+"kind": "state",
+"text": "Swallow love juniorgirls: juniorgirls",
+"code": "swallow.love(juniorgirls);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9",
+"other": null
+}
+],
+"second": [
+{
+"id": "wt_55f2ab0ac1",
+"kind": "consequence",
+"text": "ripple: second.receives(room.defensive); second.set('defensive', 'fight bitter');",
+"code": "second.receives(room.defensive); second.set('defensive', 'fight bitter');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_60987f99ef",
-"ts": "2026-12-11T06:40:24-0500",
-"a": "apapa_container_yard",
-"b": "sessy",
-"code": "apapa_container_yard.interactwith(sessy){ sessy.receives(apapa_container_yard.something); }",
-"text": "The sessy now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wf_99800895d7",
-"ts": "2026-12-11T06:51:23-0500",
-"a": "bird",
-"b": "ats",
-"code": "bird.interactwith(ats){ ats.receives(bird.something); }",
-"text": "The ats now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wf_057b8cfec9",
-"ts": "2026-12-11T06:53:17-0500",
-"a": "morir_r",
-"b": "bicycle",
-"code": "morir_r.interactwith(bicycle){ bicycle.receives(morir_r.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
-"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
 {
 "id": "wf_213b3898cb",
 "ts": "2026-12-11T07:35:30-0500",
@@ -25019,6 +25010,39 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wt_8e3c3fa671",
+"ts": "2026-12-11T19:59:28-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(swallow.juniorgirls); cooler.set('juniorgirls', 'juniorgirls');",
+"text": "ripple: cooler.receives(swallow.juniorgirls); cooler.set('juniorgirls', 'juniorgirls');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9"
+},
+{
+"id": "wt_55f2ab0ac1",
+"ts": "2026-12-11T19:59:28-0500",
+"a": null,
+"b": "second",
+"code": "second.receives(room.defensive); second.set('defensive', 'fight bitter');",
+"text": "ripple: second.receives(room.defensive); second.set('defensive', 'fight bitter');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9"
+},
+{
+"id": "wt_f6d3dd72c2",
+"ts": "2026-12-11T19:59:28-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
+"text": "ripple: cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j9"
 }
 ],
 "memories": [
@@ -25122,5 +25146,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T19:52:59-0500"
+"updated": "2026-12-11T19:59:31-0500"
 }
