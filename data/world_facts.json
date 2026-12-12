@@ -8458,16 +8458,6 @@
 ],
 "iae": [
 {
-"id": "wf_7690f0c7cf",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the iae, which is still initialized.",
-"code": "again.interactwith(iae){ iae.receives(again.envelope); iae.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-2eb42d",
-"card": "j6",
-"other": "again"
-},
-{
 "id": "wt_3339b6b695",
 "kind": "func_call",
 "text": "The customer typed [[iae]] on run-cf203b j58.",
@@ -8505,6 +8495,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_8196369d0e",
+"kind": "state",
+"text": "Iae sets tot: hasn't tot about you in years",
+"code": "iae.set('tot', 'hasn\\'t tot about you in years');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
 "other": null
 }
 ],
@@ -23398,26 +23398,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_da7bcd7764",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=ignite:Thing) from j39).",
-"code": "abeokutakodes.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w6",
-"other": null
-},
-{
-"id": "wt_8eeaf32ff1",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=ignite:Thing) from j39).",
-"code": "abeokutakodes.hears(actual_end_boredom_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_a5eed816da",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=ignite:Thing) from j39).",
@@ -23445,6 +23425,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j11",
+"other": null
+},
+{
+"id": "wt_8f5f2a2efd",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(beforesunrise.awa); abeokutakodes.set('awa', 'fess fight as a married couple');",
+"code": "abeokutakodes.receives(beforesunrise.awa); abeokutakodes.set('awa', 'fess fight as a married couple');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_aabf67d30c",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(iae.tot); abeokutakodes.set('tot', 'hasn\\'t tot about you in years');",
+"code": "abeokutakodes.receives(iae.tot); abeokutakodes.set('tot', 'hasn\\'t tot about you in years');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
 "other": null
 }
 ],
@@ -24570,6 +24570,16 @@
 "run": "run-fa5946",
 "card": "j5",
 "other": null
+},
+{
+"id": "wt_77f06de70b",
+"kind": "state",
+"text": "Beforesunrise love awa: fess fight as a married couple",
+"code": "beforesunrise.love(awa);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
+"other": null
 }
 ],
 "defensive": [
@@ -24677,31 +24687,55 @@
 "card": "j11",
 "other": null
 }
+],
+"slipper": [
+{
+"id": "wt_85abe2e1d2",
+"kind": "state",
+"text": "Slipper iswets true. (state-only)",
+"code": "slipper.iswet('true');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_23d6821602",
+"kind": "state",
+"text": "slipper and true are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "slipper.iswet(true);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
+"other": "true"
+}
+],
+"ayra_star": [
+{
+"id": "wt_9981680db4",
+"kind": "state",
+"text": "Ayra Star arrives in the yard and greets the girl. (typed as ayrastar) (strong)",
+"code": "ayra_star.arrive('yard');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
+"other": null
+}
+],
+"gossip": [
+{
+"id": "wt_ee7bb075d5",
+"kind": "state",
+"text": "Gossip subjects. (light)",
+"code": "gossip.subject();",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_b009aa85c3",
-"ts": "2026-12-11T08:56:14-0500",
-"a": "apapa_container_yard",
-"b": "ats",
-"code": "apapa_container_yard.interactwith(ats){ ats.receives(apapa_container_yard.something); }",
-"text": "The ats now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wf_238705a933",
-"ts": "2026-12-11T08:59:04-0500",
-"a": "bicycle",
-"b": "bow",
-"code": "bicycle.interactwith(bow){ bow.receives(bicycle.something); }",
-"text": "The bow now remembers the bicycle: Bicycle receives agbada.joke.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15"
-},
 {
 "id": "wf_67aae0150a",
 "ts": "2026-12-11T09:01:55-0500",
@@ -25119,6 +25153,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wt_8f5f2a2efd",
+"ts": "2026-12-11T23:14:49-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(beforesunrise.awa); abeokutakodes.set('awa', 'fess fight as a married couple');",
+"text": "ripple: abeokutakodes.receives(beforesunrise.awa); abeokutakodes.set('awa', 'fess fight as a married couple');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12"
+},
+{
+"id": "wt_aabf67d30c",
+"ts": "2026-12-11T23:14:49-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(iae.tot); abeokutakodes.set('tot', 'hasn\\'t tot about you in years');",
+"text": "ripple: abeokutakodes.receives(iae.tot); abeokutakodes.set('tot', 'hasn\\'t tot about you in years');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j12"
 }
 ],
 "memories": [
@@ -25222,5 +25278,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T23:12:43-0500"
+"updated": "2026-12-11T23:15:35-0500"
 }
