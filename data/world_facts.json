@@ -1164,16 +1164,6 @@
 ],
 "matches": [
 {
-"id": "wf_f32912e1c9",
-"kind": "consequence",
-"text": "A Lekki pharmacy receipt with Bisola's name and 'paper bag' on it, turns up with the matches, which is still found.",
-"code": "lekki_pharmacy.interactwith(matches){ matches.receives(lekki_pharmacy.bag); matches.remembers(bisola, 'paper bag'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "lekki_pharmacy"
-},
-{
 "id": "wf_dba6146175",
 "kind": "consequence",
 "text": "The matches now remembers the agbada: Agbada give nollywood: generates $1 billion.",
@@ -1212,6 +1202,16 @@
 "run": "run-0bd7c0",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_66fbfa5909",
+"kind": "consequence",
+"text": "The matches now remembers the sessy: Sessy receives bird.state.",
+"code": "sessy.interactwith(matches){ matches.receives(sessy.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29",
+"other": "sessy"
 }
 ],
 "gbagada_hospital_waiting": [
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wf_f4b0525ad4",
-"kind": "consequence",
-"text": "The ats now remembers the cup: The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
-"code": "cup.interactwith(ats){ ats.receives(cup.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w4",
-"other": "cup"
-},
-{
 "id": "wf_b009aa85c3",
 "kind": "consequence",
 "text": "The ats now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
@@ -4276,6 +4266,16 @@
 "run": "run-0bd7c0",
 "card": "j9",
 "other": "danfo_stuck_third"
+},
+{
+"id": "wf_c73a3625a2",
+"kind": "consequence",
+"text": "The ats leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "kweshon.interactwith(ats){ ats.receives(kweshon.envelope); ats.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6",
+"other": "kweshon"
 },
 {
 "id": "wt_1e83690303",
@@ -24815,28 +24815,6 @@
 },
 "consequences": [
 {
-"id": "wf_c4ae6ed65c",
-"ts": "2026-12-11T18:34:18-0500",
-"a": "apapa_container_yard",
-"b": "agbada",
-"code": "apapa_container_yard.interactwith(agbada){ agbada.receives(apapa_container_yard.something); }",
-"text": "The agbada now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
-"id": "wf_9df4753135",
-"ts": "2026-12-11T18:37:06-0500",
-"a": "agbada",
-"b": "truth",
-"code": "agbada.interactwith(truth){ truth.receives(agbada.something); }",
-"text": "The truth now remembers the agbada: Agbada remembers instead.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38"
-},
-{
 "id": "wf_e38ec22efe",
 "ts": "2026-12-11T18:42:42-0500",
 "a": "tie",
@@ -25253,6 +25231,28 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_66fbfa5909",
+"ts": "2026-12-11T23:55:27-0500",
+"a": "sessy",
+"b": "matches",
+"code": "sessy.interactwith(matches){ matches.receives(sessy.something); }",
+"text": "The matches now remembers the sessy: Sessy receives bird.state.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j29"
+},
+{
+"id": "wf_c73a3625a2",
+"ts": "2026-12-12T00:02:46-0500",
+"a": "kweshon",
+"b": "ats",
+"code": "kweshon.interactwith(ats){ ats.receives(kweshon.envelope); ats.remembers(bisola, 'brown envelope'); }",
+"text": "The ats leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25356,5 +25356,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T23:45:23-0500"
+"updated": "2026-12-12T00:02:46-0500"
 }
