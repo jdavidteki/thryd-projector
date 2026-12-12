@@ -6816,16 +6816,6 @@
 ],
 "hard": [
 {
-"id": "wf_e54396a211",
-"kind": "consequence",
-"text": "The hard leaves with a Danfo speaker note with Bisola's name and 'egbe note' on it.",
-"code": "love.interactwith(hard){ hard.receives(love.note); hard.remembers(bisola, 'egbe note'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "w",
-"other": "love"
-},
-{
 "id": "wf_824f8a91cc",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the hard, and Bisola reads the name twice.",
@@ -6863,6 +6853,16 @@
 "author": "cos",
 "run": "run-ff3591",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_20a013f8ab",
+"kind": "state",
+"text": "Hard iswet sheo: sheo le",
+"code": "hard.iswet(sheo);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j19",
 "other": null
 }
 ],
@@ -23458,16 +23458,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_4440ba0654",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(juniorboys.magic); abeokutakodes.set('magic', 'juniorboys na magic');",
-"code": "abeokutakodes.receives(juniorboys.magic); abeokutakodes.set('magic', 'juniorboys na magic');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_47593b31b7",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=ignite:Thing) from j39).",
@@ -23505,6 +23495,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j18",
+"other": null
+},
+{
+"id": "wt_ea0ac3f3e4",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(hard.sheo); abeokutakodes.set('awa', 'sheo le, fess fight as a married couple');",
+"code": "abeokutakodes.receives(hard.sheo); abeokutakodes.set('awa', 'sheo le, fess fight as a married couple');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j19",
 "other": null
 }
 ],
@@ -24808,6 +24808,16 @@
 "run": "run-fa5946",
 "card": "j12",
 "other": "true"
+},
+{
+"id": "wt_f0449f4456",
+"kind": "state",
+"text": "Slipper love cover: cover each other’s shame",
+"code": "slipper.love(cover);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j19",
+"other": null
 }
 ],
 "ayra_star": [
@@ -24917,31 +24927,21 @@
 "card": "j17",
 "other": null
 }
+],
+"true": [
+{
+"id": "wt_8cdfa0d81d",
+"kind": "consequence",
+"text": "ripple: true.receives(slipper.cover); true.set('cover', 'cover each other’s shame');",
+"code": "true.receives(slipper.cover); true.set('cover', 'cover each other’s shame');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j19",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_55f2ab0ac1",
-"ts": "2026-12-11T19:59:28-0500",
-"a": null,
-"b": "second",
-"code": "second.receives(room.defensive); second.set('defensive', 'fight bitter');",
-"text": "ripple: second.receives(room.defensive); second.set('defensive', 'fight bitter');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j9"
-},
-{
-"id": "wt_f6d3dd72c2",
-"ts": "2026-12-11T19:59:28-0500",
-"a": null,
-"b": "cooler",
-"code": "cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
-"text": "ripple: cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j9"
-},
 {
 "id": "wf_1eefc7f0d1",
 "ts": "2026-12-11T20:02:19-0500",
@@ -25359,6 +25359,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j18"
+},
+{
+"id": "wt_8cdfa0d81d",
+"ts": "2026-12-12T04:19:49-0500",
+"a": null,
+"b": "true",
+"code": "true.receives(slipper.cover); true.set('cover', 'cover each other’s shame');",
+"text": "ripple: true.receives(slipper.cover); true.set('cover', 'cover each other’s shame');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j19"
+},
+{
+"id": "wt_ea0ac3f3e4",
+"ts": "2026-12-12T04:19:49-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(hard.sheo); abeokutakodes.set('awa', 'sheo le, fess fight as a married couple');",
+"text": "ripple: abeokutakodes.receives(hard.sheo); abeokutakodes.set('awa', 'sheo le, fess fight as a married couple');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j19"
 }
 ],
 "memories": [
@@ -25462,5 +25484,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T04:05:35-0500"
+"updated": "2026-12-12T04:20:08-0500"
 }

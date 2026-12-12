@@ -80576,6 +80576,164 @@
    "faded": false,
    "last_run": "run-fa5946"
   },
+  "hard.iswet": {
+   "object": "hard",
+   "method": "iswet",
+   "args": [
+    "sheo"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j19",
+    "card": "w19",
+    "title": "hard.iswet(sheo)",
+    "emoji": "🎍",
+    "at": "2026-12-12T04:19:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "hard.iswet(sheo)",
+     "emoji": "🎍",
+     "arg": "sheo",
+     "run": "run-fa5946",
+     "job": "j19",
+     "tweets": [],
+     "consequence": "What just happened: Sunday morning the rumour from the back pews has already reached your landing.",
+     "consequence_job": "j20",
+     "resolved": "hard.iswet(what=sheo:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "sheo",
+       "from_run": "run-fa5946",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "sheo",
+      "first_run": "run-fa5946",
+      "first_job": "j19"
+     }
+    ],
+    "text": "iswet(what: Thing)"
+   },
+   "receiver_class": "Manner",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
+  "slipper.love": {
+   "object": "slipper",
+   "method": "love",
+   "args": [
+    "cover"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j19",
+    "card": "w19",
+    "title": "slipper.love(cover)",
+    "emoji": "🍂",
+    "at": "2026-12-12T04:19:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "slipper.love(cover)",
+     "emoji": "🍂",
+     "arg": "cover",
+     "run": "run-fa5946",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "where we are from, we cover each other’s shame.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "You find one of Titi's slippers on the second-floor stairs, kicked off sometime during last night's dancing, and two doors down a neighbour is watching to see what you'll do with it.",
+     "consequence_job": "j20",
+     "resolved": "slipper.love(what=cover:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "cover",
+       "from_run": "run-fa5946",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "cover",
+      "first_run": "run-fa5946",
+      "first_job": "j19"
+     }
+    ],
+    "text": "love(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "cooler.love",
+     "title": "cooler.love(collapse)",
+     "run": "run-fa5946",
+     "job": "j17",
+     "at": "2026-12-12T03:57:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cooler.love",
+     "title": "cooler.love(ankaras)",
+     "run": "run-fa5946",
+     "job": "j16",
+     "at": "2026-12-12T02:52:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "lie.love",
+     "title": "lie.love(ashc)",
+     "run": "run-fa5946",
+     "job": "j13",
+     "at": "2026-12-11T23:27:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "beforesunrise.love",
+     "title": "beforesunrise.love(awa)",
+     "run": "run-fa5946",
+     "job": "j12",
+     "at": "2026-12-11T23:14:48-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -85362,10 +85520,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -85454,8 +85612,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -86060,7 +86218,8 @@
    "person.rest"
   ],
   "hard": [
-   "hard.interactwith"
+   "hard.interactwith",
+   "hard.iswet"
   ],
   "has": [
    "has.bark"
@@ -87335,6 +87494,9 @@
    "slapping.engine",
    "slapping.because"
   ],
+  "slipper": [
+   "slipper.love"
+  ],
   "social": [
    "social.receives"
   ],
@@ -87697,9 +87859,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -113477,6 +113639,8 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "slipper.love",
+     "hard.iswet",
      "sister.set",
      "pastor.receives",
      "ankara.dance",
@@ -117520,6 +117684,8 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "slipper.love",
+     "hard.iswet",
      "sister.set",
      "pastor.receives",
      "ankara.dance",
@@ -125961,7 +126127,9 @@
     "cooler.love",
     "ankara.dance",
     "pastor.receives",
-    "sister.set"
+    "sister.set",
+    "hard.iswet",
+    "slipper.love"
    ]
   },
   "run-febe": {
@@ -126148,7 +126316,9 @@
     "cooler.love",
     "ankara.dance",
     "pastor.receives",
-    "sister.set"
+    "sister.set",
+    "hard.iswet",
+    "slipper.love"
    ],
    "runs": [
     "run-fa5946"
@@ -129105,7 +129275,8 @@
   "9fef7e7d9ac4": {
    "title": "ebuka and the hulk",
    "funcs": [
-    "funmi.tell"
+    "funmi.tell",
+    "slipper.love"
    ],
    "runs": []
   },
@@ -134615,7 +134786,8 @@
    "hands.wash"
   ],
   "hard": [
-   "hard.interactwith"
+   "hard.interactwith",
+   "hard.iswet"
   ],
   "has": [
    "has.bark"
@@ -135449,6 +135621,9 @@
   "slapping": [
    "slapping.engine",
    "slapping.because"
+  ],
+  "slipper": [
+   "slipper.love"
   ],
   "social": [
    "social.receives"
@@ -136533,6 +136708,7 @@
   "cooler": [],
   "ankara": [],
   "sister": [],
+  "slipper": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -137252,6 +137428,7 @@
    "cooler",
    "defensive",
    "eiti",
+   "hard",
    "iae",
    "juniorboys",
    "key",
@@ -137264,6 +137441,7 @@
    "preach",
    "room",
    "sister",
+   "slipper",
    "story",
    "swallow",
    "titi",
@@ -137299,5 +137477,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-12T04:15:41-05:00"
+ "updated": "2026-12-12T04:20:14-05:00"
 }
