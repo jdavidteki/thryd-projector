@@ -50556,11 +50556,13 @@
    "args": [
     "inside",
     "two",
-    "water"
+    "water",
+    "magic"
    ],
    "runs": [
     "run-10dc",
-    "run-0bd7c0"
+    "run-0bd7c0",
+    "run-fa5946"
    ],
    "defined": {
     "run": "run-10dc",
@@ -50570,8 +50572,35 @@
     "emoji": "🧸",
     "at": "2026-12-01T20:02:49-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "juniorboys.set(magic)",
+     "emoji": "🐺",
+     "arg": "magic",
+     "run": "run-fa5946",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "#juniorboys - na magic-",
+       "year": "2025",
+       "id": "1999095353086497112"
+      }
+     ],
+     "consequence": "Titi and Lateef turn the talk to magic, dance, ankara’s, and each of them holds on to a different piece of it.",
+     "consequence_job": "j17",
+     "resolved": "juniorboys.set(where=inside:Place) from j32",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "inside",
+       "from_run": "run-5a58c4",
+       "from_job": "j32",
+       "source": "original"
+      }
+     ]
+    },
     {
      "title": "juniorboys.set(water)",
      "emoji": "🛶",
@@ -50669,35 +50698,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "inside.set",
-     "title": "inside.set(mad)",
-     "run": "run-0bd7c0",
-     "job": "j24",
-     "at": "2026-12-10T03:48:53-05:00",
+     "id": "iae.set",
+     "title": "iae.set(tot)",
+     "run": "run-fa5946",
+     "job": "j12",
+     "at": "2026-12-11T23:14:48-05:00",
      "why": "same method"
     },
     {
-     "id": "agbada.set",
-     "title": "agbada.set(update)",
-     "run": "run-0bd7c0",
-     "job": "j21",
-     "at": "2026-12-10T02:25:06-05:00",
+     "id": "key.set",
+     "title": "key.set(presses)",
+     "run": "run-fa5946",
+     "job": "j11",
+     "at": "2026-12-11T20:19:25-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(infact)",
-     "run": "run-0bd7c0",
-     "job": "j20",
-     "at": "2026-12-10T02:05:30-05:00",
+     "id": "defensive.set",
+     "title": "defensive.set(con)",
+     "run": "run-fa5946",
+     "job": "j6",
+     "at": "2026-12-11T19:11:16-05:00",
      "why": "same method"
     },
     {
-     "id": "inside.set",
-     "title": "inside.set(bta)",
+     "id": "key.set",
+     "title": "key.set(ignite)",
      "run": "run-0bd7c0",
-     "job": "j19",
-     "at": "2026-12-10T02:05:29-05:00",
+     "job": "j39",
+     "at": "2026-12-11T06:03:56-05:00",
      "why": "same method"
     }
    ],
@@ -79262,7 +79291,8 @@
    "object": "titi",
    "method": "give",
    "args": [
-    "mama"
+    "mama",
+    "last"
    ],
    "runs": [
     "run-fa5946"
@@ -79275,8 +79305,29 @@
     "emoji": "🦗",
     "at": "2026-12-11T19:59:27-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "titi.give(last)",
+     "emoji": "🐴",
+     "arg": "last",
+     "run": "run-fa5946",
+     "job": "j16",
+     "tweets": [],
+     "consequence": "Titi and Lateef turn the talk to magic, dance, ankara’s, and each of them holds on to a different piece of it.",
+     "consequence_job": "j17",
+     "resolved": "titi.give(who=mama:Person) from j9",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "mama",
+       "from_run": "run-fa5946",
+       "from_job": "j9",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "titi.give(mama)",
      "emoji": "🦗",
@@ -79316,6 +79367,14 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "titi.give",
+     "title": "titi.give(mama)",
+     "run": "run-fa5946",
+     "job": "j9",
+     "at": "2026-12-11T19:59:27-05:00",
+     "why": "same method"
+    },
+    {
      "id": "twgs.give",
      "title": "twgs.give(yorubbbygehinny)",
      "run": "run-fa5946",
@@ -79337,14 +79396,6 @@
      "run": "run-fa5946",
      "job": "j2",
      "at": "2026-12-11T06:40:29-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "eiti.give",
-     "title": "eiti.give(isl)",
-     "run": "run-fa5946",
-     "job": "j1",
-     "at": "2026-12-11T06:25:15-05:00",
      "why": "same method"
     }
    ],
@@ -80118,6 +80169,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "cooler.love": {
+   "object": "cooler",
+   "method": "love",
+   "args": [
+    "ankaras"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j16",
+    "card": "w16",
+    "title": "cooler.love(ankaras)",
+    "emoji": "🦊",
+    "at": "2026-12-12T02:52:45-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cooler.love(ankaras)",
+     "emoji": "🦊",
+     "arg": "ankaras",
+     "run": "run-fa5946",
+     "job": "j16",
+     "tweets": [
+      {
+       "text": "“ah, ankara’s code! so fresh! plenty comments! i love it!”",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: Heading toward music: the song is now theirs, and the night belongs to the couple.",
+     "consequence_job": "j17",
+     "resolved": "cooler.love(what=ankaras:Thing) from j16",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ankaras",
+       "from_run": "run-fa5946",
+       "from_job": "j16",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "ankaras",
+      "first_run": "run-fa5946",
+      "first_job": "j16"
+     }
+    ],
+    "text": "love(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "lie.love",
+     "title": "lie.love(ashc)",
+     "run": "run-fa5946",
+     "job": "j13",
+     "at": "2026-12-11T23:27:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "beforesunrise.love",
+     "title": "beforesunrise.love(awa)",
+     "run": "run-fa5946",
+     "job": "j12",
+     "at": "2026-12-11T23:14:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "pastor.love",
+     "title": "pastor.love(god)",
+     "run": "run-fa5946",
+     "job": "j11",
+     "at": "2026-12-11T20:19:25-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "swallow.love",
+     "title": "swallow.love(juniorgirls)",
+     "run": "run-fa5946",
+     "job": "j9",
+     "at": "2026-12-11T19:59:27-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -84892,6 +85041,7 @@
    "person.rest"
   ],
   "cooler": [
+   "cooler.love",
    "cooler.getdatemanufactured",
    "cooler.diag",
    "cooler.clilive564mbryre",
@@ -87232,9 +87382,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -113012,6 +113162,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "cooler.love",
      "mfiamm.interactwith",
      "preach.receives",
      "lie.love",
@@ -113042,7 +113193,8 @@
      "room.give",
      "story.love",
      "eiti.give",
-     "key.set"
+     "key.set",
+     "juniorboys.set"
     ]
    },
    {
@@ -117050,6 +117202,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "cooler.love",
      "mfiamm.interactwith",
      "preach.receives",
      "lie.love",
@@ -117080,7 +117233,8 @@
      "room.give",
      "story.love",
      "eiti.give",
-     "key.set"
+     "key.set",
+     "juniorboys.set"
     ]
    }
   ],
@@ -125451,6 +125605,7 @@
   "run-fa5946": {
    "safe": "0387a0088f62",
    "funcs": [
+    "juniorboys.set",
     "key.set",
     "eiti.give",
     "story.love",
@@ -125481,7 +125636,8 @@
     "iae.set",
     "lie.love",
     "preach.receives",
-    "mfiamm.interactwith"
+    "mfiamm.interactwith",
+    "cooler.love"
    ]
   },
   "run-febe": {
@@ -125633,6 +125789,7 @@
   "0387a0088f62": {
    "title": "1125. e say na vibrant emotions 🤣🤣🤣",
    "funcs": [
+    "juniorboys.set",
     "key.set",
     "eiti.give",
     "story.love",
@@ -125663,7 +125820,8 @@
     "iae.set",
     "lie.love",
     "preach.receives",
-    "mfiamm.interactwith"
+    "mfiamm.interactwith",
+    "cooler.love"
    ],
    "runs": [
     "run-fa5946"
@@ -127547,6 +127705,13 @@
     "thryd.hide",
     "thryd.arrivesat",
     "thryd.give"
+   ],
+   "runs": []
+  },
+  "6cea99ef1738": {
+   "title": "now, which of you killed ufot?",
+   "funcs": [
+    "cooler.love"
    ],
    "runs": []
   },
@@ -130547,6 +130712,9 @@
   "1*c6w4Q9cimRqFJghd5HxSww.gif": [
    "d6fc6a5947b5",
    "19235df63f4c"
+  ],
+  "1*nUMrV1JeUqV0_VJTp-1mRw.png": [
+   "6cea99ef1738"
   ],
   "1*kKqO6Nx1W2WMSbMiklNk3g.gif": [
    "9ef5a1153057",
@@ -133723,6 +133891,7 @@
    "condolences.family"
   ],
   "cooler": [
+   "cooler.love",
    "cooler.getdatemanufactured",
    "cooler.diag",
    "cooler.clilive564mbryre",
@@ -136731,9 +136900,11 @@
   "run-fa5946": [
    "beforesunrise",
    "church",
+   "cooler",
    "defensive",
    "eiti",
    "iae",
+   "juniorboys",
    "key",
    "letter",
    "lie",
@@ -136778,5 +136949,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-12T01:14:30-05:00"
+ "updated": "2026-12-12T02:53:19-05:00"
 }

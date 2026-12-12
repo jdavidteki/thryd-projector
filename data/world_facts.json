@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_c4d452f042",
-"kind": "consequence",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "imm.interactwith(cup){ cup.receives(imm.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "imm"
-},
-{
 "id": "wt_38fe08507f",
 "kind": "func_call",
 "text": "The cup hears it (because person.rest(what=agbadajoke:Thing) from j21).",
@@ -2860,6 +2850,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "wsr"
+},
+{
+"id": "wf_2e247d7014",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(cup){ cup.receives(yaba_bookshop.receipt); cup.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_9a530635c7",
@@ -3168,16 +3168,6 @@
 ],
 "juniorboys": [
 {
-"id": "wf_d0246ceed6",
-"kind": "consequence",
-"text": "The juniorboys now remembers the pure water cooler: Pure water cooler interacts with cooler.",
-"code": "pure_water_cooler.interactwith(juniorboys){ juniorboys.receives(pure_water_cooler.something); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j17",
-"other": "pure_water_cooler"
-},
-{
 "id": "wf_670fde1f4b",
 "kind": "consequence",
 "text": "The younger boys swear they only copied what they saw, so the score Ejiro wrote on his palm is now written again, in his handwriting, on the wall by the door.",
@@ -3215,6 +3205,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_e528469e46",
+"kind": "state",
+"text": "Juniorboys sets magic: juniorboys na magic",
+"code": "juniorboys.set('magic', 'juniorboys na magic');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
 "other": null
 }
 ],
@@ -10124,26 +10124,6 @@
 ],
 "cooler": [
 {
-"id": "wt_0544956d2d",
-"kind": "consequence",
-"text": "ripple: cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
-"code": "cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j4",
-"other": null
-},
-{
-"id": "wt_90988cfc5c",
-"kind": "consequence",
-"text": "ripple: cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
-"code": "cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6",
-"other": null
-},
-{
 "id": "wt_8e3c3fa671",
 "kind": "consequence",
 "text": "ripple: cooler.receives(swallow.juniorgirls); cooler.set('juniorgirls', 'juniorgirls');",
@@ -10171,6 +10151,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j11",
+"other": null
+},
+{
+"id": "wt_da2177a704",
+"kind": "consequence",
+"text": "ripple: cooler.receives(titi.last); cooler.set('broda', 'watch me, and kennedy');",
+"code": "cooler.receives(titi.last); cooler.set('broda', 'watch me, and kennedy');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_0806bad3dd",
+"kind": "state",
+"text": "Cooler love ankaras: fresh! plenty comments! i love it",
+"code": "cooler.love(ankaras);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
 "other": null
 }
 ],
@@ -12090,36 +12090,6 @@
 ],
 "titi": [
 {
-"id": "wt_19f32eb0e5",
-"kind": "state",
-"text": "Titi listens image out loud; the people nearby hear it. (light)",
-"code": "titi.listen('image');",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j24",
-"other": null
-},
-{
-"id": "wt_b07010f7fb",
-"kind": "func_call",
-"text": "Someone at the projector tapped the laptop and called titi.listen(where=wall:Place) from j22 from its safe, first seated in run-g1-B j12.",
-"code": "titi.listen('wall');",
-"author": "projector",
-"run": "run-g1-B",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_dcff2fb47d",
-"kind": "func_call",
-"text": "Someone at the projector tapped the laptop and called titi.listen(where=content:Place) from j12 from its safe, first seated in run-g1-B j12.",
-"code": "titi.listen('content');",
-"author": "projector",
-"run": "run-175d",
-"card": "w21",
-"other": null
-},
-{
 "id": "wt_0b383ba73e",
 "kind": "state",
 "text": "Titi listens content out loud; the people nearby hear it. (state-only)",
@@ -12138,6 +12108,36 @@
 "run": "run-fa5946",
 "card": "j9",
 "other": null
+},
+{
+"id": "wt_d4852c2787",
+"kind": "state",
+"text": "Titi give last: watch me",
+"code": "titi.give(last);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_7084709b5c",
+"kind": "state",
+"text": "Titi setoxytocinlevels veryhigh. (state-only)",
+"code": "titi.setoxytocinlevel('veryhigh');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_2bed557904",
+"kind": "state",
+"text": "titi and veryhigh are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "titi.setoxytocinlevel(veryhigh);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
+"other": "veryhigh"
 }
 ],
 "discover_river_niger_figure": [
@@ -23236,6 +23236,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": null
+},
+{
+"id": "wt_2f34c81a10",
+"kind": "consequence",
+"text": "ripple: church.receives(cooler.ankaras); church.set('ankaras', 'fresh! plenty comments! i love it');",
+"code": "church.receives(cooler.ankaras); church.set('ankaras', 'fresh! plenty comments! i love it');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
+"other": null
 }
 ],
 "anger": [
@@ -23418,16 +23428,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_63df22185e",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because dez.stay(where=inside:Place) from j33).",
-"code": "abeokutakodes.hears(cell_phone, 'stay');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_d80c37cfaf",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(pastor.god); abeokutakodes.set('god', 'sister');",
@@ -23465,6 +23465,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j13",
+"other": null
+},
+{
+"id": "wt_4440ba0654",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(juniorboys.magic); abeokutakodes.set('magic', 'juniorboys na magic');",
+"code": "abeokutakodes.receives(juniorboys.magic); abeokutakodes.set('magic', 'juniorboys na magic');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16",
 "other": null
 }
 ],
@@ -24837,50 +24847,6 @@
 },
 "consequences": [
 {
-"id": "wt_7c0574dde9",
-"ts": "2026-12-11T19:11:17-0500",
-"a": null,
-"b": "mouth_big_figure",
-"code": "mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
-"text": "ripple: mouth_big_figure.receives(true_love_figure.love); mouth_big_figure.set('love', 'even me');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wt_fcde0d7efd",
-"ts": "2026-12-11T19:11:17-0500",
-"a": null,
-"b": "story",
-"code": "story.receives(truth.defensive); story.set('defensive', 'u say make');",
-"text": "ripple: story.receives(truth.defensive); story.set('defensive', 'u say make');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wt_0829416bff",
-"ts": "2026-12-11T19:11:17-0500",
-"a": null,
-"b": "story",
-"code": "story.receives(defensive.con); story.set('con', 'con dey tok say');",
-"text": "ripple: story.receives(defensive.con); story.set('con', 'con dey tok say');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wt_90988cfc5c",
-"ts": "2026-12-11T19:11:17-0500",
-"a": null,
-"b": "cooler",
-"code": "cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
-"text": "ripple: cooler.receives(church.preach); cooler.set('preach', 'i preach in this church now');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
 "id": "wf_c007e503b8",
 "ts": "2026-12-11T19:12:20-0500",
 "a": "danfo_stuck_third",
@@ -25275,6 +25241,50 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "w7"
+},
+{
+"id": "wt_4440ba0654",
+"ts": "2026-12-12T02:52:47-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(juniorboys.magic); abeokutakodes.set('magic', 'juniorboys na magic');",
+"text": "ripple: abeokutakodes.receives(juniorboys.magic); abeokutakodes.set('magic', 'juniorboys na magic');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16"
+},
+{
+"id": "wt_da2177a704",
+"ts": "2026-12-12T02:52:47-0500",
+"a": null,
+"b": "cooler",
+"code": "cooler.receives(titi.last); cooler.set('broda', 'watch me, and kennedy');",
+"text": "ripple: cooler.receives(titi.last); cooler.set('broda', 'watch me, and kennedy');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16"
+},
+{
+"id": "wt_2f34c81a10",
+"ts": "2026-12-12T02:52:47-0500",
+"a": null,
+"b": "church",
+"code": "church.receives(cooler.ankaras); church.set('ankaras', 'fresh! plenty comments! i love it');",
+"text": "ripple: church.receives(cooler.ankaras); church.set('ankaras', 'fresh! plenty comments! i love it');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j16"
+},
+{
+"id": "wf_2e247d7014",
+"ts": "2026-12-12T02:53:07-0500",
+"a": "yaba_bookshop",
+"b": "cup",
+"code": "yaba_bookshop.interactwith(cup){ cup.receives(yaba_bookshop.receipt); cup.remembers(bisola, 'senator receipt'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7"
 }
 ],
 "memories": [
@@ -25378,5 +25388,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T00:20:39-0500"
+"updated": "2026-12-12T02:53:07-0500"
 }
