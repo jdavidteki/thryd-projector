@@ -1008,16 +1008,6 @@
 ],
 "red_white_cap": [
 {
-"id": "wf_46e32fc0f8",
-"kind": "consequence",
-"text": "The red white cap now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(red_white_cap){ red_white_cap.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j22",
-"other": "cell_phone"
-},
-{
 "id": "wf_10b9a13668",
 "kind": "consequence",
 "text": "The red white cap now remembers the danfo speaker: Danfo speaker interacts with juniorboys.",
@@ -1046,6 +1036,16 @@
 "run": "run-0bd7c0",
 "card": "j28",
 "other": "ats"
+},
+{
+"id": "wf_5f25b445a6",
+"kind": "consequence",
+"text": "The red white cap now remembers the laptop: Someone at the projector saw the laptop gets tangled up with the grok aunty figure.",
+"code": "laptop.interactwith(red_white_cap){ red_white_cap.receives(laptop.something); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w5",
+"other": "laptop"
 },
 {
 "id": "wt_1115_2356_c",
@@ -24681,17 +24681,6 @@
 },
 "consequences": [
 {
-"id": "wt_0544956d2d",
-"ts": "2026-12-11T08:16:12-0500",
-"a": null,
-"b": "cooler",
-"code": "cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
-"text": "ripple: cooler.receives(letter.read); cooler.set('read', 'out loud to an empty deck');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j4"
-},
-{
 "id": "wf_957c60ab53",
 "ts": "2026-12-11T08:23:37-0500",
 "a": "morir",
@@ -25119,6 +25108,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j11"
+},
+{
+"id": "wf_5f25b445a6",
+"ts": "2026-12-11T20:27:21-0500",
+"a": "laptop",
+"b": "red_white_cap",
+"code": "laptop.interactwith(red_white_cap){ red_white_cap.receives(laptop.something); }",
+"text": "The red white cap now remembers the laptop: Someone at the projector saw the laptop gets tangled up with the grok aunty figure.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w5"
 }
 ],
 "memories": [
@@ -25222,5 +25222,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-11T20:19:57-0500"
+"updated": "2026-12-11T20:27:21-0500"
 }
