@@ -4364,16 +4364,6 @@
 ],
 "truth": [
 {
-"id": "wf_f0b35277b3",
-"kind": "consequence",
-"text": "The truth now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"code": "tie.interactwith(truth){ truth.receives(tie.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28",
-"other": "tie"
-},
-{
 "id": "wf_1f8bf1ca35",
 "kind": "consequence",
 "text": "The truth now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
@@ -4402,6 +4392,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": null
+},
+{
+"id": "wf_1ee8f08329",
+"kind": "consequence",
+"text": "The truth leaves with a Morir note with Kunle's name and 'container number' on it.",
+"code": "morir.interactwith(truth){ truth.receives(morir.number); truth.remembers(kunle, 'container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 },
 {
 "id": "wt_d8bf4e2285",
@@ -24837,17 +24837,6 @@
 },
 "consequences": [
 {
-"id": "wf_a082ff4ac3",
-"ts": "2026-12-11T19:03:01-0500",
-"a": "apapa_container_yard",
-"b": "plastic_sheet",
-"code": "apapa_container_yard.interactwith(plastic_sheet){ plastic_sheet.receives(apapa_container_yard.something); }",
-"text": "The plastic sheet now remembers the apapa container yard: Apapa container yard appear abi: dey see am too abi.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j37"
-},
-{
 "id": "wt_7c0574dde9",
 "ts": "2026-12-11T19:11:17-0500",
 "a": null,
@@ -25275,6 +25264,17 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j6"
+},
+{
+"id": "wf_1ee8f08329",
+"ts": "2026-12-12T00:20:38-0500",
+"a": "morir",
+"b": "truth",
+"code": "morir.interactwith(truth){ truth.receives(morir.number); truth.remembers(kunle, 'container number'); }",
+"text": "The truth leaves with a Morir note with Kunle's name and 'container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -25378,5 +25378,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T00:17:00-0500"
+"updated": "2026-12-12T00:20:39-0500"
 }
