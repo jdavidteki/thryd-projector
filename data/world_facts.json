@@ -2196,26 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wf_6c741a3998",
-"kind": "consequence",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "uncle_ebo.interactwith(tie){ tie.receives(uncle_ebo.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
-"id": "wf_604ba01a8d",
-"kind": "consequence",
-"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"code": "egbe.interactwith(tie){ tie.receives(egbe.joke); tie.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j1",
-"other": "egbe"
-},
-{
 "id": "wt_d1b80a29e6",
 "kind": "func_call",
 "text": "The tie hears it (because person.rest(what=bta:Thing) from j17).",
@@ -2244,19 +2224,29 @@
 "run": "run-fa5946",
 "card": "w23",
 "other": null
+},
+{
+"id": "wt_d62bbdb691",
+"kind": "func_call",
+"text": "Someone at the projector saw the tie gets tangled up with the json life subject.",
+"code": "tie.interactwith(json_life_subject);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_243efe2a0f",
+"kind": "func_call",
+"text": "Someone at the projector saw the tie gets tangled up with the cardi king women.",
+"code": "tie.interactwith(cardi_king_women);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "laptop": [
-{
-"id": "wf_f2c39c319d",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "wsr.interactwith(laptop){ laptop.receives(wsr.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "wsr"
-},
 {
 "id": "wt_f2e1674482",
 "kind": "func_call",
@@ -2265,6 +2255,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w5",
+"other": null
+},
+{
+"id": "wt_5874857aaf",
+"kind": "func_call",
+"text": "Someone at the projector saw the laptop gets tangled up with the notnotnotnotyn oct figure.",
+"code": "laptop.interactwith(notnotnotnotyn_oct_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
 "other": null
 },
 {
@@ -12058,26 +12058,6 @@
 ],
 "notnotnotnotyn_jan_figure": [
 {
-"id": "wt_f423e2635a",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn jan figure arrives at the cooler.",
-"code": "notnotnotnotyn_jan_figure.arrivesat(cooler);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w27",
-"other": null
-},
-{
-"id": "wt_cbfe1ede43",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn jan figure passes over the people scene figure.",
-"code": "notnotnotnotyn_jan_figure.passes(people_scene_figure);",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w18",
-"other": null
-},
-{
 "id": "wt_4e1bab8b7c",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn jan figure meets the people scene figure.",
@@ -12106,39 +12086,29 @@
 "run": "run-fa5946",
 "card": "w23",
 "other": null
+},
+{
+"id": "wt_334de1b8a3",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn jan figure meets the actual end boredom.",
+"code": "notnotnotnotyn_jan_figure.meets(actual_end_boredom);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_68b05b1b26",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn jan figure meets the cell phone.",
+"code": "notnotnotnotyn_jan_figure.meets(cell_phone);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "titi": [
-{
-"id": "wt_7084709b5c",
-"kind": "state",
-"text": "Titi setoxytocinlevels veryhigh. (state-only)",
-"code": "titi.setoxytocinlevel('veryhigh');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j16",
-"other": null
-},
-{
-"id": "wt_2bed557904",
-"kind": "state",
-"text": "titi and veryhigh are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
-"code": "titi.setoxytocinlevel(veryhigh);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j16",
-"other": "veryhigh"
-},
-{
-"id": "wt_b735fe58bb",
-"kind": "func_call",
-"text": "Someone at the projector tapped the laptop and called titi.listen(where=content:Place) from j12 from its safe, first seated in run-g1-B j12.",
-"code": "titi.listen('content');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
 {
 "id": "wt_c231e07a49",
 "kind": "state",
@@ -12158,6 +12128,36 @@
 "run": "run-fa5946",
 "card": "j23",
 "other": null
+},
+{
+"id": "wt_e27f716dd5",
+"kind": "func_call",
+"text": "Someone at the projector tapped the person and called titi.receives(what=tob:Thing) from j21 from its agenda run-fa5946, first seated in run-fa5946 j23.",
+"code": "titi.receives('tob');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_dcebfc4ff8",
+"kind": "state",
+"text": "Titi receiveses tob. (state-only)",
+"code": "titi.receives('tob');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": null
+},
+{
+"id": "wt_3d2ed86ad4",
+"kind": "state",
+"text": "titi and tob are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "titi.receives('tob');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": "tob"
 }
 ],
 "discover_river_niger_figure": [
@@ -12184,36 +12184,6 @@
 ],
 "person": [
 {
-"id": "wt_3d886bc6c8",
-"kind": "state",
-"text": "Person stops for naw: a pause in what they were doing. (strong)",
-"code": "person.rest('naw');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j23",
-"other": null
-},
-{
-"id": "wt_491c5a8a89",
-"kind": "state",
-"text": "Person and voice are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
-"code": "person.rest('voice');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6",
-"other": "voice"
-},
-{
-"id": "wt_b7a9b7824d",
-"kind": "func_call",
-"text": "Someone at the projector tapped the grok aunty figure and called person.rest(what=naw:Thing) from j22, first seated in run-788e05 j4.",
-"code": "person.rest('naw');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_56333550c7",
 "kind": "func_call",
 "text": "Someone at the projector tapped the mouth big figure and called person.rest(what=clear:Thing) from j23, first seated in run-788e05 j4.",
@@ -12231,6 +12201,36 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j24",
+"other": null
+},
+{
+"id": "wt_c016f06f41",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn dec figure and called person.rest(what=clear:Thing) from j23, first seated in run-788e05 j4.",
+"code": "person.rest('clear');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_7dc4ca4944",
+"kind": "func_call",
+"text": "Someone at the projector tapped the omo mummy figure and called person.rest(what=sistersheks:Thing) from j25, first seated in run-788e05 j4.",
+"code": "person.rest('sistersheks');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_10c105d327",
+"kind": "state",
+"text": "Person stops for clear: a pause in what they were doing. (strong)",
+"code": "person.rest('clear');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
 "other": null
 }
 ],
@@ -12634,16 +12634,6 @@
 ],
 "folake": [
 {
-"id": "wt_911a7dcff4",
-"kind": "consequence",
-"text": "God grants it, and Folake is seen doing what Folake came to do.",
-"code": "folake.interactwith(god){ folake.set('to_keep_the_paper_kite_and', 'yes: God grants it, and Folake is seen doing what Folake came to do.'); }",
-"author": "cos",
-"run": "run-2716",
-"card": "p20",
-"other": "god"
-},
-{
 "id": "wt_4431a73898",
 "kind": "func_call",
 "text": "The folake hears it (because nobody.rename(what=pen:Thing) from j16).",
@@ -12682,6 +12672,16 @@
 "run": "run-cf203b",
 "card": "j57",
 "other": "lines"
+},
+{
+"id": "wt_0940c97ea5",
+"kind": "func_call",
+"text": "Someone at the projector tapped the laptop and called folake.hold(what=sistersheks:Thing) from j25 from its safe, first seated in run-g1-B j14.",
+"code": "folake.hold('sistersheks');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "shyamoli_chatterjee": [
@@ -18092,16 +18092,6 @@
 ],
 "notnotnotnotyn_nov_figure": [
 {
-"id": "wt_54431961ff",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn nov figure meets the man striped shirt.",
-"code": "notnotnotnotyn_nov_figure.meets(man_striped_shirt);",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_5c40cae90a",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn nov figure gets tangled up with the put safe figure.",
@@ -18139,6 +18129,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w23",
+"other": null
+},
+{
+"id": "wt_53dca3884b",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure meets the notnotnotnotyn apr figure.",
+"code": "notnotnotnotyn_nov_figure.meets(notnotnotnotyn_apr_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
 "other": null
 }
 ],
@@ -20420,6 +20420,16 @@
 "run": "run-fa5946",
 "card": "w23",
 "other": null
+},
+{
+"id": "wt_f44f166f30",
+"kind": "func_call",
+"text": "Someone at the projector saw the json life subject meets the people scene figure.",
+"code": "json_life_subject.meets(people_scene_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "broken": [
@@ -20614,6 +20624,16 @@
 "run": "run-ff3591",
 "card": "j2",
 "other": "can_model_hear"
+},
+{
+"id": "wf_fbecb387ed",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the notnotnotnotyn apr, and Ejiro reads the name twice.",
+"code": "notnotnotnotyn_nov.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(notnotnotnotyn_nov.envelope); … }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 }
 ],
 "give_me_money": [
@@ -21726,16 +21746,6 @@
 ],
 "cardi_king_women": [
 {
-"id": "wf_40f5cf99ba",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the cardi king women.",
-"code": "true_love.interactwith(cardi_king_women){ cardi_king_women.receives(true_love.envelope); cardi_king_women.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "true_love"
-},
-{
 "id": "wf_9620973745",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the cardi king women, and Bisola reads the name twice.",
@@ -21774,19 +21784,19 @@
 "run": "run-fa5946",
 "card": "w23",
 "other": null
+},
+{
+"id": "wt_3b84d15c23",
+"kind": "func_call",
+"text": "Someone at the projector saw the cardi king women gets tangled up with the true love figure.",
+"code": "cardi_king_women.interactwith(true_love_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "old_men_see": [
-{
-"id": "wt_e4cc4b5a43",
-"kind": "func_call",
-"text": "Someone at the projector saw the old men see meets the sheep scene figure.",
-"code": "old_men_see.meets(sheep_scene_figure);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w14",
-"other": null
-},
 {
 "id": "wt_1e4400158f",
 "kind": "func_call",
@@ -21816,6 +21826,26 @@
 "run": "run-0bd7c0",
 "card": "j1",
 "other": "cooler"
+},
+{
+"id": "wt_3be4966541",
+"kind": "func_call",
+"text": "Someone at the projector saw the old men see meets the bird.",
+"code": "old_men_see.meets(bird);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_3ea8149092",
+"kind": "func_call",
+"text": "Someone at the projector saw the old men see gets tangled up with the reverse poverty capital.",
+"code": "old_men_see.interactwith(reverse_poverty_capital);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "fantasy_liberty_figure": [
@@ -22100,16 +22130,6 @@
 ],
 "cake_by_ocean": [
 {
-"id": "wf_607b9561bb",
-"kind": "consequence",
-"text": "The cake by ocean now remembers the wynwood: Wynwood love love: i love him.",
-"code": "wynwood.interactwith(cake_by_ocean){ cake_by_ocean.receives(wynwood.something); }",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j25",
-"other": "wynwood"
-},
-{
 "id": "wt_2226be0938",
 "kind": "func_call",
 "text": "Someone at the projector saw the cake by ocean meets the old men see.",
@@ -22128,6 +22148,36 @@
 "run": "run-fa5946",
 "card": "w23",
 "other": null
+},
+{
+"id": "wt_be0abb02ba",
+"kind": "func_call",
+"text": "Someone at the projector saw the cake by ocean meets the tie.",
+"code": "cake_by_ocean.meets(tie);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_0c3965d17a",
+"kind": "func_call",
+"text": "Someone at the projector saw the cake by ocean passes over the notnotnotnotyn dec figure.",
+"code": "cake_by_ocean.passes(notnotnotnotyn_dec_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wf_e6d3014d48",
+"kind": "consequence",
+"text": "The cake by ocean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_dec.interactwith(cake_by_ocean){ cake_by_ocean.receives(notnotnotnotyn_dec.envelope); cake_by_ocean.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "notnotnotnotyn_dec"
 }
 ],
 "camera": [
@@ -23578,36 +23628,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_e0b8d79e44",
-"kind": "state",
-"text": "Abeokutakodes sex awon: awon rada rada",
-"code": "abeokutakodes.sex(awon);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j18",
-"other": null
-},
-{
-"id": "wt_ea0ac3f3e4",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(hard.sheo); abeokutakodes.set('awa', 'sheo le, fess fight as a married couple');",
-"code": "abeokutakodes.receives(hard.sheo); abeokutakodes.set('awa', 'sheo le, fess fight as a married couple');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j19",
-"other": null
-},
-{
-"id": "wt_07f7469051",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(lie.tob); abeokutakodes.set('ashc', 'am make e no lie down, iya mi! i no go you');",
-"code": "abeokutakodes.receives(lie.tob); abeokutakodes.set('ashc', 'am make e no lie down, iya mi! i no go you');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_ea9a02e4ac",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(boses.sunday); abeokutakodes.set('ashc', 'iya bose\\'s parlour, iya mi! i no go you');",
@@ -23625,6 +23645,36 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j23",
+"other": null
+},
+{
+"id": "wt_7424423129",
+"kind": "state",
+"text": "Abeokutakodes receives sister.sheks.",
+"code": "abeokutakodes.receives(sister.sheks);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j25",
+"other": null
+},
+{
+"id": "wt_d16cdf0062",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because folake.hold(what=sistersheks:Thing) from j25).",
+"code": "abeokutakodes.hears(laptop, 'hold');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_60ba29c7e2",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=sistersheks:Thing) from j25).",
+"code": "abeokutakodes.hears(omo_mummy_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
 "other": null
 }
 ],
@@ -23988,6 +24038,26 @@
 "run": "run-fa5946",
 "card": "w23",
 "other": null
+},
+{
+"id": "wt_966deedfb0",
+"kind": "func_call",
+"text": "Someone at the projector saw the internet fraudster figure passes over the notnotnotnotyn jan figure.",
+"code": "internet_fraudster_figure.passes(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_5bbffa69c9",
+"kind": "func_call",
+"text": "The internet fraudster figure hears it (because folake.hold(what=sistersheks:Thing) from j25).",
+"code": "internet_fraudster_figure.hears(laptop, 'hold');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
 }
 ],
 "shift": [
@@ -24151,6 +24221,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j18",
+"other": null
+},
+{
+"id": "wt_2ac610a785",
+"kind": "consequence",
+"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
+"code": "actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j25",
 "other": null
 }
 ],
@@ -24782,36 +24862,6 @@
 ],
 "beforesunrise": [
 {
-"id": "wt_77f06de70b",
-"kind": "state",
-"text": "Beforesunrise love awa: fess fight as a married couple",
-"code": "beforesunrise.love(awa);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_5a6e818731",
-"kind": "func_call",
-"text": "The beforesunrise hears it (because titi.listen(where=content:Place) from j12).",
-"code": "beforesunrise.hears(laptop, 'listen');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
-"id": "wt_dd9bc95309",
-"kind": "func_call",
-"text": "The beforesunrise hears it (because person.rest(what=naw:Thing) from j22).",
-"code": "beforesunrise.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_53e2fb54f5",
 "kind": "func_call",
 "text": "The beforesunrise hears it (because person.rest(what=naw:Thing) from j22).",
@@ -24826,6 +24876,36 @@
 "kind": "func_call",
 "text": "The beforesunrise hears it (because person.rest(what=clear:Thing) from j23).",
 "code": "beforesunrise.hears(mouth_big_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_08fb26c703",
+"kind": "func_call",
+"text": "The beforesunrise hears it (because person.rest(what=clear:Thing) from j23).",
+"code": "beforesunrise.hears(notnotnotnotyn_dec_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_3cf60a649b",
+"kind": "func_call",
+"text": "The beforesunrise hears it (because titi.receives(what=tob:Thing) from j21).",
+"code": "beforesunrise.hears(person, 'receives');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_93c8a89f19",
+"kind": "func_call",
+"text": "The beforesunrise hears it (because person.rest(what=sistersheks:Thing) from j25).",
+"code": "beforesunrise.hears(omo_mummy_figure, 'rest');",
 "author": "projector",
 "run": "run-fa5946",
 "card": "w24",
@@ -25096,50 +25176,50 @@
 ],
 "ankara": [
 {
-"id": "wt_7b979c5b46",
-"kind": "state",
-"text": "Ankara dance nagasaki: even nagasaki will be a joke",
-"code": "ankara.dance(nagasaki);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j17",
-"other": null
-},
-{
-"id": "wt_d815716af4",
-"kind": "func_call",
-"text": "The ankara hears it (because titi.listen(where=content:Place) from j12).",
-"code": "ankara.hears(laptop, 'listen');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
-"id": "wt_47db26a13f",
-"kind": "func_call",
-"text": "The ankara hears it (because person.rest(what=naw:Thing) from j22).",
-"code": "ankara.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
-"id": "wt_0a87fe3226",
-"kind": "func_call",
-"text": "The ankara hears it (because person.rest(what=naw:Thing) from j22).",
-"code": "ankara.hears(grok_aunty_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_1f46e975d5",
 "kind": "func_call",
 "text": "The ankara hears it (because person.rest(what=clear:Thing) from j23).",
 "code": "ankara.hears(mouth_big_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_e7030e276a",
+"kind": "func_call",
+"text": "The ankara hears it (because person.rest(what=clear:Thing) from j23).",
+"code": "ankara.hears(notnotnotnotyn_dec_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_b23445ebb3",
+"kind": "func_call",
+"text": "The ankara hears it (because titi.receives(what=tob:Thing) from j21).",
+"code": "ankara.hears(person, 'receives');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_26c5a5304f",
+"kind": "func_call",
+"text": "The ankara hears it (because folake.hold(what=sistersheks:Thing) from j25).",
+"code": "ankara.hears(laptop, 'hold');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+},
+{
+"id": "wt_a8bf29e6ad",
+"kind": "func_call",
+"text": "The ankara hears it (because person.rest(what=sistersheks:Thing) from j25).",
+"code": "ankara.hears(omo_mummy_figure, 'rest');",
 "author": "projector",
 "run": "run-fa5946",
 "card": "w24",
@@ -25172,26 +25252,6 @@
 ],
 "boses": [
 {
-"id": "wt_9aa0b5392f",
-"kind": "state",
-"text": "Boses love sunday: iya bose's parlour",
-"code": "boses.love(sunday);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j22",
-"other": null
-},
-{
-"id": "wt_4691561d9c",
-"kind": "func_call",
-"text": "The boses hears it (because titi.listen(where=content:Place) from j12).",
-"code": "boses.hears(laptop, 'listen');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_33c87e2582",
 "kind": "func_call",
 "text": "The boses hears it (because person.rest(what=naw:Thing) from j22).",
@@ -25219,6 +25279,26 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_77042a7c1a",
+"kind": "func_call",
+"text": "The boses hears it (because person.rest(what=clear:Thing) from j23).",
+"code": "boses.hears(notnotnotnotyn_dec_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_9e101def85",
+"kind": "func_call",
+"text": "The boses hears it (because titi.receives(what=tob:Thing) from j21).",
+"code": "boses.hears(person, 'receives');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
 "other": null
 }
 ],
@@ -25255,53 +25335,81 @@
 "card": "j22",
 "other": null
 }
+],
+"collapse": [
+{
+"id": "wt_a4aaba93f7",
+"kind": "state",
+"text": "Collapse receives cooler.broda.",
+"code": "collapse.receives(cooler.broda);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j24",
+"other": null
+}
+],
+"ankaras": [
+{
+"id": "wt_1b0343ceb0",
+"kind": "consequence",
+"text": "ripple: ankaras.receives(collapse.broda); ankaras.set('broda', 'last worship');",
+"code": "ankaras.receives(collapse.broda); ankaras.set('broda', 'last worship');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j24",
+"other": null
+}
+],
+"lovenwantintinbyckay": [
+{
+"id": "wt_b782e951ba",
+"kind": "state",
+"text": "A lovenwantintinbyckay appears in the yard and the senior boys look at it. (typed as lovenwantintinbyckay) (strong)",
+"code": "lovenwantintinbyckay.appear('yard');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j24",
+"other": null
+}
+],
+"dog": [
+{
+"id": "wt_5cab8dd5cc",
+"kind": "func_call",
+"text": "Someone at the projector saw the dog meets the notnotnotnotyn oct figure.",
+"code": "dog.meets(notnotnotnotyn_oct_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+}
+],
+"grok_aunty_figure": [
+{
+"id": "wt_184baefc5a",
+"kind": "func_call",
+"text": "Someone at the projector saw the grok aunty figure passes over the notnotnotnotyn may figure.",
+"code": "grok_aunty_figure.passes(notnotnotnotyn_may_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+}
+],
+"omo_mummy_figure": [
+{
+"id": "wt_73a864e8d5",
+"kind": "func_call",
+"text": "Someone at the projector saw the omo mummy figure passes over the laptop.",
+"code": "omo_mummy_figure.passes(laptop);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w24",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_b3223d6934",
-"ts": "2026-12-11T20:49:22-0500",
-"a": "bird",
-"b": "sessy",
-"code": "bird.interactwith(sessy){ sessy.receives(bird.something); }",
-"text": "The sessy now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wf_20084f0f32",
-"ts": "2026-12-11T20:53:05-0500",
-"a": "danfo_stuck_third",
-"b": "streetlights",
-"code": "danfo_stuck_third.interactwith(streetlights){ streetlights.receives(danfo_stuck_third.hand); streetlights.remembers(titi, 'hand'); }",
-"text": "A Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm, turns up with the streetlights, which is still all dead since 7:35pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
-{
-"id": "wf_49bf55e3c5",
-"ts": "2026-12-11T23:12:43-0500",
-"a": "kweshon",
-"b": "morir",
-"code": "kweshon.interactwith(morir){ morir.receives(kweshon.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the container number at the morir, and Kunle reads the name twice.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
-"id": "wt_8f5f2a2efd",
-"ts": "2026-12-11T23:14:49-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(beforesunrise.awa); abeokutakodes.set('awa', 'fess fight as a married couple');",
-"text": "ripple: abeokutakodes.receives(beforesunrise.awa); abeokutakodes.set('awa', 'fess fight as a married couple');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j12"
-},
 {
 "id": "wt_aabf67d30c",
 "ts": "2026-12-11T23:14:49-0500",
@@ -25697,6 +25805,50 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j23"
+},
+{
+"id": "wt_1b0343ceb0",
+"ts": "2026-12-13T01:57:39-0500",
+"a": null,
+"b": "ankaras",
+"code": "ankaras.receives(collapse.broda); ankaras.set('broda', 'last worship');",
+"text": "ripple: ankaras.receives(collapse.broda); ankaras.set('broda', 'last worship');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j24"
+},
+{
+"id": "wt_2ac610a785",
+"ts": "2026-12-13T01:57:42-0500",
+"a": null,
+"b": "actual_end_boredom_figure",
+"code": "actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
+"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j25"
+},
+{
+"id": "wf_fbecb387ed",
+"ts": "2026-12-13T01:58:08-0500",
+"a": "notnotnotnotyn_nov",
+"b": "notnotnotnotyn_apr",
+"code": "notnotnotnotyn_nov.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(notnotnotnotyn_nov.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the notnotnotnotyn apr, and Ejiro reads the name twice.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_e6d3014d48",
+"ts": "2026-12-13T01:59:08-0500",
+"a": "notnotnotnotyn_dec",
+"b": "cake_by_ocean",
+"code": "notnotnotnotyn_dec.interactwith(cake_by_ocean){ cake_by_ocean.receives(notnotnotnotyn_dec.envelope); cake_by_ocean.remembers(bisola, 'brown envelope'); }",
+"text": "The cake by ocean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25800,5 +25952,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T22:38:57-0500"
+"updated": "2026-12-13T01:59:08-0500"
 }
