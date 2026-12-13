@@ -1328,7 +1328,7 @@
     }
     if(!d || !Array.isArray(d.views)) return; // keep whatever is already on the stage
     const list = [];
-    d.views.forEach(v => { try{ if(!liveOk(v)) return; v.id = liveId(v); list.push(v); }catch(e){} });
+    d.views.forEach(v => { try{ if(!liveOk(v) || v.stage === false) return; v.id = liveId(v); list.push(v); }catch(e){} }); // 13 Dec 2026: alternates (stage:false, e.g. j21·2) never take a recent slot or show
     if(!list.length && (LV.list || []).length){ note('live views poll', 'empty payload ignored'); return; }
     LV.src = src; LV.at = Date.now(); LV.activeRun = d.active_run || LV.activeRun || null;
     LV.list = list;
