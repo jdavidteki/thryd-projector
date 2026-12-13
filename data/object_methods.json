@@ -81961,6 +81961,104 @@
    "faded": false,
    "last_run": "run-fa5946"
   },
+  "song.receives": {
+   "object": "song",
+   "method": "receives",
+   "args": [
+    "abeokutakodes.sheks"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j31",
+    "card": "w31",
+    "title": "song.receives(abeokutakodes.sheks)",
+    "emoji": "🐤",
+    "at": "2026-12-13T05:44:12-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "song.receives(abeokutakodes.sheks)",
+     "emoji": "🐤",
+     "arg": "abeokutakodes.sheks",
+     "run": "run-fa5946",
+     "job": "j31",
+     "tweets": [
+      {
+       "text": "#abeokutakodes - i love this song. compose by taves",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The cousin from Abeokuta grabs the phone off the cooler and turns the song up himself.",
+     "consequence_job": "j32",
+     "resolved": "song.receives(what=abeokutakodessheks:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "abeokutakodessheks",
+       "from_run": "run-fa5946",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "abeokutakodessheks",
+      "first_run": "run-fa5946",
+      "first_job": "j31"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "tob.receives",
+     "title": "tob.receives(abeokutakodes.ashc)",
+     "run": "run-fa5946",
+     "job": "j29",
+     "at": "2026-12-13T04:18:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.receives",
+     "title": "abeokutakodes.receives(sister.sheks)",
+     "run": "run-fa5946",
+     "job": "j25",
+     "at": "2026-12-13T01:57:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "collapse.receives",
+     "title": "collapse.receives(cooler.broda)",
+     "run": "run-fa5946",
+     "job": "j24",
+     "at": "2026-12-13T01:57:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "titi.receives",
+     "title": "titi.receives(cooler.broda)",
+     "run": "run-fa5946",
+     "job": "j23",
+     "at": "2026-12-12T22:34:50-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -88100,9 +88198,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -88769,7 +88867,8 @@
    "son.set"
   ],
   "song": [
-   "song.hit"
+   "song.hit",
+   "song.receives"
   ],
   "sorry_im_late_figure": [
    "person.rest"
@@ -102166,6 +102265,16 @@
     ]
    }
   ],
+  "focus_figure": [
+   {
+    "scope": "safe",
+    "from": "44660165e71d",
+    "title": "522. focus",
+    "funcs": [
+     "song.receives"
+    ]
+   }
+  ],
   "football_match_figure": [
    {
     "scope": "safe",
@@ -114908,6 +115017,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "song.receives",
      "tob.receives",
      "ats.appear",
      "tob.love",
@@ -118967,6 +119077,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "song.receives",
      "tob.receives",
      "ats.appear",
      "tob.love",
@@ -127438,7 +127549,8 @@
     "cover.interactwith",
     "tob.love",
     "ats.appear",
-    "tob.receives"
+    "tob.receives",
+    "song.receives"
    ]
   },
   "run-febe": {
@@ -127640,7 +127752,8 @@
     "cover.interactwith",
     "tob.love",
     "ats.appear",
-    "tob.receives"
+    "tob.receives",
+    "song.receives"
    ],
    "runs": [
     "run-fa5946"
@@ -128736,6 +128849,13 @@
     "ronke.ask",
     "marisol.connect",
     "namco.nawa"
+   ],
+   "runs": []
+  },
+  "44660165e71d": {
+   "title": "522. focus",
+   "funcs": [
+    "song.receives"
    ],
    "runs": []
   },
@@ -133675,6 +133795,9 @@
   "1*6mQWTrIfykhOKaN1kOzyTg.jpeg": [
    "1636974407c7"
   ],
+  "1*-5imHYUt3onLNiXoo3IS1Q.gif": [
+   "44660165e71d"
+  ],
   "1*jz2c9up58ZIZH827-o9ASg.gif": [
    "99382b159447"
   ],
@@ -135277,6 +135400,12 @@
    "runs": [],
    "safes": [
     "741a80eaf54d"
+   ]
+  },
+  "1*-5imHYUt3onLNiXoo3IS1Q.gif": {
+   "runs": [],
+   "safes": [
+    "44660165e71d"
    ]
   },
   "1*fLpUn94y8lK_dAdStwYooA.gif": {
@@ -137025,7 +137154,8 @@
    "son.set"
   ],
   "song": [
-   "song.hit"
+   "song.hit",
+   "song.receives"
   ],
   "sounded": [
    "sounded.like"
@@ -138844,6 +138974,7 @@
    "room",
    "sister",
    "slipper",
+   "song",
    "story",
    "swallow",
    "titi",
@@ -138880,5 +139011,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-13T05:43:45-05:00"
+ "updated": "2026-12-13T05:44:40-05:00"
 }
