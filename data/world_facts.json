@@ -11310,6 +11310,16 @@
 ],
 "phone": [
 {
+"id": "wt_9b6325f41b",
+"kind": "state",
+"text": "Phone volumeups 3. (state-only)",
+"code": "phone.volumeup('3');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j26",
+"other": null
+},
+{
 "id": "wt_a970fda8e6",
 "kind": "func_call",
 "text": "A phone in his hand shows its lock screen.",
@@ -17468,16 +17478,6 @@
 ],
 "funmi": [
 {
-"id": "wt_cd7c57e88d",
-"kind": "func_call",
-"text": "The funmi hears it (because person.rest(what=funmidraughtsman:Thing) from j14).",
-"code": "funmi.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_2621e0ce73",
 "kind": "consequence",
 "text": "ripple: funmi.receives(the_draughtsman.anyway); funmi.set('funmi_asks_the_draughtsman_for_the', 'tole him not to be telling, yes: he draws it in pencil');",
@@ -17515,6 +17515,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_d2b441bed8",
+"kind": "state",
+"text": "Funmi love yorubbbygehinny: wonule funmi jor",
+"code": "funmi.love(yorubbbygehinny);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j26",
 "other": null
 }
 ],
@@ -25419,20 +25429,21 @@
 "card": "j6",
 "other": "people_scene"
 }
+],
+"ive": [
+{
+"id": "wt_59103a5815",
+"kind": "consequence",
+"text": "ripple: ive.receives(funmi.yorubbbygehinny); ive.set('yorubbbygehinny', 'wonule funmi jor');",
+"code": "ive.receives(funmi.yorubbbygehinny); ive.set('yorubbbygehinny', 'wonule funmi jor');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j26",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_0e32dac47e",
-"ts": "2026-12-11T23:18:20-0500",
-"a": "danfo_stuck_third",
-"b": "ats",
-"code": "danfo_stuck_third.interactwith(ats){ ats.receives(danfo_stuck_third.hand); ats.remembers(titi, 'hand'); }",
-"text": "The ats leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9"
-},
 {
 "id": "wf_30acfc6027",
 "ts": "2026-12-11T23:25:42-0500",
@@ -25861,6 +25872,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6"
+},
+{
+"id": "wt_59103a5815",
+"ts": "2026-12-13T02:26:17-0500",
+"a": null,
+"b": "ive",
+"code": "ive.receives(funmi.yorubbbygehinny); ive.set('yorubbbygehinny', 'wonule funmi jor');",
+"text": "ripple: ive.receives(funmi.yorubbbygehinny); ive.set('yorubbbygehinny', 'wonule funmi jor');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j26"
 }
 ],
 "memories": [
@@ -25964,5 +25986,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T02:01:11-0500"
+"updated": "2026-12-13T02:27:11-0500"
 }
