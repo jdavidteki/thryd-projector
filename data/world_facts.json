@@ -2874,36 +2874,6 @@
 ],
 "chair": [
 {
-"id": "wf_75b1ff6f3e",
-"kind": "consequence",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "ibidunni_oyelade.interactwith(chair){ chair.receives(ibidunni_oyelade.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "ibidunni_oyelade"
-},
-{
-"id": "wf_8c23639f2a",
-"kind": "consequence",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "game.interactwith(chair){ chair.receives(game.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "game"
-},
-{
-"id": "wf_350cef5aea",
-"kind": "consequence",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "juss.interactwith(chair){ chair.receives(juss.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "juss"
-},
-{
 "id": "wf_ff364fc9c9",
 "kind": "consequence",
 "text": "The chair leaves with a Morir note with Kunle's name and 'container number' on it.",
@@ -2912,6 +2882,36 @@
 "run": "run-0bd7c0",
 "card": "w7",
 "other": "morir"
+},
+{
+"id": "wt_0a36f89ab3",
+"kind": "func_call",
+"text": "Someone at the projector saw the chair passes over the reverse poverty capital.",
+"code": "chair.passes(reverse_poverty_capital);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wt_43eeae3ec9",
+"kind": "func_call",
+"text": "Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(dog);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wf_4b230f0a31",
+"kind": "consequence",
+"text": "The chair now remembers the dog: Someone at the projector saw the dog meets the notnotnotnotyn oct figure.",
+"code": "dog.interactwith(chair){ chair.receives(dog.something); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "w24",
+"other": "dog"
 },
 {
 "id": "wt_d7412f0d94",
@@ -5339,6 +5339,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w5",
+"other": null
+},
+{
+"id": "wt_38b3ddd780",
+"kind": "func_call",
+"text": "Someone at the projector saw the reverse poverty capital passes over the grok aunty figure.",
+"code": "reverse_poverty_capital.passes(grok_aunty_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
 "other": null
 }
 ],
@@ -22180,16 +22190,6 @@
 ],
 "cake_by_ocean": [
 {
-"id": "wt_2226be0938",
-"kind": "func_call",
-"text": "Someone at the projector saw the cake by ocean meets the old men see.",
-"code": "cake_by_ocean.meets(old_men_see);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_90e5853c4a",
 "kind": "func_call",
 "text": "Someone at the projector saw the cake by ocean meets the notnotnotnotyn nov figure.",
@@ -22228,6 +22228,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "notnotnotnotyn_dec"
+},
+{
+"id": "wt_7e4aa0763f",
+"kind": "func_call",
+"text": "Someone at the projector saw the cake by ocean gets tangled up with the true love figure.",
+"code": "cake_by_ocean.interactwith(true_love_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
 }
 ],
 "camera": [
@@ -24482,16 +24492,6 @@
 ],
 "true_love_figure": [
 {
-"id": "wt_a5e038c2db",
-"kind": "state",
-"text": "True love figure love love: only reason",
-"code": "true_love_figure.love(love);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j5",
-"other": null
-},
-{
 "id": "wt_7fafa5f952",
 "kind": "state",
 "text": "True love figure arrivesat love: even me",
@@ -24529,6 +24529,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w23",
+"other": null
+},
+{
+"id": "wt_502083b802",
+"kind": "func_call",
+"text": "Someone at the projector saw the true love figure meets the grok aunty figure.",
+"code": "true_love_figure.meets(grok_aunty_figure);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
 "other": null
 }
 ],
@@ -25466,6 +25476,16 @@
 "run": "run-fa5946",
 "card": "w24",
 "other": null
+},
+{
+"id": "wt_fd0da4fe87",
+"kind": "func_call",
+"text": "Someone at the projector saw the omo mummy figure meets the reverse poverty capital.",
+"code": "omo_mummy_figure.meets(reverse_poverty_capital);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
 }
 ],
 "json_life": [
@@ -25578,17 +25598,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_965d24e8a3",
-"ts": "2026-12-11T23:44:06-0500",
-"a": null,
-"b": "defensive",
-"code": "defensive.receives(story.defensive); defensive.set('con', 'tok say make you return am, con dey tok say, u say make');",
-"text": "ripple: defensive.receives(story.defensive); defensive.set('con', 'tok say make you return am, con dey tok say, u say make');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j14"
-},
 {
 "id": "wf_89670722ed",
 "ts": "2026-12-11T23:45:23-0500",
@@ -26017,6 +26026,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6"
+},
+{
+"id": "wf_4b230f0a31",
+"ts": "2026-12-13T17:29:51-0500",
+"a": "dog",
+"b": "chair",
+"code": "dog.interactwith(chair){ chair.receives(dog.something); }",
+"text": "The chair now remembers the dog: Someone at the projector saw the dog meets the notnotnotnotyn oct figure.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "w24"
 }
 ],
 "memories": [
@@ -26120,5 +26140,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T07:00:42-0500"
+"updated": "2026-12-13T17:30:51-0500"
 }
