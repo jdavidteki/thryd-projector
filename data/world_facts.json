@@ -4238,26 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wf_0e32dac47e",
-"kind": "consequence",
-"text": "The ats leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"code": "danfo_stuck_third.interactwith(ats){ ats.receives(danfo_stuck_third.hand); ats.remembers(titi, 'hand'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "danfo_stuck_third"
-},
-{
-"id": "wf_c73a3625a2",
-"kind": "consequence",
-"text": "The ats leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "kweshon.interactwith(ats){ ats.receives(kweshon.envelope); ats.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "kweshon"
-},
-{
 "id": "wf_a058f58856",
 "kind": "consequence",
 "text": "The ats now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
@@ -4275,6 +4255,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j29",
+"other": null
+},
+{
+"id": "wt_2a1aca8fdc",
+"kind": "func_call",
+"text": "The ats hears it (because person.rest(what=abeokutakodessheks:Thing) from j31).",
+"code": "ats.hears(reverse_poverty_capital_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wt_23a63d4148",
+"kind": "func_call",
+"text": "The ats hears it (because person.rest(what=abeokutakodessheks:Thing) from j31).",
+"code": "ats.hears(true_love_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
 "other": null
 },
 {
@@ -12234,36 +12234,6 @@
 ],
 "person": [
 {
-"id": "wt_56333550c7",
-"kind": "func_call",
-"text": "Someone at the projector tapped the mouth big figure and called person.rest(what=clear:Thing) from j23, first seated in run-788e05 j4.",
-"code": "person.rest('clear');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_79ee211cc5",
-"kind": "state",
-"text": "Person stops for clear: a pause in what they were doing. (strong)",
-"code": "person.rest('clear');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j24",
-"other": null
-},
-{
-"id": "wt_c016f06f41",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn dec figure and called person.rest(what=clear:Thing) from j23, first seated in run-788e05 j4.",
-"code": "person.rest('clear');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_7dc4ca4944",
 "kind": "func_call",
 "text": "Someone at the projector tapped the omo mummy figure and called person.rest(what=sistersheks:Thing) from j25, first seated in run-788e05 j4.",
@@ -12281,6 +12251,36 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j40",
+"other": null
+},
+{
+"id": "wt_0bd5ec85ab",
+"kind": "func_call",
+"text": "Someone at the projector tapped the reverse poverty capital figure and called person.rest(what=abeokutakodessheks:Thing) from j31, first seated in run-788e05 j4.",
+"code": "person.rest('abeokutakodessheks');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wt_1c4c623353",
+"kind": "state",
+"text": "Person stops for abeokutakodessheks: a pause in what they were doing. (light)",
+"code": "person.rest('abeokutakodessheks');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32",
+"other": null
+},
+{
+"id": "wt_37d0f4244a",
+"kind": "func_call",
+"text": "Someone at the projector tapped the true love figure and called person.rest(what=abeokutakodessheks:Thing) from j31, first seated in run-788e05 j4.",
+"code": "person.rest('abeokutakodessheks');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
 "other": null
 }
 ],
@@ -23688,26 +23688,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_d16cdf0062",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because folake.hold(what=sistersheks:Thing) from j25).",
-"code": "abeokutakodes.hears(laptop, 'hold');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_60ba29c7e2",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=sistersheks:Thing) from j25).",
-"code": "abeokutakodes.hears(omo_mummy_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_09353080d6",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(content.comfort); abeokutakodes.set('ashc', 'sheo le, fess fight as a married couple');",
@@ -23735,6 +23715,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j30",
+"other": null
+},
+{
+"id": "wt_8a8500d81c",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=abeokutakodessheks:Thing) from j31).",
+"code": "abeokutakodes.hears(reverse_poverty_capital_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wt_b3f1a03638",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=abeokutakodessheks:Thing) from j31).",
+"code": "abeokutakodes.hears(true_love_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
 "other": null
 }
 ],
@@ -25246,26 +25246,6 @@
 ],
 "ankara": [
 {
-"id": "wt_1f46e975d5",
-"kind": "func_call",
-"text": "The ankara hears it (because person.rest(what=clear:Thing) from j23).",
-"code": "ankara.hears(mouth_big_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_e7030e276a",
-"kind": "func_call",
-"text": "The ankara hears it (because person.rest(what=clear:Thing) from j23).",
-"code": "ankara.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_b23445ebb3",
 "kind": "func_call",
 "text": "The ankara hears it (because titi.receives(what=tob:Thing) from j21).",
@@ -25293,6 +25273,26 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_e72f0367aa",
+"kind": "func_call",
+"text": "The ankara hears it (because person.rest(what=abeokutakodessheks:Thing) from j31).",
+"code": "ankara.hears(reverse_poverty_capital_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wt_972669fe87",
+"kind": "func_call",
+"text": "The ankara hears it (because person.rest(what=abeokutakodessheks:Thing) from j31).",
+"code": "ankara.hears(true_love_figure, 'rest');",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
 "other": null
 }
 ],
@@ -26140,5 +26140,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T17:30:51-0500"
+"updated": "2026-12-13T18:14:59-0500"
 }
