@@ -6682,16 +6682,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_ffdd6b6d38",
-"kind": "consequence",
-"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'blue glass bead' on it.",
-"code": "inside_odunlade_brain.interactwith(cleacky){ cleacky.receives(inside_odunlade_brain.bead); cleacky.remembers(bisola, 'blue glass bead'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j5",
-"other": "inside_odunlade_brain"
-},
-{
 "id": "wt_62e7f92e0c",
 "kind": "func_call",
 "text": "The cleacky hears it (because titi.let(what=finish:Thing) from j13).",
@@ -6729,6 +6719,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j23",
+"other": null
+},
+{
+"id": "wt_1d8c707128",
+"kind": "state",
+"text": "Cleacky rest clear: clear difference between us and them",
+"code": "cleacky.rest(clear);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32",
 "other": null
 }
 ],
@@ -8856,16 +8856,6 @@
 ],
 "thryd": [
 {
-"id": "wt_9930a15d5e",
-"kind": "state",
-"text": "Thryd receives ats.envelope.",
-"code": "thryd.receives(ats.envelope);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_f806c2cfbc",
 "kind": "state",
 "text": "Thryd interacts with agbada.",
@@ -8893,6 +8883,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j30",
+"other": null
+},
+{
+"id": "wt_4d4c62ea06",
+"kind": "state",
+"text": "Thryd receives abeokutakodes.sheks.",
+"code": "thryd.receives(abeokutakodes.sheks);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32",
 "other": null
 },
 {
@@ -23688,16 +23688,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_09353080d6",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(content.comfort); abeokutakodes.set('ashc', 'sheo le, fess fight as a married couple');",
-"code": "abeokutakodes.receives(content.comfort); abeokutakodes.set('ashc', 'sheo le, fess fight as a married couple');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j27",
-"other": null
-},
-{
 "id": "wt_71fc3b2229",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
@@ -23735,6 +23725,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w32",
+"other": null
+},
+{
+"id": "wt_421bdc882b",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(cleacky.clear); abeokutakodes.set('ashc', 'clear difference between us and them');",
+"code": "abeokutakodes.receives(cleacky.clear); abeokutakodes.set('ashc', 'clear difference between us and them');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32",
 "other": null
 }
 ],
@@ -24244,16 +24244,6 @@
 ],
 "actual_end_boredom_figure": [
 {
-"id": "wt_26446fe7ba",
-"kind": "consequence",
-"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.awon); actual_end_boredom_figure.set('awon', 'awon rada rada');",
-"code": "actual_end_boredom_figure.receives(abeokutakodes.awon); actual_end_boredom_figure.set('awon', 'awon rada rada');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_2ac610a785",
 "kind": "consequence",
 "text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
@@ -24291,6 +24281,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j31",
+"other": null
+},
+{
+"id": "wt_74a7d469d6",
+"kind": "consequence",
+"text": "ripple: actual_end_boredom_figure.receives(thryd.sheks); actual_end_boredom_figure.set('sheks', 'thryd confirming, abeokutakodes wow, awon rada rada');",
+"code": "actual_end_boredom_figure.receives(thryd.sheks); actual_end_boredom_figure.set('sheks', 'thryd confirming, abeokutakodes wow, awon rada rada');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32",
 "other": null
 }
 ],
@@ -25599,28 +25599,6 @@
 },
 "consequences": [
 {
-"id": "wf_66fbfa5909",
-"ts": "2026-12-11T23:55:27-0500",
-"a": "sessy",
-"b": "matches",
-"code": "sessy.interactwith(matches){ matches.receives(sessy.something); }",
-"text": "The matches now remembers the sessy: Sessy receives bird.state.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j29"
-},
-{
-"id": "wf_c73a3625a2",
-"ts": "2026-12-12T00:02:46-0500",
-"a": "kweshon",
-"b": "ats",
-"code": "kweshon.interactwith(ats){ ats.receives(kweshon.envelope); ats.remembers(bisola, 'brown envelope'); }",
-"text": "The ats leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wf_a058f58856",
 "ts": "2026-12-12T00:04:43-0500",
 "a": "bus",
@@ -26037,6 +26015,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j22"
+},
+{
+"id": "wt_421bdc882b",
+"ts": "2026-12-13T18:39:44-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(cleacky.clear); abeokutakodes.set('ashc', 'clear difference between us and them');",
+"text": "ripple: abeokutakodes.receives(cleacky.clear); abeokutakodes.set('ashc', 'clear difference between us and them');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32"
+},
+{
+"id": "wt_74a7d469d6",
+"ts": "2026-12-13T18:39:44-0500",
+"a": null,
+"b": "actual_end_boredom_figure",
+"code": "actual_end_boredom_figure.receives(thryd.sheks); actual_end_boredom_figure.set('sheks', 'thryd confirming, abeokutakodes wow, awon rada rada');",
+"text": "ripple: actual_end_boredom_figure.receives(thryd.sheks); actual_end_boredom_figure.set('sheks', 'thryd confirming, abeokutakodes wow, awon rada rada');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j32"
 }
 ],
 "memories": [
@@ -26140,5 +26140,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T18:31:02-0500"
+"updated": "2026-12-13T18:39:59-0500"
 }
