@@ -852,16 +852,6 @@
 ],
 "agbada": [
 {
-"id": "wt_16b854be25",
-"kind": "state",
-"text": "Agbada remembers instead.",
-"code": "agbada.set('instead', 'look at ! you put it');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38",
-"other": null
-},
-{
 "id": "wt_068b2f6087",
 "kind": "consequence",
 "text": "ripple: agbada.receives(man.young); agbada.set('zuzu', 'has some bright ideas for us, and pats the young man’s hand');",
@@ -900,6 +890,16 @@
 "run": "run-0bd7c0",
 "card": "j37",
 "other": "apapa_container_yard"
+},
+{
+"id": "wf_87ce4385cd",
+"kind": "consequence",
+"text": "The agbada leaves with a Morir note with Kunle's name and 'container number' on it.",
+"code": "morir.interactwith(agbada){ agbada.receives(morir.number); agbada.remembers(kunle, 'container number'); }",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7",
+"other": "morir"
 }
 ],
 "danfo_speaker": [
@@ -25179,17 +25179,6 @@
 },
 "consequences": [
 {
-"id": "wt_0f310e4086",
-"ts": "2026-12-11T20:19:26-0500",
-"a": null,
-"b": "defensive",
-"code": "defensive.receives(key.presses); defensive.set('presses', 'key presses yield melodies of innovation');",
-"text": "ripple: defensive.receives(key.presses); defensive.set('presses', 'key presses yield melodies of innovation');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j11"
-},
-{
 "id": "wf_5f25b445a6",
 "ts": "2026-12-11T20:27:21-0500",
 "a": "laptop",
@@ -25617,6 +25606,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6"
+},
+{
+"id": "wf_87ce4385cd",
+"ts": "2026-12-12T22:18:41-0500",
+"a": "morir",
+"b": "agbada",
+"code": "morir.interactwith(agbada){ agbada.receives(morir.number); agbada.remembers(kunle, 'container number'); }",
+"text": "The agbada leaves with a Morir note with Kunle's name and 'container number' on it.",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "w7"
 }
 ],
 "memories": [
@@ -25720,5 +25720,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-12T22:17:46-0500"
+"updated": "2026-12-12T22:18:41-0500"
 }
