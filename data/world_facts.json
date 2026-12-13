@@ -11340,6 +11340,16 @@
 "other": null
 },
 {
+"id": "wt_28a5b7963e",
+"kind": "state",
+"text": "Phone volumeup music: the music player of her phone",
+"code": "phone.volumeup(music);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
+"other": null
+},
+{
 "id": "wt_a970fda8e6",
 "kind": "func_call",
 "text": "A phone in his hand shows its lock screen.",
@@ -22190,16 +22200,6 @@
 ],
 "cake_by_ocean": [
 {
-"id": "wt_0c3965d17a",
-"kind": "func_call",
-"text": "Someone at the projector saw the cake by ocean passes over the notnotnotnotyn dec figure.",
-"code": "cake_by_ocean.passes(notnotnotnotyn_dec_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
 "id": "wf_e6d3014d48",
 "kind": "consequence",
 "text": "The cake by ocean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -22238,6 +22238,16 @@
 "run": "run-fa5946",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wt_2271be1f89",
+"kind": "state",
+"text": "Cake by ocean receives notnotnotnotyn_dec.envelope.",
+"code": "cake_by_ocean.receives(notnotnotnotyn_dec.envelope);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
+"other": null
 }
 ],
 "camera": [
@@ -23688,16 +23698,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_71fc3b2229",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
-"code": "abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j29",
-"other": null
-},
-{
 "id": "wt_2d22167198",
 "kind": "state",
 "text": "Abeokutakodes sets bby: anchor and ure",
@@ -23735,6 +23735,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j32",
+"other": null
+},
+{
+"id": "wt_56cc10ae5f",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
+"code": "abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
 "other": null
 }
 ],
@@ -24766,6 +24776,16 @@
 "run": "run-fa5946",
 "card": "w1",
 "other": null
+},
+{
+"id": "wt_a93a60eacc",
+"kind": "consequence",
+"text": "ripple: notnotnotnotyn_dec_figure.receives(cake_by_ocean.envelope); notnotnotnotyn_dec_figure.set('envelope', 'notnotnotnotyn');",
+"code": "notnotnotnotyn_dec_figure.receives(cake_by_ocean.envelope); notnotnotnotyn_dec_figure.set('envelope', 'notnotnotnotyn');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
+"other": null
 }
 ],
 "mouth_big": [
@@ -25595,31 +25615,33 @@
 "card": "j28",
 "other": null
 }
+],
+"michaelbolton": [
+{
+"id": "wt_d291c18a35",
+"kind": "state",
+"text": "A michaelbolton appears at the gate and the neighbours look at it. (typed as michaelbolton) (strong)",
+"code": "michaelbolton.appear('gate');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
+"other": null
+}
+],
+"plates": [
+{
+"id": "wt_e09f50ee18",
+"kind": "state",
+"text": "Plates isforeigns. (light)",
+"code": "plates.isforeign();",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_a058f58856",
-"ts": "2026-12-12T00:04:43-0500",
-"a": "bus",
-"b": "ats",
-"code": "bus.interactwith(ats){ ats.receives(bus.something); }",
-"text": "The ats now remembers the bus: Someone at the projector saw the bus pass over the people scene figure.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w12"
-},
-{
-"id": "wf_3cfe6851e9",
-"ts": "2026-12-12T00:07:31-0500",
-"a": "truth",
-"b": "bow",
-"code": "truth.interactwith(bow){ bow.receives(truth.something); }",
-"text": "The bow now remembers the truth: Truth meets defensive.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
 {
 "id": "wf_1ee8f08329",
 "ts": "2026-12-12T00:20:38-0500",
@@ -26037,6 +26059,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j32"
+},
+{
+"id": "wt_a93a60eacc",
+"ts": "2026-12-13T18:59:29-0500",
+"a": null,
+"b": "notnotnotnotyn_dec_figure",
+"code": "notnotnotnotyn_dec_figure.receives(cake_by_ocean.envelope); notnotnotnotyn_dec_figure.set('envelope', 'notnotnotnotyn');",
+"text": "ripple: notnotnotnotyn_dec_figure.receives(cake_by_ocean.envelope); notnotnotnotyn_dec_figure.set('envelope', 'notnotnotnotyn');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33"
+},
+{
+"id": "wt_56cc10ae5f",
+"ts": "2026-12-13T18:59:29-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
+"text": "ripple: abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33"
 }
 ],
 "memories": [
@@ -26140,5 +26184,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T18:39:59-0500"
+"updated": "2026-12-13T18:59:38-0500"
 }

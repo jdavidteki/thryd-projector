@@ -74088,7 +74088,7 @@
     ],
     "text": "receives(what: Thing)"
    },
-   "receiver_class": "Thing",
+   "receiver_class": "Place",
    "prior": [
     {
      "id": "lagos.receives",
@@ -82165,6 +82165,170 @@
    "faded": false,
    "last_run": "run-fa5946"
   },
+  "cake_by_ocean.receives": {
+   "object": "cake_by_ocean",
+   "method": "receives",
+   "args": [
+    "notnotnotnotyn_dec.envelope"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j33",
+    "card": "w33",
+    "title": "cake_by_ocean.receives(notnotnotnotyn_dec.envelope)",
+    "emoji": "🌷",
+    "at": "2026-12-13T18:59:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cake_by_ocean.receives(notnotnotnotyn_dec.envelope)",
+     "emoji": "🌷",
+     "arg": "notnotnotnotyn_dec.envelope",
+     "run": "run-fa5946",
+     "job": "j33",
+     "tweets": [
+      {
+       "text": "° (@notnotnotnotyn) on X",
+       "year": "2026",
+       "id": "2016063079545454849"
+      }
+     ],
+     "consequence": "What just happened: A delivery rider pulls up behind the visitors' car and calls out the building number, holding a flat envelope and a cake box with a seaside picture on the lid.",
+     "consequence_job": "j34",
+     "resolved": "cake_by_ocean.receives(what=notnotnotnotyndecenvelope:Thing) from j33",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "notnotnotnotyndecenvelope",
+       "from_run": "run-fa5946",
+       "from_job": "j33",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "notnotnotnotyndecenvelope",
+      "first_run": "run-fa5946",
+      "first_job": "j33"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(abeokutakodes.sheks)",
+     "run": "run-fa5946",
+     "job": "j32",
+     "at": "2026-12-13T18:39:43-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "song.receives",
+     "title": "song.receives(abeokutakodes.sheks)",
+     "run": "run-fa5946",
+     "job": "j31",
+     "at": "2026-12-13T05:44:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tob.receives",
+     "title": "tob.receives(abeokutakodes.ashc)",
+     "run": "run-fa5946",
+     "job": "j29",
+     "at": "2026-12-13T04:18:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.receives",
+     "title": "abeokutakodes.receives(sister.sheks)",
+     "run": "run-fa5946",
+     "job": "j25",
+     "at": "2026-12-13T01:57:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "phone.volumeup": {
+   "object": "phone",
+   "method": "volumeup",
+   "args": [
+    "music"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j33",
+    "card": "w33",
+    "title": "phone.volumeup(music)",
+    "emoji": "🌽",
+    "at": "2026-12-13T18:59:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "phone.volumeup(music)",
+     "emoji": "🌽",
+     "arg": "music",
+     "run": "run-fa5946",
+     "job": "j33",
+     "tweets": [
+      {
+       "text": "while soft music filtered out from the music player of her phone.",
+       "year": "2023"
+      }
+     ],
+     "consequence": "Titi comes down the stairs with her phone already playing, a soft tune leaking from its little speaker in her hand.",
+     "consequence_job": "j34",
+     "resolved": "phone.volumeup(where=music:Place) from j33",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "music",
+       "from_run": "run-fa5946",
+       "from_job": "j33",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "where",
+      "class": "Place",
+      "default": "music",
+      "first_run": "run-fa5946",
+      "first_job": "j33"
+     }
+    ],
+    "text": "volumeup(where: Place)"
+   },
+   "receiver_class": "Thing",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -86789,6 +86953,9 @@
   "cake": [
    "cake.set"
   ],
+  "cake_by_ocean": [
+   "cake_by_ocean.receives"
+  ],
   "cake_by_ocean_figure": [
    "person.rest"
   ],
@@ -86921,6 +87088,9 @@
   ],
   "closet": [
    "closet.get"
+  ],
+  "club_terrace_admiralty_subject": [
+   "phone.volumeup"
   ],
   "club_terrace_admiralty_subject_eighth": [
    "car.setlocation"
@@ -87062,8 +87232,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -87418,6 +87588,9 @@
   ],
   "fire": [
    "fire.tucks"
+  ],
+  "fire_escape_outside_subject": [
+   "phone.volumeup"
   ],
   "fire_escape_outside_subject_fourth": [
    "person.rest"
@@ -88306,9 +88479,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -88595,6 +88768,9 @@
   ],
   "person": [
    "person.rest"
+  ],
+  "phone": [
+   "phone.volumeup"
   ],
   "phones": [
    "phones.make"
@@ -115125,6 +115301,8 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "phone.volumeup",
+     "cake_by_ocean.receives",
      "cleacky.rest",
      "song.receives",
      "tob.receives",
@@ -119187,6 +119365,8 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "phone.volumeup",
+     "cake_by_ocean.receives",
      "cleacky.rest",
      "song.receives",
      "tob.receives",
@@ -127664,7 +127844,9 @@
     "ats.appear",
     "tob.receives",
     "song.receives",
-    "cleacky.rest"
+    "cleacky.rest",
+    "cake_by_ocean.receives",
+    "phone.volumeup"
    ]
   },
   "run-febe": {
@@ -127869,7 +128051,9 @@
     "ats.appear",
     "tob.receives",
     "song.receives",
-    "cleacky.rest"
+    "cleacky.rest",
+    "cake_by_ocean.receives",
+    "phone.volumeup"
    ],
    "runs": [
     "run-fa5946"
@@ -129445,6 +129629,13 @@
    "runs": [
     "run-b9b963"
    ]
+  },
+  "57520b594b5d": {
+   "title": "the createst",
+   "funcs": [
+    "cake_by_ocean.receives"
+   ],
+   "runs": []
   },
   "57fcace44faf": {
    "title": "1218. bring your guys too",
@@ -131331,7 +131522,8 @@
   "ba85dd4781e2": {
    "title": "#juniorboys.thryd(jbb)",
    "funcs": [
-    "tunjis.set"
+    "tunjis.set",
+    "phone.volumeup"
    ],
    "runs": []
   },
@@ -133634,6 +133826,9 @@
   "1*-TkXCRbWmzDw7ZJy1b6TZg.jpeg": [
    "ba87d1a4bdd9"
   ],
+  "1*4i1lPxPl8HQnk8HH_nYPoA.jpeg": [
+   "57520b594b5d"
+  ],
   "1*fu2sRUG1axCkNpv8XaMEjg.png": [
    "36cfdbda1ed3"
   ],
@@ -135919,6 +136114,9 @@
   "cake": [
    "cake.set"
   ],
+  "cake_by_ocean": [
+   "cake_by_ocean.receives"
+  ],
   "call": [
    "call.court",
    "call.him"
@@ -137004,6 +137202,9 @@
   ],
   "person": [
    "person.rest"
+  ],
+  "phone": [
+   "phone.volumeup"
   ],
   "phones": [
    "phones.make"
@@ -138351,6 +138552,8 @@
   "content": [],
   "cover": [],
   "tob": [],
+  "cake_by_ocean": [],
+  "phone": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -139069,6 +139272,7 @@
    "ats",
    "beforesunrise",
    "boses",
+   "cake_by_ocean",
    "church",
    "cleacky",
    "collapse",
@@ -139088,6 +139292,7 @@
    "mouth_big_figure",
    "oyinboman",
    "pastor",
+   "phone",
    "preach",
    "room",
    "sister",
@@ -139130,5 +139335,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-13T18:58:45-05:00"
+ "updated": "2026-12-13T18:59:42-05:00"
 }
