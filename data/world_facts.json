@@ -22190,26 +22190,6 @@
 ],
 "cake_by_ocean": [
 {
-"id": "wt_90e5853c4a",
-"kind": "func_call",
-"text": "Someone at the projector saw the cake by ocean meets the notnotnotnotyn nov figure.",
-"code": "cake_by_ocean.meets(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
-"id": "wt_be0abb02ba",
-"kind": "func_call",
-"text": "Someone at the projector saw the cake by ocean meets the tie.",
-"code": "cake_by_ocean.meets(tie);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_0c3965d17a",
 "kind": "func_call",
 "text": "Someone at the projector saw the cake by ocean passes over the notnotnotnotyn dec figure.",
@@ -22238,6 +22218,26 @@
 "run": "run-fa5946",
 "card": "w32",
 "other": null
+},
+{
+"id": "wt_952dd9ec33",
+"kind": "func_call",
+"text": "Someone at the projector saw the cake by ocean meets the cell phone.",
+"code": "cake_by_ocean.meets(cell_phone);",
+"author": "projector",
+"run": "run-fa5946",
+"card": "w32",
+"other": null
+},
+{
+"id": "wf_3fd03de636",
+"kind": "consequence",
+"text": "The cake by ocean now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(cake_by_ocean){ cake_by_ocean.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "camera": [
@@ -25599,17 +25599,6 @@
 },
 "consequences": [
 {
-"id": "wf_89670722ed",
-"ts": "2026-12-11T23:45:23-0500",
-"a": "sports_ball",
-"b": "sessy",
-"code": "sports_ball.interactwith(sessy){ sessy.receives(sports_ball.envelope); sessy.remembers(bisola, 'brown envelope'); }",
-"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wf_66fbfa5909",
 "ts": "2026-12-11T23:55:27-0500",
 "a": "sessy",
@@ -26037,6 +26026,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "w24"
+},
+{
+"id": "wf_3fd03de636",
+"ts": "2026-12-13T18:31:02-0500",
+"a": "cell_phone",
+"b": "cake_by_ocean",
+"code": "cell_phone.interactwith(cake_by_ocean){ cake_by_ocean.receives(cell_phone.something); }",
+"text": "The cake by ocean now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j22"
 }
 ],
 "memories": [
@@ -26140,5 +26140,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T18:14:59-0500"
+"updated": "2026-12-13T18:31:02-0500"
 }
