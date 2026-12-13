@@ -2592,26 +2592,6 @@
 ],
 "bus": [
 {
-"id": "wf_d5f55c15cd",
-"kind": "consequence",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "ibidunni_oyelade.interactwith(bus){ bus.receives(ibidunni_oyelade.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "ibidunni_oyelade"
-},
-{
-"id": "wt_c0474c083c",
-"kind": "func_call",
-"text": "Someone at the projector saw the bus pass over the people scene figure.",
-"code": "bus.passes(people_scene_figure);",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
-{
 "id": "wf_ecd84a434d",
 "kind": "consequence",
 "text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2640,6 +2620,26 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "let"
+},
+{
+"id": "wt_f694363a15",
+"kind": "state",
+"text": "Bus setleavetimes thirtyminsdelay. (state-only)",
+"code": "bus.setleavetime('thirtyminsdelay');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j30",
+"other": null
+},
+{
+"id": "wt_afa4201159",
+"kind": "state",
+"text": "bus and thirtyminsdelay are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "bus.setleavetime(thirtyminsdelay);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j30",
+"other": "thirtyminsdelay"
 }
 ],
 "hands": [
@@ -23658,16 +23658,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_7424423129",
-"kind": "state",
-"text": "Abeokutakodes receives sister.sheks.",
-"code": "abeokutakodes.receives(sister.sheks);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_d16cdf0062",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because folake.hold(what=sistersheks:Thing) from j25).",
@@ -23705,6 +23695,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j29",
+"other": null
+},
+{
+"id": "wt_2d22167198",
+"kind": "state",
+"text": "Abeokutakodes sets bby: anchor and ure",
+"code": "abeokutakodes.set('bby', 'anchor and ure, cleacky clear');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j30",
 "other": null
 }
 ],
@@ -24214,16 +24214,6 @@
 ],
 "actual_end_boredom_figure": [
 {
-"id": "wt_5d6c3ba848",
-"kind": "consequence",
-"text": "ripple: actual_end_boredom_figure.receives(african.person); actual_end_boredom_figure.set('person', 'biology will soon fail him');",
-"code": "actual_end_boredom_figure.receives(african.person); actual_end_boredom_figure.set('person', 'biology will soon fail him');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_865691b25e",
 "kind": "consequence",
 "text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.tenk); actual_end_boredom_figure.set('nnb', 'abeokutakodes tenk');",
@@ -24261,6 +24251,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j29",
+"other": null
+},
+{
+"id": "wt_8a8bcc5314",
+"kind": "consequence",
+"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.bby); actual_end_boredom_figure.set('awon', 'anchor and ure');",
+"code": "actual_end_boredom_figure.receives(abeokutakodes.bby); actual_end_boredom_figure.set('awon', 'anchor and ure');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j30",
 "other": null
 }
 ],
@@ -25559,17 +25559,6 @@
 },
 "consequences": [
 {
-"id": "wf_6451766215",
-"ts": "2026-12-11T23:33:12-0500",
-"a": "streetlights",
-"b": "sessy",
-"code": "streetlights.interactwith(sessy){ streetlights.db.copyto(sessy); sessy.keeps(streetlights, 'streetlights, still all dead since 7:35pm'); }",
-"text": "The streetlights ends up with the sessy, still all dead since 7:35pm.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6"
-},
-{
 "id": "wf_4216cff64c",
 "ts": "2026-12-11T23:36:58-0500",
 "a": "kerosene_lamp",
@@ -25997,6 +25986,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j29"
+},
+{
+"id": "wt_8a8bcc5314",
+"ts": "2026-12-13T05:37:11-0500",
+"a": null,
+"b": "actual_end_boredom_figure",
+"code": "actual_end_boredom_figure.receives(abeokutakodes.bby); actual_end_boredom_figure.set('awon', 'anchor and ure');",
+"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.bby); actual_end_boredom_figure.set('awon', 'anchor and ure');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j30"
 }
 ],
 "memories": [
@@ -26100,5 +26100,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T04:19:02-0500"
+"updated": "2026-12-13T05:37:18-0500"
 }
