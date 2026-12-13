@@ -25407,20 +25407,21 @@
 "card": "w24",
 "other": null
 }
+],
+"json_life": [
+{
+"id": "wf_d36cf74aa1",
+"kind": "consequence",
+"text": "The json life leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "people_scene.interactwith(json_life){ json_life.receives(people_scene.envelope); json_life.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "people_scene"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_aabf67d30c",
-"ts": "2026-12-11T23:14:49-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(iae.tot); abeokutakodes.set('tot', 'hasn\\'t tot about you in years');",
-"text": "ripple: abeokutakodes.receives(iae.tot); abeokutakodes.set('tot', 'hasn\\'t tot about you in years');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j12"
-},
 {
 "id": "wf_0e32dac47e",
 "ts": "2026-12-11T23:18:20-0500",
@@ -25849,6 +25850,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6"
+},
+{
+"id": "wf_d36cf74aa1",
+"ts": "2026-12-13T02:01:10-0500",
+"a": "people_scene",
+"b": "json_life",
+"code": "people_scene.interactwith(json_life){ json_life.receives(people_scene.envelope); json_life.remembers(bisola, 'brown envelope'); }",
+"text": "The json life leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
 }
 ],
 "memories": [
@@ -25952,5 +25964,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T01:59:08-0500"
+"updated": "2026-12-13T02:01:11-0500"
 }
