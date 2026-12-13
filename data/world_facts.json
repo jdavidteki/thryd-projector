@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wf_e38ec22efe",
-"kind": "consequence",
-"text": "The ats now remembers the tie: The tie hears it (because person.rest(what=bta:Thing) from j17).",
-"code": "tie.interactwith(ats){ ats.receives(tie.something); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w28",
-"other": "tie"
-},
-{
 "id": "wf_0e32dac47e",
 "kind": "consequence",
 "text": "The ats leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
@@ -4276,6 +4266,16 @@
 "run": "run-0bd7c0",
 "card": "w12",
 "other": "bus"
+},
+{
+"id": "wt_1f6f0e1f66",
+"kind": "state",
+"text": "Ats appear police: get? police shu arrest him",
+"code": "ats.appear(police);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j29",
+"other": null
 },
 {
 "id": "wt_1e83690303",
@@ -11817,6 +11817,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_85e62862c5",
+"kind": "state",
+"text": "Tob receives abeokutakodes.ashc.",
+"code": "tob.receives(abeokutakodes.ashc);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j29",
 "other": null
 }
 ],
@@ -23648,16 +23658,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_500e94db49",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(cleacky.clear); abeokutakodes.set('awa', 'cleacky clear');",
-"code": "abeokutakodes.receives(cleacky.clear); abeokutakodes.set('awa', 'cleacky clear');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j23",
-"other": null
-},
-{
 "id": "wt_7424423129",
 "kind": "state",
 "text": "Abeokutakodes receives sister.sheks.",
@@ -23695,6 +23695,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j27",
+"other": null
+},
+{
+"id": "wt_71fc3b2229",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
+"code": "abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j29",
 "other": null
 }
 ],
@@ -24204,16 +24214,6 @@
 ],
 "actual_end_boredom_figure": [
 {
-"id": "wt_7724b69c05",
-"kind": "consequence",
-"text": "ripple: actual_end_boredom_figure.receives(accra.nnb); actual_end_boredom_figure.set('nnb', '- even peru no para laidis');",
-"code": "actual_end_boredom_figure.receives(accra.nnb); actual_end_boredom_figure.set('nnb', '- even peru no para laidis');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_5d6c3ba848",
 "kind": "consequence",
 "text": "ripple: actual_end_boredom_figure.receives(african.person); actual_end_boredom_figure.set('person', 'biology will soon fail him');",
@@ -24251,6 +24251,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j25",
+"other": null
+},
+{
+"id": "wt_4ca15fb007",
+"kind": "consequence",
+"text": "ripple: actual_end_boredom_figure.receives(tob.ashc); actual_end_boredom_figure.set('awon', 'don’t want to make it');",
+"code": "actual_end_boredom_figure.receives(tob.ashc); actual_end_boredom_figure.set('awon', 'don’t want to make it');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j29",
 "other": null
 }
 ],
@@ -25549,28 +25559,6 @@
 },
 "consequences": [
 {
-"id": "wt_2ca7fc5421",
-"ts": "2026-12-11T23:27:48-0500",
-"a": null,
-"b": "defensive",
-"code": "defensive.receives(preach.defensive); defensive.set('con', 'can only copy and paste it');",
-"text": "ripple: defensive.receives(preach.defensive); defensive.set('con', 'can only copy and paste it');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j13"
-},
-{
-"id": "wf_c256b05cf2",
-"ts": "2026-12-11T23:30:22-0500",
-"a": "wsr",
-"b": "red_white_cap",
-"code": "wsr.interactwith(red_white_cap){ red_white_cap.receives(wsr.envelope); red_white_cap.remembers(bisola, 'brown envelope'); }",
-"text": "The red white cap leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6"
-},
-{
 "id": "wf_6451766215",
 "ts": "2026-12-11T23:33:12-0500",
 "a": "streetlights",
@@ -25987,6 +25975,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j28"
+},
+{
+"id": "wt_71fc3b2229",
+"ts": "2026-12-13T04:18:06-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
+"text": "ripple: abeokutakodes.receives(ats.police); abeokutakodes.set('ashc', 'get? police shu arrest him, iya bose\\\\\\'s parlour');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j29"
+},
+{
+"id": "wt_4ca15fb007",
+"ts": "2026-12-13T04:18:06-0500",
+"a": null,
+"b": "actual_end_boredom_figure",
+"code": "actual_end_boredom_figure.receives(tob.ashc); actual_end_boredom_figure.set('awon', 'don’t want to make it');",
+"text": "ripple: actual_end_boredom_figure.receives(tob.ashc); actual_end_boredom_figure.set('awon', 'don’t want to make it');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j29"
 }
 ],
 "memories": [
@@ -26090,5 +26100,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T04:03:37-0500"
+"updated": "2026-12-13T04:19:02-0500"
 }
