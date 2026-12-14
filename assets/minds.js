@@ -7,7 +7,7 @@
   document.body.appendChild(box);
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function rgb(m,a){var c=(m.temperament&&m.temperament.rgb)||[1,1,1];return 'rgba('+Math.round(c[0]*255)+','+Math.round(c[1]*255)+','+Math.round(c[2]*255)+','+a+')';}
-  var sel=null, D=null, lastWin=null;
+  var sel=null, D=null, lastWin=null, firstJob=null;
   function brain(m){ /* neurons light as tweets fire; synapse lines glow; confidence = brightness */
     var n=m.neurons||[], W=150,H=60, s='<svg width="'+W+'" height="'+H+'" style="display:block">';
     var pts=n.map(function(x,i){var a=i/Math.max(1,n.length)*Math.PI*2;return [W/2+Math.cos(a)*60,H/2+Math.sin(a)*22,x];});
@@ -30,12 +30,16 @@
       h+='</div>';
     });
     if(D.chair&&D.chair.ruling) h+='<div style="color:#fc6">'+esc(D.chair.ruling)+'</div>';
+    if(D.carried_by) h+='<div style="color:#c9f">carried this agenda: '+esc(D.carried_by.name)+' ('+esc(D.carried_by.seats)+' seats)</div>';
+    var ls=D.last_seat, mir=ls&&D.mirror&&D.mirror[ls.job];
+    if(mir){ h+='<div style="color:#9cf;margin-top:4px">🪞 MIRROR '+esc(ls.job)+': what the losing minds would have done</div>';
+      mir.filter(function(x){return x.outcome!=='seated';}).forEach(function(x){h+='<div style="color:#aaa">mind_'+esc(x.slot)+' → "'+esc(x.line)+'" · '+esc(x.would_have)+'</div>';}); }
     box.innerHTML=h;
   }
   box.addEventListener('click',function(e){var t=e.target.closest('[data-slot]');if(t){sel=sel===t.dataset.slot?null:t.dataset.slot;render();}});
   box.addEventListener('mouseover',function(e){var t=e.target.closest('[data-slot]');if(t&&sel!==t.dataset.slot){sel=t.dataset.slot;render();}});
   function load(){fetch('data/minds.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-    if(D&&D.job!==j.job&&j.last_seat&&j.last_seat.winners) lastWin=j.last_seat.winners;   /* winner flares on seat */
+    if(D&&D.job!==j.job&&j.last_seat&&j.last_seat.winners){ lastWin=j.last_seat.winners; setTimeout(function(){lastWin=null;render();},8000); }   /* winner flares on seat */
     D=j;render();}).catch(function(){box.textContent='minds.json not available yet';});}
   load(); setInterval(load,30000);
 })();
