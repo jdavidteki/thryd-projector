@@ -2592,16 +2592,6 @@
 ],
 "bus": [
 {
-"id": "wf_ecd84a434d",
-"kind": "consequence",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "people_scene.interactwith(bus){ bus.receives(people_scene.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-175d",
-"card": "j6",
-"other": "people_scene"
-},
-{
 "id": "wf_156f129280",
 "kind": "consequence",
 "text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2640,6 +2630,16 @@
 "run": "run-fa5946",
 "card": "j30",
 "other": "thirtyminsdelay"
+},
+{
+"id": "wt_abdc92b33f",
+"kind": "state",
+"text": "Bus sets eyes: use eyes see",
+"code": "bus.set('eyes', 'use eyes see');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j37",
+"other": null
 }
 ],
 "hands": [
@@ -25733,20 +25733,21 @@
 "card": "j36",
 "other": null
 }
+],
+"thirtyminsdelay": [
+{
+"id": "wt_0d2510f436",
+"kind": "consequence",
+"text": "ripple: thirtyminsdelay.receives(bus.eyes); thirtyminsdelay.set('eyes', 'use eyes see');",
+"code": "thirtyminsdelay.receives(bus.eyes); thirtyminsdelay.set('eyes', 'use eyes see');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j37",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_07f7469051",
-"ts": "2026-12-12T04:45:48-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(lie.tob); abeokutakodes.set('ashc', 'am make e no lie down, iya mi! i no go you');",
-"text": "ripple: abeokutakodes.receives(lie.tob); abeokutakodes.set('ashc', 'am make e no lie down, iya mi! i no go you');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j21"
-},
 {
 "id": "wt_aece1e0c60",
 "ts": "2026-12-12T04:45:48-0500",
@@ -26175,6 +26176,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j36"
+},
+{
+"id": "wt_0d2510f436",
+"ts": "2026-12-13T22:08:48-0500",
+"a": null,
+"b": "thirtyminsdelay",
+"code": "thirtyminsdelay.receives(bus.eyes); thirtyminsdelay.set('eyes', 'use eyes see');",
+"text": "ripple: thirtyminsdelay.receives(bus.eyes); thirtyminsdelay.set('eyes', 'use eyes see');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j37"
 }
 ],
 "memories": [
@@ -26278,5 +26290,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T21:40:35-0500"
+"updated": "2026-12-13T22:08:56-0500"
 }

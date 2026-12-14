@@ -78169,15 +78169,15 @@
      ],
      "consequence": "What just happened: You are perched on the arm of the couch, the cassette still in Titi's hand, when the doorbell rings at seven sharp.",
      "consequence_job": "j5",
-     "resolved": "key.meets(what=broda:Thing) from j4",
+     "resolved": "key.meets(what=defensive:Thing) from j1",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "broda",
+       "instance": "defensive",
        "from_run": "run-fa5946",
-       "from_job": "j4",
-       "source": "pick"
+       "from_job": "j1",
+       "source": "original"
       }
      ]
     }
@@ -78262,15 +78262,15 @@
      "tweets": [],
      "consequence": "📖 Now: He turns it over, reads the faded label, and says he knows exactly where it came from.",
      "consequence_job": "j5",
-     "resolved": "letter.love(what=broda:Thing) from j4",
+     "resolved": "letter.love(what=read:Thing) from j4",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "broda",
+       "instance": "read",
        "from_run": "run-fa5946",
        "from_job": "j4",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -78368,7 +78368,7 @@
        "instance": "broda",
        "from_run": "run-fa5946",
        "from_job": "j4",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -78485,15 +78485,15 @@
      ],
      "consequence": "What just happened: You are still on the arm of the couch when the brother sets the cassette flat on the tabletop and swears it was recorded in a tiny Paris flat, his new French accent curling around every word until even Lateef gives up te",
      "consequence_job": "j6",
-     "resolved": "mouth_big_figure.arrivesat(what=born:Thing) from j5",
+     "resolved": "mouth_big_figure.arrivesat(what=frenchaccent:Thing) from j5",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "born",
+       "instance": "frenchaccent",
        "from_run": "run-fa5946",
        "from_job": "j5",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -82956,6 +82956,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "bus.set": {
+   "object": "bus",
+   "method": "set",
+   "args": [
+    "eyes"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j37",
+    "card": "w37",
+    "title": "bus.set(eyes)",
+    "emoji": "🏺",
+    "at": "2026-12-13T22:08:47-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bus.set(eyes)",
+     "emoji": "🏺",
+     "arg": "eyes",
+     "run": "run-fa5946",
+     "job": "j37",
+     "tweets": [
+      {
+       "text": "- wetin i use him eyes see",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: Through the hall window you watch the city bus pull up at the corner thirty minutes late, and every face inside turns toward the music pouring out of your building.",
+     "consequence_job": "j38",
+     "resolved": "bus.set(what=eyes:Thing) from j37",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "eyes",
+       "from_run": "run-fa5946",
+       "from_job": "j37",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "eyes",
+      "first_run": "run-fa5946",
+      "first_job": "j37"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "abeokutakodes.set",
+     "title": "abeokutakodes.set(bby)",
+     "run": "run-fa5946",
+     "job": "j30",
+     "at": "2026-12-13T05:37:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "content.set",
+     "title": "content.set(comfort)",
+     "run": "run-fa5946",
+     "job": "j27",
+     "at": "2026-12-13T02:41:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cleacky.set",
+     "title": "cleacky.set(clear)",
+     "run": "run-fa5946",
+     "job": "j23",
+     "at": "2026-12-12T22:34:50-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "sister.set",
+     "title": "sister.set(sheks)",
+     "run": "run-fa5946",
+     "job": "j18",
+     "at": "2026-12-12T04:05:22-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -87570,6 +87668,9 @@
   "burial_reception_hall_subject_second": [
    "person.rest"
   ],
+  "bus": [
+   "bus.set"
+  ],
   "bus_scene_figure": [
    "person.rest"
   ],
@@ -89114,9 +89215,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -89271,6 +89372,9 @@
   "ojuelegba_bus_stop_subject_fourth": [
    "person.rest"
   ],
+  "ojuelegba_bus_stop_subject_third": [
+   "bus.set"
+  ],
   "ok": [
    "ok.lemme"
   ],
@@ -89328,6 +89432,9 @@
   ],
   "ori": [
    "ori.la"
+  ],
+  "oshodi_bus_shelter_subject_second": [
+   "bus.set"
   ],
   "otilor_thing_mind_figure": [
    "person.rest"
@@ -115947,6 +116054,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "bus.set",
      "abeokutakodes.volumeup",
      "wait.appear",
      "rossand4achelfriends.ispregnant",
@@ -117002,6 +117110,7 @@
     "from": "9aa1737aecfa",
     "title": "830. everybody in the industry",
     "funcs": [
+     "bus.set",
      "ats.remembers",
      "mamn.give",
      "daddy.set",
@@ -120019,6 +120128,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "bus.set",
      "abeokutakodes.volumeup",
      "wait.appear",
      "rossand4achelfriends.ispregnant",
@@ -128517,7 +128627,8 @@
     "country.love",
     "rossand4achelfriends.ispregnant",
     "wait.appear",
-    "abeokutakodes.volumeup"
+    "abeokutakodes.volumeup",
+    "bus.set"
    ]
   },
   "run-febe": {
@@ -128732,7 +128843,8 @@
     "country.love",
     "rossand4achelfriends.ispregnant",
     "wait.appear",
-    "abeokutakodes.volumeup"
+    "abeokutakodes.volumeup",
+    "bus.set"
    ],
    "runs": [
     "run-fa5946"
@@ -131640,7 +131752,8 @@
     "teo.know",
     "daddy.set",
     "mamn.give",
-    "ats.remembers"
+    "ats.remembers",
+    "bus.set"
    ],
    "runs": []
   },
@@ -136801,6 +136914,9 @@
   "bumbum": [
    "bumbum.what"
   ],
+  "bus": [
+   "bus.set"
+  ],
   "buy": [
    "buy.fold"
   ],
@@ -139270,6 +139386,7 @@
   "wall": [],
   "country": [],
   "rossand4achelfriends": [],
+  "bus": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -139988,6 +140105,7 @@
    "ats",
    "beforesunrise",
    "boses",
+   "bus",
    "cake_by_ocean",
    "church",
    "cleacky",
@@ -140057,5 +140175,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-13T22:08:06-05:00"
+ "updated": "2026-12-13T22:09:06-05:00"
 }
