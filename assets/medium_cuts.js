@@ -81,21 +81,27 @@
 
   function reject(reason){ return {ok:false, reason, objects:[]}; }
 
-  function checkObject(obj, kind, frameCount, w, h){
+  // Generated live views (Jesuye 13 Dec 2026 10:06 PM ET): an animated pack may mark allow_empty_frames, so an object that
+  // is not in the scene yet (someone still behind the gate) carries an EMPTY mask on those frames and is simply not drawn.
+  // Such an object must still have ink in at least one frame. Packs without the flag are checked exactly as before.
+  function checkObject(obj, kind, frameCount, w, h, allowEmpty){
     if(!obj || typeof obj.label !== 'string' || !obj.label) return 'bad_label';
     if(obj.object_id || obj.state_id) return 'unproven_id';
     if(obj.bbox && !obj.masks && !obj.mask) return 'bbox_not_a_mask';
     const frames = obj.masks || (obj.mask ? [obj.mask] : null);
     if(!frames) return 'bbox_not_a_mask';
+    let anyEmpty = false, anyInk = false;
     if(kind === 'gif' && frameCount > 1 && (frames.length === 1 || obj.patch || obj.patch_url)) return 'static_patch_rejected';
     if(frames.length !== (kind === 'gif' ? frameCount : 1)) return 'mask_count';
     for(let i = 0; i < frames.length; i++){
       const mask = asMask(frames[i], w, h);
       if(!mask) return 'mask_size';
       const box = inkBox(mask, w, h);
-      if(!box) return 'empty_mask';
-      if(box.ink / (w * h) >= WHOLE) return 'whole_frame_mask';
+      if(!box && !(allowEmpty && kind === 'gif')) return 'empty_mask';
+      if(!box) anyEmpty = true; else anyInk = true;
+      if(box && box.ink / (w * h) >= WHOLE) return 'whole_frame_mask'; // empty frame (allow_empty_frames) has no box
     }
+    if(anyEmpty && !anyInk) return 'empty_mask';
     if(obj.plate && (!obj.plate_known || obj.plate_known.length !== w * h || obj.plate.length !== w * h * 4)) return 'invented_plate';
     return null;
   }
@@ -118,7 +124,7 @@
     const objects = (row.objects || []).map(expandObject);
     if(!objects.length) return reject('no_object');
     for(let i = 0; i < objects.length; i++){
-      const why = checkObject(objects[i], kind, frameCount, w, h);
+      const why = checkObject(objects[i], kind, frameCount, w, h, row.allow_empty_frames === true);
       if(why) return reject(why);
     }
     let plate = null, plateKnown = null;
