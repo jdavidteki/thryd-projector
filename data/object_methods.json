@@ -27267,7 +27267,7 @@
     "params": [],
     "text": "jare()"
    },
-   "receiver_class": "Thing",
+   "receiver_class": "Action",
    "prior": [],
    "faded": true,
    "last_run": "run-cf203b"
@@ -77340,15 +77340,15 @@
      ],
      "consequence": "What just happened: A week on you find yourself again, and Titi and Lateef are already there, looking at what was left open.",
      "consequence_job": "j2",
-     "resolved": "eiti.give(what=isl:Thing) from j1",
+     "resolved": "eiti.give(what=isl:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
        "instance": "isl",
-       "from_run": "run-fa5946",
-       "from_job": "j1",
-       "source": "pick"
+       "from_run": "run-9780ba",
+       "from_job": "j13",
+       "source": "original"
       }
      ]
     }
@@ -77438,15 +77438,15 @@
      ],
      "consequence": "The talk turns back to defensive, and somebody asks if that is the real reason.",
      "consequence_job": "j2",
-     "resolved": "story.love(what=isl:Thing) from j1",
+     "resolved": "story.love(what=defensive:Thing) from j1",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "isl",
+       "instance": "defensive",
        "from_run": "run-fa5946",
        "from_job": "j1",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -77536,15 +77536,15 @@
      ],
      "consequence": "Titi carries the last of it into the second room of their flat and leaves the door half open.",
      "consequence_job": "j3",
-     "resolved": "room.give(what=second:Thing) from j2",
+     "resolved": "room.give(what=second:Thing) from j33",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
        "instance": "second",
-       "from_run": "run-fa5946",
-       "from_job": "j2",
-       "source": "pick"
+       "from_run": "run-5a58c4",
+       "from_job": "j33",
+       "source": "original"
       }
      ]
     }
@@ -77727,15 +77727,15 @@
      ],
      "consequence": "What just happened: You live across the hall on the third floor, so you hear the argument end before you see anyone.",
      "consequence_job": "j3",
-     "resolved": "story.leave(what=second:Thing) from j2",
+     "resolved": "story.leave(what=longing:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "second",
-       "from_run": "run-fa5946",
-       "from_job": "j2",
-       "source": "pick"
+       "instance": "longing",
+       "from_run": "run-788e05",
+       "from_job": "j13",
+       "source": "original"
       }
      ]
     }
@@ -82328,6 +82328,267 @@
    "prior": [],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "kmb.receives": {
+   "object": "kmb",
+   "method": "receives",
+   "args": [
+    "slipper.cover"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j34",
+    "card": "w34",
+    "title": "kmb.receives(slipper.cover)",
+    "emoji": "🥕",
+    "at": "2026-12-13T20:47:16-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "kmb.receives(slipper.cover)",
+     "emoji": "🥕",
+     "arg": "slipper.cover",
+     "run": "run-fa5946",
+     "job": "j34",
+     "tweets": [
+      {
+       "text": "[[kmb]] - na the other guy. oya, kiss.",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You are halfway down the stairs from your second-floor door when a dusty box of old love-ballad cassettes turns up at the gate, left by the visitors from abroad, and half the yard gathers to look at it.",
+     "consequence_job": "j35",
+     "resolved": "kmb.receives(what=slippercover:Thing) from j34",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "slippercover",
+       "from_run": "run-fa5946",
+       "from_job": "j34",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "slippercover",
+      "first_run": "run-fa5946",
+      "first_job": "j34"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "cake_by_ocean.receives",
+     "title": "cake_by_ocean.receives(notnotnotnotyn_dec.envelope)",
+     "run": "run-fa5946",
+     "job": "j33",
+     "at": "2026-12-13T18:59:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(abeokutakodes.sheks)",
+     "run": "run-fa5946",
+     "job": "j32",
+     "at": "2026-12-13T18:39:43-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "song.receives",
+     "title": "song.receives(abeokutakodes.sheks)",
+     "run": "run-fa5946",
+     "job": "j31",
+     "at": "2026-12-13T05:44:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tob.receives",
+     "title": "tob.receives(abeokutakodes.ashc)",
+     "run": "run-fa5946",
+     "job": "j29",
+     "at": "2026-12-13T04:18:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "slipper.appear": {
+   "object": "slipper",
+   "method": "appear",
+   "args": [
+    "hold"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j34",
+    "card": "w34",
+    "title": "slipper.appear(hold)",
+    "emoji": "🧅",
+    "at": "2026-12-13T20:47:16-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "slipper.appear(hold)",
+     "emoji": "🧅",
+     "arg": "hold",
+     "run": "run-fa5946",
+     "job": "j34",
+     "tweets": [
+      {
+       "text": "…to have and to hold until death do us part",
+       "year": "2021"
+      }
+     ],
+     "consequence": "What just happened: You are halfway down the stairs from your second-floor door when a dusty box of old love-ballad cassettes turns up at the gate, left by the visitors from abroad, and half the yard gathers to look at it.",
+     "consequence_job": "j35",
+     "resolved": "slipper.appear(act=hold:Action) from j34",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "hold",
+       "from_run": "run-fa5946",
+       "from_job": "j34",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "hold",
+      "first_run": "run-fa5946",
+      "first_job": "j34"
+     }
+    ],
+    "text": "appear(act: Action)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "ats.appear",
+     "title": "ats.appear(police)",
+     "run": "run-fa5946",
+     "job": "j29",
+     "at": "2026-12-13T04:18:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "defensive.appear",
+     "title": "defensive.appear(naw)",
+     "run": "run-fa5946",
+     "job": "j22",
+     "at": "2026-12-12T04:54:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "defensive.appear",
+     "title": "defensive.appear(vess)",
+     "run": "run-fa5946",
+     "job": "j21",
+     "at": "2026-12-12T04:45:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "apapa_container_yard.appear",
+     "title": "apapa_container_yard.appear(abi)",
+     "run": "run-0bd7c0",
+     "job": "j37",
+     "at": "2026-12-11T05:19:57-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "wall.ispregnant": {
+   "object": "wall",
+   "method": "ispregnant",
+   "args": [
+    "iwytti"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j34",
+    "card": "w34",
+    "title": "wall.ispregnant(iwytti)",
+    "emoji": "🧄",
+    "at": "2026-12-13T20:47:16-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "wall.ispregnant(iwytti)",
+     "emoji": "🧄",
+     "arg": "iwytti",
+     "run": "run-fa5946",
+     "job": "j34",
+     "tweets": [
+      {
+       "text": "[[iwytti]] - 23. the writing on the wall",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You are halfway down the stairs from your second-floor door when a dusty box of old love-ballad cassettes turns up at the gate, left by the visitors from abroad, and half the yard gathers to look at it.",
+     "consequence_job": "j35",
+     "resolved": "wall.ispregnant(what=iwytti:Thing) from j34",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "iwytti",
+       "from_run": "run-fa5946",
+       "from_job": "j34",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "iwytti",
+      "first_run": "run-fa5946",
+      "first_job": "j34"
+     }
+    ],
+    "text": "ispregnant(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -87232,8 +87493,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -88153,6 +88414,9 @@
   "king": [
    "king.remembers",
    "king.love"
+  ],
+  "kmb": [
+   "kmb.receives"
   ],
   "know": [
    "know.african",
@@ -89129,7 +89393,8 @@
    "slapping.because"
   ],
   "slipper": [
-   "slipper.love"
+   "slipper.love",
+   "slipper.appear"
   ],
   "social": [
    "social.receives"
@@ -89586,6 +89851,9 @@
   ],
   "walahi_love_sweet_figure": [
    "person.rest"
+  ],
+  "wall": [
+   "wall.ispregnant"
   ],
   "wana_ghana_figure": [
    "person.rest"
@@ -114121,6 +114389,7 @@
     "from": "290e162c303f",
     "title": "915. you no go fold ke?",
     "funcs": [
+     "kmb.receives",
      "omo.fold",
      "jwvbs.open"
     ]
@@ -115301,6 +115570,9 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "wall.ispregnant",
+     "slipper.appear",
+     "kmb.receives",
      "phone.volumeup",
      "cake_by_ocean.receives",
      "cleacky.rest",
@@ -119365,6 +119637,9 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "wall.ispregnant",
+     "slipper.appear",
+     "kmb.receives",
      "phone.volumeup",
      "cake_by_ocean.receives",
      "cleacky.rest",
@@ -127846,7 +128121,10 @@
     "song.receives",
     "cleacky.rest",
     "cake_by_ocean.receives",
-    "phone.volumeup"
+    "phone.volumeup",
+    "kmb.receives",
+    "slipper.appear",
+    "wall.ispregnant"
    ]
   },
   "run-febe": {
@@ -128053,7 +128331,10 @@
     "song.receives",
     "cleacky.rest",
     "cake_by_ocean.receives",
-    "phone.volumeup"
+    "phone.volumeup",
+    "kmb.receives",
+    "slipper.appear",
+    "wall.ispregnant"
    ],
    "runs": [
     "run-fa5946"
@@ -128736,7 +129017,8 @@
    "title": "915. you no go fold ke?",
    "funcs": [
     "jwvbs.open",
-    "omo.fold"
+    "omo.fold",
+    "kmb.receives"
    ],
    "runs": []
   },
@@ -131371,7 +131653,8 @@
    "title": "i want to be seen by only you",
    "funcs": [
     "when.find",
-    "add.ask"
+    "add.ask",
+    "slipper.appear"
    ],
    "runs": []
   },
@@ -132773,6 +133056,13 @@
    ],
    "runs": []
   },
+  "fdf374def92e": {
+   "title": "juniorboys.thryd(jbu)",
+   "funcs": [
+    "wall.ispregnant"
+   ],
+   "runs": []
+  },
   "fe025cce1ba9": {
    "title": "1223. are you from anambra?",
    "funcs": [
@@ -133973,6 +134263,9 @@
   ],
   "1*EzXx6mCPVc-4TByCgM6uFw.gif": [
    "d15604eed466"
+  ],
+  "1*ckzp9AHSdejc4xl2p9ZQKA.jpeg": [
+   "fdf374def92e"
   ],
   "1*OxKnomuHjOiACr_RO6u1fw.gif": [
    "2dc47878adf9"
@@ -136818,6 +137111,9 @@
    "king.remembers",
    "king.love"
   ],
+  "kmb": [
+   "kmb.receives"
+  ],
   "know": [
    "know.african",
    "know.uber",
@@ -137454,7 +137750,8 @@
    "slapping.because"
   ],
   "slipper": [
-   "slipper.love"
+   "slipper.love",
+   "slipper.appear"
   ],
   "social": [
    "social.receives"
@@ -137750,6 +138047,9 @@
   ],
   "wait": [
    "wait.hide"
+  ],
+  "wall": [
+   "wall.ispregnant"
   ],
   "wanow": [
    "wanow.knew"
@@ -138545,7 +138845,9 @@
   "cooler": [],
   "ankara": [],
   "sister": [],
-  "slipper": [],
+  "slipper": [
+   "Weighable"
+  ],
   "boses": [],
   "cleacky": [],
   "collapse": [],
@@ -138554,6 +138856,8 @@
   "tob": [],
   "cake_by_ocean": [],
   "phone": [],
+  "kmb": [],
+  "wall": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -139286,6 +139590,7 @@
    "iae",
    "juniorboys",
    "key",
+   "kmb",
    "letter",
    "lie",
    "mfiamm",
@@ -139306,6 +139611,7 @@
    "true_love_figure",
    "truth",
    "twgs",
+   "wall",
    "yorubbbygehinny"
   ]
  },
@@ -139335,5 +139641,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-13T20:46:10-05:00"
+ "updated": "2026-12-13T20:48:01-05:00"
 }
