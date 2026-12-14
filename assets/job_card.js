@@ -1907,7 +1907,9 @@ function stripTweetUrls(s){
     {
       const first = (card.options || []).find(o => sel.values.has(o.value));
       qAdd({run: body.run, job, event_id: eid, seq: body.seq, n: chosen.length + (text ? 1 : 0),
-        line: first ? tweetLine(first).slice(0, 140) : (text ? String(text).slice(0, 140) : '')});
+        line: first ? tweetLine(first).slice(0, 140) : (text ? String(text).slice(0, 140) : ''),
+        labels: (card.options || []).filter(o => sel.values.has(o.value)).map(o => o.label || ''),
+        values: chosen.slice(), typed: !!text});
       if(advanceView()){
         sending = false; pendingSend = null; status = {job: null, text: '', kind: ''};
         log({event: 'send_queued', job, id: r.ntfyId, event_id: eid, preview: isPreview});
@@ -2070,6 +2072,31 @@ function stripTweetUrls(s){
       : (oldNow || '\ud83d\udcd6 Now: Get the next line.');
     return [title].concat(body, [nowLine]).join('\n');
   }
+  // 2026-12-14 CoS (Jesuye 3:48 AM "the description just changed mid reading"): the instant preview of the next card
+  // used to repeat the PREVIOUS card's description, which the live card then replaced. Now the preview shows the banked
+  // narration of the picked option (published as open_card.json narr_ahead) when the pick is exactly one option with no
+  // typed text; otherwise no preview is shown and the sent card stays until the live next card (final text) arrives.
+  let narrAheadCache = {};            // run -> narr_ahead
+  function normOpt(x){ return String(x || '').replace(/^j\d+:\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function previewNarration(j, q, live, top){
+    try{
+      if(j && j.narr_ahead && j.narr_ahead.job) narrAheadCache[j.run] = j.narr_ahead;
+      const na = narrAheadCache[j.run];
+      const seatJob = 'j' + top;
+      if(!na || na.job !== seatJob || top !== live) return null;
+      const e = q.find(x => x.job === seatJob);
+      if(!e || e.typed || !Array.isArray(e.labels) || e.labels.length !== 1) return null;
+      const lab = normOpt(e.labels[0]);
+      const vals = (e.values || []).map(normOpt);
+      const hit = (na.options || []).find(o => (lab && normOpt(o.label) === lab) || vals.includes(normOpt(o.value)));
+      return hit && hit.what ? hit : null;
+    }catch(err){ return null; }
+  }
+  function previewPromptBanked(j, job, hit){
+    const first = String((j && j.prompt) || '').split('\n')[0].trim();
+    const title = first ? first.replace(/^j\d+:/, job + ':') : job + ':';
+    return [title, 'What just happened: ' + hit.what, '\ud83d\udcd6 Now: ' + (hit.now || '')].join('\n');
+  }
   // what the panel shows for live payload j: j itself, a banked preview, or the quiet saving state
   function viewFor(j){
     if(!j || !j.run || (!j.open && !j.waiting)) return j;
@@ -2085,13 +2112,27 @@ function stripTweetUrls(s){
     const nb = bankCache[j.run + '|j' + (top + 1)];
     const saving = {open: false, saving: true, run: j.run, job: null, menus: j.menus, lines: j.lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
     if(ahead >= Q_AHEAD || locked || !nb) return q.length ? saving : j;
+    const hit = previewNarration(j, q, live, top);
+    if(!hit) return j;
     return {open: true, preview: true, run: j.run, job: nb.job, card: nb.card, kind: 'job', sig: nb.sig,
-      prompt: previewPrompt(j, nb.job, q.filter(e => jn(e.job) >= live), nb), helpText: (nb && nb.helpText) || j.helpText || '',
+      prompt: previewPromptBanked(j, nb.job, hit), helpText: (nb && nb.helpText) || j.helpText || '',
       options: nb.options, multiSelect: nb.multiSelect !== false, allowCustom: nb.allowCustom !== false,
       menus: j.menus, lines: lines, next_lock_at_lines: j.next_lock_at_lines, at: j.at};
   }
+  // 2026-12-14 CoS: once a card's description (prompt) is on screen, later payloads for the same run|job keep it.
+  const shownDesc = {};
+  function freezeDesc(v){
+    try{
+      if(!v || !v.open || !v.run || !v.job || typeof v.prompt !== 'string' || !v.prompt) return v;
+      const k = v.run + '|' + v.job;
+      if(!(k in shownDesc)){ shownDesc[k] = v.prompt; return v; }
+      if(shownDesc[k] !== v.prompt) return Object.assign({}, v, {prompt: shownDesc[k]});
+    }catch(e){}
+    return v;
+  }
   function showView(v){
     if(v && v.open && !v.preview) v = holdNarration(v);
+    v = freezeDesc(v);
     const sig = JSON.stringify(Object.assign({}, v, {at: null, _narrHold: null, _narrFade: null}));
     if(card && sig === cardSig) return;
     card = v; cardSig = sig;
@@ -2186,6 +2227,7 @@ function stripTweetUrls(s){
   function applyLive(j, src){
     {
       j = holdNarration(j);
+      j = freezeDesc(j);
       const settled = settleSent(j);
       const sig = JSON.stringify(Object.assign({}, j, {at: null, _narrHold: null, _narrFade: null}));
       // After Send we wait on this job ('sent — next job coming'). When the
