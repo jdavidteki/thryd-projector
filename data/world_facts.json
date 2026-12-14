@@ -6604,16 +6604,6 @@
 ],
 "clock": [
 {
-"id": "wf_cbea7abdc9",
-"kind": "consequence",
-"text": "The clock leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_dec.interactwith(clock){ clock.receives(notnotnotnotyn_dec.envelope); clock.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "notnotnotnotyn_dec"
-},
-{
 "id": "wt_efb558832a",
 "kind": "func_call",
 "text": "The clock hears it (because titi.let(what=finish:Thing) from j13).",
@@ -6652,6 +6642,16 @@
 "run": "run-b9b963",
 "card": "w22",
 "other": "put_safe"
+},
+{
+"id": "wt_001269e383",
+"kind": "state",
+"text": "Clock sets beat: repetitive",
+"code": "clock.set('beat', 'repetitive');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": null
 }
 ],
 "most_romance_reaching": [
@@ -10618,6 +10618,16 @@
 "run": "run-fa5946",
 "card": "j31",
 "other": null
+},
+{
+"id": "wt_6463cdf299",
+"kind": "state",
+"text": "Song receives abeokutakodes.sheks.",
+"code": "song.receives(abeokutakodes.sheks);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": null
 }
 ],
 "h": [
@@ -11252,16 +11262,6 @@
 ],
 "life": [
 {
-"id": "wt_5b2769cf3e",
-"kind": "state",
-"text": "Life remembers girl: girl of my dreams 🎤🎤🎤",
-"code": "life.set('girl', 'girl of my dreams 🎤🎤🎤');",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_ead0c98eb3",
 "kind": "state",
 "text": "Life receives bed.mid.",
@@ -11299,6 +11299,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_315739bf59",
+"kind": "state",
+"text": "A carton of Life is being sold at the gate; the kids ask what is inside. (typed as life) (strong)",
+"code": "life.appear('gate');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
 "other": null
 }
 ],
@@ -23718,16 +23728,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_56cc10ae5f",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
-"code": "abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j33",
-"other": null
-},
-{
 "id": "wt_ac4411bba1",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(wall.iwytti); abeokutakodes.set('ashc', 'writing wall');",
@@ -23765,6 +23765,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j36",
+"other": null
+},
+{
+"id": "wt_de116d53c4",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(clock.beat); abeokutakodes.set('ashc', 'repetitive');",
+"code": "abeokutakodes.receives(clock.beat); abeokutakodes.set('ashc', 'repetitive');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
 "other": null
 }
 ],
@@ -24274,16 +24284,6 @@
 ],
 "actual_end_boredom_figure": [
 {
-"id": "wt_8a8bcc5314",
-"kind": "consequence",
-"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.bby); actual_end_boredom_figure.set('awon', 'anchor and ure');",
-"code": "actual_end_boredom_figure.receives(abeokutakodes.bby); actual_end_boredom_figure.set('awon', 'anchor and ure');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j30",
-"other": null
-},
-{
 "id": "wt_963ced3859",
 "kind": "consequence",
 "text": "ripple: actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'love this song. compose by taves, abeokutakodes wow, awon rada rada');",
@@ -24321,6 +24321,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j36",
+"other": null
+},
+{
+"id": "wt_4dd33a29b9",
+"kind": "consequence",
+"text": "ripple: actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'i love that song, love this song. compose by taves');",
+"code": "actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'i love that song, love this song. compose by taves');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
 "other": null
 }
 ],
@@ -25745,31 +25755,65 @@
 "card": "j37",
 "other": null
 }
+],
+"citybus": [
+{
+"id": "wt_8fbaa41918",
+"kind": "state",
+"text": "Citybus settotaloccupants 45. (state-only)",
+"code": "citybus.settotaloccupant('45');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": null
+}
+],
+"thunder": [
+{
+"id": "wt_9e6ad830f4",
+"kind": "state",
+"text": "Thunder fayas lateef. (state-only)",
+"code": "thunder.faya('lateef');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": null
+},
+{
+"id": "wt_27f66682f8",
+"kind": "state",
+"text": "thunder and lateef are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "thunder.faya(lateef);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": "lateef"
+}
+],
+"compound": [
+{
+"id": "wt_9a8b820805",
+"kind": "state",
+"text": "Compound adds well. (state-only)",
+"code": "compound.add('well');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": null
+},
+{
+"id": "wt_c6da8811de",
+"kind": "state",
+"text": "compound and well are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "compound.add(well);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38",
+"other": "well"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_aece1e0c60",
-"ts": "2026-12-12T04:45:48-0500",
-"a": null,
-"b": "key",
-"code": "key.receives(defensive.vess); key.set('presses', 'guys vess ! say no be');",
-"text": "ripple: key.receives(defensive.vess); key.set('presses', 'guys vess ! say no be');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j21"
-},
-{
-"id": "wt_ea9a02e4ac",
-"ts": "2026-12-12T04:54:25-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(boses.sunday); abeokutakodes.set('ashc', 'iya bose\\'s parlour, iya mi! i no go you');",
-"text": "ripple: abeokutakodes.receives(boses.sunday); abeokutakodes.set('ashc', 'iya bose\\'s parlour, iya mi! i no go you');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j22"
-},
 {
 "id": "wt_84d31d7523",
 "ts": "2026-12-12T04:54:25-0500",
@@ -26187,6 +26231,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j37"
+},
+{
+"id": "wt_4dd33a29b9",
+"ts": "2026-12-13T22:37:06-0500",
+"a": null,
+"b": "actual_end_boredom_figure",
+"code": "actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'i love that song, love this song. compose by taves');",
+"text": "ripple: actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'i love that song, love this song. compose by taves');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38"
+},
+{
+"id": "wt_de116d53c4",
+"ts": "2026-12-13T22:37:06-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(clock.beat); abeokutakodes.set('ashc', 'repetitive');",
+"text": "ripple: abeokutakodes.receives(clock.beat); abeokutakodes.set('ashc', 'repetitive');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j38"
 }
 ],
 "memories": [
@@ -26290,5 +26356,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-13T22:08:56-0500"
+"updated": "2026-12-13T22:37:28-0500"
 }
