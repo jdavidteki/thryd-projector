@@ -78487,15 +78487,15 @@
      ],
      "consequence": "What just happened: Lateef finally washes the plates, every greasy one, and holds up his wet hands like a man who has paid the whole bill without flinching.",
      "consequence_job": "j14",
-     "resolved": "mouth_big_figure.arrivesat(what=ashc:Thing) from j13",
+     "resolved": "mouth_big_figure.arrivesat(what=ayrastar:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ashc",
+       "instance": "ayrastar",
        "from_run": "run-fa5946",
-       "from_job": "j13",
-       "source": "pick"
+       "from_job": "j12",
+       "source": "typed"
       }
      ]
     },
@@ -80033,15 +80033,15 @@
      ],
      "consequence": "From the sofa, shoes off, you catch Titi leaning over to tell you, the way only a friend this close can, that she won't lie to you: after all these years she still wants that man, badly.",
      "consequence_job": "j14",
-     "resolved": "lie.love(what=ashc:Thing) from j13",
+     "resolved": "lie.love(what=ayrastar:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ashc",
+       "instance": "ayrastar",
        "from_run": "run-fa5946",
-       "from_job": "j13",
-       "source": "pick"
+       "from_job": "j12",
+       "source": "typed"
       }
      ]
     }
@@ -80131,15 +80131,15 @@
      ],
      "consequence": "What just happened: Lateef finally washes the plates, every greasy one, and holds up his wet hands like a man who has paid the whole bill without flinching.",
      "consequence_job": "j14",
-     "resolved": "preach.receives(what=storydefensive:Thing) from j13",
+     "resolved": "preach.receives(what=ayrastar:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "storydefensive",
+       "instance": "ayrastar",
        "from_run": "run-fa5946",
-       "from_job": "j13",
-       "source": "pick"
+       "from_job": "j12",
+       "source": "typed"
       }
      ]
     }
@@ -83565,6 +83565,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "rubochi.set": {
+   "object": "rubochi",
+   "method": "set",
+   "args": [
+    "hall"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j44",
+    "card": "w44",
+    "title": "rubochi.set(hall)",
+    "emoji": "🛡️",
+    "at": "2026-12-14T03:32:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "rubochi.set(hall)",
+     "emoji": "🛡️",
+     "arg": "hall",
+     "run": "run-fa5946",
+     "job": "j44",
+     "tweets": [
+      {
+       "text": "The dining hall was a very special place for the students of Rubochi.",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: Between songs, the Abeokuta cousin starts telling the kids about the dining hall at his old boarding school, where everyone sang at the long tables before food was served.",
+     "consequence_job": "j45",
+     "resolved": "rubochi.set(what=hall:Thing) from j44",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "hall",
+       "from_run": "run-fa5946",
+       "from_job": "j44",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "hall",
+      "first_run": "run-fa5946",
+      "first_job": "j44"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "man.set",
+     "title": "man.set(iwytti)",
+     "run": "run-fa5946",
+     "job": "j43",
+     "at": "2026-12-14T03:06:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "phone.set",
+     "title": "phone.set(kiss)",
+     "run": "run-fa5946",
+     "job": "j41",
+     "at": "2026-12-14T01:50:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "clock.set",
+     "title": "clock.set(beat)",
+     "run": "run-fa5946",
+     "job": "j38",
+     "at": "2026-12-13T22:37:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bus.set",
+     "title": "bus.set(eyes)",
+     "run": "run-fa5946",
+     "job": "j37",
+     "at": "2026-12-13T22:08:47-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -88387,10 +88485,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -90232,6 +90330,9 @@
   ],
   "rossand4achelfriends": [
    "rossand4achelfriends.ispregnant"
+  ],
+  "rubochi": [
+   "rubochi.set"
   ],
   "russian": [
    "russian.mobs"
@@ -116576,6 +116677,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "rubochi.set",
      "phone.set",
      "phone.isforeign",
      "abeokutakodes.appear",
@@ -120656,6 +120758,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "rubochi.set",
      "phone.set",
      "phone.isforeign",
      "abeokutakodes.appear",
@@ -129179,7 +129282,8 @@
     "thryd.hears",
     "abeokutakodes.appear",
     "phone.isforeign",
-    "phone.set"
+    "phone.set",
+    "rubochi.set"
    ]
   },
   "run-febe": {
@@ -129401,7 +129505,8 @@
     "thryd.hears",
     "abeokutakodes.appear",
     "phone.isforeign",
-    "phone.set"
+    "phone.set",
+    "rubochi.set"
    ],
    "runs": [
     "run-fa5946"
@@ -132809,7 +132914,8 @@
    "funcs": [
     "inside.receives",
     "tolu.give",
-    "cover.interactwith"
+    "cover.interactwith",
+    "rubochi.set"
    ],
    "runs": []
   },
@@ -138765,6 +138871,9 @@
   "rossand4achelfriends": [
    "rossand4achelfriends.ispregnant"
   ],
+  "rubochi": [
+   "rubochi.set"
+  ],
   "russian": [
    "russian.mobs"
   ],
@@ -139992,6 +140101,7 @@
   "rossand4achelfriends": [],
   "bus": [],
   "clock": [],
+  "rubochi": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -140740,6 +140850,7 @@
    "preach",
    "room",
    "rossand4achelfriends",
+   "rubochi",
    "sister",
    "slipper",
    "song",
@@ -140782,5 +140893,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T03:30:34-05:00"
+ "updated": "2026-12-14T03:32:28-05:00"
 }

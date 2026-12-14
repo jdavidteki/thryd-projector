@@ -24366,16 +24366,6 @@
 ],
 "music": [
 {
-"id": "wt_770b7bc918",
-"kind": "state",
-"text": "Music receives inside.bta.",
-"code": "music.receives(inside.bta);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_49b197031b",
 "kind": "consequence",
 "text": "ripple: music.receives(lagos.alot); music.set('alot', 'carry your bag go inside chamber');",
@@ -24413,6 +24403,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j43",
+"other": null
+},
+{
+"id": "wt_f9e1fb6780",
+"kind": "consequence",
+"text": "ripple: music.receives(rubochi.hall); music.set('hall', 'place for the students of rubochi');",
+"code": "music.receives(rubochi.hall); music.set('hall', 'place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j44",
 "other": null
 }
 ],
@@ -25905,20 +25905,33 @@
 "card": "j41",
 "other": null
 }
+],
+"rubochi": [
+{
+"id": "wt_118987aa42",
+"kind": "state",
+"text": "Rubochi sets hall: place for the students of rubochi",
+"code": "rubochi.set('hall', 'place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j44",
+"other": null
+}
+],
+"everydaylife": [
+{
+"id": "wt_4857509c4b",
+"kind": "state",
+"text": "A carton of Everydaylife is being sold in the hall; the kids ask what is inside. (typed as everydaylife) (strong)",
+"code": "everydaylife.appear('hall');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j44",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_d36cf74aa1",
-"ts": "2026-12-13T02:01:10-0500",
-"a": "people_scene",
-"b": "json_life",
-"code": "people_scene.interactwith(json_life){ json_life.receives(people_scene.envelope); json_life.remembers(bisola, 'brown envelope'); }",
-"text": "The json life leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
 {
 "id": "wt_59103a5815",
 "ts": "2026-12-13T02:26:17-0500",
@@ -26347,6 +26360,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j43"
+},
+{
+"id": "wt_f9e1fb6780",
+"ts": "2026-12-14T03:32:14-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(rubochi.hall); music.set('hall', 'place for the students of rubochi');",
+"text": "ripple: music.receives(rubochi.hall); music.set('hall', 'place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j44"
 }
 ],
 "memories": [
@@ -26450,5 +26474,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T03:06:46-0500"
+"updated": "2026-12-14T03:32:22-0500"
 }
