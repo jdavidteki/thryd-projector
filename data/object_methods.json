@@ -79192,15 +79192,15 @@
      ],
      "consequence": "What just happened: The junior girls from the block push in through the open door after the tape, six of them in matching braids, wanting the song again.",
      "consequence_job": "j10",
-     "resolved": "room.meets(what=defensive:Thing) from j9",
+     "resolved": "room.meets(what=asurebanger:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "defensive",
+       "instance": "asurebanger",
        "from_run": "run-fa5946",
-       "from_job": "j9",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     }
@@ -83178,6 +83178,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "thryd.hears": {
+   "object": "thryd",
+   "method": "hears",
+   "args": [
+    "abeokutakodes"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j39",
+    "card": "w39",
+    "title": "thryd.hears(abeokutakodes)",
+    "emoji": "🪚",
+    "at": "2026-12-14T01:17:09-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.hears(abeokutakodes)",
+     "emoji": "🪚",
+     "arg": "abeokutakodes",
+     "run": "run-fa5946",
+     "job": "j39",
+     "tweets": [
+      {
+       "text": "#thryd - i must [[love]] you",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: The strangers from the bus are still finding places along the wall when Mama Ronke, who has kept hold of Titi's hand since the morning they went back to church, puts that hand into Lateef's and steps away.",
+     "consequence_job": "j40",
+     "resolved": "thryd.hears(what=abeokutakodes:Thing) from j39",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "abeokutakodes",
+       "from_run": "run-fa5946",
+       "from_job": "j39",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "abeokutakodes",
+      "first_run": "run-fa5946",
+      "first_job": "j39"
+     }
+    ],
+    "text": "hears(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "african.hears",
+     "title": "african.hears(person)",
+     "run": "run-0bd7c0",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jesus.hears",
+     "title": "jesus.hears(true_love_figure)",
+     "run": "run-175d",
+     "job": "j19",
+     "at": "2026-12-07T16:34:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "author.hears",
+     "title": "author.hears(god)",
+     "run": "run-6fb0c0",
+     "job": "j25",
+     "at": "2026-12-07T03:56:18-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.hears",
+     "title": "god.hears(brother)",
+     "run": "run-ff3591",
+     "job": "j19",
+     "at": "2026-12-05T21:13:59-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -87997,10 +88095,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -88089,8 +88187,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -90281,6 +90379,7 @@
    "thryd.give",
    "thryd.remembers",
    "thryd.catch",
+   "thryd.hears",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -116181,6 +116280,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "thryd.hears",
      "clock.set",
      "bus.set",
      "abeokutakodes.volumeup",
@@ -120256,6 +120356,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "thryd.hears",
      "clock.set",
      "bus.set",
      "abeokutakodes.volumeup",
@@ -122907,6 +123008,16 @@
     "title": "214. paradigm shift",
     "funcs": [
      "longer.deeper"
+    ]
+   }
+  ],
+  "teddy_bear": [
+   {
+    "scope": "safe",
+    "from": "6dfed4d17bf6",
+    "title": "1013. just know",
+    "funcs": [
+     "thryd.hears"
     ]
    }
   ],
@@ -128758,7 +128869,8 @@
     "wait.appear",
     "abeokutakodes.volumeup",
     "bus.set",
-    "clock.set"
+    "clock.set",
+    "thryd.hears"
    ]
   },
   "run-febe": {
@@ -128975,7 +129087,8 @@
     "wait.appear",
     "abeokutakodes.volumeup",
     "bus.set",
-    "clock.set"
+    "clock.set",
+    "thryd.hears"
    ],
    "runs": [
     "run-fa5946"
@@ -130910,6 +131023,13 @@
     "[kept,getting].map",
     "netflix.chill",
     "go.see"
+   ],
+   "runs": []
+  },
+  "6dfed4d17bf6": {
+   "title": "1013. just know",
+   "funcs": [
+    "thryd.hears"
    ],
    "runs": []
   },
@@ -135081,6 +135201,9 @@
   "1*J8j-tUN615tQlcj1QWhxXA.jpeg": [
    "eb4af1c3e662"
   ],
+  "1*C3VEz487zyG_zuGO78iMdg.gif": [
+   "6dfed4d17bf6"
+  ],
   "1*6aKiM29-1_KKVxtLtMSI-A.gif": [
    "9dec7ea80046",
    "18e7e8824901"
@@ -136574,6 +136697,12 @@
    "runs": [],
    "safes": [
     "35e37a321959"
+   ]
+  },
+  "1*C3VEz487zyG_zuGO78iMdg.gif": {
+   "runs": [],
+   "safes": [
+    "6dfed4d17bf6"
    ]
   },
   "1*OVBtqO058VwUmRW1Ch6x1A.gif": {
@@ -138597,6 +138726,7 @@
    "thryd.give",
    "thryd.remembers",
    "thryd.catch",
+   "thryd.hears",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -140322,5 +140452,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T01:16:50-05:00"
+ "updated": "2026-12-14T01:17:57-05:00"
 }
