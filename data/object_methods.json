@@ -75393,15 +75393,15 @@
      ],
      "consequence": "What just happened: You hear the knock before the song finishes its first verse, and it is the pastor from the ground floor, collar loose, drawn up by the noise.",
      "consequence_job": "j12",
-     "resolved": "key.set(what=presses:Thing) from j11",
+     "resolved": "key.set(what=meghantheestallion:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "presses",
+       "instance": "meghantheestallion",
        "from_run": "run-fa5946",
        "from_job": "j11",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -78459,12 +78459,12 @@
      ],
      "consequence": "What just happened: Lateef finally washes the plates, every greasy one, and holds up his wet hands like a man who has paid the whole bill without flinching.",
      "consequence_job": "j14",
-     "resolved": "mouth_big_figure.arrivesat(what=total:Thing) from j13",
+     "resolved": "mouth_big_figure.arrivesat(what=ashc:Thing) from j13",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "total",
+       "instance": "ashc",
        "from_run": "run-fa5946",
        "from_job": "j13",
        "source": "pick"
@@ -79586,15 +79586,15 @@
      ],
      "consequence": "What just happened: You hear the knock before the song finishes its first verse, and it is the pastor from the ground floor, collar loose, drawn up by the noise.",
      "consequence_job": "j12",
-     "resolved": "letter.setnumparticles(what=accounts:Thing) from j11",
+     "resolved": "letter.setnumparticles(what=meghantheestallion:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "accounts",
+       "instance": "meghantheestallion",
        "from_run": "run-fa5946",
        "from_job": "j11",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -79684,15 +79684,15 @@
      ],
      "consequence": "What just happened: You hear the knock before the song finishes its first verse, and it is the pastor from the ground floor, collar loose, drawn up by the noise.",
      "consequence_job": "j12",
-     "resolved": "pastor.love(what=god:Thing) from j11",
+     "resolved": "pastor.love(what=meghantheestallion:Thing) from j11",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "god",
+       "instance": "meghantheestallion",
        "from_run": "run-fa5946",
        "from_job": "j11",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -79782,15 +79782,15 @@
      ],
      "consequence": "What just happened: Down in the yard a phone starts blasting a hot-girl rap anthem from a sticker-covered case, and the junior girls gather around it under the window, mouthing every bar and throwing their knees.",
      "consequence_job": "j13",
-     "resolved": "beforesunrise.love(what=awa:Thing) from j12",
+     "resolved": "beforesunrise.love(what=ayrastar:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "awa",
+       "instance": "ayrastar",
        "from_run": "run-fa5946",
        "from_job": "j12",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -79880,15 +79880,15 @@
      ],
      "consequence": "What just happened: Down in the yard a phone starts blasting a hot-girl rap anthem from a sticker-covered case, and the junior girls gather around it under the window, mouthing every bar and throwing their knees.",
      "consequence_job": "j13",
-     "resolved": "iae.set(what=tot:Thing) from j12",
+     "resolved": "iae.set(what=ayrastar:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tot",
+       "instance": "ayrastar",
        "from_run": "run-fa5946",
        "from_job": "j12",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -83439,6 +83439,104 @@
    "prior": [],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "phone.set": {
+   "object": "phone",
+   "method": "set",
+   "args": [
+    "kiss"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j41",
+    "card": "w41",
+    "title": "phone.set(kiss)",
+    "emoji": "🧮",
+    "at": "2026-12-14T01:50:06-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "phone.set(kiss)",
+     "emoji": "🧮",
+     "arg": "kiss",
+     "run": "run-fa5946",
+     "job": "j41",
+     "tweets": [
+      {
+       "text": "kiss me through the phone",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: Heading toward music: the old song becomes the building's song, strangers included.",
+     "consequence_job": "j42",
+     "resolved": "phone.set(what=kiss:Thing) from j41",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "kiss",
+       "from_run": "run-fa5946",
+       "from_job": "j41",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "kiss",
+      "first_run": "run-fa5946",
+      "first_job": "j41"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "clock.set",
+     "title": "clock.set(beat)",
+     "run": "run-fa5946",
+     "job": "j38",
+     "at": "2026-12-13T22:37:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bus.set",
+     "title": "bus.set(eyes)",
+     "run": "run-fa5946",
+     "job": "j37",
+     "at": "2026-12-13T22:08:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.set",
+     "title": "abeokutakodes.set(bby)",
+     "run": "run-fa5946",
+     "job": "j30",
+     "at": "2026-12-13T05:37:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "content.set",
+     "title": "content.set(comfort)",
+     "run": "run-fa5946",
+     "job": "j27",
+     "at": "2026-12-13T02:41:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -88210,7 +88308,8 @@
   ],
   "club_terrace_admiralty_subject": [
    "phone.volumeup",
-   "phone.isforeign"
+   "phone.isforeign",
+   "phone.set"
   ],
   "club_terrace_admiralty_subject_eighth": [
    "car.setlocation"
@@ -88714,7 +88813,8 @@
   ],
   "fire_escape_outside_subject": [
    "phone.volumeup",
-   "phone.isforeign"
+   "phone.isforeign",
+   "phone.set"
   ],
   "fire_escape_outside_subject_fourth": [
    "person.rest"
@@ -89904,7 +90004,8 @@
   ],
   "phone": [
    "phone.volumeup",
-   "phone.isforeign"
+   "phone.isforeign",
+   "phone.set"
   ],
   "phones": [
    "phones.make"
@@ -90639,9 +90740,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -116447,6 +116548,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "phone.set",
      "phone.isforeign",
      "abeokutakodes.appear",
      "thryd.hears",
@@ -120525,6 +120627,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "phone.set",
      "phone.isforeign",
      "abeokutakodes.appear",
      "thryd.hears",
@@ -129043,7 +129146,8 @@
     "clock.set",
     "thryd.hears",
     "abeokutakodes.appear",
-    "phone.isforeign"
+    "phone.isforeign",
+    "phone.set"
    ]
   },
   "run-febe": {
@@ -129263,7 +129367,8 @@
     "clock.set",
     "thryd.hears",
     "abeokutakodes.appear",
-    "phone.isforeign"
+    "phone.isforeign",
+    "phone.set"
    ],
    "runs": [
     "run-fa5946"
@@ -129903,6 +130008,13 @@
    "title": "901. his head is not correct",
    "funcs": [
     "know.african"
+   ],
+   "runs": []
+  },
+  "2528970dfbf0": {
+   "title": "kiss me through the phone",
+   "funcs": [
+    "phone.set"
    ],
    "runs": []
   },
@@ -134270,6 +134382,9 @@
   "1*gDxXnQPsjMNEW4eCXDJJoA.png": [
    "3e237e936f09"
   ],
+  "1*MNlBAH0mEMr0dkxiKB_FKg.jpeg": [
+   "2528970dfbf0"
+  ],
   "1*Q6jMyXR4H9B-QWk3Nv60FQ.jpeg": [
    "9b2bfc6cde13"
   ],
@@ -138475,7 +138590,8 @@
   ],
   "phone": [
    "phone.volumeup",
-   "phone.isforeign"
+   "phone.isforeign",
+   "phone.set"
   ],
   "phones": [
    "phones.make"
@@ -140631,5 +140747,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T01:45:29-05:00"
+ "updated": "2026-12-14T01:50:20-05:00"
 }

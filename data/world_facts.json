@@ -11380,6 +11380,16 @@
 "other": null
 },
 {
+"id": "wt_8a9967f50d",
+"kind": "state",
+"text": "Phone sets kiss: kiss through phone",
+"code": "phone.set('kiss', 'kiss through phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j41",
+"other": null
+},
+{
 "id": "wt_a970fda8e6",
 "kind": "func_call",
 "text": "A phone in his hand shows its lock screen.",
@@ -24384,6 +24394,16 @@
 "run": "run-fa5946",
 "card": "j40",
 "other": null
+},
+{
+"id": "wt_272e8013f3",
+"kind": "consequence",
+"text": "ripple: music.receives(phone.kiss); music.set('kiss', 'kiss through phone');",
+"code": "music.receives(phone.kiss); music.set('kiss', 'kiss through phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j41",
+"other": null
 }
 ],
 "meeting": [
@@ -25841,20 +25861,33 @@
 "card": "j38",
 "other": "well"
 }
+],
+"message": [
+{
+"id": "wt_3c22cadcc9",
+"kind": "state",
+"text": "Message texts tolu. (state-only)",
+"code": "message.text('tolu', 'idiot');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j41",
+"other": null
+}
+],
+"tenitheentertainer": [
+{
+"id": "wt_c5870fb376",
+"kind": "state",
+"text": "A carton of Tenitheentertainer is being sold in the yard; the neighbours ask what is inside. (typed as tenitheentertainer) (strong)",
+"code": "tenitheentertainer.appear('yard');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j41",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_2ac610a785",
-"ts": "2026-12-13T01:57:42-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
-"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.sheks); actual_end_boredom_figure.set('awon', 'abeokutakodes wow, awon rada rada');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j25"
-},
 {
 "id": "wf_fbecb387ed",
 "ts": "2026-12-13T01:58:08-0500",
@@ -26283,6 +26316,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j40"
+},
+{
+"id": "wt_272e8013f3",
+"ts": "2026-12-14T01:50:07-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(phone.kiss); music.set('kiss', 'kiss through phone');",
+"text": "ripple: music.receives(phone.kiss); music.set('kiss', 'kiss through phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j41"
 }
 ],
 "memories": [
@@ -26386,5 +26430,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T01:38:47-0500"
+"updated": "2026-12-14T01:50:13-0500"
 }
