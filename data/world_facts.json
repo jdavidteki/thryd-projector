@@ -21528,16 +21528,6 @@
 ],
 "man": [
 {
-"id": "wt_04011c5546",
-"kind": "state",
-"text": "Man sets young: has some bright ideas for us",
-"code": "man.set('young', 'has some bright ideas for us');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j38",
-"other": null
-},
-{
 "id": "wt_6be94e8953",
 "kind": "state",
 "text": "Man stand key: i stand here a man myself",
@@ -21576,6 +21566,16 @@
 "run": "run-fa5946",
 "card": "j4",
 "other": "morir"
+},
+{
+"id": "wt_0ba6634a85",
+"kind": "state",
+"text": "Man sets iwytti: man is going to kee me",
+"code": "man.set('iwytti', 'man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j43",
+"other": null
 }
 ],
 "you": [
@@ -24404,6 +24404,16 @@
 "run": "run-fa5946",
 "card": "j41",
 "other": null
+},
+{
+"id": "wt_ec4f8d5cdc",
+"kind": "consequence",
+"text": "ripple: music.receives(wall.state); music.set('state', 'man is going to kee me');",
+"code": "music.receives(wall.state); music.set('state', 'man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j43",
+"other": null
 }
 ],
 "meeting": [
@@ -25780,6 +25790,16 @@
 "run": "run-fa5946",
 "card": "j34",
 "other": null
+},
+{
+"id": "wt_70a7a99a1e",
+"kind": "consequence",
+"text": "ripple: wall.receives(man.state); wall.set('state', 'man is going to kee me');",
+"code": "wall.receives(man.state); wall.set('state', 'man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j43",
+"other": null
 }
 ],
 "awon": [
@@ -25888,28 +25908,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_fbecb387ed",
-"ts": "2026-12-13T01:58:08-0500",
-"a": "notnotnotnotyn_nov",
-"b": "notnotnotnotyn_apr",
-"code": "notnotnotnotyn_nov.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(notnotnotnotyn_nov.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the juju code at the notnotnotnotyn apr, and Ejiro reads the name twice.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wf_e6d3014d48",
-"ts": "2026-12-13T01:59:08-0500",
-"a": "notnotnotnotyn_dec",
-"b": "cake_by_ocean",
-"code": "notnotnotnotyn_dec.interactwith(cake_by_ocean){ cake_by_ocean.receives(notnotnotnotyn_dec.envelope); cake_by_ocean.remembers(bisola, 'brown envelope'); }",
-"text": "The cake by ocean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
 {
 "id": "wf_d36cf74aa1",
 "ts": "2026-12-13T02:01:10-0500",
@@ -26327,6 +26325,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j41"
+},
+{
+"id": "wt_70a7a99a1e",
+"ts": "2026-12-14T03:06:39-0500",
+"a": null,
+"b": "wall",
+"code": "wall.receives(man.state); wall.set('state', 'man is going to kee me');",
+"text": "ripple: wall.receives(man.state); wall.set('state', 'man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j43"
+},
+{
+"id": "wt_ec4f8d5cdc",
+"ts": "2026-12-14T03:06:39-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(wall.state); music.set('state', 'man is going to kee me');",
+"text": "ripple: music.receives(wall.state); music.set('state', 'man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j43"
 }
 ],
 "memories": [
@@ -26430,5 +26450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T01:50:13-0500"
+"updated": "2026-12-14T03:06:46-0500"
 }
