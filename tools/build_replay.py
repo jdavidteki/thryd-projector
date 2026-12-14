@@ -88,12 +88,18 @@ try:
         if k and e.get('note') and e.get('status') in ('seated','woven'): ev.setdefault(k,str(e['note'])[:600])
 except Exception: pass
 LV=os.path.join('assets/live_views',name)
+def media_url(rel):  # 2026-12-14 CoS: names the media repo the GIF is / will be in (thryd-media or overflow thryd-media-2)
+    try:
+        sys.path.insert(0,'/workspace/thryd-db'); import media_target as _MT
+        return _MT.url_for(rel)
+    except Exception:
+        return 'https://jdavidteki.github.io/thryd-media/'+rel
 for st in steps:
     if st.get('kind')!='job': continue
     if (not st.get('narration') or re.match(r'^j\d+ seat:',st['narration'])) and ev.get(st['card']): st['narration']=ev[st['card']]
     if st.get('narration') and re.match(r'^j\d+ seat:',st['narration']): st['narration']=None
     g=os.path.join(LV,st['card']+'.gif')
-    st['gif']=('https://jdavidteki.github.io/thryd-media/'+g.replace(os.sep,'/')) if os.path.isfile(g) else None  # live-view GIFs are served from jdavidteki/thryd-media (Pages 1 GB limit)
+    st['gif']=(media_url(g.replace(os.sep,'/'))) if os.path.isfile(g) else None  # live-view GIFs are served from jdavidteki/thryd-media (Pages 1 GB limit)
 steps.append({'kind':'lock','card':'lock','text':'agenda locked'})
 hold=None
 try:
