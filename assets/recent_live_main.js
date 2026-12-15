@@ -2,6 +2,7 @@
    "project recently live views to main view and video card on the side"; 8:43 AM "fix it!!!" with a phone screenshot).
    v728/v729 put the GIF at z-index 0 inside #gstage, behind every stage cut-out, at .92 opacity under a radial mask that faded it
    into the white stage, so on phones it read as a dull washed-out backdrop buried under the clutter.
+   v731: z 5 (over the quote/tweet bubble, which floated over the screen's corner; still under the side cards z 12 and job card).
    v730: the view is its own framed screen above the stage (#recentlive, z 3 after #canvas: over the stage, under the ticker, the side cards
    and the job card), fitted into the free space between the left chips and the right card column and above the ticker, so it
    never overlaps the side cards on a short phone screen. Full opacity, no fade mask, a little contrast/saturation, and a slow
@@ -15,14 +16,14 @@
   var BACK=/(?:^|[?&])recentlive=back(?:&|$)/.test(location.search);
   var RECENT_N=6, POLL_MS=30000;
   var css=document.createElement('style');
-  css.textContent='#recentlive{position:fixed;left:50%;top:46%;width:60vw;height:33.75vw;transform:translate(-50%,-50%);z-index:'+(BACK?0:3)+';pointer-events:none;'+
+  css.textContent='#recentlive{position:fixed;left:50%;top:46%;width:60vw;height:33.75vw;transform:translate(-50%,-50%);z-index:'+(BACK?0:5)+';pointer-events:none;'+
     'opacity:0;transition:opacity .8s ease;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 10px 34px #000a,0 0 0 2px #fff;}'+
     '#recentlive.placed{transform:none}'+
     '#recentlive.on{opacity:1}'+
-    '#recentlive img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;'+
-    'filter:contrast(1.08) saturate(1.22) brightness(1.02);image-rendering:auto;transform-origin:50% 55%;animation:thrydRlDrift 16s ease-in-out infinite alternate}'+
+    /* v731: object-fit contain and no zoom/drift, so the whole live view is shown (v730 cover + 1.02-1.08 drift cropped the edges) */
+    '#recentlive img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease;'+
+    'filter:contrast(1.08) saturate(1.22) brightness(1.02);image-rendering:auto}'+
     '#recentlive img.on{opacity:1}'+
-    '@keyframes thrydRlDrift{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.08) translate(-1.6%,-1%)}100%{transform:scale(1.05) translate(1.6%,.8%)}}'+
     '@media (prefers-reduced-motion:reduce){#recentlive img{animation:none}}'+
     '#recentlive .rl{position:absolute;left:8px;top:8px;font:700 12px/1.2 system-ui,-apple-system,sans-serif;color:#fff;background:#000b;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:2}'+
     '#recentlive .rl b{color:#ff5a5a;margin-right:4px}'+
@@ -47,7 +48,8 @@
     if(BACK||!box.parentNode) return;
     var W=innerWidth||1024, H=innerHeight||600, short=H<=560;
     var L=Math.round(W*(short?0.13:0.12)), R=W-Math.round(W*0.12);
-    ['storycard','videocard','crowdcard','livecards'].forEach(function(id){ var r=rect(id); if(r && r.left>W*0.55 && r.top<H*0.8) R=Math.min(R, r.left-10); });
+    ['storycard','videocard','crowdcard','livecards'].forEach(function(id){ var r=rect(id); if(!r || r.top>=H*0.8) return;
+      if(r.left>W*0.55) R=Math.min(R, r.left-10); else if(r.right<W*0.45) L=Math.max(L, Math.round(r.right+10)); /* v731: a side column dragged to the left */ });
     var T=short?40:Math.max(56, Math.round(H*0.08)), B=H-(short?30:40);
     var tk=rect('ticker'); if(tk && tk.top>H*0.5) B=Math.min(B, tk.top-8);
     var aw=Math.max(160,R-L), ah=Math.max(90,B-T);
