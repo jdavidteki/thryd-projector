@@ -11360,16 +11360,6 @@
 ],
 "phone": [
 {
-"id": "wt_9b6325f41b",
-"kind": "state",
-"text": "Phone volumeups 3. (state-only)",
-"code": "phone.volumeup('3');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_28a5b7963e",
 "kind": "state",
 "text": "Phone volumeup music: the music player of her phone",
@@ -11397,6 +11387,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j41",
+"other": null
+},
+{
+"id": "wt_c7e1d66cf4",
+"kind": "consequence",
+"text": "ripple: phone.receives(music.create); phone.set('kiss', 'everyone must create to survive, kiss through phone');",
+"code": "phone.receives(music.create); phone.set('kiss', 'everyone must create to survive, kiss through phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j48",
 "other": null
 },
 {
@@ -24406,16 +24406,6 @@
 ],
 "music": [
 {
-"id": "wt_8ad602754d",
-"kind": "consequence",
-"text": "ripple: music.receives(phone.bbygeh); music.set('bbygeh', 'is now tapping on her iphone');",
-"code": "music.receives(phone.bbygeh); music.set('bbygeh', 'is now tapping on her iphone');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_272e8013f3",
 "kind": "consequence",
 "text": "ripple: music.receives(phone.kiss); music.set('kiss', 'kiss through phone');",
@@ -24453,6 +24443,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j47",
+"other": null
+},
+{
+"id": "wt_de55cdbba1",
+"kind": "state",
+"text": "Music appear create: everyone must create to survive",
+"code": "music.appear(create);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j48",
 "other": null
 }
 ],
@@ -26067,20 +26067,33 @@
 "card": "j47",
 "other": null
 }
+],
+"cashapp": [
+{
+"id": "wt_b8e881d4cc",
+"kind": "state",
+"text": "Cashapp hands over titi to whoever is nearest. (light)",
+"code": "cashapp.send('titi', 'thirtybilliongeng');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j48",
+"other": null
+}
+],
+"chrisrock": [
+{
+"id": "wt_a207a3869d",
+"kind": "state",
+"text": "Chrisrock enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as chrisrock) (strong)",
+"code": "chrisrock.appear('yard');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j48",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_190fdd8acb",
-"ts": "2026-12-13T06:58:56-0500",
-"a": "notnotnotnotyn_jan",
-"b": "notnotnotnotyn_may",
-"code": "notnotnotnotyn_jan.interactwith(notnotnotnotyn_may){ notnotnotnotyn_may.receives(notnotnotnotyn_jan.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn may, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
 {
 "id": "wf_4b230f0a31",
 "ts": "2026-12-13T17:29:51-0500",
@@ -26509,6 +26522,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j7"
+},
+{
+"id": "wt_c7e1d66cf4",
+"ts": "2026-12-14T20:49:56-0500",
+"a": null,
+"b": "phone",
+"code": "phone.receives(music.create); phone.set('kiss', 'everyone must create to survive, kiss through phone');",
+"text": "ripple: phone.receives(music.create); phone.set('kiss', 'everyone must create to survive, kiss through phone');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j48"
 }
 ],
 "memories": [
@@ -26612,5 +26636,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T20:14:25-0500"
+"updated": "2026-12-14T20:50:20-0500"
 }

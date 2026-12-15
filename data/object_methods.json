@@ -80034,15 +80034,15 @@
      ],
      "consequence": "What just happened: Halfway through the second play, Lateef's bad knee gives a click and he starts easing toward the sofa, already making excuses.",
      "consequence_job": "j22",
-     "resolved": "lie.love(what=tob:Thing) from j21",
+     "resolved": "lie.love(what=veryhigh:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tob",
+       "instance": "veryhigh",
        "from_run": "run-fa5946",
-       "from_job": "j21",
-       "source": "pick"
+       "from_job": "j16",
+       "source": "typed"
       }
      ]
     },
@@ -80755,15 +80755,15 @@
      "tweets": [],
      "consequence": "What just happened: Sunday morning the rumour from the back pews has already reached your landing.",
      "consequence_job": "j20",
-     "resolved": "hard.iswet(what=sheo:Thing) from j19",
+     "resolved": "hard.iswet(what=veryhigh:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sheo",
+       "instance": "veryhigh",
        "from_run": "run-fa5946",
-       "from_job": "j19",
-       "source": "pick"
+       "from_job": "j16",
+       "source": "typed"
       }
      ]
     }
@@ -80820,15 +80820,15 @@
      ],
      "consequence": "You find one of Titi's slippers on the second-floor stairs, kicked off sometime during last night's dancing, and two doors down a neighbour is watching to see what you'll do with it.",
      "consequence_job": "j20",
-     "resolved": "slipper.love(what=cover:Thing) from j19",
+     "resolved": "slipper.love(what=veryhigh:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "cover",
+       "instance": "veryhigh",
        "from_run": "run-fa5946",
-       "from_job": "j19",
-       "source": "pick"
+       "from_job": "j16",
+       "source": "typed"
       }
      ]
     }
@@ -80945,15 +80945,15 @@
      ],
      "consequence": "What just happened: Halfway through the second play, Lateef's bad knee gives a click and he starts easing toward the sofa, already making excuses.",
      "consequence_job": "j22",
-     "resolved": "defensive.appear(what=vess:Thing) from j21",
+     "resolved": "defensive.appear(what=veryhigh:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "vess",
+       "instance": "veryhigh",
        "from_run": "run-fa5946",
-       "from_job": "j21",
-       "source": "pick"
+       "from_job": "j16",
+       "source": "typed"
       }
      ]
     }
@@ -83690,6 +83690,104 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "music.appear": {
+   "object": "music",
+   "method": "appear",
+   "args": [
+    "create"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j48",
+    "card": "w48",
+    "title": "music.appear(create)",
+    "emoji": "🩴",
+    "at": "2026-12-14T20:49:54-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "music.appear(create)",
+     "emoji": "🩴",
+     "arg": "create",
+     "run": "run-fa5946",
+     "job": "j48",
+     "tweets": [
+      {
+       "text": "now, everyone must create to survive",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: Heading toward music: the building's song becomes a living playlist strangers add to, written in that exercise book, with Titi and Lateef's step at its centre.",
+     "consequence_job": "j49",
+     "resolved": "music.appear(act=create:Action) from j48",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "create",
+       "from_run": "run-fa5946",
+       "from_job": "j48",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "create",
+      "first_run": "run-fa5946",
+      "first_job": "j48"
+     }
+    ],
+    "text": "appear(act: Action)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "abeokutakodes.appear",
+     "title": "abeokutakodes.appear(usually)",
+     "run": "run-fa5946",
+     "job": "j40",
+     "at": "2026-12-14T01:23:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wait.appear",
+     "title": "wait.appear(code)",
+     "run": "run-fa5946",
+     "job": "j35",
+     "at": "2026-12-13T21:01:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "slipper.appear",
+     "title": "slipper.appear(hold)",
+     "run": "run-fa5946",
+     "job": "j34",
+     "at": "2026-12-13T20:47:16-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ats.appear",
+     "title": "ats.appear(police)",
+     "run": "run-fa5946",
+     "job": "j29",
+     "at": "2026-12-13T04:18:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -88512,10 +88610,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -89875,7 +89973,8 @@
    "mummy.receives"
   ],
   "music": [
-   "music.receives"
+   "music.receives",
+   "music.appear"
   ],
   "namco": [
    "namco.nawa",
@@ -116704,6 +116803,7 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "music.appear",
      "rubochi.set",
      "phone.set",
      "phone.isforeign",
@@ -120785,6 +120885,7 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "music.appear",
      "rubochi.set",
      "phone.set",
      "phone.isforeign",
@@ -129310,7 +129411,8 @@
     "abeokutakodes.appear",
     "phone.isforeign",
     "phone.set",
-    "rubochi.set"
+    "rubochi.set",
+    "music.appear"
    ]
   },
   "run-febe": {
@@ -129533,7 +129635,8 @@
     "abeokutakodes.appear",
     "phone.isforeign",
     "phone.set",
-    "rubochi.set"
+    "rubochi.set",
+    "music.appear"
    ],
    "runs": [
     "run-fa5946"
@@ -131326,6 +131429,13 @@
    "title": "1112. to be used",
    "funcs": [
     "everywhere.getyanju"
+   ],
+   "runs": []
+  },
+  "6437d5300e83": {
+   "title": "now, everyone must create to survive",
+   "funcs": [
+    "music.appear"
    ],
    "runs": []
   },
@@ -138599,7 +138709,8 @@
    "mummy.receives"
   ],
   "music": [
-   "music.receives"
+   "music.receives",
+   "music.appear"
   ],
   "namco": [
    "namco.nawa",
@@ -140872,6 +140983,7 @@
    "man",
    "mfiamm",
    "mouth_big_figure",
+   "music",
    "oyinboman",
    "pastor",
    "phone",
@@ -140921,5 +141033,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T20:49:31-05:00"
+ "updated": "2026-12-14T20:50:27-05:00"
 }
