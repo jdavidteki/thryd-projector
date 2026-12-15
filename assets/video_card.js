@@ -28,6 +28,7 @@
     '@media (prefers-reduced-motion:reduce){#videocard{animation:none}}'+
     '#videocard.drag{animation-play-state:paused;cursor:grabbing;box-shadow:0 0 0 2px #ffb648,0 10px 24px #000c}'+
     '#videocard video{display:block;width:100%;aspect-ratio:1440/900;object-fit:cover;border-radius:5px;background:#111;pointer-events:none}'+
+    '#videocard img.lvimg{display:block;width:100%;aspect-ratio:1440/900;object-fit:cover;border-radius:5px;background:#111;pointer-events:none}#videocard img.lvimg[hidden],#videocard video[hidden]{display:none}'+
     '#videocard .jb{font-weight:700;white-space:nowrap}'+
     '#videocard .sl{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:4px;pointer-events:none}'+
     '#videocard .go{font-size:10px;color:#0b5cad;white-space:nowrap;pointer-events:auto;cursor:pointer;text-decoration:none}'+
@@ -37,8 +38,15 @@
   var a=document.createElement('div'); a.id='videocard';
   a.title='🎬 scene video'; a.setAttribute('aria-label','🎬 scene video, looping');
   a.setAttribute('role','group'); a.draggable=false; a.hidden=true;
-  a.innerHTML='<video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video><span class="sl"><span>🎬 <span class="jb">scene</span></span><a class="go" href="'+URL_+'" target="_blank" rel="noopener">open ↗</a></span>';
-  var vid=a.querySelector('video'), jb=a.querySelector('.jb'), go=a.querySelector('.go');
+  a.innerHTML='<video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video><img class="lvimg" alt="" aria-hidden="true" hidden><span class="sl"><span>🎬 <span class="jb">scene</span></span><a class="go" href="'+URL_+'" target="_blank" rel="noopener">open ↗</a></span>';
+  var vid=a.querySelector('video'), jb=a.querySelector('.jb'), go=a.querySelector('.go'), lvimg=a.querySelector('img.lvimg');
+  /* v728 (Jesuye 15 Dec 2026 7:47 AM ET, staffroom: "project recently live views to main view and video card on the side"):
+     the RECENT_N newest staged live views (data/live_views.json, newest first) join this card's rotation and play prominently:
+     the card opens on the newest live view, and after every people/scene clip the next recent live view plays (round-robin,
+     newest first), so recent live views and the people-from-around-the-world clips alternate. Live views are GIFs/images, shown
+     in the <img>; video clips keep the <video>. The list is re-read every LV_POLL_MS, so a newly generated view joins by itself. */
+  var RECENT_N=6, LV_POLL_MS=45000, lvList=[], lvI=0, lvNewest='', gifTimer=null, lastWasLive=false;
+  function isLive(row){ return !!(row && row.kind==='live'); }
   vid.muted=true; vid.defaultMuted=true; vid.autoplay=true; vid.loop=true; vid.playsInline=true; vid.preload='auto';
   vid.setAttribute('muted',''); vid.setAttribute('autoplay',''); vid.setAttribute('loop','');
   vid.setAttribute('playsinline',''); vid.setAttribute('webkit-playsinline',''); vid.setAttribute('preload','auto');
@@ -158,13 +166,78 @@
     saveRot();
     return byId[id]||null;
   }
-  function advance(){ var c=pickNext(); if(c) apply(c); }
+  function pickLive(){
+    if(!lvList.length) return null;
+    /* a newly generated live view plays next, once */
+    if(lvList[0].id!==lvNewest){ lvNewest=lvList[0].id; lvI=0; }
+    var row=lvList[lvI % lvList.length]; lvI=(lvI+1) % lvList.length;
+    return row;
+  }
+  function advance(){
+    var c=null;
+    if(!lastWasLive && lvList.length) c=pickLive();
+    if(!c) c=pickNext();
+    if(!c && lvList.length) c=pickLive();
+    if(c) apply(c);
+  }
+  function lvRows(d){
+    var out=[], seen={};
+    ((d&&d.views)||[]).slice().sort(function(x,y){ return (y.mtime||0)-(x.mtime||0); }).forEach(function(v){
+      if(!v||v.stage===false||v.alternate||!/^https?:/.test(v.url||'')) return;
+      var k=(v.run||'')+':'+(v.card||''); if(seen[k]) return; seen[k]=1;
+      out.push({id:'live:'+k, kind:'live', url:v.url, video:v.url, label:'\ud83c\udfa5 '+(v.card||'')+' · '+(v.run||''), mtime:v.mtime||0, run:v.run, card:v.card});
+    });
+    return out.slice(0, RECENT_N);
+  }
+  function pollLive(){
+    getJSON('data/live_views.json').then(function(d){
+      if(!d||!Array.isArray(d.views)) return;
+      var rows=lvRows(d); if(!rows.length) return;
+      var changed=rows[0].id!==lvNewest;
+      lvList=rows;
+      if(changed && lvNewest && !document.hidden){ /* new live view generated: show it next on this card */
+        if(gifTimer){ clearTimeout(gifTimer); gifTimer=null; }
+        var n=pickLive(); if(n) apply(n);
+      }
+    });
+  }
+  setInterval(pollLive, LV_POLL_MS);
 
   var curSrc='';
+  function applyLive(row){
+    if(!row||!row.url||!lvimg) return false;
+    cur=row; lastWasLive=true;
+    var job=row.label||('\ud83c\udfa5 '+(row.card||''));
+    jb.textContent=job;
+    a.title=job+' — recent live view';
+    a.setAttribute('aria-label',job+', recent live view');
+    a.dataset.item=row.id||'';
+    playedMs=0; lastT=0; wrapped=false; stallN=0; stallLast=-1;
+    a.hidden=false;
+    try{ vid.pause(); }catch(e){}
+    vid.hidden=true;
+    lvimg.hidden=false;
+    if(lvimg.getAttribute('src')!==row.url) lvimg.setAttribute('src', row.url);
+    if(gifTimer) clearTimeout(gifTimer);
+    gifTimer=setTimeout(function(){ gifTimer=null; if(pool.length>1||lvList.length) advance(); }, Math.max(DWELL_MS, 10000));
+    if(!a.parentNode && document.body) mount();
+    return true;
+  }
+  lvimg && lvimg.addEventListener('error', function(){
+    if(!isLive(cur)) return;
+    lvList=lvList.filter(function(x){ return x.id!==cur.id; });
+    if(gifTimer){ clearTimeout(gifTimer); gifTimer=null; }
+    advance();
+  });
 
   function rel(u){return !u?'':/^https?:/.test(u)?u:u;}
   function apply(row){
-    if(!row||!row.video)return false;
+    if(!row||(!row.video&&!isLive(row)))return false;
+    if(isLive(row)) return applyLive(row);
+    if(gifTimer){ clearTimeout(gifTimer); gifTimer=null; }
+    if(lvimg){ lvimg.hidden=true; }
+    vid.hidden=false;
+    lastWasLive=false;
     var src=rel(row.card_video||row.video), poster=row.poster?rel(row.poster):'';
     cur=row;
     var job=row.label||((row.j||'scene')+(row.place?(' · '+row.place):''));
@@ -195,13 +268,16 @@
     })[0];
   }
   function getJSON(u){ return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}); }
-  Promise.all([getJSON('data/videos.json'), getJSON('crowd/crowd.json')]).then(function(docs){
+  Promise.all([getJSON('data/videos.json'), getJSON('crowd/crowd.json'), getJSON('data/live_views.json')]).then(function(docs){
     var sd=docs[0]||{}, pd=docs[1]||{};
     buildPool(sd.videos||[], pd.clips||[], sd.current||'');
+    lvList=lvRows(docs[2]);
     if(!pool.length) return;
     var saved=loadRot(); rotNewest=saved.newest||'';
     reconcile(saved);
-    var row=pickNext();
+    var row=null;
+    if(lvList.length){ lvNewest=''; row=pickLive(); }   /* opens on the newest recent live view */
+    if(!row) row=pickNext();
     if(!apply(row))return;
     if(document.body)mount();else addEventListener('DOMContentLoaded',mount);
   }).catch(function(){});
@@ -220,7 +296,7 @@
   vid.addEventListener('error',function(){ errs++; if(errs>pool.length+2) return; if(pool.length>1) advance(); });
   vid.addEventListener('playing',function(){ errs=0; });
   setInterval(function(){
-    if(!cur||!onScreen()){ stallN=0; return; }
+    if(!cur||!onScreen()||isLive(cur)){ stallN=0; return; }   /* v728: a live view GIF runs on its own timer */
     var t=vid.currentTime||0;
     if(!vid.paused && Math.abs(t-stallLast)<0.01){ stallN++; if(stallN*2000>=STALL_MS){ stallN=0; if(pool.length>1) advance(); } } else stallN=0;
     stallLast=t;
@@ -231,6 +307,8 @@
   window.thrydVideoCard={el:a,url:URL_,
     next:advance,
     pool:function(){return pool.map(function(x){return x.id;});},
+    liveViews:function(){return lvList.map(function(x){return x.id;});},
+    current:function(){return cur&&{id:cur.id,kind:cur.kind,src:isLive(cur)?(lvimg&&lvimg.getAttribute('src')):(vid.currentSrc||vid.src)};},
     rotation:function(){return {order:deck.slice(),i:deckI,current:cur&&cur.id,newest:newestId};},
     home:function(){try{localStorage.removeItem(KEY);}catch(e){}home();syncPlay();},
     moveTo:function(x,y){place(x,y);syncPlay();},
