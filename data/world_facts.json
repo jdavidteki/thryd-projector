@@ -2440,16 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_e29cbe789b",
-"kind": "state",
-"text": "Play hide shu: shu we do now",
-"code": "play.hide(shu);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j3",
-"other": null
-},
-{
 "id": "wt_2a84ad9dc0",
 "kind": "consequence",
 "text": "ripple: play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
@@ -2487,6 +2477,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j4",
+"other": null
+},
+{
+"id": "wt_2f1ffb0896",
+"kind": "consequence",
+"text": "ripple: play.receives(water.shower); play.set('shower', 'on my skin whenever i’m high..hahaha');",
+"code": "play.receives(water.shower); play.set('shower', 'on my skin whenever i’m high..hahaha');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5",
 "other": null
 }
 ],
@@ -6382,16 +6382,6 @@
 ],
 "water": [
 {
-"id": "wt_77fe9e7214",
-"kind": "state",
-"text": "Water arrive sessy: can't you see",
-"code": "water.arrive(sessy);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j13",
-"other": null
-},
-{
 "id": "wf_f96d8d3472",
 "kind": "consequence",
 "text": "The water arrives for Sessy and reaches the family, who now remember a wet floor that morning.",
@@ -6429,6 +6419,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_633d2a1e3b",
+"kind": "state",
+"text": "Water sets shower: on my skin whenever i’m high..hahaha",
+"code": "water.set('shower', 'on my skin whenever i’m high..hahaha');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5",
 "other": null
 }
 ],
@@ -26359,20 +26359,43 @@
 "card": "j4",
 "other": null
 }
+],
+"problem": [
+{
+"id": "wt_a30176bf6e",
+"kind": "state",
+"text": "Problem enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as problem) (strong)",
+"code": "problem.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5",
+"other": null
+}
+],
+"people": [
+{
+"id": "wt_2c8e1cce87",
+"kind": "state",
+"text": "People setcanflies true. (state-only)",
+"code": "people.setcanfly('true');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5",
+"other": null
+},
+{
+"id": "wt_49f084473f",
+"kind": "state",
+"text": "people and true are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "people.setcanfly(true);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5",
+"other": "true"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_3d555b2a3c",
-"ts": "2026-12-14T01:23:15-0500",
-"a": null,
-"b": "ankara",
-"code": "ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'going to be sharing the word');",
-"text": "ripple: ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'going to be sharing the word');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40"
-},
 {
 "id": "wt_e66891a240",
 "ts": "2026-12-14T01:23:15-0500",
@@ -26801,6 +26824,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j4"
+},
+{
+"id": "wt_2f1ffb0896",
+"ts": "2026-12-15T02:31:23-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(water.shower); play.set('shower', 'on my skin whenever i’m high..hahaha');",
+"text": "ripple: play.receives(water.shower); play.set('shower', 'on my skin whenever i’m high..hahaha');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5"
 }
 ],
 "memories": [
@@ -26904,5 +26938,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T02:21:01-0500"
+"updated": "2026-12-15T02:31:25-0500"
 }
