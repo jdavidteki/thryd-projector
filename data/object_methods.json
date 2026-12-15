@@ -84967,7 +84967,8 @@
    "object": "drum",
    "method": "love",
    "args": [
-    "handles"
+    "handles",
+    "hands"
    ],
    "runs": [
     "run-78af48"
@@ -84980,8 +84981,34 @@
     "emoji": "🪙",
     "at": "2026-12-15T01:43:11-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "drum.love(hands)",
+     "emoji": "🔑",
+     "arg": "hands",
+     "run": "run-78af48",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "Hands join circle, hearts drum made.",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
+     "consequence_job": "j5",
+     "resolved": "drum.love(what=handles:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "handles",
+       "from_run": "run-78af48",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "drum.love(handles)",
      "emoji": "🪙",
@@ -84991,12 +85018,12 @@
      "tweets": [],
      "consequence": "A drum at the side of the hall is painted with small hearts, and someone pats its round sides the way you pat a waist.",
      "consequence_job": "j2",
-     "resolved": "drum.love(what=handles:Thing) from j1",
+     "resolved": "drum.love(what=cold:Thing) from j1",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "handles",
+       "instance": "cold",
        "from_run": "run-78af48",
        "from_job": "j1",
        "source": "pick"
@@ -85021,6 +85048,14 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "drum.love",
+     "title": "drum.love(handles)",
+     "run": "run-78af48",
+     "job": "j1",
+     "at": "2026-12-15T01:43:11-05:00",
+     "why": "same method"
+    },
+    {
      "id": "country.love",
      "title": "country.love(jgw)",
      "run": "run-fa5946",
@@ -85042,14 +85077,6 @@
      "run": "run-fa5946",
      "job": "j26",
      "at": "2026-12-13T02:26:16-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "boses.love",
-     "title": "boses.love(sunday)",
-     "run": "run-fa5946",
-     "job": "j22",
-     "at": "2026-12-12T04:54:24-05:00",
      "why": "same method"
     }
    ],
@@ -85594,6 +85621,300 @@
      "run": "run-5a58c4",
      "job": "j58",
      "at": "2026-11-24T18:36:39-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "cold.interactwith": {
+   "object": "cold",
+   "method": "interactwith",
+   "args": [
+    "handles"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j4",
+    "card": "w4",
+    "title": "cold.interactwith(handles)",
+    "emoji": "🧵",
+    "at": "2026-12-15T02:20:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cold.interactwith(handles)",
+     "emoji": "🧵",
+     "arg": "handles",
+     "run": "run-78af48",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "What is wrong with these small small girls of nowadays?",
+       "year": "2023"
+      }
+     ],
+     "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
+     "consequence_job": "j5",
+     "resolved": "cold.interactwith(what=handles:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "handles",
+       "from_run": "run-78af48",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "handles",
+      "first_run": "run-78af48",
+      "first_job": "j1"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "music.interactwith",
+     "title": "music.interactwith(rubochi)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "rubochi.interactwith",
+     "title": "rubochi.interactwith(music)",
+     "run": "run-fa5946",
+     "job": "j51",
+     "at": "2026-12-14T22:14:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.interactwith",
+     "title": "man.interactwith(music)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cover.interactwith",
+     "title": "cover.interactwith(true)",
+     "run": "run-fa5946",
+     "job": "j27",
+     "at": "2026-12-13T02:41:42-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "handles.set": {
+   "object": "handles",
+   "method": "set",
+   "args": [
+    "africans"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j4",
+    "card": "w4",
+    "title": "handles.set(africans)",
+    "emoji": "🧲",
+    "at": "2026-12-15T02:20:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "handles.set(africans)",
+     "emoji": "🧲",
+     "arg": "africans",
+     "run": "run-78af48",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "love handles: africans and the west",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
+     "consequence_job": "j5",
+     "resolved": "handles.set(what=africans:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "africans",
+       "from_run": "run-78af48",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "africans",
+      "first_run": "run-b9b963",
+      "first_job": "j27"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "man.set",
+     "title": "man.set(fully)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yuwa.set",
+     "title": "yuwa.set(place)",
+     "run": "run-fa5946",
+     "job": "j51",
+     "at": "2026-12-14T22:14:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.set",
+     "title": "play.set(click)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "phone.set",
+     "title": "phone.set(fac)",
+     "run": "run-fa5946",
+     "job": "j49",
+     "at": "2026-12-14T21:22:04-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "heart.hide": {
+   "object": "heart",
+   "method": "hide",
+   "args": [
+    "heavy"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j4",
+    "card": "w4",
+    "title": "heart.hide(heavy)",
+    "emoji": "🌀",
+    "at": "2026-12-15T02:20:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "heart.hide(heavy)",
+     "emoji": "🌀",
+     "arg": "heavy",
+     "run": "run-78af48",
+     "job": "j4",
+     "tweets": [
+      {
+       "text": "My heart is heavy tonight. I must speak. I must be heard.",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
+     "consequence_job": "j5",
+     "resolved": "heart.hide(what=heavy:Thing) from j4",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "heavy",
+       "from_run": "run-78af48",
+       "from_job": "j4",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "heavy",
+      "first_run": "run-78af48",
+      "first_job": "j4"
+     }
+    ],
+    "text": "hide(what: Thing)"
+   },
+   "receiver_class": "Feeling",
+   "prior": [
+    {
+     "id": "play.hide",
+     "title": "play.hide(shu)",
+     "run": "run-78af48",
+     "job": "j3",
+     "at": "2026-12-15T01:57:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.hide",
+     "title": "play.hide(cold)",
+     "run": "run-78af48",
+     "job": "j1",
+     "at": "2026-12-15T01:43:11-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.hide",
+     "title": "seniorboys.hide(loooool)",
+     "run": "run-6fb0c0",
+     "job": "j24",
+     "at": "2026-12-07T02:54:57-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.hide",
+     "title": "seniorboys.hide(lola)",
+     "run": "run-6fb0c0",
+     "job": "j23",
+     "at": "2026-12-07T01:27:42-05:00",
      "why": "same method"
     }
    ],
@@ -90385,6 +90706,9 @@
   "code": [
    "code.say"
   ],
+  "cold": [
+   "cold.interactwith"
+  ],
   "collapse": [
    "collapse.receives"
   ],
@@ -90424,11 +90748,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -90502,8 +90826,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -91141,6 +91465,9 @@
   "hand": [
    "hand.go"
   ],
+  "handles": [
+   "handles.set"
+  ],
   "hands": [
    "hands.wash"
   ],
@@ -91180,6 +91507,9 @@
   ],
   "hear_baby_figure": [
    "person.rest"
+  ],
+  "heart": [
+   "heart.hide"
   ],
   "heat": [
    "heat.break"
@@ -92845,9 +93175,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -128933,6 +129263,9 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "heart.hide",
+     "handles.set",
+     "cold.interactwith",
      "play.find",
      "play.give",
      "play.break",
@@ -131008,7 +131341,10 @@
     "saturday.give",
     "play.break",
     "play.give",
-    "play.find"
+    "play.find",
+    "cold.interactwith",
+    "handles.set",
+    "heart.hide"
    ]
   },
   "run-7c51d3": {
@@ -132071,7 +132407,8 @@
   "10c2b1bfaede": {
    "title": "706. a tinge of the blood of jesus on the side 2",
    "funcs": [
-    "glass.set"
+    "glass.set",
+    "heart.hide"
    ],
    "runs": []
   },
@@ -132110,7 +132447,10 @@
     "saturday.give",
     "play.break",
     "play.give",
-    "play.find"
+    "play.find",
+    "cold.interactwith",
+    "handles.set",
+    "heart.hide"
    ],
    "runs": [
     "run-78af48"
@@ -135588,6 +135928,13 @@
    ],
    "runs": []
   },
+  "ca6c76426faf": {
+   "title": "#juniorboys.thryd(jbi)",
+   "funcs": [
+    "cold.interactwith"
+   ],
+   "runs": []
+  },
   "ca80f84a089b": {
    "title": "1203. [[iwytfm]]",
    "funcs": [
@@ -135838,7 +136185,8 @@
     "adaora.give",
     "a_clerk.interactwith",
     "inside.set",
-    "room.meets"
+    "room.meets",
+    "drum.love"
    ],
    "runs": []
   },
@@ -136106,6 +136454,13 @@
    "title": "113. the new fela",
    "funcs": [
     "jol.appear"
+   ],
+   "runs": []
+  },
+  "eaa464d8d089": {
+   "title": "love handles: africans and the west",
+   "funcs": [
+    "handles.set"
    ],
    "runs": []
   },
@@ -137167,6 +137522,9 @@
    "55add5a8d2ed",
    "2c6971a8d401"
   ],
+  "1*JJsBNDrAJOkTDX0czoNNdg.jpeg": [
+   "eaa464d8d089"
+  ],
   "1*COPqQY5I6LpiIxDtcds6UQ.gif": [
    "17efb0cca83d",
    "85872d186ddf"
@@ -138067,6 +138425,9 @@
   ],
   "1*NjvxgpzvlaIyQbyi907O5w.gif": [
    "aa22bc15fb16"
+  ],
+  "1*MrnyiRtOEddbD-xdzrhVLA.jpeg": [
+   "ca6c76426faf"
   ],
   "1*WrFSJNCz11JO3t2O2D_Y-w.gif": [
    "f7873beb34b8"
@@ -140190,6 +140551,9 @@
   "code": [
    "code.say"
   ],
+  "cold": [
+   "cold.interactwith"
+  ],
   "collapse": [
    "collapse.receives"
   ],
@@ -140603,6 +140967,9 @@
   "hand": [
    "hand.go"
   ],
+  "handles": [
+   "handles.set"
+  ],
   "hands": [
    "hands.wash"
   ],
@@ -140624,6 +140991,9 @@
   "hear": [
    "hear.setword",
    "hear.shaking"
+  ],
+  "heart": [
+   "heart.hide"
   ],
   "heat": [
    "heat.break"
@@ -142601,6 +142971,11 @@
   "cup": [],
   "drum": [],
   "saturday": [],
+  "cold": [],
+  "handles": [],
+  "heart": [
+   "Foldable"
+  ],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -143374,7 +143749,10 @@
    "yuwa"
   ],
   "run-78af48": [
+   "cold",
    "drum",
+   "handles",
+   "heart",
    "play",
    "saturday"
   ]
@@ -143406,5 +143784,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T02:06:36-05:00"
+ "updated": "2026-12-15T02:22:06-05:00"
 }

@@ -2440,46 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_f400ff0a46",
-"kind": "state",
-"text": "Play break invite: part of something greater than yourself",
-"code": "play.break(invite);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": null
-},
-{
-"id": "wt_1173aea9df",
-"kind": "state",
-"text": "Play give doubt: don’t have to work",
-"code": "play.give(doubt);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": null
-},
-{
-"id": "wt_ba7be9c13c",
-"kind": "state",
-"text": "Play find supposed: supposed to find in d.c",
-"code": "play.find(supposed);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j3",
-"other": null
-},
-{
-"id": "wt_4453168fa9",
-"kind": "state",
-"text": "Play give awa: are you guys on pacific standard",
-"code": "play.give(awa);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j3",
-"other": null
-},
-{
 "id": "wt_e29cbe789b",
 "kind": "state",
 "text": "Play hide shu: shu we do now",
@@ -2487,6 +2447,46 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j3",
+"other": null
+},
+{
+"id": "wt_2a84ad9dc0",
+"kind": "consequence",
+"text": "ripple: play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
+"code": "play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_5c4b4b2552",
+"kind": "consequence",
+"text": "ripple: play.receives(drum.africans); play.set('africans', 'africans and the west');",
+"code": "play.receives(drum.africans); play.set('africans', 'africans and the west');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_e8e2e6f68e",
+"kind": "consequence",
+"text": "ripple: play.receives(handles.hands); play.set('hands', 'hearts drum made');",
+"code": "play.receives(handles.hands); play.set('hands', 'hearts drum made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_7418e0fbbe",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.state); play.set('state', 'these small small girls of nowadays');",
+"code": "play.receives(cold.state); play.set('state', 'these small small girls of nowadays');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
 "other": null
 }
 ],
@@ -26244,6 +26244,26 @@
 "run": "run-78af48",
 "card": "j1",
 "other": null
+},
+{
+"id": "wt_a573a8c4f1",
+"kind": "consequence",
+"text": "ripple: drum.receives(handles.africans); drum.set('africans', 'africans and the west');",
+"code": "drum.receives(handles.africans); drum.set('africans', 'africans and the west');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_746f823761",
+"kind": "state",
+"text": "Drum love hands: hearts drum made",
+"code": "drum.love(hands);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
 }
 ],
 "actionfilms": [
@@ -26269,75 +26289,79 @@
 "card": "j2",
 "other": null
 }
+],
+"heart": [
+{
+"id": "wt_d904981cf4",
+"kind": "state",
+"text": "Heart hide heavy: must speak. i must be heard",
+"code": "heart.hide(heavy);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+}
+],
+"handles": [
+{
+"id": "wt_db51dc04fd",
+"kind": "state",
+"text": "Handles sets africans: africans and the west",
+"code": "handles.set('africans', 'africans and the west');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+},
+{
+"id": "wt_1532c8da60",
+"kind": "consequence",
+"text": "ripple: handles.receives(drum.hands); handles.set('hands', 'hearts drum made');",
+"code": "handles.receives(drum.hands); handles.set('hands', 'hearts drum made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+}
+],
+"cold": [
+{
+"id": "wt_e10affa7df",
+"kind": "state",
+"text": "Cold interacts with handles.",
+"code": "cold.interactwith(handles);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+}
+],
+"amebo": [
+{
+"id": "wt_7de3d0823a",
+"kind": "state",
+"text": "Amebo enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as amebo) (strong)",
+"code": "amebo.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+}
+],
+"diehard": [
+{
+"id": "wt_9f8e8ff839",
+"kind": "state",
+"text": "Diehard enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as diehard) (strong)",
+"code": "diehard.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_0d2510f436",
-"ts": "2026-12-13T22:08:48-0500",
-"a": null,
-"b": "thirtyminsdelay",
-"code": "thirtyminsdelay.receives(bus.eyes); thirtyminsdelay.set('eyes', 'use eyes see');",
-"text": "ripple: thirtyminsdelay.receives(bus.eyes); thirtyminsdelay.set('eyes', 'use eyes see');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j37"
-},
-{
-"id": "wt_4dd33a29b9",
-"ts": "2026-12-13T22:37:06-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'i love that song, love this song. compose by taves');",
-"text": "ripple: actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'i love that song, love this song. compose by taves');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j38"
-},
-{
-"id": "wt_de116d53c4",
-"ts": "2026-12-13T22:37:06-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(clock.beat); abeokutakodes.set('ashc', 'repetitive');",
-"text": "ripple: abeokutakodes.receives(clock.beat); abeokutakodes.set('ashc', 'repetitive');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j38"
-},
-{
-"id": "wf_aec74185bf",
-"ts": "2026-12-13T23:08:03-0500",
-"a": "notnotnotnotyn_may",
-"b": "notnotnotnotyn_apr",
-"code": "notnotnotnotyn_may.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(notnotnotnotyn_may.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn apr, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wt_a83b276d42",
-"ts": "2026-12-14T01:17:10-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(thryd.abeokutakodes); actual_end_boredom_figure.set('sheks', 'thryd must, thryd confirming, abeokutakodes wow');",
-"text": "ripple: actual_end_boredom_figure.receives(thryd.abeokutakodes); actual_end_boredom_figure.set('sheks', 'thryd must, thryd confirming, abeokutakodes wow');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j39"
-},
-{
-"id": "wt_9a30dd3c72",
-"ts": "2026-12-14T01:23:15-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(abeokutakodes.usually); actual_end_boredom_figure.set('awon', 'going to be sharing the word, thryd confirming, abeokutakodes wow');",
-"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.usually); actual_end_boredom_figure.set('awon', 'going to be sharing the word, thryd confirming, abeokutakodes wow');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40"
-},
 {
 "id": "wt_3d555b2a3c",
 "ts": "2026-12-14T01:23:15-0500",
@@ -26711,6 +26735,72 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j53"
+},
+{
+"id": "wt_2a84ad9dc0",
+"ts": "2026-12-15T02:20:38-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
+"text": "ripple: play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
+},
+{
+"id": "wt_a573a8c4f1",
+"ts": "2026-12-15T02:20:38-0500",
+"a": null,
+"b": "drum",
+"code": "drum.receives(handles.africans); drum.set('africans', 'africans and the west');",
+"text": "ripple: drum.receives(handles.africans); drum.set('africans', 'africans and the west');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
+},
+{
+"id": "wt_5c4b4b2552",
+"ts": "2026-12-15T02:20:38-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(drum.africans); play.set('africans', 'africans and the west');",
+"text": "ripple: play.receives(drum.africans); play.set('africans', 'africans and the west');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
+},
+{
+"id": "wt_1532c8da60",
+"ts": "2026-12-15T02:20:38-0500",
+"a": null,
+"b": "handles",
+"code": "handles.receives(drum.hands); handles.set('hands', 'hearts drum made');",
+"text": "ripple: handles.receives(drum.hands); handles.set('hands', 'hearts drum made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
+},
+{
+"id": "wt_e8e2e6f68e",
+"ts": "2026-12-15T02:20:38-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(handles.hands); play.set('hands', 'hearts drum made');",
+"text": "ripple: play.receives(handles.hands); play.set('hands', 'hearts drum made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
+},
+{
+"id": "wt_7418e0fbbe",
+"ts": "2026-12-15T02:20:38-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.state); play.set('state', 'these small small girls of nowadays');",
+"text": "ripple: play.receives(cold.state); play.set('state', 'these small small girls of nowadays');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
 }
 ],
 "memories": [
@@ -26814,5 +26904,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T01:58:11-0500"
+"updated": "2026-12-15T02:21:01-0500"
 }
