@@ -2822,36 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wt_16ba7c5464",
-"kind": "state",
-"text": "cup and green are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "cup.setcolour(green);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j46",
-"other": "green"
-},
-{
-"id": "wt_1d07828dc7",
-"kind": "state",
-"text": "Cup setname two: handled the cutlasses at a time",
-"code": "cup.setname(two);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j53",
-"other": null
-},
-{
-"id": "wt_35636db209",
-"kind": "func_call",
-"text": "Someone at the projector saw the cup passes over the reverse poverty capital.",
-"code": "cup.passes(reverse_poverty_capital);",
-"author": "projector",
-"run": "run-78af48",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_edb436f3d2",
 "kind": "func_call",
 "text": "Someone at the projector saw the cup meets the laptop.",
@@ -2860,6 +2830,36 @@
 "run": "run-78af48",
 "card": "w13",
 "other": null
+},
+{
+"id": "wt_9722e5629b",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject and called cup.setname(what=two:Thing) from j53, first seated in run-fa5946 j53.",
+"code": "cup.setname('two');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
+"other": null
+},
+{
+"id": "wt_f5a17a4143",
+"kind": "state",
+"text": "Cup setnames two. (state-only)",
+"code": "cup.setname('two');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_502bc43f6c",
+"kind": "state",
+"text": "cup and two are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "cup.setname('two');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j16",
+"other": "two"
 },
 {
 "id": "wt_9a530635c7",
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wt_1efddbfebf",
-"kind": "func_call",
-"text": "The ats hears it (because person.rest(what=car:Thing) from j47).",
-"code": "ats.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_e1260d9c19",
 "kind": "func_call",
 "text": "The ats hears it (because person.rest(what=car:Thing) from j47).",
@@ -4275,6 +4265,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w54",
+"other": null
+},
+{
+"id": "wt_0730c45230",
+"kind": "func_call",
+"text": "The ats hears it (because cup.setname(what=two:Thing) from j53).",
+"code": "ats.hears(cooler_subject, 'setname');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 },
 {
@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_c007e503b8",
-"kind": "consequence",
-"text": "The sessy leaves with a Danfo stuck third note with Titi's name and 'hand' on it, 9:40pm.",
-"code": "danfo_stuck_third.interactwith(sessy){ sessy.receives(danfo_stuck_third.hand); sessy.remembers(titi, 'hand'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j9",
-"other": "danfo_stuck_third"
-},
-{
 "id": "wf_b3223d6934",
 "kind": "consequence",
 "text": "The sessy now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -4843,6 +4833,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j49",
+"other": null
+},
+{
+"id": "wt_94cb435dd7",
+"kind": "state",
+"text": "Sessy enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as sessy) (strong)",
+"code": "sessy.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15",
 "other": null
 }
 ],
@@ -12304,46 +12304,6 @@
 ],
 "person": [
 {
-"id": "wt_8fa3585d84",
-"kind": "state",
-"text": "Person stops for car: a pause in what they were doing. (strong)",
-"code": "person.rest('car');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j48",
-"other": null
-},
-{
-"id": "wt_cbfe590be7",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn dec figure and called person.rest(what=car:Thing) from j47, first seated in run-788e05 j4.",
-"code": "person.rest('car');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
-"id": "wt_85fbfc6930",
-"kind": "func_call",
-"text": "Someone at the projector tapped the pain suffering figure and called person.rest(what=car:Thing) from j47, first seated in run-788e05 j4.",
-"code": "person.rest('car');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
-"id": "wt_fc31fa20c5",
-"kind": "func_call",
-"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=rubochi:Thing) from j52, first seated in run-788e05 j4.",
-"code": "person.rest('rubochi');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_3c25d7fd7d",
 "kind": "state",
 "text": "Person stops for rubochi: a pause in what they were doing. (light)",
@@ -12351,6 +12311,46 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j40",
+"other": null
+},
+{
+"id": "wt_1c06e4f1f8",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
+"code": "person.rest('voice');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
+"other": null
+},
+{
+"id": "wt_6cbe07478d",
+"kind": "state",
+"text": "Person stops for a voice: a pause in what they were doing. (strong)",
+"code": "person.rest('voice');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_4a365076f7",
+"kind": "func_call",
+"text": "Someone at the projector tapped the reverse poverty capital figure and called person.rest(what=bta:Thing) from j15, first seated in run-788e05 j4.",
+"code": "person.rest('bta');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
+"other": null
+},
+{
+"id": "wt_3ad359bd13",
+"kind": "state",
+"text": "Person stops for bta: a pause in what they were doing. (strong)",
+"code": "person.rest('bta');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j16",
 "other": null
 }
 ],
@@ -17054,16 +17054,6 @@
 ],
 "anyway": [
 {
-"id": "wt_e71a114258",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_3675cbcd2e",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
@@ -17101,6 +17091,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w6",
+"other": null
+},
+{
+"id": "wt_946e714325",
+"kind": "func_call",
+"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "anyway.hears(cooler_subject, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -17150,16 +17150,6 @@
 ],
 "baba": [
 {
-"id": "wt_e49257eec9",
-"kind": "func_call",
-"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "baba.hears(cooler_subject, 'rest');",
-"author": "projector",
-"run": "run-788e05",
-"card": "w4",
-"other": null
-},
-{
 "id": "wt_ca8baa8e28",
 "kind": "func_call",
 "text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
@@ -17198,6 +17188,16 @@
 "run": "run-fa5946",
 "card": "w6",
 "other": null
+},
+{
+"id": "wt_1c8bfb41f1",
+"kind": "func_call",
+"text": "The baba hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "baba.hears(cooler_subject, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
+"other": null
 }
 ],
 "ojuelegba_bus_stop_subject_second": [
@@ -17225,16 +17225,6 @@
 }
 ],
 "because": [
-{
-"id": "wt_35afbf5a67",
-"kind": "func_call",
-"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "because.hears(true_love_figure, 'rest');",
-"author": "projector",
-"run": "run-175d",
-"card": "w12",
-"other": null
-},
 {
 "id": "wt_cae357a489",
 "kind": "func_call",
@@ -17273,6 +17263,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w6",
+"other": null
+},
+{
+"id": "wt_70ee4b0d8b",
+"kind": "func_call",
+"text": "The because hears it (because person.rest(what=voice:Thing) from j21).",
+"code": "because.hears(cooler_subject, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -23908,16 +23908,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_80fe9489eb",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=car:Thing) from j47).",
-"code": "abeokutakodes.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_5dc6d568a6",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=car:Thing) from j47).",
@@ -23955,6 +23945,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w54",
+"other": null
+},
+{
+"id": "wt_d324787d42",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because cup.setname(what=two:Thing) from j53).",
+"code": "abeokutakodes.hears(cooler_subject, 'setname');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -25546,16 +25546,6 @@
 ],
 "ankara": [
 {
-"id": "wt_c95e47a77e",
-"kind": "func_call",
-"text": "The ankara hears it (because person.rest(what=car:Thing) from j47).",
-"code": "ankara.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_b34d189c07",
 "kind": "func_call",
 "text": "The ankara hears it (because person.rest(what=car:Thing) from j47).",
@@ -25593,6 +25583,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w54",
+"other": null
+},
+{
+"id": "wt_b535ace25c",
+"kind": "func_call",
+"text": "The ankara hears it (because cup.setname(what=two:Thing) from j53).",
+"code": "ankara.hears(cooler_subject, 'setname');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -26356,16 +26356,6 @@
 ],
 "drum": [
 {
-"id": "wt_5835617e68",
-"kind": "state",
-"text": "Drum love handles: hearts drum made",
-"code": "drum.love(handles);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j1",
-"other": null
-},
-{
 "id": "wt_a573a8c4f1",
 "kind": "consequence",
 "text": "ripple: drum.receives(handles.africans); drum.set('africans', 'africans and the west');",
@@ -26403,6 +26393,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j8",
+"other": null
+},
+{
+"id": "wt_19f03453e9",
+"kind": "func_call",
+"text": "The drum hears it (because person.rest(what=bta:Thing) from j15).",
+"code": "drum.hears(reverse_poverty_capital_figure, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -26482,19 +26482,19 @@
 "run": "run-78af48",
 "card": "j8",
 "other": null
+},
+{
+"id": "wt_060350c9d3",
+"kind": "func_call",
+"text": "The handles hears it (because person.rest(what=bta:Thing) from j15).",
+"code": "handles.hears(reverse_poverty_capital_figure, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
+"other": null
 }
 ],
 "cold": [
-{
-"id": "wt_979224ef4b",
-"kind": "consequence",
-"text": "ripple: cold.receives(seniorboys.jgt); cold.set('play', 'of us!!!!! how dare you!!!! seniorboys');",
-"code": "cold.receives(seniorboys.jgt); cold.set('play', 'of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j14",
-"other": null
-},
 {
 "id": "wt_d9f27ebf04",
 "kind": "consequence",
@@ -26533,6 +26533,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_9e6875f397",
+"kind": "func_call",
+"text": "The cold hears it (because person.rest(what=bta:Thing) from j15).",
+"code": "cold.hears(reverse_poverty_capital_figure, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -27194,5 +27204,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T07:43:19-0500"
+"updated": "2026-12-15T07:51:55-0500"
 }
