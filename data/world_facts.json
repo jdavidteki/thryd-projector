@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_2a84ad9dc0",
-"kind": "consequence",
-"text": "ripple: play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
-"code": "play.receives(heart.heavy); play.set('heavy', 'must speak. i must be heard');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4",
-"other": null
-},
-{
-"id": "wt_5c4b4b2552",
-"kind": "consequence",
-"text": "ripple: play.receives(drum.africans); play.set('africans', 'africans and the west');",
-"code": "play.receives(drum.africans); play.set('africans', 'africans and the west');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4",
-"other": null
-},
-{
 "id": "wt_e8e2e6f68e",
 "kind": "consequence",
 "text": "ripple: play.receives(handles.hands); play.set('hands', 'hearts drum made');",
@@ -2487,6 +2467,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5",
+"other": null
+},
+{
+"id": "wt_6ab740061b",
+"kind": "consequence",
+"text": "ripple: play.receives(handles.state); play.set('state', 'voice so familiar yet so foreign');",
+"code": "play.receives(handles.state); play.set('state', 'voice so familiar yet so foreign');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": null
+},
+{
+"id": "wt_6c959c8e2f",
+"kind": "consequence",
+"text": "ripple: play.receives(oyinboman.love); play.set('love', 'take freedoms - hmm oyinboman- well');",
+"code": "play.receives(oyinboman.love); play.set('love', 'take freedoms - hmm oyinboman- well');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
 "other": null
 }
 ],
@@ -3926,16 +3926,6 @@
 ],
 "oyinboman": [
 {
-"id": "wf_710d62fd27",
-"kind": "consequence",
-"text": "The oyinboman leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "diss.interactwith(oyinboman){ oyinboman.receives(diss.envelope); oyinboman.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "diss"
-},
-{
 "id": "wt_4c346d626e",
 "kind": "state",
 "text": "Oyinboman tucks fresh: oyinboman something fresh",
@@ -3973,6 +3963,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j4",
+"other": null
+},
+{
+"id": "wt_bbbc6aa6a3",
+"kind": "state",
+"text": "Oyinboman hide love: take freedoms - hmm oyinboman- well",
+"code": "oyinboman.hide(love);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
 "other": null
 }
 ],
@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wt_62e7f92e0c",
-"kind": "func_call",
-"text": "The cleacky hears it (because titi.let(what=finish:Thing) from j13).",
-"code": "cleacky.hears(laptop, 'let');",
-"author": "projector",
-"run": "run-g1-B",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_620a042c7b",
 "kind": "func_call",
 "text": "The cleacky hears it (because folake.draw(what=lines:Thing) from j11).",
@@ -6749,6 +6739,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j32",
+"other": null
+},
+{
+"id": "wt_919ae29078",
+"kind": "state",
+"text": "Cleacky enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as cleacky) (strong)",
+"code": "cleacky.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
 "other": null
 }
 ],
@@ -26322,6 +26322,16 @@
 "run": "run-78af48",
 "card": "j4",
 "other": null
+},
+{
+"id": "wt_8f94ffb335",
+"kind": "state",
+"text": "Handles interacts with drum.",
+"code": "handles.interactwith(drum);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": null
 }
 ],
 "cold": [
@@ -26346,6 +26356,26 @@
 "run": "run-78af48",
 "card": "j4",
 "other": null
+},
+{
+"id": "wt_e2faef3249",
+"kind": "state",
+"text": "Amebo setnames folake. (state-only)",
+"code": "amebo.setname('folake');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": null
+},
+{
+"id": "wt_11c276f9f2",
+"kind": "state",
+"text": "amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "amebo.setname(folake);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "folake"
 }
 ],
 "diehard": [
@@ -26393,31 +26423,21 @@
 "card": "j5",
 "other": "true"
 }
+],
+"dailyloud": [
+{
+"id": "wt_ffcc54e204",
+"kind": "state",
+"text": "Dailyloud enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as dailyloud) (strong)",
+"code": "dailyloud.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_e66891a240",
-"ts": "2026-12-14T01:23:15-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(ankara.awon); ats.set('awon', 'going to be sharing the word');",
-"text": "ripple: ats.receives(ankara.awon); ats.set('awon', 'going to be sharing the word');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40"
-},
-{
-"id": "wt_8ad602754d",
-"ts": "2026-12-14T01:23:15-0500",
-"a": null,
-"b": "music",
-"code": "music.receives(phone.bbygeh); music.set('bbygeh', 'is now tapping on her iphone');",
-"text": "ripple: music.receives(phone.bbygeh); music.set('bbygeh', 'is now tapping on her iphone');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40"
-},
 {
 "id": "wt_272e8013f3",
 "ts": "2026-12-14T01:50:07-0500",
@@ -26835,6 +26855,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5"
+},
+{
+"id": "wt_6ab740061b",
+"ts": "2026-12-15T02:44:45-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(handles.state); play.set('state', 'voice so familiar yet so foreign');",
+"text": "ripple: play.receives(handles.state); play.set('state', 'voice so familiar yet so foreign');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wt_6c959c8e2f",
+"ts": "2026-12-15T02:44:45-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(oyinboman.love); play.set('love', 'take freedoms - hmm oyinboman- well');",
+"text": "ripple: play.receives(oyinboman.love); play.set('love', 'take freedoms - hmm oyinboman- well');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -26938,5 +26980,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T02:31:25-0500"
+"updated": "2026-12-15T02:45:27-0500"
 }
