@@ -63386,7 +63386,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "c335392fd6",
+   "head": "7a3e313647",
    "commits": [
     {
      "id": "875aa69831",
@@ -64633,7 +64633,7 @@
      }
     },
     {
-     "id": "c335392fd6",
+     "id": "7a3e313647",
      "parent": "2dae0d70b3",
      "branch": "run-78af48",
      "job": "j16",
@@ -64801,9 +64801,105 @@
         "code": "handles.hears(json_life_subject, 'look');",
         "scope": "ripple",
         "cause_id": "wt_02d6f5ba15"
+       },
+       {
+        "id": "wt_9516c9e7e4",
+        "object": "cup",
+        "kind": "func_call",
+        "code": "cup.setname('bta');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_d90e44cc23",
+        "object": "cold",
+        "kind": "func_call",
+        "code": "cold.hears(cup, 'setname');",
+        "scope": "ripple",
+        "cause_id": "wt_9516c9e7e4"
+       },
+       {
+        "id": "wt_2766514131",
+        "object": "drum",
+        "kind": "func_call",
+        "code": "drum.hears(cup, 'setname');",
+        "scope": "ripple",
+        "cause_id": "wt_9516c9e7e4"
+       },
+       {
+        "id": "wt_8395f50bef",
+        "object": "handles",
+        "kind": "func_call",
+        "code": "handles.hears(cup, 'setname');",
+        "scope": "ripple",
+        "cause_id": "wt_9516c9e7e4"
+       },
+       {
+        "id": "wt_60c7f82636",
+        "object": "cup",
+        "kind": "state",
+        "code": "cup.setname('bta');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2ab42af6e1",
+        "object": "cup",
+        "kind": "state",
+        "code": "cup.setname('bta');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_59b3d51ede",
+        "object": "saturday",
+        "kind": "func_call",
+        "code": "saturday.give('gam');",
+        "scope": "env",
+        "cause_id": null
+       },
+       {
+        "id": "wt_ace6a39655",
+        "object": "cold",
+        "kind": "func_call",
+        "code": "cold.hears(cut2, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_59b3d51ede"
+       },
+       {
+        "id": "wt_878a7013f2",
+        "object": "drum",
+        "kind": "func_call",
+        "code": "drum.hears(cut2, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_59b3d51ede"
+       },
+       {
+        "id": "wt_74ca8acba2",
+        "object": "handles",
+        "kind": "func_call",
+        "code": "handles.hears(cut2, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_59b3d51ede"
+       },
+       {
+        "id": "wt_342aa7cf7c",
+        "object": "saturday",
+        "kind": "state",
+        "code": "saturday.give('gam');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bfea544c69",
+        "object": "saturday",
+        "kind": "state",
+        "code": "saturday.give('gam');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 20,
+      "facts_total": 32,
       "functions": [],
       "instances": []
      }
@@ -64845,8 +64941,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "c335392fd6"
+  "run-78af48": "7a3e313647"
  },
  "commits": 541,
- "updated": "2026-12-15T08:49:26-05:00"
+ "updated": "2026-12-15T08:50:23-05:00"
 }
