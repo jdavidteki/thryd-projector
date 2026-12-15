@@ -46,7 +46,7 @@ test('v720: speed steps 0.25x-4x and next-agenda token', async () => {
   const idx = JSON.parse(fs.readFileSync(new URL('../data/replays/index.json', import.meta.url)));
   assert.ok(idx['run-0bd7c0']);
   for (const t of Object.values(idx)) { const d = JSON.parse(fs.readFileSync(new URL('../data/replays/'+t+'.json', import.meta.url)));
-    for (const s of d.steps) if (s.gif) assert.ok(fs.existsSync(new URL('../'+s.gif, import.meta.url)), s.gif); }
+    for (const s of d.steps) if (s.gif) assert.ok(/^https:\/\/jdavidteki\.github\.io\/thryd-media(-2)?\//.test(s.gif) || fs.existsSync(new URL('../'+s.gif, import.meta.url)), s.gif); } // v734: live-view GIFs live in the thryd-media repos since 10 Dec
 });
 
 test('v722: reading-time estimate and no #thryd send button in mirror', async () => {
@@ -59,4 +59,32 @@ test('v722: reading-time estimate and no #thryd send button in mirror', async ()
   assert.ok(m.readingMs({prompt: long}) > 40000);
   const src = fs.readFileSync(new URL('../assets/mirror.js', import.meta.url), 'utf8');
   assert.ok(!src.includes('arp-send'));
+});
+
+test('v733/v734: MIRROR list includes the live in-progress agenda first, newest first', async () => {
+  const fs = await import('node:fs'); const assert = (await import('node:assert/strict')).default;
+  const ag = JSON.parse(fs.readFileSync(new URL('../data/replays/agendas.json', import.meta.url)));
+  const rec = JSON.parse(fs.readFileSync(new URL('../data/replays/recent.json', import.meta.url)));
+  const idx = JSON.parse(fs.readFileSync(new URL('../data/replays/index.json', import.meta.url)));
+  assert.ok(ag.length >= 42, 'every previously listed agenda is kept');
+  assert.equal(ag[0].run, 'run-78af48'); assert.notEqual(ag[0].status, 'locked');
+  assert.equal(rec[0], ag[0].token); assert.equal(idx['run-78af48'], ag[0].token);
+  assert.deepEqual(rec, ag.map(a => a.token));
+  const t = ag.map(a => Date.parse(a.played)); for (let k = 1; k < t.length; k++) assert.ok(t[k - 1] >= t[k], 'newest first');
+  for (const a of ag) { assert.ok(['live', 'in progress', 'locked'].includes(a.status), a.run + ' status'); assert.ok(fs.existsSync(new URL('../data/replays/' + a.token + '.json', import.meta.url)), a.token); }
+  assert.ok(ag.some(a => a.run === 'run-fa5946'));
+});
+
+test('v733/v734: auto-update pipeline and front-end refresh', async () => {
+  const fs = await import('node:fs'); const assert = (await import('node:assert/strict')).default;
+  const sync = fs.readFileSync(new URL('../tools/mirror_sync.py', import.meta.url), 'utf8');
+  assert.match(sync, /build_replay\.py/); assert.match(sync, /in progress/);
+  const watch = fs.readFileSync(new URL('../tools/mirror_watch.sh', import.meta.url), 'utf8');
+  assert.match(watch, /mirror_sync\.py/); assert.match(watch, /data\/replays/);
+  assert.ok(!watch.split('\n').some(l => /git push/.test(l) && /--force| -f\b/.test(l)));
+  const src = fs.readFileSync(new URL('../assets/mirror.js', import.meta.url), 'utf8');
+  assert.match(src, /function fresh\(/); assert.match(src, /cache:'no-store'/);
+  assert.match(src, /LIST_POLL_MS=60000/); assert.match(src, /setInterval\(pollList,LIST_POLL_MS\)/);
+  assert.match(src, /startListPoll\(\)/); assert.match(src, /stopListPoll\(\)/);
+  assert.match(src, /locked and in-progress agendas/);
 });

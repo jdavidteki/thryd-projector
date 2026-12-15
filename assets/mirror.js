@@ -1,4 +1,4 @@
-/* #thryd MIRROR (v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
+/* #thryd MIRROR (v734: open MIRROR re-reads the agenda list every 60 s and redraws an open picker in place; v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
    [[god]] panel centred over the stage on autopilot: seat line, card, picked lines, typed code typing into the input,
    sent ✓, story-map dots s → Hold, ⏪ ⏸ ⏩, scrub, speed 0.25x-4x, notes, Fork from here, lock recap, auto-continue. */
 (function(root){
@@ -256,8 +256,16 @@ function loadRec(){var pa=fetch(fresh('data/replays/agendas.json'),{cache:'no-st
   var pr=fetch(fresh('data/replays/recent.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(x){if(Array.isArray(x)&&x.length)REC=x;return REC;});
   return Promise.all([pa,pr]).then(function(){return REC;});}
 function agStatus(x){var st=x&&x.status;if(!st)return '';return st==='live'?'● live':st;}
-function open(){var t=tokenFrom(cur());if(!t)return false;hideDemo();if(!el)build();loadRec();load(t);return true;}
-function close(){if(G){G.remove();G=null;}clearTimeout(timer);cancelCd();document.removeEventListener('keydown',onKey);if(el){el.remove();el=null;}document.body.classList.remove('arp-on');}
+// v734: while MIRROR is open, re-read the agenda list every 60 s (cache-busted). If it changed, REC/AG update and an open
+// agenda picker is redrawn in place, so a newly created agenda shows up without a reload. The replay being watched is never reloaded.
+var LIST_POLL_MS=60000,listPoll=0;
+function sigOf(){return JSON.stringify(REC)+'|'+JSON.stringify(AG.map(function(a){return [a.token,a.status,a.jobs,a.played];}));}
+function refreshPicker(){var m=el&&$('.arp-picker');if(!m)return;var top=m.scrollTop;m.remove();pickerDraw();var n=$('.arp-picker');if(n)n.scrollTop=top;}
+function pollList(){if(!el||document.hidden)return;var before=sigOf();loadRec().then(function(){if(!el)return;if(sigOf()!==before)refreshPicker();});}
+function startListPoll(){if(!listPoll)listPoll=setInterval(pollList,LIST_POLL_MS);}
+function stopListPoll(){clearInterval(listPoll);listPoll=0;}
+function open(){var t=tokenFrom(cur());if(!t)return false;hideDemo();if(!el)build();loadRec();load(t);startListPoll();return true;}
+function close(){if(G){G.remove();G=null;}clearTimeout(timer);cancelCd();document.removeEventListener('keydown',onKey);stopListPoll();if(el){el.remove();el=null;}document.body.classList.remove('arp-on');}
 root.ThrydAgendaReplay={wants:wants,open:open,close:close,api:api};
 // header menu: the REPLAY item is now MIRROR and opens the most recent mirror; LIVE leaves it.
 window.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#modes [data-m]');if(!b)return;
