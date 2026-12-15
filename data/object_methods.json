@@ -81827,15 +81827,15 @@
      ],
      "consequence": "The boys gather at the gate, and Tob, the quiet one, stands closest to the van with his eyes on Flo across the path.",
      "consequence_job": "j29",
-     "resolved": "tob.love(act=wait:Action) from j28",
+     "resolved": "tob.love(act=wait:Action) from j5",
      "injected": [
       {
        "param": "act",
        "class": "Action",
        "instance": "wait",
-       "from_run": "run-fa5946",
-       "from_job": "j28",
-       "source": "pick"
+       "from_run": "run-cb805f",
+       "from_job": "j5",
+       "source": "original"
       }
      ]
     }
@@ -81925,12 +81925,12 @@
      ],
      "consequence": "What just happened: You are watching from the second-floor landing when the yard spills out to the gate.",
      "consequence_job": "j30",
-     "resolved": "ats.appear(what=police:Thing) from j29",
+     "resolved": "ats.appear(what=abeokutakodesashc:Thing) from j29",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "police",
+       "instance": "abeokutakodesashc",
        "from_run": "run-fa5946",
        "from_job": "j29",
        "source": "pick"
@@ -83877,15 +83877,15 @@
      ],
      "consequence": "What just happened: Down in the hall the exercise book lies open on the karaoke box when the old man from the fourth floor leans over your shoulder and starts teaching you the words of a pop song he swears he heard before anyone.",
      "consequence_job": "j51",
-     "resolved": "man.interactwith(where=music:Place) from j50",
+     "resolved": "man.interactwith(where=church:Place) from j47",
      "injected": [
       {
        "param": "where",
        "class": "Place",
-       "instance": "music",
+       "instance": "church",
        "from_run": "run-fa5946",
-       "from_job": "j50",
-       "source": "pick"
+       "from_job": "j47",
+       "source": "typed"
       }
      ]
     }
@@ -84099,6 +84099,210 @@
    ],
    "faded": false,
    "last_run": "run-fa5946"
+  },
+  "rubochi.interactwith": {
+   "object": "rubochi",
+   "method": "interactwith",
+   "args": [
+    "music"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j51",
+    "card": "w51",
+    "title": "rubochi.interactwith(music)",
+    "emoji": "🥾",
+    "at": "2026-12-14T22:14:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "rubochi.interactwith(music)",
+     "emoji": "🥾",
+     "arg": "music",
+     "run": "run-fa5946",
+     "job": "j51",
+     "tweets": [
+      {
+       "text": "what’s about to play? i’m scared.",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: You take the microphone from the kid and your thumb hovers over the karaoke box, and honestly you are scared of whatever it decides to play.",
+     "consequence_job": "j52",
+     "resolved": "rubochi.interactwith(where=music:Place) from j51",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "music",
+       "from_run": "run-fa5946",
+       "from_job": "j51",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "where",
+      "class": "Place",
+      "default": "music",
+      "first_run": "run-fa5946",
+      "first_job": "j33"
+     }
+    ],
+    "text": "interactwith(where: Place)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "man.interactwith",
+     "title": "man.interactwith(music)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cover.interactwith",
+     "title": "cover.interactwith(true)",
+     "run": "run-fa5946",
+     "job": "j27",
+     "at": "2026-12-13T02:41:42-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mfiamm.interactwith",
+     "title": "mfiamm.interactwith(story)",
+     "run": "run-fa5946",
+     "job": "j14",
+     "at": "2026-12-11T23:44:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mouth_big_figure.interactwith",
+     "title": "mouth_big_figure.interactwith(story)",
+     "run": "run-fa5946",
+     "job": "j8",
+     "at": "2026-12-11T19:52:53-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "yuwa.set": {
+   "object": "yuwa",
+   "method": "set",
+   "args": [
+    "place"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j51",
+    "card": "w51",
+    "title": "yuwa.set(place)",
+    "emoji": "🥢",
+    "at": "2026-12-14T22:14:48-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "yuwa.set(place)",
+     "emoji": "🥢",
+     "arg": "place",
+     "run": "run-fa5946",
+     "job": "j51",
+     "tweets": [
+      {
+       "text": "- you know dat place [[when]] him tok",
+       "year": "2024"
+      },
+      {
+       "text": "- anada round of slap for the man",
+       "year": "2024"
+      },
+      {
+       "text": "- i see yuwa about to [[play]]",
+       "year": "2025"
+      }
+     ],
+     "consequence": "Little Yuwa climbs onto a chair with the microphone, and you know that look on her face, the one that means the whole hall is about to hear her.",
+     "consequence_job": "j52",
+     "resolved": "yuwa.set(what=place:Thing) from j51",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "place",
+       "from_run": "run-fa5946",
+       "from_job": "j51",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "place",
+      "first_run": "run-fa5946",
+      "first_job": "j51"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "play.set",
+     "title": "play.set(click)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "phone.set",
+     "title": "phone.set(fac)",
+     "run": "run-fa5946",
+     "job": "j49",
+     "at": "2026-12-14T21:22:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.set",
+     "title": "man.set(car)",
+     "run": "run-fa5946",
+     "job": "j47",
+     "at": "2026-12-14T04:45:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "rubochi.set",
+     "title": "rubochi.set(hall)",
+     "run": "run-fa5946",
+     "job": "j44",
+     "at": "2026-12-14T03:32:14-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -90272,9 +90476,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -90776,7 +90980,8 @@
    "rossand4achelfriends.ispregnant"
   ],
   "rubochi": [
-   "rubochi.set"
+   "rubochi.set",
+   "rubochi.interactwith"
   ],
   "russian": [
    "russian.mobs"
@@ -91585,7 +91790,8 @@
    "yupepu.tucks"
   ],
   "yuwa": [
-   "yuwa.best"
+   "yuwa.best",
+   "yuwa.set"
   ],
   "yvsfdl": [
    "yvsfdl.receives"
@@ -117132,6 +117338,8 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "yuwa.set",
+     "rubochi.interactwith",
      "play.set",
      "man.sing",
      "man.interactwith",
@@ -121218,6 +121426,8 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "yuwa.set",
+     "rubochi.interactwith",
      "play.set",
      "man.sing",
      "man.interactwith",
@@ -124822,6 +125032,7 @@
     "from": "485d26cf4e79",
     "title": "1006. like asake and kendrick lamar",
     "funcs": [
+     "yuwa.set",
      "mjon.set",
      "juniorboys.receives"
     ]
@@ -125861,6 +126072,7 @@
     "from": "6c37fd6233f2",
     "title": "1016. i don hack this content [[thitg]]",
     "funcs": [
+     "yuwa.set",
      "thryd.set"
     ]
    }
@@ -126477,6 +126689,26 @@
      "lola.sigh",
      "god.give",
      "family.hide"
+    ]
+   }
+  ],
+  "uncle_will_smith_figure": [
+   {
+    "scope": "safe",
+    "from": "498f5e0a531b",
+    "title": "uncle will smith and aunty shalewa",
+    "funcs": [
+     "yuwa.set"
+    ]
+   }
+  ],
+  "uncle_will_smith_subject": [
+   {
+    "scope": "safe",
+    "from": "498f5e0a531b",
+    "title": "uncle will smith and aunty shalewa",
+    "funcs": [
+     "yuwa.set"
     ]
    }
   ],
@@ -129753,7 +129985,9 @@
     "music.appear",
     "man.interactwith",
     "man.sing",
-    "play.set"
+    "play.set",
+    "rubochi.interactwith",
+    "yuwa.set"
    ]
   },
   "run-febe": {
@@ -129981,7 +130215,9 @@
     "music.appear",
     "man.interactwith",
     "man.sing",
-    "play.set"
+    "play.set",
+    "rubochi.interactwith",
+    "yuwa.set"
    ],
    "runs": [
     "run-fa5946"
@@ -130868,6 +131104,13 @@
    ],
    "runs": []
   },
+  "361ca3c3202f": {
+   "title": "act like you got some sense",
+   "funcs": [
+    "rubochi.interactwith"
+   ],
+   "runs": []
+  },
   "3689371d2c44": {
    "title": "1116. indomie and egg",
    "funcs": [
@@ -131202,7 +131445,8 @@
    "title": "1006. like asake and kendrick lamar",
    "funcs": [
     "juniorboys.receives",
-    "mjon.set"
+    "mjon.set",
+    "yuwa.set"
    ],
    "runs": []
   },
@@ -131236,6 +131480,13 @@
     "wynwood.interactwith",
     "temptation.love",
     "bird.interactwith"
+   ],
+   "runs": []
+  },
+  "498f5e0a531b": {
+   "title": "uncle will smith and aunty shalewa",
+   "funcs": [
+    "yuwa.set"
    ],
    "runs": []
   },
@@ -131902,7 +132153,8 @@
   "6c37fd6233f2": {
    "title": "1016. i don hack this content [[thitg]]",
    "funcs": [
-    "thryd.set"
+    "thryd.set",
+    "yuwa.set"
    ],
    "runs": []
   },
@@ -135950,6 +136202,9 @@
   "1*IgR3gyTF6KivLRlzlbTRQw.gif": [
    "9c302576045c"
   ],
+  "1*O8Km2S6lfIvd_X8-eysr7w.jpeg": [
+   "361ca3c3202f"
+  ],
   "1*_BZ_4dYEZGMebJgk4seauA.gif": [
    "ca0834ea259c"
   ],
@@ -136256,6 +136511,12 @@
   ],
   "1*xt41WEalgZcfl6JVFB_txQ.gif": [
    "48d2b68e2eb3"
+  ],
+  "1*NiYcm2oCKXN31Kp26GyYAw.gif": [
+   "498f5e0a531b"
+  ],
+  "1*oO8anP9vsYyPSH6I-OKVmA.jpeg": [
+   "498f5e0a531b"
   ],
   "1*g-lEb2NgBAu07OiOjlViTw.gif": [
    "447f42f463a5"
@@ -137316,6 +137577,12 @@
    "runs": [],
    "safes": [
     "4e42e2aec04b"
+   ]
+  },
+  "1*NiYcm2oCKXN31Kp26GyYAw.gif": {
+   "runs": [],
+   "safes": [
+    "498f5e0a531b"
    ]
   },
   "1*guof_R97CRfy3EqokG8qaQ.gif": {
@@ -139389,7 +139656,8 @@
    "rossand4achelfriends.ispregnant"
   ],
   "rubochi": [
-   "rubochi.set"
+   "rubochi.set",
+   "rubochi.interactwith"
   ],
   "russian": [
    "russian.mobs"
@@ -139937,7 +140205,8 @@
    "yupepu.tucks"
   ],
   "yuwa": [
-   "yuwa.best"
+   "yuwa.best",
+   "yuwa.set"
   ],
   "yvsfdl": [
    "yvsfdl.receives"
@@ -141386,7 +141655,8 @@
    "twgs",
    "wait",
    "wall",
-   "yorubbbygehinny"
+   "yorubbbygehinny",
+   "yuwa"
   ]
  },
  "gc": {
@@ -141415,5 +141685,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T22:14:48-05:00"
+ "updated": "2026-12-14T22:15:49-05:00"
 }
