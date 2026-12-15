@@ -7201,7 +7201,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "4d58ac90cf",
+   "head": "ee9321e265",
    "commits": [
     {
      "id": "85c87cb225",
@@ -13714,7 +13714,7 @@
      }
     },
     {
-     "id": "4d58ac90cf",
+     "id": "ee9321e265",
      "parent": "2494e6cb90",
      "branch": "run-0bd7c0",
      "job": "j40",
@@ -13810,9 +13810,89 @@
         "code": "titi.receives('tob');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_446403a2a1",
+        "object": "titi",
+        "kind": "func_call",
+        "code": "titi.listen('music');",
+        "scope": "env",
+        "cause_id": null
+       },
+       {
+        "id": "wt_11ee6235a7",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(laptop, 'listen');",
+        "scope": "ripple",
+        "cause_id": "wt_446403a2a1"
+       },
+       {
+        "id": "wt_66d0f16900",
+        "object": "ankara",
+        "kind": "func_call",
+        "code": "ankara.hears(laptop, 'listen');",
+        "scope": "ripple",
+        "cause_id": "wt_446403a2a1"
+       },
+       {
+        "id": "wt_9f2f475d8d",
+        "object": "ats",
+        "kind": "func_call",
+        "code": "ats.hears(laptop, 'listen');",
+        "scope": "ripple",
+        "cause_id": "wt_446403a2a1"
+       },
+       {
+        "id": "wt_6f839f2a81",
+        "object": "titi",
+        "kind": "state",
+        "code": "titi.listen('music');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fc31fa20c5",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('rubochi');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_0a6a771c34",
+        "object": "tie",
+        "kind": "func_call",
+        "code": "tie.hears(good_pastor_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_fc31fa20c5"
+       },
+       {
+        "id": "wt_330f9e5698",
+        "object": "abeokutakodes",
+        "kind": "func_call",
+        "code": "abeokutakodes.hears(good_pastor_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_fc31fa20c5"
+       },
+       {
+        "id": "wt_a9d080db59",
+        "object": "ankara",
+        "kind": "func_call",
+        "code": "ankara.hears(good_pastor_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_fc31fa20c5"
+       },
+       {
+        "id": "wt_3c25d7fd7d",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('rubochi');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 11,
+      "facts_total": 21,
       "functions": [],
       "instances": []
      }
@@ -16301,7 +16381,7 @@
   },
   "run-fa5946": {
    "forked_from": "safe:0387a0088f62",
-   "head": "ea43a3e71c",
+   "head": "4d575ef003",
    "commits": [
     {
      "id": "eedea48d29",
@@ -20041,16 +20121,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "slippercover",
-        "Thing"
-       ],
-       [
-        "hold",
-        "Action"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -20131,14 +20202,6 @@
        }
       ],
       "instances": [
-       [
-        "jgw",
-        "Thing"
-       ],
-       [
-        "capitalism",
-        "Thing"
-       ],
        [
         "code",
         "Thing"
@@ -21764,6 +21827,140 @@
        ],
        [
         "rubochi",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "4d575ef003",
+     "parent": "ea43a3e71c",
+     "branch": "run-fa5946",
+     "job": "j53",
+     "at": "2026-12-15T00:51:31-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_752c994e47",
+        "object": "music",
+        "kind": "state",
+        "code": "music.receives(rubochi.hall);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_221d760420",
+        "object": "phone",
+        "kind": "consequence",
+        "code": "phone.receives(music.hall); phone.set('kiss', 'last time! set the update, place for the students of rubochi');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1d07828dc7",
+        "object": "cup",
+        "kind": "state",
+        "code": "cup.setname(two);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_46e22ff8ea",
+        "object": "green",
+        "kind": "consequence",
+        "code": "green.receives(cup.two); green.set('two', 'handled the cutlasses at a time');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1cc4141463",
+        "object": "notnotnotnotyn_apr_figure",
+        "kind": "consequence",
+        "code": "notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5499e8531f",
+        "object": "yaba_bookshop",
+        "kind": "consequence",
+        "code": "yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a52bf9089e",
+        "object": "kunle",
+        "kind": "state",
+        "code": "kunle.setcolour(bisola);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_396c0fd0f7",
+        "object": "music",
+        "kind": "consequence",
+        "code": "music.receives(kunle.bisola); music.set('bbygeh', 'longer africans, place for the students of rubochi');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_66a8259826",
+        "object": "women",
+        "kind": "state",
+        "code": "women.appear(aliens);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_713a6f7b04",
+        "object": "music",
+        "kind": "consequence",
+        "code": "music.receives(women.aliens); music.set('hall', 'are put off by strong women');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 10,
+      "functions": [
+       {
+        "func": "music.receives",
+        "title": "music.receives(rubochi.hall)",
+        "op": "call"
+       },
+       {
+        "func": "cup.setname",
+        "title": "cup.setname(two)",
+        "op": "define"
+       },
+       {
+        "func": "kunle.setcolour",
+        "title": "kunle.setcolour(bisola)",
+        "op": "define"
+       },
+       {
+        "func": "women.appear",
+        "title": "women.appear(aliens)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "rubochihall",
+        "Thing"
+       ],
+       [
+        "two",
+        "Thing"
+       ],
+       [
+        "bisola",
+        "Person"
+       ],
+       [
+        "aliens",
         "Thing"
        ]
       ]
@@ -63112,9 +63309,9 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "1efc9a3f81",
-  "run-0bd7c0": "4d58ac90cf",
+  "run-0bd7c0": "ee9321e265",
   "run-ff3591": "fd4dae5a08",
-  "run-fa5946": "ea43a3e71c",
+  "run-fa5946": "4d575ef003",
   "run-bd649b": "30c7bb6f36",
   "run-9e59ca": "59f544b8d8",
   "run-5a58c4": "98a1d231d4",
@@ -63143,6 +63340,6 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73"
  },
- "commits": 524,
- "updated": "2026-12-14T22:34:47-05:00"
+ "commits": 525,
+ "updated": "2026-12-15T00:53:08-05:00"
 }

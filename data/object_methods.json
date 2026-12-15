@@ -74093,10 +74093,12 @@
    "object": "music",
    "method": "receives",
    "args": [
-    "inside.bta"
+    "inside.bta",
+    "rubochi.hall"
    ],
    "runs": [
-    "run-0bd7c0"
+    "run-0bd7c0",
+    "run-fa5946"
    ],
    "defined": {
     "run": "run-0bd7c0",
@@ -74106,8 +74108,34 @@
     "emoji": "🚲",
     "at": "2026-12-10T04:06:02-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "music.receives(rubochi.hall)",
+     "emoji": "🧧",
+     "arg": "rubochi.hall",
+     "run": "run-fa5946",
+     "job": "j53",
+     "tweets": [
+      {
+       "text": "- this is the last #time! set the update",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: The hawker opens his box of old island pop cassettes on the hall table and pushes one into the battery radio, and the first song playing pulls the whole hall toward the speaker.",
+     "consequence_job": "j54",
+     "resolved": "music.receives(what=rubochihall:Thing) from j53",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "rubochihall",
+       "from_run": "run-fa5946",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "music.receives(inside.bta)",
      "emoji": "🚲",
@@ -74147,40 +74175,40 @@
    "receiver_class": "Place",
    "prior": [
     {
-     "id": "lagos.receives",
-     "title": "lagos.receives(inside.bta)",
-     "run": "run-0bd7c0",
-     "job": "j24",
-     "at": "2026-12-10T03:48:53-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.receives",
-     "title": "thryd.receives(seniorboys.name)",
-     "run": "run-0bd7c0",
-     "job": "j23",
-     "at": "2026-12-10T03:06:49-05:00",
-     "why": "same method"
-    },
-    {
      "id": "home.receives",
-     "title": "home.receives(agbada.state)",
-     "run": "run-0bd7c0",
-     "job": "j22",
-     "at": "2026-12-10T02:44:15-05:00",
+     "title": "home.receives(music.state)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
      "why": "same method"
     },
     {
-     "id": "wife.receives",
-     "title": "wife.receives(agbada.zuzu)",
-     "run": "run-0bd7c0",
-     "job": "j21",
-     "at": "2026-12-10T02:25:06-05:00",
+     "id": "song.receives",
+     "title": "song.receives(abeokutakodes.sheks)",
+     "run": "run-fa5946",
+     "job": "j38",
+     "at": "2026-12-13T22:37:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "inside.receives",
+     "title": "inside.receives(abeokutakodes.awa)",
+     "run": "run-fa5946",
+     "job": "j36",
+     "at": "2026-12-13T21:40:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "kmb.receives",
+     "title": "kmb.receives(slipper.cover)",
+     "run": "run-fa5946",
+     "job": "j34",
+     "at": "2026-12-13T20:47:16-05:00",
      "why": "same method"
     }
    ],
    "faded": false,
-   "last_run": "run-0bd7c0"
+   "last_run": "run-fa5946"
   },
   "safe.set": {
    "object": "safe",
@@ -82526,15 +82554,15 @@
      ],
      "consequence": "What just happened: You are halfway down the stairs from your second-floor door when a dusty box of old love-ballad cassettes turns up at the gate, left by the visitors from abroad, and half the yard gathers to look at it.",
      "consequence_job": "j35",
-     "resolved": "kmb.receives(what=slippercover:Thing) from j34",
+     "resolved": "kmb.receives(what=michaelbolton:Thing) from j33",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "slippercover",
+       "instance": "michaelbolton",
        "from_run": "run-fa5946",
-       "from_job": "j34",
-       "source": "pick"
+       "from_job": "j33",
+       "source": "typed"
       }
      ]
     }
@@ -82632,7 +82660,7 @@
        "instance": "hold",
        "from_run": "run-fa5946",
        "from_job": "j34",
-       "source": "pick"
+       "source": "original"
       }
      ]
     }
@@ -82722,15 +82750,15 @@
      ],
      "consequence": "What just happened: You are halfway down the stairs from your second-floor door when a dusty box of old love-ballad cassettes turns up at the gate, left by the visitors from abroad, and half the yard gathers to look at it.",
      "consequence_job": "j35",
-     "resolved": "wall.ispregnant(what=slippercover:Thing) from j34",
+     "resolved": "wall.ispregnant(what=michaelbolton:Thing) from j33",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "slippercover",
+       "instance": "michaelbolton",
        "from_run": "run-fa5946",
-       "from_job": "j34",
-       "source": "pick"
+       "from_job": "j33",
+       "source": "typed"
       }
      ]
     }
@@ -82787,12 +82815,12 @@
      ],
      "consequence": "What just happened: You're standing at the yard table with Titi when a hawker turns up at the gate with a box of old love-song cassettes and a little speaker, and half the yard drifts over to look.",
      "consequence_job": "j36",
-     "resolved": "country.love(what=jgw:Thing) from j35",
+     "resolved": "country.love(what=code:Thing) from j35",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "jgw",
+       "instance": "code",
        "from_run": "run-fa5946",
        "from_job": "j35",
        "source": "pick"
@@ -82880,12 +82908,12 @@
      "tweets": [],
      "consequence": "What just happened: You're standing at the yard table with Titi when a hawker turns up at the gate with a box of old love-song cassettes and a little speaker, and half the yard drifts over to look.",
      "consequence_job": "j36",
-     "resolved": "rossand4achelfriends.ispregnant(what=capitalism:Thing) from j35",
+     "resolved": "rossand4achelfriends.ispregnant(what=code:Thing) from j35",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "capitalism",
+       "instance": "code",
        "from_run": "run-fa5946",
        "from_job": "j35",
        "source": "pick"
@@ -84521,6 +84549,308 @@
      "run": "run-fa5946",
      "job": "j14",
      "at": "2026-12-11T23:44:06-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-fa5946"
+  },
+  "cup.setname": {
+   "object": "cup",
+   "method": "setname",
+   "args": [
+    "two"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j53",
+    "card": "w53",
+    "title": "cup.setname(two)",
+    "emoji": "🎟️",
+    "at": "2026-12-15T00:51:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cup.setname(two)",
+     "emoji": "🎟️",
+     "arg": "two",
+     "run": "run-fa5946",
+     "job": "j53",
+     "tweets": [
+      {
+       "text": "only one or two students per class handled the cutlasses at a time.",
+       "year": "2023"
+      }
+     ],
+     "consequence": "Someone sets out just two plastic cups by the microphone, one marked for each singer, and the rule becomes plain: only two voices at a time.",
+     "consequence_job": "j54",
+     "resolved": "cup.setname(what=two:Thing) from j53",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "two",
+       "from_run": "run-fa5946",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "two",
+      "first_run": "run-10dc",
+      "first_job": "j21"
+     }
+    ],
+    "text": "setname(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "man.set",
+     "title": "man.set(fully)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "yuwa.set",
+     "title": "yuwa.set(place)",
+     "run": "run-fa5946",
+     "job": "j51",
+     "at": "2026-12-14T22:14:48-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "play.set",
+     "title": "play.set(click)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "phone.set",
+     "title": "phone.set(fac)",
+     "run": "run-fa5946",
+     "job": "j49",
+     "at": "2026-12-14T21:22:04-05:00",
+     "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-fa5946"
+  },
+  "kunle.setcolour": {
+   "object": "kunle",
+   "method": "setcolour",
+   "args": [
+    "bisola"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j53",
+    "card": "w53",
+    "title": "kunle.setcolour(bisola)",
+    "emoji": "🛝",
+    "at": "2026-12-15T00:51:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "kunle.setcolour(bisola)",
+     "emoji": "🛝",
+     "arg": "bisola",
+     "run": "run-fa5946",
+     "job": "j53",
+     "tweets": [
+      {
+       "text": "Kunle · Bisola · Uncle Dele · Mama Blue · Kazeem · Ronke · Titi",
+       "year": "2026"
+      },
+      {
+       "text": "#juniorgirls - shebi i teh you say e no go last - yinmu",
+       "year": "2025"
+      },
+      {
+       "text": "“come, walk with me.” she grabbed yoki’s hands and ushered him up.",
+       "year": "2022"
+      }
+     ],
+     "consequence": "Kunle arrives late with Bisola, and she is wearing a bright sundress that makes half the aunties turn around.",
+     "consequence_job": "j54",
+     "resolved": "kunle.setcolour(who=bisola:Person) from j53",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "bisola",
+       "from_run": "run-fa5946",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "bisola",
+      "first_run": "run-fa5946",
+      "first_job": "j53"
+     }
+    ],
+    "text": "setcolour(who: Person)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "man.set",
+     "title": "man.set(fully)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "yuwa.set",
+     "title": "yuwa.set(place)",
+     "run": "run-fa5946",
+     "job": "j51",
+     "at": "2026-12-14T22:14:48-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "play.set",
+     "title": "play.set(click)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "phone.set",
+     "title": "phone.set(fac)",
+     "run": "run-fa5946",
+     "job": "j49",
+     "at": "2026-12-14T21:22:04-05:00",
+     "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-fa5946"
+  },
+  "women.appear": {
+   "object": "women",
+   "method": "appear",
+   "args": [
+    "aliens"
+   ],
+   "runs": [
+    "run-fa5946"
+   ],
+   "defined": {
+    "run": "run-fa5946",
+    "job": "j53",
+    "card": "w53",
+    "title": "women.appear(aliens)",
+    "emoji": "📫",
+    "at": "2026-12-15T00:51:31-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "women.appear(aliens)",
+     "emoji": "📫",
+     "arg": "aliens",
+     "run": "run-fa5946",
+     "job": "j53",
+     "tweets": [
+      {
+       "text": "even aliens are put off by strong women",
+       "year": "2024"
+      }
+     ],
+     "consequence": "The women of the building take over the karaoke box all at once, and the men drift toward the walls as if a ship had landed.",
+     "consequence_job": "j54",
+     "resolved": "women.appear(what=aliens:Thing) from j53",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "aliens",
+       "from_run": "run-fa5946",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "aliens",
+      "first_run": "run-fa5946",
+      "first_job": "j53"
+     }
+    ],
+    "text": "appear(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "jol.appear",
+     "title": "jol.appear(play)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "music.appear",
+     "title": "music.appear(create)",
+     "run": "run-fa5946",
+     "job": "j48",
+     "at": "2026-12-14T20:49:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.appear",
+     "title": "abeokutakodes.appear(usually)",
+     "run": "run-fa5946",
+     "job": "j40",
+     "at": "2026-12-14T01:23:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wait.appear",
+     "title": "wait.appear(code)",
+     "run": "run-fa5946",
+     "job": "j35",
+     "at": "2026-12-13T21:01:37-05:00",
      "why": "same method"
     }
    ],
@@ -89350,10 +89680,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
+   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -89427,6 +89758,7 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
+   "cup.setname",
    "person.rest"
   ],
   "cooler_subject_sixth": [
@@ -89467,6 +89799,9 @@
   "crime": [
    "crime.know"
   ],
+  "cup": [
+   "cup.setname"
+  ],
   "daddy": [
    "daddy.freeze",
    "daddy.set",
@@ -89483,7 +89818,8 @@
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "danfo_stuck_halfway_subject_fourth": [
    "person.rest"
@@ -89754,7 +90090,8 @@
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "family_compound_ikorodu_subject_fifth": [
    "taiwo.interactwith"
@@ -90391,14 +90728,16 @@
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "kunle_b70200": [
    "kunle.teach",
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "la": [
    "la.pooohhhh"
@@ -90452,6 +90791,9 @@
   ],
   "lehgeet": [
    "lehgeet.ni"
+  ],
+  "lekki_pharmacy_subject": [
+   "cup.setname"
   ],
   "lekki_pharmacy_subject_fourth": [
    "person.rest"
@@ -90700,9 +91042,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -91246,7 +91588,8 @@
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "say": [
    "say.ehn",
@@ -91512,7 +91855,8 @@
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "tea_bread_stall_subject_sixth": [
    "titi.go",
@@ -91723,6 +92067,9 @@
   "top_deck_charter_subject_fifth": [
    "person.rest"
   ],
+  "top_deck_charter_subject_second": [
+   "cup.setname"
+  ],
   "total": [
    "total.awards"
   ],
@@ -91743,9 +92090,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -91941,7 +92288,8 @@
    "person.rest"
   ],
   "women": [
-   "women.interactwith"
+   "women.interactwith",
+   "women.appear"
   ],
   "world": [
    "world.interactwith",
@@ -99985,6 +100333,7 @@
     "from": "0edd03763978",
     "title": "1215. how to [[bring down dollar]]",
     "funcs": [
+     "music.receives",
      "see.why",
      "court.order"
     ]
@@ -103367,6 +103716,16 @@
      "jesus.give",
      "seniorboys.break",
      "god.hide"
+    ]
+   }
+  ],
+  "even_aliens_put_figure": [
+   {
+    "scope": "safe",
+    "from": "de8d7561e86b",
+    "title": "even aliens are put off by strong women",
+    "funcs": [
+     "women.appear"
     ]
    }
   ],
@@ -114024,6 +114383,16 @@
     ]
    }
   ],
+  "meet_wilsons_figure": [
+   {
+    "scope": "safe",
+    "from": "febee1902ffb",
+    "title": "606. the divorce",
+    "funcs": [
+     "kunle.setcolour"
+    ]
+   }
+  ],
   "mellie_grant": [
    {
     "scope": "safe",
@@ -117663,6 +118032,9 @@
     "scope": "run",
     "from": "run-fa5946",
     "funcs": [
+     "women.appear",
+     "kunle.setcolour",
+     "cup.setname",
      "music.interactwith",
      "jol.appear",
      "yuwa.set",
@@ -117739,6 +118111,7 @@
      "eiti.give",
      "man.set",
      "key.set",
+     "music.receives",
      "abeokutakodes.set",
      "inside.receives",
      "juniorboys.set",
@@ -121768,6 +122141,9 @@
     "from": "0387a0088f62",
     "title": "1125. e say na vibrant emotions 🤣🤣🤣",
     "funcs": [
+     "women.appear",
+     "kunle.setcolour",
+     "cup.setname",
      "music.interactwith",
      "jol.appear",
      "yuwa.set",
@@ -121844,6 +122220,7 @@
      "eiti.give",
      "man.set",
      "key.set",
+     "music.receives",
      "abeokutakodes.set",
      "inside.receives",
      "juniorboys.set",
@@ -130280,6 +130657,7 @@
     "juniorboys.set",
     "inside.receives",
     "abeokutakodes.set",
+    "music.receives",
     "key.set",
     "man.set",
     "eiti.give",
@@ -130355,7 +130733,10 @@
     "rubochi.interactwith",
     "yuwa.set",
     "jol.appear",
-    "music.interactwith"
+    "music.interactwith",
+    "cup.setname",
+    "kunle.setcolour",
+    "women.appear"
    ]
   },
   "run-febe": {
@@ -130512,6 +130893,7 @@
     "juniorboys.set",
     "inside.receives",
     "abeokutakodes.set",
+    "music.receives",
     "key.set",
     "man.set",
     "eiti.give",
@@ -130587,7 +130969,10 @@
     "rubochi.interactwith",
     "yuwa.set",
     "jol.appear",
-    "music.interactwith"
+    "music.interactwith",
+    "cup.setname",
+    "kunle.setcolour",
+    "women.appear"
    ],
    "runs": [
     "run-fa5946"
@@ -130858,7 +131243,8 @@
    "title": "1215. how to [[bring down dollar]]",
    "funcs": [
     "court.order",
-    "see.why"
+    "see.why",
+    "music.receives"
    ],
    "runs": []
   },
@@ -131069,6 +131455,13 @@
    "title": "shazam is the sound of love",
    "funcs": [
     "mamaronke.give"
+   ],
+   "runs": []
+  },
+  "197406755044": {
+   "title": "higherups: introduction",
+   "funcs": [
+    "kunle.setcolour"
    ],
    "runs": []
   },
@@ -131878,6 +132271,13 @@
    "title": "817. 2037",
    "funcs": [
     "global.ritual"
+   ],
+   "runs": []
+  },
+  "4a9be5373be8": {
+   "title": "juniorboys.thryd(jbk)",
+   "funcs": [
+    "cup.setname"
    ],
    "runs": []
   },
@@ -134358,7 +134758,8 @@
     "seniorboys.interactwith",
     "freak.tell",
     "seniorboys.hope",
-    "freak.interactwith"
+    "freak.interactwith",
+    "kunle.setcolour"
    ],
    "runs": []
   },
@@ -134684,6 +135085,13 @@
    "title": "319. everybody wins",
    "funcs": [
     "used.awa"
+   ],
+   "runs": []
+  },
+  "de8d7561e86b": {
+   "title": "even aliens are put off by strong women",
+   "funcs": [
+    "women.appear"
    ],
    "runs": []
   },
@@ -135421,6 +135829,13 @@
     "run-bd649b"
    ]
   },
+  "febee1902ffb": {
+   "title": "606. the divorce",
+   "funcs": [
+    "kunle.setcolour"
+   ],
+   "runs": []
+  },
   "ff1f490885fd": {
    "title": "1215. keep the machine running",
    "funcs": [
@@ -135576,6 +135991,9 @@
    "76e4b260debb",
    "24d3f1fa5ad1",
    "18bf0d97a456"
+  ],
+  "1*owPS0prj_FTgtMHAIbnVBw.png": [
+   "197406755044"
   ],
   "1*_3FqfK7xbEWVsrP8jZeMGw.gif": [
    "926f937cb3f9",
@@ -136045,6 +136463,9 @@
   "1*keZm5SUlKULmE8G8_QretA.gif": [
    "508b79e66f05"
   ],
+  "1*GYpiSKoFJ9QnZK8l6mQ-vQ.gif": [
+   "febee1902ffb"
+  ],
   "1*URiYsW3-nkTqkmX-GsiZTA.gif": [
    "058a1a2478c5"
   ],
@@ -136101,6 +136522,9 @@
   "1*HIfj-krVIExjXU9EacJ5og.gif": [
    "0977d3f9e44f",
    "80e79c072224"
+  ],
+  "1*QJbLPni6359X7yo0XCxWtA.gif": [
+   "de8d7561e86b"
   ],
   "1*jkOJ3-zVLwoLv7NL2iPkDQ.gif": [
    "85872d186ddf"
@@ -136209,6 +136633,9 @@
   ],
   "1*EGfa3VQWdL61AGY_DW56zA.gif": [
    "fbb6af08827a"
+  ],
+  "1*phvORRHd_uDEfAn-zKzgvQ.jpeg": [
+   "4a9be5373be8"
   ],
   "1*0HKzcRgix1a5OGd1A0a8wQ.gif": [
    "f7e4071d1b3a"
@@ -138114,6 +138541,12 @@
     "935d7092bb8a"
    ]
   },
+  "1*GYpiSKoFJ9QnZK8l6mQ-vQ.gif": {
+   "runs": [],
+   "safes": [
+    "febee1902ffb"
+   ]
+  },
   "1*H3ALorbzXYVmueNxa4R3bw.gif": {
    "runs": [],
    "safes": [
@@ -138278,6 +138711,12 @@
    "runs": [],
    "safes": [
     "f1b3962ddaf6"
+   ]
+  },
+  "1*QJbLPni6359X7yo0XCxWtA.gif": {
+   "runs": [],
+   "safes": [
+    "de8d7561e86b"
    ]
   },
   "1*tEEjsS1MUAX4nhCYV8m-eQ.gif": {
@@ -138950,6 +139389,9 @@
   "crime": [
    "crime.know"
   ],
+  "cup": [
+   "cup.setname"
+  ],
   "daddy": [
    "daddy.freeze",
    "daddy.set",
@@ -139532,7 +139974,8 @@
    "kunle.mix",
    "kunle.have",
    "kunle.read",
-   "kunle.walk"
+   "kunle.walk",
+   "kunle.setcolour"
   ],
   "la": [
    "la.pooohhhh"
@@ -140546,7 +140989,8 @@
    "woman.setname"
   ],
   "women": [
-   "women.interactwith"
+   "women.interactwith",
+   "women.appear"
   ],
   "world": [
    "world.interactwith",
@@ -141289,6 +141733,7 @@
   "clock": [],
   "rubochi": [],
   "play": [],
+  "cup": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -142017,6 +142462,7 @@
    "cooler",
    "country",
    "cover",
+   "cup",
    "defensive",
    "eiti",
    "funmi",
@@ -142028,6 +142474,7 @@
    "juniorboys",
    "key",
    "kmb",
+   "kunle",
    "letter",
    "lie",
    "man",
@@ -142055,6 +142502,7 @@
    "twgs",
    "wait",
    "wall",
+   "women",
    "yorubbbygehinny",
    "yuwa"
   ]
@@ -142085,5 +142533,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T22:48:57-05:00"
+ "updated": "2026-12-15T00:54:05-05:00"
 }

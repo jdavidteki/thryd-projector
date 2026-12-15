@@ -644,16 +644,6 @@
 ],
 "yaba_bookshop": [
 {
-"id": "wf_ef2a1edaed",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
-"code": "called.interactwith(yaba_bookshop){ yaba_bookshop.receives(called.envelope); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "called"
-},
-{
 "id": "wf_82dd04bc5e",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the senator receipt at the yaba bookshop, and Bisola reads the name twice.",
@@ -662,6 +652,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "people_scene"
+},
+{
+"id": "wt_5499e8531f",
+"kind": "consequence",
+"text": "ripple: yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
+"code": "yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
+"other": null
 },
 {
 "id": "wt_ad3997f7d4",
@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wf_957c60ab53",
-"kind": "consequence",
-"text": "The tie leaves with a Morir note with Kunle's name and 'container number' on it.",
-"code": "morir.interactwith(tie){ tie.receives(morir.number); tie.remembers(kunle, 'container number'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "morir"
-},
-{
 "id": "wt_38ae24eca2",
 "kind": "func_call",
 "text": "Someone at the projector saw the tie gets tangled up with the notnotnotnotyn dec figure.",
@@ -2243,6 +2233,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w48",
+"other": null
+},
+{
+"id": "wt_0a6a771c34",
+"kind": "func_call",
+"text": "The tie hears it (because person.rest(what=rubochi:Thing) from j52).",
+"code": "tie.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
 "other": null
 }
 ],
@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wt_93d830848b",
-"kind": "func_call",
-"text": "Someone at the projector saw the cup arrives at the yaba bookshop.",
-"code": "cup.arrivesat(yaba_bookshop);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w16",
-"other": null
-},
-{
 "id": "wf_2e247d7014",
 "kind": "consequence",
 "text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
@@ -2860,6 +2850,16 @@
 "run": "run-fa5946",
 "card": "j46",
 "other": "green"
+},
+{
+"id": "wt_1d07828dc7",
+"kind": "state",
+"text": "Cup setname two: handled the cutlasses at a time",
+"code": "cup.setname(two);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
+"other": null
 },
 {
 "id": "wt_9a530635c7",
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wt_e66891a240",
-"kind": "consequence",
-"text": "ripple: ats.receives(ankara.awon); ats.set('awon', 'going to be sharing the word');",
-"code": "ats.receives(ankara.awon); ats.set('awon', 'going to be sharing the word');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_9f19447718",
 "kind": "func_call",
 "text": "The ats hears it (because person.rest(what=bbygeh:Thing) from j40).",
@@ -4275,6 +4265,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w48",
+"other": null
+},
+{
+"id": "wt_9f2f475d8d",
+"kind": "func_call",
+"text": "The ats hears it (because titi.listen(where=music:Place) from j51).",
+"code": "ats.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
 "other": null
 },
 {
@@ -11370,16 +11370,6 @@
 ],
 "phone": [
 {
-"id": "wt_db85798dc0",
-"kind": "consequence",
-"text": "ripple: phone.receives(man.state); phone.set('kiss', 'old man teaching me pop lyrics');",
-"code": "phone.receives(man.state); phone.set('kiss', 'old man teaching me pop lyrics');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j50",
-"other": null
-},
-{
 "id": "wt_da05bbdf6f",
 "kind": "consequence",
 "text": "ripple: phone.receives(home.state); phone.set('state', 'home to nigeria after m.i.l tour');",
@@ -11407,6 +11397,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j52",
+"other": null
+},
+{
+"id": "wt_221d760420",
+"kind": "consequence",
+"text": "ripple: phone.receives(music.hall); phone.set('kiss', 'last time! set the update, place for the students of rubochi');",
+"code": "phone.receives(music.hall); phone.set('kiss', 'last time! set the update, place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
 "other": null
 },
 {
@@ -12230,26 +12230,6 @@
 ],
 "titi": [
 {
-"id": "wt_31efe9f582",
-"kind": "state",
-"text": "titi and true are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
-"code": "titi.ispregnant(true);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j27",
-"other": "true"
-},
-{
-"id": "wt_ebd496a62e",
-"kind": "state",
-"text": "Titi straights averageblackwomanweight. (state-only)",
-"code": "titi.straight('averageblackwomanweight');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j31",
-"other": null
-},
-{
 "id": "wt_e32116b269",
 "kind": "state",
 "text": "titi and averageblackwomanweight are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
@@ -12278,6 +12258,26 @@
 "run": "run-fa5946",
 "card": "j51",
 "other": "true"
+},
+{
+"id": "wt_446403a2a1",
+"kind": "func_call",
+"text": "Someone at the projector tapped the laptop and called titi.listen(where=music:Place) from j51 from its safe, first seated in run-g1-B j12.",
+"code": "titi.listen('music');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_6f839f2a81",
+"kind": "state",
+"text": "Titi listens music out loud; the people nearby hear it. (light)",
+"code": "titi.listen('music');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": null
 }
 ],
 "discover_river_niger_figure": [
@@ -12303,26 +12303,6 @@
 }
 ],
 "person": [
-{
-"id": "wt_0275f70164",
-"kind": "state",
-"text": "Person stops for bbygeh: a pause in what they were doing. (strong)",
-"code": "person.rest('bbygeh');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j41",
-"other": null
-},
-{
-"id": "wt_20de491c51",
-"kind": "func_call",
-"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=car:Thing) from j47, first seated in run-788e05 j4.",
-"code": "person.rest('car');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
 {
 "id": "wt_8fa3585d84",
 "kind": "state",
@@ -12351,6 +12331,26 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w48",
+"other": null
+},
+{
+"id": "wt_fc31fa20c5",
+"kind": "func_call",
+"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=rubochi:Thing) from j52, first seated in run-788e05 j4.",
+"code": "person.rest('rubochi');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_3c25d7fd7d",
+"kind": "state",
+"text": "Person stops for rubochi: a pause in what they were doing. (light)",
+"code": "person.rest('rubochi');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
 "other": null
 }
 ],
@@ -17258,16 +17258,6 @@
 ],
 "notnotnotnotyn_apr_figure": [
 {
-"id": "wt_73e4a2395b",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn apr figure gets tangled up with the can model hear.",
-"code": "notnotnotnotyn_apr_figure.interactwith(can_model_hear);",
-"author": "projector",
-"run": "run-ff3591",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_52ddab04b5",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn apr figure arrives at the cooler.",
@@ -17305,6 +17295,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w23",
+"other": null
+},
+{
+"id": "wt_1cc4141463",
+"kind": "consequence",
+"text": "ripple: notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
+"code": "notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
 "other": null
 }
 ],
@@ -17356,16 +17356,6 @@
 ],
 "kunle": [
 {
-"id": "wt_6e47abe177",
-"kind": "consequence",
-"text": "The shopkeeper grants it, and Kunle is seen doing what Kunle came to do.",
-"code": "kunle.interactwith(the_shopkeeper){ kunle.set('to_finish_a_job_exactly', 'yes: The shopkeeper grants it, and Kunle is seen doing what Kunle came to do.'); }",
-"author": "cos",
-"run": "run-2716",
-"card": "p18",
-"other": "shopkeeper"
-},
-{
 "id": "wt_57b7721033",
 "kind": "consequence",
 "text": "The paper warms in his hand, and nobody asks for it back.",
@@ -17403,6 +17393,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_a52bf9089e",
+"kind": "state",
+"text": "Kunle setcolour bisola: longer africans",
+"code": "kunle.setcolour(bisola);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
 "other": null
 }
 ],
@@ -19175,6 +19175,16 @@
 "author": "cos",
 "run": "run-2716",
 "card": "j9",
+"other": null
+},
+{
+"id": "wt_66a8259826",
+"kind": "state",
+"text": "Women appear aliens: are put off by strong women",
+"code": "women.appear(aliens);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
 "other": null
 }
 ],
@@ -23818,26 +23828,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_eea1680482",
-"kind": "state",
-"text": "Abeokutakodes appear usually: going to be sharing the word",
-"code": "abeokutakodes.appear(usually);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40",
-"other": null
-},
-{
-"id": "wt_d272c57eff",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=bbygeh:Thing) from j40).",
-"code": "abeokutakodes.hears(cardi_king_women_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w41",
-"other": null
-},
-{
 "id": "wt_276bb88852",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=car:Thing) from j47).",
@@ -23865,6 +23855,26 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w48",
+"other": null
+},
+{
+"id": "wt_11ee6235a7",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because titi.listen(where=music:Place) from j51).",
+"code": "abeokutakodes.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_330f9e5698",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=rubochi:Thing) from j52).",
+"code": "abeokutakodes.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
 "other": null
 }
 ],
@@ -24426,36 +24436,6 @@
 ],
 "music": [
 {
-"id": "wt_67fca1ce90",
-"kind": "consequence",
-"text": "ripple: music.receives(wall.state); music.set('kiss', 'kids, kiss through phone, man is going to kee me');",
-"code": "music.receives(wall.state); music.set('kiss', 'kids, kiss through phone, man is going to kee me');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j50",
-"other": null
-},
-{
-"id": "wt_d70d461a87",
-"kind": "consequence",
-"text": "ripple: music.receives(yuwa.place); music.set('hall', '- i see yuwa about to, place for the students of rubochi');",
-"code": "music.receives(yuwa.place); music.set('hall', '- i see yuwa about to, place for the students of rubochi');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j51",
-"other": null
-},
-{
-"id": "wt_4dffcd6a66",
-"kind": "state",
-"text": "Music interacts with rubochi.",
-"code": "music.interactwith(rubochi);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j52",
-"other": null
-},
-{
 "id": "wt_b82c6e279a",
 "kind": "consequence",
 "text": "ripple: music.receives(jol.play); music.set('bbygeh', 'u i can slaaap you! wo, place for the students of rubochi');",
@@ -24473,6 +24453,36 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j52",
+"other": null
+},
+{
+"id": "wt_752c994e47",
+"kind": "state",
+"text": "Music receives rubochi.hall.",
+"code": "music.receives(rubochi.hall);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
+"other": null
+},
+{
+"id": "wt_396c0fd0f7",
+"kind": "consequence",
+"text": "ripple: music.receives(kunle.bisola); music.set('bbygeh', 'longer africans, place for the students of rubochi');",
+"code": "music.receives(kunle.bisola); music.set('bbygeh', 'longer africans, place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
+"other": null
+},
+{
+"id": "wt_713a6f7b04",
+"kind": "consequence",
+"text": "ripple: music.receives(women.aliens); music.set('hall', 'are put off by strong women');",
+"code": "music.receives(women.aliens); music.set('hall', 'are put off by strong women');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
 "other": null
 }
 ],
@@ -25446,26 +25456,6 @@
 ],
 "ankara": [
 {
-"id": "wt_3d555b2a3c",
-"kind": "consequence",
-"text": "ripple: ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'going to be sharing the word');",
-"code": "ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'going to be sharing the word');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40",
-"other": null
-},
-{
-"id": "wt_9eab5ce50f",
-"kind": "func_call",
-"text": "The ankara hears it (because person.rest(what=bbygeh:Thing) from j40).",
-"code": "ankara.hears(cardi_king_women_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w41",
-"other": null
-},
-{
 "id": "wt_0ce52a006a",
 "kind": "func_call",
 "text": "The ankara hears it (because person.rest(what=car:Thing) from j47).",
@@ -25493,6 +25483,26 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w48",
+"other": null
+},
+{
+"id": "wt_66d0f16900",
+"kind": "func_call",
+"text": "The ankara hears it (because titi.listen(where=music:Place) from j51).",
+"code": "ankara.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_a9d080db59",
+"kind": "func_call",
+"text": "The ankara hears it (because person.rest(what=rubochi:Thing) from j52).",
+"code": "ankara.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
 "other": null
 }
 ],
@@ -26211,75 +26221,21 @@
 "card": "j52",
 "other": null
 }
+],
+"green": [
+{
+"id": "wt_46e22ff8ea",
+"kind": "consequence",
+"text": "ripple: green.receives(cup.two); green.set('two', 'handled the cutlasses at a time');",
+"code": "green.receives(cup.two); green.set('two', 'handled the cutlasses at a time');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_c64fefb4ff",
-"ts": "2026-12-13T21:40:27-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(inside.awa); actual_end_boredom_figure.set('awon', 'the students played inside the hall');",
-"text": "ripple: actual_end_boredom_figure.receives(inside.awa); actual_end_boredom_figure.set('awon', 'the students played inside the hall');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j36"
-},
-{
-"id": "wt_1f1d82b9a2",
-"ts": "2026-12-13T21:40:27-0500",
-"a": null,
-"b": "ankara",
-"code": "ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'the students played inside the hall');",
-"text": "ripple: ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'the students played inside the hall');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j36"
-},
-{
-"id": "wt_4d82e8d3ea",
-"ts": "2026-12-13T21:40:27-0500",
-"a": null,
-"b": "ats",
-"code": "ats.receives(ankara.awon); ats.set('awon', 'the students played inside the hall');",
-"text": "ripple: ats.receives(ankara.awon); ats.set('awon', 'the students played inside the hall');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j36"
-},
-{
-"id": "wt_4c0bc83ace",
-"ts": "2026-12-13T21:40:27-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(abeokutakodes.emoshona); actual_end_boredom_figure.set('awon', 'most emoshona player in history');",
-"text": "ripple: actual_end_boredom_figure.receives(abeokutakodes.emoshona); actual_end_boredom_figure.set('awon', 'most emoshona player in history');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j36"
-},
-{
-"id": "wt_e121354df7",
-"ts": "2026-12-13T21:40:27-0500",
-"a": null,
-"b": "ankara",
-"code": "ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'most emoshona player in history');",
-"text": "ripple: ankara.receives(actual_end_boredom_figure.awon); ankara.set('awon', 'most emoshona player in history');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j36"
-},
-{
-"id": "wt_e57dd35825",
-"ts": "2026-12-13T21:40:27-0500",
-"a": null,
-"b": "awon",
-"code": "awon.receives(ankara.awon); awon.set('awon', 'most emoshona player in history');",
-"text": "ripple: awon.receives(ankara.awon); awon.set('awon', 'most emoshona player in history');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j36"
-},
 {
 "id": "wt_0d2510f436",
 "ts": "2026-12-13T22:08:48-0500",
@@ -26653,6 +26609,72 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j52"
+},
+{
+"id": "wt_221d760420",
+"ts": "2026-12-15T00:51:32-0500",
+"a": null,
+"b": "phone",
+"code": "phone.receives(music.hall); phone.set('kiss', 'last time! set the update, place for the students of rubochi');",
+"text": "ripple: phone.receives(music.hall); phone.set('kiss', 'last time! set the update, place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53"
+},
+{
+"id": "wt_46e22ff8ea",
+"ts": "2026-12-15T00:51:32-0500",
+"a": null,
+"b": "green",
+"code": "green.receives(cup.two); green.set('two', 'handled the cutlasses at a time');",
+"text": "ripple: green.receives(cup.two); green.set('two', 'handled the cutlasses at a time');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53"
+},
+{
+"id": "wt_1cc4141463",
+"ts": "2026-12-15T00:51:32-0500",
+"a": null,
+"b": "notnotnotnotyn_apr_figure",
+"code": "notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
+"text": "ripple: notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53"
+},
+{
+"id": "wt_5499e8531f",
+"ts": "2026-12-15T00:51:32-0500",
+"a": null,
+"b": "yaba_bookshop",
+"code": "yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
+"text": "ripple: yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53"
+},
+{
+"id": "wt_396c0fd0f7",
+"ts": "2026-12-15T00:51:32-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(kunle.bisola); music.set('bbygeh', 'longer africans, place for the students of rubochi');",
+"text": "ripple: music.receives(kunle.bisola); music.set('bbygeh', 'longer africans, place for the students of rubochi');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53"
+},
+{
+"id": "wt_713a6f7b04",
+"ts": "2026-12-15T00:51:32-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(women.aliens); music.set('hall', 'are put off by strong women');",
+"text": "ripple: music.receives(women.aliens); music.set('hall', 'are put off by strong women');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j53"
 }
 ],
 "memories": [
@@ -26756,5 +26778,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T22:33:45-0500"
+"updated": "2026-12-15T00:52:05-0500"
 }
