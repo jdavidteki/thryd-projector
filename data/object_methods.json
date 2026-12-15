@@ -85181,12 +85181,12 @@
      ],
      "consequence": "What just happened: Somebody props a laptop on the cooler and throws a run of actionfilms onto the garage door, all car chases and slow-motion leaps, and the whole yard starts moving like it is in one.",
      "consequence_job": "j4",
-     "resolved": "play.hide(what=awa:Thing) from j3",
+     "resolved": "play.hide(what=supposed:Thing) from j3",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "awa",
+       "instance": "supposed",
        "from_run": "run-78af48",
        "from_job": "j3",
        "source": "pick"
@@ -85473,7 +85473,8 @@
    "method": "give",
    "args": [
     "doubt",
-    "awa"
+    "awa",
+    "aih"
    ],
    "runs": [
     "run-78af48"
@@ -85486,8 +85487,42 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "play.give(aih)",
+     "emoji": "🪗",
+     "arg": "aih",
+     "run": "run-78af48",
+     "job": "j10",
+     "tweets": [
+      {
+       "text": "[[@ma]] -- eez awa work o!",
+       "year": "2024"
+      },
+      {
+       "text": "as in \"banished awa to hell while you build heaven.\"",
+       "year": "2025"
+      },
+      {
+       "text": "[[aih]] - why una dey [[play]] @modasherote for [[here]]",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j10): “as in \"banished awa to hell while you build heaven.\"” · “i like that awa refineries are working now”.",
+     "consequence_job": "j11",
+     "resolved": "play.give(what=aih:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "aih",
+       "from_run": "run-78af48",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(awa)",
      "emoji": "🐟",
@@ -85502,12 +85537,12 @@
      ],
      "consequence": "What just happened: Somebody props a laptop on the cooler and throws a run of actionfilms onto the garage door, all car chases and slow-motion leaps, and the whole yard starts moving like it is in one.",
      "consequence_job": "j4",
-     "resolved": "play.give(what=awa:Thing) from j3",
+     "resolved": "play.give(what=supposed:Thing) from j3",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "awa",
+       "instance": "supposed",
        "from_run": "run-78af48",
        "from_job": "j3",
        "source": "pick"
@@ -85558,6 +85593,22 @@
    "receiver_class": "Action",
    "prior": [
     {
+     "id": "oyinboman.give",
+     "title": "oyinboman.give(play)",
+     "run": "run-78af48",
+     "job": "j9",
+     "at": "2026-12-15T03:08:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.give",
+     "title": "play.give(awa)",
+     "run": "run-78af48",
+     "job": "j3",
+     "at": "2026-12-15T01:57:19-05:00",
+     "why": "same method"
+    },
+    {
      "id": "play.give",
      "title": "play.give(doubt)",
      "run": "run-78af48",
@@ -85571,22 +85622,6 @@
      "run": "run-78af48",
      "job": "j1",
      "at": "2026-12-15T01:43:11-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "titi.give",
-     "title": "titi.give(last)",
-     "run": "run-fa5946",
-     "job": "j16",
-     "at": "2026-12-12T02:52:45-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "titi.give",
-     "title": "titi.give(mama)",
-     "run": "run-fa5946",
-     "job": "j9",
-     "at": "2026-12-11T19:59:27-05:00",
      "why": "same method"
     }
    ],
@@ -86660,6 +86695,104 @@
      "run": "run-17efb0",
      "job": "j19",
      "at": "2026-12-06T05:53:08-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "shu.hide": {
+   "object": "shu",
+   "method": "hide",
+   "args": [
+    "awa"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j10",
+    "card": "w10",
+    "title": "shu.hide(awa)",
+    "emoji": "🥁",
+    "at": "2026-12-15T03:27:15-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "shu.hide(awa)",
+     "emoji": "🥁",
+     "arg": "awa",
+     "run": "run-78af48",
+     "job": "j10",
+     "tweets": [
+      {
+       "text": "— i like that awa refineries are working now",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j10): “as in \"banished awa to hell while you build heaven.\"” · “i like that awa refineries are working now”.",
+     "consequence_job": "j11",
+     "resolved": "shu.hide(what=awa:Thing) from j10",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "awa",
+       "from_run": "run-78af48",
+       "from_job": "j10",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "awa",
+      "first_run": "run-3a15d2",
+      "first_job": "j10"
+     }
+    ],
+    "text": "hide(what: Thing)"
+   },
+   "receiver_class": "Manner",
+   "prior": [
+    {
+     "id": "scene.hide",
+     "title": "scene.hide(glass)",
+     "run": "run-78af48",
+     "job": "j8",
+     "at": "2026-12-15T02:54:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.hide",
+     "title": "oyinboman.hide(love)",
+     "run": "run-78af48",
+     "job": "j6",
+     "at": "2026-12-15T02:44:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "heart.hide",
+     "title": "heart.hide(heavy)",
+     "run": "run-78af48",
+     "job": "j4",
+     "at": "2026-12-15T02:20:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.hide",
+     "title": "play.hide(shu)",
+     "run": "run-78af48",
+     "job": "j3",
+     "at": "2026-12-15T01:57:19-05:00",
      "why": "same method"
     }
    ],
@@ -91493,11 +91626,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
+   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest",
-   "cup.setname"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -91587,8 +91720,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -92868,9 +93001,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -93516,7 +93649,8 @@
    "person.rest"
   ],
   "shu": [
-   "shu.making"
+   "shu.making",
+   "shu.hide"
   ],
   "sia": [
    "sia.count"
@@ -93925,9 +94059,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -97051,6 +97185,16 @@
     ]
    }
   ],
+  "big_mummy_new_figure": [
+   {
+    "scope": "safe",
+    "from": "469a68e15ef7",
+    "title": "709. big mummy in new york",
+    "funcs": [
+     "play.give"
+    ]
+   }
+  ],
   "bird": [
    {
     "scope": "safe",
@@ -97081,6 +97225,7 @@
     "from": "e8a71fe19bff",
     "title": "727. pray",
     "funcs": [
+     "play.give",
      "life.receives",
      "boat.lift"
     ]
@@ -130018,6 +130163,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "shu.hide",
      "water.break",
      "scene.hide",
      "money.interactwith",
@@ -132117,7 +132263,8 @@
     "drum.set",
     "money.interactwith",
     "scene.hide",
-    "water.break"
+    "water.break",
+    "shu.hide"
    ]
   },
   "run-7c51d3": {
@@ -133239,7 +133386,8 @@
     "drum.set",
     "money.interactwith",
     "scene.hide",
-    "water.break"
+    "water.break",
+    "shu.hide"
    ],
    "runs": [
     "run-78af48"
@@ -133527,7 +133675,8 @@
   "22dfde78da97": {
    "title": "1030. wealthy lines",
    "funcs": [
-    "like.about"
+    "like.about",
+    "shu.hide"
    ],
    "runs": []
   },
@@ -134102,6 +134251,13 @@
    "title": "401. necessary",
    "funcs": [
     "marisol.need"
+   ],
+   "runs": []
+  },
+  "469a68e15ef7": {
+   "title": "709. big mummy in new york",
+   "funcs": [
+    "play.give"
    ],
    "runs": []
   },
@@ -137234,7 +137390,8 @@
    "title": "727. pray",
    "funcs": [
     "boat.lift",
-    "life.receives"
+    "life.receives",
+    "play.give"
    ],
    "runs": []
   },
@@ -137249,6 +137406,13 @@
    "title": "113. the new fela",
    "funcs": [
     "jol.appear"
+   ],
+   "runs": []
+  },
+  "ea6eff9cce6b": {
+   "title": "@resolvingafrica102",
+   "funcs": [
+    "play.give"
    ],
    "runs": []
   },
@@ -139043,6 +139207,9 @@
   "1*EzXx6mCPVc-4TByCgM6uFw.gif": [
    "d15604eed466"
   ],
+  "1*dPABJXIOd2LA0ZZGxAIQMg.gif": [
+   "469a68e15ef7"
+  ],
   "1*ckzp9AHSdejc4xl2p9ZQKA.jpeg": [
    "fdf374def92e"
   ],
@@ -139175,6 +139342,9 @@
   ],
   "1*pa9g1o-c3ucuhUl5gyEkYA.jpeg": [
    "29949e8de420"
+  ],
+  "1*CN9duw_fidLonkV2w7ULKg.jpeg": [
+   "ea6eff9cce6b"
   ],
   "1*AEZbTBCAgAJ5KrGnUCZm9g.png": [
    "efd191d60e6e"
@@ -140316,6 +140486,12 @@
    "runs": [],
    "safes": [
     "fbb6af08827a"
+   ]
+  },
+  "1*dPABJXIOd2LA0ZZGxAIQMg.gif": {
+   "runs": [],
+   "safes": [
+    "469a68e15ef7"
    ]
   },
   "1*DUBqUOO0slEd39P9RiD30Q.gif": {
@@ -142626,7 +142802,8 @@
    "should.get"
   ],
   "shu": [
-   "shu.making"
+   "shu.making",
+   "shu.hide"
   ],
   "sia": [
    "sia.count"
@@ -143316,7 +143493,9 @@
   "slapping": [],
   "dignity": [],
   "once": [],
-  "shu": [],
+  "shu": [
+   "Foldable"
+  ],
   "eez": [],
   "feel": [],
   "wo": [],
@@ -144448,6 +144627,7 @@
    "play",
    "saturday",
    "scene",
+   "shu",
    "water"
   ],
   "run-ff3591": [
@@ -144601,5 +144781,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T03:27:04-05:00"
+ "updated": "2026-12-15T03:29:52-05:00"
 }

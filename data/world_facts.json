@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_45e976b797",
-"kind": "consequence",
-"text": "ripple: play.receives(oyinboman.africans); play.set('africans', 'africans reign supreme ( oyinboman)');",
-"code": "play.receives(oyinboman.africans); play.set('africans', 'africans reign supreme ( oyinboman)');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j8",
-"other": null
-},
-{
-"id": "wt_07e0e32c1e",
-"kind": "consequence",
-"text": "ripple: play.receives(scene.glass); play.set('glass', '(\"awa enemies—so abuja must catch faya\")');",
-"code": "play.receives(scene.glass); play.set('glass', '(\"awa enemies—so abuja must catch faya\")');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j8",
-"other": null
-},
-{
 "id": "wt_b837434545",
 "kind": "consequence",
 "text": "ripple: play.receives(handles.mouth); play.set('mouth', 'mouth shut make');",
@@ -2487,6 +2467,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j9",
+"other": null
+},
+{
+"id": "wt_b639e8590f",
+"kind": "state",
+"text": "Play give aih: - why una dey @modasherote for",
+"code": "play.give(aih);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j10",
+"other": null
+},
+{
+"id": "wt_f196f40b1b",
+"kind": "consequence",
+"text": "ripple: play.receives(shu.awa); play.set('awa', 'that awa refineries are working now');",
+"code": "play.receives(shu.awa); play.set('awa', 'that awa refineries are working now');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j10",
 "other": null
 }
 ],
@@ -14432,6 +14432,16 @@
 "run": "run-cf203b",
 "card": "w32",
 "other": null
+},
+{
+"id": "wt_f97b38b2f9",
+"kind": "state",
+"text": "Shu hide awa: that awa refineries are working now",
+"code": "shu.hide(awa);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j10",
+"other": null
 }
 ],
 "woman": [
@@ -21728,6 +21738,16 @@
 "run": "run-3a15d2",
 "card": "j17",
 "other": null
+},
+{
+"id": "wt_fb6ccb8fa6",
+"kind": "consequence",
+"text": "ripple: awa.receives(play.aih); awa.set('aih', '- why una dey @modasherote for');",
+"code": "awa.receives(play.aih); awa.set('aih', '- why una dey @modasherote for');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j10",
+"other": null
 }
 ],
 "endbadgovernance": [
@@ -26499,28 +26519,6 @@
 },
 "consequences": [
 {
-"id": "wf_3cdcf3dc57",
-"ts": "2026-12-14T17:20:51-0500",
-"a": "notnotnotnotyn_dec",
-"b": "good_pastor",
-"code": "notnotnotnotyn_dec.interactwith(good_pastor){ good_pastor.receives(notnotnotnotyn_dec.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the good pastor, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wf_ac525f2154",
-"ts": "2026-12-14T17:21:57-0500",
-"a": "notnotnotnotyn_jan",
-"b": "internet_fraudster",
-"code": "notnotnotnotyn_jan.interactwith(internet_fraudster){ internet_fraudster.receives(notnotnotnotyn_jan.envelope); internet_fraudster.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the internet fraudster.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
 "id": "wf_3fbdddb9c7",
 "ts": "2026-12-14T17:23:00-0500",
 "a": "bird",
@@ -26937,6 +26935,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j9"
+},
+{
+"id": "wt_fb6ccb8fa6",
+"ts": "2026-12-15T03:27:16-0500",
+"a": null,
+"b": "awa",
+"code": "awa.receives(play.aih); awa.set('aih', '- why una dey @modasherote for');",
+"text": "ripple: awa.receives(play.aih); awa.set('aih', '- why una dey @modasherote for');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j10"
+},
+{
+"id": "wt_f196f40b1b",
+"ts": "2026-12-15T03:27:16-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(shu.awa); play.set('awa', 'that awa refineries are working now');",
+"text": "ripple: play.receives(shu.awa); play.set('awa', 'that awa refineries are working now');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j10"
 }
 ],
 "memories": [
@@ -27040,5 +27060,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T03:08:16-0500"
+"updated": "2026-12-15T03:27:54-0500"
 }
