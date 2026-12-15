@@ -173,9 +173,13 @@
     var row=lvList[lvI % lvList.length]; lvI=(lvI+1) % lvList.length;
     return row;
   }
+  /* v730: on phones / short screens the live views lead the rotation (2 live views for every clip), so they visibly play there too */
+  var liveRun=0;
+  function phone(){ return (window.innerHeight||900)<=560 || (window.innerWidth||1200)<=900; }
   function advance(){
     var c=null;
-    if(!lastWasLive && lvList.length) c=pickLive();
+    var wantLive=lvList.length && (!lastWasLive || (phone() && liveRun<2));
+    if(wantLive){ c=pickLive(); if(c) liveRun++; } else liveRun=0;
     if(!c) c=pickNext();
     if(!c && lvList.length) c=pickLive();
     if(c) apply(c);

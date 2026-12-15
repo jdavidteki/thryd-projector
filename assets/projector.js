@@ -305,7 +305,13 @@ window.thrydEnqueueCall=(function(){
     try{window.__thrydOutboxCh&&window.__thrydOutboxCh.postMessage({type:'pump',id});}catch(e){}
     return new Promise(resolve=>{waiters[id]={resolve,opts};pump().catch(()=>{});});};
 })();
-const LIVE_STATE=async()=>{try{const r=await fetch('https://raw.githubusercontent.com/jdavidteki/thryd-projector/main/data/state.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return await r.json();}catch(e){try{const r=await fetch('data/state.json?_='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return await r.json();}catch(e2){throw e2;}}};
+/* v730: state.json stopped updating on 11 Nov (run-dfd59e, "6:10pm, Monday 13 October 1997"), so the stage clock showed a dead agenda.
+   data/live_time.json (written every minute by the cmd loop) names the current run, job and story time; it wins when it is newer. */
+const LIVE_TIME_MERGE=async s=>{try{const r=await fetch('data/live_time.json?_='+Date.now(),{cache:'no-store'});if(!r.ok)return s;const lt=await r.json();
+  if(!lt||!lt.run)return s;const ta=Date.parse(lt.at||'')||0,sa=Date.parse(s&&s.exported_at||'')||0;if(s&&s.run===lt.run&&sa>=ta)return s;
+  s=Object.assign({},s||{});s.run=lt.run;if(lt.job)s.current_card=lt.job;if(lt.story_time){s.story_time_label=lt.story_time;s.story_time=lt.story_time;}if(lt.at)s.exported_at=lt.at;return s;}catch(e){return s;}};
+const LIVE_STATE_RAW=async()=>{try{const r=await fetch('https://raw.githubusercontent.com/jdavidteki/thryd-projector/main/data/state.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return await r.json();}catch(e){try{const r=await fetch('data/state.json?_='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return await r.json();}catch(e2){throw e2;}}};
+const LIVE_STATE=async()=>LIVE_TIME_MERGE(await LIVE_STATE_RAW());
 // #thryd projector: live (data/state.json) · timeline loop (data/timeline.json) · replay (data/replays.json + replay_<run>.json)
 (()=>{
 const Q=new URLSearchParams(location.search);
