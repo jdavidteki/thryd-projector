@@ -80919,15 +80919,15 @@
      ],
      "consequence": "What just happened: On Sunday night Iya Bose from the fourth floor opens her parlour to everyone who came down for the dancing, and you bring the speaker because you always bring the speaker.",
      "consequence_job": "j23",
-     "resolved": "defensive.appear(what=naw:Thing) from j22",
+     "resolved": "defensive.appear(what=adidas:Thing) from j22",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "naw",
+       "instance": "adidas",
        "from_run": "run-fa5946",
        "from_job": "j22",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -81022,15 +81022,15 @@
      "tweets": [],
      "consequence": "What just happened: On Sunday night Iya Bose from the fourth floor opens her parlour to everyone who came down for the dancing, and you bring the speaker because you always bring the speaker.",
      "consequence_job": "j23",
-     "resolved": "boses.love(what=sunday:Thing) from j22",
+     "resolved": "boses.love(what=adidas:Thing) from j22",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sunday",
+       "instance": "adidas",
        "from_run": "run-fa5946",
        "from_job": "j22",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -83499,7 +83499,8 @@
    "object": "phone",
    "method": "set",
    "args": [
-    "kiss"
+    "kiss",
+    "fac"
    ],
    "runs": [
     "run-fa5946"
@@ -83512,8 +83513,34 @@
     "emoji": "🧮",
     "at": "2026-12-14T01:50:06-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "phone.set(fac)",
+     "emoji": "🪑",
+     "arg": "fac",
+     "run": "run-fa5946",
+     "job": "j49",
+     "tweets": [
+      {
+       "text": "- his phone and hold his [[fac]]",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: Lateef comes home late and tired, and Titi meets him at the door, takes his phone out of his hand and sets it face down on the shoe rack.",
+     "consequence_job": "j50",
+     "resolved": "phone.set(what=fac:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "fac",
+       "from_run": "run-fa5946",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "phone.set(kiss)",
      "emoji": "🧮",
@@ -83558,35 +83585,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "clock.set",
-     "title": "clock.set(beat)",
+     "id": "man.set",
+     "title": "man.set(car)",
      "run": "run-fa5946",
-     "job": "j38",
-     "at": "2026-12-13T22:37:05-05:00",
+     "job": "j47",
+     "at": "2026-12-14T04:45:35-05:00",
      "why": "same method"
     },
     {
-     "id": "bus.set",
-     "title": "bus.set(eyes)",
+     "id": "rubochi.set",
+     "title": "rubochi.set(hall)",
      "run": "run-fa5946",
-     "job": "j37",
-     "at": "2026-12-13T22:08:47-05:00",
+     "job": "j44",
+     "at": "2026-12-14T03:32:14-05:00",
      "why": "same method"
     },
     {
-     "id": "abeokutakodes.set",
-     "title": "abeokutakodes.set(bby)",
+     "id": "man.set",
+     "title": "man.set(iwytti)",
      "run": "run-fa5946",
-     "job": "j30",
-     "at": "2026-12-13T05:37:10-05:00",
+     "job": "j43",
+     "at": "2026-12-14T03:06:38-05:00",
      "why": "same method"
     },
     {
-     "id": "content.set",
-     "title": "content.set(comfort)",
+     "id": "phone.set",
+     "title": "phone.set(kiss)",
      "run": "run-fa5946",
-     "job": "j27",
-     "at": "2026-12-13T02:41:42-05:00",
+     "job": "j41",
+     "at": "2026-12-14T01:50:06-05:00",
      "why": "same method"
     }
    ],
@@ -88610,10 +88637,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -88702,8 +88729,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -89957,9 +89984,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -90995,9 +91022,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -131618,6 +131645,13 @@
    ],
    "runs": []
   },
+  "72b3e8e480ec": {
+   "title": "1104. soft",
+   "funcs": [
+    "phone.set"
+   ],
+   "runs": []
+  },
   "72e60399844f": {
    "title": "1012. only me and you like tems",
    "funcs": [
@@ -135365,6 +135399,9 @@
   ],
   "1*YejLHnnWMapylI4Pv6NhXg.gif": [
    "1609d853095f"
+  ],
+  "1*AbqUfiG1aaK5AvJaxYprrQ.gif": [
+   "72b3e8e480ec"
   ],
   "1*tYmqFDalbxw3Eto3-z4fvA.gif": [
    "22dfde78da97"
@@ -141033,5 +141070,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-14T21:16:03-05:00"
+ "updated": "2026-12-14T21:22:14-05:00"
 }
