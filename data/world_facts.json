@@ -2440,16 +2440,6 @@
 ],
 "play": [
 {
-"id": "wf_5b964cf49f",
-"kind": "consequence",
-"text": "A Kerosene lamp note with Ronke's name and 'plastic sheet' on it, turns up inside the brown envelope at the play, and Bisola reads the name twice.",
-"code": "imm.interactwith(play){ play.receives(imm.sheet); play.remembers(ronke, 'plastic sheet'); play.tucks(imm, 'kerosene lamp note into the brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "imm"
-},
-{
 "id": "wf_03587cb672",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up inside the brown envelope at the play, and Bisola reads the name twice.",
@@ -2488,6 +2478,16 @@
 "run": "run-b9b963",
 "card": "j6",
 "other": "seen"
+},
+{
+"id": "wt_6cdeb3f3cc",
+"kind": "state",
+"text": "Play sets click: i click ? is that it",
+"code": "play.set('click', 'i click ? is that it');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
 }
 ],
 "freaky_freaky": [
@@ -11360,26 +11360,6 @@
 ],
 "phone": [
 {
-"id": "wt_94b2788b9d",
-"kind": "state",
-"text": "Phone isforeign bbygeh: is now tapping on her iphone",
-"code": "phone.isforeign(bbygeh);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j40",
-"other": null
-},
-{
-"id": "wt_8a9967f50d",
-"kind": "state",
-"text": "Phone sets kiss: kiss through phone",
-"code": "phone.set('kiss', 'kiss through phone');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j41",
-"other": null
-},
-{
 "id": "wt_c7e1d66cf4",
 "kind": "consequence",
 "text": "ripple: phone.receives(music.create); phone.set('kiss', 'everyone must create to survive, kiss through phone');",
@@ -11397,6 +11377,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j49",
+"other": null
+},
+{
+"id": "wt_db85798dc0",
+"kind": "consequence",
+"text": "ripple: phone.receives(man.state); phone.set('kiss', 'old man teaching me pop lyrics');",
+"code": "phone.receives(man.state); phone.set('kiss', 'old man teaching me pop lyrics');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
+},
+{
+"id": "wt_da05bbdf6f",
+"kind": "consequence",
+"text": "ripple: phone.receives(home.state); phone.set('state', 'home to nigeria after m.i.l tour');",
+"code": "phone.receives(home.state); phone.set('state', 'home to nigeria after m.i.l tour');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
 "other": null
 },
 {
@@ -16412,16 +16412,6 @@
 ],
 "home": [
 {
-"id": "wt_6b2ea1ad65",
-"kind": "state",
-"text": "Home receives football.care.",
-"code": "home.receives(football.care);",
-"author": "cos",
-"run": "run-606ed7",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_05c8bba971",
 "kind": "state",
 "text": "Home receives match.care.",
@@ -16459,6 +16449,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_f002939991",
+"kind": "state",
+"text": "Home receives music.state.",
+"code": "home.receives(music.state);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
 "other": null
 }
 ],
@@ -21558,26 +21558,6 @@
 ],
 "man": [
 {
-"id": "wt_e492b5e981",
-"kind": "func_call",
-"text": "Someone at the projector tapped the danfo stuck third subject and called man.set(what=morir:Thing) from j4 from its agenda run-0bd7c0, first seated in run-0bd7c0 j38.",
-"code": "man.set('morir');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w4",
-"other": null
-},
-{
-"id": "wt_b0dfe4d3ac",
-"kind": "state",
-"text": "Man sets morir. (state-only)",
-"code": "man.set('morir');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j4",
-"other": null
-},
-{
 "id": "wt_27cd898b58",
 "kind": "state",
 "text": "man and morir are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
@@ -21605,6 +21585,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j47",
+"other": null
+},
+{
+"id": "wt_0c59836dc0",
+"kind": "state",
+"text": "Man interacts with music.",
+"code": "man.interactwith(music);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
+},
+{
+"id": "wt_46a0a012b3",
+"kind": "state",
+"text": "Man sing along: kids",
+"code": "man.sing(along);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
 "other": null
 }
 ],
@@ -24406,26 +24406,6 @@
 ],
 "music": [
 {
-"id": "wt_ec4f8d5cdc",
-"kind": "consequence",
-"text": "ripple: music.receives(wall.state); music.set('state', 'man is going to kee me');",
-"code": "music.receives(wall.state); music.set('state', 'man is going to kee me');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j43",
-"other": null
-},
-{
-"id": "wt_f9e1fb6780",
-"kind": "consequence",
-"text": "ripple: music.receives(rubochi.hall); music.set('hall', 'place for the students of rubochi');",
-"code": "music.receives(rubochi.hall); music.set('hall', 'place for the students of rubochi');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j44",
-"other": null
-},
-{
 "id": "wt_4d851b6dd3",
 "kind": "consequence",
 "text": "ripple: music.receives(man.car); music.set('bbygeh', 'man tapping on his car window, is now tapping on her iphone');",
@@ -24453,6 +24433,26 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j49",
+"other": null
+},
+{
+"id": "wt_cc85f14d81",
+"kind": "consequence",
+"text": "ripple: music.receives(play.click); music.set('bbygeh', 'i click ? is that it, man is going to kee me');",
+"code": "music.receives(play.click); music.set('bbygeh', 'i click ? is that it, man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
+},
+{
+"id": "wt_67fca1ce90",
+"kind": "consequence",
+"text": "ripple: music.receives(wall.state); music.set('kiss', 'kids, kiss through phone, man is going to kee me');",
+"code": "music.receives(wall.state); music.set('kiss', 'kids, kiss through phone, man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
 "other": null
 }
 ],
@@ -25880,6 +25880,16 @@
 "run": "run-fa5946",
 "card": "j43",
 "other": null
+},
+{
+"id": "wt_b409acd0c9",
+"kind": "consequence",
+"text": "ripple: wall.receives(man.along); wall.set('state', 'kids, man is going to kee me');",
+"code": "wall.receives(man.along); wall.set('state', 'kids, man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
 }
 ],
 "awon": [
@@ -26103,64 +26113,43 @@
 "card": "j49",
 "other": null
 }
+],
+"fight": [
+{
+"id": "wt_c6d2715ba1",
+"kind": "state",
+"text": "Fight setwinners lateef. (state-only)",
+"code": "fight.setwinner('lateef');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
+},
+{
+"id": "wt_d91e6738be",
+"kind": "state",
+"text": "fight and lateef are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "fight.setwinner(lateef);",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": "lateef"
+}
+],
+"kanayookanayo": [
+{
+"id": "wt_ddc75f5f0e",
+"kind": "state",
+"text": "Kanayookanayo enters the world in the hall as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as kanayookanayo) (strong)",
+"code": "kanayookanayo.appear('hall');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_3fd03de636",
-"ts": "2026-12-13T18:31:02-0500",
-"a": "cell_phone",
-"b": "cake_by_ocean",
-"code": "cell_phone.interactwith(cake_by_ocean){ cake_by_ocean.receives(cell_phone.something); }",
-"text": "The cake by ocean now remembers the cell phone: Cell phone receives life.mid.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j22"
-},
-{
-"id": "wt_421bdc882b",
-"ts": "2026-12-13T18:39:44-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(cleacky.clear); abeokutakodes.set('ashc', 'clear difference between us and them');",
-"text": "ripple: abeokutakodes.receives(cleacky.clear); abeokutakodes.set('ashc', 'clear difference between us and them');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j32"
-},
-{
-"id": "wt_74a7d469d6",
-"ts": "2026-12-13T18:39:44-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(thryd.sheks); actual_end_boredom_figure.set('sheks', 'thryd confirming, abeokutakodes wow, awon rada rada');",
-"text": "ripple: actual_end_boredom_figure.receives(thryd.sheks); actual_end_boredom_figure.set('sheks', 'thryd confirming, abeokutakodes wow, awon rada rada');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j32"
-},
-{
-"id": "wt_a93a60eacc",
-"ts": "2026-12-13T18:59:29-0500",
-"a": null,
-"b": "notnotnotnotyn_dec_figure",
-"code": "notnotnotnotyn_dec_figure.receives(cake_by_ocean.envelope); notnotnotnotyn_dec_figure.set('envelope', 'notnotnotnotyn');",
-"text": "ripple: notnotnotnotyn_dec_figure.receives(cake_by_ocean.envelope); notnotnotnotyn_dec_figure.set('envelope', 'notnotnotnotyn');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j33"
-},
-{
-"id": "wt_56cc10ae5f",
-"ts": "2026-12-13T18:59:29-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
-"text": "ripple: abeokutakodes.receives(phone.music); abeokutakodes.set('awa', 'the music player of her phone');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j33"
-},
 {
 "id": "wt_ac4411bba1",
 "ts": "2026-12-13T20:47:16-0500",
@@ -26545,6 +26534,61 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j49"
+},
+{
+"id": "wt_db85798dc0",
+"ts": "2026-12-14T21:39:46-0500",
+"a": null,
+"b": "phone",
+"code": "phone.receives(man.state); phone.set('kiss', 'old man teaching me pop lyrics');",
+"text": "ripple: phone.receives(man.state); phone.set('kiss', 'old man teaching me pop lyrics');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50"
+},
+{
+"id": "wt_cc85f14d81",
+"ts": "2026-12-14T21:39:46-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(play.click); music.set('bbygeh', 'i click ? is that it, man is going to kee me');",
+"text": "ripple: music.receives(play.click); music.set('bbygeh', 'i click ? is that it, man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50"
+},
+{
+"id": "wt_da05bbdf6f",
+"ts": "2026-12-14T21:39:46-0500",
+"a": null,
+"b": "phone",
+"code": "phone.receives(home.state); phone.set('state', 'home to nigeria after m.i.l tour');",
+"text": "ripple: phone.receives(home.state); phone.set('state', 'home to nigeria after m.i.l tour');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50"
+},
+{
+"id": "wt_b409acd0c9",
+"ts": "2026-12-14T21:39:46-0500",
+"a": null,
+"b": "wall",
+"code": "wall.receives(man.along); wall.set('state', 'kids, man is going to kee me');",
+"text": "ripple: wall.receives(man.along); wall.set('state', 'kids, man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50"
+},
+{
+"id": "wt_67fca1ce90",
+"ts": "2026-12-14T21:39:46-0500",
+"a": null,
+"b": "music",
+"code": "music.receives(wall.state); music.set('kiss', 'kids, kiss through phone, man is going to kee me');",
+"text": "ripple: music.receives(wall.state); music.set('kiss', 'kids, kiss through phone, man is going to kee me');",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j50"
 }
 ],
 "memories": [
@@ -26648,5 +26692,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T21:23:08-0500"
+"updated": "2026-12-14T21:40:07-0500"
 }
