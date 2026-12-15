@@ -1,4 +1,4 @@
-/* #thryd MIRROR (v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
+/* #thryd MIRROR (v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
    [[god]] panel centred over the stage on autopilot: seat line, card, picked lines, typed code typing into the input,
    sent ✓, story-map dots s → Hold, ⏪ ⏸ ⏩, scrub, speed 0.25x-4x, notes, Fork from here, lock recap, auto-continue. */
 (function(root){
@@ -125,8 +125,10 @@ function onClick(e){var t=e.target.closest&&e.target.closest('[data-a],[data-go]
   else if(a==='pick'){var pk=$('.arp-picker');if(pk)pk.remove();cancelCd();switchTo(t.dataset.t);}
   else if(a==='pclose'){var pk2=$('.arp-picker');if(pk2)pk2.remove();}}
 function agLabel(t){var x=AG.find(function(a){return a.token===t;});return x?(x.run+' · '+String(x.played||'').slice(0,10)+' · '+(x.s||'?')+' → '+(x.d||'?')+' · '+x.jobs+' jobs'):t;}
-function picker(){var old=$('.arp-picker');if(old){old.remove();return;}var m=document.createElement('div');m.className='arp-picker';
-  m.innerHTML='<div class="arp-mh">▦ your agendas ('+REC.length+') <button data-a="pclose">×</button></div><div class="arp-ms">newest first · tap one to rematch it · autopilot runs on through all of them</div>'+REC.map(function(t,k){var x=AG.find(function(a){return a.token===t;})||{run:t};return '<button class="arp-agrow'+(t===TOK?' cur':'')+'" data-a="pick" data-t="'+esc(t)+'"><b>'+(k+1)+'</b><span>'+esc(x.run)+'</span><span>'+esc(String(x.played||'').slice(0,10))+'</span><span class="arp-agsd">'+esc((x.s||'?')+' → '+(x.d||'?'))+'</span><span>'+esc(x.jobs||'')+' jobs'+(x.hold?' · 🕊️':'')+(x.gifs?' · 🎥'+x.gifs:'')+'</span></button>';}).join('');
+function picker(){var old=$('.arp-picker');if(old){old.remove();return;}
+  loadRec().then(function(){if(el&&!$('.arp-picker'))pickerDraw();});}   // v733: fresh list each time the picker opens
+function pickerDraw(){var m=document.createElement('div');m.className='arp-picker';
+  m.innerHTML='<div class="arp-mh">▦ your agendas ('+REC.length+') <button data-a="pclose">×</button></div><div class="arp-ms">newest first · locked and in-progress agendas · tap one to rematch it · autopilot runs on through all of them</div>'+REC.map(function(t,k){var x=AG.find(function(a){return a.token===t;})||{run:t};return '<button class="arp-agrow'+(t===TOK?' cur':'')+'" data-a="pick" data-t="'+esc(t)+'"><b>'+(k+1)+'</b><span>'+esc(x.run)+'</span><span>'+esc(String(x.played||'').slice(0,10))+'</span><span class="arp-agsd">'+esc((x.s||'?')+' → '+(x.d||'?'))+'</span><span>'+esc(x.jobs||'')+' jobs'+(x.hold?' · 🕊️':'')+(x.gifs?' · 🎥'+x.gifs:'')+(agStatus(x)?' · <i class="arp-agstat'+(x.status==='live'?' live':'')+'" style="font-style:normal;'+(x.status==='live'?'color:#7CFC9A;font-weight:700':'opacity:.75')+'">'+esc(agStatus(x))+'</i>':'')+'</span></button>';}).join('');
   el.appendChild(m);var c=m.querySelector('.cur');if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'center'});}catch(e){}}
 function onChange(e){var t=e.target;if(t.classList.contains('arp-cmp')&&t.value){cancelCd();switchTo(t.value);}if(t.classList.contains('arp-stop')){stopAfter=t.checked;if(stopAfter)cancelCd();}}
 function note(s){try{return localStorage.getItem('thryd_mirror_note_'+TOK+'_'+s.card)||'';}catch(e){return '';}}
@@ -247,15 +249,20 @@ function load(t){TOK=t;clearTimeout(timer);cancelCd();$('.arp-body').textContent
   fetch(replayUrl(t),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){D=j;i=0;sub=0;try{var st=parseInt(new URLSearchParams(cur()).get('step')||'0',10);if(st>0&&st<=D.steps.length){i=st-1;sub=99;}}catch(e){}started=Date.now();scanKey='';render();
     var rn=document.getElementById('run');if(rn)rn.textContent=j.run||'';})
   .catch(function(){$('.arp-body').textContent='this mirror link is not valid';});}
-function loadRec(){fetch('data/replays/agendas.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(x){AG=Array.isArray(x)?x:[];}).catch(function(){});
-  return fetch('data/replays/recent.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(x){REC=Array.isArray(x)?x:[];return REC;});}
+// v733: the list auto-updates (tools/mirror_sync.py publishes new agendas, locked or not), so every read is cache-busted
+// and the agenda list is re-fetched whenever MIRROR or its agenda picker opens.
+function fresh(u){return u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now();}
+function loadRec(){var pa=fetch(fresh('data/replays/agendas.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(x){if(Array.isArray(x))AG=x;}).catch(function(){});
+  var pr=fetch(fresh('data/replays/recent.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];}).then(function(x){if(Array.isArray(x)&&x.length)REC=x;return REC;});
+  return Promise.all([pa,pr]).then(function(){return REC;});}
+function agStatus(x){var st=x&&x.status;if(!st)return '';return st==='live'?'● live':st;}
 function open(){var t=tokenFrom(cur());if(!t)return false;hideDemo();if(!el)build();loadRec();load(t);return true;}
 function close(){if(G){G.remove();G=null;}clearTimeout(timer);cancelCd();document.removeEventListener('keydown',onKey);if(el){el.remove();el=null;}document.body.classList.remove('arp-on');}
 root.ThrydAgendaReplay={wants:wants,open:open,close:close,api:api};
 // header menu: the REPLAY item is now MIRROR and opens the most recent mirror; LIVE leaves it.
 window.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#modes [data-m]');if(!b)return;
   if(b.dataset.m==='replay'){e.preventDefault();e.stopImmediatePropagation();
-    (REC.length?Promise.resolve(REC):loadRec()).then(function(rec){var t=TOK||rec[0];if(!t)return;
+    loadRec().then(function(rec){var t=TOK||rec[0];if(!t)return;
       var q=new URLSearchParams(location.search);q.set('mode','mirror');q.set('r',t);try{history.pushState(null,'','?'+q.toString());}catch(x){}BOOT_SEARCH='?'+q.toString();
       if(!el){open();setTimeout(function(){if(el&&!$('.arp-picker'))picker();},900);}else picker();});}
   else if(el){close();var q=new URLSearchParams(location.search);q.delete('r');q.delete('step');if(q.get('mode')==='mirror'||q.get('mode')==='replay')q.delete('mode');BOOT_SEARCH='?'+q.toString();try{history.pushState(null,'','?'+q.toString());}catch(x){}}},true);
