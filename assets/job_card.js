@@ -189,7 +189,7 @@
        landscape screen the [[god]] panel uses nearly the full viewport, sitting just above the
        ticker; typeline + #thryd share one 40px row; the alert is a 24px line; both menu rows
        share one sideways-scrolling strip so the options list can show several tweet cards. */
-    '@media (max-height:600px){#aibox.cards-on,#aibox.cards-on:has(#aisheet),#aibox.cards-on:has(.aicopts),#aibox.cards-on:has(.aicseed),#aibox.cards-on:has(.aiclock){height:calc(100vh - 52px);height:calc(100dvh - 52px);max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);bottom:44px}#aicard{gap:4px;padding:4px 8px 2px;border-bottom:0}#aicard .aicbody{padding-bottom:10px;min-height:0}#aicard .aicdock{padding:2px 0 0;gap:8px}#aicard .aicopt{padding:6px 10px 6px 32px}#aicard .aicopt .ot{max-height:5.5em;padding:3px 5px}#aimenu{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:2px 8px 4px;overflow-x:auto;overflow-y:hidden;max-height:44px;-webkit-overflow-scrolling:touch}#aimenu .aimrow{flex:0 0 auto;min-width:0}#aimenu .aimscroll{overflow:visible;max-height:none}#aimenu .aimnote{display:none}#aimenu .aimnote:not(:empty){display:none}}',
+    '@media (max-height:600px){#aibox.cards-on,#aibox.cards-on:has(#aisheet),#aibox.cards-on:has(.aicopts),#aibox.cards-on:has(.aicseed),#aibox.cards-on:has(.aiclock){height:calc(100vh - 52px);height:calc(100dvh - 52px);max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);bottom:44px}#aicard{gap:4px;padding:4px 8px 2px;border-bottom:0}#aicard .aicbody{padding-bottom:10px;min-height:0}#aicard .aicdock{padding:2px 0 0;gap:8px}#aicard .aicopt{padding:6px 10px 6px 32px}#aicard .aicopt .ot{max-height:5.5em;padding:3px 5px}#aimenu{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:2px 8px 4px;overflow-x:auto;overflow-y:hidden;max-height:44px;-webkit-overflow-scrolling:touch}#aimenu .aimrow{flex:0 0 auto;min-width:0}#aimenu .aimscroll{overflow:visible;max-height:none}#aimenu .aimnote{display:none}#aimenu .aimnote:not(:empty){display:block;flex:1 1 100%;order:9;min-height:0;font-size:11px}}/* newlock: a non-empty menu note (e.g. New blocked: jN is open) stays visible on short screens */',
     /* v657: the dock typeline is the card typeline on every viewport; hide the command-row
        typeline while options are open so portrait does not show two inputs and two #thryd buttons. */
     '#aibox.cards-on:has(.aicopts) > form.airow,#aibox.cards-on:has(.aicdock) > form.airow{display:none}',
@@ -1558,7 +1558,7 @@ function stripTweetUrls(s){
     body.appendChild(seatStrip());
     const sheet = courtSheet || (meta && meta.sheet) || (c && c.sheet);
     // v645 (Jesuye 2:12 PM): no "How many minutes?" seed card over an open job card
-    const seedBlocked = !!(sheet && sheet.kind === 'minutes' && seedGate(c));
+    const seedBlocked = false;   // v727: the minutes sheet from New shows even while a job card is open
     const sheetGone = isSheetClosed(sheet);
     const showSheet = !!(sheet && !seedBlocked && !sheetGone && (sheet.prompt || (sheet.options || []).length || sheet.body || (sheet.cards || []).length));
     if(showSheet){
@@ -1976,7 +1976,7 @@ function stripTweetUrls(s){
   function sendMenu(btn, o){
     if(!o || !o.value || btn.disabled) return;
     if(o.value === 'menu: Court'){ openCourt(); return; }
-    if(SEED_RE.test(String(o.value).trim()) && seedGate(card)){ menuNote(seedNote(card), 'err'); log({event: 'seed_blocked', job: card.job, action: o.value}); return; }
+    // v727 (Jesuye 15 Dec 2026 1:11 AM ET 'new button not working'): New / Draw / minutes are no longer refused while a job card is open; the tap goes to the box and opens the new-agenda steps.
     const run = card && card.run;
     const again = pendingMenu[o.value] && pendingMenu[o.value].state === 'not_received' ? pendingMenu[o.value] : null;
     if(!again && !isPrayerVal(o.value) && menuRecent(run, o.value)){ btn.classList.add('sent'); btn.title = 'sent'; menuNote(o.label + ' already sent \u2713', 'ok'); return; } // drop before POST
