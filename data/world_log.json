@@ -63378,7 +63378,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "fd37ca3fd5",
+   "head": "9b67e7e0c8",
    "commits": [
     {
      "id": "875aa69831",
@@ -64157,6 +64157,74 @@
        ]
       ]
      }
+    },
+    {
+     "id": "9b67e7e0c8",
+     "parent": "fd37ca3fd5",
+     "branch": "run-78af48",
+     "job": "j11",
+     "at": "2026-12-15T03:42:20-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_3bf8a0848d",
+        "object": "wdidn",
+        "kind": "state",
+        "code": "wdidn.receives(play.state);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_db5e3bb757",
+        "object": "awa",
+        "kind": "consequence",
+        "code": "awa.receives(wdidn.state); awa.set('state', 'ehn?🎶');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d899d1ac06",
+        "object": "tnf",
+        "kind": "state",
+        "code": "tnf.set('defense', 'warned all of you');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f8d2432f86",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(tnf.defense); play.set('hands', 'warned all of you, hearts drum made');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 4,
+      "functions": [
+       {
+        "func": "wdidn.receives",
+        "title": "wdidn.receives(play.state)",
+        "op": "call"
+       },
+       {
+        "func": "tnf.set",
+        "title": "tnf.set(defense)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "playstate",
+        "Thing"
+       ],
+       [
+        "defense",
+        "Place"
+       ]
+      ]
+     }
     }
    ]
   }
@@ -64195,8 +64263,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "fd37ca3fd5"
+  "run-78af48": "9b67e7e0c8"
  },
- "commits": 535,
- "updated": "2026-12-15T03:28:56-05:00"
+ "commits": 536,
+ "updated": "2026-12-15T03:43:50-05:00"
 }

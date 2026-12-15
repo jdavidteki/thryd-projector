@@ -81,8 +81,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 24,
-   "arg_instances": 18,
+   "instances": 25,
+   "arg_instances": 19,
    "parent": "Thing",
    "chain": [
     "Place",
@@ -110,8 +110,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1027,
-   "arg_instances": 579,
+   "instances": 1029,
+   "arg_instances": 580,
    "parent": null,
    "chain": [
     "Thing"
@@ -2863,6 +2863,17 @@
     }
    ]
   },
+  "burnaboy": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-78af48",
+   "first_job": "j11",
+   "source": "typed",
+   "runs": [
+    "run-78af48"
+   ],
+   "tweets": []
+  },
   "bus": {
    "class": "Thing",
    "cue": "default",
@@ -4309,6 +4320,22 @@
     "run-5a58c4"
    ],
    "tweets": []
+  },
+  "defense": {
+   "class": "Place",
+   "cue": "tweet: in/at the ...",
+   "first_run": "run-78af48",
+   "first_job": "j11",
+   "source": "pick",
+   "runs": [
+    "run-78af48"
+   ],
+   "tweets": [
+    {
+     "text": "- in my defense, [[tnf]] warned all of you!",
+     "year": "2024"
+    }
+   ]
   },
   "defenses": {
    "class": "Action",
@@ -7437,10 +7464,11 @@
   "howtogetawaywithmurder": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-175d",
-   "first_job": "j20",
+   "first_run": "run-78af48",
+   "first_job": "j11",
    "source": "typed",
    "runs": [
+    "run-78af48",
     "run-175d",
     "run-345b3d"
    ],
@@ -12310,6 +12338,22 @@
     },
     {
      "text": "#oyinboman - dem use awa destiny play golf in malta!",
+     "year": "2025"
+    }
+   ]
+  },
+  "playstate": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-78af48",
+   "first_job": "j11",
+   "source": "pick",
+   "runs": [
+    "run-78af48"
+   ],
+   "tweets": [
+    {
+     "text": "[[wdidn?]] - good girls do now, ehn?🎶",
      "year": "2025"
     }
    ]
@@ -24501,6 +24545,18 @@
     "pick"
    ],
    [
+    "playstate",
+    "Thing",
+    "j11",
+    "pick"
+   ],
+   [
+    "defense",
+    "Place",
+    "j11",
+    "pick"
+   ],
+   [
     "actionfilms",
     "Thing",
     "j2",
@@ -24552,6 +24608,18 @@
     "airpeace",
     "Thing",
     "j10",
+    "typed"
+   ],
+   [
+    "howtogetawaywithmurder",
+    "Thing",
+    "j11",
+    "typed"
+   ],
+   [
+    "burnaboy",
+    "Thing",
+    "j11",
     "typed"
    ]
   ],
@@ -27350,6 +27418,7 @@
   "scene.hide": "hide(what: Thing)",
   "water.break": "break(what: Thing)",
   "shu.hide": "hide(what: Thing)",
+  "tnf.set": "set(where: Place)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -28381,7 +28450,9 @@
    "saturday",
    "scene",
    "shu",
-   "water"
+   "tnf",
+   "water",
+   "wdidn"
   ],
   "run-ff3591": [
    "ancestors",
@@ -28579,5 +28650,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-15T03:27:59-05:00"
+ "updated": "2026-12-15T03:42:54-05:00"
 }

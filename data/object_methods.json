@@ -38712,11 +38712,13 @@
    "method": "receives",
    "args": [
     "match.hard",
-    "freak.blue"
+    "freak.blue",
+    "play.state"
    ],
    "runs": [
     "run-606ed7",
-    "run-10dc"
+    "run-10dc",
+    "run-78af48"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -38726,8 +38728,34 @@
     "emoji": "🧿",
     "at": "2026-11-29T13:46:49-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "wdidn.receives(play.state)",
+     "emoji": "🧿",
+     "arg": "play.state",
+     "run": "run-78af48",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "[[wdidn?]] - good girls do now, ehn?🎶",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j11): “wdidn?",
+     "consequence_job": "j12",
+     "resolved": "wdidn.receives(what=playstate:Thing) from j11",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playstate",
+       "from_run": "run-78af48",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "wdidn.receives(freak.blue)",
      "emoji": "🦇",
@@ -38798,40 +38826,40 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(nigeria.broken)",
-     "run": "run-10dc",
-     "job": "j42",
-     "at": "2026-12-04T03:18:05-05:00",
+     "id": "music.receives",
+     "title": "music.receives(rubochi.hall)",
+     "run": "run-fa5946",
+     "job": "j53",
+     "at": "2026-12-15T00:51:31-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(freak.blue)",
-     "run": "run-10dc",
-     "job": "j41",
-     "at": "2026-12-04T02:18:36-05:00",
+     "id": "home.receives",
+     "title": "home.receives(music.state)",
+     "run": "run-fa5946",
+     "job": "j50",
+     "at": "2026-12-14T21:39:45-05:00",
      "why": "same method"
     },
     {
-     "id": "nigeria.receives",
-     "title": "nigeria.receives(freak.blue)",
-     "run": "run-10dc",
-     "job": "j40",
-     "at": "2026-12-03T18:24:29-05:00",
+     "id": "song.receives",
+     "title": "song.receives(abeokutakodes.sheks)",
+     "run": "run-fa5946",
+     "job": "j38",
+     "at": "2026-12-13T22:37:05-05:00",
      "why": "same method"
     },
     {
-     "id": "freak.receives",
-     "title": "freak.receives(nigeria.blue)",
-     "run": "run-10dc",
-     "job": "j39",
-     "at": "2026-12-03T18:24:27-05:00",
+     "id": "inside.receives",
+     "title": "inside.receives(abeokutakodes.awa)",
+     "run": "run-fa5946",
+     "job": "j36",
+     "at": "2026-12-13T21:40:26-05:00",
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-10dc"
+   "faded": false,
+   "last_run": "run-78af48"
   },
   "home.receives": {
    "object": "home",
@@ -86799,6 +86827,104 @@
    "faded": false,
    "last_run": "run-78af48"
   },
+  "tnf.set": {
+   "object": "tnf",
+   "method": "set",
+   "args": [
+    "defense"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j11",
+    "card": "w11",
+    "title": "tnf.set(defense)",
+    "emoji": "📯",
+    "at": "2026-12-15T03:42:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "tnf.set(defense)",
+     "emoji": "📯",
+     "arg": "defense",
+     "run": "run-78af48",
+     "job": "j11",
+     "tweets": [
+      {
+       "text": "- in my defense, [[tnf]] warned all of you!",
+       "year": "2024"
+      }
+     ],
+     "consequence": "- good girls do now, ehn?🎶” · “in my defense, tnf warned all of you!”.",
+     "consequence_job": "j12",
+     "resolved": "tnf.set(where=defense:Place) from j11",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "defense",
+       "from_run": "run-78af48",
+       "from_job": "j11",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "where",
+      "class": "Place",
+      "default": "defense",
+      "first_run": "run-78af48",
+      "first_job": "j11"
+     }
+    ],
+    "text": "set(where: Place)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "drum.set",
+     "title": "drum.set(mouth)",
+     "run": "run-78af48",
+     "job": "j8",
+     "at": "2026-12-15T02:54:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "water.set",
+     "title": "water.set(shower)",
+     "run": "run-78af48",
+     "job": "j5",
+     "at": "2026-12-15T02:31:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "handles.set",
+     "title": "handles.set(africans)",
+     "run": "run-78af48",
+     "job": "j4",
+     "at": "2026-12-15T02:20:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.set",
+     "title": "man.set(fully)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -91627,10 +91753,10 @@
   ],
   "cooler_subject": [
    "person.rest",
+   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "cup.setname"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -91720,8 +91846,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -93001,9 +93127,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -94008,6 +94134,9 @@
   "tnbt": [
    "tnbt.break"
   ],
+  "tnf": [
+   "tnf.set"
+  ],
   "toast_figure": [
    "person.rest"
   ],
@@ -94059,9 +94188,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -100976,6 +101105,7 @@
     "from": "d4cfac9fb526",
     "title": "511. canary is actually very perfect",
     "funcs": [
+     "tnf.set",
      "match.give",
      "match.break"
     ]
@@ -105871,6 +106001,7 @@
     "title": "1129. how to [[fail]]",
     "funcs": [
      "football.give",
+     "wdidn.receives",
      "match.return",
      "baba.give",
      "eez.now",
@@ -130163,6 +130294,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "tnf.set",
      "shu.hide",
      "water.break",
      "scene.hide",
@@ -130182,6 +130314,7 @@
      "drum.love",
      "drum.break",
      "oyinboman.give",
+     "wdidn.receives",
      "oyinboman.love",
      "tole.guy"
     ]
@@ -132246,6 +132379,7 @@
    "safe": "1390c7e1eb9f",
    "funcs": [
     "oyinboman.love",
+    "wdidn.receives",
     "oyinboman.give",
     "drum.break",
     "drum.love",
@@ -132264,7 +132398,8 @@
     "money.interactwith",
     "scene.hide",
     "water.break",
-    "shu.hide"
+    "shu.hide",
+    "tnf.set"
    ]
   },
   "run-7c51d3": {
@@ -133369,6 +133504,7 @@
    "funcs": [
     "tole.guy",
     "oyinboman.love",
+    "wdidn.receives",
     "oyinboman.give",
     "drum.break",
     "drum.love",
@@ -133387,7 +133523,8 @@
     "money.interactwith",
     "scene.hide",
     "water.break",
-    "shu.hide"
+    "shu.hide",
+    "tnf.set"
    ],
    "runs": [
     "run-78af48"
@@ -137065,7 +137202,8 @@
    "title": "511. canary is actually very perfect",
    "funcs": [
     "match.break",
-    "match.give"
+    "match.give",
+    "tnf.set"
    ],
    "runs": []
   },
@@ -137855,6 +137993,7 @@
     "eez.now",
     "baba.give",
     "match.return",
+    "wdidn.receives",
     "football.give"
    ],
    "runs": []
@@ -143042,6 +143181,9 @@
   "tnbt": [
    "tnbt.break"
   ],
+  "tnf": [
+   "tnf.set"
+  ],
   "tob": [
    "tob.love",
    "tob.receives"
@@ -143968,6 +144110,7 @@
   "heart": [
    "Foldable"
   ],
+  "tnf": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -144628,7 +144771,9 @@
    "saturday",
    "scene",
    "shu",
-   "water"
+   "tnf",
+   "water",
+   "wdidn"
   ],
   "run-ff3591": [
    "ancestors",
@@ -144781,5 +144926,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T03:40:06-05:00"
+ "updated": "2026-12-15T03:43:51-05:00"
 }

@@ -2440,16 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_b837434545",
-"kind": "consequence",
-"text": "ripple: play.receives(handles.mouth); play.set('mouth', 'mouth shut make');",
-"code": "play.receives(handles.mouth); play.set('mouth', 'mouth shut make');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j8",
-"other": null
-},
-{
 "id": "wt_a04f9bed02",
 "kind": "consequence",
 "text": "ripple: play.receives(drum.state); play.set('state', 'make money dat');",
@@ -2487,6 +2477,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_f8d2432f86",
+"kind": "consequence",
+"text": "ripple: play.receives(tnf.defense); play.set('hands', 'warned all of you, hearts drum made');",
+"code": "play.receives(tnf.defense); play.set('hands', 'warned all of you, hearts drum made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j11",
 "other": null
 }
 ],
@@ -18724,6 +18724,16 @@
 "run": "run-10dc",
 "card": "j43",
 "other": null
+},
+{
+"id": "wt_3bf8a0848d",
+"kind": "state",
+"text": "Wdidn receives play.state.",
+"code": "wdidn.receives(play.state);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j11",
+"other": null
 }
 ],
 "first": [
@@ -21747,6 +21757,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j10",
+"other": null
+},
+{
+"id": "wt_db5e3bb757",
+"kind": "consequence",
+"text": "ripple: awa.receives(wdidn.state); awa.set('state', 'ehn?🎶');",
+"code": "awa.receives(wdidn.state); awa.set('state', 'ehn?🎶');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j11",
 "other": null
 }
 ],
@@ -26515,31 +26535,21 @@
 "card": "j6",
 "other": null
 }
+],
+"tnf": [
+{
+"id": "wt_d899d1ac06",
+"kind": "state",
+"text": "Tnf sets defense: warned all of you",
+"code": "tnf.set('defense', 'warned all of you');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j11",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_3fbdddb9c7",
-"ts": "2026-12-14T17:23:00-0500",
-"a": "bird",
-"b": "old_men_see",
-"code": "bird.interactwith(old_men_see){ old_men_see.receives(bird.something); }",
-"text": "The old men see now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j29"
-},
-{
-"id": "wf_2edb4e1f18",
-"ts": "2026-12-14T20:14:24-0500",
-"a": "yaba_bookshop",
-"b": "cell_phone",
-"code": "yaba_bookshop.interactwith(cell_phone){ cell_phone.receives(yaba_bookshop.receipt); cell_phone.remembers(bisola, 'senator receipt'); }",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j7"
-},
 {
 "id": "wt_c7e1d66cf4",
 "ts": "2026-12-14T20:49:56-0500",
@@ -26957,6 +26967,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j10"
+},
+{
+"id": "wt_db5e3bb757",
+"ts": "2026-12-15T03:42:20-0500",
+"a": null,
+"b": "awa",
+"code": "awa.receives(wdidn.state); awa.set('state', 'ehn?🎶');",
+"text": "ripple: awa.receives(wdidn.state); awa.set('state', 'ehn?🎶');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j11"
+},
+{
+"id": "wt_f8d2432f86",
+"ts": "2026-12-15T03:42:20-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(tnf.defense); play.set('hands', 'warned all of you, hearts drum made');",
+"text": "ripple: play.receives(tnf.defense); play.set('hands', 'warned all of you, hearts drum made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j11"
 }
 ],
 "memories": [
@@ -27060,5 +27092,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T03:27:54-0500"
+"updated": "2026-12-15T03:42:49-0500"
 }
