@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_43020cafdc",
-"kind": "func_call",
-"text": "Someone at the projector saw the play gets tangled up with the notnotnotnotyn nov figure.",
-"code": "play.interactwith(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-b9b963",
-"card": "w22",
-"other": null
-},
-{
-"id": "wf_dc64004684",
-"kind": "consequence",
-"text": "The kerosene lamp ends up with the play, still lit.",
-"code": "kerosene_lamp.interactwith(play){ kerosene_lamp.db.copyto(play); play.keeps(kerosene_lamp, 'kerosene lamp, still lit'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w7",
-"other": "kerosene_lamp"
-},
-{
 "id": "wf_a52079fabb",
 "kind": "consequence",
 "text": "The play leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2487,6 +2467,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j1",
+"other": null
+},
+{
+"id": "wt_f400ff0a46",
+"kind": "state",
+"text": "Play break invite: part of something greater than yourself",
+"code": "play.break(invite);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": null
+},
+{
+"id": "wt_1173aea9df",
+"kind": "state",
+"text": "Play give doubt: don’t have to work",
+"code": "play.give(doubt);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
 "other": null
 }
 ],
@@ -26245,6 +26245,30 @@
 "card": "j1",
 "other": null
 }
+],
+"actionfilms": [
+{
+"id": "wt_4d0dd0f592",
+"kind": "state",
+"text": "Actionfilms enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as actionfilms) (strong)",
+"code": "actionfilms.appear('yard');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": null
+}
+],
+"sleep": [
+{
+"id": "wt_015d9b34be",
+"kind": "state",
+"text": "Sleep setdurations 12. (state-only)",
+"code": "sleep.setduration('12');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": null
+}
 ]
 },
 "consequences": [
@@ -26790,5 +26814,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T01:43:26-0500"
+"updated": "2026-12-15T01:49:52-0500"
 }
