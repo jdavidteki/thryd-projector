@@ -3,8 +3,7 @@
    The stage shows live views only as cut-outs (17 Nov rule), so a recent live view whose cut found little foreground
    (e.g. run-78af48 j13: two small pieces) was barely visible on the main view. This layer projects the whole recent
    live view GIF onto the main view, behind the stage cut-outs (#gstage stays transparent over the stretchy field):
-   the newest staged live view of the current agenda (data/live_views.json active_run) first, then the other recent
-   ones cycle through while the projector is idle, newest first. A newly published view jumps on at the next poll.
+   the newest staged live view of the current agenda (data/live_views.json active_run) first, and stays on as the main visual. A newly published view jumps on at the next poll.
    Source: data/live_views.json (published by the cmd loop after every export_live_views.py run), so newly generated
    views flow in with no code change. Skips stage:false and alternates. ?recentlive=0 turns it off. */
 (function(){
@@ -74,7 +73,7 @@
       else { var at=list.map(vid).indexOf(curId); idx=at<0?0:at; }
     }).catch(function(){});
   }
-  function start(){ load(); setInterval(load, POLL_MS); setInterval(function(){ if(Date.now()-lastStep>=HOLD_MS) step(false); }, 1000); }
+  function start(){ load(); setInterval(load, POLL_MS); /* lvmain 15 Dec 2026: no idle cycling; the newest live view of the current agenda stays the main visual (older recent views live in the side column and video card). */ }
   if(document.body) start(); else addEventListener('DOMContentLoaded', start);
   window.thrydRecentLiveMain={el:box, list:function(){ return list.map(vid); }, current:function(){ return {id:curId, url:box.dataset.url||'', on:box.classList.contains('on'), parent:box.parentNode&&box.parentNode.id}; }, next:function(){ step(true); }, reload:load};
 })();
