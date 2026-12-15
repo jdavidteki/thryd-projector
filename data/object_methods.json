@@ -84192,10 +84192,12 @@
    "object": "play",
    "method": "set",
    "args": [
-    "click"
+    "click",
+    "gam"
    ],
    "runs": [
-    "run-fa5946"
+    "run-fa5946",
+    "run-78af48"
    ],
    "defined": {
     "run": "run-fa5946",
@@ -84205,8 +84207,34 @@
     "emoji": "📔",
     "at": "2026-12-14T21:39:45-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "play.set(gam)",
+     "emoji": "♟️",
+     "arg": "gam",
+     "run": "run-78af48",
+     "job": "j13",
+     "tweets": [
+      {
+       "text": "- dyeriz a [[gam]] me and my friends do [[play]]",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j13): “dyeriz a gam me and my friends do play”.",
+     "consequence_job": "j14",
+     "resolved": "play.set(what=gam:Thing) from j13",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "gam",
+       "from_run": "run-78af48",
+       "from_job": "j13",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.set(click)",
      "emoji": "📔",
@@ -84251,40 +84279,40 @@
    "receiver_class": "Action",
    "prior": [
     {
-     "id": "phone.set",
-     "title": "phone.set(fac)",
-     "run": "run-fa5946",
-     "job": "j49",
-     "at": "2026-12-14T21:22:04-05:00",
+     "id": "juniorgirls.set",
+     "title": "juniorgirls.set(ooohhhh)",
+     "run": "run-78af48",
+     "job": "j12",
+     "at": "2026-12-15T03:53:56-05:00",
      "why": "same method"
     },
     {
-     "id": "man.set",
-     "title": "man.set(car)",
-     "run": "run-fa5946",
-     "job": "j47",
-     "at": "2026-12-14T04:45:35-05:00",
+     "id": "tnf.set",
+     "title": "tnf.set(defense)",
+     "run": "run-78af48",
+     "job": "j11",
+     "at": "2026-12-15T03:42:20-05:00",
      "why": "same method"
     },
     {
-     "id": "rubochi.set",
-     "title": "rubochi.set(hall)",
-     "run": "run-fa5946",
-     "job": "j44",
-     "at": "2026-12-14T03:32:14-05:00",
+     "id": "drum.set",
+     "title": "drum.set(mouth)",
+     "run": "run-78af48",
+     "job": "j8",
+     "at": "2026-12-15T02:54:15-05:00",
      "why": "same method"
     },
     {
-     "id": "man.set",
-     "title": "man.set(iwytti)",
-     "run": "run-fa5946",
-     "job": "j43",
-     "at": "2026-12-14T03:06:38-05:00",
+     "id": "water.set",
+     "title": "water.set(shower)",
+     "run": "run-78af48",
+     "job": "j5",
+     "at": "2026-12-15T02:31:22-05:00",
      "why": "same method"
     }
    ],
    "faded": false,
-   "last_run": "run-fa5946"
+   "last_run": "run-78af48"
   },
   "rubochi.interactwith": {
    "object": "rubochi",
@@ -91988,8 +92016,8 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives"
@@ -92066,8 +92094,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
-   "cup.setname"
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -93365,9 +93393,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -100189,6 +100217,7 @@
     "from": "57fcace44faf",
     "title": "1218. bring your guys too",
     "funcs": [
+     "play.set",
      "juniorboys.remembers",
      "hold.jare",
      "ronke.whisper",
@@ -130563,6 +130592,7 @@
      "play.hide",
      "drum.love",
      "drum.break",
+     "play.set",
      "oyinboman.give",
      "seniorboys.receives",
      "wdidn.receives",
@@ -132633,6 +132663,7 @@
     "wdidn.receives",
     "seniorboys.receives",
     "oyinboman.give",
+    "play.set",
     "drum.break",
     "drum.love",
     "play.hide",
@@ -133761,6 +133792,7 @@
     "wdidn.receives",
     "seniorboys.receives",
     "oyinboman.give",
+    "play.set",
     "drum.break",
     "drum.love",
     "play.hide",
@@ -135119,7 +135151,8 @@
     "kazeem.play",
     "ronke.whisper",
     "hold.jare",
-    "juniorboys.remembers"
+    "juniorboys.remembers",
+    "play.set"
    ],
    "runs": []
   },
@@ -145206,5 +145239,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T07:02:25-05:00"
+ "updated": "2026-12-15T07:19:30-05:00"
 }
