@@ -7970,16 +7970,6 @@
 ],
 "surulere": [
 {
-"id": "wt_5764b8dc7f",
-"kind": "func_call",
-"text": "Someone at the projector saw the surulere passes over the notnotnotnotyn nov figure.",
-"code": "surulere.passes(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-10dc",
-"card": "w38",
-"other": null
-},
-{
 "id": "wt_aa3ce8f3df",
 "kind": "func_call",
 "text": "Someone at the projector saw the surulere meets the cup.",
@@ -8018,6 +8008,16 @@
 "run": "run-fa5946",
 "card": "w48",
 "other": null
+},
+{
+"id": "wf_d267904a3a",
+"kind": "consequence",
+"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "mouth_big.interactwith(surulere){ surulere.receives(mouth_big.envelope); surulere.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "mouth_big"
 }
 ],
 "against_all_odds": [
@@ -20530,16 +20530,6 @@
 ],
 "notnotnotnotyn_may_figure": [
 {
-"id": "wt_f79a5fdf82",
-"kind": "consequence",
-"text": "ripple: notnotnotnotyn_may_figure.receives(actual_end_boredom_figure.nnb); notnotnotnotyn_may_figure.set('nnb', '- even peru no para laidis');",
-"code": "notnotnotnotyn_may_figure.receives(actual_end_boredom_figure.nnb); notnotnotnotyn_may_figure.set('nnb', '- even peru no para laidis');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_c74209f733",
 "kind": "consequence",
 "text": "ripple: notnotnotnotyn_may_figure.receives(actual_end_boredom_figure.person); notnotnotnotyn_may_figure.set('person', 'biology will soon fail him');",
@@ -20577,6 +20567,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w39",
+"other": null
+},
+{
+"id": "wt_4545251cd6",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn may figure gets tangled up with the cardi king women.",
+"code": "notnotnotnotyn_may_figure.interactwith(cardi_king_women);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w16",
 "other": null
 }
 ],
@@ -22006,16 +22006,6 @@
 ],
 "cardi_king_women": [
 {
-"id": "wt_4ccbe6b28a",
-"kind": "func_call",
-"text": "Someone at the projector saw the cardi king women meets the pain suffering figure.",
-"code": "cardi_king_women.meets(pain_suffering_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_4c1fefaa61",
 "kind": "func_call",
 "text": "Someone at the projector saw the cardi king women gets tangled up with the notnotnotnotyn oct figure.",
@@ -22054,6 +22044,16 @@
 "run": "run-78af48",
 "card": "w13",
 "other": null
+},
+{
+"id": "wf_5e4d775792",
+"kind": "consequence",
+"text": "The cardi king women leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_may.interactwith(cardi_king_women){ cardi_king_women.receives(notnotnotnotyn_may.envelope); cardi_king_women.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "notnotnotnotyn_may"
 }
 ],
 "old_men_see": [
@@ -26695,28 +26695,6 @@
 },
 "consequences": [
 {
-"id": "wt_1cc4141463",
-"ts": "2026-12-15T00:51:32-0500",
-"a": null,
-"b": "notnotnotnotyn_apr_figure",
-"code": "notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
-"text": "ripple: notnotnotnotyn_apr_figure.receives(green.two); notnotnotnotyn_apr_figure.set('two', 'handled the cutlasses at a time');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j53"
-},
-{
-"id": "wt_5499e8531f",
-"ts": "2026-12-15T00:51:32-0500",
-"a": null,
-"b": "yaba_bookshop",
-"code": "yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
-"text": "ripple: yaba_bookshop.receives(notnotnotnotyn_apr_figure.two); yaba_bookshop.set('two', 'handled the cutlasses at a time');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j53"
-},
-{
 "id": "wt_396c0fd0f7",
 "ts": "2026-12-15T00:51:32-0500",
 "a": null,
@@ -27133,6 +27111,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_d267904a3a",
+"ts": "2026-12-15T17:50:59-0500",
+"a": "mouth_big",
+"b": "surulere",
+"code": "mouth_big.interactwith(surulere){ surulere.receives(mouth_big.envelope); surulere.remembers(bisola, 'brown envelope'); }",
+"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_5e4d775792",
+"ts": "2026-12-15T17:52:56-0500",
+"a": "notnotnotnotyn_may",
+"b": "cardi_king_women",
+"code": "notnotnotnotyn_may.interactwith(cardi_king_women){ cardi_king_women.receives(notnotnotnotyn_may.envelope); cardi_king_women.remembers(bisola, 'brown envelope'); }",
+"text": "The cardi king women leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27236,5 +27236,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T17:23:21-0500"
+"updated": "2026-12-15T17:52:56-0500"
 }
