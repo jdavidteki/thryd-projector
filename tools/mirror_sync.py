@@ -66,12 +66,13 @@ def posted_cards(d):
 
 def fingerprint(d):
     h = hashlib.sha1()
-    files = [os.path.join(d, 'answers.json'), os.path.join(d, 'events.jsonl'), os.path.join(d, 'run', 'cards_posted.json'),
-             os.path.join(d, 'run', 'jump_ahead.json'), os.path.join(d, 'hold.md'), os.path.join(d, 'timeline.json')]
-    files += sorted(glob.glob(os.path.join(d, 'jobs', '*.json')))
+    files = [os.path.join(d, 'answers.json'), os.path.join(d, 'events.jsonl'), os.path.join(d, 'run', 'jump_ahead.json'),
+             os.path.join(d, 'hold.md'), os.path.join(d, 'timeline.json')]
+    files += sorted(glob.glob(os.path.join(d, 'jobs', 'w[0-9]*.json')) + glob.glob(os.path.join(d, 'jobs', 'j[0-9]*.json')))
+    files = [f for f in files if '_bank_options' not in f]
     files += sorted(glob.glob(os.path.join(REPO, 'assets/live_views', os.path.basename(d), '*.gif')))
     for f in files:
-        try: st = os.stat(f); h.update(('%s|%d|%d;' % (os.path.relpath(f, ROOT), st.st_size, st.st_mtime_ns)).encode())
+        try: st = os.stat(f); h.update(('%s|%d;' % (os.path.relpath(f, ROOT), st.st_size)).encode())
         except Exception: pass
     return h.hexdigest()
 
@@ -138,11 +139,13 @@ def main():
             D['status'] = st
             if st != 'locked' and D.get('steps') and D['steps'][-1].get('kind') == 'lock':
                 D['steps'][-1]['text'] = 'agenda still in progress'
-            if not DRY:
+            prev = load(os.path.join(RP, newtok + '.json'), None)
+            same = (prev == D)
+            if not DRY and not same:
                 json.dump(D, open(os.path.join(RP, newtok + '.json'), 'w'), ensure_ascii=False, indent=1)
             idx[run] = newtok
             managed[run] = {'fp': fp, 'token': newtok}
-            changed.append('%s:%s' % (run, 'new' if not tok else 'rebuilt'))
+            if not same: changed.append('%s:%s' % (run, 'new' if not tok else 'rebuilt'))
             if run not in {a['run'] for a in agendas}:
                 agendas.append({'token': newtok, 'run': run})
     finally:
