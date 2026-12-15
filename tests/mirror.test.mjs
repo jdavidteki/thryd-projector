@@ -84,7 +84,7 @@ test('v733/v734: auto-update pipeline and front-end refresh', async () => {
   assert.ok(!watch.split('\n').some(l => /git push/.test(l) && /--force| -f\b/.test(l)));
   const src = fs.readFileSync(new URL('../assets/mirror.js', import.meta.url), 'utf8');
   assert.match(src, /function fresh\(/); assert.match(src, /cache:'no-store'/);
-  assert.match(src, /LIST_POLL_MS=60000/); assert.match(src, /setInterval\(pollList,LIST_POLL_MS\)/);
-  assert.match(src, /startListPoll\(\)/); assert.match(src, /stopListPoll\(\)/);
+  assert.match(src, /LIST_POLL_MS=60000/); assert.match(src, /LH\.poll\(pollList,LIST_POLL_MS,LIST_POLL_MS\)/);
+  assert.match(src, /LH\.poll\(pollList,LIST_POLL_MS,LIST_POLL_MS\)/); assert.match(src, /startListPoll\(\)/); assert.match(src, /stopListPoll\(\)/);
   assert.match(src, /locked and in-progress agendas/);
 });
