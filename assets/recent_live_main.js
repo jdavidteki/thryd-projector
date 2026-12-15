@@ -12,7 +12,10 @@
    ?recentlive=0 turns it off; ?recentlive=back puts it back behind the stage cut-outs (v729 placement). */
 (function(){
   if(window.__thrydRecentLiveMain) return; window.__thrydRecentLiveMain=1;
-  if(/(?:^|[?&])recentlive=0(?:&|$)/.test(location.search)) return;
+  /* v732 (Jesuye 15 Dec 2026 5:25 PM ET, staffroom: "we break the image into objects and decorate the projector with them. then we take the original gif and place it as one of the sources in the video card on the side"):
+     OFF by default. The whole GIF is never a framed screen or backdrop on the main view; stage.js shows each live view as cut-outs and
+     video_card.js plays the original GIF in its rotation. Only ?recentlive=1 (or =back) turns this debug view on. */
+  if(!/(?:^|[?&])recentlive=(?:1|back)(?:&|$)/.test(location.search)) return;
   var BACK=/(?:^|[?&])recentlive=back(?:&|$)/.test(location.search);
   var RECENT_N=6, POLL_MS=30000;
   var css=document.createElement('style');

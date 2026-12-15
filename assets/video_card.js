@@ -173,13 +173,14 @@
     var row=lvList[lvI % lvList.length]; lvI=(lvI+1) % lvList.length;
     return row;
   }
-  /* v730: on phones / short screens the live views lead the rotation (2 live views for every clip), so they visibly play there too */
-  var liveRun=0;
-  function phone(){ return (window.innerHeight||900)<=560 || (window.innerWidth||1200)<=900; }
+  /* v732 (Jesuye 15 Dec 2026 5:25 PM ET): the original live view GIF is ONE of the sources in the normal rotation, not the lead:
+     after every CLIPS_PER_LIVE people/scene clips the next recent live view GIF plays (same on phones and desktop; v730's 2-live-per-clip
+     phone boost removed). A brand-new live view still plays next once (pollLive). */
+  var CLIPS_PER_LIVE=2, clipsSince=0;
   function advance(){
     var c=null;
-    var wantLive=lvList.length && (!lastWasLive || (phone() && liveRun<2));
-    if(wantLive){ c=pickLive(); if(c) liveRun++; } else liveRun=0;
+    var wantLive=lvList.length && (clipsSince>=CLIPS_PER_LIVE || !pool.length);
+    if(wantLive){ c=pickLive(); }
     if(!c) c=pickNext();
     if(!c && lvList.length) c=pickLive();
     if(c) apply(c);
@@ -210,7 +211,7 @@
   var curSrc='';
   function applyLive(row){
     if(!row||!row.url||!lvimg) return false;
-    cur=row; lastWasLive=true;
+    cur=row; lastWasLive=true; clipsSince=0;
     var job=row.label||('\ud83c\udfa5 '+(row.card||''));
     jb.textContent=job;
     a.title=job+' — recent live view';
@@ -241,7 +242,7 @@
     if(gifTimer){ clearTimeout(gifTimer); gifTimer=null; }
     if(lvimg){ lvimg.hidden=true; }
     vid.hidden=false;
-    lastWasLive=false;
+    lastWasLive=false; clipsSince++;
     var src=rel(row.card_video||row.video), poster=row.poster?rel(row.poster):'';
     cur=row;
     var job=row.label||((row.j||'scene')+(row.place?(' · '+row.place):''));
