@@ -2926,16 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_195e545877",
-"kind": "func_call",
-"text": "Someone at the projector saw the cell phone meets the true love figure.",
-"code": "cell_phone.meets(true_love_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_b793f17597",
 "kind": "func_call",
 "text": "Someone at the projector saw the cell phone meets the notnotnotnotyn nov figure.",
@@ -2964,6 +2954,16 @@
 "run": "run-fa5946",
 "card": "w48",
 "other": null
+},
+{
+"id": "wf_2edb4e1f18",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"code": "yaba_bookshop.interactwith(cell_phone){ cell_phone.receives(yaba_bookshop.receipt); cell_phone.remembers(bisola, 'senator receipt'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7",
+"other": "yaba_bookshop"
 },
 {
 "id": "wt_775c701ecb",
@@ -26071,17 +26071,6 @@
 },
 "consequences": [
 {
-"id": "wt_963ced3859",
-"ts": "2026-12-13T05:44:12-0500",
-"a": null,
-"b": "actual_end_boredom_figure",
-"code": "actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'love this song. compose by taves, abeokutakodes wow, awon rada rada');",
-"text": "ripple: actual_end_boredom_figure.receives(song.sheks); actual_end_boredom_figure.set('awon', 'love this song. compose by taves, abeokutakodes wow, awon rada rada');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j31"
-},
-{
 "id": "wf_190fdd8acb",
 "ts": "2026-12-13T06:58:56-0500",
 "a": "notnotnotnotyn_jan",
@@ -26509,6 +26498,17 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j29"
+},
+{
+"id": "wf_2edb4e1f18",
+"ts": "2026-12-14T20:14:24-0500",
+"a": "yaba_bookshop",
+"b": "cell_phone",
+"code": "yaba_bookshop.interactwith(cell_phone){ cell_phone.receives(yaba_bookshop.receipt); cell_phone.remembers(bisola, 'senator receipt'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j7"
 }
 ],
 "memories": [
@@ -26612,5 +26612,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-14T20:12:27-0500"
+"updated": "2026-12-14T20:14:25-0500"
 }
