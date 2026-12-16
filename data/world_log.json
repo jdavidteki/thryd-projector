@@ -63410,7 +63410,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "eb03128c50",
+   "head": "968a424c19",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -64545,7 +64545,7 @@
      }
     },
     {
-     "id": "325e6ff171",
+     "id": "10007b3348",
      "parent": "be39af460c",
      "branch": "run-78af48",
      "job": "j13",
@@ -64633,9 +64633,17 @@
         "code": "cardi_king_women.interactwith(accra){ accra.receives(cardi_king_women.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_c22670bcaf",
+        "object": "surulere",
+        "kind": "consequence",
+        "code": "cardi_king_women.interactwith(surulere){ surulere.receives(cardi_king_women.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 10,
+      "facts_total": 11,
       "functions": [
        {
         "func": "play.set",
@@ -64647,8 +64655,8 @@
      }
     },
     {
-     "id": "7c58f9bb71",
-     "parent": "325e6ff171",
+     "id": "33a1ceaf17",
+     "parent": "10007b3348",
      "branch": "run-78af48",
      "job": "j14",
      "at": "2026-12-15T07:29:39-05:00",
@@ -64732,8 +64740,8 @@
      }
     },
     {
-     "id": "dbd1984de1",
-     "parent": "7c58f9bb71",
+     "id": "5fe0b4a75f",
+     "parent": "33a1ceaf17",
      "branch": "run-78af48",
      "job": "j15",
      "at": "2026-12-15T07:43:10-05:00",
@@ -64820,8 +64828,8 @@
      }
     },
     {
-     "id": "deba07cadd",
-     "parent": "dbd1984de1",
+     "id": "6728d83304",
+     "parent": "5fe0b4a75f",
      "branch": "run-78af48",
      "job": "j16",
      "at": "2026-12-15T20:22:51-05:00",
@@ -65337,8 +65345,8 @@
      }
     },
     {
-     "id": "c7c332467b",
-     "parent": "deba07cadd",
+     "id": "ac063a58c9",
+     "parent": "6728d83304",
      "branch": "run-78af48",
      "job": "j17",
      "at": "2026-12-15T21:26:26-05:00",
@@ -65578,8 +65586,8 @@
      }
     },
     {
-     "id": "6d582cafdf",
-     "parent": "c7c332467b",
+     "id": "eab76ffc56",
+     "parent": "ac063a58c9",
      "branch": "run-78af48",
      "job": "j18",
      "at": "2026-12-15T21:51:45-05:00",
@@ -65646,8 +65654,8 @@
      }
     },
     {
-     "id": "393e751929",
-     "parent": "6d582cafdf",
+     "id": "8b8ff9daf1",
+     "parent": "eab76ffc56",
      "branch": "run-78af48",
      "job": "j19",
      "at": "2026-12-15T22:03:18-05:00",
@@ -65730,8 +65738,8 @@
      }
     },
     {
-     "id": "ef0b648cbe",
-     "parent": "393e751929",
+     "id": "dd9ea224c2",
+     "parent": "8b8ff9daf1",
      "branch": "run-78af48",
      "job": "j20",
      "at": "2026-12-16T05:58:51-05:00",
@@ -65918,8 +65926,8 @@
      }
     },
     {
-     "id": "271ce7f55b",
-     "parent": "ef0b648cbe",
+     "id": "df4c157552",
+     "parent": "dd9ea224c2",
      "branch": "run-78af48",
      "job": "j21",
      "at": "2026-12-16T06:13:12-05:00",
@@ -66052,8 +66060,8 @@
      }
     },
     {
-     "id": "cae881cc97",
-     "parent": "271ce7f55b",
+     "id": "c7be6bdfb9",
+     "parent": "df4c157552",
      "branch": "run-78af48",
      "job": "j22",
      "at": "2026-12-16T06:25:46-0500",
@@ -66068,16 +66076,48 @@
         "code": "cell_phone.interactwith(cup){ cup.receives(cell_phone.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_5c4256e7cf",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.receives(play.jgt);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5d610008b7",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(seniorboys.bta); cold.set('play', 'and conquer but in reverse! seniorboys, can i go back to writing');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_99b0131616",
+        "object": "gam",
+        "kind": "state",
+        "code": "gam.interactwith(cold);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_baae8e884c",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('gam', 'new in town! fixing the flaws, can i go back to writing, — we must make it work');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
+      "facts_total": 5,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "fd36b93e60",
-     "parent": "cae881cc97",
+     "id": "d101af54e1",
+     "parent": "c7be6bdfb9",
      "branch": "run-78af48",
      "job": "j24",
      "at": "2026-12-15T20:12:07-0500",
@@ -66100,8 +66140,8 @@
      }
     },
     {
-     "id": "80047acba9",
-     "parent": "fd36b93e60",
+     "id": "a9dcdce9e9",
+     "parent": "d101af54e1",
      "branch": "run-78af48",
      "job": "j29",
      "at": "2026-12-16T05:44:10-0500",
@@ -66140,8 +66180,8 @@
      }
     },
     {
-     "id": "26e291ca6e",
-     "parent": "80047acba9",
+     "id": "490a6a9dce",
+     "parent": "a9dcdce9e9",
      "branch": "run-78af48",
      "job": "j31",
      "at": "2026-12-15T20:34:13-0500",
@@ -66164,8 +66204,8 @@
      }
     },
     {
-     "id": "aa9e250902",
-     "parent": "26e291ca6e",
+     "id": "ab4b4589f8",
+     "parent": "490a6a9dce",
      "branch": "run-78af48",
      "job": "j37",
      "at": "2026-12-16T06:18:50-0500",
@@ -66188,8 +66228,8 @@
      }
     },
     {
-     "id": "eb03128c50",
-     "parent": "aa9e250902",
+     "id": "968a424c19",
+     "parent": "ab4b4589f8",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -66256,8 +66296,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "eb03128c50"
+  "run-78af48": "968a424c19"
  },
  "commits": 552,
- "updated": "2026-12-16T06:42:31-05:00"
+ "updated": "2026-12-16T06:43:38-05:00"
 }
