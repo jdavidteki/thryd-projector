@@ -85695,7 +85695,8 @@
    "args": [
     "doubt",
     "awa",
-    "aih"
+    "aih",
+    "juniorgirls"
    ],
    "runs": [
     "run-78af48"
@@ -85708,8 +85709,34 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "play.give(juniorgirls)",
+     "emoji": "🦚",
+     "arg": "juniorgirls",
+     "run": "run-78af48",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "— he say he want to play",
+       "year": "2024"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j19): “It’s like a Mad Libs game, filling in gaps with your own tedium” · “he say he want to play”.",
+     "consequence_job": "j20",
+     "resolved": "play.give(what=mad:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "mad",
+       "from_run": "run-78af48",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(aih)",
      "emoji": "🪗",
@@ -85815,34 +85842,34 @@
    "prior": [
     {
      "id": "oyinboman.give",
+     "title": "oyinboman.give(doubt)",
+     "run": "run-78af48",
+     "job": "j17",
+     "at": "2026-12-15T21:26:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wife.give",
+     "title": "wife.give(seniorgehs)",
+     "run": "run-78af48",
+     "job": "j16",
+     "at": "2026-12-15T20:22:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.give",
      "title": "oyinboman.give(play)",
      "run": "run-78af48",
-     "job": "j9",
-     "at": "2026-12-15T03:08:12-05:00",
+     "job": "j12",
+     "at": "2026-12-15T03:53:56-05:00",
      "why": "same method"
     },
     {
      "id": "play.give",
-     "title": "play.give(awa)",
+     "title": "play.give(aih)",
      "run": "run-78af48",
-     "job": "j3",
-     "at": "2026-12-15T01:57:19-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.give",
-     "title": "play.give(doubt)",
-     "run": "run-78af48",
-     "job": "j2",
-     "at": "2026-12-15T01:49:32-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "saturday.give",
-     "title": "saturday.give(houston)",
-     "run": "run-78af48",
-     "job": "j1",
-     "at": "2026-12-15T01:43:11-05:00",
+     "job": "j10",
+     "at": "2026-12-15T03:27:15-05:00",
      "why": "same method"
     }
    ],
@@ -87901,6 +87928,104 @@
      "run": "run-fa5946",
      "job": "j53",
      "at": "2026-12-15T00:51:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "libs.set": {
+   "object": "libs",
+   "method": "set",
+   "args": [
+    "mad"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j19",
+    "card": "w19",
+    "title": "libs.set(mad)",
+    "emoji": "🐊",
+    "at": "2026-12-15T22:03:18-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "libs.set(mad)",
+     "emoji": "🐊",
+     "arg": "mad",
+     "run": "run-78af48",
+     "job": "j19",
+     "tweets": [
+      {
+       "text": "It’s like a Mad Libs game, filling in gaps with your own tedium.",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j19): “It’s like a Mad Libs game, filling in gaps with your own tedium” · “he say he want to play”.",
+     "consequence_job": "j20",
+     "resolved": "libs.set(what=mad:Thing) from j19",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "mad",
+       "from_run": "run-78af48",
+       "from_job": "j19",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "mad",
+      "first_run": "run-888ea9",
+      "first_job": "j5"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "play.set",
+     "title": "play.set(loud)",
+     "run": "run-78af48",
+     "job": "j18",
+     "at": "2026-12-15T21:51:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "men.set",
+     "title": "men.set(hes)",
+     "run": "run-78af48",
+     "job": "j17",
+     "at": "2026-12-15T21:26:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "sister.set",
+     "title": "sister.set(enemies)",
+     "run": "run-78af48",
+     "job": "j16",
+     "at": "2026-12-15T20:22:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(bta)",
+     "run": "run-78af48",
+     "job": "j15",
+     "at": "2026-12-15T07:43:10-05:00",
      "why": "same method"
     }
    ],
@@ -93888,6 +94013,9 @@
   "lez": [
    "lez.anada",
    "lez.see"
+  ],
+  "libs": [
+   "libs.set"
   ],
   "lie": [
    "lie.truth",
@@ -107151,6 +107279,16 @@
      "wife.kill",
      "pepe.settink",
      "kunle.teach"
+    ]
+   }
+  ],
+  "famous_clean_subject": [
+   {
+    "scope": "safe",
+    "from": "60af4cde6768",
+    "title": "1228. famous and clean",
+    "funcs": [
+     "play.give"
     ]
    }
   ],
@@ -131306,6 +131444,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "libs.set",
      "daddy.receives",
      "men.set",
      "cash.interactwith",
@@ -133435,7 +133574,8 @@
     "wife.give",
     "cash.interactwith",
     "men.set",
-    "daddy.receives"
+    "daddy.receives",
+    "libs.set"
    ]
   },
   "run-7c51d3": {
@@ -134572,7 +134712,8 @@
     "wife.give",
     "cash.interactwith",
     "men.set",
-    "daddy.receives"
+    "daddy.receives",
+    "libs.set"
    ],
    "runs": [
     "run-78af48"
@@ -135748,6 +135889,13 @@
    ],
    "runs": []
   },
+  "5110f3f7db86": {
+   "title": "started",
+   "funcs": [
+    "libs.set"
+   ],
+   "runs": []
+  },
   "5184b9d553e1": {
    "title": "i hate it here 😔",
    "funcs": [
@@ -136074,6 +136222,13 @@
    "runs": [
     "run-0bd7c0"
    ]
+  },
+  "60af4cde6768": {
+   "title": "1228. famous and clean",
+   "funcs": [
+    "play.give"
+   ],
+   "runs": []
   },
   "60dbedecb337": {
    "title": "i juss e-got?!!",
@@ -139447,6 +139602,9 @@
   "1*gDxXnQPsjMNEW4eCXDJJoA.png": [
    "3e237e936f09"
   ],
+  "1*faRce76PBa_NQuRxApoP7w.gif": [
+   "60af4cde6768"
+  ],
   "1*MNlBAH0mEMr0dkxiKB_FKg.jpeg": [
    "2528970dfbf0"
   ],
@@ -139516,6 +139674,9 @@
   ],
   "1*cW_N2Ip8DUwysXtdDyx_0g.gif": [
    "5cd758fcf2a6"
+  ],
+  "1*Te3jgfIYBqxuISvBUagSmQ.jpeg": [
+   "5110f3f7db86"
   ],
   "1*QaiXFySxlvxtTYSP_zOiNQ.gif": [
    "f14835b0db83",
@@ -141158,6 +141319,12 @@
    "runs": [],
    "safes": [
     "c0f7f80fa091"
+   ]
+  },
+  "1*faRce76PBa_NQuRxApoP7w.gif": {
+   "runs": [],
+   "safes": [
+    "60af4cde6768"
    ]
   },
   "1*kKE43SfMuFfoA4J6hirK_w.gif": {
@@ -143466,6 +143633,9 @@
    "lez.anada",
    "lez.see"
   ],
+  "libs": [
+   "libs.set"
+  ],
   "lie": [
    "lie.truth",
    "lie.need",
@@ -145218,6 +145388,7 @@
   "cash": [
    "Playable"
   ],
+  "libs": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -145875,6 +146046,7 @@
    "handles",
    "heart",
    "juniorgirls",
+   "libs",
    "men",
    "money",
    "oyinboman",
@@ -146040,5 +146212,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T22:02:46-05:00"
+ "updated": "2026-12-15T22:11:07-05:00"
 }
