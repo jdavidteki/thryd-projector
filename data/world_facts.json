@@ -25928,6 +25928,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "people_scene"
+},
+{
+"id": "wf_3e767422f4",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the json life, and Bisola reads the name twice.",
+"code": "notnotnotnotyn_jan.interactwith(json_life){ json_life.receives(notnotnotnotyn_jan.envelope); … }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "notnotnotnotyn_jan"
 }
 ],
 "ive": [
@@ -26688,26 +26698,6 @@
 ],
 "amebo": [
 {
-"id": "wt_e2faef3249",
-"kind": "state",
-"text": "Amebo setnames folake. (state-only)",
-"code": "amebo.setname('folake');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": null
-},
-{
-"id": "wt_11c276f9f2",
-"kind": "state",
-"text": "amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "amebo.setname(folake);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "folake"
-},
-{
 "id": "wf_f01586dbd1",
 "kind": "consequence",
 "text": "The amebo now remembers the cooler: Cooler love collapse.",
@@ -26736,6 +26726,26 @@
 "run": "run-78af48",
 "card": "j32",
 "other": "bta"
+},
+{
+"id": "wf_15d8280fee",
+"kind": "consequence",
+"text": "The amebo now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "dailyloud.interactwith(amebo){ amebo.receives(dailyloud.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "dailyloud"
+},
+{
+"id": "wf_7d37c97af6",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
+"code": "sports_ball.interactwith(amebo){ amebo.receives(sports_ball.envelope); amebo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "diehard": [
@@ -27226,54 +27236,20 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_4708ea7d78",
+"kind": "consequence",
+"text": "The bta now remembers the saturday: saturday and gam are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"code": "saturday.interactwith(bta){ bta.receives(saturday.f); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j16",
+"other": "saturday"
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_40388a912c",
-"ts": "2026-12-16T07:44:28-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('gam', 'can make your bed rock yeah, shall be your watch word oyinboman');",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'can make your bed rock yeah, shall be your watch word oyinboman');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j24"
-},
-{
-"id": "wf_94d074f2b6",
-"ts": "2026-12-16T07:47:09-0500",
-"a": "chair",
-"b": "two",
-"code": "chair.interactwith(two){ two.receives(chair.something); }",
-"text": "The two now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w32"
-},
-{
-"id": "wf_424a60759c",
-"ts": "2026-12-16T07:48:18-0500",
-"a": "sessy",
-"b": "saturday",
-"code": "sessy.interactwith(saturday){ saturday.receives(sessy.something); }",
-"text": "The saturday now remembers the sessy: Sessy interacts with play.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j23"
-},
-{
-"id": "wf_3633c0bfd9",
-"ts": "2026-12-16T07:50:26-0500",
-"a": "cup",
-"b": "saturday",
-"code": "cup.interactwith(saturday){ saturday.receives(cup.something); }",
-"text": "The saturday now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
 {
 "id": "wf_94f8af5781",
 "ts": "2026-12-16T07:52:38-0500",
@@ -27669,6 +27645,50 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j16"
+},
+{
+"id": "wf_3e767422f4",
+"ts": "2026-12-16T10:35:55-0500",
+"a": "notnotnotnotyn_jan",
+"b": "json_life",
+"code": "notnotnotnotyn_jan.interactwith(json_life){ json_life.receives(notnotnotnotyn_jan.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the json life, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_15d8280fee",
+"ts": "2026-12-16T10:37:09-0500",
+"a": "dailyloud",
+"b": "amebo",
+"code": "dailyloud.interactwith(amebo){ amebo.receives(dailyloud.b); }",
+"text": "The amebo now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_4708ea7d78",
+"ts": "2026-12-16T10:40:40-0500",
+"a": "saturday",
+"b": "bta",
+"code": "saturday.interactwith(bta){ bta.receives(saturday.f); }",
+"text": "The bta now remembers the saturday: saturday and gam are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j16"
+},
+{
+"id": "wf_7d37c97af6",
+"ts": "2026-12-16T10:41:53-0500",
+"a": "sports_ball",
+"b": "amebo",
+"code": "sports_ball.interactwith(amebo){ amebo.receives(sports_ball.envelope); amebo.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27772,5 +27792,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T10:34:43-0500"
+"updated": "2026-12-16T10:41:53-0500"
 }
