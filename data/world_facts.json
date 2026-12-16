@@ -27066,16 +27066,6 @@
 ],
 "two": [
 {
-"id": "wf_33e0b4e11e",
-"kind": "consequence",
-"text": "The two now remembers the sleep: Sleep setdurations 12. (state-only).",
-"code": "sleep.interactwith(two){ two.receives(sleep.dc); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "sleep"
-},
-{
 "id": "wf_0adff84257",
 "kind": "consequence",
 "text": "The two now remembers the sessy: Sessy receives bird.state.",
@@ -27114,6 +27104,16 @@
 "run": "run-78af48",
 "card": "w32",
 "other": "chair"
+},
+{
+"id": "wf_f6bf245c4e",
+"kind": "consequence",
+"text": "The two now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"code": "laptop.interactwith(two){ two.receives(laptop.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48",
+"other": "laptop"
 }
 ],
 "bta": [
@@ -27130,17 +27130,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_04663072ae",
-"ts": "2026-12-16T06:13:12-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.heavy); cold.set('play', '- how we go do now, of us!!!!! how dare you!!!! seniorboys');",
-"text": "ripple: cold.receives(play.heavy); cold.set('play', '- how we go do now, of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21"
-},
 {
 "id": "wt_239412d833",
 "ts": "2026-12-16T06:13:12-0500",
@@ -27569,6 +27558,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j23"
+},
+{
+"id": "wf_f6bf245c4e",
+"ts": "2026-12-16T08:03:58-0500",
+"a": "laptop",
+"b": "two",
+"code": "laptop.interactwith(two){ two.receives(laptop.something); }",
+"text": "The two now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48"
 }
 ],
 "memories": [
@@ -27672,5 +27672,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T07:55:46-0500"
+"updated": "2026-12-16T08:03:59-0500"
 }
