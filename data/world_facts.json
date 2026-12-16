@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_6451766215",
-"kind": "consequence",
-"text": "The streetlights ends up with the sessy, still all dead since 7:35pm.",
-"code": "streetlights.interactwith(sessy){ streetlights.db.copyto(sessy); sessy.keeps(streetlights, 'streetlights, still all dead since 7:35pm'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w6",
-"other": "streetlights"
-},
-{
 "id": "wf_89670722ed",
 "kind": "consequence",
 "text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -4844,6 +4834,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_d69a6d5354",
+"kind": "consequence",
+"text": "The sessy now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"code": "amebo.interactwith(sessy){ sessy.receives(amebo.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "amebo"
 }
 ],
 "mushin_mechanic_bay": [
@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wt_02fb7e8db7",
-"kind": "func_call",
-"text": "The folake hears it (because nobody.rename(what=pen:Thing) from j16).",
-"code": "folake.hears(chair, 'rename');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_9e74ff7188",
 "kind": "func_call",
 "text": "The folake hears it (because nobody.rename(what=pen:Thing) from j16).",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "j29",
 "other": "sessy"
+},
+{
+"id": "wf_5c467e9a66",
+"kind": "consequence",
+"text": "The folake now remembers the bus: Bus sets eyes: use eyes see.",
+"code": "bus.interactwith(folake){ folake.receives(bus.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37",
+"other": "bus"
 }
 ],
 "shyamoli_chatterjee": [
@@ -26508,6 +26508,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_d0bd1e71a0",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
+"code": "sheep.interactwith(sleep){ sleep.receives(sheep.number); sleep.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "heart": [
@@ -26930,6 +26940,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "amebo"
+},
+{
+"id": "wf_0873fbaab5",
+"kind": "consequence",
+"text": "The seat now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(seat){ seat.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "gam": [
@@ -26990,50 +27010,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_b328a0f8ec",
-"ts": "2026-12-16T05:40:59-0500",
-"a": "pain_suffering",
-"b": "notnotnotnotyn_jan",
-"code": "pain_suffering.interactwith(notnotnotnotyn_jan){ notnotnotnotyn_jan.receives(pain_suffering.joke); … }",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the notnotnotnotyn jan, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j1"
-},
-{
-"id": "wf_d48fb254c9",
-"ts": "2026-12-16T05:42:01-0500",
-"a": "mouth_big",
-"b": "tie",
-"code": "mouth_big.interactwith(tie){ tie.receives(mouth_big.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_0f96e0288f",
-"ts": "2026-12-16T05:43:07-0500",
-"a": "notnotnotnotyn_oct",
-"b": "notnotnotnotyn_dec",
-"code": "notnotnotnotyn_oct.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(notnotnotnotyn_oct.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn dec, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_43adc2b426",
-"ts": "2026-12-16T05:44:10-0500",
-"a": "bird",
-"b": "reverse_poverty_capital",
-"code": "bird.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(bird.something); }",
-"text": "The reverse poverty capital now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29"
-},
 {
 "id": "wf_929928ffbf",
 "ts": "2026-12-16T05:45:12-0500",
@@ -27429,6 +27405,50 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_5c467e9a66",
+"ts": "2026-12-16T06:54:28-0500",
+"a": "bus",
+"b": "folake",
+"code": "bus.interactwith(folake){ folake.receives(bus.something); }",
+"text": "The folake now remembers the bus: Bus sets eyes: use eyes see.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37"
+},
+{
+"id": "wf_0873fbaab5",
+"ts": "2026-12-16T06:56:29-0500",
+"a": "cooler",
+"b": "seat",
+"code": "cooler.interactwith(seat){ seat.receives(cooler.something); }",
+"text": "The seat now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_d0bd1e71a0",
+"ts": "2026-12-16T07:01:27-0500",
+"a": "sheep",
+"b": "sleep",
+"code": "sheep.interactwith(sleep){ sleep.receives(sheep.number); sleep.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7"
+},
+{
+"id": "wf_d69a6d5354",
+"ts": "2026-12-16T07:02:32-0500",
+"a": "amebo",
+"b": "sessy",
+"code": "amebo.interactwith(sessy){ sessy.receives(amebo.b); }",
+"text": "The sessy now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27532,5 +27552,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T06:47:39-0500"
+"updated": "2026-12-16T07:02:32-0500"
 }
