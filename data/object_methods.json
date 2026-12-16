@@ -63335,7 +63335,8 @@
    "args": [
     "sound",
     "ttb",
-    "play"
+    "play",
+    "doubt"
    ],
    "runs": [
     "run-6fb0c0",
@@ -63349,8 +63350,35 @@
     "emoji": "🪬",
     "at": "2026-12-06T06:51:20-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "oyinboman.give(doubt)",
+     "emoji": "🍁",
+     "arg": "doubt",
+     "run": "run-78af48",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "- in times of doubt, #tyn shall be your watch word#oyinboman",
+       "year": "2024",
+       "id": "1770957918491341156"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j17): “He’s all sugar: soft drinks and sharp men” · “in times of doubt, #tyn shall be your watch word#oyinboman” · “#seniorgehs - no let dem cash you o!”.",
+     "consequence_job": "j18",
+     "resolved": "oyinboman.give(what=doubt:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "doubt",
+       "from_run": "run-78af48",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "oyinboman.give(play)",
      "emoji": "🧸",
@@ -63484,6 +63512,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "wife.give",
+     "title": "wife.give(seniorgehs)",
+     "run": "run-78af48",
+     "job": "j16",
+     "at": "2026-12-15T20:22:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.give",
+     "title": "oyinboman.give(play)",
+     "run": "run-78af48",
+     "job": "j12",
+     "at": "2026-12-15T03:53:56-05:00",
+     "why": "same method"
+    },
+    {
      "id": "play.give",
      "title": "play.give(aih)",
      "run": "run-78af48",
@@ -63497,22 +63541,6 @@
      "run": "run-78af48",
      "job": "j3",
      "at": "2026-12-15T01:57:19-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.give",
-     "title": "play.give(doubt)",
-     "run": "run-78af48",
-     "job": "j2",
-     "at": "2026-12-15T01:49:32-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "saturday.give",
-     "title": "saturday.give(houston)",
-     "run": "run-78af48",
-     "job": "j1",
-     "at": "2026-12-15T01:43:11-05:00",
      "why": "same method"
     }
    ],
@@ -85729,12 +85757,12 @@
      ],
      "consequence": "📖 Now: Now Iffy has to prove that play can carry real weight before the drum goes cold.",
      "consequence_job": "j3",
-     "resolved": "play.give(what=doubt:Thing) from j2",
+     "resolved": "play.give(what=invite:Thing) from j2",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "doubt",
+       "instance": "invite",
        "from_run": "run-78af48",
        "from_job": "j2",
        "source": "pick"
@@ -87294,15 +87322,15 @@
      ],
      "consequence": "#seniorboys” · “a major player in the industry” · “my hantiiieee say i can comand play!!!”.",
      "consequence_job": "j15",
-     "resolved": "shu.interactwith(act=play:Action) from j14",
+     "resolved": "shu.interactwith(act=play:Action) from j21",
      "injected": [
       {
        "param": "act",
        "class": "Action",
        "instance": "play",
-       "from_run": "run-78af48",
-       "from_job": "j14",
-       "source": "pick"
+       "from_run": "run-788e05",
+       "from_job": "j21",
+       "source": "original"
       }
      ]
     }
@@ -87550,6 +87578,203 @@
      "run": "run-78af48",
      "job": "j2",
      "at": "2026-12-15T01:49:32-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "cash.interactwith": {
+   "object": "cash",
+   "method": "interactwith",
+   "args": [
+    "play"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j17",
+    "card": "w17",
+    "title": "cash.interactwith(play)",
+    "emoji": "🌾",
+    "at": "2026-12-15T21:26:26-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cash.interactwith(play)",
+     "emoji": "🌾",
+     "arg": "play",
+     "run": "run-78af48",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "#seniorgehs - no let dem cash you o!",
+       "year": "2026",
+       "id": "2027870360536768995"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j17): “He’s all sugar: soft drinks and sharp men” · “in times of doubt, #tyn shall be your watch word#oyinboman” · “#seniorgehs - no let dem cash you o!”.",
+     "consequence_job": "j18",
+     "resolved": "cash.interactwith(act=play:Action) from j17",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "play",
+       "from_run": "run-78af48",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "play",
+      "first_run": "run-788e05",
+      "first_job": "j21"
+     }
+    ],
+    "text": "interactwith(act: Action)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "play.interactwith",
+     "title": "play.interactwith(drum)",
+     "run": "run-78af48",
+     "job": "j15",
+     "at": "2026-12-15T07:43:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "shu.interactwith",
+     "title": "shu.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j14",
+     "at": "2026-12-15T07:29:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "money.interactwith",
+     "title": "money.interactwith(handles)",
+     "run": "run-78af48",
+     "job": "j8",
+     "at": "2026-12-15T02:54:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "handles.interactwith",
+     "title": "handles.interactwith(drum)",
+     "run": "run-78af48",
+     "job": "j6",
+     "at": "2026-12-15T02:44:45-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "men.set": {
+   "object": "men",
+   "method": "set",
+   "args": [
+    "hes"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j17",
+    "card": "w17",
+    "title": "men.set(hes)",
+    "emoji": "🌵",
+    "at": "2026-12-15T21:26:26-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "men.set(hes)",
+     "emoji": "🌵",
+     "arg": "hes",
+     "run": "run-78af48",
+     "job": "j17",
+     "tweets": [
+      {
+       "text": "He’s all sugar: soft drinks and sharp men",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j17): “He’s all sugar: soft drinks and sharp men” · “in times of doubt, #tyn shall be your watch word#oyinboman” · “#seniorgehs - no let dem cash you o!”.",
+     "consequence_job": "j18",
+     "resolved": "men.set(what=hes:Thing) from j17",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "hes",
+       "from_run": "run-78af48",
+       "from_job": "j17",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "hes",
+      "first_run": "run-78af48",
+      "first_job": "j17"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "sister.set",
+     "title": "sister.set(enemies)",
+     "run": "run-78af48",
+     "job": "j16",
+     "at": "2026-12-15T20:22:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(bta)",
+     "run": "run-78af48",
+     "job": "j15",
+     "at": "2026-12-15T07:43:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.set",
+     "title": "play.set(hantiiieee)",
+     "run": "run-78af48",
+     "job": "j14",
+     "at": "2026-12-15T07:29:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.set",
+     "title": "play.set(gam)",
+     "run": "run-78af48",
+     "job": "j13",
+     "at": "2026-12-15T07:17:28-05:00",
      "why": "same method"
     }
    ],
@@ -92266,6 +92491,9 @@
    "care.on",
    "care.receives"
   ],
+  "cash": [
+   "cash.interactwith"
+  ],
   "cashew_nut_belly_figure": [
    "person.rest"
   ],
@@ -93705,7 +93933,8 @@
   "men": [
    "men.accept",
    "men.interactwith",
-   "men.receives"
+   "men.receives",
+   "men.set"
   ],
   "mentalhealth": [
    "mentalhealth.arrive"
@@ -94823,9 +95052,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -130950,6 +131179,8 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "men.set",
+     "cash.interactwith",
      "wife.give",
      "play.interactwith",
      "shu.interactwith",
@@ -133073,7 +133304,9 @@
     "money.hide",
     "shu.interactwith",
     "play.interactwith",
-    "wife.give"
+    "wife.give",
+    "cash.interactwith",
+    "men.set"
    ]
   },
   "run-7c51d3": {
@@ -134207,7 +134440,9 @@
     "money.hide",
     "shu.interactwith",
     "play.interactwith",
-    "wife.give"
+    "wife.give",
+    "cash.interactwith",
+    "men.set"
    ],
    "runs": [
     "run-78af48"
@@ -137306,6 +137541,13 @@
    ],
    "runs": []
   },
+  "afbf6bf26bd1": {
+   "title": "agbada",
+   "funcs": [
+    "men.set"
+   ],
+   "runs": []
+  },
   "b00e62bee9f8": {
    "title": "i want to be seen by only you",
    "funcs": [
@@ -139379,6 +139621,12 @@
   ],
   "1*Hl86N3U4KF18YYolRnot9g.gif": [
    "0cbfdbb450c9"
+  ],
+  "1*nPCtGRVGNek3RDW76CW5Gw.jpeg": [
+   "afbf6bf26bd1"
+  ],
+  "1*SzUiRBsIlJ1fjf06q-asnw.jpeg": [
+   "afbf6bf26bd1"
   ],
   "1*zQkaKM3yIWaw6FJ_wxJCXw.gif": [
    "d50688352fa7",
@@ -142332,6 +142580,9 @@
    "care.on",
    "care.receives"
   ],
+  "cash": [
+   "cash.interactwith"
+  ],
   "cell_phone": [
    "cell_phone.interactwith",
    "cell_phone.set",
@@ -143204,7 +143455,8 @@
   "men": [
    "men.accept",
    "men.interactwith",
-   "men.receives"
+   "men.receives",
+   "men.set"
   ],
   "mentalhealth": [
    "mentalhealth.arrive"
@@ -144831,6 +145083,9 @@
    "Foldable"
   ],
   "tnf": [],
+  "cash": [
+   "Playable"
+  ],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -145481,11 +145736,13 @@
    "wynwood"
   ],
   "run-78af48": [
+   "cash",
    "cold",
    "drum",
    "handles",
    "heart",
    "juniorgirls",
+   "men",
    "money",
    "oyinboman",
    "play",
@@ -145650,5 +145907,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T21:18:19-05:00"
+ "updated": "2026-12-15T21:28:49-05:00"
 }
