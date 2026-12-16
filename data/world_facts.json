@@ -2926,16 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_b793f17597",
-"kind": "func_call",
-"text": "Someone at the projector saw the cell phone meets the notnotnotnotyn nov figure.",
-"code": "cell_phone.meets(notnotnotnotyn_nov_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_5b0d9e973f",
 "kind": "func_call",
 "text": "Someone at the projector saw the cell phone gets tangled up with the good pastor figure.",
@@ -2964,6 +2954,16 @@
 "run": "run-fa5946",
 "card": "j7",
 "other": "yaba_bookshop"
+},
+{
+"id": "wf_129b12b62f",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_jan.interactwith(cell_phone){ cell_phone.receives(notnotnotnotyn_jan.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "notnotnotnotyn_jan"
 },
 {
 "id": "wt_775c701ecb",
@@ -26704,6 +26704,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": null
+},
+{
+"id": "wf_4e80299975",
+"kind": "consequence",
+"text": "The dailyloud now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"code": "folake.interactwith(dailyloud){ dailyloud.receives(folake.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": "folake"
 }
 ],
 "tnf": [
@@ -26851,64 +26861,43 @@
 "card": "j57",
 "other": "folake"
 }
+],
+"gam": [
+{
+"id": "wf_813817be05",
+"kind": "consequence",
+"text": "The gam now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(gam){ gam.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
+}
+],
+"two": [
+{
+"id": "wf_33e0b4e11e",
+"kind": "consequence",
+"text": "The two now remembers the sleep: Sleep setdurations 12. (state-only).",
+"code": "sleep.interactwith(two){ two.receives(sleep.dc); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "sleep"
+},
+{
+"id": "wf_0adff84257",
+"kind": "consequence",
+"text": "The two now remembers the sessy: Sessy receives bird.state.",
+"code": "sessy.interactwith(two){ two.receives(sessy.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "sessy"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_478a9c3708",
-"ts": "2026-12-15T20:22:52-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(sister.enemies); cold.set('enemies', 'enemies from your fadaz house');",
-"text": "ripple: cold.receives(sister.enemies); cold.set('enemies', 'enemies from your fadaz house');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16"
-},
-{
-"id": "wt_0432b2b960",
-"ts": "2026-12-15T20:22:52-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.enemies); play.set('awa', 'enemies from your fadaz house, that awa refineries are working now');",
-"text": "ripple: play.receives(cold.enemies); play.set('awa', 'enemies from your fadaz house, that awa refineries are working now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16"
-},
-{
-"id": "wt_1ef5950c01",
-"ts": "2026-12-15T20:22:52-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(seniorboys.aih); play.set('glass', 'i put dyeh foram to use, dyeh dey cry of small water');",
-"text": "ripple: play.receives(seniorboys.aih); play.set('glass', 'i put dyeh foram to use, dyeh dey cry of small water');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16"
-},
-{
-"id": "wf_8bbd1a4d0c",
-"ts": "2026-12-15T20:24:01-0500",
-"a": "json_life",
-"b": "victoria_island",
-"code": "json_life.interactwith(victoria_island){ victoria_island.receives(json_life.envelope); victoria_island.remembers(bisola, 'brown envelope'); }",
-"text": "The victoria island leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_601009e793",
-"ts": "2026-12-15T20:28:07-0500",
-"a": "notnotnotnotyn_oct",
-"b": "ikorodu",
-"code": "notnotnotnotyn_oct.interactwith(ikorodu){ ikorodu.receives(notnotnotnotyn_oct.envelope); ikorodu.remembers(bisola, 'brown envelope'); }",
-"text": "The ikorodu leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wf_18d0ae2ca6",
 "ts": "2026-12-15T20:29:12-0500",
@@ -27293,6 +27282,61 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j20"
+},
+{
+"id": "wf_813817be05",
+"ts": "2026-12-16T06:01:27-0500",
+"a": "cooler",
+"b": "gam",
+"code": "cooler.interactwith(gam){ gam.receives(cooler.something); }",
+"text": "The gam now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_129b12b62f",
+"ts": "2026-12-16T06:03:37-0500",
+"a": "notnotnotnotyn_jan",
+"b": "cell_phone",
+"code": "notnotnotnotyn_jan.interactwith(cell_phone){ cell_phone.receives(notnotnotnotyn_jan.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_33e0b4e11e",
+"ts": "2026-12-16T06:05:41-0500",
+"a": "sleep",
+"b": "two",
+"code": "sleep.interactwith(two){ two.receives(sleep.dc); }",
+"text": "The two now remembers the sleep: Sleep setdurations 12. (state-only).",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
+},
+{
+"id": "wf_0adff84257",
+"ts": "2026-12-16T06:06:45-0500",
+"a": "sessy",
+"b": "two",
+"code": "sessy.interactwith(two){ two.receives(sessy.something); }",
+"text": "The two now remembers the sessy: Sessy receives bird.state.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_4e80299975",
+"ts": "2026-12-16T06:07:48-0500",
+"a": "folake",
+"b": "dailyloud",
+"code": "folake.interactwith(dailyloud){ dailyloud.receives(folake.d); }",
+"text": "The dailyloud now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
 }
 ],
 "memories": [
@@ -27396,5 +27440,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T05:59:30-0500"
+"updated": "2026-12-16T06:07:48-0500"
 }
