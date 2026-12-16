@@ -2196,26 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wt_243efe2a0f",
-"kind": "func_call",
-"text": "Someone at the projector saw the tie gets tangled up with the cardi king women.",
-"code": "tie.interactwith(cardi_king_women);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_02f1d13f1a",
-"kind": "func_call",
-"text": "The tie hears it (because person.rest(what=car:Thing) from j47).",
-"code": "tie.hears(good_pastor_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_0a6a771c34",
 "kind": "func_call",
 "text": "The tie hears it (because person.rest(what=rubochi:Thing) from j52).",
@@ -2236,6 +2216,16 @@
 "other": null
 },
 {
+"id": "wt_79041fd03f",
+"kind": "func_call",
+"text": "Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"code": "tie.interactwith(omo_mummy_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
+"other": null
+},
+{
 "id": "wf_d48fb254c9",
 "kind": "consequence",
 "text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2244,6 +2234,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "mouth_big"
+},
+{
+"id": "wf_929928ffbf",
+"kind": "consequence",
+"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"code": "omo_mummy.interactwith(tie){ tie.receives(omo_mummy.joke); tie.remembers(bisola, 'boss joke'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j1",
+"other": "omo_mummy"
 }
 ],
 "laptop": [
@@ -3432,16 +3432,6 @@
 ],
 "notnotnotnotyn_dec": [
 {
-"id": "wf_00c2b59044",
-"kind": "consequence",
-"text": "The notnotnotnotyn dec leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "notnotnotnotyn_jan.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(notnotnotnotyn_jan.code); notnotnotnotyn_dec.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "notnotnotnotyn_jan"
-},
-{
 "id": "wf_648797cc4b",
 "kind": "consequence",
 "text": "A Danfo speaker note with Bisola's name and 'egbe note' on it, turns up inside the juju code at the notnotnotnotyn dec, and Ejiro reads the name twice.",
@@ -3480,6 +3470,16 @@
 "run": "run-b9b963",
 "card": "j1",
 "other": "agbada"
+},
+{
+"id": "wf_0f96e0288f",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn dec, and Bisola reads the name twice.",
+"code": "notnotnotnotyn_oct.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(notnotnotnotyn_oct.envelope); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "notnotnotnotyn_oct"
 }
 ],
 "cassette_spine": [
@@ -5312,16 +5312,6 @@
 ],
 "reverse_poverty_capital": [
 {
-"id": "wt_38b3ddd780",
-"kind": "func_call",
-"text": "Someone at the projector saw the reverse poverty capital passes over the grok aunty figure.",
-"code": "reverse_poverty_capital.passes(grok_aunty_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w32",
-"other": null
-},
-{
 "id": "wf_bf7ac73bc9",
 "kind": "consequence",
 "text": "The reverse poverty capital leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -5360,6 +5350,16 @@
 "run": "run-78af48",
 "card": "w20",
 "other": null
+},
+{
+"id": "wf_43adc2b426",
+"kind": "consequence",
+"text": "The reverse poverty capital now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 }
 ],
 "notnotnotnotyn_sep": [
@@ -25834,6 +25834,16 @@
 "run": "run-fa5946",
 "card": "w48",
 "other": null
+},
+{
+"id": "wt_573fede534",
+"kind": "func_call",
+"text": "Someone at the projector saw the grok aunty figure meets the notnotnotnotyn mar figure.",
+"code": "grok_aunty_figure.meets(notnotnotnotyn_mar_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
+"other": null
 }
 ],
 "omo_mummy_figure": [
@@ -26771,39 +26781,6 @@
 },
 "consequences": [
 {
-"id": "wf_7a05cd2b22",
-"ts": "2026-12-15T06:59:37-0500",
-"a": "true_love",
-"b": "cake_by_ocean",
-"code": "true_love.interactwith(cake_by_ocean){ cake_by_ocean.receives(true_love.envelope); cake_by_ocean.remembers(bisola, 'brown envelope'); }",
-"text": "The cake by ocean leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wt_3d1ae8f118",
-"ts": "2026-12-15T07:17:29-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.gam); cold.set('play', 'a me and my friends do, awa destiny play golf in malta');",
-"text": "ripple: cold.receives(play.gam); cold.set('play', 'a me and my friends do, awa destiny play golf in malta');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j13"
-},
-{
-"id": "wt_979224ef4b",
-"ts": "2026-12-15T07:29:39-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorboys.jgt); cold.set('play', 'of us!!!!! how dare you!!!! seniorboys');",
-"text": "ripple: cold.receives(seniorboys.jgt); cold.set('play', 'of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j14"
-},
-{
 "id": "wt_d9f27ebf04",
 "ts": "2026-12-15T07:29:39-0500",
 "a": null,
@@ -27209,6 +27186,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_0f96e0288f",
+"ts": "2026-12-16T05:43:07-0500",
+"a": "notnotnotnotyn_oct",
+"b": "notnotnotnotyn_dec",
+"code": "notnotnotnotyn_oct.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(notnotnotnotyn_oct.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn dec, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_43adc2b426",
+"ts": "2026-12-16T05:44:10-0500",
+"a": "bird",
+"b": "reverse_poverty_capital",
+"code": "bird.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(bird.something); }",
+"text": "The reverse poverty capital now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_929928ffbf",
+"ts": "2026-12-16T05:45:12-0500",
+"a": "omo_mummy",
+"b": "tie",
+"code": "omo_mummy.interactwith(tie){ tie.receives(omo_mummy.joke); tie.remembers(bisola, 'boss joke'); }",
+"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j1"
 }
 ],
 "memories": [
@@ -27312,5 +27322,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T05:42:01-0500"
+"updated": "2026-12-16T05:47:12-0500"
 }
