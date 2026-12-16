@@ -26920,6 +26920,16 @@
 "run": "run-78af48",
 "card": "j37",
 "other": "bus"
+},
+{
+"id": "wf_890c63eb32",
+"kind": "consequence",
+"text": "The seat now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"code": "amebo.interactwith(seat){ seat.receives(amebo.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "amebo"
 }
 ],
 "gam": [
@@ -26965,31 +26975,21 @@
 "card": "j29",
 "other": "sessy"
 }
+],
+"bta": [
+{
+"id": "wf_0cc399579f",
+"kind": "consequence",
+"text": "The bta now remembers the sessy: Sessy receives bird.state.",
+"code": "sessy.interactwith(bta){ bta.receives(sessy.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "sessy"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_2baf93f9fd",
-"ts": "2026-12-16T05:38:50-0500",
-"a": "notnotnotnotyn_jan",
-"b": "reverse_poverty_capital",
-"code": "notnotnotnotyn_jan.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(notnotnotnotyn_jan.envelope); … }",
-"text": "The reverse poverty capital leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_84aea09c16",
-"ts": "2026-12-16T05:39:52-0500",
-"a": "notnotnotnotyn_oct",
-"b": "old_men_see",
-"code": "notnotnotnotyn_oct.interactwith(old_men_see){ old_men_see.receives(notnotnotnotyn_oct.envelope); old_men_see.remembers(bisola, 'brown envelope'); }",
-"text": "The old men see leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wf_b328a0f8ec",
 "ts": "2026-12-16T05:40:59-0500",
@@ -27407,6 +27407,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j53"
+},
+{
+"id": "wf_0cc399579f",
+"ts": "2026-12-16T06:46:35-0500",
+"a": "sessy",
+"b": "bta",
+"code": "sessy.interactwith(bta){ bta.receives(sessy.something); }",
+"text": "The bta now remembers the sessy: Sessy receives bird.state.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_890c63eb32",
+"ts": "2026-12-16T06:47:39-0500",
+"a": "amebo",
+"b": "seat",
+"code": "amebo.interactwith(seat){ seat.receives(amebo.b); }",
+"text": "The seat now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27510,5 +27532,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T06:44:30-0500"
+"updated": "2026-12-16T06:47:39-0500"
 }
