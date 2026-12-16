@@ -3432,16 +3432,6 @@
 ],
 "notnotnotnotyn_dec": [
 {
-"id": "wf_648797cc4b",
-"kind": "consequence",
-"text": "A Danfo speaker note with Bisola's name and 'egbe note' on it, turns up inside the juju code at the notnotnotnotyn dec, and Ejiro reads the name twice.",
-"code": "danfo_speaker.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(danfo_speaker.note); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "w",
-"other": "danfo_speaker"
-},
-{
 "id": "wf_0ae9b65eb2",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the egbe note at the notnotnotnotyn dec, and Bisola reads the name twice.",
@@ -3480,6 +3470,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "notnotnotnotyn_oct"
+},
+{
+"id": "wf_5449ffa1fd",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn dec, and Bisola reads the name twice.",
+"code": "people_scene.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(people_scene.envelope); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "cassette_spine": [
@@ -10674,16 +10674,6 @@
 ],
 "people_scene_figure": [
 {
-"id": "wt_9a7e194ba9",
-"kind": "func_call",
-"text": "Someone at the projector saw the people scene figure passes over the reverse poverty capital.",
-"code": "people_scene_figure.passes(reverse_poverty_capital);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_8a8fa9f39e",
 "kind": "func_call",
 "text": "Someone at the projector saw the people scene figure passes over the grok aunty figure.",
@@ -10721,6 +10711,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w48",
+"other": null
+},
+{
+"id": "wt_ade899f45e",
+"kind": "func_call",
+"text": "Someone at the projector saw the people scene figure meets the notnotnotnotyn dec figure.",
+"code": "people_scene_figure.meets(notnotnotnotyn_dec_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
 "other": null
 }
 ],
@@ -18262,16 +18262,6 @@
 ],
 "notnotnotnotyn_nov_figure": [
 {
-"id": "wt_5c40cae90a",
-"kind": "func_call",
-"text": "Someone at the projector saw the notnotnotnotyn nov figure gets tangled up with the put safe figure.",
-"code": "notnotnotnotyn_nov_figure.interactwith(put_safe_figure);",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w14",
-"other": null
-},
-{
 "id": "wt_2e44bc3a6e",
 "kind": "func_call",
 "text": "Someone at the projector saw the notnotnotnotyn nov figure meets the bird.",
@@ -18309,6 +18299,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w24",
+"other": null
+},
+{
+"id": "wt_39d9548634",
+"kind": "func_call",
+"text": "Someone at the projector saw the notnotnotnotyn nov figure meets the bed.",
+"code": "notnotnotnotyn_nov_figure.meets(bed);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
 "other": null
 }
 ],
@@ -20854,6 +20854,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "notnotnotnotyn_may"
+},
+{
+"id": "wf_4915a470ad",
+"kind": "consequence",
+"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the notnotnotnotyn apr, and Bisola reads the name twice.",
+"code": "pain_suffering.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(pain_suffering.joke); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j1",
+"other": "pain_suffering"
 }
 ],
 "give_me_money": [
@@ -23185,6 +23195,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w23",
+"other": null
+},
+{
+"id": "wt_c874363050",
+"kind": "func_call",
+"text": "Someone at the projector saw the good pastor figure gets tangled up with the notnotnotnotyn nov figure.",
+"code": "good_pastor_figure.interactwith(notnotnotnotyn_nov_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
 "other": null
 }
 ],
@@ -26776,43 +26796,42 @@
 "run": "run-78af48",
 "card": "w20",
 "other": null
+},
+{
+"id": "wt_dcc876ab7c",
+"kind": "func_call",
+"text": "Someone at the projector saw the pain suffering figure gets tangled up with the notnotnotnotyn apr figure.",
+"code": "pain_suffering_figure.interactwith(notnotnotnotyn_apr_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
+"other": null
+},
+{
+"id": "wt_4586d2e9a3",
+"kind": "func_call",
+"text": "Someone at the projector saw the pain suffering figure meets the notnotnotnotyn apr figure.",
+"code": "pain_suffering_figure.meets(notnotnotnotyn_apr_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w20",
+"other": null
+}
+],
+"grok_aunty": [
+{
+"id": "wf_04bbaf8ad8",
+"kind": "consequence",
+"text": "The grok aunty leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_mar.interactwith(grok_aunty){ grok_aunty.receives(notnotnotnotyn_mar.envelope); grok_aunty.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "notnotnotnotyn_mar"
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_d9f27ebf04",
-"ts": "2026-12-15T07:29:39-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.heavy); cold.set('heavy', 'major player industry');",
-"text": "ripple: cold.receives(play.heavy); cold.set('heavy', 'major player industry');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j14"
-},
-{
-"id": "wt_b34ce47a91",
-"ts": "2026-12-15T07:29:39-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.hantiiieee); cold.set('hantiiieee', 'hantiiieee say i can comand, awa destiny play golf in malta');",
-"text": "ripple: cold.receives(play.hantiiieee); cold.set('hantiiieee', 'hantiiieee say i can comand, awa destiny play golf in malta');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j14"
-},
-{
-"id": "wt_e7f1fd121e",
-"ts": "2026-12-15T07:43:11-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorboys.bta); cold.set('play', 'can i go back to writing');",
-"text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'can i go back to writing');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15"
-},
 {
 "id": "wt_4f9a7fde66",
 "ts": "2026-12-15T07:43:11-0500",
@@ -27219,6 +27238,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j1"
+},
+{
+"id": "wf_04bbaf8ad8",
+"ts": "2026-12-16T05:49:09-0500",
+"a": "notnotnotnotyn_mar",
+"b": "grok_aunty",
+"code": "notnotnotnotyn_mar.interactwith(grok_aunty){ grok_aunty.receives(notnotnotnotyn_mar.envelope); grok_aunty.remembers(bisola, 'brown envelope'); }",
+"text": "The grok aunty leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_4915a470ad",
+"ts": "2026-12-16T05:50:13-0500",
+"a": "pain_suffering",
+"b": "notnotnotnotyn_apr",
+"code": "pain_suffering.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(pain_suffering.joke); … }",
+"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the notnotnotnotyn apr, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j1"
+},
+{
+"id": "wf_5449ffa1fd",
+"ts": "2026-12-16T05:51:16-0500",
+"a": "people_scene",
+"b": "notnotnotnotyn_dec",
+"code": "people_scene.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(people_scene.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn dec, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27322,5 +27374,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T05:47:12-0500"
+"updated": "2026-12-16T05:53:19-0500"
 }

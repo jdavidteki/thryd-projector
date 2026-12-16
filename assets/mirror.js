@@ -1,4 +1,4 @@
-/* #thryd MIRROR (v738: free drag like the [[god]] workstation, the panel can be pushed partly past any edge with a 120 px header strip kept on screen, no corner snap, position remembered; v737: MIRROR snaps fully into its corner and stays usable (v736 tucked it off the edge so only a 120 px header strip showed); v736: the [[god]] panel drags into a screen corner like the [[god]] workstation: drag by its header (mouse + touch), on release it snaps to the nearest corner, fully on screen, and the corner is remembered; v735: the 60 s list poll runs on lowheat's poll slot so it really is 60 s; v734: open MIRROR re-reads the agenda list every 60 s and redraws an open picker in place; v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
+/* #thryd MIRROR (v738: free drag like the [[god]] workstation: the panel can be pushed partly past any edge, a 120 px header strip stays on screen, no corner snap, dropped position remembered; v737: MIRROR snaps fully into its corner and stays usable (v736 tucked it off the edge so only a 120 px header strip showed); v736: the [[god]] panel drags into a screen corner like the [[god]] workstation: drag by its header (mouse + touch), on release it snaps to the nearest corner, fully on screen, and the corner is remembered; v735: the 60 s list poll runs on lowheat's poll slot so it really is 60 s; v734: open MIRROR re-reads the agenda list every 60 s and redraws an open picker in place; v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
    [[god]] panel centred over the stage on autopilot: seat line, card, picked lines, typed code typing into the input,
    sent ✓, story-map dots s → Hold, ⏪ ⏸ ⏩, scrub, speed 0.25x-4x, notes, Fork from here, lock recap, auto-continue. */
 (function(root){
@@ -56,10 +56,11 @@ var POS_KEY='thryd_mirror_panel_pos';
 function clampPanel(left,top){var w=el.offsetWidth,h=el.offsetHeight;var maxL=Math.max(0,window.innerWidth-w),maxT=Math.max(0,window.innerHeight-h);   // whole panel stays inside the viewport
   return {left:Math.min(maxL,Math.max(0,left)),top:Math.min(maxT,Math.max(0,top)),w:w};}
 // ---- v738 (Jesuye 15 Dec 2026 8:11 PM ET "the mirror panel should be able to enter into the edge of the screen. like the god panel.
-// right now it just anchors to the edge instead of being able to enter inside"): free drag like the [[god]] workstation (intent_ai.js clampPos, v623).
-// The panel may be pushed partly past the left, right or bottom edge; a grabbable strip of its [[god]] header (>= GRIP px wide, full header
-// height) always stays on screen, never above the top edge. No snap on release: it stays where it was dropped. The position is remembered
-// (thryd_mirror_panel_pos {left,top}) and restored on reload/resize under the same grip rule. Double-tap / double-click the header recentres.
+// right now it just anchors to the edge instead of being able to enter inside"): free drag exactly like the [[god]] workstation
+// (intent_ai.js clampPos, v623). The panel may travel partly past the left, right or bottom edge and stays wherever it is dropped:
+// no snap to a corner, no clamping to the edge. Only a grabbable strip of its [[god]] header (>= GRIP px wide, full header height,
+// never above the top edge) is kept on screen so it can be pulled back. Position remembered (thryd_mirror_panel_pos {left,top}) and
+// restored on reload/resize under the same grip rule. Double-tap / double-click the header recentres.
 var GRIP=120;   // same grabbable header strip as the [[god]] workstation (intent_ai.js)
 function headH(){var hd=$('.arp-head');var hr=hd&&hd.getBoundingClientRect();return ((hr&&hr.height)||30)+((hd&&hd.offsetTop)||0)+1;}
 function gripClamp(left,top){var w=el.offsetWidth||GRIP,g=Math.min(GRIP,w);
@@ -71,7 +72,7 @@ function savePanelPos(){try{var r=el.getBoundingClientRect();localStorage.setIte
 function resetPanelPos(){if(!el)return;['left','top','right','bottom','transform','width'].forEach(function(k){el.style[k]='';});delete el.dataset.moved;delete el.dataset.corner;try{localStorage.removeItem(POS_KEY);}catch(e){}moveGhostAlong();}
 function applyPanelPos(){try{var p=JSON.parse(localStorage.getItem(POS_KEY)||'null');if(!p)return;
   if(isFinite(p.left)&&isFinite(p.top)){placePanel(p.left,p.top);return;}
-  if(p.corner){var r=el.getBoundingClientRect();placePanel(r.left,r.top);savePanelPos();}}catch(e){}}   // a v736/v737 saved corner becomes that spot, free to drag on
+  if(p.corner){var r=el.getBoundingClientRect();placePanel(r.left,r.top);savePanelPos();}}catch(e){}}   // a v736/v737 saved corner stays at that spot and is free to drag on
 function reclampPanel(){if(!el||el.dataset.moved!=='1')return;var r=el.getBoundingClientRect();placePanel(r.left,r.top);moveGhostAlong();}
 function moveGhostAlong(){if(!G||!G.classList.contains('on')||!el)return;var s=D&&D.steps[i];if(!s||s.kind!=='job')return;var t=$('.arp-newest')||$('.arp-in');if(t)ghostMove(t);}
 function bindPanelDrag(){var head=$('.arp-head');if(!head)return;var lastTap=0,suppressClick=false;
@@ -83,7 +84,8 @@ function bindPanelDrag(){var head=$('.arp-head');if(!head)return;var lastTap=0,s
     function move(e2){var dx=e2.clientX-sx,dy=e2.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;el.classList.add('arp-dragging');placePanel(sl+dx,st+dy);moveGhostAlong();if(e2.cancelable)e2.preventDefault();}
     function up(){head.removeEventListener('pointermove',move);head.removeEventListener('pointerup',up);head.removeEventListener('pointercancel',up);el.classList.remove('arp-dragging');
       try{head.releasePointerCapture(ev.pointerId);}catch(e){}
-      if(moved){savePanelPos();suppressClick=true;   // v738: release = stay where it was dropped (partly past an edge is fine)
+      if(moved){savePanelPos();suppressClick=true;   // v738: stay where dropped, partly past an edge is fine
+        // v736: release = snap into the nearest corner
       setTimeout(function(){suppressClick=false;},350);lastTap=0;return;}
       var now=Date.now();if(now-lastTap<350){resetPanelPos();lastTap=0;}else lastTap=now;}
     head.addEventListener('pointermove',move,{passive:false});head.addEventListener('pointerup',up);head.addEventListener('pointercancel',up);
@@ -107,7 +109,7 @@ function build(){el=document.createElement('div');el.id='arp';
   $('.arp-scrub').addEventListener('input',function(e){go(parseInt(e.target.value,10)-1,true);});
   $('.arp-speed').addEventListener('input',function(e){setSpeed(SPEEDS[+e.target.value]||1,true);});
   bindPanelDrag();applyPanelPos();window.addEventListener('resize',reclampPanel);
-  if(window.ResizeObserver){try{new ResizeObserver(function(){if(el&&el.dataset.moved==='1'&&!el.classList.contains('arp-dragging')){var r=el.getBoundingClientRect();placePanel(r.left,r.top);}}).observe(el);}catch(e){}}   // v738: keep the header strip grabbable when the panel's content changes size
+  if(window.ResizeObserver){try{new ResizeObserver(function(){if(el&&el.dataset.moved==='1'&&!el.classList.contains('arp-dragging')){var rr=el.getBoundingClientRect();placePanel(rr.left,rr.top);}}).observe(el);}catch(e){}}   // v736: keep a cornered panel in its corner when its content changes height
   syncSpeedUI();syncReadUI();
   document.addEventListener('keydown',onKey);
   setInterval(function(){if(!paused&&started&&el)$('.arp-tc').textContent=tc4(Date.now()-started);},80);}
