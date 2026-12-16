@@ -1998,16 +1998,6 @@
 ],
 "bird": [
 {
-"id": "wt_c37b9ecacc",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird meets the grok aunty figure.",
-"code": "bird.meets(grok_aunty_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
 "id": "wt_822a1c25c9",
 "kind": "func_call",
 "text": "Someone at the projector saw the bird passes over the notnotnotnotyn apr figure.",
@@ -2026,6 +2016,16 @@
 "run": "run-78af48",
 "card": "w13",
 "other": null
+},
+{
+"id": "wf_8f9355cc35",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_jan.interactwith(bird){ bird.receives(notnotnotnotyn_jan.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "notnotnotnotyn_jan"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -26759,17 +26759,6 @@
 },
 "consequences": [
 {
-"id": "wt_79e791eb1d",
-"ts": "2026-12-15T03:53:56-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'both me and both you. juniorgirls, that awa refineries are working now');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'both me and both you. juniorgirls, that awa refineries are working now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j12"
-},
-{
 "id": "wt_2b05819d9f",
 "ts": "2026-12-15T03:53:56-0500",
 "a": null,
@@ -27197,6 +27186,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j19"
+},
+{
+"id": "wf_8f9355cc35",
+"ts": "2026-12-16T05:35:41-0500",
+"a": "notnotnotnotyn_jan",
+"b": "bird",
+"code": "notnotnotnotyn_jan.interactwith(bird){ bird.receives(notnotnotnotyn_jan.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27300,5 +27300,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T05:34:44-0500"
+"updated": "2026-12-16T05:35:42-0500"
 }
