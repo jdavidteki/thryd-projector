@@ -1,4 +1,4 @@
-/* #thryd MIRROR (v736: the [[god]] panel drags into a screen corner like the [[god]] workstation, it may hang off an edge with its header strip kept grabbable, on release it snaps to the nearest corner, fully on screen, and the corner is remembered; v735: the 60 s list poll runs on lowheat's poll slot so it really is 60 s; v734: open MIRROR re-reads the agenda list every 60 s and redraws an open picker in place; v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
+/* #thryd MIRROR (v737: MIRROR snaps fully into its corner and stays usable (v736 tucked it off the edge so only a 120 px header strip showed); v736: the [[god]] panel drags into a screen corner like the [[god]] workstation: drag by its header (mouse + touch), on release it snaps to the nearest corner, fully on screen, and the corner is remembered; v735: the 60 s list poll runs on lowheat's poll slot so it really is 60 s; v734: open MIRROR re-reads the agenda list every 60 s and redraws an open picker in place; v733: agenda list auto-updates and includes unlocked/live agendas with a status tag, cache-busted re-fetch on open; v723: each option shows all its safe lines, seated line highlighted; v722: option scan + centre-before-press, reading-time dwell, read/step mode, 0.1x speed, draggable [[god]] panel, no #thryd send button; v721): rematch your previous moves. ?mode=mirror&r=<token> (alias ?mode=replay&r=<token>)
    [[god]] panel centred over the stage on autopilot: seat line, card, picked lines, typed code typing into the input,
    sent ✓, story-map dots s → Hold, ⏪ ⏸ ⏩, scrub, speed 0.25x-4x, notes, Fork from here, lock recap, auto-continue. */
 (function(root){
@@ -56,36 +56,25 @@ var POS_KEY='thryd_mirror_panel_pos';
 function clampPanel(left,top){var w=el.offsetWidth,h=el.offsetHeight;var maxL=Math.max(0,window.innerWidth-w),maxT=Math.max(0,window.innerHeight-h);   // whole panel stays inside the viewport
   return {left:Math.min(maxL,Math.max(0,left)),top:Math.min(maxT,Math.max(0,top)),w:w};}
 // ---- v736 (Jesuye 15 Dec 2026 7:41 PM ET "make the mirror draggable into the corner of the screen like the god workstation"):
-// the [[god]] workstation (#aibox, intent_ai.js v623) may be dragged partly off any edge as long as a GRIP strip of its [[god]] header
-// stays on screen; MIRROR now uses the same clamp while dragging, and on release tucks into the nearest corner the same way: the panel
-// hangs off that corner with only a GRIP x header-height piece of its [[god]] header left on screen, so the projector stays clear.
-// The corner is remembered (thryd_mirror_panel_pos {corner,left,top,vw,vh}); reload keeps it. Double-tap / double-click recentres.
-var CORNER_GAP=8,CORNERS=['tl','tr','bl','br'],GRIP=120;   // GRIP = the workstation's grabbable header strip (intent_ai.js)
-function headH(){var hd=el&&el.querySelector('.arp-head');var r=hd&&hd.getBoundingClientRect();return ((r&&r.height)||30)+((hd&&hd.offsetTop)||0)+1;}
-function gripClamp(left,top){var w=el.offsetWidth||GRIP;var g=Math.min(GRIP,w);
-  var minL=g-w,maxL=Math.max(minL,window.innerWidth-g),maxT=Math.max(0,window.innerHeight-headH());
-  return {left:Math.min(maxL,Math.max(minL,left)),top:Math.min(maxT,Math.max(0,top)),w:w};}
-function cornerPos(c){var w=el.offsetWidth,vw=window.innerWidth,vh=window.innerHeight,g=Math.min(GRIP,w);
-  return {left:(c==='tr'||c==='br')?vw-g:g-w,top:(c==='bl'||c==='br')?Math.max(0,vh-headH()):0};}
+// drag by the [[god]] header as before (same pointer-event handle as v722, mouse + touch); on release the panel snaps to the nearest
+// screen corner, fully on screen with an 8 px margin, and the corner is remembered (thryd_mirror_panel_pos {corner}) so it stays there
+// after a reload and on any screen size. Double-tap / double-click the header still recentres it.
+var CORNER_GAP=8,CORNERS=['tl','tr','bl','br'];
+function cornerPos(c){var w=el.offsetWidth,h=el.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+  return {left:(c==='tr'||c==='br')?Math.max(0,vw-w-CORNER_GAP):Math.min(CORNER_GAP,Math.max(0,vw-w)),top:(c==='bl'||c==='br')?Math.max(0,vh-h-CORNER_GAP):Math.min(CORNER_GAP,Math.max(0,vh-h))};}
 function nearestCorner(){var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   return (cy<window.innerHeight/2?'t':'b')+(cx<window.innerWidth/2?'l':'r');}
-function placeFree(left,top){if(!el)return;var c=gripClamp(left,top);
-  el.style.left=c.left+'px';el.style.top=c.top+'px';el.style.right='auto';el.style.bottom='auto';el.style.transform='none';el.style.width=c.w+'px';
-  el.dataset.moved='1';delete el.dataset.corner;delete el.dataset.tucked;return c;}
-function placeCorner(c){if(!el||CORNERS.indexOf(c)<0)return;var p=cornerPos(c);placeFree(p.left,p.top);el.dataset.corner=c;el.dataset.tucked='1';}
-function saveCorner(c){try{var p=cornerPos(c);localStorage.setItem(POS_KEY,JSON.stringify({corner:c,left:Math.round(p.left),top:Math.round(p.top),vw:window.innerWidth,vh:window.innerHeight}));}catch(e){}}
-function onScreenShare(){var r=el.getBoundingClientRect();var w=Math.max(0,Math.min(r.right,window.innerWidth)-Math.max(r.left,0)),h=Math.max(0,Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0));
-  return (r.width&&r.height)?(w*h)/(r.width*r.height):1;}
+function placeCorner(c){if(!el||CORNERS.indexOf(c)<0)return;var p=cornerPos(c);placePanel(p.left,p.top);el.dataset.corner=c;}
+function saveCorner(c){try{localStorage.setItem(POS_KEY,JSON.stringify({corner:c}));}catch(e){}}
 function snapToCorner(){var c=nearestCorner();placeCorner(c);saveCorner(c);moveGhostAlong();return c;}
-function settleAfterDrag(){return snapToCorner();}   // release always docks into the nearest corner; double-tap the header brings it back to the centre
 function placePanel(left,top){if(!el)return;var c=clampPanel(left,top);
   el.style.left=c.left+'px';el.style.top=c.top+'px';el.style.right='auto';el.style.bottom='auto';el.style.transform='none';el.style.width=c.w+'px';el.dataset.moved='1';return c;}
 function savePanelPos(){try{var r=el.getBoundingClientRect();localStorage.setItem(POS_KEY,JSON.stringify({left:Math.round(r.left),top:Math.round(r.top)}));}catch(e){}}
 function resetPanelPos(){if(!el)return;['left','top','right','bottom','transform','width'].forEach(function(k){el.style[k]='';});delete el.dataset.moved;delete el.dataset.corner;try{localStorage.removeItem(POS_KEY);}catch(e){}moveGhostAlong();}
 function applyPanelPos(){try{var p=JSON.parse(localStorage.getItem(POS_KEY)||'null');if(!p)return;
   if(p.corner&&CORNERS.indexOf(p.corner)>=0){placeCorner(p.corner);return;}
-  if(isFinite(p.left)&&isFinite(p.top)){placeFree(p.left,p.top);settleAfterDrag();}}catch(e){}}   // v722 saved a free position: tuck it only if it sits at an edge
-function reclampPanel(){if(!el||el.dataset.moved!=='1')return;if(el.dataset.corner)placeCorner(el.dataset.corner);else{var r=el.getBoundingClientRect();placeFree(r.left,r.top);}moveGhostAlong();}
+  if(isFinite(p.left)&&isFinite(p.top)){placePanel(p.left,p.top);snapToCorner();}}catch(e){}}   // a v722 free position settles into its nearest corner
+function reclampPanel(){if(!el||el.dataset.moved!=='1')return;if(el.dataset.corner)placeCorner(el.dataset.corner);else{var r=el.getBoundingClientRect();placePanel(r.left,r.top);}moveGhostAlong();}
 function moveGhostAlong(){if(!G||!G.classList.contains('on')||!el)return;var s=D&&D.steps[i];if(!s||s.kind!=='job')return;var t=$('.arp-newest')||$('.arp-in');if(t)ghostMove(t);}
 function bindPanelDrag(){var head=$('.arp-head');if(!head)return;var lastTap=0,suppressClick=false;
   head.addEventListener('pointerdown',function(ev){
@@ -93,10 +82,10 @@ function bindPanelDrag(){var head=$('.arp-head');if(!head)return;var lastTap=0,s
     if(ev.target.closest&&ev.target.closest('button,input,select,a,label'))return;
     var r=el.getBoundingClientRect(),sx=ev.clientX,sy=ev.clientY,sl=r.left,st=r.top,moved=false;
     try{head.setPointerCapture(ev.pointerId);}catch(e){}
-    function move(e2){var dx=e2.clientX-sx,dy=e2.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;el.classList.add('arp-dragging');placeFree(sl+dx,st+dy);moveGhostAlong();if(e2.cancelable)e2.preventDefault();}
+    function move(e2){var dx=e2.clientX-sx,dy=e2.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;el.classList.add('arp-dragging');placePanel(sl+dx,st+dy);moveGhostAlong();if(e2.cancelable)e2.preventDefault();}
     function up(){head.removeEventListener('pointermove',move);head.removeEventListener('pointerup',up);head.removeEventListener('pointercancel',up);el.classList.remove('arp-dragging');
       try{head.releasePointerCapture(ev.pointerId);}catch(e){}
-      if(moved){settleAfterDrag();suppressClick=true;   // v736: release = snap into the nearest corner
+      if(moved){snapToCorner();suppressClick=true;   // v736: release = snap into the nearest corner
       setTimeout(function(){suppressClick=false;},350);lastTap=0;return;}
       var now=Date.now();if(now-lastTap<350){resetPanelPos();lastTap=0;}else lastTap=now;}
     head.addEventListener('pointermove',move,{passive:false});head.addEventListener('pointerup',up);head.addEventListener('pointercancel',up);
