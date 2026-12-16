@@ -4796,26 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_89670722ed",
-"kind": "consequence",
-"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(sessy){ sessy.receives(sports_ball.envelope); sessy.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "sports_ball"
-},
-{
-"id": "wt_7635a1cb29",
-"kind": "state",
-"text": "Sessy enters the world in the hall as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as sessy) (strong)",
-"code": "sessy.appear('hall');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j49",
-"other": null
-},
-{
 "id": "wt_94cb435dd7",
 "kind": "state",
 "text": "Sessy enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as sessy) (strong)",
@@ -4844,6 +4824,26 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "amebo"
+},
+{
+"id": "wf_96339eb4d4",
+"kind": "consequence",
+"text": "The sessy now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
+"code": "cleacky.interactwith(sessy){ sessy.receives(cleacky.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j32",
+"other": "cleacky"
+},
+{
+"id": "wt_e8885741c8",
+"kind": "state",
+"text": "Sessy interacts with play.",
+"code": "sessy.interactwith(play);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23",
+"other": null
 }
 ],
 "mushin_mechanic_bay": [
@@ -9462,16 +9462,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_7be84d5be9",
-"kind": "state",
-"text": "Seniorgehs give anger: she really irritated me that day",
-"code": "seniorgehs.give(anger);",
-"author": "cos",
-"run": "run-175d",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_bea6e60a6a",
 "kind": "state",
 "text": "Seniorgehs sets muscular: muscular guys ttb - especially musicians",
@@ -9509,6 +9499,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j36",
+"other": null
+},
+{
+"id": "wt_6b766fd6cd",
+"kind": "state",
+"text": "Seniorgehs receives play.africans.",
+"code": "seniorgehs.receives(play.africans);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23",
 "other": null
 }
 ],
@@ -26528,6 +26528,16 @@
 "run": "run-78af48",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_15444f2d57",
+"kind": "consequence",
+"text": "The sleep now remembers the bus: Bus sets eyes: use eyes see.",
+"code": "bus.interactwith(sleep){ sleep.receives(bus.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37",
+"other": "bus"
 }
 ],
 "heart": [
@@ -26596,26 +26606,6 @@
 ],
 "cold": [
 {
-"id": "wt_715d2aa1ae",
-"kind": "consequence",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'much. shut your big stinking mouth, of us!!!!! how dare you!!!! seniorboys');",
-"code": "cold.receives(africans.play); cold.set('play', 'much. shut your big stinking mouth, of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_04663072ae",
-"kind": "consequence",
-"text": "ripple: cold.receives(play.heavy); cold.set('play', '- how we go do now, of us!!!!! how dare you!!!! seniorboys');",
-"code": "cold.receives(play.heavy); cold.set('play', '- how we go do now, of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_239412d833",
 "kind": "consequence",
 "text": "ripple: cold.receives(seniorboys.jgt); cold.set('hantiiieee', '- because am an industry giant, hantiiieee say i can comand');",
@@ -26643,6 +26633,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_864c70ed77",
+"kind": "consequence",
+"text": "ripple: cold.receives(play.heavy); cold.set('play', 'bad sessy - is there more, enemies from your fadaz house');",
+"code": "cold.receives(play.heavy); cold.set('play', 'bad sessy - is there more, enemies from your fadaz house');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23",
+"other": null
+},
+{
+"id": "wt_96861a0ac5",
+"kind": "consequence",
+"text": "ripple: cold.receives(seniorgehs.africans); cold.set('hantiiieee', 'nobody better - nobody greater seniorgehs, him- nobody talks about it- seniorgehs');",
+"code": "cold.receives(seniorgehs.africans); cold.set('hantiiieee', 'nobody better - nobody greater seniorgehs, him- nobody talks about it- seniorgehs');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23",
 "other": null
 }
 ],
@@ -27030,50 +27040,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_21310ffcfc",
-"ts": "2026-12-16T05:54:16-0500",
-"a": "good_pastor",
-"b": "notnotnotnotyn_nov",
-"code": "good_pastor.interactwith(notnotnotnotyn_nov){ notnotnotnotyn_nov.receives(good_pastor.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn nov, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_84093c324b",
-"ts": "2026-12-16T05:55:19-0500",
-"a": "notnotnotnotyn_nov",
-"b": "bed",
-"code": "notnotnotnotyn_nov.interactwith(bed){ bed.receives(notnotnotnotyn_nov.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_ee08846d4e",
-"ts": "2026-12-16T05:56:22-0500",
-"a": "folake",
-"b": "seat",
-"code": "folake.interactwith(seat){ seat.receives(folake.d); }",
-"text": "The seat now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57"
-},
-{
-"id": "wf_d89828f742",
-"ts": "2026-12-16T05:57:25-0500",
-"a": "cooler",
-"b": "cleacky",
-"code": "cooler.interactwith(cleacky){ cleacky.receives(cooler.something); }",
-"text": "The cleacky now remembers the cooler: Cooler love collapse.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17"
-},
 {
 "id": "wf_2281d3ea9d",
 "ts": "2026-12-16T05:58:27-0500",
@@ -27469,6 +27435,50 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w48"
+},
+{
+"id": "wf_96339eb4d4",
+"ts": "2026-12-16T07:20:45-0500",
+"a": "cleacky",
+"b": "sessy",
+"code": "cleacky.interactwith(sessy){ sessy.receives(cleacky.something); }",
+"text": "The sessy now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j32"
+},
+{
+"id": "wt_864c70ed77",
+"ts": "2026-12-16T07:29:45-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(play.heavy); cold.set('play', 'bad sessy - is there more, enemies from your fadaz house');",
+"text": "ripple: cold.receives(play.heavy); cold.set('play', 'bad sessy - is there more, enemies from your fadaz house');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23"
+},
+{
+"id": "wt_96861a0ac5",
+"ts": "2026-12-16T07:29:45-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(seniorgehs.africans); cold.set('hantiiieee', 'nobody better - nobody greater seniorgehs, him- nobody talks about it- seniorgehs');",
+"text": "ripple: cold.receives(seniorgehs.africans); cold.set('hantiiieee', 'nobody better - nobody greater seniorgehs, him- nobody talks about it- seniorgehs');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23"
+},
+{
+"id": "wf_15444f2d57",
+"ts": "2026-12-16T07:29:47-0500",
+"a": "bus",
+"b": "sleep",
+"code": "bus.interactwith(sleep){ sleep.receives(bus.something); }",
+"text": "The sleep now remembers the bus: Bus sets eyes: use eyes see.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37"
 }
 ],
 "memories": [
@@ -27572,5 +27582,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T07:09:47-0500"
+"updated": "2026-12-16T07:29:48-0500"
 }
