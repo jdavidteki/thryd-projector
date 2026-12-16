@@ -89,17 +89,21 @@ test('v733/v734: auto-update pipeline and front-end refresh', async () => {
   assert.match(src, /locked and in-progress agendas/);
 });
 
-test('v736/v737: MIRROR header drag snaps fully into the nearest corner and stays usable', async () => {
+test('v738: MIRROR header drag is free like the [[god]] workstation and may go partly past a screen edge', async () => {
   const fs = await import('node:fs'); const assert = (await import('node:assert/strict')).default;
   const src = fs.readFileSync(new URL('../assets/mirror.js', import.meta.url), 'utf8');
-  assert.match(src, /function cornerPos\(c\)/);
-  assert.match(src, /vw-w-CORNER_GAP/); assert.match(src, /vh-h-CORNER_GAP/);   // v737: whole panel inside the corner
-  assert.ok(!/gripClamp|GRIP=120/.test(src), 'no v736 tuck off the edge');
+  const god = fs.readFileSync(new URL('../assets/intent_ai.js', import.meta.url), 'utf8');
+  assert.match(god, /const GRIP = 120/);
+  assert.match(src, /var GRIP=120/);
+  assert.match(src, /function gripClamp\(left,top\)/);
+  assert.match(src, /var minL=g-w,maxL=Math\.max\(minL,window\.innerWidth-g\),maxT=Math\.max\(0,window\.innerHeight-headH\(\)\)/);
+  assert.match(src, /var gc=gripClamp\(left,top\)/);
+  assert.ok(!/snapToCorner|placeCorner|cornerPos/.test(src), 'no corner snap');
   assert.match(src, /placePanel\(sl\+dx,st\+dy\)/);
-  assert.match(src, /if\(moved\)\{snapToCorner\(\);/);
-  assert.match(src, /JSON\.stringify\(\{corner:c\}\)/);
-  assert.match(src, /placeCorner\(p\.corner\)/);
+  assert.match(src, /if\(moved\)\{savePanelPos\(\);/);
   assert.match(src, /pointerdown/);
+  const css = fs.readFileSync(new URL('../assets/projector.css', import.meta.url), 'utf8');
+  assert.match(css, /#arp \.arp-head\{cursor:grab;touch-action:none/);   // touch drag on phones
   const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(h, /mirror\.js\?v=737/);
+  assert.match(h, /mirror\.js\?v=738/);
 });
