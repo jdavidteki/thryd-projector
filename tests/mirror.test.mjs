@@ -105,5 +105,5 @@ test('v738: MIRROR header drag is free like the [[god]] workstation and may go p
   const css = fs.readFileSync(new URL('../assets/projector.css', import.meta.url), 'utf8');
   assert.match(css, /#arp \.arp-head\{cursor:grab;touch-action:none/);   // touch drag on phones
   const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(h, /mirror\.js\?v=739/);
+  assert.match(h, /mirror\.js\?v=740/);
 });

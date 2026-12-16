@@ -615,6 +615,10 @@
     }
     return null;
   }
+  // v740: ports of option_letters.letter_of / strip_letter (thryd-db)
+  const LETTER_PREFIX = /^\s*([a-d])\)\s+/;
+  function letterOfLabel(x){ const m = typeof x === 'string' ? x.match(LETTER_PREFIX) : null; return m ? m[1] : null; }
+  function stripLetterLabel(x){ return typeof x === 'string' ? x.replace(LETTER_PREFIX, '') : x; }
   function isLiveOpt(o){ return /^\s*\ud83c\udfa5\s*$/.test(String((o && o.label) || '')) || (/^j\d+:\s*\ud83c\udfa5\s*$/i.test(String((o && o.value) || ''))); }
   // Pull the tweet line out of an option: explicit `line`, else the value without its "jN: " prefix.
   function tweetLine(o){
@@ -1600,11 +1604,19 @@ function stripTweetUrls(s){
         b.dataset.value = o.value; b.setAttribute('role', 'button'); b.tabIndex = locked ? -1 : 0;
         b.setAttribute('aria-pressed', sel.values.has(o.value) ? 'true' : 'false');
         if(locked) b.setAttribute('aria-disabled', 'true');
-        const l = document.createElement('span'); l.className = 'ol'; l.textContent = o.label; b.appendChild(l);
-        if(!/^places:/.test(String(o.value || '')) && letterN < 4){
-          const lt = 'abcd'[letterN++]; const lb = document.createElement('span'); lb.className = 'olet'; lb.textContent = lt;
+        // v740: from run-78af48 j21 the engine letters the label itself ("a) ...", plus _letter). Strip that prefix for
+        // display with the same rule as option_letters.strip_letter (/^\s*([a-d])\)\s+/), and badge from _letter or the
+        // prefix; only an option with neither gets its letter from position. Display only: o.label is not modified.
+        const rawLab = String(o.label == null ? '' : o.label);
+        const pre = letterOfLabel(rawLab);
+        const key = (typeof o._letter === 'string' && /^[a-d]$/.test(o._letter)) ? o._letter : null;
+        const shownLab = stripLetterLabel(rawLab);
+        const l = document.createElement('span'); l.className = 'ol'; l.textContent = shownLab; b.appendChild(l);
+        if(!/^places:/.test(String(o.value || '')) && (letterN < 4 || key || pre)){
+          const lt = key || pre || 'abcd'[letterN]; letterN++;
+          const lb = document.createElement('span'); lb.className = 'olet'; lb.textContent = lt;
           lb.setAttribute('aria-hidden', 'true'); b.dataset.letter = lt; b.appendChild(lb);
-          b.setAttribute('aria-label', lt + ': ' + String(o.label || ''));
+          b.setAttribute('aria-label', lt + ': ' + shownLab);
         }
         const raw = safeText(o) || tweetLine(o);
         if(raw){
