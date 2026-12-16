@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wt_502bc43f6c",
-"kind": "state",
-"text": "cup and two are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "cup.setname('two');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16",
-"other": "two"
-},
-{
 "id": "wt_9516c9e7e4",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cup and called cup.setname(what=bta:Thing) from j15, first seated in run-fa5946 j53.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j16",
 "other": "bta"
+},
+{
+"id": "wf_24bcd98c1a",
+"kind": "consequence",
+"text": "The cup now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(cup){ cup.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "cell_phone"
 },
 {
 "id": "wt_9a530635c7",
@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wt_4431a73898",
-"kind": "func_call",
-"text": "The folake hears it (because nobody.rename(what=pen:Thing) from j16).",
-"code": "folake.hears(chair, 'rename');",
-"author": "projector",
-"run": "run-g1-B",
-"card": "w10",
-"other": null
-},
-{
 "id": "wt_02fb7e8db7",
 "kind": "func_call",
 "text": "The folake hears it (because nobody.rename(what=pen:Thing) from j16).",
@@ -12812,6 +12802,16 @@
 "run": "run-fa5946",
 "card": "w24",
 "other": null
+},
+{
+"id": "wf_75984b41f7",
+"kind": "consequence",
+"text": "The folake now remembers the sessy: Sessy receives bird.state.",
+"code": "sessy.interactwith(folake){ folake.receives(sessy.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "sessy"
 }
 ],
 "shyamoli_chatterjee": [
@@ -24142,16 +24142,6 @@
 ],
 "accra": [
 {
-"id": "wt_14138a8468",
-"kind": "func_call",
-"text": "Someone at the projector saw the accra meets the cake by ocean.",
-"code": "accra.meets(cake_by_ocean);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_2e299553e6",
 "kind": "func_call",
 "text": "Someone at the projector saw the accra meets the notnotnotnotyn mar figure.",
@@ -24190,6 +24180,16 @@
 "run": "run-78af48",
 "card": "w13",
 "other": "cardi_king_women"
+},
+{
+"id": "wf_01d1c24381",
+"kind": "consequence",
+"text": "The accra now remembers the cake by ocean: Cake by ocean receives notnotnotnotyn_dec.envelope.",
+"code": "cake_by_ocean.interactwith(accra){ accra.receives(cake_by_ocean.something); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33",
+"other": "cake_by_ocean"
 }
 ],
 "gbagi": [
@@ -26810,6 +26810,16 @@
 "run": "run-78af48",
 "card": "j16",
 "other": "gam"
+},
+{
+"id": "wf_d0a04e482b",
+"kind": "consequence",
+"text": "The saturday now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(saturday){ saturday.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "cash": [
@@ -26938,50 +26948,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_57f48097bf",
-"ts": "2026-12-15T21:51:46-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(daddy.hands); cold.set('play', 'you deya talking on the tv');",
-"text": "ripple: cold.receives(daddy.hands); cold.set('play', 'you deya talking on the tv');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j18"
-},
-{
-"id": "wt_4c4867255a",
-"ts": "2026-12-15T21:51:46-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.loud); cold.set('loud', 'let it reshape souls');",
-"text": "ripple: cold.receives(play.loud); cold.set('loud', 'let it reshape souls');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j18"
-},
-{
-"id": "wt_50d8fa1d81",
-"ts": "2026-12-15T22:03:19-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(libs.mad); africans.set('play', 'in gaps with your own tedium, you want to carry annointing play');",
-"text": "ripple: africans.receives(libs.mad); africans.set('play', 'in gaps with your own tedium, you want to carry annointing play');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j19"
-},
-{
-"id": "wt_bddb1ddebc",
-"ts": "2026-12-15T22:03:19-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', 'in gaps with your own tedium, let us have money now, you want to carry annointing play');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'in gaps with your own tedium, let us have money now, you want to carry annointing play');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j19"
-},
 {
 "id": "wt_bfe88a2245",
 "ts": "2026-12-15T22:03:19-0500",
@@ -27377,6 +27343,50 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j37"
+},
+{
+"id": "wf_d0a04e482b",
+"ts": "2026-12-16T06:23:38-0500",
+"a": "cooler",
+"b": "saturday",
+"code": "cooler.interactwith(saturday){ saturday.receives(cooler.something); }",
+"text": "The saturday now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_75984b41f7",
+"ts": "2026-12-16T06:24:40-0500",
+"a": "sessy",
+"b": "folake",
+"code": "sessy.interactwith(folake){ folake.receives(sessy.something); }",
+"text": "The folake now remembers the sessy: Sessy receives bird.state.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_24bcd98c1a",
+"ts": "2026-12-16T06:25:46-0500",
+"a": "cell_phone",
+"b": "cup",
+"code": "cell_phone.interactwith(cup){ cup.receives(cell_phone.something); }",
+"text": "The cup now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
+},
+{
+"id": "wf_01d1c24381",
+"ts": "2026-12-16T06:31:32-0500",
+"a": "cake_by_ocean",
+"b": "accra",
+"code": "cake_by_ocean.interactwith(accra){ accra.receives(cake_by_ocean.something); }",
+"text": "The accra now remembers the cake by ocean: Cake by ocean receives notnotnotnotyn_dec.envelope.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j33"
 }
 ],
 "memories": [
@@ -27480,5 +27490,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T06:18:50-0500"
+"updated": "2026-12-16T06:31:32-0500"
 }
