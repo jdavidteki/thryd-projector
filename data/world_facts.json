@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wt_60c7f82636",
-"kind": "state",
-"text": "Cup setnames bta. (strong)",
-"code": "cup.setname('bta');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_2ab42af6e1",
 "kind": "state",
 "text": "cup and bta are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "w48",
 "other": "laptop"
+},
+{
+"id": "wf_23a1d99475",
+"kind": "consequence",
+"text": "The cup now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "dailyloud.interactwith(cup){ cup.receives(dailyloud.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "dailyloud"
 },
 {
 "id": "wt_9a530635c7",
@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wt_5700157c40",
-"kind": "state",
-"text": "A cleacky appears in the yard and the senior boys look at it. (typed as cleacky) (strong)",
-"code": "cleacky.appear('yard');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_e419609e8a",
 "kind": "state",
 "text": "Cleacky sets clear: cleacky clear",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_198ce7500e",
+"kind": "consequence",
+"text": "The cleacky now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"code": "cup.interactwith(cleacky){ cleacky.receives(cup.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53",
+"other": "cup"
 }
 ],
 "laff": [
@@ -10184,16 +10184,6 @@
 ],
 "cooler": [
 {
-"id": "wt_f6d3dd72c2",
-"kind": "consequence",
-"text": "ripple: cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
-"code": "cooler.receives(titi.mama); cooler.set('mama', '\" and kennedy');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_cd73f4053f",
 "kind": "consequence",
 "text": "ripple: cooler.receives(letter.accounts); cooler.set('broda', 'do over a ten year period, broda pls are you an oyinboman');",
@@ -10232,6 +10222,16 @@
 "run": "run-fa5946",
 "card": "j17",
 "other": null
+},
+{
+"id": "wf_ac4d62c9ec",
+"kind": "consequence",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(cooler){ cooler.receives(true.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "teach": [
@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wf_5c467e9a66",
-"kind": "consequence",
-"text": "The folake now remembers the bus: Bus sets eyes: use eyes see.",
-"code": "bus.interactwith(folake){ folake.receives(bus.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": "bus"
-},
-{
 "id": "wf_c4b5dd98d6",
 "kind": "consequence",
 "text": "The folake now remembers the cup: Cup setname two: handled the cutlasses at a time.",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": "actionfilms"
+},
+{
+"id": "wf_7bd5b2485c",
+"kind": "consequence",
+"text": "The folake now remembers the two: The two now remembers the seat: The seat now remembers the cooler: Cooler love collapse.",
+"code": "two.interactwith(folake){ folake.receives(two.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "two"
 }
 ],
 "shyamoli_chatterjee": [
@@ -27271,50 +27271,6 @@
 },
 "consequences": [
 {
-"id": "wf_0fb57733c9",
-"ts": "2026-12-16T07:55:46-0500",
-"a": "sessy",
-"b": "sleep",
-"code": "sessy.interactwith(sleep){ sleep.receives(sessy.something); }",
-"text": "The sleep now remembers the sessy: Sessy interacts with play.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j23"
-},
-{
-"id": "wf_f6bf245c4e",
-"ts": "2026-12-16T08:03:58-0500",
-"a": "laptop",
-"b": "two",
-"code": "laptop.interactwith(two){ two.receives(laptop.something); }",
-"text": "The two now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
-{
-"id": "wt_136abba0bb",
-"ts": "2026-12-16T08:05:11-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(sessy.hands); cold.set('play', 'there\\'s only one way! sessy, you deya talking on the tv');",
-"text": "ripple: cold.receives(sessy.hands); cold.set('play', 'there\\'s only one way! sessy, you deya talking on the tv');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j25"
-},
-{
-"id": "wt_da9b99e2d4",
-"ts": "2026-12-16T08:05:11-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'there\\'s only one way! sessy, let it reshape souls, you deya talking on the tv');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'there\\'s only one way! sessy, let it reshape souls, you deya talking on the tv');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j25"
-},
-{
 "id": "wt_731be07d53",
 "ts": "2026-12-16T08:05:11-0500",
 "a": null,
@@ -27709,6 +27665,50 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j17"
+},
+{
+"id": "wf_23a1d99475",
+"ts": "2026-12-16T11:07:19-0500",
+"a": "dailyloud",
+"b": "cup",
+"code": "dailyloud.interactwith(cup){ cup.receives(dailyloud.b); }",
+"text": "The cup now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_198ce7500e",
+"ts": "2026-12-16T11:13:43-0500",
+"a": "cup",
+"b": "cleacky",
+"code": "cup.interactwith(cleacky){ cleacky.receives(cup.something); }",
+"text": "The cleacky now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53"
+},
+{
+"id": "wf_ac4d62c9ec",
+"ts": "2026-12-16T11:14:53-0500",
+"a": "true",
+"b": "cooler",
+"code": "true.interactwith(cooler){ cooler.receives(true.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_7bd5b2485c",
+"ts": "2026-12-16T11:19:16-0500",
+"a": "two",
+"b": "folake",
+"code": "two.interactwith(folake){ folake.receives(two.something); }",
+"text": "The folake now remembers the two: The two now remembers the seat: The seat now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
 }
 ],
 "memories": [
@@ -27812,5 +27812,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T11:03:54-0500"
+"updated": "2026-12-16T11:19:17-0500"
 }
