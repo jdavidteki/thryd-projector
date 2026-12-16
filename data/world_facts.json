@@ -2248,16 +2248,6 @@
 ],
 "laptop": [
 {
-"id": "wt_928e895b71",
-"kind": "func_call",
-"text": "Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"code": "laptop.meets(notnotnotnotyn_apr_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wf_d91f40fd84",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2266,6 +2256,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "mouth_big"
+},
+{
+"id": "wf_563cb2eae5",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(laptop){ laptop.receives(true.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 },
 {
 "id": "wt_00586a397c",
@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wf_75984b41f7",
-"kind": "consequence",
-"text": "The folake now remembers the sessy: Sessy receives bird.state.",
-"code": "sessy.interactwith(folake){ folake.receives(sessy.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "sessy"
-},
-{
 "id": "wf_5c467e9a66",
 "kind": "consequence",
 "text": "The folake now remembers the bus: Bus sets eyes: use eyes see.",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_aff6fc4da9",
+"kind": "consequence",
+"text": "The folake now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"code": "actionfilms.interactwith(folake){ folake.receives(actionfilms.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "actionfilms"
 }
 ],
 "shyamoli_chatterjee": [
@@ -27221,28 +27221,6 @@
 },
 "consequences": [
 {
-"id": "wf_f01586dbd1",
-"ts": "2026-12-16T07:37:07-0500",
-"a": "cooler",
-"b": "amebo",
-"code": "cooler.interactwith(amebo){ amebo.receives(cooler.something); }",
-"text": "The amebo now remembers the cooler: Cooler love collapse.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17"
-},
-{
-"id": "wf_c4b5dd98d6",
-"ts": "2026-12-16T07:39:13-0500",
-"a": "cup",
-"b": "folake",
-"code": "cup.interactwith(folake){ folake.receives(cup.something); }",
-"text": "The folake now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
 "id": "wt_b0728b182b",
 "ts": "2026-12-16T07:44:28-0500",
 "a": null,
@@ -27659,6 +27637,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_aff6fc4da9",
+"ts": "2026-12-16T09:34:36-0500",
+"a": "actionfilms",
+"b": "folake",
+"code": "actionfilms.interactwith(folake){ folake.receives(actionfilms.d); }",
+"text": "The folake now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
+},
+{
+"id": "wf_563cb2eae5",
+"ts": "2026-12-16T09:36:49-0500",
+"a": "true",
+"b": "laptop",
+"code": "true.interactwith(laptop){ laptop.receives(true.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27762,5 +27762,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T09:32:22-0500"
+"updated": "2026-12-16T09:36:49-0500"
 }
