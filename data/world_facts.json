@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wt_0940c97ea5",
-"kind": "func_call",
-"text": "Someone at the projector tapped the laptop and called folake.hold(what=sistersheks:Thing) from j25 from its safe, first seated in run-g1-B j14.",
-"code": "folake.hold('sistersheks');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w24",
-"other": null
-},
-{
 "id": "wf_75984b41f7",
 "kind": "consequence",
 "text": "The folake now remembers the sessy: Sessy receives bird.state.",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_944c6d73ee",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_532446cd1d at the folake.",
+"code": "sheep.interactwith(folake){ folake.receives(sheep.number); folake.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "shyamoli_chatterjee": [
@@ -26510,16 +26510,6 @@
 ],
 "sleep": [
 {
-"id": "wt_015d9b34be",
-"kind": "state",
-"text": "Sleep setdurations 12. (state-only)",
-"code": "sleep.setduration('12');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": null
-},
-{
 "id": "wf_2281d3ea9d",
 "kind": "consequence",
 "text": "The sleep now remembers the bicycle: Bicycle receives agbada.joke.",
@@ -26558,6 +26548,16 @@
 "run": "run-78af48",
 "card": "j23",
 "other": "sessy"
+},
+{
+"id": "wf_f182f3d0bf",
+"kind": "consequence",
+"text": "The sleep now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(sleep){ sleep.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "heart": [
@@ -26738,6 +26738,26 @@
 "run": "run-78af48",
 "card": "j4",
 "other": null
+},
+{
+"id": "wf_77aa09f012",
+"kind": "consequence",
+"text": "The diehard now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(diehard){ diehard.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
+},
+{
+"id": "wf_f78f2eb5d3",
+"kind": "consequence",
+"text": "The diehard now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"code": "actionfilms.interactwith(diehard){ diehard.receives(actionfilms.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "actionfilms"
 }
 ],
 "problem": [
@@ -27072,6 +27092,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_5c41d880cd",
+"kind": "consequence",
+"text": "The gam now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"code": "laptop.interactwith(gam){ gam.receives(laptop.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48",
+"other": "laptop"
 }
 ],
 "two": [
@@ -27150,61 +27180,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_5d610008b7",
-"ts": "2026-12-16T06:42:35-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorboys.bta); cold.set('play', 'and conquer but in reverse! seniorboys, can i go back to writing');",
-"text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'and conquer but in reverse! seniorboys, can i go back to writing');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
-"id": "wt_baae8e884c",
-"ts": "2026-12-16T06:42:35-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('gam', 'new in town! fixing the flaws, can i go back to writing, — we must make it work');",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'new in town! fixing the flaws, can i go back to writing, — we must make it work');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
-"id": "wf_c22670bcaf",
-"ts": "2026-12-16T06:43:26-0500",
-"a": "cardi_king_women",
-"b": "surulere",
-"code": "cardi_king_women.interactwith(surulere){ surulere.receives(cardi_king_women.something); }",
-"text": "The surulere now remembers the cardi king women: Someone at the projector saw the cardi king women gets tangled up with the omo mummy.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w13"
-},
-{
-"id": "wf_2b8ccdd5b8",
-"ts": "2026-12-16T06:44:30-0500",
-"a": "cup",
-"b": "dailyloud",
-"code": "cup.interactwith(dailyloud){ dailyloud.receives(cup.something); }",
-"text": "The dailyloud now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
-"id": "wf_0cc399579f",
-"ts": "2026-12-16T06:46:35-0500",
-"a": "sessy",
-"b": "bta",
-"code": "sessy.interactwith(bta){ bta.receives(sessy.something); }",
-"text": "The bta now remembers the sessy: Sessy receives bird.state.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29"
-},
 {
 "id": "wf_890c63eb32",
 "ts": "2026-12-16T06:47:39-0500",
@@ -27589,6 +27564,61 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_944c6d73ee",
+"ts": "2026-12-16T08:22:03-0500",
+"a": "sheep",
+"b": "folake",
+"code": "sheep.interactwith(folake){ folake.receives(sheep.number); folake.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_532446cd1d at the folake.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7"
+},
+{
+"id": "wf_77aa09f012",
+"ts": "2026-12-16T08:23:16-0500",
+"a": "cooler",
+"b": "diehard",
+"code": "cooler.interactwith(diehard){ diehard.receives(cooler.something); }",
+"text": "The diehard now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_5c41d880cd",
+"ts": "2026-12-16T08:25:35-0500",
+"a": "laptop",
+"b": "gam",
+"code": "laptop.interactwith(gam){ gam.receives(laptop.something); }",
+"text": "The gam now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48"
+},
+{
+"id": "wf_f182f3d0bf",
+"ts": "2026-12-16T08:26:49-0500",
+"a": "cooler",
+"b": "sleep",
+"code": "cooler.interactwith(sleep){ sleep.receives(cooler.something); }",
+"text": "The sleep now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_f78f2eb5d3",
+"ts": "2026-12-16T08:47:36-0500",
+"a": "actionfilms",
+"b": "diehard",
+"code": "actionfilms.interactwith(diehard){ diehard.receives(actionfilms.d); }",
+"text": "The diehard now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
 }
 ],
 "memories": [
@@ -27692,5 +27722,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T08:18:41-0500"
+"updated": "2026-12-16T08:47:37-0500"
 }
