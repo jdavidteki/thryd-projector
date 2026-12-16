@@ -26852,16 +26852,6 @@
 ],
 "saturday": [
 {
-"id": "wt_59b3d51ede",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cut2 and called saturday.give(what=gam:Thing) from j13 from its agenda run-78af48, first seated in run-78af48 j1.",
-"code": "saturday.give('gam');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_342aa7cf7c",
 "kind": "state",
 "text": "Saturday hands over gam to whoever is nearest. (light)",
@@ -26890,6 +26880,26 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_424a60759c",
+"kind": "consequence",
+"text": "The saturday now remembers the sessy: Sessy interacts with play.",
+"code": "sessy.interactwith(saturday){ saturday.receives(sessy.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23",
+"other": "sessy"
+},
+{
+"id": "wf_3633c0bfd9",
+"kind": "consequence",
+"text": "The saturday now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"code": "cup.interactwith(saturday){ saturday.receives(cup.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53",
+"other": "cup"
 }
 ],
 "cash": [
@@ -27074,6 +27084,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "seat"
+},
+{
+"id": "wf_94d074f2b6",
+"kind": "consequence",
+"text": "The two now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(two){ two.receives(chair.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32",
+"other": "chair"
 }
 ],
 "bta": [
@@ -27090,39 +27110,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_4e80299975",
-"ts": "2026-12-16T06:07:48-0500",
-"a": "folake",
-"b": "dailyloud",
-"code": "folake.interactwith(dailyloud){ dailyloud.receives(folake.d); }",
-"text": "The dailyloud now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57"
-},
-{
-"id": "wf_6bacc291a3",
-"ts": "2026-12-16T06:09:52-0500",
-"a": "cooler",
-"b": "problem",
-"code": "cooler.interactwith(problem){ problem.receives(cooler.something); }",
-"text": "The problem now remembers the cooler: Cooler love collapse.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17"
-},
-{
-"id": "wf_eb80d068ee",
-"ts": "2026-12-16T06:10:55-0500",
-"a": "sports_ball",
-"b": "true",
-"code": "sports_ball.interactwith(true){ true.receives(sports_ball.envelope); true.remembers(bisola, 'brown envelope'); }",
-"text": "The true leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wt_e6fd69ec73",
 "ts": "2026-12-16T06:13:12-0500",
@@ -27529,6 +27516,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j24"
+},
+{
+"id": "wf_94d074f2b6",
+"ts": "2026-12-16T07:47:09-0500",
+"a": "chair",
+"b": "two",
+"code": "chair.interactwith(two){ two.receives(chair.something); }",
+"text": "The two now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32"
+},
+{
+"id": "wf_424a60759c",
+"ts": "2026-12-16T07:48:18-0500",
+"a": "sessy",
+"b": "saturday",
+"code": "sessy.interactwith(saturday){ saturday.receives(sessy.something); }",
+"text": "The saturday now remembers the sessy: Sessy interacts with play.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23"
+},
+{
+"id": "wf_3633c0bfd9",
+"ts": "2026-12-16T07:50:26-0500",
+"a": "cup",
+"b": "saturday",
+"code": "cup.interactwith(saturday){ saturday.receives(cup.something); }",
+"text": "The saturday now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53"
 }
 ],
 "memories": [
@@ -27632,5 +27652,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T07:45:12-0500"
+"updated": "2026-12-16T07:50:26-0500"
 }
