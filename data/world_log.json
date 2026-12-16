@@ -63418,7 +63418,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "e396059b02",
+   "head": "dbedc9ca47",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -65397,7 +65397,7 @@
      }
     },
     {
-     "id": "32e3eba994",
+     "id": "42cab1a077",
      "parent": "1582a0ba7d",
      "branch": "run-78af48",
      "job": "j17",
@@ -65621,9 +65621,33 @@
         "code": "cooler.interactwith(actionfilms){ actionfilms.receives(cooler.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_17bf289fa6",
+        "object": "two",
+        "kind": "consequence",
+        "code": "cooler.interactwith(two){ two.receives(cooler.something); }",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wf_bac5feabc1",
+        "object": "two",
+        "kind": "consequence",
+        "code": "seat.interactwith(two){ two.receives(seat.something); }",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wf_f01586dbd1",
+        "object": "amebo",
+        "kind": "consequence",
+        "code": "cooler.interactwith(amebo){ amebo.receives(cooler.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 27,
+      "facts_total": 30,
       "functions": [
        {
         "func": "oyinboman.give",
@@ -65654,8 +65678,8 @@
      }
     },
     {
-     "id": "4426ed7353",
-     "parent": "32e3eba994",
+     "id": "678c5504f8",
+     "parent": "42cab1a077",
      "branch": "run-78af48",
      "job": "j18",
      "at": "2026-12-15T21:51:45-05:00",
@@ -65722,8 +65746,8 @@
      }
     },
     {
-     "id": "9c2fc31d08",
-     "parent": "4426ed7353",
+     "id": "708f57d1f5",
+     "parent": "678c5504f8",
      "branch": "run-78af48",
      "job": "j19",
      "at": "2026-12-15T22:03:18-05:00",
@@ -65806,8 +65830,8 @@
      }
     },
     {
-     "id": "5e8a43e1a7",
-     "parent": "9c2fc31d08",
+     "id": "f01cc65c46",
+     "parent": "708f57d1f5",
      "branch": "run-78af48",
      "job": "j20",
      "at": "2026-12-16T05:58:51-05:00",
@@ -65994,8 +66018,8 @@
      }
     },
     {
-     "id": "0acd347920",
-     "parent": "5e8a43e1a7",
+     "id": "1fa59a441a",
+     "parent": "f01cc65c46",
      "branch": "run-78af48",
      "job": "j21",
      "at": "2026-12-16T06:13:12-05:00",
@@ -66124,8 +66148,8 @@
      }
     },
     {
-     "id": "2f80108fd8",
-     "parent": "0acd347920",
+     "id": "09811b510b",
+     "parent": "1fa59a441a",
      "branch": "run-78af48",
      "job": "j22",
      "at": "2026-12-16T06:42:35-05:00",
@@ -66208,11 +66232,11 @@
      }
     },
     {
-     "id": "83703c3168",
-     "parent": "2f80108fd8",
+     "id": "3790d34893",
+     "parent": "09811b510b",
      "branch": "run-78af48",
      "job": "j23",
-     "at": "2026-12-16T07:29:45-0500",
+     "at": "2026-12-16T07:29:44-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -66251,13 +66275,24 @@
        }
       ],
       "facts_total": 4,
-      "functions": [],
-      "instances": []
+      "functions": [
+       {
+        "func": "seniorgehs.receives",
+        "title": "seniorgehs.receives(play.africans)",
+        "op": "call"
+       }
+      ],
+      "instances": [
+       [
+        "playafricans",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "f2fc8d6672",
-     "parent": "83703c3168",
+     "id": "a86582073e",
+     "parent": "3790d34893",
      "branch": "run-78af48",
      "job": "j24",
      "at": "2026-12-15T20:12:07-0500",
@@ -66280,8 +66315,8 @@
      }
     },
     {
-     "id": "b5c3153cfd",
-     "parent": "f2fc8d6672",
+     "id": "457cad3bae",
+     "parent": "a86582073e",
      "branch": "run-78af48",
      "job": "j29",
      "at": "2026-12-16T05:44:10-0500",
@@ -66328,8 +66363,8 @@
      }
     },
     {
-     "id": "f2c7242b62",
-     "parent": "b5c3153cfd",
+     "id": "5e4342585b",
+     "parent": "457cad3bae",
      "branch": "run-78af48",
      "job": "j31",
      "at": "2026-12-15T20:34:13-0500",
@@ -66352,8 +66387,8 @@
      }
     },
     {
-     "id": "73717ea9ca",
-     "parent": "f2c7242b62",
+     "id": "9322e51854",
+     "parent": "5e4342585b",
      "branch": "run-78af48",
      "job": "j32",
      "at": "2026-12-16T07:20:45-0500",
@@ -66376,8 +66411,8 @@
      }
     },
     {
-     "id": "f25f773867",
-     "parent": "73717ea9ca",
+     "id": "4f6c074e2b",
+     "parent": "9322e51854",
      "branch": "run-78af48",
      "job": "j37",
      "at": "2026-12-16T06:18:50-0500",
@@ -66416,8 +66451,8 @@
      }
     },
     {
-     "id": "1f5cc55af2",
-     "parent": "f25f773867",
+     "id": "e08e2a5e64",
+     "parent": "4f6c074e2b",
      "branch": "run-78af48",
      "job": "j48",
      "at": "2026-12-16T07:09:47-0500",
@@ -66440,8 +66475,8 @@
      }
     },
     {
-     "id": "afd504aa69",
-     "parent": "1f5cc55af2",
+     "id": "d5d5128f59",
+     "parent": "e08e2a5e64",
      "branch": "run-78af48",
      "job": "j53",
      "at": "2026-12-16T06:44:30-0500",
@@ -66456,16 +66491,24 @@
         "code": "cup.interactwith(dailyloud){ dailyloud.receives(cup.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_c4b5dd98d6",
+        "object": "folake",
+        "kind": "consequence",
+        "code": "cup.interactwith(folake){ folake.receives(cup.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 1,
+      "facts_total": 2,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "e396059b02",
-     "parent": "afd504aa69",
+     "id": "dbedc9ca47",
+     "parent": "d5d5128f59",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -66532,8 +66575,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "e396059b02"
+  "run-78af48": "dbedc9ca47"
  },
  "commits": 557,
- "updated": "2026-12-16T07:30:04-05:00"
+ "updated": "2026-12-16T07:39:27-05:00"
 }
