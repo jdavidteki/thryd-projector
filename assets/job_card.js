@@ -200,7 +200,14 @@
     '#aicard .aicopt.on .olet{background:#ffd76a;color:#2a2416;border-color:#ffd76a}',
     '#aicard .aicopt.hook .olet{border-color:var(--hook,#ff2bd6);color:var(--hook,#ff2bd6)}',
     '#aicard .aicopt:has(> .olet){padding-left:52px}',
-    '@media (max-height:600px){#aicard .aicopt .olet{top:6px}#aicard .aicopt:has(> .olet){padding-left:50px}}'
+    '@media (max-height:600px){#aicard .aicopt .olet{top:6px}#aicard .aicopt:has(> .olet){padding-left:50px}}',
+    /* v741 (Jesuye 16 Dec 2026 6:09 AM ET 'you can remove the small confirmation box that highlights when checked left of the label since the label box auto highlights'):
+       the checkbox square (.aicopt::before) is gone; the option box itself shows selection (.on gold border/fill). The a-d badge moves into its place. */
+    "#aicard .aicopt::before{content:none;display:none}",
+    '#aicard .aicopt .olet{left:11px}',
+    '#aicard .aicopt:has(> .olet){padding-left:36px}',
+    '@media (max-height:600px){#aicard .aicopt .olet{left:10px}#aicard .aicopt:has(> .olet){padding-left:34px}}',
+    '#aicard .aicopt:focus-visible{outline:2px solid #ffd76a;outline-offset:1px}'
   ].join('\n');
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
