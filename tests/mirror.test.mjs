@@ -88,3 +88,21 @@ test('v733/v734: auto-update pipeline and front-end refresh', async () => {
   assert.match(src, /LH\.poll\(pollList,LIST_POLL_MS,LIST_POLL_MS\)/); assert.match(src, /startListPoll\(\)/); assert.match(src, /stopListPoll\(\)/);
   assert.match(src, /locked and in-progress agendas/);
 });
+
+test('v736: MIRROR header drag docks into the nearest corner like the [[god]] workstation', async () => {
+  const fs = await import('node:fs'); const assert = (await import('node:assert/strict')).default;
+  const src = fs.readFileSync(new URL('../assets/mirror.js', import.meta.url), 'utf8');
+  const god = fs.readFileSync(new URL('../assets/intent_ai.js', import.meta.url), 'utf8');
+  assert.match(god, /const GRIP = 120/);
+  assert.match(src, /GRIP=120/);
+  assert.match(src, /function gripClamp\(/);
+  assert.match(src, /function cornerPos\(c\)/);
+  assert.match(src, /\(c==='tr'\|\|c==='br'\)\?vw-g:g-w/);
+  assert.match(src, /placeFree\(sl\+dx,st\+dy\)/);
+  assert.match(src, /if\(moved\)\{settleAfterDrag\(\);/);
+  assert.match(src, /corner:c,left:/);
+  assert.match(src, /placeCorner\(p\.corner\)/);
+  assert.match(src, /pointerdown/);
+  const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(h, /mirror\.js\?v=736/);
+});
