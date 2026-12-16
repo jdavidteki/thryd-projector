@@ -5312,16 +5312,6 @@
 ],
 "reverse_poverty_capital": [
 {
-"id": "wf_bf7ac73bc9",
-"kind": "consequence",
-"text": "The reverse poverty capital leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "people_scene.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(people_scene.envelope); … }",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6",
-"other": "people_scene"
-},
-{
 "id": "wt_c0c556e7c3",
 "kind": "func_call",
 "text": "Someone at the projector saw the reverse poverty capital meets the people scene figure.",
@@ -5360,6 +5350,16 @@
 "run": "run-78af48",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_778655ead9",
+"kind": "consequence",
+"text": "The reverse poverty capital leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "grok_aunty.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(grok_aunty.envelope); reverse_poverty_capital.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "grok_aunty"
 }
 ],
 "notnotnotnotyn_sep": [
@@ -27186,32 +27186,20 @@
 "run": "run-78af48",
 "card": "j32",
 "other": "cleacky"
+},
+{
+"id": "wf_3395284054",
+"kind": "consequence",
+"text": "The bta now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(bta){ bta.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ]
 },
 "consequences": [
-{
-"id": "wf_96339eb4d4",
-"ts": "2026-12-16T07:20:45-0500",
-"a": "cleacky",
-"b": "sessy",
-"code": "cleacky.interactwith(sessy){ sessy.receives(cleacky.something); }",
-"text": "The sessy now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32"
-},
-{
-"id": "wt_864c70ed77",
-"ts": "2026-12-16T07:29:45-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.heavy); cold.set('play', 'bad sessy - is there more, enemies from your fadaz house');",
-"text": "ripple: cold.receives(play.heavy); cold.set('play', 'bad sessy - is there more, enemies from your fadaz house');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j23"
-},
 {
 "id": "wt_96861a0ac5",
 "ts": "2026-12-16T07:29:45-0500",
@@ -27629,6 +27617,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j32"
+},
+{
+"id": "wf_778655ead9",
+"ts": "2026-12-16T09:12:20-0500",
+"a": "grok_aunty",
+"b": "reverse_poverty_capital",
+"code": "grok_aunty.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(grok_aunty.envelope); reverse_poverty_capital.remembers(bisola, 'brown envelope'); }",
+"text": "The reverse poverty capital leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_3395284054",
+"ts": "2026-12-16T09:13:30-0500",
+"a": "cooler",
+"b": "bta",
+"code": "cooler.interactwith(bta){ bta.receives(cooler.something); }",
+"text": "The bta now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
 }
 ],
 "memories": [
@@ -27732,5 +27742,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T09:06:10-0500"
+"updated": "2026-12-16T09:13:30-0500"
 }
