@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wt_dfe5bba4d8",
-"kind": "state",
-"text": "folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
-"code": "folake.draw('lines');",
-"author": "cos",
-"run": "run-cf203b",
-"card": "j57",
-"other": "lines"
-},
-{
 "id": "wt_0940c97ea5",
 "kind": "func_call",
 "text": "Someone at the projector tapped the laptop and called folake.hold(what=sistersheks:Thing) from j25 from its safe, first seated in run-g1-B j14.",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "j53",
 "other": "cup"
+},
+{
+"id": "wf_5b2121c631",
+"kind": "consequence",
+"text": "The folake now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(folake){ folake.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "shyamoli_chatterjee": [
@@ -26548,6 +26548,16 @@
 "run": "run-78af48",
 "card": "j37",
 "other": "bus"
+},
+{
+"id": "wf_0fb57733c9",
+"kind": "consequence",
+"text": "The sleep now remembers the sessy: Sessy interacts with play.",
+"code": "sessy.interactwith(sleep){ sleep.receives(sessy.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23",
+"other": "sessy"
 }
 ],
 "heart": [
@@ -26740,6 +26750,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_94f8af5781",
+"kind": "consequence",
+"text": "The problem now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"code": "tie.interactwith(problem){ problem.receives(tie.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w20",
+"other": "tie"
 }
 ],
 "people": [
@@ -27110,39 +27130,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_e6fd69ec73",
-"ts": "2026-12-16T06:13:12-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(oyinboman.youre); africans.set('play', 'much. shut your big stinking mouth');",
-"text": "ripple: africans.receives(oyinboman.youre); africans.set('play', 'much. shut your big stinking mouth');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21"
-},
-{
-"id": "wt_715d2aa1ae",
-"ts": "2026-12-16T06:13:12-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', 'much. shut your big stinking mouth, of us!!!!! how dare you!!!! seniorboys');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'much. shut your big stinking mouth, of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21"
-},
-{
-"id": "wt_204c75fa95",
-"ts": "2026-12-16T06:13:12-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'much. shut your big stinking mouth, hantiiieee say i can comand, of us!!!!! how dare you!!!! seniorboys');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'much. shut your big stinking mouth, hantiiieee say i can comand, of us!!!!! how dare you!!!! seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21"
-},
 {
 "id": "wt_04663072ae",
 "ts": "2026-12-16T06:13:12-0500",
@@ -27549,6 +27536,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j53"
+},
+{
+"id": "wf_94f8af5781",
+"ts": "2026-12-16T07:52:38-0500",
+"a": "tie",
+"b": "problem",
+"code": "tie.interactwith(problem){ problem.receives(tie.something); }",
+"text": "The problem now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w20"
+},
+{
+"id": "wf_5b2121c631",
+"ts": "2026-12-16T07:54:41-0500",
+"a": "cooler",
+"b": "folake",
+"code": "cooler.interactwith(folake){ folake.receives(cooler.something); }",
+"text": "The folake now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_0fb57733c9",
+"ts": "2026-12-16T07:55:46-0500",
+"a": "sessy",
+"b": "sleep",
+"code": "sessy.interactwith(sleep){ sleep.receives(sessy.something); }",
+"text": "The sleep now remembers the sessy: Sessy interacts with play.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j23"
 }
 ],
 "memories": [
@@ -27652,5 +27672,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T07:50:26-0500"
+"updated": "2026-12-16T07:55:46-0500"
 }
