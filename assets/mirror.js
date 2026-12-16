@@ -171,14 +171,14 @@ function render(){var s=D.steps[i];if(!s)return;var b=$('.arp-body'),h='';
     var pr=String(s.prompt||'').replace(/^j\d+:\s*/,'');
     h+='<div class="arp-card"><span class="arp-badge">'+esc(s.card)+'</span> '+esc(pr)+'</div>';
     if(s.when)h+='<div class="arp-help">'+esc(s.when)+(s.cast&&s.cast.length?' · '+esc(s.cast.join(', ')):'')+'</div>';
-    h+='<div class="arp-opts">'+(s.options||[]).map(function(o){var sp=picks.slice(0,shown);var k=isPick(o.label,sp);var cls='arp-opt'+(k>=0?' on':'')+(k>=0&&k===shown-1&&sub<=picks.length?' arp-land arp-newest':'')+(/🎥|📷/.test(o.label)?' arp-lvopt':'');
+    h+='<div class="arp-opts">'+(s.options||[]).map(function(o,oi,oa){/* v739: a-d letter badge, display only; 🎥/📷 unlabelled */var ln=0;for(var q=0;q<oi;q++){if(!/🎥|📷/.test(String((oa[q]||{}).label||'')))ln++;}var LET=(/🎥|📷/.test(String(o.label||''))||ln>3)?'':'<span class="arp-let" aria-hidden="true">'+'abcd'[ln]+'</span>';var sp=picks.slice(0,shown);var k=isPick(o.label,sp);var cls='arp-opt'+(k>=0?' on':'')+(k>=0&&k===shown-1&&sub<=picks.length?' arp-land arp-newest':'')+(/🎥|📷/.test(o.label)?' arp-lvopt':'');
       var dl=descLines(o.desc);var inner;
       if(dl&&dl.rows.length>1){var LK=lineKey(o.label);var seatIdx=-1;
         dl.rows.forEach(function(r,ix){if(seatIdx<0&&/«[\s\S]*»/.test(r))seatIdx=ix;});
         if(seatIdx<0)dl.rows.forEach(function(r,ix){var R=lineKey(r);if(seatIdx<0&&LK&&R&&(R.indexOf(LK)>=0||LK.indexOf(R)>=0))seatIdx=ix;});
         inner='<div class="arp-olines">'+(dl.title?'<div class="arp-otitle">'+esc(dl.title)+'</div>':'')+dl.rows.map(function(r,ix){var st=k>=0&&ix===seatIdx;return '<div class="arp-oline'+(st?' seated':'')+'">'+esc(r)+'</div>';}).join('')+'</div>';}
       else inner='<span'+(k>=0?' class="arp-oline seated"':'')+'>'+esc(o.label)+'</span>';
-      return '<div class="'+cls+'">'+inner+(k>=0?'<b class="arp-ord">'+(k+1)+'</b>':'')+'</div>';}).join('')+'</div>';
+      return '<div class="'+cls+'">'+LET+inner+(k>=0?'<b class="arp-ord">'+(k+1)+'</b>':'')+'</div>';}).join('')+'</div>';
     if(s.gif&&shown)h+='<figure class="arp-lv"><img src="'+esc(s.gif)+'" alt="🎥 liveview '+esc(s.card)+'"><figcaption>🎥 liveview · '+esc(s.card)+'</figcaption></figure>';
     var full=String(s.typed||''),n=sub>picks.length+1?full.length:(sub>picks.length?Math.ceil(full.length*0.5):0),sent=sub>picks.length+1;
     if(deferTyping&&full&&n)n=0;   // v722: typed out only after the input is in view

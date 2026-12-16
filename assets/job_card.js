@@ -194,7 +194,13 @@
        typeline while options are open so portrait does not show two inputs and two #thryd buttons. */
     '#aibox.cards-on:has(.aicopts) > form.airow,#aibox.cards-on:has(.aicdock) > form.airow{display:none}',
     /* v655: typeline stays up while a seed waits for the Medium link, on every viewport */
-    '#aibox.cards-on:has(.aicseed) > form.airow,#aibox.cards-on.seed-wait > form.airow{display:flex!important}'
+    '#aibox.cards-on:has(.aicseed) > form.airow,#aibox.cards-on.seed-wait > form.airow{display:flex!important}',
+    /* v739: a-d letter badges on the 4 line options (display only) */
+    '#aicard .aicopt .olet{position:absolute;left:29px;top:8px;width:17px;height:17px;border-radius:5px;border:1px solid rgba(255,215,106,.55);background:rgba(255,215,106,.12);color:#ffd76a;font:700 11px/15px ui-monospace,Menlo,Consolas,monospace;text-align:center;box-sizing:border-box;pointer-events:none;user-select:none}',
+    '#aicard .aicopt.on .olet{background:#ffd76a;color:#2a2416;border-color:#ffd76a}',
+    '#aicard .aicopt.hook .olet{border-color:var(--hook,#ff2bd6);color:var(--hook,#ff2bd6)}',
+    '#aicard .aicopt:has(> .olet){padding-left:52px}',
+    '@media (max-height:600px){#aicard .aicopt .olet{top:6px}#aicard .aicopt:has(> .olet){padding-left:50px}}'
   ].join('\n');
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
@@ -1584,6 +1590,10 @@ function stripTweetUrls(s){
       if(col){ const cel = collabEl(col, locked); if(cel) body.appendChild(cel); if(col.trace) flashCollabTrace(col.trace); }
       const opts = document.createElement('div'); opts.className = 'aicopts';
       // v659: 🎥 Live stays on the menu pill only; job cards list the 4 line options.
+      // v739 (Jesuye 16 Dec 2026 5:44 AM ET "label every option from a-d so its easy to see"): display-only a/b/c/d badge
+      // in front of each line option, in the same order the engine reads letter calls (story_typed_resolver: a=1st, b=2nd ...
+      // after dropping 🎥 and places: options). The option's label/value text is untouched, so picks submit as before.
+      let letterN = 0;
       (c.options || []).filter(o => !isLiveOpt(o)).forEach(o => {
         const b = document.createElement('div'); b.className = 'aicopt' + (sel.values.has(o.value) ? ' on' : '') + (o.role === 'hook' ? ' hook' : '');
         if(o.role === 'hook' && /^#[0-9a-f]{6}$/i.test(o.color || '')){ b.style.setProperty('--hook', o.color); b.dataset.role = 'hook'; }
@@ -1591,6 +1601,11 @@ function stripTweetUrls(s){
         b.setAttribute('aria-pressed', sel.values.has(o.value) ? 'true' : 'false');
         if(locked) b.setAttribute('aria-disabled', 'true');
         const l = document.createElement('span'); l.className = 'ol'; l.textContent = o.label; b.appendChild(l);
+        if(!/^places:/.test(String(o.value || '')) && letterN < 4){
+          const lt = 'abcd'[letterN++]; const lb = document.createElement('span'); lb.className = 'olet'; lb.textContent = lt;
+          lb.setAttribute('aria-hidden', 'true'); b.dataset.letter = lt; b.appendChild(lb);
+          b.setAttribute('aria-label', lt + ': ' + String(o.label || ''));
+        }
         const raw = safeText(o) || tweetLine(o);
         if(raw){
           const t = document.createElement('div'); t.className = 'ot';
