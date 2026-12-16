@@ -84266,7 +84266,8 @@
    "args": [
     "click",
     "gam",
-    "hantiiieee"
+    "hantiiieee",
+    "loud"
    ],
    "runs": [
     "run-fa5946",
@@ -84280,8 +84281,34 @@
     "emoji": "📔",
     "at": "2026-12-14T21:39:45-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "play.set(loud)",
+     "emoji": "☔",
+     "arg": "loud",
+     "run": "run-78af48",
+     "job": "j18",
+     "tweets": [
+      {
+       "text": "Play it loud; let it reshape souls.",
+       "year": "2025"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j18): “daddy, you know eez politicians like you deya talking on the tv??” · “Play it loud; let it reshape souls”.",
+     "consequence_job": "j19",
+     "resolved": "play.set(what=loud:Thing) from j18",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "loud",
+       "from_run": "run-78af48",
+       "from_job": "j18",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.set(hantiiieee)",
      "emoji": "🛶",
@@ -84378,35 +84405,35 @@
    "receiver_class": "Action",
    "prior": [
     {
+     "id": "men.set",
+     "title": "men.set(hes)",
+     "run": "run-78af48",
+     "job": "j17",
+     "at": "2026-12-15T21:26:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "sister.set",
+     "title": "sister.set(enemies)",
+     "run": "run-78af48",
+     "job": "j16",
+     "at": "2026-12-15T20:22:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(bta)",
+     "run": "run-78af48",
+     "job": "j15",
+     "at": "2026-12-15T07:43:10-05:00",
+     "why": "same method"
+    },
+    {
      "id": "play.set",
-     "title": "play.set(gam)",
+     "title": "play.set(hantiiieee)",
      "run": "run-78af48",
-     "job": "j13",
-     "at": "2026-12-15T07:17:28-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "juniorgirls.set",
-     "title": "juniorgirls.set(ooohhhh)",
-     "run": "run-78af48",
-     "job": "j12",
-     "at": "2026-12-15T03:53:56-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "tnf.set",
-     "title": "tnf.set(defense)",
-     "run": "run-78af48",
-     "job": "j11",
-     "at": "2026-12-15T03:42:20-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "drum.set",
-     "title": "drum.set(mouth)",
-     "run": "run-78af48",
-     "job": "j8",
-     "at": "2026-12-15T02:54:15-05:00",
+     "job": "j14",
+     "at": "2026-12-15T07:29:39-05:00",
      "why": "same method"
     }
    ],
@@ -87780,6 +87807,105 @@
    ],
    "faded": false,
    "last_run": "run-78af48"
+  },
+  "daddy.receives": {
+   "object": "daddy",
+   "method": "receives",
+   "args": [
+    "play.hands"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j18",
+    "card": "w18",
+    "title": "daddy.receives(play.hands)",
+    "emoji": "🌈",
+    "at": "2026-12-15T21:51:45-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "daddy.receives(play.hands)",
+     "emoji": "🌈",
+     "arg": "play.hands",
+     "run": "run-78af48",
+     "job": "j18",
+     "tweets": [
+      {
+       "text": "daddy, you know eez politicians like you deya talking on the tv??",
+       "year": "2023",
+       "id": "1695087492179869783"
+      }
+     ],
+     "consequence": "What just happened: the lines that landed (j18): “daddy, you know eez politicians like you deya talking on the tv??” · “Play it loud; let it reshape souls”.",
+     "consequence_job": "j19",
+     "resolved": "daddy.receives(what=playhands:Thing) from j18",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playhands",
+       "from_run": "run-78af48",
+       "from_job": "j18",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "playhands",
+      "first_run": "run-78af48",
+      "first_job": "j18"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(awa.aih)",
+     "run": "run-78af48",
+     "job": "j16",
+     "at": "2026-12-15T20:22:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.jgt)",
+     "run": "run-78af48",
+     "job": "j14",
+     "at": "2026-12-15T07:29:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "wdidn.receives",
+     "title": "wdidn.receives(play.state)",
+     "run": "run-78af48",
+     "job": "j11",
+     "at": "2026-12-15T03:42:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "music.receives",
+     "title": "music.receives(rubochi.hall)",
+     "run": "run-fa5946",
+     "job": "j53",
+     "at": "2026-12-15T00:51:31-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -92611,11 +92737,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest",
-   "cup.setname"
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -92689,8 +92815,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
-   "cup.setname"
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -92736,7 +92862,8 @@
   "daddy": [
    "daddy.freeze",
    "daddy.set",
-   "daddy.hope"
+   "daddy.hope",
+   "daddy.receives"
   ],
   "dami_going_japa_figure": [
    "person.rest"
@@ -131179,6 +131306,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "daddy.receives",
      "men.set",
      "cash.interactwith",
      "wife.give",
@@ -133306,7 +133434,8 @@
     "play.interactwith",
     "wife.give",
     "cash.interactwith",
-    "men.set"
+    "men.set",
+    "daddy.receives"
    ]
   },
   "run-7c51d3": {
@@ -134442,7 +134571,8 @@
     "play.interactwith",
     "wife.give",
     "cash.interactwith",
-    "men.set"
+    "men.set",
+    "daddy.receives"
    ],
    "runs": [
     "run-78af48"
@@ -135359,6 +135489,7 @@
    "funcs": [
     "oyinboman.love",
     "seniorboys.interactwith",
+    "play.set",
     "oyinboman.hide"
    ],
    "runs": []
@@ -142691,7 +142822,8 @@
   "daddy": [
    "daddy.freeze",
    "daddy.set",
-   "daddy.hope"
+   "daddy.hope",
+   "daddy.receives"
   ],
   "danfo_speaker": [
    "danfo_speaker.interactwith"
@@ -145738,6 +145870,7 @@
   "run-78af48": [
    "cash",
    "cold",
+   "daddy",
    "drum",
    "handles",
    "heart",
@@ -145907,5 +146040,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-15T21:51:13-05:00"
+ "updated": "2026-12-15T21:52:10-05:00"
 }
