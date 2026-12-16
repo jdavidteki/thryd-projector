@@ -8034,16 +8034,6 @@
 ],
 "lagos": [
 {
-"id": "wt_8ddc3e1742",
-"kind": "state",
-"text": "Lagos receives inside.bta.",
-"code": "lagos.receives(inside.bta);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_4423f90b2b",
 "kind": "consequence",
 "text": "ripple: lagos.receives(agbada.alot); lagos.set('alot', 'carry your bag go inside chamber');",
@@ -8082,6 +8072,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "notnotnotnotyn_jan"
+},
+{
+"id": "wt_a4fb9b5e61",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos meet the people scene figure.",
+"code": "lagos.meets(people_scene_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w17",
+"other": null
 }
 ],
 "oke_ayo_bus": [
@@ -8190,16 +8190,6 @@
 ],
 "uch": [
 {
-"id": "wf_efeeb45208",
-"kind": "consequence",
-"text": "The uch leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "mrs_morenike_daramola.interactwith(uch){ uch.receives(mrs_morenike_daramola.envelope); uch.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-g1-B",
-"card": "j6",
-"other": "mrs_morenike_daramola"
-},
-{
 "id": "wt_67ca30c094",
 "kind": "func_call",
 "text": "Someone at the projector saw the uch gets tangled up with the notnotnotnotyn mar figure.",
@@ -8228,6 +8218,26 @@
 "run": "run-6fb0c0",
 "card": "w24",
 "other": "father_forgive_me"
+},
+{
+"id": "wt_45e838cbb8",
+"kind": "func_call",
+"text": "Someone at the projector saw the uch gets tangled up with the notnotnotnotyn jan figure.",
+"code": "uch.interactwith(notnotnotnotyn_jan_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w17",
+"other": null
+},
+{
+"id": "wf_a91c593b61",
+"kind": "consequence",
+"text": "The uch leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_jan.interactwith(uch){ uch.receives(notnotnotnotyn_jan.envelope); uch.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "notnotnotnotyn_jan"
 }
 ],
 "surulere_party_hall": [
@@ -12126,16 +12136,6 @@
 ],
 "wynwood": [
 {
-"id": "wt_19916d9f58",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cut5 and called wynwood.arrivesat(what=grok:Thing) from j38 from its agenda run-10dc, first seated in run-10dc j17.",
-"code": "wynwood.arrivesat('grok');",
-"author": "projector",
-"run": "run-10dc",
-"card": "w44",
-"other": null
-},
-{
 "id": "wt_00193b1503",
 "kind": "func_call",
 "text": "Someone at the projector saw the wynwood meets the cake by ocean.",
@@ -12174,6 +12174,16 @@
 "run": "run-78af48",
 "card": "w17",
 "other": null
+},
+{
+"id": "wf_9e1061aea0",
+"kind": "consequence",
+"text": "The wynwood now remembers the abeokuta: Someone at the projector saw the abeokuta gets tangled up with the notnotnotnotyn nov.",
+"code": "abeokuta.interactwith(wynwood){ wynwood.receives(abeokuta.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w31",
+"other": "abeokuta"
 }
 ],
 "notnotnotnotyn_jan_figure": [
@@ -26705,28 +26715,6 @@
 },
 "consequences": [
 {
-"id": "wt_6ab740061b",
-"ts": "2026-12-15T02:44:45-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(handles.state); play.set('state', 'voice so familiar yet so foreign');",
-"text": "ripple: play.receives(handles.state); play.set('state', 'voice so familiar yet so foreign');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wt_6c959c8e2f",
-"ts": "2026-12-15T02:44:45-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(oyinboman.love); play.set('love', 'take freedoms - hmm oyinboman- well');",
-"text": "ripple: play.receives(oyinboman.love); play.set('love', 'take freedoms - hmm oyinboman- well');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wt_45e976b797",
 "ts": "2026-12-15T02:54:16-0500",
 "a": null,
@@ -27143,6 +27131,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_9e1061aea0",
+"ts": "2026-12-15T20:34:13-0500",
+"a": "abeokuta",
+"b": "wynwood",
+"code": "abeokuta.interactwith(wynwood){ wynwood.receives(abeokuta.something); }",
+"text": "The wynwood now remembers the abeokuta: Someone at the projector saw the abeokuta gets tangled up with the notnotnotnotyn nov.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w31"
+},
+{
+"id": "wf_a91c593b61",
+"ts": "2026-12-15T20:41:14-0500",
+"a": "notnotnotnotyn_jan",
+"b": "uch",
+"code": "notnotnotnotyn_jan.interactwith(uch){ uch.receives(notnotnotnotyn_jan.envelope); uch.remembers(bisola, 'brown envelope'); }",
+"text": "The uch leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27246,5 +27256,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T20:31:14-0500"
+"updated": "2026-12-15T20:41:14-0500"
 }
