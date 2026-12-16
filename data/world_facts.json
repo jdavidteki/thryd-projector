@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_40c147fc4c",
-"kind": "consequence",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'soft drinks and sharp men, that awa refineries are working now');",
-"code": "play.receives(cold.play); play.set('africans', 'soft drinks and sharp men, that awa refineries are working now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": null
-},
-{
-"id": "wt_062d956b43",
-"kind": "consequence",
-"text": "ripple: play.receives(cold.play); play.set('awa', 'shall be your watch word oyinboman, that awa refineries are working now, awa destiny play golf in malta');",
-"code": "play.receives(cold.play); play.set('awa', 'shall be your watch word oyinboman, that awa refineries are working now, awa destiny play golf in malta');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_c5d470f42a",
 "kind": "state",
 "text": "Play sets loud: let it reshape souls",
@@ -2487,6 +2467,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_081aade270",
+"kind": "state",
+"text": "Play sets jbz: - i want to devil's advocate",
+"code": "play.set('jbz', '- i want to devil\\'s advocate, a me and my friends do');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_0fa67ab562",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.nnb); play.set('africans', 'it o! eez too heavy o, a me and my friends do');",
+"code": "play.receives(cold.nnb); play.set('africans', 'it o! eez too heavy o, a me and my friends do');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j20",
 "other": null
 }
 ],
@@ -3220,16 +3220,6 @@
 ],
 "bed": [
 {
-"id": "wt_997373736a",
-"kind": "consequence",
-"text": "ripple: bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
-"code": "bed.receives(oyinboman.life); bed.set('life', 'like oyinboman! exactly like real life');",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j10",
-"other": null
-},
-{
 "id": "wf_85ff5b3369",
 "kind": "consequence",
 "text": "The bed leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
@@ -3258,6 +3248,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "wsr"
+},
+{
+"id": "wf_84093c324b",
+"kind": "consequence",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(bed){ bed.receives(notnotnotnotyn_nov.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 },
 {
 "id": "wt_740c0937a2",
@@ -3646,16 +3646,6 @@
 ],
 "notnotnotnotyn_nov": [
 {
-"id": "wt_439c57d84d",
-"kind": "consequence",
-"text": "ripple: notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
-"code": "notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'redemption. it\\'s by design. nnb seniorboys');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_f50d441b6f",
 "kind": "consequence",
 "text": "ripple: notnotnotnotyn_nov.receives(broken.blue); notnotnotnotyn_nov.set('blue', 'jesus fit keep you safe seniorboys');",
@@ -3694,6 +3684,16 @@
 "run": "run-10dc",
 "card": "j6",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wf_21310ffcfc",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn nov, and Bisola reads the name twice.",
+"code": "good_pastor.interactwith(notnotnotnotyn_nov){ notnotnotnotyn_nov.receives(good_pastor.envelope); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "good_pastor"
 }
 ],
 "divorce": [
@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wt_620a042c7b",
-"kind": "func_call",
-"text": "The cleacky hears it (because folake.draw(what=lines:Thing) from j11).",
-"code": "cleacky.hears(laptop, 'draw');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w57",
-"other": null
-},
-{
 "id": "wt_5700157c40",
 "kind": "state",
 "text": "A cleacky appears in the yard and the senior boys look at it. (typed as cleacky) (strong)",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": null
+},
+{
+"id": "wf_d89828f742",
+"kind": "consequence",
+"text": "The cleacky now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(cleacky){ cleacky.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "laff": [
@@ -26488,6 +26488,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": null
+},
+{
+"id": "wf_2281d3ea9d",
+"kind": "consequence",
+"text": "The sleep now remembers the bicycle: Bicycle receives agbada.joke.",
+"code": "bicycle.interactwith(sleep){ sleep.receives(bicycle.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15",
+"other": "bicycle"
 }
 ],
 "heart": [
@@ -26556,26 +26566,6 @@
 ],
 "cold": [
 {
-"id": "wt_26d88028ee",
-"kind": "consequence",
-"text": "ripple: cold.receives(play.heavy); cold.set('heavy', 'no let dem cash you o');",
-"code": "cold.receives(play.heavy); cold.set('heavy', 'no let dem cash you o');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": null
-},
-{
-"id": "wt_57f48097bf",
-"kind": "consequence",
-"text": "ripple: cold.receives(daddy.hands); cold.set('play', 'you deya talking on the tv');",
-"code": "cold.receives(daddy.hands); cold.set('play', 'you deya talking on the tv');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_4c4867255a",
 "kind": "consequence",
 "text": "ripple: cold.receives(play.loud); cold.set('loud', 'let it reshape souls');",
@@ -26603,6 +26593,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j19",
+"other": null
+},
+{
+"id": "wt_20fb395966",
+"kind": "consequence",
+"text": "ripple: cold.receives(play.jbz); cold.set('play', '- i want to devil\\'s advocate, a me and my friends do');",
+"code": "cold.receives(play.jbz); cold.set('play', '- i want to devil\\'s advocate, a me and my friends do');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j20",
+"other": null
+},
+{
+"id": "wt_1c57aa06a8",
+"kind": "state",
+"text": "Cold give nnb: it o! eez too heavy o",
+"code": "cold.give(nnb);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j20",
 "other": null
 }
 ],
@@ -26829,86 +26839,21 @@
 "card": "j6",
 "other": "notnotnotnotyn_mar"
 }
+],
+"seat": [
+{
+"id": "wf_ee08846d4e",
+"kind": "consequence",
+"text": "The seat now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"code": "folake.interactwith(seat){ seat.receives(folake.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": "folake"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_4f9a7fde66",
-"ts": "2026-12-15T07:43:11-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('awa', 'can i go back to writing, that awa refineries are working now');",
-"text": "ripple: play.receives(cold.play); play.set('awa', 'can i go back to writing, that awa refineries are working now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15"
-},
-{
-"id": "wt_6f1773be67",
-"ts": "2026-12-15T07:43:11-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.heavy); cold.set('play', '— we must make it work');",
-"text": "ripple: cold.receives(play.heavy); cold.set('play', '— we must make it work');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15"
-},
-{
-"id": "wf_d267904a3a",
-"ts": "2026-12-15T17:50:59-0500",
-"a": "mouth_big",
-"b": "surulere",
-"code": "mouth_big.interactwith(surulere){ surulere.receives(mouth_big.envelope); surulere.remembers(bisola, 'brown envelope'); }",
-"text": "The surulere leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wf_5e4d775792",
-"ts": "2026-12-15T17:52:56-0500",
-"a": "notnotnotnotyn_may",
-"b": "cardi_king_women",
-"code": "notnotnotnotyn_may.interactwith(cardi_king_women){ cardi_king_women.receives(notnotnotnotyn_may.envelope); cardi_king_women.remembers(bisola, 'brown envelope'); }",
-"text": "The cardi king women leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_fa50c9a786",
-"ts": "2026-12-15T20:12:07-0500",
-"a": "uch",
-"b": "oke_ayo_bus",
-"code": "uch.interactwith(oke_ayo_bus){ oke_ayo_bus.receives(uch.something); }",
-"text": "The oke ayo bus now remembers the uch: Someone at the projector saw the uch gets tangled up with the father forgive me.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w24"
-},
-{
-"id": "wt_d5dcb7ee58",
-"ts": "2026-12-15T20:22:52-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(wife.seniorgehs); cold.set('seniorgehs', 'him- nobody talks about it- seniorgehs');",
-"text": "ripple: cold.receives(wife.seniorgehs); cold.set('seniorgehs', 'him- nobody talks about it- seniorgehs');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16"
-},
-{
-"id": "wt_25fbdd307f",
-"ts": "2026-12-15T20:22:52-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.seniorgehs); play.set('africans', 'him- nobody talks about it- seniorgehs, that awa refineries are working now');",
-"text": "ripple: play.receives(cold.seniorgehs); play.set('africans', 'him- nobody talks about it- seniorgehs, that awa refineries are working now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16"
-},
 {
 "id": "wt_478a9c3708",
 "ts": "2026-12-15T20:22:52-0500",
@@ -27271,6 +27216,83 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_21310ffcfc",
+"ts": "2026-12-16T05:54:16-0500",
+"a": "good_pastor",
+"b": "notnotnotnotyn_nov",
+"code": "good_pastor.interactwith(notnotnotnotyn_nov){ notnotnotnotyn_nov.receives(good_pastor.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn nov, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_84093c324b",
+"ts": "2026-12-16T05:55:19-0500",
+"a": "notnotnotnotyn_nov",
+"b": "bed",
+"code": "notnotnotnotyn_nov.interactwith(bed){ bed.receives(notnotnotnotyn_nov.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_ee08846d4e",
+"ts": "2026-12-16T05:56:22-0500",
+"a": "folake",
+"b": "seat",
+"code": "folake.interactwith(seat){ seat.receives(folake.d); }",
+"text": "The seat now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wf_d89828f742",
+"ts": "2026-12-16T05:57:25-0500",
+"a": "cooler",
+"b": "cleacky",
+"code": "cooler.interactwith(cleacky){ cleacky.receives(cooler.something); }",
+"text": "The cleacky now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_2281d3ea9d",
+"ts": "2026-12-16T05:58:27-0500",
+"a": "bicycle",
+"b": "sleep",
+"code": "bicycle.interactwith(sleep){ sleep.receives(bicycle.something); }",
+"text": "The sleep now remembers the bicycle: Bicycle receives agbada.joke.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15"
+},
+{
+"id": "wt_20fb395966",
+"ts": "2026-12-16T05:58:54-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(play.jbz); cold.set('play', '- i want to devil\\'s advocate, a me and my friends do');",
+"text": "ripple: cold.receives(play.jbz); cold.set('play', '- i want to devil\\'s advocate, a me and my friends do');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j20"
+},
+{
+"id": "wt_0fa67ab562",
+"ts": "2026-12-16T05:58:54-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.nnb); play.set('africans', 'it o! eez too heavy o, a me and my friends do');",
+"text": "ripple: play.receives(cold.nnb); play.set('africans', 'it o! eez too heavy o, a me and my friends do');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j20"
 }
 ],
 "memories": [
@@ -27374,5 +27396,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T05:53:19-0500"
+"updated": "2026-12-16T05:59:30-0500"
 }

@@ -63394,7 +63394,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "3a015a262f",
+   "head": "dfd9fae7f6",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -65309,7 +65309,7 @@
      }
     },
     {
-     "id": "be9c943c0f",
+     "id": "9adec7ff3f",
      "parent": "62754c5190",
      "branch": "run-78af48",
      "job": "j17",
@@ -65485,9 +65485,17 @@
         "code": "cooler.interactwith(cleacky){ cleacky.receives(cooler.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_813817be05",
+        "object": "gam",
+        "kind": "consequence",
+        "code": "cooler.interactwith(gam){ gam.receives(cooler.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 21,
+      "facts_total": 22,
       "functions": [
        {
         "func": "oyinboman.give",
@@ -65522,8 +65530,8 @@
      }
     },
     {
-     "id": "4ef5db2fcf",
-     "parent": "be9c943c0f",
+     "id": "1851e84935",
+     "parent": "9adec7ff3f",
      "branch": "run-78af48",
      "job": "j18",
      "at": "2026-12-15T21:51:45-05:00",
@@ -65590,8 +65598,8 @@
      }
     },
     {
-     "id": "0a2d991b4f",
-     "parent": "4ef5db2fcf",
+     "id": "5a669a23d7",
+     "parent": "1851e84935",
      "branch": "run-78af48",
      "job": "j19",
      "at": "2026-12-15T22:03:18-05:00",
@@ -65674,11 +65682,11 @@
      }
     },
     {
-     "id": "ed25ffc4d7",
-     "parent": "0a2d991b4f",
+     "id": "4574de4c8c",
+     "parent": "5a669a23d7",
      "branch": "run-78af48",
      "job": "j20",
-     "at": "2026-12-16T05:32:35-0500",
+     "at": "2026-12-16T05:58:51-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -65802,16 +65810,68 @@
         "code": "notnotnotnotyn_nov_figure.meets(bed);",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_081aade270",
+        "object": "play",
+        "kind": "state",
+        "code": "play.set('jbz', '- i want to devil\\'s advocate, a me and my friends do');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_20fb395966",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(play.jbz); cold.set('play', '- i want to devil\\'s advocate, a me and my friends do');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1c57aa06a8",
+        "object": "cold",
+        "kind": "state",
+        "code": "cold.give(nnb);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0fa67ab562",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.nnb); play.set('africans', 'it o! eez too heavy o, a me and my friends do');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 15,
-      "functions": [],
-      "instances": []
+      "facts_total": 19,
+      "functions": [
+       {
+        "func": "play.set",
+        "title": "play.set(jbz)",
+        "op": "call"
+       },
+       {
+        "func": "cold.give",
+        "title": "cold.give(nnb)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "jbz",
+        "Thing"
+       ],
+       [
+        "nnb",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "d6af9ca6e9",
-     "parent": "ed25ffc4d7",
+     "id": "cc19605cb9",
+     "parent": "4574de4c8c",
      "branch": "run-78af48",
      "job": "j24",
      "at": "2026-12-15T20:12:07-0500",
@@ -65834,8 +65894,8 @@
      }
     },
     {
-     "id": "82c5136c75",
-     "parent": "d6af9ca6e9",
+     "id": "8bf7096e99",
+     "parent": "cc19605cb9",
      "branch": "run-78af48",
      "job": "j29",
      "at": "2026-12-16T05:44:10-0500",
@@ -65858,8 +65918,8 @@
      }
     },
     {
-     "id": "9b0323987f",
-     "parent": "82c5136c75",
+     "id": "6d6ed6de1a",
+     "parent": "8bf7096e99",
      "branch": "run-78af48",
      "job": "j31",
      "at": "2026-12-15T20:34:13-0500",
@@ -65882,8 +65942,8 @@
      }
     },
     {
-     "id": "3a015a262f",
-     "parent": "9b0323987f",
+     "id": "dfd9fae7f6",
+     "parent": "6d6ed6de1a",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -65942,8 +66002,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "3a015a262f"
+  "run-78af48": "dfd9fae7f6"
  },
  "commits": 549,
- "updated": "2026-12-16T05:58:39-05:00"
+ "updated": "2026-12-16T06:01:38-05:00"
 }
