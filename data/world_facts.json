@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wt_9516c9e7e4",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cup and called cup.setname(what=bta:Thing) from j15, first seated in run-fa5946 j53.",
-"code": "cup.setname('bta');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_60c7f82636",
 "kind": "state",
 "text": "Cup setnames bta. (strong)",
@@ -2862,6 +2852,16 @@
 "other": "cell_phone"
 },
 {
+"id": "wf_e4f8229b18",
+"kind": "consequence",
+"text": "The cup now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"code": "laptop.interactwith(cup){ cup.receives(laptop.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48",
+"other": "laptop"
+},
+{
 "id": "wt_9a530635c7",
 "kind": "consequence",
 "text": "Someone sets the cup down beside the steady green lamp, and the note folded under it, with Ejiro's name and juju code, finally gets read in a good light.",
@@ -2873,16 +2873,6 @@
 }
 ],
 "chair": [
-{
-"id": "wf_ff364fc9c9",
-"kind": "consequence",
-"text": "The chair leaves with a Morir note with Kunle's name and 'container number' on it.",
-"code": "morir.interactwith(chair){ chair.receives(morir.number); chair.remembers(kunle, 'container number'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "w7",
-"other": "morir"
-},
 {
 "id": "wt_0a36f89ab3",
 "kind": "func_call",
@@ -2912,6 +2902,16 @@
 "run": "run-fa5946",
 "card": "w24",
 "other": "dog"
+},
+{
+"id": "wf_d92bd9b8e9",
+"kind": "consequence",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "notnotnotnotyn_nov.interactwith(chair){ chair.receives(notnotnotnotyn_nov.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "notnotnotnotyn_nov"
 },
 {
 "id": "wt_d7412f0d94",
@@ -26486,6 +26486,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": null
+},
+{
+"id": "wf_e01ff03462",
+"kind": "consequence",
+"text": "The actionfilms now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(actionfilms){ actionfilms.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "sleep": [
@@ -26972,6 +26982,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": null
+},
+{
+"id": "wf_0fcb98e66b",
+"kind": "consequence",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(gam){ gam.receives(true.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "two": [
@@ -27010,50 +27030,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_929928ffbf",
-"ts": "2026-12-16T05:45:12-0500",
-"a": "omo_mummy",
-"b": "tie",
-"code": "omo_mummy.interactwith(tie){ tie.receives(omo_mummy.joke); tie.remembers(bisola, 'boss joke'); }",
-"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j1"
-},
-{
-"id": "wf_04bbaf8ad8",
-"ts": "2026-12-16T05:49:09-0500",
-"a": "notnotnotnotyn_mar",
-"b": "grok_aunty",
-"code": "notnotnotnotyn_mar.interactwith(grok_aunty){ grok_aunty.receives(notnotnotnotyn_mar.envelope); grok_aunty.remembers(bisola, 'brown envelope'); }",
-"text": "The grok aunty leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_4915a470ad",
-"ts": "2026-12-16T05:50:13-0500",
-"a": "pain_suffering",
-"b": "notnotnotnotyn_apr",
-"code": "pain_suffering.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(pain_suffering.joke); … }",
-"text": "An Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997, turns up inside the brown envelope at the notnotnotnotyn apr, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j1"
-},
-{
-"id": "wf_5449ffa1fd",
-"ts": "2026-12-16T05:51:16-0500",
-"a": "people_scene",
-"b": "notnotnotnotyn_dec",
-"code": "people_scene.interactwith(notnotnotnotyn_dec){ notnotnotnotyn_dec.receives(people_scene.envelope); … }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn dec, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wf_21310ffcfc",
 "ts": "2026-12-16T05:54:16-0500",
@@ -27449,6 +27425,50 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_0fcb98e66b",
+"ts": "2026-12-16T07:05:31-0500",
+"a": "true",
+"b": "gam",
+"code": "true.interactwith(gam){ gam.receives(true.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_d92bd9b8e9",
+"ts": "2026-12-16T07:06:36-0500",
+"a": "notnotnotnotyn_nov",
+"b": "chair",
+"code": "notnotnotnotyn_nov.interactwith(chair){ chair.receives(notnotnotnotyn_nov.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_e01ff03462",
+"ts": "2026-12-16T07:07:40-0500",
+"a": "cooler",
+"b": "actionfilms",
+"code": "cooler.interactwith(actionfilms){ actionfilms.receives(cooler.something); }",
+"text": "The actionfilms now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_e4f8229b18",
+"ts": "2026-12-16T07:09:47-0500",
+"a": "laptop",
+"b": "cup",
+"code": "laptop.interactwith(cup){ cup.receives(laptop.something); }",
+"text": "The cup now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48"
 }
 ],
 "memories": [
@@ -27552,5 +27572,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T07:02:32-0500"
+"updated": "2026-12-16T07:09:47-0500"
 }
