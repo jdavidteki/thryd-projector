@@ -8034,26 +8034,6 @@
 ],
 "lagos": [
 {
-"id": "wt_4423f90b2b",
-"kind": "consequence",
-"text": "ripple: lagos.receives(agbada.alot); lagos.set('alot', 'carry your bag go inside chamber');",
-"code": "lagos.receives(agbada.alot); lagos.set('alot', 'carry your bag go inside chamber');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j33",
-"other": null
-},
-{
-"id": "wt_dd913d98a1",
-"kind": "func_call",
-"text": "Someone at the projector saw the lagos pass over the ikeja.",
-"code": "lagos.passes(ikeja);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w39",
-"other": null
-},
-{
 "id": "wt_e4871bed99",
 "kind": "func_call",
 "text": "Someone at the projector saw the lagos meet the notnotnotnotyn jan figure.",
@@ -8082,6 +8062,26 @@
 "run": "run-78af48",
 "card": "w17",
 "other": null
+},
+{
+"id": "wt_aaddcb75d4",
+"kind": "func_call",
+"text": "Someone at the projector saw the lagos get tangled up with the good pastor figure.",
+"code": "lagos.interactwith(good_pastor_figure);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w17",
+"other": null
+},
+{
+"id": "wf_c31da13195",
+"kind": "consequence",
+"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "good_pastor.interactwith(lagos){ lagos.receives(good_pastor.envelope); lagos.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "good_pastor"
 }
 ],
 "oke_ayo_bus": [
@@ -24112,26 +24112,6 @@
 ],
 "accra": [
 {
-"id": "wt_07c3c34d97",
-"kind": "func_call",
-"text": "The accra hears it (because dez.stay(where=inside:Place) from j33).",
-"code": "accra.hears(cell_phone, 'stay');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w6",
-"other": null
-},
-{
-"id": "wt_08e151242d",
-"kind": "func_call",
-"text": "The accra hears it (because person.rest(what=ignite:Thing) from j39).",
-"code": "accra.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w17",
-"other": null
-},
-{
 "id": "wt_14138a8468",
 "kind": "func_call",
 "text": "Someone at the projector saw the accra meets the cake by ocean.",
@@ -24160,6 +24140,26 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wt_2351fb4fb3",
+"kind": "func_call",
+"text": "Someone at the projector saw the accra meets the cardi king women.",
+"code": "accra.meets(cardi_king_women);",
+"author": "projector",
+"run": "run-78af48",
+"card": "w17",
+"other": null
+},
+{
+"id": "wf_390747eb61",
+"kind": "consequence",
+"text": "The accra now remembers the cardi king women: Someone at the projector saw the cardi king women gets tangled up with the omo mummy.",
+"code": "cardi_king_women.interactwith(accra){ accra.receives(cardi_king_women.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w13",
+"other": "cardi_king_women"
 }
 ],
 "gbagi": [
@@ -26715,28 +26715,6 @@
 },
 "consequences": [
 {
-"id": "wt_45e976b797",
-"ts": "2026-12-15T02:54:16-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(oyinboman.africans); play.set('africans', 'africans reign supreme ( oyinboman)');",
-"text": "ripple: play.receives(oyinboman.africans); play.set('africans', 'africans reign supreme ( oyinboman)');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j8"
-},
-{
-"id": "wt_07e0e32c1e",
-"ts": "2026-12-15T02:54:16-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(scene.glass); play.set('glass', '(\"awa enemies—so abuja must catch faya\")');",
-"text": "ripple: play.receives(scene.glass); play.set('glass', '(\"awa enemies—so abuja must catch faya\")');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j8"
-},
-{
 "id": "wt_7c4f1243d5",
 "ts": "2026-12-15T02:54:16-0500",
 "a": null,
@@ -27153,6 +27131,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_c31da13195",
+"ts": "2026-12-15T20:49:10-0500",
+"a": "good_pastor",
+"b": "lagos",
+"code": "good_pastor.interactwith(lagos){ lagos.receives(good_pastor.envelope); lagos.remembers(bisola, 'brown envelope'); }",
+"text": "The lagos leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_390747eb61",
+"ts": "2026-12-15T20:54:03-0500",
+"a": "cardi_king_women",
+"b": "accra",
+"code": "cardi_king_women.interactwith(accra){ accra.receives(cardi_king_women.something); }",
+"text": "The accra now remembers the cardi king women: Someone at the projector saw the cardi king women gets tangled up with the omo mummy.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w13"
 }
 ],
 "memories": [
@@ -27256,5 +27256,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-15T20:41:14-0500"
+"updated": "2026-12-15T20:54:03-0500"
 }
