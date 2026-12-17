@@ -67828,10 +67828,12 @@
    "object": "church",
    "method": "interactwith",
    "args": [
-    "the_draughtsman"
+    "the_draughtsman",
+    "cold"
    ],
    "runs": [
-    "run-175d"
+    "run-175d",
+    "run-78af48"
    ],
    "defined": {
     "run": "run-175d",
@@ -67841,8 +67843,29 @@
     "emoji": "🥥",
     "at": "2026-12-07T17:32:23-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "church.interactwith(cold)",
+     "emoji": "🦛",
+     "arg": "cold",
+     "run": "run-78af48",
+     "job": "j41",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j41): “departure from this stratum might have ensued — what stratum, indeed?”.",
+     "consequence_job": "j42",
+     "resolved": "church.interactwith(what=cold:Thing) from j41",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "cold",
+       "from_run": "run-78af48",
+       "from_job": "j41",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "church.interactwith(the_draughtsman)",
      "emoji": "🥥",
@@ -67887,35 +67910,35 @@
    "receiver_class": "Place",
    "prior": [
     {
-     "id": "started.interactwith",
-     "title": "started.interactwith(funmi)",
-     "run": "run-175d",
-     "job": "j17",
-     "at": "2026-12-07T16:33:55-05:00",
+     "id": "song.interactwith",
+     "title": "song.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
      "why": "same method"
     },
     {
-     "id": "iae.interactwith",
-     "title": "iae.interactwith(funmi)",
-     "run": "run-175d",
-     "job": "j16",
-     "at": "2026-12-07T16:33:49-05:00",
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j37",
+     "at": "2026-12-17T06:10:50-05:00",
      "why": "same method"
     },
     {
-     "id": "street.interactwith",
-     "title": "street.interactwith(funmi)",
-     "run": "run-175d",
-     "job": "j14",
-     "at": "2026-12-07T15:17:31-05:00",
+     "id": "play.interactwith",
+     "title": "play.interactwith(seniorboys)",
+     "run": "run-78af48",
+     "job": "j36",
+     "at": "2026-12-17T05:50:22-05:00",
      "why": "same method"
     },
     {
-     "id": "friend.interactwith",
-     "title": "friend.interactwith(funmi)",
-     "run": "run-175d",
-     "job": "j13",
-     "at": "2026-12-07T15:12:49-05:00",
+     "id": "play.interactwith",
+     "title": "play.interactwith(cold)",
+     "run": "run-78af48",
+     "job": "j31",
+     "at": "2026-12-16T21:28:37-05:00",
      "why": "same method"
     }
    ],
@@ -84625,15 +84648,15 @@
      ],
      "consequence": "What just happened: the lines that landed (j20): “#jbz - i want to play devil's advocate” · “#nnb - she cant carry it o!",
      "consequence_job": "j21",
-     "resolved": "play.set(what=jbz:Thing) from j20",
+     "resolved": "play.set(what=black:Thing) from j20",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "jbz",
+       "instance": "black",
        "from_run": "run-78af48",
        "from_job": "j20",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -87868,12 +87891,12 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
      "consequence_job": "j32",
-     "resolved": "play.interactwith(what=cold:Thing) from j31",
+     "resolved": "play.interactwith(what=arms:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "cold",
+       "instance": "arms",
        "from_run": "run-78af48",
        "from_job": "j31",
        "source": "pick"
@@ -88533,15 +88556,15 @@
      ],
      "consequence": "What just happened: the lines that landed (j20): “#jbz - i want to play devil's advocate” · “#nnb - she cant carry it o!",
      "consequence_job": "j21",
-     "resolved": "cold.give(what=jbz:Thing) from j20",
+     "resolved": "cold.give(what=black:Thing) from j20",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "jbz",
+       "instance": "black",
        "from_run": "run-78af48",
        "from_job": "j20",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -89444,12 +89467,12 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
      "consequence_job": "j32",
-     "resolved": "juniorgirls.receives(what=cold:Thing) from j31",
+     "resolved": "juniorgirls.receives(what=arms:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "cold",
+       "instance": "arms",
        "from_run": "run-78af48",
        "from_job": "j31",
        "source": "pick"
@@ -95264,8 +95287,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -97977,6 +98000,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -98694,6 +98718,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -99239,6 +99264,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -103748,6 +103774,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -106351,6 +106378,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -107541,6 +107569,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -108089,6 +108118,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -109174,6 +109204,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -111502,6 +111533,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -112041,6 +112073,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -124351,6 +124384,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -124433,6 +124467,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -126186,6 +126221,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -128591,6 +128627,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -129055,6 +129092,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -129402,6 +129440,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -130002,6 +130041,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -133863,6 +133903,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -134468,6 +134509,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -135365,6 +135407,7 @@
      "play.set",
      "content.set",
      "sister.set",
+     "church.interactwith",
      "oyinboman.give",
      "money.set",
      "oyinboman.set",
@@ -137457,6 +137500,7 @@
     "oyinboman.set",
     "money.set",
     "oyinboman.give",
+    "church.interactwith",
     "sister.set",
     "content.set",
     "play.set",
@@ -138626,6 +138670,7 @@
     "oyinboman.set",
     "money.set",
     "oyinboman.give",
+    "church.interactwith",
     "sister.set",
     "content.set",
     "play.set",
@@ -150233,5 +150278,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-17T07:22:45-05:00"
+ "updated": "2026-12-17T07:23:45-05:00"
 }
