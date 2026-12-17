@@ -26956,16 +26956,6 @@
 ],
 "dailyloud": [
 {
-"id": "wt_ffcc54e204",
-"kind": "state",
-"text": "Dailyloud enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as dailyloud) (strong)",
-"code": "dailyloud.appear('yard');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": null
-},
-{
 "id": "wf_4e80299975",
 "kind": "consequence",
 "text": "The dailyloud now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
@@ -27004,6 +26994,16 @@
 "run": "run-78af48",
 "card": "j32",
 "other": "sessy"
+},
+{
+"id": "wf_78f1afacdc",
+"kind": "consequence",
+"text": "The dailyloud now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"code": "actionfilms.interactwith(dailyloud){ dailyloud.receives(actionfilms.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "actionfilms"
 }
 ],
 "tnf": [
@@ -27453,17 +27453,6 @@
 },
 "consequences": [
 {
-"id": "wt_2532ab986b",
-"ts": "2026-12-16T21:28:38-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(cold.arms); africans.set('play', 'fold my arms and keep kwyt, can make your bed rock yeah');",
-"text": "ripple: africans.receives(cold.arms); africans.set('play', 'fold my arms and keep kwyt, can make your bed rock yeah');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j31"
-},
-{
 "id": "wt_3557a9cc67",
 "ts": "2026-12-16T21:28:38-0500",
 "a": null,
@@ -27891,6 +27880,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_78f1afacdc",
+"ts": "2026-12-17T05:19:56-0500",
+"a": "actionfilms",
+"b": "dailyloud",
+"code": "actionfilms.interactwith(dailyloud){ dailyloud.receives(actionfilms.d); }",
+"text": "The dailyloud now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
 }
 ],
 "memories": [
@@ -27994,5 +27994,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T04:49:55-0500"
+"updated": "2026-12-17T05:19:56-0500"
 }
