@@ -2248,16 +2248,6 @@
 ],
 "laptop": [
 {
-"id": "wf_563cb2eae5",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "true.interactwith(laptop){ laptop.receives(true.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_cca0a1e71b",
 "kind": "consequence",
 "text": "The laptop leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
@@ -2266,6 +2256,16 @@
 "run": "run-fa5946",
 "card": "j1",
 "other": "omo_mummy"
+},
+{
+"id": "wf_43c48d7829",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(laptop){ laptop.receives(bta.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 },
 {
 "id": "wt_00586a397c",
@@ -27475,17 +27475,6 @@
 },
 "consequences": [
 {
-"id": "wt_36c3baf465",
-"ts": "2026-12-17T05:50:23-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.enemies); play.set('awa', '/ seniorboys — get your money, carry bomb dey blow my mind');",
-"text": "ripple: play.receives(cold.enemies); play.set('awa', '/ seniorboys — get your money, carry bomb dey blow my mind');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j36"
-},
-{
 "id": "wt_1f845f0a26",
 "ts": "2026-12-17T05:50:23-0500",
 "a": null,
@@ -27913,6 +27902,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w20"
+},
+{
+"id": "wf_43c48d7829",
+"ts": "2026-12-17T07:03:25-0500",
+"a": "bta",
+"b": "laptop",
+"code": "bta.interactwith(laptop){ laptop.receives(bta.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28016,5 +28016,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T07:00:28-0500"
+"updated": "2026-12-17T07:03:25-0500"
 }
