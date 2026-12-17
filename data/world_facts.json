@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wt_e419609e8a",
-"kind": "state",
-"text": "Cleacky sets clear: cleacky clear",
-"code": "cleacky.set('clear', 'cleacky clear');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j23",
-"other": null
-},
-{
 "id": "wt_1d8c707128",
 "kind": "state",
 "text": "Cleacky rest clear: clear difference between us and them",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "j53",
 "other": "cup"
+},
+{
+"id": "wf_6000342c7f",
+"kind": "consequence",
+"text": "The cleacky now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"code": "amebo.interactwith(cleacky){ cleacky.receives(amebo.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "amebo"
 }
 ],
 "laff": [
@@ -26576,6 +26576,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "seat"
+},
+{
+"id": "wf_f8f10540a4",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
+"code": "two.interactwith(actionfilms){ actionfilms.receives(two.envelope); actionfilms.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "sleep": [
@@ -26800,16 +26810,6 @@
 ],
 "diehard": [
 {
-"id": "wt_9f8e8ff839",
-"kind": "state",
-"text": "Diehard enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as diehard) (strong)",
-"code": "diehard.appear('yard');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4",
-"other": null
-},
-{
 "id": "wf_77aa09f012",
 "kind": "consequence",
 "text": "The diehard now remembers the cooler: Cooler love collapse.",
@@ -26848,6 +26848,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "amebo"
+},
+{
+"id": "wf_ff74a42354",
+"kind": "consequence",
+"text": "The diehard now remembers the sleep: Sleep setdurations 12. (state-only).",
+"code": "sleep.interactwith(diehard){ diehard.receives(sleep.dc); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "sleep"
 }
 ],
 "problem": [
@@ -27381,39 +27391,6 @@
 },
 "consequences": [
 {
-"id": "wt_4e05e25f76",
-"ts": "2026-12-16T19:57:45-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.heavy); cold.set('play', 'and give the wife several slaps, - how we go do now');",
-"text": "ripple: cold.receives(play.heavy); cold.set('play', 'and give the wife several slaps, - how we go do now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j28"
-},
-{
-"id": "wt_6d8d700e5f",
-"ts": "2026-12-16T19:57:45-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(money.homo); cold.set('enemies', 'homo, - because am an industry giant');",
-"text": "ripple: cold.receives(money.homo); cold.set('enemies', 'homo, - because am an industry giant');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j28"
-},
-{
-"id": "wt_01f715c947",
-"ts": "2026-12-16T19:57:45-0500",
-"a": null,
-"b": "drum",
-"code": "drum.receives(cold.enemies); drum.set('africans', 'homo');",
-"text": "ripple: drum.receives(cold.enemies); drum.set('africans', 'homo');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j28"
-},
-{
 "id": "wt_bbce53425f",
 "ts": "2026-12-16T19:57:45-0500",
 "a": null,
@@ -27819,6 +27796,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_f8f10540a4",
+"ts": "2026-12-16T21:54:30-0500",
+"a": "two",
+"b": "actionfilms",
+"code": "two.interactwith(actionfilms){ actionfilms.receives(two.envelope); actionfilms.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_6000342c7f",
+"ts": "2026-12-16T22:02:13-0500",
+"a": "amebo",
+"b": "cleacky",
+"code": "amebo.interactwith(cleacky){ cleacky.receives(amebo.b); }",
+"text": "The cleacky now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_ff74a42354",
+"ts": "2026-12-16T22:03:15-0500",
+"a": "sleep",
+"b": "diehard",
+"code": "sleep.interactwith(diehard){ diehard.receives(sleep.dc); }",
+"text": "The diehard now remembers the sleep: Sleep setdurations 12. (state-only).",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
 }
 ],
 "memories": [
@@ -27922,5 +27932,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T21:44:55-0500"
+"updated": "2026-12-16T22:03:15-0500"
 }
