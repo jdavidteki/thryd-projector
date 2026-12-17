@@ -27294,16 +27294,6 @@
 ],
 "gam": [
 {
-"id": "wf_0fcb98e66b",
-"kind": "consequence",
-"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "true.interactwith(gam){ gam.receives(true.envelope); gam.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_5c41d880cd",
 "kind": "consequence",
 "text": "The gam now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -27342,6 +27332,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": "sleep"
+},
+{
+"id": "wf_ec0cf1825a",
+"kind": "consequence",
+"text": "The gam now remembers the bus: Bus sets eyes: use eyes see.",
+"code": "bus.interactwith(gam){ gam.receives(bus.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37",
+"other": "bus"
 }
 ],
 "two": [
@@ -27474,17 +27474,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_27f3df4c27",
-"ts": "2026-12-17T04:42:06-0500",
-"a": "bus",
-"b": "bta",
-"code": "bus.interactwith(bta){ bta.receives(bus.something); }",
-"text": "The bta now remembers the bus: Bus sets eyes: use eyes see.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37"
-},
 {
 "id": "wf_2123090ebb",
 "ts": "2026-12-17T04:43:09-0500",
@@ -27913,6 +27902,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j53"
+},
+{
+"id": "wf_ec0cf1825a",
+"ts": "2026-12-17T06:32:54-0500",
+"a": "bus",
+"b": "gam",
+"code": "bus.interactwith(gam){ gam.receives(bus.something); }",
+"text": "The gam now remembers the bus: Bus sets eyes: use eyes see.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37"
 }
 ],
 "memories": [
@@ -28016,5 +28016,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T06:28:07-0500"
+"updated": "2026-12-17T06:32:54-0500"
 }
