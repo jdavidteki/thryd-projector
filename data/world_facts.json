@@ -27388,16 +27388,6 @@
 ],
 "bta": [
 {
-"id": "wf_0cc399579f",
-"kind": "consequence",
-"text": "The bta now remembers the sessy: Sessy receives bird.state.",
-"code": "sessy.interactwith(bta){ bta.receives(sessy.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "sessy"
-},
-{
 "id": "wf_ac38630862",
 "kind": "consequence",
 "text": "The bta now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
@@ -27436,6 +27426,16 @@
 "run": "run-78af48",
 "card": "j37",
 "other": "bus"
+},
+{
+"id": "wf_d8eb945f80",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the bta.",
+"code": "two.interactwith(bta){ bta.receives(two.envelope); bta.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "efcc": [
@@ -27452,17 +27452,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_bb518f50c6",
-"ts": "2026-12-16T21:41:51-0500",
-"a": "true",
-"b": "two",
-"code": "true.interactwith(two){ two.receives(true.envelope); two.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the two.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wt_8b24f8267d",
 "ts": "2026-12-16T21:43:18-0500",
@@ -27891,6 +27880,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j29"
+},
+{
+"id": "wf_d8eb945f80",
+"ts": "2026-12-17T05:47:25-0500",
+"a": "two",
+"b": "bta",
+"code": "two.interactwith(bta){ bta.receives(two.envelope); bta.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the bta.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27994,5 +27994,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T05:29:41-0500"
+"updated": "2026-12-17T05:47:25-0500"
 }
