@@ -34547,7 +34547,8 @@
     "stop",
     "anger",
     "daddy",
-    "game"
+    "game",
+    "uncle"
    ],
    "runs": [
     "run-788e05",
@@ -34563,8 +34564,29 @@
     "emoji": "🌾",
     "at": "2026-11-28T14:14:58-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "seniorgehs.give(uncle)",
+     "emoji": "🍉",
+     "arg": "uncle",
+     "run": "run-78af48",
+     "job": "j32",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j32): “#sessy -- when you feel it here” · “#sessy -- das when i came” · “Let there be no black blood between us, Uncle.",
+     "consequence_job": "j33",
+     "resolved": "seniorgehs.give(what=playgam:Thing) from j32",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playgam",
+       "from_run": "run-78af48",
+       "from_job": "j32",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.give(game)",
      "emoji": "🦡",
@@ -34706,6 +34728,14 @@
    "prior": [
     {
      "id": "seniorgehs.give",
+     "title": "seniorgehs.give(game)",
+     "run": "run-78af48",
+     "job": "j26",
+     "at": "2026-12-16T09:05:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.give",
      "title": "seniorgehs.give(daddy)",
      "run": "run-78af48",
      "job": "j25",
@@ -34726,14 +34756,6 @@
      "run": "run-78af48",
      "job": "j19",
      "at": "2026-12-15T22:03:18-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oyinboman.give",
-     "title": "oyinboman.give(doubt)",
-     "run": "run-78af48",
-     "job": "j17",
-     "at": "2026-12-15T21:26:26-05:00",
      "why": "same method"
     }
    ],
@@ -37889,12 +37911,12 @@
      ],
      "consequence": "What just happened: the lines that landed (j8): “and Africans reign supreme (#oyinboman)” · “Scene: Abuja's glass towers (\"awa enemies—so Abuja must catch faya\")” · “mouth shut!",
      "consequence_job": "j9",
-     "resolved": "oyinboman.love(what=africans:Thing) from j8",
+     "resolved": "oyinboman.love(what=mouth:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "africans",
+       "instance": "mouth",
        "from_run": "run-78af48",
        "from_job": "j8",
        "source": "pick"
@@ -42087,7 +42109,8 @@
     "ats.envelope",
     "play.jgt",
     "awa.aih",
-    "play.heavy"
+    "play.heavy",
+    "play.gam"
    ],
    "runs": [
     "run-606ed7",
@@ -42105,8 +42128,29 @@
     "emoji": "🐆",
     "at": "2026-11-30T02:26:31-05:00"
    },
-   "calls": 14,
+   "calls": 15,
    "titles": [
+    {
+     "title": "seniorboys.receives(play.gam)",
+     "emoji": "🫛",
+     "arg": "play.gam",
+     "run": "run-78af48",
+     "job": "j32",
+     "tweets": [],
+     "consequence": "#seniorboys go really sweet 🤣🤣🤣”.",
+     "consequence_job": "j33",
+     "resolved": "seniorboys.receives(what=playgam:Thing) from j32",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playgam",
+       "from_run": "run-78af48",
+       "from_job": "j32",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.receives(play.jgt)",
      "emoji": "🐗",
@@ -42288,27 +42332,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "seniorboys.receives(ats.envelope)",
-     "emoji": "🐟",
-     "arg": "ats.envelope",
-     "run": "run-0bd7c0",
-     "job": "j14",
-     "tweets": [],
-     "consequence": "What just happened: You live in the flat above the hall, and from your window you watch the back exit swing open under the security light.",
-     "consequence_job": "j15",
-     "resolved": "seniorboys.receives(what=adekunlegold:Thing) from j14",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "adekunlegold",
-       "from_run": "run-0bd7c0",
-       "from_job": "j14",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -42328,6 +42351,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "juniorgirls.receives",
+     "title": "juniorgirls.receives(play.gam)",
+     "run": "run-78af48",
+     "job": "j31",
+     "at": "2026-12-16T21:28:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.jgt)",
+     "run": "run-78af48",
+     "job": "j28",
+     "at": "2026-12-16T19:57:44-05:00",
+     "why": "same method"
+    },
+    {
      "id": "church.receives",
      "title": "church.receives(play.africans)",
      "run": "run-78af48",
@@ -42341,22 +42380,6 @@
      "run": "run-78af48",
      "job": "j26",
      "at": "2026-12-16T09:05:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorgehs.receives",
-     "title": "seniorgehs.receives(play.africans)",
-     "run": "run-78af48",
-     "job": "j23",
-     "at": "2026-12-16T07:29:44-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "daddy.receives",
-     "title": "daddy.receives(play.hands)",
-     "run": "run-78af48",
-     "job": "j18",
-     "at": "2026-12-15T21:51:45-05:00",
      "why": "same method"
     }
    ],
@@ -89232,12 +89255,12 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
      "consequence_job": "j32",
-     "resolved": "juniorgirls.receives(what=playgam:Thing) from j31",
+     "resolved": "juniorgirls.receives(what=cold:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playgam",
+       "instance": "cold",
        "from_run": "run-78af48",
        "from_job": "j31",
        "source": "pick"
@@ -94131,11 +94154,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -148881,5 +148904,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-16T21:43:01-05:00"
+ "updated": "2026-12-16T21:47:00-05:00"
 }
