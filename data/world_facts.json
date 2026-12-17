@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wt_0a6a771c34",
-"kind": "func_call",
-"text": "The tie hears it (because person.rest(what=rubochi:Thing) from j52).",
-"code": "tie.hears(good_pastor_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_d0817291f1",
 "kind": "func_call",
 "text": "Someone at the projector saw the tie meets the mouth big figure.",
@@ -2244,6 +2234,16 @@
 "run": "run-78af48",
 "card": "j1",
 "other": "omo_mummy"
+},
+{
+"id": "wf_f65a88abaf",
+"kind": "consequence",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "json_life.interactwith(tie){ tie.receives(json_life.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "json_life"
 }
 ],
 "laptop": [
@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wf_c4b5dd98d6",
-"kind": "consequence",
-"text": "The folake now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"code": "cup.interactwith(folake){ folake.receives(cup.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53",
-"other": "cup"
-},
-{
 "id": "wf_5b2121c631",
 "kind": "consequence",
 "text": "The folake now remembers the cooler: Cooler love collapse.",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "two"
+},
+{
+"id": "wf_a229f10882",
+"kind": "consequence",
+"text": "The folake now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "diehard.interactwith(folake){ folake.receives(diehard.adbd); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": "diehard"
 }
 ],
 "shyamoli_chatterjee": [
@@ -26992,16 +26992,6 @@
 ],
 "saturday": [
 {
-"id": "wf_d0a04e482b",
-"kind": "consequence",
-"text": "The saturday now remembers the cooler: Cooler love collapse.",
-"code": "cooler.interactwith(saturday){ saturday.receives(cooler.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": "cooler"
-},
-{
 "id": "wf_424a60759c",
 "kind": "consequence",
 "text": "The saturday now remembers the sessy: Sessy interacts with play.",
@@ -27040,6 +27030,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "seat"
+},
+{
+"id": "wf_da2d633ac5",
+"kind": "consequence",
+"text": "The saturday now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(saturday){ saturday.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 }
 ],
 "cash": [
@@ -27330,39 +27330,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_f78f2eb5d3",
-"ts": "2026-12-16T08:47:36-0500",
-"a": "actionfilms",
-"b": "diehard",
-"code": "actionfilms.interactwith(diehard){ diehard.receives(actionfilms.d); }",
-"text": "The diehard now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
-{
-"id": "wt_5538bf8aa5",
-"ts": "2026-12-16T09:05:31-0500",
-"a": null,
-"b": "wife",
-"code": "wife.receives(seniorgehs.game); wife.set('game', 'seniorgehs game');",
-"text": "ripple: wife.receives(seniorgehs.game); wife.set('game', 'seniorgehs game');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26"
-},
-{
-"id": "wt_6bd83f9bb5",
-"ts": "2026-12-16T09:05:31-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(wife.game); africans.set('play', 'seniorgehs game, in gaps with your own tedium');",
-"text": "ripple: africans.receives(wife.game); africans.set('play', 'seniorgehs game, in gaps with your own tedium');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26"
-},
 {
 "id": "wt_70ad29e533",
 "ts": "2026-12-16T09:05:31-0500",
@@ -27769,6 +27736,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j28"
+},
+{
+"id": "wf_da2d633ac5",
+"ts": "2026-12-16T20:00:23-0500",
+"a": "bird",
+"b": "saturday",
+"code": "bird.interactwith(saturday){ saturday.receives(bird.something); }",
+"text": "The saturday now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_a229f10882",
+"ts": "2026-12-16T20:03:21-0500",
+"a": "diehard",
+"b": "folake",
+"code": "diehard.interactwith(folake){ folake.receives(diehard.adbd); }",
+"text": "The folake now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
+},
+{
+"id": "wf_f65a88abaf",
+"ts": "2026-12-16T20:04:27-0500",
+"a": "json_life",
+"b": "tie",
+"code": "json_life.interactwith(tie){ tie.receives(json_life.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27872,5 +27872,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T19:58:24-0500"
+"updated": "2026-12-16T20:04:27-0500"
 }
