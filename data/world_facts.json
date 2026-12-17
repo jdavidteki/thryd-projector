@@ -2440,36 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_36c3baf465",
-"kind": "consequence",
-"text": "ripple: play.receives(cold.enemies); play.set('awa', '/ seniorboys — get your money, carry bomb dey blow my mind');",
-"code": "play.receives(cold.enemies); play.set('awa', '/ seniorboys — get your money, carry bomb dey blow my mind');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j36",
-"other": null
-},
-{
-"id": "wt_1f845f0a26",
-"kind": "consequence",
-"text": "ripple: play.receives(bomb.enemies); play.set('gam', 'to be seen by only you');",
-"code": "play.receives(bomb.enemies); play.set('gam', 'to be seen by only you');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j36",
-"other": null
-},
-{
-"id": "wt_3873b5b069",
-"kind": "consequence",
-"text": "ripple: play.receives(africans.play); play.set('africans', 'voice a nasty growl');",
-"code": "play.receives(africans.play); play.set('africans', 'voice a nasty growl');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": null
-},
-{
 "id": "wt_9391c9c52b",
 "kind": "consequence",
 "text": "ripple: play.receives(cold.play); play.set('africans', 'sessy thing, make the thing blow up nnb');",
@@ -2487,6 +2457,36 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j38",
+"other": null
+},
+{
+"id": "wt_6b5db6a3bc",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.play); play.set('africans', 'came thru - daz my boy, seniorgehs - daz all he said');",
+"code": "play.receives(cold.play); play.set('africans', 'came thru - daz my boy, seniorgehs - daz all he said');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
+"other": null
+},
+{
+"id": "wt_e8a7c70cbd",
+"kind": "consequence",
+"text": "ripple: play.receives(africans.play); play.set('awa', 'god said nnb, seniorgehs - daz all he said');",
+"code": "play.receives(africans.play); play.set('awa', 'god said nnb, seniorgehs - daz all he said');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
+"other": null
+},
+{
+"id": "wt_f583b2a228",
+"kind": "consequence",
+"text": "ripple: play.receives(africans.stop); play.set('gam', 'sessy - i want dat +, seniorgehs - daz all he said');",
+"code": "play.receives(africans.stop); play.set('gam', 'sessy - i want dat +, seniorgehs - daz all he said');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
 "other": null
 }
 ],
@@ -2874,16 +2874,6 @@
 ],
 "chair": [
 {
-"id": "wt_0a36f89ab3",
-"kind": "func_call",
-"text": "Someone at the projector saw the chair passes over the reverse poverty capital.",
-"code": "chair.passes(reverse_poverty_capital);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w32",
-"other": null
-},
-{
 "id": "wt_43eeae3ec9",
 "kind": "func_call",
 "text": "Someone at the projector saw the chair gets tangled up with the dog.",
@@ -2912,6 +2902,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "notnotnotnotyn_nov"
+},
+{
+"id": "wf_35ecb6802e",
+"kind": "consequence",
+"text": "The chair now remembers the reverse poverty capital: Someone at the projector saw the reverse poverty capital gets tangled up with the bird.",
+"code": "reverse_poverty_capital.interactwith(chair){ chair.receives(reverse_poverty_capital.something); }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "w20",
+"other": "reverse_poverty_capital"
 },
 {
 "id": "wt_d7412f0d94",
@@ -7018,16 +7018,6 @@
 ],
 "god": [
 {
-"id": "wt_4ec67bf12b",
-"kind": "state",
-"text": "God rest acknowledge: to also want to acknowledge hauwa",
-"code": "god.rest(acknowledge);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_e5f44cdda7",
 "kind": "func_call",
 "text": "The god hears it (because billionaires.pay(what=ywah:Thing) from j19).",
@@ -7065,6 +7055,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j38",
+"other": null
+},
+{
+"id": "wt_cbddf2558a",
+"kind": "state",
+"text": "God sets nnb: god said nnb",
+"code": "god.set('nnb', 'god said nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
 "other": null
 }
 ],
@@ -9462,16 +9462,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_aeffd628f3",
-"kind": "state",
-"text": "Seniorgehs give game: seniorgehs game",
-"code": "seniorgehs.give(game);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_911ad6c3cb",
 "kind": "state",
 "text": "Seniorgehs sets stop: stop talking to strangers",
@@ -9509,6 +9499,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j32",
+"other": null
+},
+{
+"id": "wt_470f6dd6f9",
+"kind": "state",
+"text": "Seniorgehs receives cold.enemies.",
+"code": "seniorgehs.receives(cold.enemies);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
 "other": null
 }
 ],
@@ -17852,16 +17852,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_f9a631900f",
-"kind": "state",
-"text": "Seniorboys receives play.gam.",
-"code": "seniorboys.receives(play.gam);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32",
-"other": null
-},
-{
 "id": "wt_4f0d58e9cc",
 "kind": "state",
 "text": "Seniorboys sets sin: no even sabi commit am seniorboys",
@@ -17899,6 +17889,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j37",
+"other": null
+},
+{
+"id": "wt_a9fd422e2a",
+"kind": "state",
+"text": "Seniorboys give oyedepo: came thru - daz my boy",
+"code": "seniorboys.give(oyedepo);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
 "other": null
 }
 ],
@@ -26736,26 +26736,6 @@
 ],
 "cold": [
 {
-"id": "wt_9c40b5cef1",
-"kind": "state",
-"text": "Cold whisper voice: voice a nasty growl",
-"code": "cold.whisper(voice);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": null
-},
-{
-"id": "wt_7d54303698",
-"kind": "consequence",
-"text": "ripple: cold.receives(hfsn.heavy); cold.set('play', 'make show dem, make the thing blow up nnb');",
-"code": "cold.receives(hfsn.heavy); cold.set('play', 'make show dem, make the thing blow up nnb');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": null
-},
-{
 "id": "wt_ebe4ddc410",
 "kind": "consequence",
 "text": "ripple: cold.receives(seniorboys.bta); cold.set('enemies', 'in the usa by asa seniorboys, carry bomb dey blow my mind');",
@@ -26783,6 +26763,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j38",
+"other": null
+},
+{
+"id": "wt_5a38d8308c",
+"kind": "consequence",
+"text": "ripple: cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
+"code": "cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
+"other": null
+},
+{
+"id": "wt_292a2a65e9",
+"kind": "consequence",
+"text": "ripple: cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
+"code": "cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
 "other": null
 }
 ],
@@ -27030,26 +27030,6 @@
 ],
 "africans": [
 {
-"id": "wt_2f44644ceb",
-"kind": "consequence",
-"text": "ripple: africans.receives(cold.mind); africans.set('play', 'nnb mind blown');",
-"code": "africans.receives(cold.mind); africans.set('play', 'nnb mind blown');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j36",
-"other": null
-},
-{
-"id": "wt_c4df7db5a1",
-"kind": "consequence",
-"text": "ripple: africans.receives(cold.play); africans.set('play', 'voice a nasty growl, make the thing blow up nnb');",
-"code": "africans.receives(cold.play); africans.set('play', 'voice a nasty growl, make the thing blow up nnb');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": null
-},
-{
 "id": "wt_566b9674cf",
 "kind": "consequence",
 "text": "ripple: africans.receives(god.awa); africans.set('play', 'are the only mistake god made, ignoring the smell of my shit');",
@@ -27077,6 +27057,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j38",
+"other": null
+},
+{
+"id": "wt_f4d0431755",
+"kind": "consequence",
+"text": "ripple: africans.receives(cold.play); africans.set('play', 'god said nnb');",
+"code": "africans.receives(cold.play); africans.set('play', 'god said nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
+"other": null
+},
+{
+"id": "wt_63914cd9c0",
+"kind": "consequence",
+"text": "ripple: africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
+"code": "africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39",
 "other": null
 }
 ],
@@ -27242,16 +27242,6 @@
 ],
 "seat": [
 {
-"id": "wf_0873fbaab5",
-"kind": "consequence",
-"text": "The seat now remembers the cooler: Cooler love collapse.",
-"code": "cooler.interactwith(seat){ seat.receives(cooler.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": "cooler"
-},
-{
 "id": "wf_f6b4ef1bf7",
 "kind": "consequence",
 "text": "The seat now remembers the bicycle: Bicycle receives agbada.joke.",
@@ -27290,6 +27280,16 @@
 "run": "run-78af48",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_772bdf52aa",
+"kind": "consequence",
+"text": "The seat now remembers the bed: Bed give seniorgehs: should it go.",
+"code": "bed.interactwith(seat){ seat.receives(bed.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "bed"
 }
 ],
 "gam": [
@@ -27474,105 +27474,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_2123090ebb",
-"ts": "2026-12-17T04:43:09-0500",
-"a": "problem",
-"b": "cup",
-"code": "problem.interactwith(cup){ cup.receives(problem.e); }",
-"text": "The cup now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j5"
-},
-{
-"id": "wf_c905305095",
-"ts": "2026-12-17T04:44:14-0500",
-"a": "laptop",
-"b": "folake",
-"code": "laptop.interactwith(folake){ folake.receives(laptop.something); }",
-"text": "The folake now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
-{
-"id": "wf_b4fd97e3b9",
-"ts": "2026-12-17T04:49:55-0500",
-"a": "bicycle",
-"b": "cup",
-"code": "bicycle.interactwith(cup){ cup.receives(bicycle.something); }",
-"text": "The cup now remembers the bicycle: Bicycle receives agbada.joke.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15"
-},
-{
-"id": "wf_78f1afacdc",
-"ts": "2026-12-17T05:19:56-0500",
-"a": "actionfilms",
-"b": "dailyloud",
-"code": "actionfilms.interactwith(dailyloud){ dailyloud.receives(actionfilms.d); }",
-"text": "The dailyloud now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
-{
-"id": "wf_ff8d8ef0c2",
-"ts": "2026-12-17T05:22:50-0500",
-"a": "sleep",
-"b": "saturday",
-"code": "sleep.interactwith(saturday){ saturday.receives(sleep.dc); }",
-"text": "The saturday now remembers the sleep: Sleep setdurations 12. (state-only).",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
-{
-"id": "wt_f2d9902b92",
-"ts": "2026-12-17T05:23:05-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.nights); cold.set('enemies', 'for so many nights” she started, how much did he pay you');",
-"text": "ripple: cold.receives(play.nights); cold.set('enemies', 'for so many nights” she started, how much did he pay you');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j35"
-},
-{
-"id": "wt_847b4a4296",
-"ts": "2026-12-17T05:23:05-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorboys.snash); cold.set('hantiiieee', 'am but e no fit run, how much did he pay you');",
-"text": "ripple: cold.receives(seniorboys.snash); cold.set('hantiiieee', 'am but e no fit run, how much did he pay you');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j35"
-},
-{
-"id": "wt_5eabdda089",
-"ts": "2026-12-17T05:23:05-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.hantiiieee); play.set('africans', 'am but e no fit run');",
-"text": "ripple: play.receives(cold.hantiiieee); play.set('africans', 'am but e no fit run');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j35"
-},
-{
-"id": "wf_373e76221f",
-"ts": "2026-12-17T05:25:53-0500",
-"a": "bicycle",
-"b": "dailyloud",
-"code": "bicycle.interactwith(dailyloud){ dailyloud.receives(bicycle.something); }",
-"text": "The dailyloud now remembers the bicycle: Bicycle receives agbada.joke.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15"
-},
 {
 "id": "wf_95f89e1538",
 "ts": "2026-12-17T05:28:38-0500",
@@ -27913,6 +27814,105 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j37"
+},
+{
+"id": "wt_5a38d8308c",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
+"text": "ripple: cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wt_6b5db6a3bc",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.play); play.set('africans', 'came thru - daz my boy, seniorgehs - daz all he said');",
+"text": "ripple: play.receives(cold.play); play.set('africans', 'came thru - daz my boy, seniorgehs - daz all he said');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wt_292a2a65e9",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
+"text": "ripple: cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wt_f4d0431755",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(cold.play); africans.set('play', 'god said nnb');",
+"text": "ripple: africans.receives(cold.play); africans.set('play', 'god said nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wt_e8a7c70cbd",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(africans.play); play.set('awa', 'god said nnb, seniorgehs - daz all he said');",
+"text": "ripple: play.receives(africans.play); play.set('awa', 'god said nnb, seniorgehs - daz all he said');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wt_63914cd9c0",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
+"text": "ripple: africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wt_f583b2a228",
+"ts": "2026-12-17T06:46:14-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(africans.stop); play.set('gam', 'sessy - i want dat +, seniorgehs - daz all he said');",
+"text": "ripple: play.receives(africans.stop); play.set('gam', 'sessy - i want dat +, seniorgehs - daz all he said');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j39"
+},
+{
+"id": "wf_772bdf52aa",
+"ts": "2026-12-17T06:47:05-0500",
+"a": "bed",
+"b": "seat",
+"code": "bed.interactwith(seat){ seat.receives(bed.something); }",
+"text": "The seat now remembers the bed: Bed give seniorgehs: should it go.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
+},
+{
+"id": "wf_35ecb6802e",
+"ts": "2026-12-17T06:51:52-0500",
+"a": "reverse_poverty_capital",
+"b": "chair",
+"code": "reverse_poverty_capital.interactwith(chair){ chair.receives(reverse_poverty_capital.something); }",
+"text": "The chair now remembers the reverse poverty capital: Someone at the projector saw the reverse poverty capital gets tangled up with the bird.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "w20"
 }
 ],
 "memories": [
@@ -28016,5 +28016,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T06:32:54-0500"
+"updated": "2026-12-17T06:51:52-0500"
 }
