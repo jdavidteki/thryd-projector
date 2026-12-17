@@ -26540,16 +26540,6 @@
 ],
 "sleep": [
 {
-"id": "wf_d0bd1e71a0",
-"kind": "consequence",
-"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
-"code": "sheep.interactwith(sleep){ sleep.receives(sheep.number); sleep.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_15444f2d57",
 "kind": "consequence",
 "text": "The sleep now remembers the bus: Bus sets eyes: use eyes see.",
@@ -26588,6 +26578,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "amebo"
+},
+{
+"id": "wf_5b7f610902",
+"kind": "consequence",
+"text": "The sleep now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(sleep){ sleep.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "heart": [
@@ -27311,17 +27311,6 @@
 },
 "consequences": [
 {
-"id": "wf_ac38630862",
-"ts": "2026-12-16T08:05:11-0500",
-"a": "cleacky",
-"b": "bta",
-"code": "cleacky.interactwith(bta){ bta.receives(cleacky.something); }",
-"text": "The bta now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32"
-},
-{
 "id": "wf_8f86fc8013",
 "ts": "2026-12-16T08:07:29-0500",
 "a": "true",
@@ -27749,6 +27738,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j27"
+},
+{
+"id": "wf_5b7f610902",
+"ts": "2026-12-16T19:54:25-0500",
+"a": "cell_phone",
+"b": "sleep",
+"code": "cell_phone.interactwith(sleep){ sleep.receives(cell_phone.something); }",
+"text": "The sleep now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
 }
 ],
 "memories": [
@@ -27852,5 +27852,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T19:49:34-0500"
+"updated": "2026-12-16T19:54:25-0500"
 }
