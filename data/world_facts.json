@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_b4fd97e3b9",
-"kind": "consequence",
-"text": "The cup now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "bicycle.interactwith(cup){ cup.receives(bicycle.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "bicycle"
-},
-{
 "id": "wf_397f52ed9d",
 "kind": "consequence",
 "text": "The cup now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "two"
+},
+{
+"id": "wf_9cc17a9bba",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(cup){ cup.receives(bta.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 },
 {
 "id": "wt_9a530635c7",
@@ -27517,17 +27517,6 @@
 },
 "consequences": [
 {
-"id": "wf_6c33750c53",
-"ts": "2026-12-17T06:28:07-0500",
-"a": "cup",
-"b": "diehard",
-"code": "cup.interactwith(diehard){ diehard.receives(cup.something); }",
-"text": "The diehard now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
 "id": "wf_ec0cf1825a",
 "ts": "2026-12-17T06:32:54-0500",
 "a": "bus",
@@ -27955,6 +27944,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_9cc17a9bba",
+"ts": "2026-12-17T16:44:11-0500",
+"a": "bta",
+"b": "cup",
+"code": "bta.interactwith(cup){ cup.receives(bta.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28058,5 +28058,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T13:02:50-0500"
+"updated": "2026-12-17T16:44:11-0500"
 }
