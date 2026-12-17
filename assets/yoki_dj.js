@@ -279,13 +279,34 @@
     if(!panelOpen){ const k = cur.playing >= 0 ? cur.playing : 0, t = cur.tracks[k]; return head + (t ? '\n' + row(t, k) : ''); }
     return head + '\n' + cur.tracks.map(row).join('\n');
   }
+  function songUrl(id){ return id ? ('https://www.africariyoki.com/karaoke/' + encodeURIComponent(id)) : 'https://www.africariyoki.com/'; }
+  function renderPanel(){
+    if(!panel || !cur || !root.document) return;
+    panel.textContent = '';
+    const head = document.createElement('div'); head.textContent = '▤ pagenda · ' + cur.title; panel.appendChild(head);
+    const list = panelOpen ? cur.tracks.map((t, k) => [t, k]) : (()=>{ const k = cur.playing >= 0 ? cur.playing : 0; return cur.tracks[k] ? [[cur.tracks[k], k]] : []; })();
+    for(const [t, k] of list){
+      const d = document.createElement('div');
+      d.appendChild(document.createTextNode((k === cur.playing ? '▸ ' : '') + (k + 1) + '. '));
+      const a = document.createElement('a');
+      a.href = songUrl(t.id); a.target = '_blank'; a.rel = 'noopener';
+      a.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:2px;pointer-events:auto';
+      a.textContent = (t.t || t.id) + (t.a ? ' — ' + t.a : '');
+      a.title = 'Open on africariyoki.com';
+      d.appendChild(a);
+      d.appendChild(document.createTextNode('  ·  ' + t.src + (t.idea ? ': “' + clip(t.idea, 60) + '”' : '')));
+      panel.appendChild(d);
+    }
+  }
   function paintPanel(top){
     if(!PAG_ON || !cur || !root.document || !document.body) return;
     if(!panel){ panel = document.createElement('div'); panel.id = 'yoki_pagenda'; document.body.appendChild(panel);
       if(panel.addEventListener){ panel.addEventListener('mouseenter', ()=>{ panelOpen = true; paintPanel(); }); panel.addEventListener('mouseleave', ()=>{ panelOpen = false; paintPanel(); }); } }
     if(top != null) panel._top = top;
     panel.style.cssText = PCSS + 'top:' + (panel._top || 'calc(7.4vh + 2.15em + 18px + 2.7 * max(10px,1.3vh) + 3.2em)') + ';opacity:1';
-    panel.textContent = panelText(); panel.title = cur.tracks.map((t, k) => (k + 1) + '. ' + (t.t || t.id) + ' · ' + t.src + (t.idea ? ': ' + t.idea : '')).join('\n');
+    if(typeof document.createElement === 'function' && typeof document.createTextNode === 'function'){ renderPanel(); }
+    else { panel.textContent = panelText(); }
+    panel.title = cur.tracks.map((t, k) => (k + 1) + '. ' + (t.t || t.id) + ' · ' + t.src + (t.idea ? ': ' + t.idea : '')).join('\n');
   }
   DJ.paintPanel = paintPanel;
 

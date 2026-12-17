@@ -232,7 +232,7 @@ function setCredit(){ const c=mkCredit();
   else if(isClipMode()&&talkCur){ if(talkCur.details) c.href=talkCur.details; else if(c.removeAttribute) c.removeAttribute('href');
     c.title=[talkCur.title, talkCur.creator, talkCur.license].filter(Boolean).join(' · ');
     c.textContent='rain on a roof '+creditMarks().join(' '); }
-  else if(mode==='yoki'&&ysong){ c.href=YOKI.site; c.textContent=(ysong.title||'song')+' · '+(ysong.artist||'')+' · africariyoki'; c.title='Song via africariyoki.com'; }
+  else if(mode==='yoki'&&ysong){ c.href=(ysong.id?(YOKI.site+'karaoke/'+encodeURIComponent(ysong.id)):YOKI.site); c.textContent=(ysong.title||'song')+' · '+(ysong.artist||'')+' · africariyoki'; c.title='Open on africariyoki.com'; }
   c.className=(mode==='off'||muted||mode==='talking')?'off':''; if(lyr&&(mode!=='yoki'||muted)){lyr.className='off'; lyr.textContent='';}
   try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive((mode==='yoki'&&!muted&&want)||!!layers.yoki); }catch(e){}
   try{ applyBridge(); }catch(e){} }
