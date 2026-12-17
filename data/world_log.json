@@ -63490,7 +63490,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "4afb3a9753",
+   "head": "7074fe49a2",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -63566,12 +63566,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "houston",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -66497,10 +66492,6 @@
       ],
       "instances": [
        [
-        "playjgt",
-        "Thing"
-       ],
-       [
         "cold",
         "Thing"
        ]
@@ -66861,10 +66852,6 @@
        [
         "playheavy",
         "Thing"
-       ],
-       [
-        "play",
-        "Action"
        ]
       ]
      }
@@ -66913,11 +66900,11 @@
      }
     },
     {
-     "id": "a70bf04da7",
+     "id": "862d316b7a",
      "parent": "428f991eca",
      "branch": "run-78af48",
      "job": "j28",
-     "at": "2026-12-16T19:57:45-0500",
+     "at": "2026-12-16T19:57:44-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -67012,13 +66999,51 @@
        }
       ],
       "facts_total": 11,
-      "functions": [],
-      "instances": []
+      "functions": [
+       {
+        "func": "seniorboys.receives",
+        "title": "seniorboys.receives(play.jgt)",
+        "op": "call"
+       },
+       {
+        "func": "money.set",
+        "title": "money.set(homo)",
+        "op": "call"
+       },
+       {
+        "func": "money.pay",
+        "title": "money.pay(seniorboys)",
+        "op": "define"
+       },
+       {
+        "func": "wife.interactwith",
+        "title": "wife.interactwith(play)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "playjgt",
+        "Thing"
+       ],
+       [
+        "homo",
+        "Thing"
+       ],
+       [
+        "seniorboys",
+        "Person"
+       ],
+       [
+        "play",
+        "Action"
+       ]
+      ]
      }
     },
     {
-     "id": "80b3fc1ff4",
-     "parent": "a70bf04da7",
+     "id": "f0d93bdc5a",
+     "parent": "862d316b7a",
      "branch": "run-78af48",
      "job": "j29",
      "at": "2026-12-16T05:44:10-0500",
@@ -67057,16 +67082,24 @@
         "code": null,
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_da2d633ac5",
+        "object": "saturday",
+        "kind": "consequence",
+        "code": "bird.interactwith(saturday){ saturday.receives(bird.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 4,
+      "facts_total": 5,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "73570e8a71",
-     "parent": "80b3fc1ff4",
+     "id": "3170718871",
+     "parent": "f0d93bdc5a",
      "branch": "run-78af48",
      "job": "j31",
      "at": "2026-12-15T20:34:13-0500",
@@ -67089,8 +67122,8 @@
      }
     },
     {
-     "id": "f20473ddc8",
-     "parent": "73570e8a71",
+     "id": "4069a77196",
+     "parent": "3170718871",
      "branch": "run-78af48",
      "job": "j32",
      "at": "2026-12-16T07:20:45-0500",
@@ -67137,8 +67170,8 @@
      }
     },
     {
-     "id": "e0a0191e36",
-     "parent": "f20473ddc8",
+     "id": "7ea286d4fb",
+     "parent": "4069a77196",
      "branch": "run-78af48",
      "job": "j37",
      "at": "2026-12-16T06:18:50-0500",
@@ -67177,8 +67210,8 @@
      }
     },
     {
-     "id": "3b5615abd2",
-     "parent": "e0a0191e36",
+     "id": "ddab0a13e3",
+     "parent": "7ea286d4fb",
      "branch": "run-78af48",
      "job": "j48",
      "at": "2026-12-16T07:09:47-0500",
@@ -67225,8 +67258,8 @@
      }
     },
     {
-     "id": "1108bf6600",
-     "parent": "3b5615abd2",
+     "id": "d4a9a4ff37",
+     "parent": "ddab0a13e3",
      "branch": "run-78af48",
      "job": "j53",
      "at": "2026-12-16T06:44:30-0500",
@@ -67273,8 +67306,8 @@
      }
     },
     {
-     "id": "4afb3a9753",
-     "parent": "1108bf6600",
+     "id": "7074fe49a2",
+     "parent": "d4a9a4ff37",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -67341,8 +67374,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "4afb3a9753"
+  "run-78af48": "7074fe49a2"
  },
  "commits": 561,
- "updated": "2026-12-16T19:58:31-05:00"
+ "updated": "2026-12-16T20:00:38-05:00"
 }
