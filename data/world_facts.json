@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_23a1d99475",
-"kind": "consequence",
-"text": "The cup now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
-"code": "dailyloud.interactwith(cup){ cup.receives(dailyloud.b); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "dailyloud"
-},
-{
 "id": "wf_1d9df9d297",
 "kind": "consequence",
 "text": "The cup now remembers the two: The two now remembers the seat: The seat now remembers the cooler: Cooler love collapse.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_397f52ed9d",
+"kind": "consequence",
+"text": "The cup now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(cup){ cup.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 },
 {
 "id": "wt_9a530635c7",
@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_2e1fc19c88",
-"kind": "consequence",
-"text": "The sessy now remembers the bed: Bed give seniorgehs: should it go.",
-"code": "bed.interactwith(sessy){ sessy.receives(bed.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "bed"
-},
-{
 "id": "wf_83bfd10602",
 "kind": "consequence",
 "text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -4844,6 +4834,16 @@
 "run": "run-78af48",
 "card": "j32",
 "other": null
+},
+{
+"id": "wf_95f89e1538",
+"kind": "consequence",
+"text": "The sessy now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(sessy){ sessy.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "mushin_mechanic_bay": [
@@ -26956,16 +26956,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_4e80299975",
-"kind": "consequence",
-"text": "The dailyloud now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"code": "folake.interactwith(dailyloud){ dailyloud.receives(folake.d); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57",
-"other": "folake"
-},
-{
 "id": "wf_2b8ccdd5b8",
 "kind": "consequence",
 "text": "The dailyloud now remembers the cup: Cup setname two: handled the cutlasses at a time.",
@@ -27004,6 +26994,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": "actionfilms"
+},
+{
+"id": "wf_373e76221f",
+"kind": "consequence",
+"text": "The dailyloud now remembers the bicycle: Bicycle receives agbada.joke.",
+"code": "bicycle.interactwith(dailyloud){ dailyloud.receives(bicycle.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15",
+"other": "bicycle"
 }
 ],
 "tnf": [
@@ -27453,39 +27453,6 @@
 },
 "consequences": [
 {
-"id": "wt_50259cd959",
-"ts": "2026-12-16T21:28:38-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heavy); africans.set('play', 'ignoring the smell of my shit, can make your bed rock yeah');",
-"text": "ripple: africans.receives(play.heavy); africans.set('play', 'ignoring the smell of my shit, can make your bed rock yeah');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j31"
-},
-{
-"id": "wf_0e26399f52",
-"ts": "2026-12-16T21:29:09-0500",
-"a": "cup",
-"b": "sessy",
-"code": "cup.interactwith(sessy){ sessy.receives(cup.something); }",
-"text": "The sessy now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
-"id": "wf_cca0a1e71b",
-"ts": "2026-12-16T21:30:13-0500",
-"a": "omo_mummy",
-"b": "laptop",
-"code": "omo_mummy.interactwith(laptop){ laptop.receives(omo_mummy.joke); laptop.remembers(bisola, 'boss joke'); }",
-"text": "The laptop leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j1"
-},
-{
 "id": "wf_bb518f50c6",
 "ts": "2026-12-16T21:41:51-0500",
 "a": "true",
@@ -27891,6 +27858,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j35"
+},
+{
+"id": "wf_373e76221f",
+"ts": "2026-12-17T05:25:53-0500",
+"a": "bicycle",
+"b": "dailyloud",
+"code": "bicycle.interactwith(dailyloud){ dailyloud.receives(bicycle.something); }",
+"text": "The dailyloud now remembers the bicycle: Bicycle receives agbada.joke.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15"
+},
+{
+"id": "wf_95f89e1538",
+"ts": "2026-12-17T05:28:38-0500",
+"a": "cell_phone",
+"b": "sessy",
+"code": "cell_phone.interactwith(sessy){ sessy.receives(cell_phone.something); }",
+"text": "The sessy now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
+},
+{
+"id": "wf_397f52ed9d",
+"ts": "2026-12-17T05:29:41-0500",
+"a": "bird",
+"b": "cup",
+"code": "bird.interactwith(cup){ cup.receives(bird.something); }",
+"text": "The cup now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
 }
 ],
 "memories": [
@@ -27994,5 +27994,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T05:23:56-0500"
+"updated": "2026-12-17T05:29:41-0500"
 }
