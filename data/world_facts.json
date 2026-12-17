@@ -27142,16 +27142,6 @@
 ],
 "seat": [
 {
-"id": "wf_ee08846d4e",
-"kind": "consequence",
-"text": "The seat now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"code": "folake.interactwith(seat){ seat.receives(folake.d); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57",
-"other": "folake"
-},
-{
 "id": "wf_29af51c1cf",
 "kind": "consequence",
 "text": "The seat now remembers the bus: Bus sets eyes: use eyes see.",
@@ -27190,19 +27180,19 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_f2968cf962",
+"kind": "consequence",
+"text": "The seat now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(seat){ seat.receives(chair.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32",
+"other": "chair"
 }
 ],
 "gam": [
-{
-"id": "wf_813817be05",
-"kind": "consequence",
-"text": "The gam now remembers the cooler: Cooler love collapse.",
-"code": "cooler.interactwith(gam){ gam.receives(cooler.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": "cooler"
-},
 {
 "id": "wt_99b0131616",
 "kind": "state",
@@ -27242,6 +27232,16 @@
 "run": "run-78af48",
 "card": "j17",
 "other": "bta"
+},
+{
+"id": "wf_4356dc99e2",
+"kind": "consequence",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "sports_ball.interactwith(gam){ gam.receives(sports_ball.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "two": [
@@ -27340,28 +27340,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_bbfee4a143",
-"ts": "2026-12-16T09:05:31-0500",
-"a": null,
-"b": "wife",
-"code": "wife.receives(seniorgehs.stop); wife.set('stop', 'stop talking to strangers');",
-"text": "ripple: wife.receives(seniorgehs.stop); wife.set('stop', 'stop talking to strangers');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26"
-},
-{
-"id": "wt_6004ce768b",
-"ts": "2026-12-16T09:05:31-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(wife.stop); africans.set('stop', 'stop talking to strangers');",
-"text": "ripple: africans.receives(wife.stop); africans.set('stop', 'stop talking to strangers');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26"
-},
 {
 "id": "wt_9eeaeac856",
 "ts": "2026-12-16T09:05:31-0500",
@@ -27779,6 +27757,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j17"
+},
+{
+"id": "wf_f2968cf962",
+"ts": "2026-12-16T20:22:34-0500",
+"a": "chair",
+"b": "seat",
+"code": "chair.interactwith(seat){ seat.receives(chair.something); }",
+"text": "The seat now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32"
+},
+{
+"id": "wf_4356dc99e2",
+"ts": "2026-12-16T20:25:34-0500",
+"a": "sports_ball",
+"b": "gam",
+"code": "sports_ball.interactwith(gam){ gam.receives(sports_ball.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27882,5 +27882,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T20:13:43-0500"
+"updated": "2026-12-16T20:25:34-0500"
 }
