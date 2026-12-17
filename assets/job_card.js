@@ -179,6 +179,38 @@
     '#aisheet .pcard.court .copt button{width:100%;text-align:left;white-space:normal}',
     '#aisheet .pcard.court .copt small{font:500 10.5px/1.3 ui-sans-serif,system-ui,sans-serif;color:#b8b2a4;padding:0 6px}',
     '#aisheet .pcard.court.ruled{border-color:rgba(143,227,161,.55);background:rgba(143,227,161,.06)}',
+    /* v743 Real life jobs sheet */
+    '#aisheet .rlsum{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;margin:0 0 6px;border-radius:10px;background:rgba(255,215,106,.1);border:1px solid rgba(255,215,106,.4);flex:0 0 auto}',
+    '#aisheet .rlsum .rlearn{font:750 15px/1.2 ui-sans-serif,system-ui,sans-serif;color:#ffd76a}',
+    '#aisheet .rlsum .rlearn small{display:block;font:500 10.5px/1.3 ui-sans-serif,system-ui,sans-serif;color:#d6cbb2;margin-top:2px}',
+    '#aisheet .rlsum .rlcnt{text-align:right;font:600 11px/1.35 ui-sans-serif,system-ui,sans-serif;color:#efe9dc}',
+    '#aisheet .rlnote{font:500 10.5px/1.3 ui-sans-serif,system-ui,sans-serif;color:#b8b2a4;margin:0 0 6px;flex:0 0 auto}',
+    '#aisheet .rltabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px;flex:0 0 auto}',
+    '#aisheet .rltabs button{min-height:36px;padding:6px 11px;font-size:11.5px;border-radius:999px}',
+    '#aisheet .rltabs button.on{background:rgba(255,215,106,.2);border-color:#ffd76a;color:#fff3cf}',
+    '#aisheet .rlflt{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px;flex:0 0 auto}',
+    '#aisheet .rlflt button{min-height:32px;padding:4px 9px;font-size:10.5px;border-radius:999px;opacity:.82}',
+    '#aisheet .rlflt button.on{opacity:1;border-color:#ffd76a;background:rgba(255,215,106,.16);color:#fff3cf}',
+    '#aisheet .pcard.rl{cursor:pointer}',
+    '#aisheet .pcard.rl.open{cursor:default;border-color:rgba(255,215,106,.65);background:rgba(255,255,255,.06)}',
+    '#aisheet .pcard.rl.done{cursor:default;border-color:rgba(143,227,161,.5);background:rgba(143,227,161,.05)}',
+    '#aisheet .rlhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 3px}',
+    '#aisheet .rlpay{flex:0 0 auto;font:750 12.5px/1.2 ui-sans-serif,system-ui,sans-serif;color:#8fe3a1;background:rgba(143,227,161,.14);border:1px solid rgba(143,227,161,.45);border-radius:999px;padding:3px 8px;white-space:nowrap}',
+    '#aisheet .rlmeta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 4px;font:500 10.5px/1.25 ui-sans-serif,system-ui,sans-serif;color:#c9bfa9}',
+    '#aisheet .rltag{padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(201,169,90,.28)}',
+    '#aisheet .rlhook{font:500 11px/1.35 ui-sans-serif,system-ui,sans-serif;color:#b8b2a4;margin:0 0 4px}',
+    '#aisheet .rltask{font:500 12px/1.4 ui-sans-serif,system-ui,sans-serif;color:#efe9dc;margin:0 0 5px}',
+    '#aisheet .rldisc{font:500 10.5px/1.35 ui-sans-serif,system-ui,sans-serif;color:#ffd76a;background:rgba(255,215,106,.08);border:1px solid rgba(255,215,106,.32);border-radius:8px;padding:5px 7px;margin:0 0 6px}',
+    '#aisheet .rlform{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(201,169,90,.25)}',
+    '#aisheet .rlform .rlplab{font:600 11px/1.3 ui-sans-serif,system-ui,sans-serif;color:#d6cbb2}',
+    '#aisheet .rlform textarea{width:100%;box-sizing:border-box;min-height:64px;padding:7px 9px;border-radius:9px;border:1px solid rgba(201,169,90,.4);background:rgba(0,0,0,.35);color:#efe9dc;font:500 12px/1.35 ui-sans-serif,system-ui,sans-serif;resize:vertical}',
+    '#aisheet .rlform input[type="file"]{display:none}',
+    '#aisheet .rlform .rlfilebtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 12px;border-radius:999px;border:1px solid rgba(201,169,90,.55);background:rgba(255,255,255,.08);color:#efe9dc;font:600 12px/1.2 ui-sans-serif,system-ui,sans-serif;cursor:pointer;align-self:flex-start}',
+    '#aisheet .rlprev{max-width:100%;max-height:140px;border-radius:8px;border:1px solid rgba(201,169,90,.35);object-fit:cover;align-self:flex-start}',
+    '#aisheet .rlgo{display:block;width:100%;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid #ffd76a;background:#ffd76a;color:#2a1d00;font:700 12.5px/1.2 ui-sans-serif,system-ui,sans-serif;cursor:pointer}',
+    '#aisheet .rlgo:disabled{opacity:.55;cursor:default}',
+    '#aisheet .rlerr{font:600 11px/1.3 ui-sans-serif,system-ui,sans-serif;color:#ff8f86}',
+    '#aisheet .rlproof{font:500 11px/1.35 ui-sans-serif,system-ui,sans-serif;color:#cfe7d5;margin-top:4px;white-space:pre-wrap}',
     '#aicard:has(#aisheet .pcards) .aicseat{display:none}',
     '#aisheet .pbar{display:flex;flex-direction:column;flex:0 0 auto}@media (max-height:640px){#aisheet .psend small{display:none}#aisheet .pbar{flex-direction:row;align-items:center;gap:8px;margin:0 0 5px}#aisheet .pbar .psend{flex:1 1 auto;width:auto;margin:0;min-height:40px;padding:6px 10px}#aisheet .pbar .pnav{flex:0 0 auto;margin:0;gap:6px}#aisheet .pnav button{min-height:40px;min-width:56px}}',
     '#aicard .aicsent.err{color:#f2b8a8}#aicard .aicwait .aicx{margin-left:auto;flex:0 0 auto;font:700 12px/1 ui-sans-serif,system-ui,sans-serif;color:#efe9dc;background:rgba(255,255,255,.08);border:1px solid rgba(201,169,90,.45);border-radius:999px;width:22px;height:22px;padding:0;cursor:pointer}',
@@ -1117,6 +1149,7 @@ function stripTweetUrls(s){
   function isSheetClosed(s){ return !!(s && sheetId(s) && sheetId(s) === closedSheet); }
   function closeSheet(){
     if(courtSheet){ try{ courtBatchFlush('close'); }catch(e){} courtSheet = null; courtOpenId = ''; const el0 = document.getElementById('aisheet'); if(el0) el0.remove(); try{ render(); }catch(e){} return; }
+    if(rlSheet){ rlSheet = null; rlOpenId = ''; const el1 = document.getElementById('aisheet'); if(el1) el1.remove(); try{ render(); }catch(e){} return; }
     const s = (meta && meta.sheet) || (card && card.sheet);
     if(s){ closedSheet = sheetId(s); try{ localStorage.setItem(SHEET_CLOSED_STORE, closedSheet); }catch(e){} }
     const el = document.getElementById('aisheet'); if(el) el.remove();
@@ -1354,6 +1387,7 @@ function stripTweetUrls(s){
   if(typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', () => { try{ courtBatchFlush('pagehide'); }catch(e){} });
   if(typeof setTimeout === 'function') setTimeout(() => { try{ courtBatchArm(); }catch(e){} }, 5000);   // v712: rulings left queued by an earlier visit
   function openCourt(){
+    rlSheet = null; rlOpenId = '';
     sheetPage = 0; sheetPageFor = '';
     const go = () => { courtRebuild(); courtOpenId = (courtSheet.cards[0] || {}).id || ''; try{ render(); }catch(e){} try{ courtFlush(); }catch(e){} };
     const base = rawBase() || '';
@@ -1423,6 +1457,433 @@ function stripTweetUrls(s){
     box.appendChild(wrap);
   }
 
+  // ---- v743 ⏳ Real life jobs (Jesuye 16 Dec 2026 8:10 PM EST, staffroom):
+  // Story-driven real-life jobs the customer can do themselves, with pay, time estimate,
+  // photo/text/audio proof upload, previously completed jobs, and running total earned.
+  const RL_DONE_STORE = 'thryd_reallife_done_v1';
+  let rlSheet = null, rlData = null, rlOpenId = '', rlTab = 'open', rlTier = 'all';
+  const rlDrafts = {}; // job_id -> {text, photoData, audioUrl, fileName, err}
+
+  function rlMoney(n){
+    const v = Number(n || 0);
+    return '$' + (isFinite(v) ? v.toFixed(2) : '0.00');
+  }
+  function rlTime(mins){
+    const m = Math.max(1, Math.round(Number(mins || 0)));
+    if(!isFinite(m) || m <= 0) return '';
+    if(m < 60) return m + ' min';
+    const h = Math.floor(m / 60), r = m % 60;
+    return r ? (h + ' hr ' + r + ' min') : (h + (h === 1 ? ' hr' : ' hrs'));
+  }
+  function rlTierLabel(t){
+    const k = String(t || '').toLowerCase();
+    if(k === 'small' || k === 'micro') return 'Small';
+    if(k === 'medium' || k === 'everyday') return 'Medium';
+    if(k === 'major') return 'Major';
+    return k ? (k[0].toUpperCase() + k.slice(1)) : 'Job';
+  }
+  function rlProofIcon(kind){
+    const k = String(kind || 'text').toLowerCase();
+    if(k === 'photo') return '\ud83d\udcf7 Photo';
+    if(k === 'audio') return '\ud83c\udf99\ufe0f Audio';
+    return '\u270d\ufe0f Text';
+  }
+  function rlLoadLocal(){
+    try{
+      const a = JSON.parse(localStorage.getItem(RL_DONE_STORE) || '[]');
+      return Array.isArray(a) ? a.filter(x => x && x.id) : [];
+    }catch(e){ return []; }
+  }
+  function rlSaveLocal(arr){
+    try{ localStorage.setItem(RL_DONE_STORE, JSON.stringify((arr || []).slice(0, 120))); }catch(e){
+      // If quota hit because of thumbnails, drop oldest thumbnails and retry
+      try{
+        const slim = (arr || []).slice(0, 120).map((x, i) => i > 10 ? Object.assign({}, x, {photoData: ''}) : x);
+        localStorage.setItem(RL_DONE_STORE, JSON.stringify(slim));
+      }catch(e2){}
+    }
+  }
+  function rlNormJob(j){
+    if(!j || typeof j !== 'object') return null;
+    const pay = j.pay_usd != null ? Number(j.pay_usd) : (j.pay_cents != null ? Number(j.pay_cents) / 100 : 0);
+    const proof = (j.proof && typeof j.proof === 'object') ? j.proof : {kind: j.proof_type || 'text', upload: j.instructions || ''};
+    return {
+      id: String(j.id || ''),
+      run_id: String(j.run_id || j.run || ''),
+      source_job: String(j.source_job || j.card_job || ''),
+      story_hook: String(j.story_hook || ''),
+      title: String(j.title || 'Real-life job'),
+      task: String(j.task || j.summary || j.description || ''),
+      proof_kind: String(proof.kind || 'text').toLowerCase(),
+      proof_upload: String(proof.upload || j.instructions || ''),
+      pay_usd: isFinite(pay) ? pay : 0,
+      est_minutes: Number(j.est_minutes || j.time_minutes || 0),
+      time_label: String(j.time_label || rlTime(j.est_minutes || j.time_minutes || 0)),
+      tier: String(j.tier || 'small').toLowerCase(),
+      note: String(j.note || j.disclaimer || ''),
+      completed_at: String(j.completed_at || ''),
+      proof_url: String(j.proof_url || j.proof_note || ''),
+      photoData: String(j.photoData || ''),
+      fileName: String(j.fileName || j.proof_photo_name || ''),
+    };
+  }
+  function rlMerged(){
+    const d = rlData || {};
+    const serverDone = (Array.isArray(d.completed) ? d.completed : []).map(rlNormJob).filter(Boolean);
+    const localDone = rlLoadLocal().map(rlNormJob).filter(Boolean);
+    const byId = {};
+    serverDone.forEach(x => { if(x.id) byId[x.id] = x; });
+    localDone.forEach(x => {
+      if(!x.id) return;
+      if(byId[x.id]){
+        // Keep local thumbnail/note if server only stored a short summary
+        byId[x.id] = Object.assign({}, byId[x.id], {
+          photoData: byId[x.id].photoData || x.photoData,
+          fileName: byId[x.id].fileName || x.fileName,
+          proof_url: x.proof_url || byId[x.id].proof_url,
+        });
+      } else {
+        byId[x.id] = x;
+      }
+    });
+    const completed = Object.values(byId).sort((a, b) => String(b.completed_at || '').localeCompare(String(a.completed_at || '')));
+    const doneIds = new Set(completed.map(x => x.id));
+    const rawOpen = Array.isArray(d.open) ? d.open : (Array.isArray(d.jobs) ? d.jobs : []);
+    const open = rawOpen.map(rlNormJob).filter(x => x && x.id && !doneIds.has(x.id));
+    const total = completed.reduce((acc, x) => acc + (Number(x.pay_usd) || 0), 0);
+    return {
+      open,
+      completed,
+      total_earned_usd: Math.round(total * 100) / 100,
+      payment_note: String(d.payment_note || 'display and tracking only; no money is transferred'),
+      run_id: String(d.run_id || d.run || (card && card.run) || ''),
+    };
+  }
+  function rlRebuild(){
+    const m = rlMerged();
+    rlSheet = {
+      kind: 'reallife',
+      at: rlSheet ? rlSheet.at : Date.now(),
+      prompt: '\u23f3 Real life \u00b7 ' + rlMoney(m.total_earned_usd) + ' earned',
+      data: m,
+    };
+  }
+  function openRealLife(){
+    if(courtSheet){ try{ courtBatchFlush('close'); }catch(e){} courtSheet = null; courtOpenId = ''; }
+    const go = () => {
+      rlRebuild();
+      if(!rlOpenId && rlSheet.data.open.length) rlOpenId = rlSheet.data.open[0].id;
+      try{ render(); }catch(e){}
+    };
+    const base = rawBase() || '';
+    const url = (base || '') + 'data/real_life_jobs.json?t=' + Date.now();
+    fetch(url, {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .catch(() => fetch('data/real_life_jobs.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null))
+      .then(d => { rlData = (d && (Array.isArray(d.open) || Array.isArray(d.jobs))) ? d : (rlData || {open: [], completed: []}); go(); })
+      .catch(() => { rlData = rlData || {open: [], completed: []}; go(); });
+  }
+  function rlResizeImage(file, cb){
+    try{
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try{
+            const max = 360;
+            let w = img.width || max, h = img.height || max;
+            if(w > max || h > max){
+              if(w >= h){ h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+            cv.getContext('2d').drawImage(img, 0, 0, w, h);
+            cb(cv.toDataURL('image/jpeg', 0.72));
+          }catch(e){ cb(String(reader.result || '').slice(0, 120000)); }
+        };
+        img.onerror = () => cb('');
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = () => cb('');
+      reader.readAsDataURL(file);
+    }catch(e){ cb(''); }
+  }
+  function rlSubmit(job){
+    const dr = rlDrafts[job.id] || {};
+    const txt = String(dr.text || '').trim();
+    const hasPhoto = !!(dr.photoData || dr.fileName);
+    const hasAudio = !!(dr.audioUrl || dr.fileName);
+    if(job.proof_kind === 'photo' && !hasPhoto){
+      dr.err = 'Upload a photo first to complete this job.'; rlDrafts[job.id] = dr; try{ render(); }catch(e){} return;
+    }
+    if(job.proof_kind === 'audio' && !hasAudio && !txt){
+      dr.err = 'Upload a voice note or type what you heard first.'; rlDrafts[job.id] = dr; try{ render(); }catch(e){} return;
+    }
+    if(job.proof_kind === 'text' && txt.length < 4){
+      dr.err = 'Write your response first to complete this job.'; rlDrafts[job.id] = dr; try{ render(); }catch(e){} return;
+    }
+    const nowIso = new Date().toISOString();
+    const proofSummary = job.proof_kind === 'photo'
+      ? ('[photo: ' + (dr.fileName || 'uploaded') + ']' + (txt ? ' ' + txt : ''))
+      : (job.proof_kind === 'audio'
+          ? ('[audio: ' + (dr.fileName || 'voice note') + ']' + (txt ? ' ' + txt : ''))
+          : txt);
+    const rec = {
+      id: job.id,
+      run_id: job.run_id,
+      source_job: job.source_job,
+      story_hook: job.story_hook,
+      title: job.title,
+      task: job.task,
+      proof: {kind: job.proof_kind, upload: job.proof_upload},
+      pay_usd: job.pay_usd,
+      est_minutes: job.est_minutes,
+      tier: job.tier,
+      note: job.note,
+      completed_at: nowIso,
+      proof_url: proofSummary.slice(0, 400),
+      photoData: dr.photoData || '',
+      fileName: dr.fileName || '',
+    };
+    const prev = rlLoadLocal().filter(x => x.id !== job.id);
+    prev.unshift(rec);
+    rlSaveLocal(prev);
+    delete rlDrafts[job.id];
+    rlOpenId = '';
+    rlRebuild();
+    menuNote('\u2713 Completed \u201c' + job.title + '\u201d \u00b7 +' + rlMoney(job.pay_usd) + ' added', 'ok');
+    try{ render(); }catch(e){}
+    // Best-effort background sync to the box so real_life_ledger.json records it too
+    try{
+      const eid = uid('rl-');
+      const body = {
+        v: 1, type: 'menu_action', event_id: eid, rid: eid + '-r',
+        run: (card && card.run) || job.run_id || '',
+        job: (card && card.job) || job.source_job || '',
+        card: (card && card.card) || '',
+        action: 'reallife done: ' + job.id + ' | ' + proofSummary.slice(0, 220),
+        label: '\u23f3 Real life: ' + job.title,
+        rl_proof: proofSummary.slice(0, 400),
+        source: 'projector', client_ts: nowIso, seq: nextSeq(),
+      };
+      post(body).catch(() => {});
+    }catch(e){}
+  }
+  function rlFmtDate(iso){
+    const t = Date.parse(iso || '');
+    if(isNaN(t)) return '';
+    try{
+      return new Date(t).toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+    }catch(e){ return iso.slice(0, 16).replace('T', ' '); }
+  }
+  function fillRealLifeSheet(box, s){
+    const m = s.data || rlMerged();
+    // Summary bar
+    const sum = document.createElement('div'); sum.className = 'rlsum';
+    const left = document.createElement('div'); left.className = 'rlearn';
+    left.appendChild(document.createTextNode('Earned so far: ' + rlMoney(m.total_earned_usd)));
+    const sm = document.createElement('small'); sm.textContent = m.payment_note || 'Display & tracking only; no money moves yet';
+    left.appendChild(sm);
+    const right = document.createElement('div'); right.className = 'rlcnt';
+    right.textContent = m.completed.length + ' completed \u00b7 ' + m.open.length + ' open';
+    sum.appendChild(left); sum.appendChild(right);
+    box.appendChild(sum);
+
+    // Tabs: Open jobs / Completed
+    const tabs = document.createElement('div'); tabs.className = 'rltabs';
+    [
+      {k: 'open', lab: 'Open jobs (' + m.open.length + ')'},
+      {k: 'completed', lab: 'Completed (' + m.completed.length + ')'},
+    ].forEach(tb => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = tb.lab;
+      if(rlTab === tb.k) b.className = 'on';
+      tapOnce(b, () => { rlTab = tb.k; try{ render(); }catch(e){} });
+      tabs.appendChild(b);
+    });
+    box.appendChild(tabs);
+
+    // Tier filter on Open tab
+    if(rlTab === 'open'){
+      const flt = document.createElement('div'); flt.className = 'rlflt';
+      [
+        {k: 'all', lab: 'All'},
+        {k: 'small', lab: 'Small (1\u20135 min)'},
+        {k: 'medium', lab: 'Medium'},
+        {k: 'major', lab: 'Major'},
+      ].forEach(f => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = f.lab;
+        if(rlTier === f.k) b.className = 'on';
+        tapOnce(b, () => { rlTier = f.k; try{ render(); }catch(e){} });
+        flt.appendChild(b);
+      });
+      box.appendChild(flt);
+    }
+
+    const wrap = document.createElement('div'); wrap.className = 'pcards';
+
+    if(rlTab === 'completed'){
+      if(!m.completed.length){
+        const em = document.createElement('div'); em.className = 'ht';
+        em.textContent = 'No completed jobs yet \u2014 pick an open job, upload proof, and your earnings will show up here.';
+        wrap.appendChild(em);
+      }
+      m.completed.forEach(j => {
+        const el = document.createElement('div'); el.className = 'pcard rl done';
+        const hd = document.createElement('div'); hd.className = 'rlhead';
+        const tt = document.createElement('div'); tt.className = 'ppr'; tt.textContent = '\u2713 ' + j.title;
+        const py = document.createElement('div'); py.className = 'rlpay'; py.textContent = '+' + rlMoney(j.pay_usd);
+        hd.appendChild(tt); hd.appendChild(py); el.appendChild(hd);
+
+        const mt = document.createElement('div'); mt.className = 'rlmeta';
+        [j.time_label, rlTierLabel(j.tier), j.source_job ? ('from ' + j.source_job) : '', rlFmtDate(j.completed_at)].filter(Boolean).forEach(x => {
+          const sp = document.createElement('span'); sp.className = 'rltag'; sp.textContent = x; mt.appendChild(sp);
+        });
+        el.appendChild(mt);
+
+        if(j.photoData){
+          const im = document.createElement('img'); im.className = 'rlprev'; im.src = j.photoData; im.alt = j.title;
+          el.appendChild(im);
+        }
+        if(j.proof_url){
+          const pr = document.createElement('div'); pr.className = 'rlproof'; pr.textContent = j.proof_url;
+          el.appendChild(pr);
+        }
+        wrap.appendChild(el);
+      });
+      box.appendChild(wrap);
+      return;
+    }
+
+    // Open jobs list
+    const list = m.open.filter(j => {
+      if(rlTier === 'all') return true;
+      if(rlTier === 'small') return j.tier === 'small' || j.tier === 'micro';
+      if(rlTier === 'medium') return j.tier === 'medium' || j.tier === 'everyday';
+      return j.tier === rlTier;
+    });
+    if(!list.length){
+      const em = document.createElement('div'); em.className = 'ht';
+      em.textContent = m.open.length ? 'No open jobs in this tier right now \u2014 try All.' : 'All caught up! New real-life jobs appear as the story moves.';
+      wrap.appendChild(em);
+    }
+
+    list.forEach(j => {
+      const open = rlOpenId === j.id;
+      const el = document.createElement('div'); el.className = 'pcard rl' + (open ? ' open' : ''); el.dataset.id = j.id;
+      const hd = document.createElement('div'); hd.className = 'rlhead';
+      const tt = document.createElement('div'); tt.className = 'ppr'; tt.textContent = j.title;
+      const py = document.createElement('div'); py.className = 'rlpay'; py.textContent = rlMoney(j.pay_usd);
+      hd.appendChild(tt); hd.appendChild(py); el.appendChild(hd);
+
+      const mt = document.createElement('div'); mt.className = 'rlmeta';
+      [j.time_label ? ('\u23f1 ' + j.time_label) : '', rlTierLabel(j.tier), rlProofIcon(j.proof_kind), j.source_job ? ('story ' + j.source_job) : ''].filter(Boolean).forEach(x => {
+        const sp = document.createElement('span'); sp.className = 'rltag'; sp.textContent = x; mt.appendChild(sp);
+      });
+      el.appendChild(mt);
+
+      if(j.story_hook){
+        const hk = document.createElement('div'); hk.className = 'rlhook'; hk.textContent = j.story_hook;
+        el.appendChild(hk);
+      }
+      if(j.task){
+        const tk = document.createElement('div'); tk.className = 'rltask'; tk.textContent = j.task;
+        el.appendChild(tk);
+      }
+      if(j.note){
+        const dc = document.createElement('div'); dc.className = 'rldisc'; dc.textContent = '\u26a0\ufe0f ' + j.note;
+        el.appendChild(dc);
+      }
+
+      if(!open){
+        const fr = document.createElement('div'); fr.className = 'pfrom';
+        fr.textContent = 'Tap to do this job & submit proof';
+        el.appendChild(fr);
+        tapOnce(el, () => { rlOpenId = j.id; try{ render(); }catch(e){} });
+      } else {
+        const dr = rlDrafts[j.id] || (rlDrafts[j.id] = {});
+        const form = document.createElement('div'); form.className = 'rlform';
+        form.addEventListener('click', ev => ev.stopPropagation());
+        form.addEventListener('pointerup', ev => ev.stopPropagation());
+
+        if(j.proof_upload){
+          const pl = document.createElement('div'); pl.className = 'rlplab';
+          pl.textContent = 'Proof needed: ' + j.proof_upload;
+          form.appendChild(pl);
+        }
+
+        if(j.proof_kind === 'photo'){
+          const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.setAttribute('capture', 'environment');
+          const fid = 'rlf_' + j.id.replace(/[^a-zA-Z0-9_-]/g, '');
+          fi.id = fid;
+          const lb = document.createElement('label'); lb.className = 'rlfilebtn'; lb.setAttribute('for', fid);
+          lb.textContent = dr.fileName ? ('\ud83d\udcf7 Change photo (' + dr.fileName.slice(0, 24) + ')') : '\ud83d\udcf7 Upload / take photo';
+          fi.addEventListener('change', () => {
+            const f = fi.files && fi.files[0];
+            if(!f) return;
+            dr.fileName = f.name || 'photo.jpg'; dr.err = '';
+            rlResizeImage(f, dataUrl => { dr.photoData = dataUrl; try{ render(); }catch(e){} });
+          });
+          form.appendChild(fi); form.appendChild(lb);
+          if(dr.photoData){
+            const im = document.createElement('img'); im.className = 'rlprev'; im.src = dr.photoData; im.alt = 'Preview';
+            form.appendChild(im);
+          }
+          const ta = document.createElement('textarea'); ta.rows = 2;
+          ta.placeholder = 'Optional note about what you did\u2026';
+          ta.value = dr.text || '';
+          ta.addEventListener('input', () => { dr.text = ta.value; });
+          ta.addEventListener('keydown', ev => ev.stopPropagation());
+          form.appendChild(ta);
+        } else if(j.proof_kind === 'audio'){
+          const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'audio/*'; fi.setAttribute('capture', 'microphone');
+          const fid = 'rla_' + j.id.replace(/[^a-zA-Z0-9_-]/g, '');
+          fi.id = fid;
+          const lb = document.createElement('label'); lb.className = 'rlfilebtn'; lb.setAttribute('for', fid);
+          lb.textContent = dr.fileName ? ('\ud83c\udf99\ufe0f Change audio (' + dr.fileName.slice(0, 24) + ')') : '\ud83c\udf99\ufe0f Upload voice note';
+          fi.addEventListener('change', () => {
+            const f = fi.files && fi.files[0];
+            if(!f) return;
+            dr.fileName = f.name || 'voice-note'; dr.err = '';
+            try{ dr.audioUrl = URL.createObjectURL(f); }catch(e){}
+            try{ render(); }catch(e){}
+          });
+          form.appendChild(fi); form.appendChild(lb);
+          if(dr.audioUrl){
+            const au = document.createElement('audio'); au.controls = true; au.src = dr.audioUrl; au.style.maxWidth = '100%';
+            form.appendChild(au);
+          }
+          const ta = document.createElement('textarea'); ta.rows = 2;
+          ta.placeholder = 'Or type a short note of what you heard\u2026';
+          ta.value = dr.text || '';
+          ta.addEventListener('input', () => { dr.text = ta.value; dr.err = ''; });
+          ta.addEventListener('keydown', ev => ev.stopPropagation());
+          form.appendChild(ta);
+        } else {
+          const ta = document.createElement('textarea'); ta.rows = 3;
+          ta.placeholder = j.proof_upload ? ('Write: ' + j.proof_upload) : 'Write your response here\u2026';
+          ta.value = dr.text || '';
+          ta.addEventListener('input', () => { dr.text = ta.value; dr.err = ''; });
+          ta.addEventListener('keydown', ev => ev.stopPropagation());
+          form.appendChild(ta);
+        }
+
+        if(dr.err){
+          const er = document.createElement('div'); er.className = 'rlerr'; er.textContent = dr.err;
+          form.appendChild(er);
+        }
+
+        const go = document.createElement('button'); go.type = 'button'; go.className = 'rlgo';
+        go.textContent = 'Complete job & log ' + rlMoney(j.pay_usd);
+        tapOnce(go, () => rlSubmit(j));
+        form.appendChild(go);
+        el.appendChild(form);
+      }
+
+      wrap.appendChild(el);
+    });
+    box.appendChild(wrap);
+  }
+
   function sheetEl(s){
     const box = document.createElement('div'); box.id = 'aisheet';
     const head = document.createElement('div'); head.className = 'shrow';
@@ -1433,6 +1894,7 @@ function stripTweetUrls(s){
     if(s.body){ const b = document.createElement('div'); b.className = 'bd'; b.textContent = s.body; box.appendChild(b); }
     const cards = s.cards || [];
     if(s.kind === 'court'){ fillCourtCards(box, s); return box; }
+    if(s.kind === 'reallife'){ fillRealLifeSheet(box, s); return box; }
     if(cards.length || s.kind === 'prayers'){
       if(cards.length) fillPrayerCards(box, s);
       return box;
@@ -1573,7 +2035,7 @@ function stripTweetUrls(s){
     const alert = jobAlertEl(); if(alert) jobEl.appendChild(alert);
     const body = document.createElement('div'); body.className = 'aicbody';
     body.appendChild(seatStrip());
-    const sheet = courtSheet || (meta && meta.sheet) || (c && c.sheet);
+    const sheet = rlSheet || courtSheet || (meta && meta.sheet) || (c && c.sheet);
     // v645 (Jesuye 2:12 PM): no "How many minutes?" seed card over an open job card
     const seedBlocked = false;   // v727: the minutes sheet from New shows even while a job card is open
     const sheetGone = isSheetClosed(sheet);
@@ -2010,6 +2472,7 @@ function stripTweetUrls(s){
   function sendMenu(btn, o){
     if(!o || !o.value || btn.disabled) return;
     if(o.value === 'menu: Court'){ openCourt(); return; }
+    if(o.value === 'menu: Async jobs' || o.value === 'menu: Real life' || o.value === 'menu: real-life jobs'){ openRealLife(); return; }
     // v727 (Jesuye 15 Dec 2026 1:11 AM ET 'new button not working'): New / Draw / minutes are no longer refused while a job card is open; the tap goes to the box and opens the new-agenda steps.
     const run = card && card.run;
     const again = pendingMenu[o.value] && pendingMenu[o.value].state === 'not_received' ? pendingMenu[o.value] : null;
