@@ -63490,7 +63490,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "3d7d61d2ef",
+   "head": "60b880dcf8",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -67090,7 +67090,7 @@
      }
     },
     {
-     "id": "3f8485e9ca",
+     "id": "3c7d793b75",
      "parent": "3c0244a581",
      "branch": "run-78af48",
      "job": "j29",
@@ -67138,16 +67138,48 @@
         "code": "bird.interactwith(saturday){ saturday.receives(bird.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_3e8db5faf8",
+        "object": "play",
+        "kind": "state",
+        "code": "play.carry(bomb);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_28e2cfc432",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(play.bomb); cold.set('enemies', 'carry bomb dey blow my mind, and conquer but in reverse! seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_131a2ac8e7",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.interactwith(play);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a64d772deb",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(seniorboys.bta); cold.set('hantiiieee', 'if there’s no blood in it, and conquer but in reverse! seniorboys');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 5,
+      "facts_total": 9,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "d74fba6b56",
-     "parent": "3f8485e9ca",
+     "id": "c11563df4b",
+     "parent": "3c7d793b75",
      "branch": "run-78af48",
      "job": "j31",
      "at": "2026-12-15T20:34:13-0500",
@@ -67170,8 +67202,8 @@
      }
     },
     {
-     "id": "5fcc1e0cc1",
-     "parent": "d74fba6b56",
+     "id": "3d9a6738eb",
+     "parent": "c11563df4b",
      "branch": "run-78af48",
      "job": "j32",
      "at": "2026-12-16T07:20:45-0500",
@@ -67226,8 +67258,8 @@
      }
     },
     {
-     "id": "6e90f56ad3",
-     "parent": "5fcc1e0cc1",
+     "id": "97b76e943e",
+     "parent": "3d9a6738eb",
      "branch": "run-78af48",
      "job": "j37",
      "at": "2026-12-16T06:18:50-0500",
@@ -67266,8 +67298,8 @@
      }
     },
     {
-     "id": "896605af5f",
-     "parent": "6e90f56ad3",
+     "id": "3af2b18e88",
+     "parent": "97b76e943e",
      "branch": "run-78af48",
      "job": "j48",
      "at": "2026-12-16T07:09:47-0500",
@@ -67314,8 +67346,8 @@
      }
     },
     {
-     "id": "063eca402a",
-     "parent": "896605af5f",
+     "id": "3b0f110f2a",
+     "parent": "3af2b18e88",
      "branch": "run-78af48",
      "job": "j53",
      "at": "2026-12-16T06:44:30-0500",
@@ -67362,8 +67394,8 @@
      }
     },
     {
-     "id": "3d7d61d2ef",
-     "parent": "063eca402a",
+     "id": "60b880dcf8",
+     "parent": "3b0f110f2a",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -67430,8 +67462,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "3d7d61d2ef"
+  "run-78af48": "60b880dcf8"
  },
  "commits": 561,
- "updated": "2026-12-16T20:43:24-05:00"
+ "updated": "2026-12-16T20:46:24-05:00"
 }
