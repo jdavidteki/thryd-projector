@@ -42170,14 +42170,14 @@
      ],
      "consequence": "What just happened: the lines that landed (j22): “ah yes, divide and conquer but in reverse!#seniorboys” · “dyeriz a new gam in town!",
      "consequence_job": "j23",
-     "resolved": "seniorboys.receives(what=cold:Thing) from j22",
+     "resolved": "seniorboys.receives(what=youre:Thing) from j21",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "cold",
+       "instance": "youre",
        "from_run": "run-78af48",
-       "from_job": "j22",
+       "from_job": "j21",
        "source": "pick"
       }
      ]
@@ -85515,15 +85515,15 @@
      ],
      "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
      "consequence_job": "j5",
-     "resolved": "drum.love(what=heavy:Thing) from j4",
+     "resolved": "drum.love(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "heavy",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j4",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     },
@@ -86262,15 +86262,15 @@
      ],
      "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
      "consequence_job": "j5",
-     "resolved": "cold.interactwith(what=heavy:Thing) from j4",
+     "resolved": "cold.interactwith(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "heavy",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j4",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -86360,15 +86360,15 @@
      ],
      "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
      "consequence_job": "j5",
-     "resolved": "handles.set(what=heavy:Thing) from j4",
+     "resolved": "handles.set(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "heavy",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j4",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -86458,15 +86458,15 @@
      ],
      "consequence": "What just happened: An old projector someone dragged into the yard is running actionfilms on a bedsheet pinned to the fence, and every car chase throws orange light across the faces on the plastic chairs.",
      "consequence_job": "j5",
-     "resolved": "heart.hide(what=heavy:Thing) from j4",
+     "resolved": "heart.hide(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "heavy",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j4",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -86556,15 +86556,15 @@
      ],
      "consequence": "Kids run under the spray in their singlets, screaming at how warm the water is after a day in the tank.",
      "consequence_job": "j6",
-     "resolved": "water.set(what=shower:Thing) from j5",
+     "resolved": "water.set(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "shower",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j5",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -86654,15 +86654,15 @@
      ],
      "consequence": "What just happened: Your friend sets both palms flat on the old water drum in the yard and starts tapping, slow, then quicker, the beat a circle of hands would make.",
      "consequence_job": "j7",
-     "resolved": "handles.interactwith(what=shower:Thing) from j5",
+     "resolved": "handles.interactwith(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "shower",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j5",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -86752,15 +86752,15 @@
      ],
      "consequence": "What just happened: Your friend sets both palms flat on the old water drum in the yard and starts tapping, slow, then quicker, the beat a circle of hands would make.",
      "consequence_job": "j7",
-     "resolved": "oyinboman.hide(feeling=love:Feeling) from j6",
+     "resolved": "oyinboman.hide(feeling=love:Feeling) from j58",
      "injected": [
       {
        "param": "feeling",
        "class": "Feeling",
        "instance": "love",
-       "from_run": "run-78af48",
-       "from_job": "j6",
-       "source": "pick"
+       "from_run": "run-5a58c4",
+       "from_job": "j58",
+       "source": "original"
       }
      ]
     }
@@ -87700,7 +87700,8 @@
    "object": "play",
    "method": "interactwith",
    "args": [
-    "drum"
+    "drum",
+    "cold"
    ],
    "runs": [
     "run-78af48"
@@ -87713,8 +87714,29 @@
     "emoji": "💡",
     "at": "2026-12-15T07:43:10-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "play.interactwith(cold)",
+     "emoji": "🎍",
+     "arg": "cold",
+     "run": "run-78af48",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
+     "consequence_job": "j32",
+     "resolved": "play.interactwith(what=cold:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "cold",
+       "from_run": "run-78af48",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.interactwith(drum)",
      "emoji": "💡",
@@ -87759,35 +87781,35 @@
    "receiver_class": "Action",
    "prior": [
     {
-     "id": "shu.interactwith",
-     "title": "shu.interactwith(play)",
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(play)",
      "run": "run-78af48",
-     "job": "j14",
-     "at": "2026-12-15T07:29:39-05:00",
+     "job": "j30",
+     "at": "2026-12-16T21:14:30-05:00",
      "why": "same method"
     },
     {
-     "id": "money.interactwith",
-     "title": "money.interactwith(handles)",
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(play)",
      "run": "run-78af48",
-     "job": "j8",
-     "at": "2026-12-15T02:54:15-05:00",
+     "job": "j29",
+     "at": "2026-12-16T20:46:21-05:00",
      "why": "same method"
     },
     {
-     "id": "handles.interactwith",
-     "title": "handles.interactwith(drum)",
+     "id": "wife.interactwith",
+     "title": "wife.interactwith(play)",
      "run": "run-78af48",
-     "job": "j6",
-     "at": "2026-12-15T02:44:45-05:00",
+     "job": "j28",
+     "at": "2026-12-16T19:57:44-05:00",
      "why": "same method"
     },
     {
      "id": "cold.interactwith",
-     "title": "cold.interactwith(handles)",
+     "title": "cold.interactwith(play)",
      "run": "run-78af48",
-     "job": "j4",
-     "at": "2026-12-15T02:20:37-05:00",
+     "job": "j26",
+     "at": "2026-12-16T09:05:30-05:00",
      "why": "same method"
     }
    ],
@@ -88490,14 +88512,14 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j22): “ah yes, divide and conquer but in reverse!#seniorboys” · “dyeriz a new gam in town!",
      "consequence_job": "j23",
-     "resolved": "gam.interactwith(what=cold:Thing) from j22",
+     "resolved": "gam.interactwith(what=youre:Thing) from j21",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "cold",
+       "instance": "youre",
        "from_run": "run-78af48",
-       "from_job": "j22",
+       "from_job": "j21",
        "source": "pick"
       }
      ]
@@ -89083,6 +89105,192 @@
      "run": "run-2eb42d",
      "job": "j35",
      "at": "2026-11-18T17:43:39-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "cold.fold": {
+   "object": "cold",
+   "method": "fold",
+   "args": [
+    "arms"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j31",
+    "card": "w31",
+    "title": "cold.fold(arms)",
+    "emoji": "🌰",
+    "at": "2026-12-16T21:28:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cold.fold(arms)",
+     "emoji": "🌰",
+     "arg": "arms",
+     "run": "run-78af48",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
+     "consequence_job": "j32",
+     "resolved": "cold.fold(what=arms:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "arms",
+       "from_run": "run-78af48",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "arms",
+      "first_run": "run-78af48",
+      "first_job": "j31"
+     }
+    ],
+    "text": "fold(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "buy.fold",
+     "title": "buy.fold(only)",
+     "run": "run-2eb42d",
+     "job": "j44",
+     "at": "2026-11-19T16:05:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ronke.fold",
+     "title": "ronke.fold(time)",
+     "run": "run-2eb42d",
+     "job": "j44",
+     "at": "2026-11-19T16:05:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "omo.fold",
+     "title": "omo.fold(like)",
+     "run": "run-5a58c4",
+     "job": "j27",
+     "at": "2026-11-17T11:22:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "teo.fold",
+     "title": "teo.fold(surgical)",
+     "run": "run-5a58c4",
+     "job": "j25",
+     "at": "2026-11-17T10:35:56-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "juniorgirls.receives": {
+   "object": "juniorgirls",
+   "method": "receives",
+   "args": [
+    "play.gam"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j31",
+    "card": "w31",
+    "title": "juniorgirls.receives(play.gam)",
+    "emoji": "🍂",
+    "at": "2026-12-16T21:28:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "juniorgirls.receives(play.gam)",
+     "emoji": "🍂",
+     "arg": "play.gam",
+     "run": "run-78af48",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
+     "consequence_job": "j32",
+     "resolved": "juniorgirls.receives(what=playgam:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playgam",
+       "from_run": "run-78af48",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "playgam",
+      "first_run": "run-78af48",
+      "first_job": "j31"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.jgt)",
+     "run": "run-78af48",
+     "job": "j28",
+     "at": "2026-12-16T19:57:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "church.receives",
+     "title": "church.receives(play.africans)",
+     "run": "run-78af48",
+     "job": "j27",
+     "at": "2026-12-16T19:48:25-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.heavy)",
+     "run": "run-78af48",
+     "job": "j26",
+     "at": "2026-12-16T09:05:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(play.africans)",
+     "run": "run-78af48",
+     "job": "j23",
+     "at": "2026-12-16T07:29:44-05:00",
      "why": "same method"
     }
    ],
@@ -93881,7 +94089,8 @@
   "cold": [
    "cold.interactwith",
    "cold.give",
-   "cold.pay"
+   "cold.pay",
+   "cold.fold"
   ],
   "collapse": [
    "collapse.receives"
@@ -93922,11 +94131,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "cup.setname",
    "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "cup.setname"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -94000,8 +94209,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
-   "cup.setname"
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -94016,8 +94225,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -94907,7 +95116,8 @@
   "juniorgirls": [
    "juniorgirls.interactwith",
    "juniorgirls.hide",
-   "juniorgirls.set"
+   "juniorgirls.set",
+   "juniorgirls.receives"
   ],
   "jwvbs": [
    "jwvbs.open",
@@ -95308,9 +95518,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -96374,9 +96584,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -96670,6 +96880,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -97372,6 +97584,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -97902,6 +98116,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -102396,6 +102612,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -104984,6 +105202,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -106159,6 +106379,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -106692,6 +106914,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -107762,6 +107986,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -110075,6 +110301,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -110600,6 +110828,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -122894,6 +123124,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -122961,6 +123193,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -124699,6 +124933,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -127090,6 +127326,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -127538,6 +127776,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -127870,6 +128110,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -128456,6 +128698,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -132302,6 +132546,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -132892,6 +133138,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -133774,6 +134022,8 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "juniorgirls.receives",
+     "cold.fold",
      "play.whisper",
      "play.carry",
      "wife.interactwith",
@@ -135937,7 +136187,9 @@
     "money.pay",
     "wife.interactwith",
     "play.carry",
-    "play.whisper"
+    "play.whisper",
+    "cold.fold",
+    "juniorgirls.receives"
    ]
   },
   "run-7c51d3": {
@@ -137091,7 +137343,9 @@
     "money.pay",
     "wife.interactwith",
     "play.carry",
-    "play.whisper"
+    "play.whisper",
+    "cold.fold",
+    "juniorgirls.receives"
    ],
    "runs": [
     "run-78af48"
@@ -145322,7 +145576,8 @@
   "cold": [
    "cold.interactwith",
    "cold.give",
-   "cold.pay"
+   "cold.pay",
+   "cold.fold"
   ],
   "collapse": [
    "collapse.receives"
@@ -145909,7 +146164,8 @@
   "juniorgirls": [
    "juniorgirls.interactwith",
    "juniorgirls.hide",
-   "juniorgirls.set"
+   "juniorgirls.set",
+   "juniorgirls.receives"
   ],
   "jwvbs": [
    "jwvbs.open",
@@ -147785,6 +148041,7 @@
   "drum": [],
   "saturday": [],
   "cold": [
+   "Foldable",
    "Playable"
   ],
   "handles": [],
@@ -148624,5 +148881,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-16T21:28:19-05:00"
+ "updated": "2026-12-16T21:36:10-05:00"
 }
