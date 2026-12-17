@@ -736,6 +736,7 @@
       if(fr.length === 1 && !L.hasAnim && !L.animated){ try{ fr[0].close && fr[0].close(); }catch(e){} }
       bindDrag(cut);
       if(root.ThrydQ && ThrydQ.mark) try{ ThrydQ.mark(cut); }catch(e){} // v706 quantum shimmer (unsettled open state / live pair)
+      if(root.ThrydSigns && ThrydSigns.mark) try{ ThrydSigns.mark(cut); }catch(e){} // v744 signs stage glow (sign + answer)
       if(newest){
         // newest active live view appears in place (no off-screen walk-in)
         c.style.opacity = '0'; cutsL.appendChild(c); cut.entering = true;
