@@ -38069,8 +38069,29 @@
     "emoji": "🪗",
     "at": "2026-11-29T12:50:48-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "seniorboys.interactwith(play)",
+     "emoji": "🌼",
+     "arg": "play",
+     "run": "run-78af48",
+     "job": "j29",
+     "tweets": [],
+     "consequence": "📖 Now: the gap they leave: j29 lands beside j28's “#seniorboys — how much did he pay you?”; what connects them is yours to decide.",
+     "consequence_job": "j30",
+     "resolved": "seniorboys.interactwith(what=bomb:Thing) from j29",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bomb",
+       "from_run": "run-78af48",
+       "from_job": "j29",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.interactwith(play)",
      "emoji": "🐳",
@@ -38210,35 +38231,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "wife.interactwith",
+     "title": "wife.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j28",
+     "at": "2026-12-16T19:57:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cold.interactwith",
+     "title": "cold.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j26",
+     "at": "2026-12-16T09:05:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "gam.interactwith",
+     "title": "gam.interactwith(cold)",
+     "run": "run-78af48",
+     "job": "j22",
+     "at": "2026-12-16T06:42:35-05:00",
+     "why": "same method"
+    },
+    {
      "id": "cash.interactwith",
      "title": "cash.interactwith(play)",
      "run": "run-78af48",
      "job": "j17",
      "at": "2026-12-15T21:26:26-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.interactwith",
-     "title": "play.interactwith(drum)",
-     "run": "run-78af48",
-     "job": "j15",
-     "at": "2026-12-15T07:43:10-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "shu.interactwith",
-     "title": "shu.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j14",
-     "at": "2026-12-15T07:29:39-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "money.interactwith",
-     "title": "money.interactwith(handles)",
-     "run": "run-78af48",
-     "job": "j8",
-     "at": "2026-12-15T02:54:15-05:00",
      "why": "same method"
     }
    ],
@@ -85813,15 +85834,15 @@
      ],
      "consequence": "📖 Now: Now Iffy has to prove that play can carry real weight before the drum goes cold.",
      "consequence_job": "j3",
-     "resolved": "play.break(what=invite:Thing) from j2",
+     "resolved": "play.break(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "invite",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j2",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -86000,15 +86021,15 @@
      ],
      "consequence": "📖 Now: Now Iffy has to prove that play can carry real weight before the drum goes cold.",
      "consequence_job": "j3",
-     "resolved": "play.give(what=invite:Thing) from j2",
+     "resolved": "play.give(what=actionfilms:Thing)",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "invite",
+       "instance": "actionfilms",
        "from_run": "run-78af48",
-       "from_job": "j2",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -88810,14 +88831,14 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "wife.interactwith(act=play:Action) from j28",
+     "resolved": "wife.interactwith(act=stop:Action) from j26",
      "injected": [
       {
        "param": "act",
        "class": "Action",
-       "instance": "play",
+       "instance": "stop",
        "from_run": "run-78af48",
-       "from_job": "j28",
+       "from_job": "j26",
        "source": "pick"
       }
      ]
@@ -88874,6 +88895,99 @@
    ],
    "faded": false,
    "last_run": "run-78af48"
+  },
+  "play.carry": {
+   "object": "play",
+   "method": "carry",
+   "args": [
+    "bomb"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j29",
+    "card": "w29",
+    "title": "play.carry(bomb)",
+    "emoji": "🥀",
+    "at": "2026-12-16T20:46:21-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "play.carry(bomb)",
+     "emoji": "🥀",
+     "arg": "bomb",
+     "run": "run-78af48",
+     "job": "j29",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j29): “#nnbao - you carry bomb dey blow my mind” · “#nnb - i only eat it if there’s no blood in it”.",
+     "consequence_job": "j30",
+     "resolved": "play.carry(what=bomb:Thing) from j29",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "bomb",
+       "from_run": "run-78af48",
+       "from_job": "j29",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "bomb",
+      "first_run": "run-cf203b",
+      "first_job": "j17"
+     }
+    ],
+    "text": "carry(what: Thing)"
+   },
+   "receiver_class": "Action",
+   "prior": [
+    {
+     "id": "gods.sit",
+     "title": "gods.sit(regulation)",
+     "run": "run-3a15d2",
+     "job": "j12",
+     "at": "2026-12-05T00:51:22-05:00",
+     "why": "same verb family (weigh)"
+    },
+    {
+     "id": "baba.hold",
+     "title": "baba.hold(tiwwn)",
+     "run": "run-788e05",
+     "job": "j13",
+     "at": "2026-11-28T12:26:06-05:00",
+     "why": "same verb family (weigh)"
+    },
+    {
+     "id": "will.sit",
+     "title": "will.sit(down)",
+     "run": "run-cf203b",
+     "job": "j45",
+     "at": "2026-11-26T15:07:04-05:00",
+     "why": "same verb family (weigh)"
+    },
+    {
+     "id": "fine.weigh",
+     "title": "fine.weigh(get)",
+     "run": "run-5a58c4",
+     "job": "j39",
+     "at": "2026-11-24T00:49:15-05:00",
+     "why": "same verb family (weigh)"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -93708,11 +93822,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -95413,7 +95527,8 @@
    "play.break",
    "play.give",
    "play.find",
-   "play.interactwith"
+   "play.interactwith",
+   "play.carry"
   ],
   "play_figure": [
    "person.rest"
@@ -96454,6 +96569,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -97153,6 +97269,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -97680,6 +97797,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -102171,6 +102289,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -104756,6 +104875,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -105928,6 +106048,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -106458,6 +106579,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -107525,6 +107647,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -109835,6 +109958,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -110357,6 +110481,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -122648,6 +122773,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -122712,6 +122838,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -124447,6 +124574,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -126835,6 +126963,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -127280,6 +127409,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -127609,6 +127739,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -128193,6 +128324,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -132036,6 +132168,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -132623,6 +132756,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -133502,6 +133636,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "play.carry",
      "wife.interactwith",
      "money.pay",
      "church.receives",
@@ -135659,7 +135794,8 @@
     "sbk.set",
     "church.receives",
     "money.pay",
-    "wife.interactwith"
+    "wife.interactwith",
+    "play.carry"
    ]
   },
   "run-7c51d3": {
@@ -136810,7 +136946,8 @@
     "sbk.set",
     "church.receives",
     "money.pay",
-    "wife.interactwith"
+    "wife.interactwith",
+    "play.carry"
    ],
    "runs": [
     "run-78af48"
@@ -146099,7 +146236,8 @@
    "play.break",
    "play.give",
    "play.find",
-   "play.interactwith"
+   "play.interactwith",
+   "play.carry"
   ],
   "poetry": [
    "poetry.receives"
@@ -147493,7 +147631,8 @@
   "clock": [],
   "rubochi": [],
   "play": [
-   "Foldable"
+   "Foldable",
+   "Weighable"
   ],
   "cup": [],
   "drum": [],
@@ -148338,5 +148477,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-16T20:46:25-05:00"
+ "updated": "2026-12-16T20:47:25-05:00"
 }

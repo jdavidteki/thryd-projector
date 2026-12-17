@@ -2440,16 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_baae8e884c",
-"kind": "consequence",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'new in town! fixing the flaws, can i go back to writing, — we must make it work');",
-"code": "play.receives(cold.play); play.set('gam', 'new in town! fixing the flaws, can i go back to writing, — we must make it work');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_40388a912c",
 "kind": "consequence",
 "text": "ripple: play.receives(cold.play); play.set('gam', 'can make your bed rock yeah, shall be your watch word oyinboman');",
@@ -2487,6 +2477,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_3e8db5faf8",
+"kind": "state",
+"text": "Play carry bomb: carry bomb dey blow my mind",
+"code": "play.carry(bomb);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
 "other": null
 }
 ],
@@ -17842,16 +17842,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_0e26c41c12",
-"kind": "state",
-"text": "Seniorboys interacts with play.",
-"code": "seniorboys.interactwith(play);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j21",
-"other": null
-},
-{
 "id": "wt_275a9e30a3",
 "kind": "state",
 "text": "Seniorboys receives play.jgt.",
@@ -17889,6 +17879,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_131a2ac8e7",
+"kind": "state",
+"text": "Seniorboys interacts with play.",
+"code": "seniorboys.interactwith(play);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
 "other": null
 }
 ],
@@ -19140,6 +19140,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "notnotnotnotyn_jan"
+},
+{
+"id": "wf_0bc5accff8",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn may, and Bisola reads the name twice.",
+"code": "internet_fraudster.interactwith(notnotnotnotyn_may){ notnotnotnotyn_may.receives(internet_fraudster.envelope); … }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "internet_fraudster"
 }
 ],
 "world": [
@@ -26676,26 +26686,6 @@
 ],
 "cold": [
 {
-"id": "wt_b9ac548249",
-"kind": "func_call",
-"text": "The cold hears it (because person.rest(what=game:Thing) from j26).",
-"code": "cold.hears(omo_mummy_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
-"id": "wt_48d56a693a",
-"kind": "consequence",
-"text": "ripple: cold.receives(money.seniorboys); cold.set('play', 'pay money jare, - how we go do now');",
-"code": "cold.receives(money.seniorboys); cold.set('play', 'pay money jare, - how we go do now');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j28",
-"other": null
-},
-{
 "id": "wt_4e05e25f76",
 "kind": "consequence",
 "text": "ripple: cold.receives(play.heavy); cold.set('play', 'and give the wife several slaps, - how we go do now');",
@@ -26723,6 +26713,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_28e2cfc432",
+"kind": "consequence",
+"text": "ripple: cold.receives(play.bomb); cold.set('enemies', 'carry bomb dey blow my mind, and conquer but in reverse! seniorboys');",
+"code": "cold.receives(play.bomb); cold.set('enemies', 'carry bomb dey blow my mind, and conquer but in reverse! seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": null
+},
+{
+"id": "wt_a64d772deb",
+"kind": "consequence",
+"text": "ripple: cold.receives(seniorboys.bta); cold.set('hantiiieee', 'if there’s no blood in it, and conquer but in reverse! seniorboys');",
+"code": "cold.receives(seniorboys.bta); cold.set('hantiiieee', 'if there’s no blood in it, and conquer but in reverse! seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
 "other": null
 }
 ],
@@ -27341,39 +27351,6 @@
 },
 "consequences": [
 {
-"id": "wf_cf23d920c0",
-"ts": "2026-12-16T09:06:10-0500",
-"a": "bta",
-"b": "amebo",
-"code": "bta.interactwith(amebo){ amebo.receives(bta.something); }",
-"text": "The amebo now remembers the bta: The bta now remembers the cleacky: Cleacky rest clear: clear difference between us and.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32"
-},
-{
-"id": "wf_778655ead9",
-"ts": "2026-12-16T09:12:20-0500",
-"a": "grok_aunty",
-"b": "reverse_poverty_capital",
-"code": "grok_aunty.interactwith(reverse_poverty_capital){ reverse_poverty_capital.receives(grok_aunty.envelope); reverse_poverty_capital.remembers(bisola, 'brown envelope'); }",
-"text": "The reverse poverty capital leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6"
-},
-{
-"id": "wf_3395284054",
-"ts": "2026-12-16T09:13:30-0500",
-"a": "cooler",
-"b": "bta",
-"code": "cooler.interactwith(bta){ bta.receives(cooler.something); }",
-"text": "The bta now remembers the cooler: Cooler love collapse.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17"
-},
-{
 "id": "wf_10a00eca89",
 "ts": "2026-12-16T09:14:34-0500",
 "a": "amebo",
@@ -27779,6 +27756,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_0bc5accff8",
+"ts": "2026-12-16T20:43:11-0500",
+"a": "internet_fraudster",
+"b": "notnotnotnotyn_may",
+"code": "internet_fraudster.interactwith(notnotnotnotyn_may){ notnotnotnotyn_may.receives(internet_fraudster.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn may, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wt_28e2cfc432",
+"ts": "2026-12-16T20:46:21-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(play.bomb); cold.set('enemies', 'carry bomb dey blow my mind, and conquer but in reverse! seniorboys');",
+"text": "ripple: cold.receives(play.bomb); cold.set('enemies', 'carry bomb dey blow my mind, and conquer but in reverse! seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wt_a64d772deb",
+"ts": "2026-12-16T20:46:21-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(seniorboys.bta); cold.set('hantiiieee', 'if there’s no blood in it, and conquer but in reverse! seniorboys');",
+"text": "ripple: cold.receives(seniorboys.bta); cold.set('hantiiieee', 'if there’s no blood in it, and conquer but in reverse! seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
 }
 ],
 "memories": [
@@ -27882,5 +27892,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T20:38:13-0500"
+"updated": "2026-12-16T20:47:19-0500"
 }
