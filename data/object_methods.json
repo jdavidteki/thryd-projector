@@ -39434,7 +39434,8 @@
     "name",
     "infact",
     "bta",
-    "sin"
+    "sin",
+    "snash"
    ],
    "runs": [
     "run-606ed7",
@@ -39450,8 +39451,29 @@
     "emoji": "🎳",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 13,
+   "calls": 14,
    "titles": [
+    {
+     "title": "seniorboys.set(snash)",
+     "emoji": "🐿️",
+     "arg": "snash",
+     "run": "run-78af48",
+     "job": "j35",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j35): ““you called out to us for so many nights” she started” · “#seniorboys - e snash am but e no fit run”.",
+     "consequence_job": "j36",
+     "resolved": "seniorboys.set(what=snash:Thing) from j35",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "snash",
+       "from_run": "run-78af48",
+       "from_job": "j35",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.set(sin)",
      "emoji": "🥦",
@@ -39630,27 +39652,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "seniorboys.set(two)",
-     "emoji": "🔭",
-     "arg": "two",
-     "run": "run-10dc",
-     "job": "j21",
-     "tweets": [],
-     "consequence": "but i already paid nau.\", \"#seniorgehs - when God was creating them i told him\", \"when two people are talking, eez a bad habit!#seniorboys\" and \"i immediately knew something had happened\".",
-     "consequence_job": "j22",
-     "resolved": "seniorboys.set(what=cooler:Thing) from j20",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "cooler",
-       "from_run": "run-10dc",
-       "from_job": "j20",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39669,6 +39670,14 @@
    },
    "receiver_class": "Person",
    "prior": [
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(sin)",
+     "run": "run-78af48",
+     "job": "j34",
+     "at": "2026-12-17T04:28:07-05:00",
+     "why": "same method"
+    },
     {
      "id": "content.set",
      "title": "content.set(naira)",
@@ -39691,14 +39700,6 @@
      "run": "run-78af48",
      "job": "j26",
      "at": "2026-12-16T09:05:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "sbk.set",
-     "title": "sbk.set(bed)",
-     "run": "run-78af48",
-     "job": "j24",
-     "at": "2026-12-16T07:44:27-05:00",
      "why": "same method"
     }
    ],
@@ -42317,15 +42318,15 @@
      ],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j13",
-     "resolved": "seniorboys.receives(what=ooohhhh:Thing) from j12",
+     "resolved": "seniorboys.receives(what=iamkiekie:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ooohhhh",
+       "instance": "iamkiekie",
        "from_run": "run-78af48",
        "from_job": "j12",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -63628,15 +63629,15 @@
      ],
      "consequence": "ova to the audience #oyinboman\", \"[[ubkd]] - we use grok as awa usher\" and \"— you want to carry annointing play?\".",
      "consequence_job": "j13",
-     "resolved": "oyinboman.give(what=ooohhhh:Thing) from j12",
+     "resolved": "oyinboman.give(what=iamkiekie:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ooohhhh",
+       "instance": "iamkiekie",
        "from_run": "run-78af48",
        "from_job": "j12",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -87476,15 +87477,15 @@
      ],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j13",
-     "resolved": "juniorgirls.set(what=ooohhhh:Thing) from j12",
+     "resolved": "juniorgirls.set(what=iamkiekie:Thing) from j12",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ooohhhh",
+       "instance": "iamkiekie",
        "from_run": "run-78af48",
        "from_job": "j12",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -87574,15 +87575,15 @@
      ],
      "consequence": "ova to the audience #oyinboman\", \"[[ubkd]] - we use grok as awa usher\" and \"— you want to carry annointing play?\".",
      "consequence_job": "j13",
-     "resolved": "money.hide(who=oyinboman:Person) from j12",
+     "resolved": "money.hide(who=people:Person)",
      "injected": [
       {
        "param": "who",
        "class": "Person",
-       "instance": "oyinboman",
+       "instance": "people",
        "from_run": "run-78af48",
-       "from_job": "j12",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -89630,6 +89631,99 @@
    ],
    "faded": false,
    "last_run": "run-78af48"
+  },
+  "play.call": {
+   "object": "play",
+   "method": "call",
+   "args": [
+    "nights"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j35",
+    "card": "w35",
+    "title": "play.call(nights)",
+    "emoji": "🫑",
+    "at": "2026-12-17T05:23:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "play.call(nights)",
+     "emoji": "🫑",
+     "arg": "nights",
+     "run": "run-78af48",
+     "job": "j35",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j35): ““you called out to us for so many nights” she started” · “#seniorboys - e snash am but e no fit run”.",
+     "consequence_job": "j36",
+     "resolved": "play.call(what=nights:Thing) from j35",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "nights",
+       "from_run": "run-78af48",
+       "from_job": "j35",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "nights",
+      "first_run": "run-78af48",
+      "first_job": "j35"
+     }
+    ],
+    "text": "call(what: Thing)"
+   },
+   "receiver_class": "Action",
+   "prior": [
+    {
+     "id": "thryd.call",
+     "title": "thryd.call(discussion)",
+     "run": "run-9780ba",
+     "job": "j13",
+     "at": "2026-11-30T21:23:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "marisol.call",
+     "title": "marisol.call(heaven)",
+     "run": "run-5a58c4",
+     "job": "j56",
+     "at": "2026-11-24T18:26:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "dicey.call",
+     "title": "dicey.call(ella)",
+     "run": "run-888ea9",
+     "job": "j7",
+     "at": "2026-11-23T18:37:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "adaora.call",
+     "title": "adaora.call(precision)",
+     "run": "run-g1-B",
+     "job": "j11",
+     "at": "2026-11-17T18:25:59-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -95854,9 +95948,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -96175,7 +96269,8 @@
    "play.find",
    "play.interactwith",
    "play.carry",
-   "play.whisper"
+   "play.whisper",
+   "play.call"
   ],
   "play_figure": [
    "person.rest"
@@ -97217,6 +97312,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -97925,6 +98021,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -98461,6 +98558,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -102961,6 +103059,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -105555,6 +105654,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -106736,6 +106836,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -107275,6 +107376,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -108351,6 +108453,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -110670,6 +110773,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -111201,6 +111305,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -123501,6 +123606,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -123574,6 +123680,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -125318,6 +125425,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -127715,6 +127823,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -128169,6 +128278,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -128507,6 +128617,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -129099,6 +129210,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -132951,6 +133063,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -133547,6 +133660,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -134435,6 +134549,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "play.call",
      "church.remembers",
      "sbk.receives",
      "juniorboys.send",
@@ -136610,7 +136725,8 @@
     "juniorgirls.receives",
     "juniorboys.send",
     "sbk.receives",
-    "church.remembers"
+    "church.remembers",
+    "play.call"
    ]
   },
   "run-7c51d3": {
@@ -137770,7 +137886,8 @@
     "juniorgirls.receives",
     "juniorboys.send",
     "sbk.receives",
-    "church.remembers"
+    "church.remembers",
+    "play.call"
    ],
    "runs": [
     "run-78af48"
@@ -147065,7 +147182,8 @@
    "play.find",
    "play.interactwith",
    "play.carry",
-   "play.whisper"
+   "play.whisper",
+   "play.call"
   ],
   "poetry": [
    "poetry.receives"
@@ -149311,5 +149429,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-17T05:23:03-05:00"
+ "updated": "2026-12-17T05:24:03-05:00"
 }
