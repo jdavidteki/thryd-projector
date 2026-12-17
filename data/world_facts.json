@@ -1998,16 +1998,6 @@
 ],
 "bird": [
 {
-"id": "wt_822a1c25c9",
-"kind": "func_call",
-"text": "Someone at the projector saw the bird passes over the notnotnotnotyn apr figure.",
-"code": "bird.passes(notnotnotnotyn_apr_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_fc104827d4",
 "kind": "func_call",
 "text": "Someone at the projector saw the bird meets the notnotnotnotyn may figure.",
@@ -2026,6 +2016,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "notnotnotnotyn_jan"
+},
+{
+"id": "wf_3920e3192b",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(bird){ bird.receives(true.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_d69a6d5354",
-"kind": "consequence",
-"text": "The sessy now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"code": "amebo.interactwith(sessy){ sessy.receives(amebo.b); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "amebo"
-},
-{
 "id": "wf_96339eb4d4",
 "kind": "consequence",
 "text": "The sessy now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
@@ -4844,6 +4834,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_83bfd10602",
+"kind": "consequence",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(sessy){ sessy.receives(true.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "mushin_mechanic_bay": [
@@ -27351,28 +27351,6 @@
 },
 "consequences": [
 {
-"id": "wf_10a00eca89",
-"ts": "2026-12-16T09:14:34-0500",
-"a": "amebo",
-"b": "sleep",
-"code": "amebo.interactwith(sleep){ sleep.receives(amebo.b); }",
-"text": "The sleep now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_f6b4ef1bf7",
-"ts": "2026-12-16T09:19:38-0500",
-"a": "bicycle",
-"b": "seat",
-"code": "bicycle.interactwith(seat){ seat.receives(bicycle.something); }",
-"text": "The seat now remembers the bicycle: Bicycle receives agbada.joke.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15"
-},
-{
 "id": "wf_583bcbf99b",
 "ts": "2026-12-16T09:31:11-0500",
 "a": "seat",
@@ -27789,6 +27767,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j29"
+},
+{
+"id": "wf_83bfd10602",
+"ts": "2026-12-16T20:48:16-0500",
+"a": "true",
+"b": "sessy",
+"code": "true.interactwith(sessy){ sessy.receives(true.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_3920e3192b",
+"ts": "2026-12-16T20:53:10-0500",
+"a": "true",
+"b": "bird",
+"code": "true.interactwith(bird){ bird.receives(true.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -27892,5 +27892,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T20:47:19-0500"
+"updated": "2026-12-16T20:53:10-0500"
 }
