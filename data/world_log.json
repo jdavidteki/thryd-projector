@@ -63498,7 +63498,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "ab3c7d29a5",
+   "head": "ca645a0081",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -64484,20 +64484,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "mouth",
-        "Thing"
-       ],
-       [
-        "handles",
-        "Thing"
-       ],
-       [
-        "glass",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -64556,12 +64543,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "jgt",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -67449,7 +67431,7 @@
      }
     },
     {
-     "id": "5f0ef29015",
+     "id": "62074d41be",
      "parent": "1e4f34b8d0",
      "branch": "run-78af48",
      "job": "j32",
@@ -67585,9 +67567,17 @@
         "code": null,
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_d908d7d1c1",
+        "object": "seat",
+        "kind": "consequence",
+        "code": "cleacky.interactwith(seat){ seat.receives(cleacky.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 16,
+      "facts_total": 17,
       "functions": [
        {
         "func": "seniorgehs.give",
@@ -67613,8 +67603,141 @@
      }
     },
     {
-     "id": "d6449bd00b",
-     "parent": "5f0ef29015",
+     "id": "2c7a760548",
+     "parent": "62074d41be",
+     "branch": "run-78af48",
+     "job": "j33",
+     "at": "2026-12-16T22:11:23-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_839b7ec2d0",
+        "object": "content",
+        "kind": "state",
+        "code": "content.set('naira', 'naira. juniorgirls content');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e229a72f89",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(content.naira); africans.set('play', 'naira. juniorgirls content, stop talking to strangers');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c5ab4ba222",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.play); cold.set('play', 'naira. juniorgirls content, cheating on you o! textyng seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b725569de6",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('africans', 'naira. juniorgirls content');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_07e741fb69",
+        "object": "juniorboys",
+        "kind": "state",
+        "code": "juniorboys.send(pls);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_667e8724f6",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(juniorboys.pls); africans.set('play', 'know say na me send you, silent! was it her period');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0985bb55a6",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.play); cold.set('play', 'know say na me send you, seniorgehs game, say he want to play, silent! was it her period');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_774718989e",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('awa', 'know say na me send you, seniorgehs game, say he want to play');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_27907864b0",
+        "object": "sbk",
+        "kind": "state",
+        "code": "sbk.receives(cold.hantiiieee);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4ab98475b6",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(sbk.hantiiieee); africans.set('play', 'seniorboys, stop talking to strangers');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_cbec44b8ea",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(africans.play); play.set('glass', 'seniorboys');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 11,
+      "functions": [
+       {
+        "func": "content.set",
+        "title": "content.set(naira)",
+        "op": "call"
+       },
+       {
+        "func": "juniorboys.send",
+        "title": "juniorboys.send(pls)",
+        "op": "define"
+       },
+       {
+        "func": "sbk.receives",
+        "title": "sbk.receives(cold.hantiiieee)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "naira",
+        "Thing"
+       ],
+       [
+        "pls",
+        "Thing"
+       ],
+       [
+        "coldhantiiieee",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "c2d5ea7eaf",
+     "parent": "2c7a760548",
      "branch": "run-78af48",
      "job": "j37",
      "at": "2026-12-16T06:18:50-0500",
@@ -67653,8 +67776,8 @@
      }
     },
     {
-     "id": "fe27b82e33",
-     "parent": "d6449bd00b",
+     "id": "3b69463261",
+     "parent": "c2d5ea7eaf",
      "branch": "run-78af48",
      "job": "j48",
      "at": "2026-12-16T07:09:47-0500",
@@ -67701,8 +67824,8 @@
      }
     },
     {
-     "id": "67494a083d",
-     "parent": "fe27b82e33",
+     "id": "1368efb7a1",
+     "parent": "3b69463261",
      "branch": "run-78af48",
      "job": "j53",
      "at": "2026-12-16T06:44:30-0500",
@@ -67757,8 +67880,8 @@
      }
     },
     {
-     "id": "ab3c7d29a5",
-     "parent": "67494a083d",
+     "id": "ca645a0081",
+     "parent": "1368efb7a1",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -67825,8 +67948,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "ab3c7d29a5"
+  "run-78af48": "ca645a0081"
  },
- "commits": 562,
- "updated": "2026-12-16T22:10:25-05:00"
+ "commits": 563,
+ "updated": "2026-12-16T22:21:55-05:00"
 }
