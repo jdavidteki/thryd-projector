@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wt_2ab42af6e1",
-"kind": "state",
-"text": "cup and bta are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
-"code": "cup.setname('bta');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16",
-"other": "bta"
-},
-{
 "id": "wf_24bcd98c1a",
 "kind": "consequence",
 "text": "The cup now remembers the cell phone: Cell phone receives life.mid.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "dailyloud"
+},
+{
+"id": "wf_1d9df9d297",
+"kind": "consequence",
+"text": "The cup now remembers the two: The two now remembers the seat: The seat now remembers the cooler: Cooler love collapse.",
+"code": "two.interactwith(cup){ cup.receives(two.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "two"
 },
 {
 "id": "wt_9a530635c7",
@@ -26924,6 +26924,16 @@
 "run": "run-78af48",
 "card": "j53",
 "other": "cup"
+},
+{
+"id": "wf_f44e3b981a",
+"kind": "consequence",
+"text": "The dailyloud now remembers the cooler: Cooler love collapse.",
+"code": "cooler.interactwith(dailyloud){ dailyloud.receives(cooler.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17",
+"other": "cooler"
 }
 ],
 "tnf": [
@@ -27330,28 +27340,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_70ad29e533",
-"ts": "2026-12-16T09:05:31-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', 'seniorgehs game, say he want to play, in gaps with your own tedium');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'seniorgehs game, say he want to play, in gaps with your own tedium');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26"
-},
-{
-"id": "wt_e844d4bbfa",
-"ts": "2026-12-16T09:05:31-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(cold.play); africans.set('play', 'silent! was it her period, in gaps with your own tedium, say he want to play');",
-"text": "ripple: africans.receives(cold.play); africans.set('play', 'silent! was it her period, in gaps with your own tedium, say he want to play');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26"
-},
 {
 "id": "wt_bbfee4a143",
 "ts": "2026-12-16T09:05:31-0500",
@@ -27769,6 +27757,28 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j6"
+},
+{
+"id": "wf_1d9df9d297",
+"ts": "2026-12-16T20:12:39-0500",
+"a": "two",
+"b": "cup",
+"code": "two.interactwith(cup){ cup.receives(two.something); }",
+"text": "The cup now remembers the two: The two now remembers the seat: The seat now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
+},
+{
+"id": "wf_f44e3b981a",
+"ts": "2026-12-16T20:13:43-0500",
+"a": "cooler",
+"b": "dailyloud",
+"code": "cooler.interactwith(dailyloud){ dailyloud.receives(cooler.something); }",
+"text": "The dailyloud now remembers the cooler: Cooler love collapse.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j17"
 }
 ],
 "memories": [
@@ -27872,5 +27882,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T20:04:27-0500"
+"updated": "2026-12-16T20:13:43-0500"
 }
