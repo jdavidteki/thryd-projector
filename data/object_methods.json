@@ -38091,8 +38091,29 @@
     "emoji": "🪗",
     "at": "2026-11-29T12:50:48-05:00"
    },
-   "calls": 5,
+   "calls": 6,
    "titles": [
+    {
+     "title": "seniorboys.interactwith(play)",
+     "emoji": "🐋",
+     "arg": "play",
+     "run": "run-78af48",
+     "job": "j37",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j37): “\"You want it deep, don't you?\" she whispered, her voice a nasty growl” · “#nnb - make i show dem hfsn” · ““hello..hello”, - murder in the usa by asa#seniorboys”.",
+     "consequence_job": "j38",
+     "resolved": "seniorboys.interactwith(what=voice:Thing) from j37",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "voice",
+       "from_run": "run-78af48",
+       "from_job": "j37",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.interactwith(play)",
      "emoji": "🌼",
@@ -38253,35 +38274,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "play.interactwith",
+     "title": "play.interactwith(seniorboys)",
+     "run": "run-78af48",
+     "job": "j36",
+     "at": "2026-12-17T05:50:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.interactwith",
+     "title": "play.interactwith(cold)",
+     "run": "run-78af48",
+     "job": "j31",
+     "at": "2026-12-16T21:28:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.interactwith",
+     "title": "seniorgehs.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j30",
+     "at": "2026-12-16T21:14:30-05:00",
+     "why": "same method"
+    },
+    {
      "id": "wife.interactwith",
      "title": "wife.interactwith(play)",
      "run": "run-78af48",
      "job": "j28",
      "at": "2026-12-16T19:57:44-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "cold.interactwith",
-     "title": "cold.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j26",
-     "at": "2026-12-16T09:05:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "gam.interactwith",
-     "title": "gam.interactwith(cold)",
-     "run": "run-78af48",
-     "job": "j22",
-     "at": "2026-12-16T06:42:35-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "cash.interactwith",
-     "title": "cash.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j17",
-     "at": "2026-12-15T21:26:26-05:00",
      "why": "same method"
     }
    ],
@@ -40774,15 +40795,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j30): “na wetin gan gan dey make the thing blow up #nnb” · ““How did you get these documents?” She whispered, her voice quaking”.",
      "consequence_job": "j31",
-     "resolved": "seniorgehs.interactwith(what=voice:Thing) from j30",
+     "resolved": "seniorgehs.interactwith(what=isbaeu:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "voice",
+       "instance": "isbaeu",
        "from_run": "run-78af48",
        "from_job": "j30",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -42260,12 +42281,12 @@
      ],
      "consequence": "What just happened: the lines that landed (j16): “they said his wife killed him- nobody talks about it-#seniorgehs” · “my sister, the enemies from your fadaz house” · “#seniorboys - i put everything dyeh foram to use”.",
      "consequence_job": "j17",
-     "resolved": "seniorboys.receives(what=awaaih:Thing) from j16",
+     "resolved": "seniorboys.receives(what=enemies:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "awaaih",
+       "instance": "enemies",
        "from_run": "run-78af48",
        "from_job": "j16",
        "source": "pick"
@@ -81144,12 +81165,12 @@
      ],
      "consequence": "What just happened: the lines that landed (j16): “they said his wife killed him- nobody talks about it-#seniorgehs” · “my sister, the enemies from your fadaz house” · “#seniorboys - i put everything dyeh foram to use”.",
      "consequence_job": "j17",
-     "resolved": "sister.set(what=awaaih:Thing) from j16",
+     "resolved": "sister.set(what=enemies:Thing) from j16",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "awaaih",
+       "instance": "enemies",
        "from_run": "run-78af48",
        "from_job": "j16",
        "source": "pick"
@@ -89144,15 +89165,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j30): “na wetin gan gan dey make the thing blow up #nnb” · ““How did you get these documents?” She whispered, her voice quaking”.",
      "consequence_job": "j31",
-     "resolved": "play.whisper(what=voice:Thing) from j30",
+     "resolved": "play.whisper(what=isbaeu:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "voice",
+       "instance": "isbaeu",
        "from_run": "run-78af48",
        "from_job": "j30",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -89923,6 +89944,184 @@
      "run": "run-0bd7c0",
      "job": "j14",
      "at": "2026-12-09T20:47:30-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "cold.whisper": {
+   "object": "cold",
+   "method": "whisper",
+   "args": [
+    "voice"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j37",
+    "card": "w37",
+    "title": "cold.whisper(voice)",
+    "emoji": "🦟",
+    "at": "2026-12-17T06:10:50-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cold.whisper(voice)",
+     "emoji": "🦟",
+     "arg": "voice",
+     "run": "run-78af48",
+     "job": "j37",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j37): “\"You want it deep, don't you?\" she whispered, her voice a nasty growl” · “#nnb - make i show dem hfsn” · ““hello..hello”, - murder in the usa by asa#seniorboys”.",
+     "consequence_job": "j38",
+     "resolved": "cold.whisper(what=voice:Thing) from j37",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "voice",
+       "from_run": "run-78af48",
+       "from_job": "j37",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "voice",
+      "first_run": "run-788e05",
+      "first_job": "j21"
+     }
+    ],
+    "text": "whisper(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "play.whisper",
+     "title": "play.whisper(voice)",
+     "run": "run-78af48",
+     "job": "j30",
+     "at": "2026-12-16T21:14:30-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "glass.whisper",
+     "title": "glass.whisper(sea)",
+     "run": "run-10dc",
+     "job": "j8",
+     "at": "2026-12-01T13:45:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ronke.whisper",
+     "title": "ronke.whisper(gossip)",
+     "run": "run-2eb42d",
+     "job": "j35",
+     "at": "2026-11-18T17:43:39-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "hfsn.receives": {
+   "object": "hfsn",
+   "method": "receives",
+   "args": [
+    "play.heavy"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j37",
+    "card": "w37",
+    "title": "hfsn.receives(play.heavy)",
+    "emoji": "🦭",
+    "at": "2026-12-17T06:10:50-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "hfsn.receives(play.heavy)",
+     "emoji": "🦭",
+     "arg": "play.heavy",
+     "run": "run-78af48",
+     "job": "j37",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j37): “\"You want it deep, don't you?\" she whispered, her voice a nasty growl” · “#nnb - make i show dem hfsn” · ““hello..hello”, - murder in the usa by asa#seniorboys”.",
+     "consequence_job": "j38",
+     "resolved": "hfsn.receives(what=playheavy:Thing) from j37",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playheavy",
+       "from_run": "run-78af48",
+       "from_job": "j37",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "playheavy",
+      "first_run": "run-78af48",
+      "first_job": "j26"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "bomb.receives",
+     "title": "bomb.receives(cold.enemies)",
+     "run": "run-78af48",
+     "job": "j36",
+     "at": "2026-12-17T05:50:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "church.receives",
+     "title": "church.receives(play.africans)",
+     "run": "run-78af48",
+     "job": "j34",
+     "at": "2026-12-17T04:28:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "sbk.receives",
+     "title": "sbk.receives(cold.hantiiieee)",
+     "run": "run-78af48",
+     "job": "j33",
+     "at": "2026-12-16T22:11:23-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.gam)",
+     "run": "run-78af48",
+     "job": "j32",
+     "at": "2026-12-16T21:43:17-05:00",
      "why": "same method"
     }
    ],
@@ -94727,7 +94926,8 @@
    "cold.give",
    "cold.pay",
    "cold.fold",
-   "cold.remembers"
+   "cold.remembers",
+   "cold.whisper"
   ],
   "collapse": [
    "collapse.receives"
@@ -94768,11 +94968,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest"
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -94846,8 +95046,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -95555,6 +95755,9 @@
   "hey_bro_figure": [
    "person.rest"
   ],
+  "hfsn": [
+   "hfsn.receives"
+  ],
   "high_pidgin_english_figure": [
    "person.rest"
   ],
@@ -96156,9 +96359,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -97224,9 +97427,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -97520,6 +97723,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -98231,6 +98436,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -98770,6 +98977,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -103273,6 +103482,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -105870,6 +106081,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -107054,6 +107267,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -107596,6 +107811,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -108675,6 +108892,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -110997,6 +111216,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -111531,6 +111752,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -123834,6 +124057,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -123910,6 +124135,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -125657,6 +125884,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -128057,6 +128286,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -128514,6 +128745,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -128855,6 +129088,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -129450,6 +129685,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -133305,6 +133542,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -133904,6 +134143,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -134795,6 +135036,8 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "hfsn.receives",
+     "cold.whisper",
      "cold.remembers",
      "bomb.receives",
      "play.call",
@@ -136976,7 +137219,9 @@
     "church.remembers",
     "play.call",
     "bomb.receives",
-    "cold.remembers"
+    "cold.remembers",
+    "cold.whisper",
+    "hfsn.receives"
    ]
   },
   "run-7c51d3": {
@@ -138139,7 +138384,9 @@
     "church.remembers",
     "play.call",
     "bomb.receives",
-    "cold.remembers"
+    "cold.remembers",
+    "cold.whisper",
+    "hfsn.receives"
    ],
    "runs": [
     "run-78af48"
@@ -146376,7 +146623,8 @@
    "cold.give",
    "cold.pay",
    "cold.fold",
-   "cold.remembers"
+   "cold.remembers",
+   "cold.whisper"
   ],
   "collapse": [
    "collapse.receives"
@@ -146830,6 +147078,9 @@
   ],
   "held": [
    "held.remembers"
+  ],
+  "hfsn": [
+   "hfsn.receives"
   ],
   "higherups": [
    "higherups.powerhouses"
@@ -148857,6 +149108,7 @@
   "libs": [],
   "gam": [],
   "bomb": [],
+  "hfsn": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -149454,6 +149706,7 @@
    "gam",
    "handles",
    "heart",
+   "hfsn",
    "juniorboys",
    "juniorgirls",
    "libs",
@@ -149687,5 +149940,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-17T06:10:51-05:00"
+ "updated": "2026-12-17T06:21:25-05:00"
 }
