@@ -27242,16 +27242,6 @@
 ],
 "seat": [
 {
-"id": "wf_f6b4ef1bf7",
-"kind": "consequence",
-"text": "The seat now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "bicycle.interactwith(seat){ seat.receives(bicycle.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "bicycle"
-},
-{
 "id": "wf_f2968cf962",
 "kind": "consequence",
 "text": "The seat now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
@@ -27290,6 +27280,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_26f0c6a0fa",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the seat.",
+"code": "bta.interactwith(seat){ seat.receives(bta.envelope); seat.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "gam": [
@@ -27474,17 +27474,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_9391c9c52b",
-"ts": "2026-12-17T06:23:54-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'sessy thing, make the thing blow up nnb');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'sessy thing, make the thing blow up nnb');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j38"
-},
 {
 "id": "wt_cf392b5760",
 "ts": "2026-12-17T06:23:54-0500",
@@ -27913,6 +27902,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j53"
+},
+{
+"id": "wf_26f0c6a0fa",
+"ts": "2026-12-17T08:30:17-0500",
+"a": "bta",
+"b": "seat",
+"code": "bta.interactwith(seat){ seat.receives(bta.envelope); seat.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the seat.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28016,5 +28016,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T08:13:13-0500"
+"updated": "2026-12-17T08:30:17-0500"
 }
