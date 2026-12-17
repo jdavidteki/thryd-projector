@@ -39480,7 +39480,8 @@
     "bta",
     "sin",
     "snash",
-    "nnb"
+    "nnb",
+    "content"
    ],
    "runs": [
     "run-606ed7",
@@ -39496,8 +39497,29 @@
     "emoji": "🎳",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 15,
+   "calls": 16,
    "titles": [
+    {
+     "title": "seniorboys.set(content)",
+     "emoji": "🦣",
+     "arg": "content",
+     "run": "run-78af48",
+     "job": "j40",
+     "tweets": [],
+     "consequence": "whew!” · “#seniorboys - this wan no be even content”.",
+     "consequence_job": "j41",
+     "resolved": "seniorboys.set(what=spells:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "spells",
+       "from_run": "run-78af48",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.set(nnb)",
      "emoji": "🐜",
@@ -39666,32 +39688,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "seniorboys.set(money)",
-     "emoji": "🐏",
-     "arg": "money",
-     "run": "run-10dc",
-     "job": "j33",
-     "tweets": [
-      {
-       "text": "[[3t.a]] - #seniorboys - see, after you make your money",
-       "year": "2025"
-      }
-     ],
-     "consequence": "The lines that landed: \"#seniorboys - but you would have broken that line\", \"you see, Have you applied presssuuurrreeee today???",
-     "consequence_job": "j34",
-     "resolved": "seniorboys.set(what=broken:Thing) from j33",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "broken",
-       "from_run": "run-10dc",
-       "from_job": "j33",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39711,6 +39707,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "god.set",
+     "title": "god.set(nnb)",
+     "run": "run-78af48",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(nnb)",
+     "run": "run-78af48",
+     "job": "j36",
+     "at": "2026-12-17T05:50:22-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorboys.set",
      "title": "seniorboys.set(snash)",
      "run": "run-78af48",
@@ -39724,22 +39736,6 @@
      "run": "run-78af48",
      "job": "j34",
      "at": "2026-12-17T04:28:07-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "content.set",
-     "title": "content.set(naira)",
-     "run": "run-78af48",
-     "job": "j33",
-     "at": "2026-12-16T22:11:23-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "money.set",
-     "title": "money.set(homo)",
-     "run": "run-78af48",
-     "job": "j28",
-     "at": "2026-12-16T19:57:44-05:00",
      "why": "same method"
     }
    ],
@@ -84655,15 +84651,15 @@
      ],
      "consequence": "What just happened: the lines that landed (j18): “daddy, you know eez politicians like you deya talking on the tv??” · “Play it loud; let it reshape souls”.",
      "consequence_job": "j19",
-     "resolved": "play.set(what=loud:Thing) from j18",
+     "resolved": "play.set(what=obm:Thing) from j18",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "loud",
+       "instance": "obm",
        "from_run": "run-78af48",
        "from_job": "j18",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -86083,15 +86079,15 @@
      ],
      "consequence": "What just happened: the lines that landed (j19): “It’s like a Mad Libs game, filling in gaps with your own tedium” · “he say he want to play”.",
      "consequence_job": "j20",
-     "resolved": "play.give(what=mad:Thing) from j19",
+     "resolved": "play.give(what=obm:Thing) from j18",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "mad",
+       "instance": "obm",
        "from_run": "run-78af48",
-       "from_job": "j19",
-       "source": "pick"
+       "from_job": "j18",
+       "source": "typed"
       }
      ]
     },
@@ -88293,15 +88289,15 @@
      ],
      "consequence": "What just happened: the lines that landed (j18): “daddy, you know eez politicians like you deya talking on the tv??” · “Play it loud; let it reshape souls”.",
      "consequence_job": "j19",
-     "resolved": "daddy.receives(what=playhands:Thing) from j18",
+     "resolved": "daddy.receives(what=obm:Thing) from j18",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playhands",
+       "instance": "obm",
        "from_run": "run-78af48",
        "from_job": "j18",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -88391,15 +88387,15 @@
      ],
      "consequence": "What just happened: the lines that landed (j19): “It’s like a Mad Libs game, filling in gaps with your own tedium” · “he say he want to play”.",
      "consequence_job": "j20",
-     "resolved": "libs.set(what=mad:Thing) from j19",
+     "resolved": "libs.set(what=obm:Thing) from j18",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "mad",
+       "instance": "obm",
        "from_run": "run-78af48",
-       "from_job": "j19",
-       "source": "pick"
+       "from_job": "j18",
+       "source": "typed"
       }
      ]
     }
@@ -88460,7 +88456,8 @@
    "object": "cold",
    "method": "give",
    "args": [
-    "nnb"
+    "nnb",
+    "spells"
    ],
    "runs": [
     "run-78af48"
@@ -88473,8 +88470,29 @@
     "emoji": "🦂",
     "at": "2026-12-16T05:58:51-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "cold.give(spells)",
+     "emoji": "🐘",
+     "arg": "spells",
+     "run": "run-78af48",
+     "job": "j40",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j40): “the spells these afrobeats producers are casting on their beats!",
+     "consequence_job": "j41",
+     "resolved": "cold.give(what=spells:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "spells",
+       "from_run": "run-78af48",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "cold.give(nnb)",
      "emoji": "🦥",
@@ -88545,6 +88563,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(oyedepo)",
+     "run": "run-78af48",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cold.give",
+     "title": "cold.give(nnb)",
+     "run": "run-78af48",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorgehs.give",
      "title": "seniorgehs.give(uncle)",
      "run": "run-78af48",
@@ -88558,22 +88592,6 @@
      "run": "run-78af48",
      "job": "j26",
      "at": "2026-12-16T09:05:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorgehs.give",
-     "title": "seniorgehs.give(daddy)",
-     "run": "run-78af48",
-     "job": "j25",
-     "at": "2026-12-16T08:05:10-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.give",
-     "title": "play.give(juniorgirls)",
-     "run": "run-78af48",
-     "job": "j19",
-     "at": "2026-12-15T22:03:18-05:00",
      "why": "same method"
     }
    ],
@@ -88985,15 +89003,15 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "money.pay(who=juniorgirls:Person) from j19",
+     "resolved": "money.pay(who=people:Person)",
      "injected": [
       {
        "param": "who",
        "class": "Person",
-       "instance": "juniorgirls",
+       "instance": "people",
        "from_run": "run-78af48",
-       "from_job": "j19",
-       "source": "pick"
+       "from_job": null,
+       "source": "stage"
       }
      ]
     }
@@ -96543,9 +96561,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -97612,9 +97630,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -150215,5 +150233,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-17T06:56:49-05:00"
+ "updated": "2026-12-17T07:00:40-05:00"
 }
