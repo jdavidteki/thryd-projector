@@ -27204,16 +27204,6 @@
 ],
 "gam": [
 {
-"id": "wt_99b0131616",
-"kind": "state",
-"text": "Gam interacts with cold.",
-"code": "gam.interactwith(cold);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": null
-},
-{
 "id": "wf_0fcb98e66b",
 "kind": "consequence",
 "text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -27252,6 +27242,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_b65e7ebe76",
+"kind": "consequence",
+"text": "The gam now remembers the sleep: Sleep setdurations 12. (state-only).",
+"code": "sleep.interactwith(gam){ gam.receives(sleep.dc); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "sleep"
 }
 ],
 "two": [
@@ -27350,17 +27350,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_aff6fc4da9",
-"ts": "2026-12-16T09:34:36-0500",
-"a": "actionfilms",
-"b": "folake",
-"code": "actionfilms.interactwith(folake){ folake.receives(actionfilms.d); }",
-"text": "The folake now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
 {
 "id": "wf_563cb2eae5",
 "ts": "2026-12-16T09:36:49-0500",
@@ -27789,6 +27778,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j30"
+},
+{
+"id": "wf_b65e7ebe76",
+"ts": "2026-12-16T21:22:13-0500",
+"a": "sleep",
+"b": "gam",
+"code": "sleep.interactwith(gam){ gam.receives(sleep.dc); }",
+"text": "The gam now remembers the sleep: Sleep setdurations 12. (state-only).",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
 }
 ],
 "memories": [
@@ -27892,5 +27892,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-16T21:15:32-0500"
+"updated": "2026-12-16T21:22:14-0500"
 }
