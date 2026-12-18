@@ -2592,16 +2592,6 @@
 ],
 "bus": [
 {
-"id": "wf_156f129280",
-"kind": "consequence",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "mean.interactwith(bus){ bus.receives(mean.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "mean"
-},
-{
 "id": "wf_d66cb31a63",
 "kind": "consequence",
 "text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2640,6 +2630,16 @@
 "run": "run-fa5946",
 "card": "j37",
 "other": null
+},
+{
+"id": "wf_6c58b78aa2",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "two.interactwith(bus){ bus.receives(two.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "hands": [
@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_397f52ed9d",
-"kind": "consequence",
-"text": "The cup now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"code": "bird.interactwith(cup){ cup.receives(bird.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "bird"
-},
-{
 "id": "wf_fa9672f799",
 "kind": "consequence",
 "text": "The cup now remembers the reverse poverty capital: Someone at the projector saw the reverse poverty capital gets tangled up with the bird.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_fc7276e078",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seat.interactwith(cup){ cup.receives(seat.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 },
 {
 "id": "wt_9a530635c7",
@@ -10184,16 +10184,6 @@
 ],
 "cooler": [
 {
-"id": "wt_da2177a704",
-"kind": "consequence",
-"text": "ripple: cooler.receives(titi.last); cooler.set('broda', 'watch me, and kennedy');",
-"code": "cooler.receives(titi.last); cooler.set('broda', 'watch me, and kennedy');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_0806bad3dd",
 "kind": "state",
 "text": "Cooler love ankaras: fresh! plenty comments! i love it",
@@ -10232,6 +10222,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "two"
+},
+{
+"id": "wf_c7cd78b0c5",
+"kind": "consequence",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seat.interactwith(cooler){ cooler.receives(seat.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "teach": [
@@ -27537,39 +27537,6 @@
 },
 "consequences": [
 {
-"id": "wt_16a7ffb7fe",
-"ts": "2026-12-17T07:00:25-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(cold.spells); africans.set('stop', 'are casting on their beats! whew, seniorboys, stop talking to strangers');",
-"text": "ripple: africans.receives(cold.spells); africans.set('stop', 'are casting on their beats! whew, seniorboys, stop talking to strangers');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
-"id": "wt_a3660f8efc",
-"ts": "2026-12-17T07:00:25-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(africans.stop); play.set('awa', 'are casting on their beats! whew, know say na me send you');",
-"text": "ripple: play.receives(africans.stop); play.set('awa', 'are casting on their beats! whew, know say na me send you');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
-"id": "wt_13f6c72ad2",
-"ts": "2026-12-17T07:00:25-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(seniorboys.bta); africans.set('stop', 'this wan no be even content, seniorboys, stop talking to strangers');",
-"text": "ripple: africans.receives(seniorboys.bta); africans.set('stop', 'this wan no be even content, seniorboys, stop talking to strangers');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
 "id": "wt_e0f69baf98",
 "ts": "2026-12-17T07:00:25-0500",
 "a": null,
@@ -27975,6 +27942,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_6c58b78aa2",
+"ts": "2026-12-17T22:36:22-0500",
+"a": "two",
+"b": "bus",
+"code": "two.interactwith(bus){ bus.receives(two.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_c7cd78b0c5",
+"ts": "2026-12-17T22:40:13-0500",
+"a": "seat",
+"b": "cooler",
+"code": "seat.interactwith(cooler){ cooler.receives(seat.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_fc7276e078",
+"ts": "2026-12-17T22:45:02-0500",
+"a": "seat",
+"b": "cup",
+"code": "seat.interactwith(cup){ cup.receives(seat.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28078,5 +28078,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T22:31:34-0500"
+"updated": "2026-12-17T22:45:02-0500"
 }
