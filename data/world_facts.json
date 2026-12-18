@@ -26880,16 +26880,6 @@
 ],
 "diehard": [
 {
-"id": "wf_fbbccedc91",
-"kind": "consequence",
-"text": "The diehard now remembers the sessy: Sessy sets fat: nyash to waist proportion. laawwddd sessy.",
-"code": "sessy.interactwith(diehard){ diehard.receives(sessy.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32",
-"other": "sessy"
-},
-{
 "id": "wf_6c33750c53",
 "kind": "consequence",
 "text": "The diehard now remembers the cup: Cup setname two: handled the cutlasses at a time.",
@@ -26928,6 +26918,16 @@
 "run": "run-78af48",
 "card": "w32",
 "other": "chair"
+},
+{
+"id": "wf_20ef8a5ace",
+"kind": "consequence",
+"text": "The diehard now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(diehard){ diehard.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 }
 ],
 "problem": [
@@ -27006,16 +27006,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_6929c4bec8",
-"kind": "consequence",
-"text": "The dailyloud now remembers the gam: Gam interacts with cold.",
-"code": "gam.interactwith(dailyloud){ dailyloud.receives(gam.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "gam"
-},
-{
 "id": "wf_e2eee82439",
 "kind": "consequence",
 "text": "The dailyloud now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -27054,6 +27044,16 @@
 "run": "run-78af48",
 "card": "j32",
 "other": "cleacky"
+},
+{
+"id": "wf_f19f53c8a4",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"code": "two.interactwith(dailyloud){ dailyloud.receives(two.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "tnf": [
@@ -27278,6 +27278,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "notnotnotnotyn_mar"
+},
+{
+"id": "wf_49cac7f7cf",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the grok aunty, and Bisola reads the name twice.",
+"code": "people_scene.interactwith(grok_aunty){ grok_aunty.receives(people_scene.envelope); … }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "people_scene"
 }
 ],
 "seat": [
@@ -27576,39 +27586,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_68c9b289d8",
-"ts": "2026-12-17T23:18:30-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heavy); africans.set('heavy', 'develop like us, mehn, ignoring the smell of my shit');",
-"text": "ripple: africans.receives(play.heavy); africans.set('heavy', 'develop like us, mehn, ignoring the smell of my shit');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j45"
-},
-{
-"id": "wt_6d54ce5ffd",
-"ts": "2026-12-17T23:18:30-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(world.ttb); africans.set('ttb', 'in the world rn- what?- ntn, mehn, ignoring the smell of my shit');",
-"text": "ripple: africans.receives(world.ttb); africans.set('ttb', 'in the world rn- what?- ntn, mehn, ignoring the smell of my shit');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j45"
-},
-{
-"id": "wt_8f986da16a",
-"ts": "2026-12-17T23:18:30-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.ttb); cold.set('play', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
-"text": "ripple: cold.receives(africans.ttb); cold.set('play', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j45"
-},
 {
 "id": "wt_616b468550",
 "ts": "2026-12-17T23:18:30-0500",
@@ -28015,6 +27992,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5"
+},
+{
+"id": "wf_f19f53c8a4",
+"ts": "2026-12-18T01:28:29-0500",
+"a": "two",
+"b": "dailyloud",
+"code": "two.interactwith(dailyloud){ dailyloud.receives(two.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_49cac7f7cf",
+"ts": "2026-12-18T01:29:34-0500",
+"a": "people_scene",
+"b": "grok_aunty",
+"code": "people_scene.interactwith(grok_aunty){ grok_aunty.receives(people_scene.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the grok aunty, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_20ef8a5ace",
+"ts": "2026-12-18T01:31:35-0500",
+"a": "bird",
+"b": "diehard",
+"code": "bird.interactwith(diehard){ diehard.receives(bird.something); }",
+"text": "The diehard now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
 }
 ],
 "memories": [
@@ -28118,5 +28128,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T01:25:21-0500"
+"updated": "2026-12-18T01:31:35-0500"
 }
