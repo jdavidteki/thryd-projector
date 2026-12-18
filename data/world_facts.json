@@ -2342,16 +2342,6 @@
 ],
 "sheep": [
 {
-"id": "wf_b26c98288a",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"code": "uncle_ebo.interactwith(sheep){ sheep.receives(uncle_ebo.envelope); … }",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j6",
-"other": "uncle_ebo"
-},
-{
 "id": "wf_1cd95868e0",
 "kind": "consequence",
 "text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
@@ -2380,6 +2370,16 @@
 "run": "run-0bd7c0",
 "card": "j6",
 "other": "let"
+},
+{
+"id": "wf_7b47d3f919",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"code": "bta.interactwith(sheep){ sheep.receives(bta.envelope); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 },
 {
 "id": "wt_5dd9c9e121",
@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_64ccd19471",
-"kind": "state",
-"text": "Play call excellent: average. abeg don't stress me",
-"code": "play.call(excellent);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42",
-"other": null
-},
-{
-"id": "wt_e182f6e8b6",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cut4 and called play.give(what=mind:Thing) from j36 from its agenda run-78af48, first seated in run-78af48 j2.",
-"code": "play.give('mind');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w43",
-"other": null
-},
-{
 "id": "wt_82e0e5a273",
 "kind": "state",
 "text": "Play choose life: is this art or real life",
@@ -2488,6 +2468,26 @@
 "run": "run-78af48",
 "card": "j43",
 "other": "mind"
+},
+{
+"id": "wt_8ce6bd962c",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.enemies); play.set('africans', 'seniorboys hello, voice a nasty growl, in the usa by asa seniorboys');",
+"code": "play.receives(cold.enemies); play.set('africans', 'seniorboys hello, voice a nasty growl, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
+"other": null
+},
+{
+"id": "wt_b74addbc1a",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.enemies); play.set('awa', 'dey nau want to be your, / seniorboys — get your money, in the usa by asa seniorboys');",
+"code": "play.receives(cold.enemies); play.set('awa', 'dey nau want to be your, / seniorboys — get your money, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
+"other": null
 }
 ],
 "freaky_freaky": [
@@ -3116,16 +3116,6 @@
 ],
 "laakl": [
 {
-"id": "wf_91560d29a0",
-"kind": "consequence",
-"text": "The laakl leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "diss.interactwith(laakl){ laakl.receives(diss.envelope); laakl.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "diss"
-},
-{
 "id": "wf_dccd47f9fd",
 "kind": "consequence",
 "text": "The laakl leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
@@ -3164,6 +3154,16 @@
 "run": "run-b9b963",
 "card": "w4",
 "other": "bird"
+},
+{
+"id": "wt_eaea9ac412",
+"kind": "state",
+"text": "Laakl give seniorboys: seniorboys hello",
+"code": "laakl.give(seniorboys);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
+"other": null
 }
 ],
 "juniorboys": [
@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_840149fc2c",
-"kind": "consequence",
-"text": "The cleacky now remembers the gam: Gam interacts with cold.",
-"code": "gam.interactwith(cleacky){ cleacky.receives(gam.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "gam"
-},
-{
 "id": "wf_a33fe9d062",
 "kind": "consequence",
 "text": "The cleacky now remembers the sleep: Sleep setdurations 12. (state-only).",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_8dab980054",
+"kind": "consequence",
+"text": "The cleacky now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "diehard.interactwith(cleacky){ cleacky.receives(diehard.adbd); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": "diehard"
 }
 ],
 "laff": [
@@ -15470,6 +15470,16 @@
 "run": "run-cf203b",
 "card": "j57",
 "other": null
+},
+{
+"id": "wt_e081d2379f",
+"kind": "state",
+"text": "Tbu sets pepu: dey nau want to be your",
+"code": "tbu.set('pepu', 'dey nau want to be your');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
+"other": null
 }
 ],
 "esnve": [
@@ -17852,16 +17862,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_7975a3f204",
-"kind": "state",
-"text": "Seniorboys interacts with play.",
-"code": "seniorboys.interactwith(play);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": null
-},
-{
 "id": "wt_a9fd422e2a",
 "kind": "state",
 "text": "Seniorboys give oyedepo: came thru - daz my boy",
@@ -17899,6 +17899,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j43",
+"other": null
+},
+{
+"id": "wt_2806029d87",
+"kind": "state",
+"text": "Seniorboys interacts with play.",
+"code": "seniorboys.interactwith(play);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
 "other": null
 }
 ],
@@ -26736,36 +26746,6 @@
 ],
 "cold": [
 {
-"id": "wt_292a2a65e9",
-"kind": "consequence",
-"text": "ripple: cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
-"code": "cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39",
-"other": null
-},
-{
-"id": "wt_19e4a995be",
-"kind": "state",
-"text": "Cold give spells: are casting on their beats! whew",
-"code": "cold.give(spells);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": null
-},
-{
-"id": "wt_e0f69baf98",
-"kind": "consequence",
-"text": "ripple: cold.receives(africans.stop); cold.set('play', 'this wan no be even content, naira. juniorgirls content');",
-"code": "cold.receives(africans.stop); cold.set('play', 'this wan no be even content, naira. juniorgirls content');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_e2ec62c9d5",
 "kind": "consequence",
 "text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'the people will govern themselves seniorboys, am but e no fit run');",
@@ -26783,6 +26763,36 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j43",
+"other": null
+},
+{
+"id": "wt_299be42fbe",
+"kind": "consequence",
+"text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'seniorboys, make show dem');",
+"code": "cold.receives(seniorboys.bta); cold.set('play', 'seniorboys, make show dem');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
+"other": null
+},
+{
+"id": "wt_a32ff1b828",
+"kind": "consequence",
+"text": "ripple: cold.receives(laakl.seniorboys); cold.set('enemies', 'seniorboys hello, in the usa by asa seniorboys');",
+"code": "cold.receives(laakl.seniorboys); cold.set('enemies', 'seniorboys hello, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
+"other": null
+},
+{
+"id": "wt_60cd98b885",
+"kind": "consequence",
+"text": "ripple: cold.receives(africans.stop); cold.set('enemies', 'dey nau want to be your, in the usa by asa seniorboys');",
+"code": "cold.receives(africans.stop); cold.set('enemies', 'dey nau want to be your, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
 "other": null
 }
 ],
@@ -26840,16 +26850,6 @@
 ],
 "diehard": [
 {
-"id": "wf_9cd3e2ecc2",
-"kind": "consequence",
-"text": "The diehard now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"code": "amebo.interactwith(diehard){ diehard.receives(amebo.b); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "amebo"
-},
-{
 "id": "wf_ff74a42354",
 "kind": "consequence",
 "text": "The diehard now remembers the sleep: Sleep setdurations 12. (state-only).",
@@ -26888,6 +26888,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "dailyloud"
+},
+{
+"id": "wf_90e38f8fe9",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"code": "true.interactwith(diehard){ diehard.receives(true.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "problem": [
@@ -27030,16 +27040,6 @@
 ],
 "africans": [
 {
-"id": "wt_13f6c72ad2",
-"kind": "consequence",
-"text": "ripple: africans.receives(seniorboys.bta); africans.set('stop', 'this wan no be even content, seniorboys, stop talking to strangers');",
-"code": "africans.receives(seniorboys.bta); africans.set('stop', 'this wan no be even content, seniorboys, stop talking to strangers');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_8cdcd9187a",
 "kind": "consequence",
 "text": "ripple: africans.receives(seniorgehs.stop); africans.set('stop', 'am so proud of my dota');",
@@ -27077,6 +27077,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j43",
+"other": null
+},
+{
+"id": "wt_56de001814",
+"kind": "consequence",
+"text": "ripple: africans.receives(tbu.pepu); africans.set('stop', 'dey nau want to be your');",
+"code": "africans.receives(tbu.pepu); africans.set('stop', 'dey nau want to be your');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44",
 "other": null
 }
 ],
@@ -27537,105 +27547,6 @@
 },
 "consequences": [
 {
-"id": "wt_e0f69baf98",
-"ts": "2026-12-17T07:00:25-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.stop); cold.set('play', 'this wan no be even content, naira. juniorgirls content');",
-"text": "ripple: cold.receives(africans.stop); cold.set('play', 'this wan no be even content, naira. juniorgirls content');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
-"id": "wt_cf40725b04",
-"ts": "2026-12-17T07:00:25-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('gam', 'this wan no be even content, seniorboys, naira. juniorgirls content');",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'this wan no be even content, seniorboys, naira. juniorgirls content');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
-"id": "wf_fa9672f799",
-"ts": "2026-12-17T07:00:28-0500",
-"a": "reverse_poverty_capital",
-"b": "cup",
-"code": "reverse_poverty_capital.interactwith(cup){ cup.receives(reverse_poverty_capital.something); }",
-"text": "The cup now remembers the reverse poverty capital: Someone at the projector saw the reverse poverty capital gets tangled up with the bird.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w20"
-},
-{
-"id": "wf_43c48d7829",
-"ts": "2026-12-17T07:03:25-0500",
-"a": "bta",
-"b": "laptop",
-"code": "bta.interactwith(laptop){ laptop.receives(bta.envelope); laptop.remembers(bisola, 'brown envelope'); }",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_b65b1eff82",
-"ts": "2026-12-17T07:09:06-0500",
-"a": "laptop",
-"b": "cleacky",
-"code": "laptop.interactwith(cleacky){ cleacky.receives(laptop.something); }",
-"text": "The cleacky now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
-{
-"id": "wf_11f6f042e0",
-"ts": "2026-12-17T07:10:08-0500",
-"a": "dailyloud",
-"b": "diehard",
-"code": "dailyloud.interactwith(diehard){ diehard.receives(dailyloud.b); }",
-"text": "The diehard now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_a8c27c1b1f",
-"ts": "2026-12-17T07:12:09-0500",
-"a": "bta",
-"b": "problem",
-"code": "bta.interactwith(problem){ problem.receives(bta.envelope); problem.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_1cfb47b9e0 at the problem.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_5553b9a5d3",
-"ts": "2026-12-17T07:16:54-0500",
-"a": "cup",
-"b": "sleep",
-"code": "cup.interactwith(sleep){ sleep.receives(cup.something); }",
-"text": "The sleep now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
-"id": "wt_f0245634d7",
-"ts": "2026-12-17T07:22:45-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(church.plenty); play.set('awa', 'indeed');",
-"text": "ripple: play.receives(church.plenty); play.set('awa', 'indeed');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j41"
-},
-{
 "id": "wf_e414947295",
 "ts": "2026-12-17T07:25:53-0500",
 "a": "two",
@@ -27975,6 +27886,105 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_7b47d3f919",
+"ts": "2026-12-17T22:47:01-0500",
+"a": "bta",
+"b": "sheep",
+"code": "bta.interactwith(sheep){ sheep.receives(bta.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wt_299be42fbe",
+"ts": "2026-12-17T22:51:58-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(seniorboys.bta); cold.set('play', 'seniorboys, make show dem');",
+"text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'seniorboys, make show dem');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44"
+},
+{
+"id": "wt_a32ff1b828",
+"ts": "2026-12-17T22:51:58-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(laakl.seniorboys); cold.set('enemies', 'seniorboys hello, in the usa by asa seniorboys');",
+"text": "ripple: cold.receives(laakl.seniorboys); cold.set('enemies', 'seniorboys hello, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44"
+},
+{
+"id": "wt_8ce6bd962c",
+"ts": "2026-12-17T22:51:58-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.enemies); play.set('africans', 'seniorboys hello, voice a nasty growl, in the usa by asa seniorboys');",
+"text": "ripple: play.receives(cold.enemies); play.set('africans', 'seniorboys hello, voice a nasty growl, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44"
+},
+{
+"id": "wt_56de001814",
+"ts": "2026-12-17T22:51:58-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(tbu.pepu); africans.set('stop', 'dey nau want to be your');",
+"text": "ripple: africans.receives(tbu.pepu); africans.set('stop', 'dey nau want to be your');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44"
+},
+{
+"id": "wt_60cd98b885",
+"ts": "2026-12-17T22:51:58-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(africans.stop); cold.set('enemies', 'dey nau want to be your, in the usa by asa seniorboys');",
+"text": "ripple: cold.receives(africans.stop); cold.set('enemies', 'dey nau want to be your, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44"
+},
+{
+"id": "wt_b74addbc1a",
+"ts": "2026-12-17T22:51:58-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.enemies); play.set('awa', 'dey nau want to be your, / seniorboys — get your money, in the usa by asa seniorboys');",
+"text": "ripple: play.receives(cold.enemies); play.set('awa', 'dey nau want to be your, / seniorboys — get your money, in the usa by asa seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j44"
+},
+{
+"id": "wf_90e38f8fe9",
+"ts": "2026-12-17T22:54:39-0500",
+"a": "true",
+"b": "diehard",
+"code": "true.interactwith(diehard){ diehard.receives(true.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_8dab980054",
+"ts": "2026-12-17T22:55:42-0500",
+"a": "diehard",
+"b": "cleacky",
+"code": "diehard.interactwith(cleacky){ cleacky.receives(diehard.adbd); }",
+"text": "The cleacky now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
 }
 ],
 "memories": [
@@ -28078,5 +28088,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T22:45:02-0500"
+"updated": "2026-12-17T22:55:42-0500"
 }

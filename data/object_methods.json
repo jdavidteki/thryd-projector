@@ -38114,8 +38114,29 @@
     "emoji": "🪗",
     "at": "2026-11-29T12:50:48-05:00"
    },
-   "calls": 6,
+   "calls": 7,
    "titles": [
+    {
+     "title": "seniorboys.interactwith(play)",
+     "emoji": "🐤",
+     "arg": "play",
+     "run": "run-78af48",
+     "job": "j44",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j44): “how to show respect#seniorboys” · “#seniorboys laakl - hello” · “#seniorboys - pepu want to tbu” · “i just want to show you love” · “den dey nau want to be your tfobp”.",
+     "consequence_job": "j45",
+     "resolved": "seniorboys.interactwith(what=pepu:Thing) from j44",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "pepu",
+       "from_run": "run-78af48",
+       "from_job": "j44",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.interactwith(play)",
      "emoji": "🐋",
@@ -38297,6 +38318,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "church.interactwith",
+     "title": "church.interactwith(cold)",
+     "run": "run-78af48",
+     "job": "j41",
+     "at": "2026-12-17T07:22:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "song.interactwith",
+     "title": "song.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
+     "why": "same method"
+    },
+    {
      "id": "play.interactwith",
      "title": "play.interactwith(seniorboys)",
      "run": "run-78af48",
@@ -38310,22 +38347,6 @@
      "run": "run-78af48",
      "job": "j31",
      "at": "2026-12-16T21:28:37-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorgehs.interactwith",
-     "title": "seniorgehs.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j30",
-     "at": "2026-12-16T21:14:30-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "wife.interactwith",
-     "title": "wife.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j28",
-     "at": "2026-12-16T19:57:44-05:00",
      "why": "same method"
     }
    ],
@@ -42235,12 +42256,12 @@
      ],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "seniorboys.receives(what=playjgt:Thing) from j28",
+     "resolved": "seniorboys.receives(what=homo:Thing) from j28",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playjgt",
+       "instance": "homo",
        "from_run": "run-78af48",
        "from_job": "j28",
        "source": "pick"
@@ -55060,12 +55081,12 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "money.set(what=playjgt:Thing) from j28",
+     "resolved": "money.set(what=homo:Thing) from j28",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playjgt",
+       "instance": "homo",
        "from_run": "run-78af48",
        "from_job": "j28",
        "source": "pick"
@@ -89163,15 +89184,15 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "wife.interactwith(act=stop:Action) from j26",
+     "resolved": "wife.interactwith(act=play:Action) from j21",
      "injected": [
       {
        "param": "act",
        "class": "Action",
-       "instance": "stop",
-       "from_run": "run-78af48",
-       "from_job": "j26",
-       "source": "pick"
+       "instance": "play",
+       "from_run": "run-788e05",
+       "from_job": "j21",
+       "source": "original"
       }
      ]
     }
@@ -90362,15 +90383,15 @@
      "tweets": [],
      "consequence": "no vess abeg\" and \"number 1 song in the world, mehn!\".",
      "consequence_job": "j39",
-     "resolved": "song.interactwith(act=play:Action) from j38",
+     "resolved": "song.interactwith(act=play:Action) from j21",
      "injected": [
       {
        "param": "act",
        "class": "Action",
        "instance": "play",
-       "from_run": "run-78af48",
-       "from_job": "j38",
-       "source": "pick"
+       "from_run": "run-788e05",
+       "from_job": "j21",
+       "source": "original"
       }
      ]
     }
@@ -90490,6 +90511,192 @@
      "run": "run-3a15d2",
      "job": "j12",
      "at": "2026-12-05T00:51:22-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "laakl.give": {
+   "object": "laakl",
+   "method": "give",
+   "args": [
+    "seniorboys"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j44",
+    "card": "w44",
+    "title": "laakl.give(seniorboys)",
+    "emoji": "🐉",
+    "at": "2026-12-17T22:51:58-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "laakl.give(seniorboys)",
+     "emoji": "🐉",
+     "arg": "seniorboys",
+     "run": "run-78af48",
+     "job": "j44",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j44): “how to show respect#seniorboys” · “#seniorboys laakl - hello” · “#seniorboys - pepu want to tbu” · “i just want to show you love” · “den dey nau want to be your tfobp”.",
+     "consequence_job": "j45",
+     "resolved": "laakl.give(who=seniorboys:Person) from j44",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorboys",
+       "from_run": "run-78af48",
+       "from_job": "j44",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "seniorboys",
+      "first_run": "run-788e05",
+      "first_job": "j17"
+     }
+    ],
+    "text": "give(who: Person)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "cold.give",
+     "title": "cold.give(spells)",
+     "run": "run-78af48",
+     "job": "j40",
+     "at": "2026-12-17T07:00:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(oyedepo)",
+     "run": "run-78af48",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cold.give",
+     "title": "cold.give(nnb)",
+     "run": "run-78af48",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.give",
+     "title": "seniorgehs.give(uncle)",
+     "run": "run-78af48",
+     "job": "j32",
+     "at": "2026-12-16T21:43:17-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-78af48"
+  },
+  "tbu.set": {
+   "object": "tbu",
+   "method": "set",
+   "args": [
+    "pepu"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j44",
+    "card": "w44",
+    "title": "tbu.set(pepu)",
+    "emoji": "🦕",
+    "at": "2026-12-17T22:51:58-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "tbu.set(pepu)",
+     "emoji": "🦕",
+     "arg": "pepu",
+     "run": "run-78af48",
+     "job": "j44",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j44): “how to show respect#seniorboys” · “#seniorboys laakl - hello” · “#seniorboys - pepu want to tbu” · “i just want to show you love” · “den dey nau want to be your tfobp”.",
+     "consequence_job": "j45",
+     "resolved": "tbu.set(what=pepu:Thing) from j44",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "pepu",
+       "from_run": "run-78af48",
+       "from_job": "j44",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "pepu",
+      "first_run": "run-78af48",
+      "first_job": "j44"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "money.set",
+     "title": "money.set(taomm)",
+     "run": "run-78af48",
+     "job": "j43",
+     "at": "2026-12-17T22:18:07-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(content)",
+     "run": "run-78af48",
+     "job": "j40",
+     "at": "2026-12-17T07:00:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.set",
+     "title": "god.set(nnb)",
+     "run": "run-78af48",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(nnb)",
+     "run": "run-78af48",
+     "job": "j36",
+     "at": "2026-12-17T05:50:22-05:00",
      "why": "same method"
     }
    ],
@@ -95336,11 +95543,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -95414,8 +95621,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -96420,6 +96627,9 @@
   "la": [
    "la.pooohhhh"
   ],
+  "laakl": [
+   "laakl.give"
+  ],
   "ladies": [
    "ladies.taking"
   ],
@@ -96727,9 +96937,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -97548,6 +97758,9 @@
   "taraji": [
    "taraji.measure"
   ],
+  "tbu": [
+   "tbu.set"
+  ],
   "tea_bread_everyday_figure": [
    "person.rest"
   ],
@@ -97797,9 +98010,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -98093,6 +98306,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -98812,6 +99027,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -99359,6 +99576,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -103870,6 +104089,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -106476,6 +106697,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -107668,6 +107891,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -108218,6 +108443,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -109305,6 +109532,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -111635,6 +111864,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -112177,6 +112408,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -124489,6 +124722,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -124573,6 +124808,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -126328,6 +126565,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -128737,6 +128976,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -129202,6 +129443,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -129551,6 +129794,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -130153,6 +130398,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -134016,6 +134263,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -134623,6 +134872,8 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -135522,6 +135773,8 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "tbu.set",
+     "laakl.give",
      "play.choose",
      "song.interactwith",
      "hfsn.receives",
@@ -137719,7 +137972,9 @@
     "cold.whisper",
     "hfsn.receives",
     "song.interactwith",
-    "play.choose"
+    "play.choose",
+    "laakl.give",
+    "tbu.set"
    ]
   },
   "run-7c51d3": {
@@ -138890,7 +139145,9 @@
     "cold.whisper",
     "hfsn.receives",
     "song.interactwith",
-    "play.choose"
+    "play.choose",
+    "laakl.give",
+    "tbu.set"
    ],
    "runs": [
     "run-78af48"
@@ -147796,6 +148053,9 @@
   "la": [
    "la.pooohhhh"
   ],
+  "laakl": [
+   "laakl.give"
+  ],
   "ladies": [
    "ladies.taking"
   ],
@@ -148542,6 +148802,9 @@
   ],
   "taraji": [
    "taraji.measure"
+  ],
+  "tbu": [
+   "tbu.set"
   ],
   "tell": [
    "tell.say"
@@ -149617,6 +149880,8 @@
   "gam": [],
   "bomb": [],
   "hfsn": [],
+  "laakl": [],
+  "tbu": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -150196,6 +150461,7 @@
    "hfsn",
    "juniorboys",
    "juniorgirls",
+   "laakl",
    "libs",
    "men",
    "money",
@@ -150209,6 +150475,7 @@
    "shu",
    "sister",
    "song",
+   "tbu",
    "tnf",
    "water",
    "wdidn",
@@ -150450,5 +150717,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-17T22:51:56-05:00"
+ "updated": "2026-12-17T23:01:37-05:00"
 }
