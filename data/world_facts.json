@@ -26578,16 +26578,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_f52f6d18cc",
-"kind": "consequence",
-"text": "The actionfilms now remembers the seat: The seat now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "seat.interactwith(actionfilms){ actionfilms.receives(seat.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "seat"
-},
-{
 "id": "wf_f8f10540a4",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
@@ -26626,6 +26616,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "dailyloud"
+},
+{
+"id": "wf_21a482e127",
+"kind": "consequence",
+"text": "The actionfilms now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"code": "cup.interactwith(actionfilms){ actionfilms.receives(cup.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53",
+"other": "cup"
 }
 ],
 "sleep": [
@@ -26902,16 +26902,6 @@
 ],
 "problem": [
 {
-"id": "wf_f7df5f958c",
-"kind": "consequence",
-"text": "The problem now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"code": "bird.interactwith(problem){ problem.receives(bird.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "bird"
-},
-{
 "id": "wf_62bf765843",
 "kind": "consequence",
 "text": "The problem now remembers the sleep: Sleep setdurations 12. (state-only).",
@@ -26950,6 +26940,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_14c3f22a01",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_1cfb47b9e0 at the problem.",
+"code": "true.interactwith(problem){ problem.receives(true.envelope); problem.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "people": [
@@ -27547,28 +27547,6 @@
 },
 "consequences": [
 {
-"id": "wt_e2ec62c9d5",
-"ts": "2026-12-17T07:36:16-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorboys.bta); cold.set('play', 'the people will govern themselves seniorboys, am but e no fit run');",
-"text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'the people will govern themselves seniorboys, am but e no fit run');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42"
-},
-{
-"id": "wt_29b053eca0",
-"ts": "2026-12-17T07:36:16-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'the people will govern themselves seniorboys, am but e no fit run');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'the people will govern themselves seniorboys, am but e no fit run');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42"
-},
-{
 "id": "wt_8cdcd9187a",
 "ts": "2026-12-17T07:36:16-0500",
 "a": null,
@@ -27985,6 +27963,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_14c3f22a01",
+"ts": "2026-12-17T23:08:08-0500",
+"a": "true",
+"b": "problem",
+"code": "true.interactwith(problem){ problem.receives(true.envelope); problem.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_1cfb47b9e0 at the problem.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_21a482e127",
+"ts": "2026-12-17T23:10:07-0500",
+"a": "cup",
+"b": "actionfilms",
+"code": "cup.interactwith(actionfilms){ actionfilms.receives(cup.something); }",
+"text": "The actionfilms now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53"
 }
 ],
 "memories": [
@@ -28088,5 +28088,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T23:01:24-0500"
+"updated": "2026-12-17T23:10:07-0500"
 }
