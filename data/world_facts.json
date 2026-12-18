@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_e414947295",
-"kind": "consequence",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "two.interactwith(cup){ cup.receives(two.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_9cc17a9bba",
 "kind": "consequence",
 "text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": "actionfilms"
+},
+{
+"id": "wf_f22e7ca17a",
+"kind": "consequence",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(cup){ cup.receives(true.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 },
 {
 "id": "wt_9a530635c7",
@@ -26890,16 +26890,6 @@
 ],
 "diehard": [
 {
-"id": "wf_6c33750c53",
-"kind": "consequence",
-"text": "The diehard now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"code": "cup.interactwith(diehard){ diehard.receives(cup.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53",
-"other": "cup"
-},
-{
 "id": "wf_11f6f042e0",
 "kind": "consequence",
 "text": "The diehard now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
@@ -26938,6 +26928,16 @@
 "run": "run-78af48",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_b51b4ff0c1",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"code": "bta.interactwith(diehard){ diehard.receives(bta.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "problem": [
@@ -27609,28 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_41cd7a8f7f",
-"ts": "2026-12-18T01:39:18-0500",
-"a": null,
-"b": "bomb",
-"code": "bomb.receives(jesus.cut4); bomb.set('cut4', 'can\\'t dance to save her life');",
-"text": "ripple: bomb.receives(jesus.cut4); bomb.set('cut4', 'can\\'t dance to save her life');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j50"
-},
-{
-"id": "wt_c90be1a110",
-"ts": "2026-12-18T01:39:18-0500",
-"a": null,
-"b": "cash",
-"code": "cash.receives(bomb.cut4); cash.set('cut4', 'can\\'t dance to save her life');",
-"text": "ripple: cash.receives(bomb.cut4); cash.set('cut4', 'can\\'t dance to save her life');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j50"
-},
-{
 "id": "wt_9766f471b9",
 "ts": "2026-12-18T01:39:18-0500",
 "a": null,
@@ -28047,6 +28025,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w48"
+},
+{
+"id": "wf_f22e7ca17a",
+"ts": "2026-12-18T15:21:51-0500",
+"a": "true",
+"b": "cup",
+"code": "true.interactwith(cup){ cup.receives(true.envelope); cup.remembers(bisola, 'brown envelope'); }",
+"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_b51b4ff0c1",
+"ts": "2026-12-18T15:22:54-0500",
+"a": "bta",
+"b": "diehard",
+"code": "bta.interactwith(diehard){ diehard.receives(bta.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T15:19:50-0500"
+"updated": "2026-12-18T15:22:54-0500"
 }
