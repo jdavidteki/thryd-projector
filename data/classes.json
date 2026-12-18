@@ -111,8 +111,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1086,
-   "arg_instances": 610,
+   "instances": 1087,
+   "arg_instances": 611,
    "parent": null,
    "chain": [
     "Thing"
@@ -130,12 +130,12 @@
   "Quantity": {
    "param": "amount",
    "methods": [
+    "give",
     "above",
-    "add",
-    "call"
+    "add"
    ],
-   "instances": 14,
-   "arg_instances": 14,
+   "instances": 15,
+   "arg_instances": 15,
    "parent": "Thing",
    "chain": [
     "Quantity",
@@ -3081,12 +3081,12 @@
   "cap": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-b9b963",
+   "first_run": "run-0bd7c0",
    "first_job": null,
    "source": "stage",
    "runs": [
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-2eb42d",
@@ -3955,8 +3955,8 @@
    "runs": [
     "run-2eb42d",
     "run-10dc",
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-0ae93c"
@@ -9438,12 +9438,12 @@
   "lamp": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-b9b963",
+   "first_run": "run-0bd7c0",
    "first_job": null,
    "source": "stage",
    "runs": [
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-2eb42d",
@@ -10521,12 +10521,12 @@
   "matches": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-b9b963",
+   "first_run": "run-0bd7c0",
    "first_job": null,
    "source": "stage",
    "runs": [
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-2eb42d",
@@ -14702,12 +14702,12 @@
   "sheet": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-b9b963",
+   "first_run": "run-0bd7c0",
    "first_job": null,
    "source": "stage",
    "runs": [
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-2eb42d",
@@ -15301,12 +15301,12 @@
   "speaker": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-b9b963",
+   "first_run": "run-0bd7c0",
    "first_job": null,
    "source": "stage",
    "runs": [
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-2eb42d",
@@ -15551,12 +15551,12 @@
   "streetlight": {
    "class": "Thing",
    "cue": "default",
-   "first_run": "run-b9b963",
+   "first_run": "run-0bd7c0",
    "first_job": null,
    "source": "stage",
    "runs": [
-    "run-b9b963",
     "run-0bd7c0",
+    "run-b9b963",
     "run-9e3e84",
     "run-dfd59e",
     "run-2eb42d",
@@ -16911,6 +16911,17 @@
    ],
    "tweets": []
   },
+  "transition": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-78af48",
+   "first_job": "j46",
+   "source": "pick",
+   "runs": [
+    "run-78af48"
+   ],
+   "tweets": []
+  },
   "translated": {
    "class": "Thing",
    "cue": "default",
@@ -18028,6 +18039,17 @@
      "year": "2024"
     }
    ]
+  },
+  "whole": {
+   "class": "Quantity",
+   "cue": "word",
+   "first_run": "run-78af48",
+   "first_job": "j46",
+   "source": "pick",
+   "runs": [
+    "run-78af48"
+   ],
+   "tweets": []
   },
   "why": {
    "class": "Thing",
@@ -25142,30 +25164,6 @@
   ],
   "run-78af48": [
    [
-    "uncle",
-    "Person",
-    "j32",
-    "pick"
-   ],
-   [
-    "playgam",
-    "Thing",
-    "j32",
-    "pick"
-   ],
-   [
-    "naira",
-    "Thing",
-    "j33",
-    "pick"
-   ],
-   [
-    "pls",
-    "Thing",
-    "j33",
-    "pick"
-   ],
-   [
     "coldhantiiieee",
     "Thing",
     "j33",
@@ -25301,6 +25299,30 @@
     "play",
     "Action",
     "j45",
+    "pick"
+   ],
+   [
+    "playgam",
+    "Thing",
+    "j46",
+    "pick"
+   ],
+   [
+    "transition",
+    "Thing",
+    "j46",
+    "pick"
+   ],
+   [
+    "africans",
+    "Thing",
+    "j46",
+    "pick"
+   ],
+   [
+    "whole",
+    "Quantity",
+    "j46",
     "pick"
    ],
    [
@@ -28451,6 +28473,7 @@
   "laakl.give": "give(who: Person)",
   "tbu.set": "set(what: Thing)",
   "pastor.interactwith": "interactwith(act: Action)",
+  "africans.give": "give(amount: Quantity)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -29398,7 +29421,9 @@
    "zuzu"
   ],
   "run-78af48": [
+   "africans",
    "bomb",
+   "brother",
    "cash",
    "church",
    "cold",
@@ -29715,5 +29740,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-17T23:19:12-05:00"
+ "updated": "2026-12-18T00:01:41-05:00"
 }
