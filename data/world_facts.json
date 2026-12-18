@@ -26838,16 +26838,6 @@
 ],
 "amebo": [
 {
-"id": "wf_5dbe754bd6",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
-"code": "true.interactwith(amebo){ amebo.receives(true.envelope); amebo.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_13ca0db1a1",
 "kind": "consequence",
 "text": "The amebo now remembers the bed: Bed give seniorgehs: should it go.",
@@ -26886,6 +26876,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_d3923a6181",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
+"code": "seat.interactwith(amebo){ amebo.receives(seat.envelope); amebo.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "diehard": [
@@ -27609,17 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_9766f471b9",
-"ts": "2026-12-18T01:39:18-0500",
-"a": null,
-"b": "church",
-"code": "church.receives(cash.cut4); church.set('plenty', 'can\\'t dance to save her life');",
-"text": "ripple: church.receives(cash.cut4); church.set('plenty', 'can\\'t dance to save her life');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j50"
-},
-{
 "id": "wt_219037c021",
 "ts": "2026-12-18T01:39:18-0500",
 "a": null,
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_d3923a6181",
+"ts": "2026-12-18T15:29:33-0500",
+"a": "seat",
+"b": "amebo",
+"code": "seat.interactwith(amebo){ amebo.receives(seat.envelope); amebo.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T15:22:54-0500"
+"updated": "2026-12-18T15:29:33-0500"
 }
