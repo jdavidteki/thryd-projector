@@ -26870,16 +26870,6 @@
 ],
 "diehard": [
 {
-"id": "wf_ff74a42354",
-"kind": "consequence",
-"text": "The diehard now remembers the sleep: Sleep setdurations 12. (state-only).",
-"code": "sleep.interactwith(diehard){ diehard.receives(sleep.dc); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "sleep"
-},
-{
 "id": "wf_fbbccedc91",
 "kind": "consequence",
 "text": "The diehard now remembers the sessy: Sessy sets fat: nyash to waist proportion. laawwddd sessy.",
@@ -26918,6 +26908,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_3927a8edee",
+"kind": "consequence",
+"text": "The diehard now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(diehard){ diehard.receives(chair.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32",
+"other": "chair"
 }
 ],
 "problem": [
@@ -27567,17 +27567,6 @@
 },
 "consequences": [
 {
-"id": "wf_8dab980054",
-"ts": "2026-12-17T22:55:42-0500",
-"a": "diehard",
-"b": "cleacky",
-"code": "diehard.interactwith(cleacky){ cleacky.receives(diehard.adbd); }",
-"text": "The cleacky now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4"
-},
-{
 "id": "wf_5ca79cb08c",
 "ts": "2026-12-17T23:01:24-0500",
 "a": "seat",
@@ -28005,6 +27994,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j48"
+},
+{
+"id": "wf_3927a8edee",
+"ts": "2026-12-18T00:55:47-0500",
+"a": "chair",
+"b": "diehard",
+"code": "chair.interactwith(diehard){ diehard.receives(chair.something); }",
+"text": "The diehard now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32"
 }
 ],
 "memories": [
@@ -28108,5 +28108,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T00:53:51-0500"
+"updated": "2026-12-18T00:55:48-0500"
 }
