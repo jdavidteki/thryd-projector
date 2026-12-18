@@ -2926,16 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wf_129b12b62f",
-"kind": "consequence",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_jan.interactwith(cell_phone){ cell_phone.receives(notnotnotnotyn_jan.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6",
-"other": "notnotnotnotyn_jan"
-},
-{
 "id": "wt_f3c9ebc81e",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cell phone and called cell_phone.set(what=playafricans:Thing) from j42, first seated in run-ff3591 j21.",
@@ -2964,6 +2954,16 @@
 "run": "run-78af48",
 "card": "j43",
 "other": "playafricans"
+},
+{
+"id": "wf_d9deb7e018",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "two.interactwith(cell_phone){ cell_phone.receives(two.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 },
 {
 "id": "wt_775c701ecb",
@@ -27609,17 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_cea3d34da2",
-"ts": "2026-12-18T00:53:23-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.stop); cold.set('play', 'celebration syndrome seniorboys, this wan no be even content');",
-"text": "ripple: cold.receives(africans.stop); cold.set('play', 'celebration syndrome seniorboys, this wan no be even content');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j48"
-},
-{
 "id": "wt_43d0a02a45",
 "ts": "2026-12-18T00:53:23-0500",
 "a": null,
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_d9deb7e018",
+"ts": "2026-12-18T06:58:57-0500",
+"a": "two",
+"b": "cell_phone",
+"code": "two.interactwith(cell_phone){ cell_phone.receives(two.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T06:53:11-0500"
+"updated": "2026-12-18T06:58:57-0500"
 }
