@@ -26588,16 +26588,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_b98d1f847d",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
-"code": "true.interactwith(actionfilms){ actionfilms.receives(true.envelope); actionfilms.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_326d675988",
 "kind": "consequence",
 "text": "The actionfilms now remembers the gam: Gam interacts with cold.",
@@ -26636,6 +26626,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_b7fa2c4cec",
+"kind": "consequence",
+"text": "The actionfilms now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"code": "laptop.interactwith(actionfilms){ actionfilms.receives(laptop.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48",
+"other": "laptop"
 }
 ],
 "sleep": [
@@ -27557,17 +27557,6 @@
 },
 "consequences": [
 {
-"id": "wt_fdc3ac8c7a",
-"ts": "2026-12-17T22:18:08-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.life); africans.set('stop', 'is this art or real life');",
-"text": "ripple: africans.receives(play.life); africans.set('stop', 'is this art or real life');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43"
-},
-{
 "id": "wt_1a20db5d25",
 "ts": "2026-12-17T22:18:08-0500",
 "a": null,
@@ -27995,6 +27984,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j46"
+},
+{
+"id": "wf_b7fa2c4cec",
+"ts": "2026-12-18T00:10:07-0500",
+"a": "laptop",
+"b": "actionfilms",
+"code": "laptop.interactwith(actionfilms){ actionfilms.receives(laptop.something); }",
+"text": "The actionfilms now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48"
 }
 ],
 "memories": [
@@ -28098,5 +28098,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T00:01:35-0500"
+"updated": "2026-12-18T00:10:07-0500"
 }
