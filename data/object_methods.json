@@ -39593,15 +39593,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j35): ““you called out to us for so many nights” she started” · “#seniorboys - e snash am but e no fit run”.",
      "consequence_job": "j36",
-     "resolved": "seniorboys.set(what=snash:Thing) from j35",
+     "resolved": "seniorboys.set(what=efcc:Thing) from j34",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "snash",
+       "instance": "efcc",
        "from_run": "run-78af48",
-       "from_job": "j35",
-       "source": "pick"
+       "from_job": "j34",
+       "source": "typed"
       }
      ]
     },
@@ -39614,15 +39614,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j34): “even the sin sef, i no even sabi commit am #seniorboys” · “there will be plenty bumbum on #sessy.",
      "consequence_job": "j35",
-     "resolved": "seniorboys.set(what=plenty:Thing) from j34",
+     "resolved": "seniorboys.set(what=efcc:Thing) from j34",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "plenty",
+       "instance": "efcc",
        "from_run": "run-78af48",
        "from_job": "j34",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -51489,7 +51489,8 @@
     "funmi.draughtsman",
     "love.joke",
     "agbada.grok",
-    "play.awa"
+    "play.awa",
+    "africans.stop"
    ],
    "runs": [
     "run-10dc",
@@ -51506,8 +51507,29 @@
     "emoji": "🗝️",
     "at": "2026-12-01T23:16:55-05:00"
    },
-   "calls": 6,
+   "calls": 7,
    "titles": [
+    {
+     "title": "juniorboys.receives(africans.stop)",
+     "emoji": "🫘",
+     "arg": "africans.stop",
+     "run": "run-78af48",
+     "job": "j49",
+     "tweets": [],
+     "consequence": "#juniorboys -- alaseju” · “#sessyiae — this is not even content” · “now he don get the job, people noh dey suffer like this” · “so - that they won't have to play you”.",
+     "consequence_job": "j50",
+     "resolved": "juniorboys.receives(what=africansstop:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "africansstop",
+       "from_run": "run-78af48",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "juniorboys.receives(play.awa)",
      "emoji": "🪼",
@@ -51708,6 +51730,22 @@
    "prior": [
     {
      "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.gam)",
+     "run": "run-78af48",
+     "job": "j47",
+     "at": "2026-12-18T00:44:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(play.awa)",
+     "run": "run-78af48",
+     "job": "j45",
+     "at": "2026-12-17T23:18:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
      "title": "seniorboys.receives(play.awa)",
      "run": "run-78af48",
      "job": "j43",
@@ -51720,22 +51758,6 @@
      "run": "run-78af48",
      "job": "j42",
      "at": "2026-12-17T07:36:16-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorgehs.receives",
-     "title": "seniorgehs.receives(cold.enemies)",
-     "run": "run-78af48",
-     "job": "j39",
-     "at": "2026-12-17T06:46:13-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.receives",
-     "title": "god.receives(play.awa)",
-     "run": "run-78af48",
-     "job": "j38",
-     "at": "2026-12-17T06:23:53-05:00",
      "why": "same method"
     }
    ],
@@ -86221,7 +86243,8 @@
     "awa",
     "aih",
     "juniorgirls",
-    "zush"
+    "zush",
+    "longing"
    ],
    "runs": [
     "run-78af48"
@@ -86234,8 +86257,29 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "play.give(longing)",
+     "emoji": "🍠",
+     "arg": "longing",
+     "run": "run-78af48",
+     "job": "j49",
+     "tweets": [],
+     "consequence": "#juniorboys -- alaseju” · “#sessyiae — this is not even content” · “now he don get the job, people noh dey suffer like this” · “so - that they won't have to play you”.",
+     "consequence_job": "j50",
+     "resolved": "play.give(what=africansstop:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "africansstop",
+       "from_run": "run-78af48",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(zush)",
      "emoji": "🪨",
@@ -86387,35 +86431,35 @@
    "receiver_class": "Action",
    "prior": [
     {
+     "id": "cold.give",
+     "title": "cold.give(seniorboys)",
+     "run": "run-78af48",
+     "job": "j48",
+     "at": "2026-12-18T00:53:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "africans.give",
+     "title": "africans.give(whole)",
+     "run": "run-78af48",
+     "job": "j46",
+     "at": "2026-12-18T00:01:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.give",
+     "title": "play.give(zush)",
+     "run": "run-78af48",
+     "job": "j45",
+     "at": "2026-12-17T23:18:29-05:00",
+     "why": "same method"
+    },
+    {
      "id": "laakl.give",
      "title": "laakl.give(seniorboys)",
      "run": "run-78af48",
      "job": "j44",
      "at": "2026-12-17T22:51:58-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "cold.give",
-     "title": "cold.give(spells)",
-     "run": "run-78af48",
-     "job": "j40",
-     "at": "2026-12-17T07:00:24-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.give",
-     "title": "seniorboys.give(oyedepo)",
-     "run": "run-78af48",
-     "job": "j39",
-     "at": "2026-12-17T06:46:13-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "cold.give",
-     "title": "cold.give(nnb)",
-     "run": "run-78af48",
-     "job": "j38",
-     "at": "2026-12-17T06:23:53-05:00",
      "why": "same method"
     }
    ],
@@ -88029,8 +88073,29 @@
     "emoji": "💡",
     "at": "2026-12-15T07:43:10-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "play.interactwith(africans)",
+     "emoji": "🥨",
+     "arg": "africans",
+     "run": "run-78af48",
+     "job": "j49",
+     "tweets": [],
+     "consequence": "#juniorboys -- alaseju” · “#sessyiae — this is not even content” · “now he don get the job, people noh dey suffer like this” · “so - that they won't have to play you”.",
+     "consequence_job": "j50",
+     "resolved": "play.interactwith(what=africansstop:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "africansstop",
+       "from_run": "run-78af48",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.interactwith(cold)",
      "emoji": "🌽",
@@ -88159,19 +88224,19 @@
    "receiver_class": "Action",
    "prior": [
     {
+     "id": "play.interactwith",
+     "title": "play.interactwith(cold)",
+     "run": "run-78af48",
+     "job": "j48",
+     "at": "2026-12-18T00:53:22-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorgehs.interactwith",
      "title": "seniorgehs.interactwith(play)",
      "run": "run-78af48",
      "job": "j47",
      "at": "2026-12-18T00:44:47-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.interactwith",
-     "title": "play.interactwith(africans)",
-     "run": "run-78af48",
-     "job": "j46",
-     "at": "2026-12-18T00:01:14-05:00",
      "why": "same method"
     },
     {
@@ -89146,15 +89211,15 @@
      "tweets": [],
      "consequence": "don't tell my church people” · “it was when we got to church”.",
      "consequence_job": "j35",
-     "resolved": "church.receives(what=plenty:Thing) from j34",
+     "resolved": "church.receives(what=efcc:Thing) from j34",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "plenty",
+       "instance": "efcc",
        "from_run": "run-78af48",
        "from_job": "j34",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -89972,15 +90037,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j34): “even the sin sef, i no even sabi commit am #seniorboys” · “there will be plenty bumbum on #sessy.",
      "consequence_job": "j35",
-     "resolved": "church.remembers(what=plenty:Thing) from j34",
+     "resolved": "church.remembers(what=efcc:Thing) from j34",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "plenty",
+       "instance": "efcc",
        "from_run": "run-78af48",
        "from_job": "j34",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -90087,15 +90152,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j35): ““you called out to us for so many nights” she started” · “#seniorboys - e snash am but e no fit run”.",
      "consequence_job": "j36",
-     "resolved": "play.call(what=nights:Thing) from j35",
+     "resolved": "play.call(what=efcc:Thing) from j34",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "nights",
+       "instance": "efcc",
        "from_run": "run-78af48",
-       "from_job": "j35",
-       "source": "pick"
+       "from_job": "j34",
+       "source": "typed"
       }
      ]
     }
@@ -95987,10 +96052,10 @@
   ],
   "cooler_subject": [
    "cup.setname",
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -97380,9 +97445,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -151305,5 +151370,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-18T01:10:13-05:00"
+ "updated": "2026-12-18T01:11:12-05:00"
 }
