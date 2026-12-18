@@ -12314,16 +12314,6 @@
 ],
 "person": [
 {
-"id": "wt_d32b11bcc8",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn apr figure and called person.rest(what=playafricans:Thing) from j42, first seated in run-788e05 j4.",
-"code": "person.rest('playafricans');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w43",
-"other": null
-},
-{
 "id": "wt_21f724da87",
 "kind": "func_call",
 "text": "Someone at the projector tapped the notnotnotnotyn oct figure and called person.rest(what=playafricans:Thing) from j42, first seated in run-788e05 j4.",
@@ -12361,6 +12351,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j52",
+"other": null
+},
+{
+"id": "wt_bb4f54a696",
+"kind": "note",
+"text": "Person stops for lait: a pause in what they were doing.",
+"code": "person.rest('lait');",
+"author": "cos",
+"run": "run-78af48",
+"card": "w52",
 "other": null
 }
 ],
@@ -21988,16 +21988,6 @@
 ],
 "brother": [
 {
-"id": "wt_01dfe73adc",
-"kind": "func_call",
-"text": "The brother hears it (because person.rest(what=lifemid:Thing) from j22).",
-"code": "brother.hears(person, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_1d84f338ae",
 "kind": "func_call",
 "text": "The brother hears it (because person.rest(what=lifemid:Thing) from j22).",
@@ -22033,6 +22023,16 @@
 "text": "The brother hears it (because person.rest(what=lait:Thing) from j51).",
 "code": "brother.hears(notnotnotnotyn_may_figure, 'rest');",
 "author": "projector",
+"run": "run-78af48",
+"card": "w52",
+"other": null
+},
+{
+"id": "wt_51a0d1b8bc",
+"kind": "note",
+"text": "The brother hears it, because person.rest(lait) from j51.",
+"code": "brother.remembers('The brother hears it, because');",
+"author": "cos",
 "run": "run-78af48",
 "card": "w52",
 "other": null
@@ -26670,16 +26670,6 @@
 ],
 "sleep": [
 {
-"id": "wf_3777aa8e10",
-"kind": "consequence",
-"text": "The sleep now remembers the saturday: saturday and gam are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"code": "saturday.interactwith(sleep){ sleep.receives(saturday.f); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16",
-"other": "saturday"
-},
-{
 "id": "wf_5553b9a5d3",
 "kind": "consequence",
 "text": "The sleep now remembers the cup: Cup setname two: handled the cutlasses at a time.",
@@ -26718,6 +26708,16 @@
 "run": "run-78af48",
 "card": "j5",
 "other": "problem"
+},
+{
+"id": "wf_587f8748f3",
+"kind": "consequence",
+"text": "The sleep now remembers the gam: Gam interacts with cold.",
+"code": "gam.interactwith(sleep){ sleep.receives(gam.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "gam"
 }
 ],
 "heart": [
@@ -27522,16 +27522,6 @@
 ],
 "bomb": [
 {
-"id": "wt_e0df9d3019",
-"kind": "func_call",
-"text": "The bomb hears it (because play.give(what=mind:Thing) from j36).",
-"code": "bomb.hears(cut4, 'give');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w43",
-"other": null
-},
-{
 "id": "wt_063ede28cc",
 "kind": "func_call",
 "text": "The bomb hears it (because cell_phone.set(what=playafricans:Thing) from j42).",
@@ -27567,6 +27557,16 @@
 "text": "The bomb hears it (because person.rest(what=lait:Thing) from j51).",
 "code": "bomb.hears(notnotnotnotyn_may_figure, 'rest');",
 "author": "projector",
+"run": "run-78af48",
+"card": "w52",
+"other": null
+},
+{
+"id": "wt_ad87d3fe1c",
+"kind": "note",
+"text": "The bomb hears it, because person.rest(lait) from j51.",
+"code": "bomb.remembers('The bomb hears it, because');",
+"author": "cos",
 "run": "run-78af48",
 "card": "w52",
 "other": null
@@ -27608,17 +27608,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_52535e9cdc",
-"ts": "2026-12-18T01:10:13-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(play.heavy); cold.set('play', 'people noh dey suffer like this, the people will govern themselves seniorboys');",
-"text": "ripple: cold.receives(play.heavy); cold.set('play', 'people noh dey suffer like this, the people will govern themselves seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j49"
-},
 {
 "id": "wf_0471d0a76f",
 "ts": "2026-12-18T01:12:05-0500",
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_587f8748f3",
+"ts": "2026-12-18T10:33:03-0500",
+"a": "gam",
+"b": "sleep",
+"code": "gam.interactwith(sleep){ sleep.receives(gam.something); }",
+"text": "The sleep now remembers the gam: Gam interacts with cold.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T10:01:18-0500"
+"updated": "2026-12-18T10:33:03-0500"
 }
