@@ -63650,7 +63650,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "8d7ad1a05a",
+   "head": "6d65ccf84d",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -64152,7 +64152,7 @@
      }
     },
     {
-     "id": "2e31ea1f7b",
+     "id": "4ebe046c32",
      "parent": "79c8cd9256",
      "branch": "run-78af48",
      "job": "j6",
@@ -64624,9 +64624,25 @@
         "code": "bta.interactwith(cup){ cup.receives(bta.envelope); cup.remembers(bisola, 'brown envelope'); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_6c58b78aa2",
+        "object": "bus",
+        "kind": "consequence",
+        "code": "two.interactwith(bus){ bus.receives(two.envelope); bus.remembers(bisola, 'brown envelope'); }",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wf_c7cd78b0c5",
+        "object": "cooler",
+        "kind": "consequence",
+        "code": "seat.interactwith(cooler){ cooler.receives(seat.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 58,
+      "facts_total": 60,
       "functions": [
        {
         "func": "handles.interactwith",
@@ -64643,8 +64659,8 @@
      }
     },
     {
-     "id": "b197e229f5",
-     "parent": "2e31ea1f7b",
+     "id": "d6e7993be0",
+     "parent": "4ebe046c32",
      "branch": "run-78af48",
      "job": "j7",
      "at": "2026-12-16T07:01:27-0500",
@@ -64675,8 +64691,8 @@
      }
     },
     {
-     "id": "141d0f7a21",
-     "parent": "b197e229f5",
+     "id": "869829e4eb",
+     "parent": "d6e7993be0",
      "branch": "run-78af48",
      "job": "j8",
      "at": "2026-12-15T02:54:15-05:00",
@@ -64792,8 +64808,8 @@
      }
     },
     {
-     "id": "ba02f8864e",
-     "parent": "141d0f7a21",
+     "id": "bb10228179",
+     "parent": "869829e4eb",
      "branch": "run-78af48",
      "job": "j9",
      "at": "2026-12-15T03:08:12-05:00",
@@ -64851,8 +64867,8 @@
      }
     },
     {
-     "id": "5df8e9d2c7",
-     "parent": "ba02f8864e",
+     "id": "f2da6a059a",
+     "parent": "bb10228179",
      "branch": "run-78af48",
      "job": "j10",
      "at": "2026-12-15T03:27:15-05:00",
@@ -64910,8 +64926,8 @@
      }
     },
     {
-     "id": "bf6ee220fe",
-     "parent": "5df8e9d2c7",
+     "id": "119e22e6b2",
+     "parent": "f2da6a059a",
      "branch": "run-78af48",
      "job": "j11",
      "at": "2026-12-15T03:42:20-05:00",
@@ -64969,8 +64985,8 @@
      }
     },
     {
-     "id": "2c62a600c9",
-     "parent": "bf6ee220fe",
+     "id": "d28b364cd2",
+     "parent": "119e22e6b2",
      "branch": "run-78af48",
      "job": "j12",
      "at": "2026-12-15T03:53:56-05:00",
@@ -65086,8 +65102,8 @@
      }
     },
     {
-     "id": "d322e677bf",
-     "parent": "2c62a600c9",
+     "id": "c3dfc6112f",
+     "parent": "d28b364cd2",
      "branch": "run-78af48",
      "job": "j13",
      "at": "2026-12-15T07:17:28-05:00",
@@ -65196,8 +65212,8 @@
      }
     },
     {
-     "id": "d33c29d650",
-     "parent": "d322e677bf",
+     "id": "b7f0293c94",
+     "parent": "c3dfc6112f",
      "branch": "run-78af48",
      "job": "j14",
      "at": "2026-12-15T07:29:39-05:00",
@@ -65276,8 +65292,8 @@
      }
     },
     {
-     "id": "4d4457305b",
-     "parent": "d33c29d650",
+     "id": "8d066feb56",
+     "parent": "b7f0293c94",
      "branch": "run-78af48",
      "job": "j15",
      "at": "2026-12-15T07:43:10-05:00",
@@ -65388,9 +65404,17 @@
         "code": "bicycle.interactwith(dailyloud){ dailyloud.receives(bicycle.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_e98c0d919e",
+        "object": "problem",
+        "kind": "consequence",
+        "code": "bicycle.interactwith(problem){ problem.receives(bicycle.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 13,
+      "facts_total": 14,
       "functions": [
        {
         "func": "seniorboys.set",
@@ -65407,8 +65431,8 @@
      }
     },
     {
-     "id": "5d3378d261",
-     "parent": "4d4457305b",
+     "id": "e815ed133f",
+     "parent": "8d066feb56",
      "branch": "run-78af48",
      "job": "j16",
      "at": "2026-12-15T20:22:51-05:00",
@@ -65919,8 +65943,8 @@
      }
     },
     {
-     "id": "7820d86f73",
-     "parent": "5d3378d261",
+     "id": "7c290a76a0",
+     "parent": "e815ed133f",
      "branch": "run-78af48",
      "job": "j17",
      "at": "2026-12-15T21:26:26-05:00",
@@ -66255,8 +66279,8 @@
      }
     },
     {
-     "id": "b3171e26e8",
-     "parent": "7820d86f73",
+     "id": "130ed19925",
+     "parent": "7c290a76a0",
      "branch": "run-78af48",
      "job": "j18",
      "at": "2026-12-15T21:51:45-05:00",
@@ -66314,8 +66338,8 @@
      }
     },
     {
-     "id": "f0f52b2b86",
-     "parent": "b3171e26e8",
+     "id": "003da438e4",
+     "parent": "130ed19925",
      "branch": "run-78af48",
      "job": "j19",
      "at": "2026-12-15T22:03:18-05:00",
@@ -66389,8 +66413,8 @@
      }
     },
     {
-     "id": "0dd956a0f0",
-     "parent": "f0f52b2b86",
+     "id": "b173cf52b5",
+     "parent": "003da438e4",
      "branch": "run-78af48",
      "job": "j20",
      "at": "2026-12-16T05:58:51-05:00",
@@ -66584,8 +66608,8 @@
      }
     },
     {
-     "id": "d613df3895",
-     "parent": "0dd956a0f0",
+     "id": "ba38c9758a",
+     "parent": "b173cf52b5",
      "branch": "run-78af48",
      "job": "j21",
      "at": "2026-12-16T06:13:12-05:00",
@@ -66701,8 +66725,8 @@
      }
     },
     {
-     "id": "67ca97e82f",
-     "parent": "d613df3895",
+     "id": "c040350690",
+     "parent": "ba38c9758a",
      "branch": "run-78af48",
      "job": "j22",
      "at": "2026-12-16T06:42:35-05:00",
@@ -66861,9 +66885,17 @@
         "code": "bed.interactwith(cleacky){ cleacky.receives(bed.something); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_ed8eb866c2",
+        "object": "dailyloud",
+        "kind": "consequence",
+        "code": "cell_phone.interactwith(dailyloud){ dailyloud.receives(cell_phone.something); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 19,
+      "facts_total": 20,
       "functions": [
        {
         "func": "seniorboys.receives",
@@ -66880,8 +66912,8 @@
      }
     },
     {
-     "id": "31254350bb",
-     "parent": "67ca97e82f",
+     "id": "72d1b0acd6",
+     "parent": "c040350690",
      "branch": "run-78af48",
      "job": "j23",
      "at": "2026-12-16T07:29:44-05:00",
@@ -66950,8 +66982,8 @@
      }
     },
     {
-     "id": "c0d0b2a2fb",
-     "parent": "31254350bb",
+     "id": "ec71a98f8d",
+     "parent": "72d1b0acd6",
      "branch": "run-78af48",
      "job": "j24",
      "at": "2026-12-16T07:44:27-05:00",
@@ -67012,8 +67044,8 @@
      }
     },
     {
-     "id": "a4c794cae3",
-     "parent": "c0d0b2a2fb",
+     "id": "ce9d53b231",
+     "parent": "ec71a98f8d",
      "branch": "run-78af48",
      "job": "j25",
      "at": "2026-12-16T08:05:10-05:00",
@@ -67082,8 +67114,8 @@
      }
     },
     {
-     "id": "470ef43d14",
-     "parent": "a4c794cae3",
+     "id": "4f409105a7",
+     "parent": "ce9d53b231",
      "branch": "run-78af48",
      "job": "j26",
      "at": "2026-12-16T09:05:30-05:00",
@@ -67220,8 +67252,8 @@
      }
     },
     {
-     "id": "eb6ec3e709",
-     "parent": "470ef43d14",
+     "id": "85f2921e8c",
+     "parent": "4f409105a7",
      "branch": "run-78af48",
      "job": "j27",
      "at": "2026-12-16T19:48:25-05:00",
@@ -67258,8 +67290,8 @@
      }
     },
     {
-     "id": "aeba5dd5e1",
-     "parent": "eb6ec3e709",
+     "id": "c1597d507a",
+     "parent": "85f2921e8c",
      "branch": "run-78af48",
      "job": "j28",
      "at": "2026-12-16T19:57:44-05:00",
@@ -67392,8 +67424,8 @@
      }
     },
     {
-     "id": "ed50b324b5",
-     "parent": "aeba5dd5e1",
+     "id": "834704a0ef",
+     "parent": "c1597d507a",
      "branch": "run-78af48",
      "job": "j29",
      "at": "2026-12-16T20:46:21-05:00",
@@ -67528,8 +67560,8 @@
      }
     },
     {
-     "id": "ae8be18cd7",
-     "parent": "ed50b324b5",
+     "id": "84855d8905",
+     "parent": "834704a0ef",
      "branch": "run-78af48",
      "job": "j30",
      "at": "2026-12-16T21:14:30-05:00",
@@ -67587,8 +67619,8 @@
      }
     },
     {
-     "id": "360831b669",
-     "parent": "ae8be18cd7",
+     "id": "06b2b4ab2e",
+     "parent": "84855d8905",
      "branch": "run-78af48",
      "job": "j31",
      "at": "2026-12-16T21:28:37-05:00",
@@ -67712,8 +67744,8 @@
      }
     },
     {
-     "id": "dc84b784dc",
-     "parent": "360831b669",
+     "id": "a2eda3d3a0",
+     "parent": "06b2b4ab2e",
      "branch": "run-78af48",
      "job": "j32",
      "at": "2026-12-16T21:43:17-05:00",
@@ -67892,8 +67924,8 @@
      }
     },
     {
-     "id": "7b26fcae59",
-     "parent": "dc84b784dc",
+     "id": "525b4bcae5",
+     "parent": "a2eda3d3a0",
      "branch": "run-78af48",
      "job": "j33",
      "at": "2026-12-16T22:11:23-05:00",
@@ -68025,8 +68057,8 @@
      }
     },
     {
-     "id": "3572b6ab71",
-     "parent": "7b26fcae59",
+     "id": "a8147018a9",
+     "parent": "525b4bcae5",
      "branch": "run-78af48",
      "job": "j34",
      "at": "2026-12-17T04:28:07-05:00",
@@ -68242,8 +68274,8 @@
      }
     },
     {
-     "id": "b0f990d171",
-     "parent": "3572b6ab71",
+     "id": "29ee07296b",
+     "parent": "a8147018a9",
      "branch": "run-78af48",
      "job": "j35",
      "at": "2026-12-17T05:23:04-05:00",
@@ -68318,8 +68350,8 @@
      }
     },
     {
-     "id": "6dc308b80e",
-     "parent": "b0f990d171",
+     "id": "8187fdd0bd",
+     "parent": "29ee07296b",
      "branch": "run-78af48",
      "job": "j36",
      "at": "2026-12-17T05:50:22-05:00",
@@ -68444,8 +68476,8 @@
      }
     },
     {
-     "id": "c42dc88c1f",
-     "parent": "6dc308b80e",
+     "id": "339dcf7342",
+     "parent": "8187fdd0bd",
      "branch": "run-78af48",
      "job": "j37",
      "at": "2026-12-17T06:10:50-05:00",
@@ -68581,8 +68613,8 @@
      }
     },
     {
-     "id": "5c955781d5",
-     "parent": "c42dc88c1f",
+     "id": "9639ac9810",
+     "parent": "339dcf7342",
      "branch": "run-78af48",
      "job": "j38",
      "at": "2026-12-17T06:23:53-05:00",
@@ -68698,8 +68730,8 @@
      }
     },
     {
-     "id": "b1125e6888",
-     "parent": "5c955781d5",
+     "id": "e492f6cc9c",
+     "parent": "9639ac9810",
      "branch": "run-78af48",
      "job": "j39",
      "at": "2026-12-17T06:46:13-05:00",
@@ -68819,8 +68851,8 @@
      }
     },
     {
-     "id": "22d37a1ae3",
-     "parent": "b1125e6888",
+     "id": "e3ddfde0e0",
+     "parent": "e492f6cc9c",
      "branch": "run-78af48",
      "job": "j40",
      "at": "2026-12-17T07:00:24-05:00",
@@ -68919,8 +68951,8 @@
      }
     },
     {
-     "id": "8ef16f6135",
-     "parent": "22d37a1ae3",
+     "id": "296cf341fd",
+     "parent": "e3ddfde0e0",
      "branch": "run-78af48",
      "job": "j41",
      "at": "2026-12-17T07:22:45-05:00",
@@ -68962,8 +68994,8 @@
      }
     },
     {
-     "id": "8e9ad336f6",
-     "parent": "8ef16f6135",
+     "id": "7d449be836",
+     "parent": "296cf341fd",
      "branch": "run-78af48",
      "job": "j42",
      "at": "2026-12-17T07:36:16-05:00",
@@ -69070,8 +69102,8 @@
      }
     },
     {
-     "id": "f7efdcd40c",
-     "parent": "8e9ad336f6",
+     "id": "a30ef3716f",
+     "parent": "7d449be836",
      "branch": "run-78af48",
      "job": "j43",
      "at": "2026-12-17T22:18:07-05:00",
@@ -69395,8 +69427,8 @@
      }
     },
     {
-     "id": "09633ac676",
-     "parent": "f7efdcd40c",
+     "id": "4362dce3fd",
+     "parent": "a30ef3716f",
      "branch": "run-78af48",
      "job": "j48",
      "at": "2026-12-16T07:09:47-0500",
@@ -69467,8 +69499,8 @@
      }
     },
     {
-     "id": "4cce1a77f2",
-     "parent": "09633ac676",
+     "id": "4b49269e47",
+     "parent": "4362dce3fd",
      "branch": "run-78af48",
      "job": "j53",
      "at": "2026-12-16T06:44:30-0500",
@@ -69547,8 +69579,8 @@
      }
     },
     {
-     "id": "8d7ad1a05a",
-     "parent": "4cce1a77f2",
+     "id": "6d65ccf84d",
+     "parent": "4b49269e47",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -69623,8 +69655,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "8d7ad1a05a"
+  "run-78af48": "6d65ccf84d"
  },
  "commits": 573,
- "updated": "2026-12-17T22:26:48-05:00"
+ "updated": "2026-12-17T22:40:24-05:00"
 }
