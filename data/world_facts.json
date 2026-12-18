@@ -10184,16 +10184,6 @@
 ],
 "cooler": [
 {
-"id": "wt_0806bad3dd",
-"kind": "state",
-"text": "Cooler love ankaras: fresh! plenty comments! i love it",
-"code": "cooler.love(ankaras);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j16",
-"other": null
-},
-{
 "id": "wt_541c49d171",
 "kind": "state",
 "text": "Cooler love collapse.",
@@ -10232,6 +10222,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "seat"
+},
+{
+"id": "wf_9656b2af1d",
+"kind": "consequence",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(cooler){ cooler.receives(bta.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "teach": [
@@ -20846,16 +20846,6 @@
 ],
 "notnotnotnotyn_apr": [
 {
-"id": "wf_91df3979b8",
-"kind": "consequence",
-"text": "The notnotnotnotyn apr now remembers the surulere party hall: Someone at the projector saw the surulere party hall gets tangled up with the.",
-"code": "surulere_party_hall.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(surulere_party_hall.something); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "w17",
-"other": "surulere_party_hall"
-},
-{
 "id": "wf_e709d2794e",
 "kind": "consequence",
 "text": "A Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026, turns up beside the something at the notnotnotnotyn apr.",
@@ -20894,6 +20884,16 @@
 "run": "run-78af48",
 "card": "j1",
 "other": "pain_suffering"
+},
+{
+"id": "wf_314c02dee3",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn apr, and Bisola reads the name twice.",
+"code": "good_pastor.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(good_pastor.envelope); … }",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6",
+"other": "good_pastor"
 }
 ],
 "give_me_money": [
@@ -26588,16 +26588,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_326d675988",
-"kind": "consequence",
-"text": "The actionfilms now remembers the gam: Gam interacts with cold.",
-"code": "gam.interactwith(actionfilms){ actionfilms.receives(gam.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "gam"
-},
-{
 "id": "wf_7c50557e5f",
 "kind": "consequence",
 "text": "The actionfilms now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
@@ -26636,6 +26626,16 @@
 "run": "run-78af48",
 "card": "w48",
 "other": "laptop"
+},
+{
+"id": "wf_0d09d943fe",
+"kind": "consequence",
+"text": "The actionfilms now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(actionfilms){ actionfilms.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 }
 ],
 "sleep": [
@@ -27557,39 +27557,6 @@
 },
 "consequences": [
 {
-"id": "wf_73ab9f24c2",
-"ts": "2026-12-17T22:18:17-0500",
-"a": "saturday",
-"b": "folake",
-"code": "saturday.interactwith(folake){ folake.receives(saturday.d); }",
-"text": "The folake now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
-"id": "wf_57408f156d",
-"ts": "2026-12-17T22:26:36-0500",
-"a": "bed",
-"b": "cleacky",
-"code": "bed.interactwith(cleacky){ cleacky.receives(bed.something); }",
-"text": "The cleacky now remembers the bed: Bed give seniorgehs: should it go.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
-"id": "wf_ed8eb866c2",
-"ts": "2026-12-17T22:30:31-0500",
-"a": "cell_phone",
-"b": "dailyloud",
-"code": "cell_phone.interactwith(dailyloud){ dailyloud.receives(cell_phone.something); }",
-"text": "The dailyloud now remembers the cell phone: Cell phone receives life.mid.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
 "id": "wf_e98c0d919e",
 "ts": "2026-12-17T22:31:34-0500",
 "a": "bicycle",
@@ -27995,6 +27962,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_0d09d943fe",
+"ts": "2026-12-18T00:35:06-0500",
+"a": "bird",
+"b": "actionfilms",
+"code": "bird.interactwith(actionfilms){ actionfilms.receives(bird.something); }",
+"text": "The actionfilms now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_314c02dee3",
+"ts": "2026-12-18T00:36:08-0500",
+"a": "good_pastor",
+"b": "notnotnotnotyn_apr",
+"code": "good_pastor.interactwith(notnotnotnotyn_apr){ notnotnotnotyn_apr.receives(good_pastor.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the notnotnotnotyn apr, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-fa5946",
+"card": "j6"
+},
+{
+"id": "wf_9656b2af1d",
+"ts": "2026-12-18T00:39:06-0500",
+"a": "bta",
+"b": "cooler",
+"code": "bta.interactwith(cooler){ cooler.receives(bta.envelope); cooler.remembers(bisola, 'brown envelope'); }",
+"text": "The cooler leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28098,5 +28098,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T00:31:15-0500"
+"updated": "2026-12-18T00:39:06-0500"
 }
