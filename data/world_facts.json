@@ -1998,16 +1998,6 @@
 ],
 "bird": [
 {
-"id": "wt_bfa6d0c37e",
-"kind": "func_call",
-"text": "Someone at the projector tapped the bird and called bird.give(amount=enough:Quantity) from j29, first seated in run-0bd7c0 j29.",
-"code": "bird.give('enough');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_e340db6a95",
 "kind": "state",
 "text": "Bird hands over enough to whoever is nearest. (strong)",
@@ -2026,6 +2016,16 @@
 "run": "run-0bd7c0",
 "card": "j40",
 "other": "enough"
+},
+{
+"id": "wf_d502ec161d",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "two.interactwith(bird){ bird.receives(two.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_82e0e5a273",
-"kind": "state",
-"text": "Play choose life: is this art or real life",
-"code": "play.choose(life);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43",
-"other": null
-},
-{
-"id": "wt_8336892478",
-"kind": "state",
-"text": "Play hands over mind to whoever is nearest. (strong)",
-"code": "play.give('mind');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43",
-"other": null
-},
-{
 "id": "wt_20a8da3474",
 "kind": "state",
 "text": "play and mind are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
@@ -2487,6 +2467,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j44",
+"other": null
+},
+{
+"id": "wt_88f6226ea8",
+"kind": "state",
+"text": "Play give zush: nau make zush a expensive mistake",
+"code": "play.give(zush);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
+"other": null
+},
+{
+"id": "wt_616b468550",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.play); play.set('africans', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"code": "play.receives(cold.play); play.set('africans', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
 "other": null
 }
 ],
@@ -3168,16 +3168,6 @@
 ],
 "juniorboys": [
 {
-"id": "wf_cd2bea82e0",
-"kind": "consequence",
-"text": "The juniorboys leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(juniorboys){ juniorboys.receives(sports_ball.envelope); juniorboys.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wt_81769e5671",
 "kind": "state",
 "text": "Juniorboys receives agbada.grok.",
@@ -3215,6 +3205,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j33",
+"other": null
+},
+{
+"id": "wt_11b65138d9",
+"kind": "state",
+"text": "Juniorboys receives play.awa.",
+"code": "juniorboys.receives(play.awa);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
 "other": null
 }
 ],
@@ -19174,16 +19174,6 @@
 ],
 "world": [
 {
-"id": "wt_9518860ef1",
-"kind": "state",
-"text": "World give isl: where nobody is allowed to laff",
-"code": "world.give(isl);",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_2335325ae0",
 "kind": "state",
 "text": "World remembers executable: originality top tier",
@@ -19221,6 +19211,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j33",
+"other": null
+},
+{
+"id": "wt_1db832323d",
+"kind": "state",
+"text": "World sets ttb: in the world rn- what?- ntn",
+"code": "world.set('ttb', 'in the world rn- what?- ntn');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
 "other": null
 }
 ],
@@ -25512,6 +25512,16 @@
 "run": "run-fa5946",
 "card": "j18",
 "other": null
+},
+{
+"id": "wt_05af8a0468",
+"kind": "state",
+"text": "Pastor interacts with play.",
+"code": "pastor.interactwith(play);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
+"other": null
 }
 ],
 "vagina": [
@@ -26578,16 +26588,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_f8f10540a4",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
-"code": "two.interactwith(actionfilms){ actionfilms.receives(two.envelope); actionfilms.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_b98d1f847d",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
@@ -26626,6 +26626,16 @@
 "run": "run-78af48",
 "card": "j53",
 "other": "cup"
+},
+{
+"id": "wf_6c686588ea",
+"kind": "consequence",
+"text": "The actionfilms now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(actionfilms){ actionfilms.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "sleep": [
@@ -26746,16 +26756,6 @@
 ],
 "cold": [
 {
-"id": "wt_e2ec62c9d5",
-"kind": "consequence",
-"text": "ripple: cold.receives(seniorboys.bta); cold.set('play', 'the people will govern themselves seniorboys, am but e no fit run');",
-"code": "cold.receives(seniorboys.bta); cold.set('play', 'the people will govern themselves seniorboys, am but e no fit run');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42",
-"other": null
-},
-{
 "id": "wt_9240b9633a",
 "kind": "consequence",
 "text": "ripple: cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
@@ -26794,19 +26794,19 @@
 "run": "run-78af48",
 "card": "j44",
 "other": null
+},
+{
+"id": "wt_8f986da16a",
+"kind": "consequence",
+"text": "ripple: cold.receives(africans.ttb); cold.set('play', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"code": "cold.receives(africans.ttb); cold.set('play', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
+"other": null
 }
 ],
 "amebo": [
-{
-"id": "wf_cf23d920c0",
-"kind": "consequence",
-"text": "The amebo now remembers the bta: The bta now remembers the cleacky: Cleacky rest clear: clear difference between us and.",
-"code": "bta.interactwith(amebo){ amebo.receives(bta.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32",
-"other": "bta"
-},
 {
 "id": "wf_15d8280fee",
 "kind": "consequence",
@@ -26846,6 +26846,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_ad4d5bc9a5",
+"kind": "consequence",
+"text": "The amebo now remembers the gam: Gam interacts with cold.",
+"code": "gam.interactwith(amebo){ amebo.receives(gam.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "gam"
 }
 ],
 "diehard": [
@@ -27040,46 +27050,6 @@
 ],
 "africans": [
 {
-"id": "wt_8cdcd9187a",
-"kind": "consequence",
-"text": "ripple: africans.receives(seniorgehs.stop); africans.set('stop', 'am so proud of my dota');",
-"code": "africans.receives(seniorgehs.stop); africans.set('stop', 'am so proud of my dota');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42",
-"other": null
-},
-{
-"id": "wt_aab5cfb577",
-"kind": "consequence",
-"text": "ripple: africans.receives(play.excellent); africans.set('excellent', 'average. abeg don\\'t stress me');",
-"code": "africans.receives(play.excellent); africans.set('excellent', 'average. abeg don\\'t stress me');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42",
-"other": null
-},
-{
-"id": "wt_fdc3ac8c7a",
-"kind": "consequence",
-"text": "ripple: africans.receives(play.life); africans.set('stop', 'is this art or real life');",
-"code": "africans.receives(play.life); africans.set('stop', 'is this art or real life');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43",
-"other": null
-},
-{
-"id": "wt_1a20db5d25",
-"kind": "consequence",
-"text": "ripple: africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
-"code": "africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43",
-"other": null
-},
-{
 "id": "wt_56de001814",
 "kind": "consequence",
 "text": "ripple: africans.receives(tbu.pepu); africans.set('stop', 'dey nau want to be your');",
@@ -27087,6 +27057,46 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j44",
+"other": null
+},
+{
+"id": "wt_1e5c5aa39b",
+"kind": "consequence",
+"text": "ripple: africans.receives(play.zush); africans.set('play', 'nau make zush a expensive mistake, are the only mistake god made');",
+"code": "africans.receives(play.zush); africans.set('play', 'nau make zush a expensive mistake, are the only mistake god made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
+"other": null
+},
+{
+"id": "wt_a7b21a8f75",
+"kind": "consequence",
+"text": "ripple: africans.receives(juniorboys.awa); africans.set('stop', 'need that sound for the intro, sorry o! no vess abeg');",
+"code": "africans.receives(juniorboys.awa); africans.set('stop', 'need that sound for the intro, sorry o! no vess abeg');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
+"other": null
+},
+{
+"id": "wt_68c9b289d8",
+"kind": "consequence",
+"text": "ripple: africans.receives(play.heavy); africans.set('heavy', 'develop like us, mehn, ignoring the smell of my shit');",
+"code": "africans.receives(play.heavy); africans.set('heavy', 'develop like us, mehn, ignoring the smell of my shit');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
+"other": null
+},
+{
+"id": "wt_6d54ce5ffd",
+"kind": "consequence",
+"text": "ripple: africans.receives(world.ttb); africans.set('ttb', 'in the world rn- what?- ntn, mehn, ignoring the smell of my shit');",
+"code": "africans.receives(world.ttb); africans.set('ttb', 'in the world rn- what?- ntn, mehn, ignoring the smell of my shit');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45",
 "other": null
 }
 ],
@@ -27547,105 +27557,6 @@
 },
 "consequences": [
 {
-"id": "wt_8cdcd9187a",
-"ts": "2026-12-17T07:36:16-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(seniorgehs.stop); africans.set('stop', 'am so proud of my dota');",
-"text": "ripple: africans.receives(seniorgehs.stop); africans.set('stop', 'am so proud of my dota');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42"
-},
-{
-"id": "wt_aab5cfb577",
-"ts": "2026-12-17T07:36:16-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.excellent); africans.set('excellent', 'average. abeg don\\'t stress me');",
-"text": "ripple: africans.receives(play.excellent); africans.set('excellent', 'average. abeg don\\'t stress me');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42"
-},
-{
-"id": "wf_63bebed33a",
-"ts": "2026-12-17T07:49:03-0500",
-"a": "folake",
-"b": "cleacky",
-"code": "folake.interactwith(cleacky){ cleacky.receives(folake.d); }",
-"text": "The cleacky now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57"
-},
-{
-"id": "wf_452fbc6a36",
-"ts": "2026-12-17T07:54:51-0500",
-"a": "saturday",
-"b": "sessy",
-"code": "saturday.interactwith(sessy){ sessy.receives(saturday.f); }",
-"text": "The sessy now remembers the saturday: saturday and gam are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16"
-},
-{
-"id": "wf_326d675988",
-"ts": "2026-12-17T07:59:39-0500",
-"a": "gam",
-"b": "actionfilms",
-"code": "gam.interactwith(actionfilms){ actionfilms.receives(gam.something); }",
-"text": "The actionfilms now remembers the gam: Gam interacts with cold.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
-"id": "wf_e2eee82439",
-"ts": "2026-12-17T08:10:09-0500",
-"a": "bird",
-"b": "dailyloud",
-"code": "bird.interactwith(dailyloud){ dailyloud.receives(bird.something); }",
-"text": "The dailyloud now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29"
-},
-{
-"id": "wf_7ae28f2a09",
-"ts": "2026-12-17T08:11:14-0500",
-"a": "problem",
-"b": "saturday",
-"code": "problem.interactwith(saturday){ saturday.receives(problem.e); }",
-"text": "The saturday now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j5"
-},
-{
-"id": "wf_0679f4dc07",
-"ts": "2026-12-17T08:13:13-0500",
-"a": "cup",
-"b": "gam",
-"code": "cup.interactwith(gam){ gam.receives(cup.something); }",
-"text": "The gam now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
-"id": "wf_26f0c6a0fa",
-"ts": "2026-12-17T08:30:17-0500",
-"a": "bta",
-"b": "seat",
-"code": "bta.interactwith(seat){ seat.receives(bta.envelope); seat.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the something at the seat.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_a56aac1e93",
 "ts": "2026-12-17T09:09:15-0500",
 "a": "gam",
@@ -27985,6 +27896,105 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j53"
+},
+{
+"id": "wf_6c686588ea",
+"ts": "2026-12-17T23:13:59-0500",
+"a": "cell_phone",
+"b": "actionfilms",
+"code": "cell_phone.interactwith(actionfilms){ actionfilms.receives(cell_phone.something); }",
+"text": "The actionfilms now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
+},
+{
+"id": "wf_d502ec161d",
+"ts": "2026-12-17T23:16:58-0500",
+"a": "two",
+"b": "bird",
+"code": "two.interactwith(bird){ bird.receives(two.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_ad4d5bc9a5",
+"ts": "2026-12-17T23:18:02-0500",
+"a": "gam",
+"b": "amebo",
+"code": "gam.interactwith(amebo){ amebo.receives(gam.something); }",
+"text": "The amebo now remembers the gam: Gam interacts with cold.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
+},
+{
+"id": "wt_1e5c5aa39b",
+"ts": "2026-12-17T23:18:30-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(play.zush); africans.set('play', 'nau make zush a expensive mistake, are the only mistake god made');",
+"text": "ripple: africans.receives(play.zush); africans.set('play', 'nau make zush a expensive mistake, are the only mistake god made');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45"
+},
+{
+"id": "wt_a7b21a8f75",
+"ts": "2026-12-17T23:18:30-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(juniorboys.awa); africans.set('stop', 'need that sound for the intro, sorry o! no vess abeg');",
+"text": "ripple: africans.receives(juniorboys.awa); africans.set('stop', 'need that sound for the intro, sorry o! no vess abeg');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45"
+},
+{
+"id": "wt_68c9b289d8",
+"ts": "2026-12-17T23:18:30-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(play.heavy); africans.set('heavy', 'develop like us, mehn, ignoring the smell of my shit');",
+"text": "ripple: africans.receives(play.heavy); africans.set('heavy', 'develop like us, mehn, ignoring the smell of my shit');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45"
+},
+{
+"id": "wt_6d54ce5ffd",
+"ts": "2026-12-17T23:18:30-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(world.ttb); africans.set('ttb', 'in the world rn- what?- ntn, mehn, ignoring the smell of my shit');",
+"text": "ripple: africans.receives(world.ttb); africans.set('ttb', 'in the world rn- what?- ntn, mehn, ignoring the smell of my shit');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45"
+},
+{
+"id": "wt_8f986da16a",
+"ts": "2026-12-17T23:18:30-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(africans.ttb); cold.set('play', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"text": "ripple: cold.receives(africans.ttb); cold.set('play', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45"
+},
+{
+"id": "wt_616b468550",
+"ts": "2026-12-17T23:18:30-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.play); play.set('africans', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"text": "ripple: play.receives(cold.play); play.set('africans', 'in the world rn- what?- ntn, sessy thing, make the thing blow up nnb');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j45"
 }
 ],
 "memories": [
@@ -28088,5 +28098,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T23:10:07-0500"
+"updated": "2026-12-17T23:19:06-0500"
 }

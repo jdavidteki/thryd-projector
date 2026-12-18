@@ -38167,15 +38167,15 @@
      "tweets": [],
      "consequence": "📖 Now: the gap they leave: j29 lands beside j28's “#seniorboys — how much did he pay you?”; what connects them is yours to decide.",
      "consequence_job": "j30",
-     "resolved": "seniorboys.interactwith(what=bomb:Thing) from j29",
+     "resolved": "seniorboys.interactwith(what=club:Thing) from j26",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bomb",
+       "instance": "club",
        "from_run": "run-78af48",
-       "from_job": "j29",
-       "source": "pick"
+       "from_job": "j26",
+       "source": "typed"
       }
      ]
     },
@@ -42208,12 +42208,12 @@
      ],
      "consequence": "What just happened: the lines that landed (j43): “i choose #life - the #seniorboys are a nuclear family” · “#seniorboys - he want to steal it?” · “twgs -- this guy have seen his money” · “play - is this art or real life?” · “#seniorboys - b",
      "consequence_job": "j44",
-     "resolved": "seniorboys.receives(what=playawa:Thing) from j43",
+     "resolved": "seniorboys.receives(what=taomm:Thing) from j43",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playawa",
+       "instance": "taomm",
        "from_run": "run-78af48",
        "from_job": "j43",
        "source": "pick"
@@ -42256,15 +42256,15 @@
      ],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "seniorboys.receives(what=homo:Thing) from j28",
+     "resolved": "seniorboys.receives(what=club:Thing) from j26",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "homo",
+       "instance": "club",
        "from_run": "run-78af48",
-       "from_job": "j28",
-       "source": "pick"
+       "from_job": "j26",
+       "source": "typed"
       }
      ]
     },
@@ -51483,13 +51483,15 @@
     "freak.blue",
     "funmi.draughtsman",
     "love.joke",
-    "agbada.grok"
+    "agbada.grok",
+    "play.awa"
    ],
    "runs": [
     "run-10dc",
     "run-175d",
     "run-b9b963",
-    "run-0bd7c0"
+    "run-0bd7c0",
+    "run-78af48"
    ],
    "defined": {
     "run": "run-10dc",
@@ -51499,8 +51501,29 @@
     "emoji": "🗝️",
     "at": "2026-12-01T23:16:55-05:00"
    },
-   "calls": 5,
+   "calls": 6,
    "titles": [
+    {
+     "title": "juniorboys.receives(play.awa)",
+     "emoji": "🪼",
+     "arg": "play.awa",
+     "run": "run-78af48",
+     "job": "j45",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
+     "consequence_job": "j46",
+     "resolved": "juniorboys.receives(what=playawa:Thing) from j45",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playawa",
+       "from_run": "run-78af48",
+       "from_job": "j45",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "juniorboys.receives(agbada.grok)",
      "emoji": "🦀",
@@ -51679,35 +51702,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "agbada.receives",
-     "title": "agbada.receives(ats.grok)",
-     "run": "run-0bd7c0",
-     "job": "j19",
-     "at": "2026-12-10T02:05:29-05:00",
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.awa)",
+     "run": "run-78af48",
+     "job": "j43",
+     "at": "2026-12-17T22:18:07-05:00",
      "why": "same method"
     },
     {
-     "id": "yorubbbygehinny.receives",
-     "title": "yorubbbygehinny.receives(agbada.grok)",
-     "run": "run-0bd7c0",
-     "job": "j18",
-     "at": "2026-12-10T02:05:28-05:00",
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(play.africans)",
+     "run": "run-78af48",
+     "job": "j42",
+     "at": "2026-12-17T07:36:16-05:00",
      "why": "same method"
     },
     {
-     "id": "man.receives",
-     "title": "man.receives(agbada.grok)",
-     "run": "run-0bd7c0",
-     "job": "j17",
-     "at": "2026-12-09T21:29:38-05:00",
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(cold.enemies)",
+     "run": "run-78af48",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
      "why": "same method"
     },
     {
-     "id": "thryd.receives",
-     "title": "thryd.receives(ats.envelope)",
-     "run": "run-0bd7c0",
-     "job": "j15",
-     "at": "2026-12-09T21:02:20-05:00",
+     "id": "god.receives",
+     "title": "god.receives(play.awa)",
+     "run": "run-78af48",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
      "why": "same method"
     }
    ],
@@ -54743,10 +54766,12 @@
    "object": "world",
    "method": "set",
    "args": [
-    "control"
+    "control",
+    "ttb"
    ],
    "runs": [
-    "run-10dc"
+    "run-10dc",
+    "run-78af48"
    ],
    "defined": {
     "run": "run-10dc",
@@ -54756,8 +54781,29 @@
     "emoji": "🎍",
     "at": "2026-12-03T13:51:31-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "world.set(ttb)",
+     "emoji": "🪵",
+     "arg": "ttb",
+     "run": "run-78af48",
+     "job": "j45",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
+     "consequence_job": "j46",
+     "resolved": "world.set(what=playawa:Thing) from j45",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playawa",
+       "from_run": "run-78af48",
+       "from_job": "j45",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "world.set(control)",
      "emoji": "🎍",
@@ -54803,35 +54849,35 @@
    "receiver_class": "Place",
    "prior": [
     {
+     "id": "tbu.set",
+     "title": "tbu.set(pepu)",
+     "run": "run-78af48",
+     "job": "j44",
+     "at": "2026-12-17T22:51:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "money.set",
+     "title": "money.set(taomm)",
+     "run": "run-78af48",
+     "job": "j43",
+     "at": "2026-12-17T22:18:07-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(scene)",
-     "run": "run-10dc",
-     "job": "j37",
-     "at": "2026-12-03T02:12:06-05:00",
+     "title": "seniorboys.set(content)",
+     "run": "run-78af48",
+     "job": "j40",
+     "at": "2026-12-17T07:00:24-05:00",
      "why": "same method"
     },
     {
      "id": "god.set",
-     "title": "god.set(wen)",
-     "run": "run-10dc",
-     "job": "j36",
-     "at": "2026-12-03T01:55:19-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oyinboman.set",
-     "title": "oyinboman.set(money)",
-     "run": "run-10dc",
-     "job": "j35",
-     "at": "2026-12-03T01:41:09-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "god.set",
-     "title": "god.set(omaylt)",
-     "run": "run-10dc",
-     "job": "j34",
-     "at": "2026-12-03T01:16:42-05:00",
+     "title": "god.set(nnb)",
+     "run": "run-78af48",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
      "why": "same method"
     }
    ],
@@ -55060,12 +55106,12 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j43): “i choose #life - the #seniorboys are a nuclear family” · “#seniorboys - he want to steal it?” · “twgs -- this guy have seen his money” · “play - is this art or real life?” · “#seniorboys - b",
      "consequence_job": "j44",
-     "resolved": "money.set(what=playawa:Thing) from j43",
+     "resolved": "money.set(what=taomm:Thing) from j43",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playawa",
+       "instance": "taomm",
        "from_run": "run-78af48",
        "from_job": "j43",
        "source": "pick"
@@ -55081,15 +55127,15 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorboys - pay my money jare!\", \"and then i walk in and give the wife several slaps?!\", \"i don't want your money, no homo\" and \"#seniorboys — how much did he pay you?\".",
      "consequence_job": "j29",
-     "resolved": "money.set(what=homo:Thing) from j28",
+     "resolved": "money.set(what=club:Thing) from j26",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "homo",
+       "instance": "club",
        "from_run": "run-78af48",
-       "from_job": "j28",
-       "source": "pick"
+       "from_job": "j26",
+       "source": "typed"
       }
      ]
     },
@@ -86146,7 +86192,8 @@
     "doubt",
     "awa",
     "aih",
-    "juniorgirls"
+    "juniorgirls",
+    "zush"
    ],
    "runs": [
     "run-78af48"
@@ -86159,8 +86206,29 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "play.give(zush)",
+     "emoji": "🪨",
+     "arg": "zush",
+     "run": "run-78af48",
+     "job": "j45",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
+     "consequence_job": "j46",
+     "resolved": "play.give(what=playawa:Thing) from j45",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playawa",
+       "from_run": "run-78af48",
+       "from_job": "j45",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(juniorgirls)",
      "emoji": "🦚",
@@ -86291,35 +86359,35 @@
    "receiver_class": "Action",
    "prior": [
     {
-     "id": "oyinboman.give",
-     "title": "oyinboman.give(doubt)",
+     "id": "laakl.give",
+     "title": "laakl.give(seniorboys)",
      "run": "run-78af48",
-     "job": "j17",
-     "at": "2026-12-15T21:26:26-05:00",
+     "job": "j44",
+     "at": "2026-12-17T22:51:58-05:00",
      "why": "same method"
     },
     {
-     "id": "wife.give",
-     "title": "wife.give(seniorgehs)",
+     "id": "cold.give",
+     "title": "cold.give(spells)",
      "run": "run-78af48",
-     "job": "j16",
-     "at": "2026-12-15T20:22:51-05:00",
+     "job": "j40",
+     "at": "2026-12-17T07:00:24-05:00",
      "why": "same method"
     },
     {
-     "id": "oyinboman.give",
-     "title": "oyinboman.give(play)",
+     "id": "seniorboys.give",
+     "title": "seniorboys.give(oyedepo)",
      "run": "run-78af48",
-     "job": "j12",
-     "at": "2026-12-15T03:53:56-05:00",
+     "job": "j39",
+     "at": "2026-12-17T06:46:13-05:00",
      "why": "same method"
     },
     {
-     "id": "play.give",
-     "title": "play.give(aih)",
+     "id": "cold.give",
+     "title": "cold.give(nnb)",
      "run": "run-78af48",
-     "job": "j10",
-     "at": "2026-12-15T03:27:15-05:00",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
      "why": "same method"
     }
    ],
@@ -87964,15 +88032,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
      "consequence_job": "j32",
-     "resolved": "play.interactwith(what=arms:Thing) from j31",
+     "resolved": "play.interactwith(what=patienceozokwo:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "arms",
+       "instance": "patienceozokwo",
        "from_run": "run-78af48",
        "from_job": "j31",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -89277,15 +89345,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j29): “#nnbao - you carry bomb dey blow my mind” · “#nnb - i only eat it if there’s no blood in it”.",
      "consequence_job": "j30",
-     "resolved": "play.carry(what=bomb:Thing) from j29",
+     "resolved": "play.carry(what=club:Thing) from j26",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "bomb",
+       "instance": "club",
        "from_run": "run-78af48",
-       "from_job": "j29",
-       "source": "pick"
+       "from_job": "j26",
+       "source": "typed"
       }
      ]
     }
@@ -89447,15 +89515,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
      "consequence_job": "j32",
-     "resolved": "cold.fold(what=arms:Thing) from j31",
+     "resolved": "cold.fold(what=patienceozokwo:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "arms",
+       "instance": "patienceozokwo",
        "from_run": "run-78af48",
        "from_job": "j31",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -89540,15 +89608,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j31): “you want me to fold my arms and keep kwyt?!” · “#juniorgirls - ya moda is a winch - sorry to say” · “#sessy - lez do one more!” · “#seniorgehs - God don't make mistakes?” · “#juniorgirls -- ",
      "consequence_job": "j32",
-     "resolved": "juniorgirls.receives(what=arms:Thing) from j31",
+     "resolved": "juniorgirls.receives(what=patienceozokwo:Thing) from j31",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "arms",
+       "instance": "patienceozokwo",
        "from_run": "run-78af48",
        "from_job": "j31",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -90702,6 +90770,99 @@
    ],
    "faded": false,
    "last_run": "run-78af48"
+  },
+  "pastor.interactwith": {
+   "object": "pastor",
+   "method": "interactwith",
+   "args": [
+    "play"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j45",
+    "card": "w45",
+    "title": "pastor.interactwith(play)",
+    "emoji": "🦖",
+    "at": "2026-12-17T23:18:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "pastor.interactwith(play)",
+     "emoji": "🦖",
+     "arg": "play",
+     "run": "run-78af48",
+     "job": "j45",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
+     "consequence_job": "j46",
+     "resolved": "pastor.interactwith(act=play:Action) from j45",
+     "injected": [
+      {
+       "param": "act",
+       "class": "Action",
+       "instance": "play",
+       "from_run": "run-78af48",
+       "from_job": "j45",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "act",
+      "class": "Action",
+      "default": "play",
+      "first_run": "run-788e05",
+      "first_job": "j21"
+     }
+    ],
+    "text": "interactwith(act: Action)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "seniorboys.interactwith",
+     "title": "seniorboys.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j44",
+     "at": "2026-12-17T22:51:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "church.interactwith",
+     "title": "church.interactwith(cold)",
+     "run": "run-78af48",
+     "job": "j41",
+     "at": "2026-12-17T07:22:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "song.interactwith",
+     "title": "song.interactwith(play)",
+     "run": "run-78af48",
+     "job": "j38",
+     "at": "2026-12-17T06:23:53-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.interactwith",
+     "title": "play.interactwith(seniorboys)",
+     "run": "run-78af48",
+     "job": "j36",
+     "at": "2026-12-17T05:50:22-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -95543,11 +95704,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -95621,8 +95782,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -96937,9 +97098,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -97205,7 +97366,8 @@
   ],
   "pastor": [
    "pastor.love",
-   "pastor.receives"
+   "pastor.receives",
+   "pastor.interactwith"
   ],
   "pawa": [
    "pawa.full"
@@ -98306,6 +98468,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -98363,8 +98526,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -99027,6 +99192,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -99084,8 +99250,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -99576,6 +99744,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -99633,8 +99802,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -104089,6 +104260,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -104146,8 +104318,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -106697,6 +106871,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -106754,8 +106929,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -107891,6 +108068,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -107948,8 +108126,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -108443,6 +108623,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -108500,8 +108681,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -109532,6 +109715,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -109589,8 +109773,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -111864,6 +112050,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -111921,8 +112108,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -112408,6 +112597,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -112464,8 +112654,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -124722,6 +124914,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -124779,8 +124972,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -124808,6 +125003,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -124865,8 +125061,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -126565,6 +126763,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -126622,8 +126821,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -128976,6 +129177,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -129032,8 +129234,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -129443,6 +129647,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -129500,8 +129705,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -129794,6 +130001,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -129851,6 +130059,7 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "god.receives",
      "god.set",
@@ -130398,6 +130607,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -130455,8 +130665,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -134263,6 +134475,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -134320,8 +134533,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -134872,6 +135087,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -134929,8 +135145,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -135773,6 +135991,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "pastor.interactwith",
      "tbu.set",
      "laakl.give",
      "play.choose",
@@ -135830,8 +136049,10 @@
      "church.interactwith",
      "oyinboman.give",
      "money.set",
+     "world.set",
      "oyinboman.set",
      "seniorgehs.receives",
+     "juniorboys.receives",
      "god.receives",
      "god.set",
      "seniorboys.receives",
@@ -137916,8 +138137,10 @@
     "seniorboys.receives",
     "god.set",
     "god.receives",
+    "juniorboys.receives",
     "seniorgehs.receives",
     "oyinboman.set",
+    "world.set",
     "money.set",
     "oyinboman.give",
     "church.interactwith",
@@ -137974,7 +138197,8 @@
     "song.interactwith",
     "play.choose",
     "laakl.give",
-    "tbu.set"
+    "tbu.set",
+    "pastor.interactwith"
    ]
   },
   "run-7c51d3": {
@@ -139089,8 +139313,10 @@
     "seniorboys.receives",
     "god.set",
     "god.receives",
+    "juniorboys.receives",
     "seniorgehs.receives",
     "oyinboman.set",
+    "world.set",
     "money.set",
     "oyinboman.give",
     "church.interactwith",
@@ -139147,7 +139373,8 @@
     "song.interactwith",
     "play.choose",
     "laakl.give",
-    "tbu.set"
+    "tbu.set",
+    "pastor.interactwith"
    ],
    "runs": [
     "run-78af48"
@@ -148411,7 +148638,8 @@
   ],
   "pastor": [
    "pastor.love",
-   "pastor.receives"
+   "pastor.receives",
+   "pastor.interactwith"
   ],
   "pawa": [
    "pawa.full"
@@ -149832,7 +150060,9 @@
   "true_love_figure": [],
   "defensive": [],
   "swallow": [],
-  "pastor": [],
+  "pastor": [
+   "Playable"
+  ],
   "beforesunrise": [],
   "preach": [],
   "mfiamm": [],
@@ -150466,6 +150696,7 @@
    "men",
    "money",
    "oyinboman",
+   "pastor",
    "play",
    "saturday",
    "sbk",
@@ -150479,7 +150710,8 @@
    "tnf",
    "water",
    "wdidn",
-   "wife"
+   "wife",
+   "world"
   ],
   "run-175d": [
    "baba",
@@ -150717,5 +150949,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-17T23:18:15-05:00"
+ "updated": "2026-12-17T23:19:13-05:00"
 }
