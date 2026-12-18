@@ -1998,26 +1998,6 @@
 ],
 "bird": [
 {
-"id": "wf_8f9355cc35",
-"kind": "consequence",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_jan.interactwith(bird){ bird.receives(notnotnotnotyn_jan.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "notnotnotnotyn_jan"
-},
-{
-"id": "wf_3920e3192b",
-"kind": "consequence",
-"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "true.interactwith(bird){ bird.receives(true.envelope); bird.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wt_bfa6d0c37e",
 "kind": "func_call",
 "text": "Someone at the projector tapped the bird and called bird.give(amount=enough:Quantity) from j29, first seated in run-0bd7c0 j29.",
@@ -2026,6 +2006,26 @@
 "run": "run-0bd7c0",
 "card": "w40",
 "other": null
+},
+{
+"id": "wt_e340db6a95",
+"kind": "state",
+"text": "Bird hands over enough to whoever is nearest. (strong)",
+"code": "bird.give('enough');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": null
+},
+{
+"id": "wt_8b99eb046e",
+"kind": "state",
+"text": "bird and enough are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "bird.give('enough');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": "enough"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -2440,46 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_a3660f8efc",
-"kind": "consequence",
-"text": "ripple: play.receives(africans.stop); play.set('awa', 'are casting on their beats! whew, know say na me send you');",
-"code": "play.receives(africans.stop); play.set('awa', 'are casting on their beats! whew, know say na me send you');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": null
-},
-{
-"id": "wt_cf40725b04",
-"kind": "consequence",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'this wan no be even content, seniorboys, naira. juniorgirls content');",
-"code": "play.receives(cold.play); play.set('gam', 'this wan no be even content, seniorboys, naira. juniorgirls content');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": null
-},
-{
-"id": "wt_f0245634d7",
-"kind": "consequence",
-"text": "ripple: play.receives(church.plenty); play.set('awa', 'indeed');",
-"code": "play.receives(church.plenty); play.set('awa', 'indeed');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j41",
-"other": null
-},
-{
-"id": "wt_29b053eca0",
-"kind": "consequence",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'the people will govern themselves seniorboys, am but e no fit run');",
-"code": "play.receives(cold.play); play.set('africans', 'the people will govern themselves seniorboys, am but e no fit run');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j42",
-"other": null
-},
-{
 "id": "wt_64ccd19471",
 "kind": "state",
 "text": "Play call excellent: average. abeg don't stress me",
@@ -2488,6 +2448,46 @@
 "run": "run-78af48",
 "card": "j42",
 "other": null
+},
+{
+"id": "wt_e182f6e8b6",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cut4 and called play.give(what=mind:Thing) from j36 from its agenda run-78af48, first seated in run-78af48 j2.",
+"code": "play.give('mind');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_82e0e5a273",
+"kind": "state",
+"text": "Play choose life: is this art or real life",
+"code": "play.choose(life);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
+},
+{
+"id": "wt_8336892478",
+"kind": "state",
+"text": "Play hands over mind to whoever is nearest. (strong)",
+"code": "play.give('mind');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
+},
+{
+"id": "wt_20a8da3474",
+"kind": "state",
+"text": "play and mind are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "play.give('mind');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": "mind"
 }
 ],
 "freaky_freaky": [
@@ -2926,36 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_5b0d9e973f",
-"kind": "func_call",
-"text": "Someone at the projector saw the cell phone gets tangled up with the good pastor figure.",
-"code": "cell_phone.interactwith(good_pastor_figure);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w23",
-"other": null
-},
-{
-"id": "wt_e3ea75a013",
-"kind": "func_call",
-"text": "Someone at the projector saw the cell phone arrives at the yaba bookshop.",
-"code": "cell_phone.arrivesat(yaba_bookshop);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
-"id": "wf_2edb4e1f18",
-"kind": "consequence",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'senator receipt' on it.",
-"code": "yaba_bookshop.interactwith(cell_phone){ cell_phone.receives(yaba_bookshop.receipt); cell_phone.remembers(bisola, 'senator receipt'); }",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j7",
-"other": "yaba_bookshop"
-},
-{
 "id": "wf_129b12b62f",
 "kind": "consequence",
 "text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2964,6 +2934,36 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "notnotnotnotyn_jan"
+},
+{
+"id": "wt_f3c9ebc81e",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cell phone and called cell_phone.set(what=playafricans:Thing) from j42, first seated in run-ff3591 j21.",
+"code": "cell_phone.set('playafricans');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_495ad765fd",
+"kind": "state",
+"text": "Cell_phone sets playafricans. (state-only)",
+"code": "cell_phone.set('playafricans');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
+},
+{
+"id": "wt_382c612d4a",
+"kind": "state",
+"text": "cell_phone and playafricans are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "cell_phone.set('playafricans');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": "playafricans"
 },
 {
 "id": "wt_775c701ecb",
@@ -12764,16 +12764,6 @@
 ],
 "folake": [
 {
-"id": "wf_eb3633826f",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
-"code": "sports_ball.interactwith(folake){ folake.receives(sports_ball.envelope); folake.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wf_c905305095",
 "kind": "consequence",
 "text": "The folake now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -12812,6 +12802,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_73ab9f24c2",
+"kind": "consequence",
+"text": "The folake now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
+"code": "saturday.interactwith(folake){ folake.receives(saturday.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j40",
+"other": "saturday"
 }
 ],
 "shyamoli_chatterjee": [
@@ -17852,16 +17852,6 @@
 ],
 "seniorboys": [
 {
-"id": "wt_5f049874e5",
-"kind": "state",
-"text": "Seniorboys sets nnb: / seniorboys — get your money",
-"code": "seniorboys.set('nnb', '/ seniorboys — get your money');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j36",
-"other": null
-},
-{
 "id": "wt_7975a3f204",
 "kind": "state",
 "text": "Seniorboys interacts with play.",
@@ -17899,6 +17889,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j42",
+"other": null
+},
+{
+"id": "wt_8d835eee3d",
+"kind": "state",
+"text": "Seniorboys receives play.awa.",
+"code": "seniorboys.receives(play.awa);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
 "other": null
 }
 ],
@@ -19068,36 +19068,6 @@
 ],
 "wife": [
 {
-"id": "wt_d4fbcb2e9b",
-"kind": "state",
-"text": "Wife receives agbada.zuzu.",
-"code": "wife.receives(agbada.zuzu);",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_3af27c264a",
-"kind": "state",
-"text": "Wife give seniorgehs: him- nobody talks about it- seniorgehs",
-"code": "wife.give(seniorgehs);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j16",
-"other": null
-},
-{
-"id": "wt_5538bf8aa5",
-"kind": "consequence",
-"text": "ripple: wife.receives(seniorgehs.game); wife.set('game', 'seniorgehs game');",
-"code": "wife.receives(seniorgehs.game); wife.set('game', 'seniorgehs game');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j26",
-"other": null
-},
-{
 "id": "wt_bbfee4a143",
 "kind": "consequence",
 "text": "ripple: wife.receives(seniorgehs.stop); wife.set('stop', 'stop talking to strangers');",
@@ -19116,6 +19086,36 @@
 "run": "run-78af48",
 "card": "j28",
 "other": null
+},
+{
+"id": "wt_b78923f927",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cut4 and called wife.give(who=seniorboys:Person) from j36 from its agenda run-78af48, first seated in run-78af48 j16.",
+"code": "wife.give('seniorboys');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_5fcb235033",
+"kind": "state",
+"text": "Wife hands over seniorboys to whoever is nearest. (strong)",
+"code": "wife.give('seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
+},
+{
+"id": "wt_ef2c306f9b",
+"kind": "state",
+"text": "wife and seniorboys are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "wife.give('seniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": "seniorboys"
 }
 ],
 "guarda_municipal_officer": [
@@ -21406,16 +21406,6 @@
 ],
 "money": [
 {
-"id": "wt_ea708bcde7",
-"kind": "state",
-"text": "Money sets obaja: money is not everything. $20m",
-"code": "money.set('obaja', 'money is not everything. $20m');",
-"author": "cos",
-"run": "run-10dc",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_6e4206e619",
 "kind": "state",
 "text": "Money interacts with handles.",
@@ -21453,6 +21443,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_26064194f4",
+"kind": "state",
+"text": "Money sets taomm: fit get money",
+"code": "money.set('taomm', 'fit get money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
 "other": null
 }
 ],
@@ -23798,50 +23798,50 @@
 ],
 "church": [
 {
-"id": "wt_f95f001929",
-"kind": "func_call",
-"text": "The church hears it (because person.rest(what=naira:Thing) from j33).",
-"code": "church.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w34",
-"other": null
-},
-{
-"id": "wt_673ef1affe",
-"kind": "func_call",
-"text": "The church hears it (because person.rest(what=naira:Thing) from j33).",
-"code": "church.hears(omo_mummy_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w34",
-"other": null
-},
-{
-"id": "wt_b6987f1c7c",
-"kind": "state",
-"text": "Church interacts with cold.",
-"code": "church.interactwith(cold);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j41",
-"other": null
-},
-{
-"id": "wt_d691959814",
+"id": "wt_a65f265d94",
 "kind": "func_call",
 "text": "The church hears it (because person.rest(what=playafricans:Thing) from j42).",
-"code": "church.hears(notnotnotnotyn_apr_figure, 'rest');",
+"code": "church.hears(notnotnotnotyn_oct_figure, 'rest');",
 "author": "projector",
 "run": "run-78af48",
 "card": "w43",
 "other": null
 },
 {
-"id": "wt_a65f265d94",
+"id": "wt_dd74c5bbfd",
 "kind": "func_call",
-"text": "The church hears it (because person.rest(what=playafricans:Thing) from j42).",
-"code": "church.hears(notnotnotnotyn_oct_figure, 'rest');",
+"text": "The church hears it (because saturday.give(what=mind:Thing) from j36).",
+"code": "church.hears(cut4, 'give');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_019f9fde62",
+"kind": "func_call",
+"text": "The church hears it (because play.give(what=mind:Thing) from j36).",
+"code": "church.hears(cut4, 'give');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_d99f93a2ae",
+"kind": "func_call",
+"text": "The church hears it (because cell_phone.set(what=playafricans:Thing) from j42).",
+"code": "church.hears(cell_phone, 'set');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_8966baf8df",
+"kind": "func_call",
+"text": "The church hears it (because wife.give(who=seniorboys:Person) from j36).",
+"code": "church.hears(cut4, 'give');",
 "author": "projector",
 "run": "run-78af48",
 "card": "w43",
@@ -26516,16 +26516,6 @@
 ],
 "drum": [
 {
-"id": "wt_580923e70b",
-"kind": "func_call",
-"text": "The drum hears it (because person.rest(what=bta:Thing) from j15).",
-"code": "drum.hears(notnotnotnotyn_may_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_324882af26",
 "kind": "func_call",
 "text": "The drum hears it (because person.rest(what=bta:Thing) from j15).",
@@ -26563,6 +26553,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j28",
+"other": null
+},
+{
+"id": "wt_8cde16cf32",
+"kind": "consequence",
+"text": "ripple: drum.receives(cold.play); drum.set('africans', 'fit get money');",
+"code": "drum.receives(cold.play); drum.set('africans', 'fit get money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
 "other": null
 }
 ],
@@ -26620,16 +26620,6 @@
 ],
 "sleep": [
 {
-"id": "wf_10a00eca89",
-"kind": "consequence",
-"text": "The sleep now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"code": "amebo.interactwith(sleep){ sleep.receives(amebo.b); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "amebo"
-},
-{
 "id": "wf_5b7f610902",
 "kind": "consequence",
 "text": "The sleep now remembers the cell phone: Cell phone receives life.mid.",
@@ -26668,6 +26658,16 @@
 "run": "run-78af48",
 "card": "j32",
 "other": "cleacky"
+},
+{
+"id": "wf_944aeb8102",
+"kind": "consequence",
+"text": "The sleep now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"code": "actionfilms.interactwith(sleep){ sleep.receives(actionfilms.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "actionfilms"
 }
 ],
 "heart": [
@@ -26683,16 +26683,6 @@
 }
 ],
 "handles": [
-{
-"id": "wt_351aa6823f",
-"kind": "func_call",
-"text": "The handles hears it (because person.rest(what=bta:Thing) from j15).",
-"code": "handles.hears(notnotnotnotyn_may_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w16",
-"other": null
-},
 {
 "id": "wt_2beaeef822",
 "kind": "func_call",
@@ -26732,19 +26722,19 @@
 "run": "run-78af48",
 "card": "j28",
 "other": null
+},
+{
+"id": "wt_e0eed6f3b3",
+"kind": "consequence",
+"text": "ripple: handles.receives(drum.africans); handles.set('africans', 'fit get money');",
+"code": "handles.receives(drum.africans); handles.set('africans', 'fit get money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
 }
 ],
 "cold": [
-{
-"id": "wt_5a38d8308c",
-"kind": "consequence",
-"text": "ripple: cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
-"code": "cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39",
-"other": null
-},
 {
 "id": "wt_292a2a65e9",
 "kind": "consequence",
@@ -26783,6 +26773,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j42",
+"other": null
+},
+{
+"id": "wt_9240b9633a",
+"kind": "consequence",
+"text": "ripple: cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
+"code": "cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
 "other": null
 }
 ],
@@ -27030,26 +27030,6 @@
 ],
 "africans": [
 {
-"id": "wt_63914cd9c0",
-"kind": "consequence",
-"text": "ripple: africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
-"code": "africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39",
-"other": null
-},
-{
-"id": "wt_16a7ffb7fe",
-"kind": "consequence",
-"text": "ripple: africans.receives(cold.spells); africans.set('stop', 'are casting on their beats! whew, seniorboys, stop talking to strangers');",
-"code": "africans.receives(cold.spells); africans.set('stop', 'are casting on their beats! whew, seniorboys, stop talking to strangers');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_13f6c72ad2",
 "kind": "consequence",
 "text": "ripple: africans.receives(seniorboys.bta); africans.set('stop', 'this wan no be even content, seniorboys, stop talking to strangers');",
@@ -27078,39 +27058,29 @@
 "run": "run-78af48",
 "card": "j42",
 "other": null
+},
+{
+"id": "wt_fdc3ac8c7a",
+"kind": "consequence",
+"text": "ripple: africans.receives(play.life); africans.set('stop', 'is this art or real life');",
+"code": "africans.receives(play.life); africans.set('stop', 'is this art or real life');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
+},
+{
+"id": "wt_1a20db5d25",
+"kind": "consequence",
+"text": "ripple: africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
+"code": "africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43",
+"other": null
 }
 ],
 "saturday": [
-{
-"id": "wf_da2d633ac5",
-"kind": "consequence",
-"text": "The saturday now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"code": "bird.interactwith(saturday){ saturday.receives(bird.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "bird"
-},
-{
-"id": "wf_0670c73031",
-"kind": "consequence",
-"text": "The saturday now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(saturday){ saturday.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "cell_phone"
-},
-{
-"id": "wf_ff8d8ef0c2",
-"kind": "consequence",
-"text": "The saturday now remembers the sleep: Sleep setdurations 12. (state-only).",
-"code": "sleep.interactwith(saturday){ saturday.receives(sleep.dc); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "sleep"
-},
 {
 "id": "wf_59204705b7",
 "kind": "consequence",
@@ -27130,54 +27100,84 @@
 "run": "run-78af48",
 "card": "j5",
 "other": "problem"
+},
+{
+"id": "wt_ec1878b9df",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cut4 and called saturday.give(what=mind:Thing) from j36 from its agenda run-78af48, first seated in run-78af48 j1.",
+"code": "saturday.give('mind');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_2c24a14a19",
+"kind": "state",
+"text": "Saturday hands over mind to whoever is nearest. (strong)",
+"code": "saturday.give('mind');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": null
+},
+{
+"id": "wt_cff273ec6a",
+"kind": "state",
+"text": "saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "saturday.give('mind');",
+"author": "cos",
+"run": "run-0bd7c0",
+"card": "j40",
+"other": "mind"
 }
 ],
 "cash": [
 {
-"id": "wt_7cf6b30463",
-"kind": "func_call",
-"text": "The cash hears it (because person.rest(what=naira:Thing) from j33).",
-"code": "cash.hears(actual_end_boredom_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w34",
-"other": null
-},
-{
-"id": "wt_cdabf034ae",
-"kind": "func_call",
-"text": "The cash hears it (because person.rest(what=naira:Thing) from j33).",
-"code": "cash.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w34",
-"other": null
-},
-{
-"id": "wt_8c72b1b9a8",
-"kind": "func_call",
-"text": "The cash hears it (because person.rest(what=naira:Thing) from j33).",
-"code": "cash.hears(omo_mummy_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w34",
-"other": null
-},
-{
-"id": "wt_3d36946d7e",
+"id": "wt_a77644e117",
 "kind": "func_call",
 "text": "The cash hears it (because person.rest(what=playafricans:Thing) from j42).",
-"code": "cash.hears(notnotnotnotyn_apr_figure, 'rest');",
+"code": "cash.hears(notnotnotnotyn_oct_figure, 'rest');",
 "author": "projector",
 "run": "run-78af48",
 "card": "w43",
 "other": null
 },
 {
-"id": "wt_a77644e117",
+"id": "wt_1f1dbe3f20",
 "kind": "func_call",
-"text": "The cash hears it (because person.rest(what=playafricans:Thing) from j42).",
-"code": "cash.hears(notnotnotnotyn_oct_figure, 'rest');",
+"text": "The cash hears it (because saturday.give(what=mind:Thing) from j36).",
+"code": "cash.hears(cut4, 'give');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_caa201308b",
+"kind": "func_call",
+"text": "The cash hears it (because play.give(what=mind:Thing) from j36).",
+"code": "cash.hears(cut4, 'give');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_04fb7f0a1c",
+"kind": "func_call",
+"text": "The cash hears it (because cell_phone.set(what=playafricans:Thing) from j42).",
+"code": "cash.hears(cell_phone, 'set');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_1cf8d6439c",
+"kind": "func_call",
+"text": "The cash hears it (because wife.give(who=seniorboys:Person) from j36).",
+"code": "cash.hears(cut4, 'give');",
 "author": "projector",
 "run": "run-78af48",
 "card": "w43",
@@ -27462,30 +27462,50 @@
 ],
 "bomb": [
 {
-"id": "wt_1c90466821",
-"kind": "state",
-"text": "Bomb receives cold.enemies.",
-"code": "bomb.receives(cold.enemies);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j36",
-"other": null
-},
-{
-"id": "wt_d2b6c3a2d9",
+"id": "wt_a61df75b4e",
 "kind": "func_call",
 "text": "The bomb hears it (because person.rest(what=playafricans:Thing) from j42).",
-"code": "bomb.hears(notnotnotnotyn_apr_figure, 'rest');",
+"code": "bomb.hears(notnotnotnotyn_oct_figure, 'rest');",
 "author": "projector",
 "run": "run-78af48",
 "card": "w43",
 "other": null
 },
 {
-"id": "wt_a61df75b4e",
+"id": "wt_1bfc0f434d",
 "kind": "func_call",
-"text": "The bomb hears it (because person.rest(what=playafricans:Thing) from j42).",
-"code": "bomb.hears(notnotnotnotyn_oct_figure, 'rest');",
+"text": "The bomb hears it (because saturday.give(what=mind:Thing) from j36).",
+"code": "bomb.hears(cut4, 'give');",
+"author": "projector",
+"run": "run-0bd7c0",
+"card": "w40",
+"other": null
+},
+{
+"id": "wt_e0df9d3019",
+"kind": "func_call",
+"text": "The bomb hears it (because play.give(what=mind:Thing) from j36).",
+"code": "bomb.hears(cut4, 'give');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_063ede28cc",
+"kind": "func_call",
+"text": "The bomb hears it (because cell_phone.set(what=playafricans:Thing) from j42).",
+"code": "bomb.hears(cell_phone, 'set');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w43",
+"other": null
+},
+{
+"id": "wt_a2bfc30954",
+"kind": "func_call",
+"text": "The bomb hears it (because wife.give(who=seniorboys:Person) from j36).",
+"code": "bomb.hears(cut4, 'give');",
 "author": "projector",
 "run": "run-78af48",
 "card": "w43",
@@ -27516,83 +27536,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_5a38d8308c",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
-"text": "ripple: cold.receives(seniorboys.oyedepo); cold.set('play', 'came thru - daz my boy, lol! seniorboys go really sweet 🤣🤣🤣');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
-{
-"id": "wt_6b5db6a3bc",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'came thru - daz my boy, seniorgehs - daz all he said');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'came thru - daz my boy, seniorgehs - daz all he said');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
-{
-"id": "wt_292a2a65e9",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
-"text": "ripple: cold.receives(god.nnb); cold.set('play', 'god said nnb, lol! seniorboys go really sweet 🤣🤣🤣');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
-{
-"id": "wt_f4d0431755",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(cold.play); africans.set('play', 'god said nnb');",
-"text": "ripple: africans.receives(cold.play); africans.set('play', 'god said nnb');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
-{
-"id": "wt_e8a7c70cbd",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(africans.play); play.set('awa', 'god said nnb, seniorgehs - daz all he said');",
-"text": "ripple: play.receives(africans.play); play.set('awa', 'god said nnb, seniorgehs - daz all he said');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
-{
-"id": "wt_63914cd9c0",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
-"text": "ripple: africans.receives(seniorgehs.enemies); africans.set('stop', 'sessy - i want dat +');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
-{
-"id": "wt_f583b2a228",
-"ts": "2026-12-17T06:46:14-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(africans.stop); play.set('gam', 'sessy - i want dat +, seniorgehs - daz all he said');",
-"text": "ripple: play.receives(africans.stop); play.set('gam', 'sessy - i want dat +, seniorgehs - daz all he said');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39"
-},
 {
 "id": "wf_772bdf52aa",
 "ts": "2026-12-17T06:47:05-0500",
@@ -27955,6 +27898,83 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j32"
+},
+{
+"id": "wf_944aeb8102",
+"ts": "2026-12-17T17:55:34-0500",
+"a": "actionfilms",
+"b": "sleep",
+"code": "actionfilms.interactwith(sleep){ sleep.receives(actionfilms.d); }",
+"text": "The sleep now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
+},
+{
+"id": "wt_fdc3ac8c7a",
+"ts": "2026-12-17T22:18:08-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(play.life); africans.set('stop', 'is this art or real life');",
+"text": "ripple: africans.receives(play.life); africans.set('stop', 'is this art or real life');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43"
+},
+{
+"id": "wt_1a20db5d25",
+"ts": "2026-12-17T22:18:08-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
+"text": "ripple: africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43"
+},
+{
+"id": "wt_9240b9633a",
+"ts": "2026-12-17T22:18:08-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
+"text": "ripple: cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43"
+},
+{
+"id": "wt_8cde16cf32",
+"ts": "2026-12-17T22:18:08-0500",
+"a": null,
+"b": "drum",
+"code": "drum.receives(cold.play); drum.set('africans', 'fit get money');",
+"text": "ripple: drum.receives(cold.play); drum.set('africans', 'fit get money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43"
+},
+{
+"id": "wt_e0eed6f3b3",
+"ts": "2026-12-17T22:18:08-0500",
+"a": null,
+"b": "handles",
+"code": "handles.receives(drum.africans); handles.set('africans', 'fit get money');",
+"text": "ripple: handles.receives(drum.africans); handles.set('africans', 'fit get money');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j43"
+},
+{
+"id": "wf_73ab9f24c2",
+"ts": "2026-12-17T22:18:17-0500",
+"a": "saturday",
+"b": "folake",
+"code": "saturday.interactwith(folake){ folake.receives(saturday.d); }",
+"text": "The folake now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j40"
 }
 ],
 "memories": [
@@ -28058,5 +28078,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T17:50:48-0500"
+"updated": "2026-12-17T22:18:18-0500"
 }

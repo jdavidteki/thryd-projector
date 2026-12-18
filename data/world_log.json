@@ -7201,7 +7201,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "3213b78137",
+   "head": "92d66efdd8",
    "commits": [
     {
      "id": "85c87cb225",
@@ -13714,7 +13714,7 @@
      }
     },
     {
-     "id": "3213b78137",
+     "id": "92d66efdd8",
      "parent": "2494e6cb90",
      "branch": "run-0bd7c0",
      "job": "j40",
@@ -14034,9 +14034,73 @@
         "code": "church.hears(bird, 'give');",
         "scope": "ripple",
         "cause_id": "wt_bfa6d0c37e"
+       },
+       {
+        "id": "wt_ec1878b9df",
+        "object": "saturday",
+        "kind": "func_call",
+        "code": "saturday.give('mind');",
+        "scope": "env",
+        "cause_id": null
+       },
+       {
+        "id": "wt_1bfc0f434d",
+        "object": "bomb",
+        "kind": "func_call",
+        "code": "bomb.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_ec1878b9df"
+       },
+       {
+        "id": "wt_1f1dbe3f20",
+        "object": "cash",
+        "kind": "func_call",
+        "code": "cash.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_ec1878b9df"
+       },
+       {
+        "id": "wt_dd74c5bbfd",
+        "object": "church",
+        "kind": "func_call",
+        "code": "church.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_ec1878b9df"
+       },
+       {
+        "id": "wt_e340db6a95",
+        "object": "bird",
+        "kind": "state",
+        "code": "bird.give('enough');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2c24a14a19",
+        "object": "saturday",
+        "kind": "state",
+        "code": "saturday.give('mind');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8b99eb046e",
+        "object": "bird",
+        "kind": "state",
+        "code": "bird.give('enough');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_cff273ec6a",
+        "object": "saturday",
+        "kind": "state",
+        "code": "saturday.give('mind');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 39,
+      "facts_total": 47,
       "functions": [],
       "instances": []
      }
@@ -63586,7 +63650,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "08fe7fd8e2",
+   "head": "e212f99c82",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -68765,7 +68829,7 @@
      }
     },
     {
-     "id": "f6ba36c518",
+     "id": "234b2ca5d1",
      "parent": "e825c52f5f",
      "branch": "run-78af48",
      "job": "j40",
@@ -68829,9 +68893,17 @@
         "code": "play.receives(cold.play); play.set('gam', 'this wan no be even content, seniorboys, naira. juniorgirls content');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wf_73ab9f24c2",
+        "object": "folake",
+        "kind": "consequence",
+        "code": "saturday.interactwith(folake){ folake.receives(saturday.d); }",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 7,
+      "facts_total": 8,
       "functions": [
        {
         "func": "seniorboys.set",
@@ -68857,8 +68929,8 @@
      }
     },
     {
-     "id": "aaa42d7188",
-     "parent": "f6ba36c518",
+     "id": "175235a34e",
+     "parent": "234b2ca5d1",
      "branch": "run-78af48",
      "job": "j41",
      "at": "2026-12-17T07:22:45-05:00",
@@ -68900,8 +68972,8 @@
      }
     },
     {
-     "id": "dfbaaccfef",
-     "parent": "aaa42d7188",
+     "id": "11b17f1aba",
+     "parent": "175235a34e",
      "branch": "run-78af48",
      "job": "j42",
      "at": "2026-12-17T07:36:16-05:00",
@@ -69008,8 +69080,8 @@
      }
     },
     {
-     "id": "89744d7218",
-     "parent": "dfbaaccfef",
+     "id": "aaa6d16001",
+     "parent": "11b17f1aba",
      "branch": "run-78af48",
      "job": "j43",
      "at": "2026-12-17T12:14:03-0500",
@@ -69088,16 +69160,224 @@
         "code": "church.hears(notnotnotnotyn_oct_figure, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_21f724da87"
+       },
+       {
+        "id": "wt_82e0e5a273",
+        "object": "play",
+        "kind": "state",
+        "code": "play.choose(life);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fdc3ac8c7a",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(play.life); africans.set('stop', 'is this art or real life');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8d835eee3d",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.receives(play.awa);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1a20db5d25",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(seniorboys.bta); africans.set('bta', '- bumbum? we want to know');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_26064194f4",
+        "object": "money",
+        "kind": "state",
+        "code": "money.set('taomm', 'fit get money');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_9240b9633a",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8cde16cf32",
+        "object": "drum",
+        "kind": "consequence",
+        "code": "drum.receives(cold.play); drum.set('africans', 'fit get money');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e0eed6f3b3",
+        "object": "handles",
+        "kind": "consequence",
+        "code": "handles.receives(drum.africans); handles.set('africans', 'fit get money');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e182f6e8b6",
+        "object": "play",
+        "kind": "func_call",
+        "code": "play.give('mind');",
+        "scope": "env",
+        "cause_id": null
+       },
+       {
+        "id": "wt_e0df9d3019",
+        "object": "bomb",
+        "kind": "func_call",
+        "code": "bomb.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_e182f6e8b6"
+       },
+       {
+        "id": "wt_caa201308b",
+        "object": "cash",
+        "kind": "func_call",
+        "code": "cash.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_e182f6e8b6"
+       },
+       {
+        "id": "wt_019f9fde62",
+        "object": "church",
+        "kind": "func_call",
+        "code": "church.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_e182f6e8b6"
+       },
+       {
+        "id": "wt_8336892478",
+        "object": "play",
+        "kind": "state",
+        "code": "play.give('mind');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_20a8da3474",
+        "object": "play",
+        "kind": "state",
+        "code": "play.give('mind');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f3c9ebc81e",
+        "object": "cell_phone",
+        "kind": "func_call",
+        "code": "cell_phone.set('playafricans');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_063ede28cc",
+        "object": "bomb",
+        "kind": "func_call",
+        "code": "bomb.hears(cell_phone, 'set');",
+        "scope": "ripple",
+        "cause_id": "wt_f3c9ebc81e"
+       },
+       {
+        "id": "wt_04fb7f0a1c",
+        "object": "cash",
+        "kind": "func_call",
+        "code": "cash.hears(cell_phone, 'set');",
+        "scope": "ripple",
+        "cause_id": "wt_f3c9ebc81e"
+       },
+       {
+        "id": "wt_d99f93a2ae",
+        "object": "church",
+        "kind": "func_call",
+        "code": "church.hears(cell_phone, 'set');",
+        "scope": "ripple",
+        "cause_id": "wt_f3c9ebc81e"
+       },
+       {
+        "id": "wt_495ad765fd",
+        "object": "cell_phone",
+        "kind": "state",
+        "code": "cell_phone.set('playafricans');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_382c612d4a",
+        "object": "cell_phone",
+        "kind": "state",
+        "code": "cell_phone.set('playafricans');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b78923f927",
+        "object": "wife",
+        "kind": "func_call",
+        "code": "wife.give('seniorboys');",
+        "scope": "env",
+        "cause_id": null
+       },
+       {
+        "id": "wt_a2bfc30954",
+        "object": "bomb",
+        "kind": "func_call",
+        "code": "bomb.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_b78923f927"
+       },
+       {
+        "id": "wt_1cf8d6439c",
+        "object": "cash",
+        "kind": "func_call",
+        "code": "cash.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_b78923f927"
+       },
+       {
+        "id": "wt_8966baf8df",
+        "object": "church",
+        "kind": "func_call",
+        "code": "church.hears(cut4, 'give');",
+        "scope": "ripple",
+        "cause_id": "wt_b78923f927"
+       },
+       {
+        "id": "wt_5fcb235033",
+        "object": "wife",
+        "kind": "state",
+        "code": "wife.give('seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ef2c306f9b",
+        "object": "wife",
+        "kind": "state",
+        "code": "wife.give('seniorboys');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 9,
+      "facts_total": 35,
       "functions": [],
       "instances": []
      }
     },
     {
-     "id": "b9271db109",
-     "parent": "89744d7218",
+     "id": "d0a3f1e9f8",
+     "parent": "aaa6d16001",
      "branch": "run-78af48",
      "job": "j48",
      "at": "2026-12-16T07:09:47-0500",
@@ -69168,8 +69448,8 @@
      }
     },
     {
-     "id": "400da864c5",
-     "parent": "b9271db109",
+     "id": "1a1cddc24f",
+     "parent": "d0a3f1e9f8",
      "branch": "run-78af48",
      "job": "j53",
      "at": "2026-12-16T06:44:30-0500",
@@ -69248,8 +69528,8 @@
      }
     },
     {
-     "id": "08fe7fd8e2",
-     "parent": "400da864c5",
+     "id": "e212f99c82",
+     "parent": "1a1cddc24f",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -69294,7 +69574,7 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "1efc9a3f81",
-  "run-0bd7c0": "3213b78137",
+  "run-0bd7c0": "92d66efdd8",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "253c17f609",
   "run-bd649b": "30c7bb6f36",
@@ -69324,8 +69604,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "08fe7fd8e2"
+  "run-78af48": "e212f99c82"
  },
  "commits": 573,
- "updated": "2026-12-17T17:55:46-05:00"
+ "updated": "2026-12-17T22:18:29-05:00"
 }
