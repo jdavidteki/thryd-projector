@@ -26942,16 +26942,6 @@
 ],
 "problem": [
 {
-"id": "wf_62bf765843",
-"kind": "consequence",
-"text": "The problem now remembers the sleep: Sleep setdurations 12. (state-only).",
-"code": "sleep.interactwith(problem){ problem.receives(sleep.dc); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "sleep"
-},
-{
 "id": "wf_860625eb8c",
 "kind": "consequence",
 "text": "The problem now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
@@ -26990,6 +26980,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_acc5863f03",
+"kind": "consequence",
+"text": "The problem now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"code": "laptop.interactwith(problem){ problem.receives(laptop.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48",
+"other": "laptop"
 }
 ],
 "people": [
@@ -27015,16 +27015,6 @@
 }
 ],
 "dailyloud": [
-{
-"id": "wf_e2eee82439",
-"kind": "consequence",
-"text": "The dailyloud now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"code": "bird.interactwith(dailyloud){ dailyloud.receives(bird.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "bird"
-},
 {
 "id": "wf_ed8eb866c2",
 "kind": "consequence",
@@ -27064,6 +27054,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "two"
+},
+{
+"id": "wf_60a82f6ecd",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"code": "seat.interactwith(dailyloud){ dailyloud.receives(seat.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "tnf": [
@@ -27609,28 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_f6e4393842",
-"ts": "2026-12-18T01:10:13-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(content.naira); africans.set('play', '— this is not even content, average. abeg don\\\\\\'t stress me');",
-"text": "ripple: africans.receives(content.naira); africans.set('play', '— this is not even content, average. abeg don\\\\\\'t stress me');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j49"
-},
-{
-"id": "wt_21dfb72a3f",
-"ts": "2026-12-18T01:10:13-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', '— this is not even content, this wan no be even content');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', '— this is not even content, this wan no be even content');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j49"
-},
-{
 "id": "wt_21944fe4b2",
 "ts": "2026-12-18T01:10:13-0500",
 "a": null,
@@ -28047,6 +28025,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5"
+},
+{
+"id": "wf_60a82f6ecd",
+"ts": "2026-12-18T07:01:59-0500",
+"a": "seat",
+"b": "dailyloud",
+"code": "seat.interactwith(dailyloud){ dailyloud.receives(seat.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_acc5863f03",
+"ts": "2026-12-18T07:03:57-0500",
+"a": "laptop",
+"b": "problem",
+"code": "laptop.interactwith(problem){ problem.receives(laptop.something); }",
+"text": "The problem now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T07:00:56-0500"
+"updated": "2026-12-18T07:03:57-0500"
 }
