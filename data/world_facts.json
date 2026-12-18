@@ -27304,16 +27304,6 @@
 ],
 "gam": [
 {
-"id": "wf_2d9023e3eb",
-"kind": "consequence",
-"text": "The gam now remembers the bta: The bta now remembers the cooler: Cooler love collapse.",
-"code": "bta.interactwith(gam){ gam.receives(bta.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j17",
-"other": "bta"
-},
-{
 "id": "wf_4356dc99e2",
 "kind": "consequence",
 "text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -27352,6 +27342,16 @@
 "run": "run-78af48",
 "card": "j53",
 "other": "cup"
+},
+{
+"id": "wf_5ca79cb08c",
+"kind": "consequence",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seat.interactwith(gam){ gam.receives(seat.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "two": [
@@ -27546,17 +27546,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_e414947295",
-"ts": "2026-12-17T07:25:53-0500",
-"a": "two",
-"b": "cup",
-"code": "two.interactwith(cup){ cup.receives(two.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wt_e2ec62c9d5",
 "ts": "2026-12-17T07:36:16-0500",
@@ -27985,6 +27974,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j4"
+},
+{
+"id": "wf_5ca79cb08c",
+"ts": "2026-12-17T23:01:24-0500",
+"a": "seat",
+"b": "gam",
+"code": "seat.interactwith(gam){ gam.receives(seat.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28088,5 +28088,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-17T22:55:42-0500"
+"updated": "2026-12-17T23:01:24-0500"
 }
