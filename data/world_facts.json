@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wt_de24cbe36e",
-"kind": "state",
-"text": "Sessy interacts with play.",
-"code": "sessy.interactwith(play);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32",
-"other": null
-},
-{
 "id": "wt_ccd80ddd8b",
 "kind": "state",
 "text": "Sessy sets fat: nyash to waist proportion. laawwddd sessy",
@@ -4844,6 +4834,16 @@
 "run": "run-78af48",
 "card": "j16",
 "other": "saturday"
+},
+{
+"id": "wf_5808e9e6c5",
+"kind": "consequence",
+"text": "The sessy now remembers the bicycle: Bicycle receives agbada.joke.",
+"code": "bicycle.interactwith(sessy){ sessy.receives(bicycle.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15",
+"other": "bicycle"
 }
 ],
 "mushin_mechanic_bay": [
@@ -26986,26 +26986,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_78f1afacdc",
-"kind": "consequence",
-"text": "The dailyloud now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"code": "actionfilms.interactwith(dailyloud){ dailyloud.receives(actionfilms.d); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "actionfilms"
-},
-{
-"id": "wf_373e76221f",
-"kind": "consequence",
-"text": "The dailyloud now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "bicycle.interactwith(dailyloud){ dailyloud.receives(bicycle.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "bicycle"
-},
-{
 "id": "wf_6929c4bec8",
 "kind": "consequence",
 "text": "The dailyloud now remembers the gam: Gam interacts with cold.",
@@ -27034,6 +27014,26 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_8646efb5ce",
+"kind": "consequence",
+"text": "The dailyloud now remembers the bus: Bus sets eyes: use eyes see.",
+"code": "bus.interactwith(dailyloud){ dailyloud.receives(bus.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37",
+"other": "bus"
+},
+{
+"id": "wf_d9b3ef97e7",
+"kind": "consequence",
+"text": "The dailyloud now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
+"code": "cleacky.interactwith(dailyloud){ dailyloud.receives(cleacky.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j32",
+"other": "cleacky"
 }
 ],
 "tnf": [
@@ -27557,39 +27557,6 @@
 },
 "consequences": [
 {
-"id": "wt_9240b9633a",
-"ts": "2026-12-17T22:18:08-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
-"text": "ripple: cold.receives(money.taomm); cold.set('play', 'fit get money, / seniorboys — get your money');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43"
-},
-{
-"id": "wt_8cde16cf32",
-"ts": "2026-12-17T22:18:08-0500",
-"a": null,
-"b": "drum",
-"code": "drum.receives(cold.play); drum.set('africans', 'fit get money');",
-"text": "ripple: drum.receives(cold.play); drum.set('africans', 'fit get money');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43"
-},
-{
-"id": "wt_e0eed6f3b3",
-"ts": "2026-12-17T22:18:08-0500",
-"a": null,
-"b": "handles",
-"code": "handles.receives(drum.africans); handles.set('africans', 'fit get money');",
-"text": "ripple: handles.receives(drum.africans); handles.set('africans', 'fit get money');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43"
-},
-{
 "id": "wf_73ab9f24c2",
 "ts": "2026-12-17T22:18:17-0500",
 "a": "saturday",
@@ -27995,6 +27962,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j29"
+},
+{
+"id": "wf_8646efb5ce",
+"ts": "2026-12-18T00:26:21-0500",
+"a": "bus",
+"b": "dailyloud",
+"code": "bus.interactwith(dailyloud){ dailyloud.receives(bus.something); }",
+"text": "The dailyloud now remembers the bus: Bus sets eyes: use eyes see.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37"
+},
+{
+"id": "wf_d9b3ef97e7",
+"ts": "2026-12-18T00:28:20-0500",
+"a": "cleacky",
+"b": "dailyloud",
+"code": "cleacky.interactwith(dailyloud){ dailyloud.receives(cleacky.something); }",
+"text": "The dailyloud now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j32"
+},
+{
+"id": "wf_5808e9e6c5",
+"ts": "2026-12-18T00:31:14-0500",
+"a": "bicycle",
+"b": "sessy",
+"code": "bicycle.interactwith(sessy){ sessy.receives(bicycle.something); }",
+"text": "The sessy now remembers the bicycle: Bicycle receives agbada.joke.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j15"
 }
 ],
 "memories": [
@@ -28098,5 +28098,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-18T00:23:25-0500"
+"updated": "2026-12-18T00:31:15-0500"
 }
