@@ -27354,16 +27354,6 @@
 ],
 "gam": [
 {
-"id": "wf_4356dc99e2",
-"kind": "consequence",
-"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(gam){ gam.receives(sports_ball.envelope); gam.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wf_b65e7ebe76",
 "kind": "consequence",
 "text": "The gam now remembers the sleep: Sleep setdurations 12. (state-only).",
@@ -27402,6 +27392,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "seat"
+},
+{
+"id": "wf_d379684a77",
+"kind": "consequence",
+"text": "The gam now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(gam){ gam.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 }
 ],
 "two": [
@@ -27608,17 +27608,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_122981d641",
-"ts": "2026-12-18T01:39:18-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', '*senior gehs heal* (community – impact)');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', '*senior gehs heal* (community – impact)');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j50"
-},
 {
 "id": "wt_d0f9baff31",
 "ts": "2026-12-18T01:39:18-0500",
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_d379684a77",
+"ts": "2026-12-19T04:58:58-0500",
+"a": "bird",
+"b": "gam",
+"code": "bird.interactwith(gam){ gam.receives(bird.something); }",
+"text": "The gam now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T04:47:37-0500"
+"updated": "2026-12-19T04:58:58-0500"
 }
