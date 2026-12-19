@@ -27132,16 +27132,6 @@
 ],
 "saturday": [
 {
-"id": "wt_ec1878b9df",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cut4 and called saturday.give(what=mind:Thing) from j36 from its agenda run-78af48, first seated in run-78af48 j1.",
-"code": "saturday.give('mind');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_2c24a14a19",
 "kind": "state",
 "text": "Saturday hands over mind to whoever is nearest. (strong)",
@@ -27180,6 +27170,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "gam"
+},
+{
+"id": "wf_13b5a82a3d",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_22d4156746 at the saturday.",
+"code": "sheep.interactwith(saturday){ saturday.receives(sheep.number); saturday.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "cash": [
@@ -27609,17 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_3b69c1aa41",
-"ts": "2026-12-18T06:26:26-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heavy); africans.set('bta', 'from 5.4% to 3.0% of gdp, dey nau want to be your');",
-"text": "ripple: africans.receives(play.heavy); africans.set('bta', 'from 5.4% to 3.0% of gdp, dey nau want to be your');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j51"
-},
-{
 "id": "wt_193dd12bde",
 "ts": "2026-12-18T06:26:26-0500",
 "a": null,
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_13b5a82a3d",
+"ts": "2026-12-19T05:27:38-0500",
+"a": "sheep",
+"b": "saturday",
+"code": "sheep.interactwith(saturday){ saturday.receives(sheep.number); saturday.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_22d4156746 at the saturday.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T05:14:24-0500"
+"updated": "2026-12-19T05:27:38-0500"
 }
