@@ -39552,15 +39552,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j48): “na my imdb picture be that?” · “deferred celebration syndrome #seniorboys daz a good selection” · “what do you want me to do?”.",
      "consequence_job": "j49",
-     "resolved": "seniorboys.set(what=celebration:Thing) from j48",
+     "resolved": "seniorboys.set(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "celebration",
+       "instance": "mreazi",
        "from_run": "run-78af48",
-       "from_job": "j48",
-       "source": "pick"
+       "from_job": "j45",
+       "source": "typed"
       }
      ]
     },
@@ -86334,7 +86334,8 @@
     "boat",
     "love",
     "heal",
-    "delivery"
+    "delivery",
+    "regret"
    ],
    "runs": [
     "run-78af48"
@@ -86347,8 +86348,29 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 9,
+   "calls": 10,
    "titles": [
+    {
+     "title": "play.give(regret)",
+     "emoji": "🎏",
+     "arg": "regret",
+     "run": "run-78af48",
+     "job": "j58",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j58): “sorry, what was i toking about again?”.",
+     "consequence_job": "j59",
+     "resolved": "play.give(what=regret:Thing) from j58",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "regret",
+       "from_run": "run-78af48",
+       "from_job": "j58",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(delivery)",
      "emoji": "🧨",
@@ -86500,40 +86522,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "play.give(aih)",
-     "emoji": "🪗",
-     "arg": "aih",
-     "run": "run-78af48",
-     "job": "j10",
-     "tweets": [
-      {
-       "text": "[[@ma]] -- eez awa work o!",
-       "year": "2024"
-      },
-      {
-       "text": "as in \"banished awa to hell while you build heaven.\"",
-       "year": "2025"
-      },
-      {
-       "text": "[[aih]] - why una dey [[play]] @modasherote for [[here]]",
-       "year": "2024"
-      }
-     ],
-     "consequence": "What just happened: the lines that landed (j10): “as in \"banished awa to hell while you build heaven.\"” · “i like that awa refineries are working now”.",
-     "consequence_job": "j11",
-     "resolved": "play.give(what=airpeace:Thing) from j10",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "airpeace",
-       "from_run": "run-78af48",
-       "from_job": "j10",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -86552,6 +86540,14 @@
    },
    "receiver_class": "Action",
    "prior": [
+    {
+     "id": "play.give",
+     "title": "play.give(delivery)",
+     "run": "run-78af48",
+     "job": "j57",
+     "at": "2026-12-19T11:52:33-05:00",
+     "why": "same method"
+    },
     {
      "id": "play.give",
      "title": "play.give(heal)",
@@ -86574,14 +86570,6 @@
      "run": "run-78af48",
      "job": "j53",
      "at": "2026-12-18T07:00:10-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "senior.give",
-     "title": "senior.give(gehs)",
-     "run": "run-78af48",
-     "job": "j50",
-     "at": "2026-12-18T01:39:18-05:00",
      "why": "same method"
     }
    ],
@@ -88248,15 +88236,15 @@
      "tweets": [],
      "consequence": "Somewhere close by someone starts to play, and the sound carries across the scene as the story circles back toward where it began.",
      "consequence_job": "j49",
-     "resolved": "play.interactwith(what=celebration:Thing) from j48",
+     "resolved": "play.interactwith(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "celebration",
+       "instance": "mreazi",
        "from_run": "run-78af48",
-       "from_job": "j48",
-       "source": "pick"
+       "from_job": "j45",
+       "source": "typed"
       }
      ]
     },
@@ -88925,15 +88913,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j48): “na my imdb picture be that?” · “deferred celebration syndrome #seniorboys daz a good selection” · “what do you want me to do?”.",
      "consequence_job": "j49",
-     "resolved": "cold.give(what=celebration:Thing) from j48",
+     "resolved": "cold.give(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "celebration",
+       "instance": "mreazi",
        "from_run": "run-78af48",
-       "from_job": "j48",
-       "source": "pick"
+       "from_job": "j45",
+       "source": "typed"
       }
      ]
     },
@@ -97244,10 +97232,10 @@
   ],
   "cooler_subject": [
    "cup.setname",
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -152917,5 +152905,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-19T12:09:24-05:00"
+ "updated": "2026-12-19T16:42:26-05:00"
 }
