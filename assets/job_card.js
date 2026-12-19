@@ -53,6 +53,10 @@
     '#aicard .aiccollab{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:12px;line-height:1.38;color:rgba(244,244,248,.86)}',
     '#aicard .aiccollab .cc-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:#9fe6b8;white-space:normal;overflow:visible;word-break:break-word}',
     '#aicard .aiccollab .cc-grav{color:#f5d58c}',
+    '#aicard .aiccollab .cc-watch{margin:3px 0 1px;padding:5px 8px;border-radius:6px;border:1px solid #ff5a5a;background:rgba(255,60,60,.16);animation:ccwatchpop .55s ease-out}',
+    '#aicard .aiccollab .cc-watch-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:#ffd2d2;font-weight:700}',
+    '#aicard .aiccollab .cc-watch-b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;color:#ffb3b3;margin-top:2px}',
+    '@keyframes ccwatchpop{0%{transform:scale(.92);opacity:0;box-shadow:0 0 0 0 rgba(255,80,80,.7)}60%{transform:scale(1.02);opacity:1}100%{transform:scale(1);box-shadow:0 0 0 6px rgba(255,80,80,0)}}',
     '#aicard .aiccollab .cc-hunch{color:rgba(244,244,248,.92)}',
     '#aicard .aiccollab .cc-steer{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}',
     '#aicard .aiccollab .cc-steer button{font:11px/1.2 "JetBrains Mono",ui-monospace,monospace;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#eef;cursor:pointer}',
@@ -1945,6 +1949,19 @@ function stripTweetUrls(s){
     if(col.archive_gravity){
       const d = document.createElement('div'); d.className = 'cc-grav'; d.textContent = '📚 ' + col.archive_gravity; box.appendChild(d);
     }
+    // 2026-12-19 #thryd.watchdog: an alert pops under the repeat line when a watched state changes.
+    (Array.isArray(col.watchdog) ? col.watchdog : []).forEach(a => {
+      if(!a || !a.text) return;
+      const d = document.createElement('div'); d.className = 'cc-watch';
+      d.setAttribute('role', 'status');
+      const t = document.createElement('div'); t.className = 'cc-watch-t'; t.textContent = 'watchdog: ' + a.text; d.appendChild(t);
+      if(a.because){ const b = document.createElement('div'); b.className = 'cc-watch-b'; b.textContent = a.because; d.appendChild(b); }
+      if(a.job){ d.title = 'jump to ' + a.job; d.style.cursor = 'pointer'; d.addEventListener('click', () => {
+        try{ const u = new URL(location.href); u.searchParams.set('job', a.job); history.replaceState(null, '', u); }catch(e){}
+        try{ window.dispatchEvent(new CustomEvent('thryd:goto-job', {detail: {job: a.job}})); }catch(e){}
+      }); }
+      box.appendChild(d);
+    });
     const chips = Array.isArray(col.steer) ? col.steer : [];
     if(chips.length && !locked){
       const row = document.createElement('div'); row.className = 'cc-steer';
