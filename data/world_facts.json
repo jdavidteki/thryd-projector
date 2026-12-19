@@ -2342,16 +2342,6 @@
 ],
 "sheep": [
 {
-"id": "wf_1cd95868e0",
-"kind": "consequence",
-"text": "An Isl note with Kunle's name and 'worm question' on it, 5:30pm, 13 Nov 2026, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"code": "isl.interactwith(sheep){ sheep.receives(isl.question); sheep.remembers(kunle, 'worm question'); sheep.tucks(isl, 'isl note into the scorched container number'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j3",
-"other": "isl"
-},
-{
 "id": "wf_4b9f8ea742",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
@@ -2380,6 +2370,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_471b4a0c43",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"code": "true.interactwith(sheep){ sheep.receives(true.envelope); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 },
 {
 "id": "wt_5dd9c9e121",
@@ -27364,16 +27364,6 @@
 ],
 "gam": [
 {
-"id": "wf_b65e7ebe76",
-"kind": "consequence",
-"text": "The gam now remembers the sleep: Sleep setdurations 12. (state-only).",
-"code": "sleep.interactwith(gam){ gam.receives(sleep.dc); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "sleep"
-},
-{
 "id": "wf_ec0cf1825a",
 "kind": "consequence",
 "text": "The gam now remembers the bus: Bus sets eyes: use eyes see.",
@@ -27412,6 +27402,16 @@
 "run": "run-78af48",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_67007e530d",
+"kind": "consequence",
+"text": "The gam now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"code": "amebo.interactwith(gam){ gam.receives(amebo.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "amebo"
 }
 ],
 "two": [
@@ -27630,28 +27630,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_6aecb5e684",
-"ts": "2026-12-18T06:47:15-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(cold.refresh); africans.set('play', 'refresh screen slappinngg, in the world rn- what?- ntn');",
-"text": "ripple: africans.receives(cold.refresh); africans.set('play', 'refresh screen slappinngg, in the world rn- what?- ntn');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j52"
-},
-{
-"id": "wt_f7f099ab41",
-"ts": "2026-12-18T06:47:15-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(africans.play); play.set('africans', 'refresh screen slappinngg, in the world rn- what?- ntn');",
-"text": "ripple: play.receives(africans.play); play.set('africans', 'refresh screen slappinngg, in the world rn- what?- ntn');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j52"
-},
 {
 "id": "wt_bb5e464fef",
 "ts": "2026-12-18T06:47:15-0500",
@@ -28069,6 +28047,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_471b4a0c43",
+"ts": "2026-12-19T06:24:43-0500",
+"a": "true",
+"b": "sheep",
+"code": "true.interactwith(sheep){ sheep.receives(true.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_67007e530d",
+"ts": "2026-12-19T06:27:40-0500",
+"a": "amebo",
+"b": "gam",
+"code": "amebo.interactwith(gam){ gam.receives(amebo.b); }",
+"text": "The gam now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28172,5 +28172,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T06:16:11-0500"
+"updated": "2026-12-19T06:27:40-0500"
 }
