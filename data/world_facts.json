@@ -2440,26 +2440,6 @@
 ],
 "play": [
 {
-"id": "wt_c99986bb5d",
-"kind": "state",
-"text": "Play give boat: whole thing fishy",
-"code": "play.give(boat);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53",
-"other": null
-},
-{
-"id": "wt_ba1ecb26a1",
-"kind": "consequence",
-"text": "ripple: play.receives(africans.heavy); play.set('africans', 'den daz sataya, brother! lol transition');",
-"code": "play.receives(africans.heavy); play.set('africans', 'den daz sataya, brother! lol transition');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53",
-"other": null
-},
-{
 "id": "wt_068741a5e6",
 "kind": "state",
 "text": "Play give love: love a good plot twist! lol",
@@ -2487,6 +2467,26 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j56",
+"other": null
+},
+{
+"id": "wt_4511343f93",
+"kind": "consequence",
+"text": "ripple: play.receives(cold.play); play.set('africans', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"code": "play.receives(cold.play); play.set('africans', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": null
+},
+{
+"id": "wt_12a0d95e8b",
+"kind": "state",
+"text": "Play give delivery: turns delivery tomorrow",
+"code": "play.give(delivery);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
 "other": null
 }
 ],
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wt_e1260d9c19",
-"kind": "func_call",
-"text": "The ats hears it (because person.rest(what=car:Thing) from j47).",
-"code": "ats.hears(pain_suffering_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_9f2f475d8d",
 "kind": "func_call",
 "text": "The ats hears it (because titi.listen(where=music:Place) from j51).",
@@ -4275,6 +4265,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w16",
+"other": null
+},
+{
+"id": "wt_7d99b69909",
+"kind": "state",
+"text": "Ats receives play.gam.",
+"code": "ats.receives(play.gam);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
 "other": null
 },
 {
@@ -26796,16 +26796,6 @@
 ],
 "cold": [
 {
-"id": "wt_bb7f66f1cf",
-"kind": "state",
-"text": "Cold find wordsmith: a wordsmith who can rhyme it",
-"code": "cold.find(wordsmith);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j51",
-"other": null
-},
-{
 "id": "wt_db1e9035ac",
 "kind": "consequence",
 "text": "ripple: cold.receives(play.ttb); cold.set('play', 'dey play juniorboys, in the world rn- what?- ntn');",
@@ -26843,6 +26833,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j55",
+"other": null
+},
+{
+"id": "wt_59d20679cc",
+"kind": "consequence",
+"text": "ripple: cold.receives(africans.play); cold.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"code": "cold.receives(africans.play); cold.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
 "other": null
 }
 ],
@@ -27090,46 +27090,6 @@
 ],
 "africans": [
 {
-"id": "wt_d65b39630c",
-"kind": "func_call",
-"text": "The africans hears it (because person.rest(what=den:Thing) from j53).",
-"code": "africans.hears(person, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w54",
-"other": null
-},
-{
-"id": "wt_35f42b0a39",
-"kind": "consequence",
-"text": "ripple: africans.receives(play.heavy); africans.set('play', 'love a good plot twist! lol, celebration syndrome seniorboys');",
-"code": "africans.receives(play.heavy); africans.set('play', 'love a good plot twist! lol, celebration syndrome seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j55",
-"other": null
-},
-{
-"id": "wt_c4ab598086",
-"kind": "consequence",
-"text": "ripple: africans.receives(fwr.spouse); africans.set('care', 'i spouse to for you, celebration syndrome seniorboys');",
-"code": "africans.receives(fwr.spouse); africans.set('care', 'i spouse to for you, celebration syndrome seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j55",
-"other": null
-},
-{
-"id": "wt_459f47a6cd",
-"kind": "consequence",
-"text": "ripple: africans.receives(play.heal); africans.set('play', 'heal awa childhood trauma');",
-"code": "africans.receives(play.heal); africans.set('play', 'heal awa childhood trauma');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j56",
-"other": null
-},
-{
 "id": "wt_7ed8b63e8c",
 "kind": "consequence",
 "text": "ripple: africans.receives(ami.heavy); africans.set('bta', 'handle the ocean of my sessy');",
@@ -27137,6 +27097,46 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j56",
+"other": null
+},
+{
+"id": "wt_cbf90ddab7",
+"kind": "consequence",
+"text": "ripple: africans.receives(rice.mbtij); africans.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"code": "africans.receives(rice.mbtij); africans.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": null
+},
+{
+"id": "wt_c4f9efedb8",
+"kind": "consequence",
+"text": "ripple: africans.receives(play.heavy); africans.set('play', 'the simulation – the deep intricacies, that\\\\\\'s a tool! juniorboys');",
+"code": "africans.receives(play.heavy); africans.set('play', 'the simulation – the deep intricacies, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": null
+},
+{
+"id": "wt_f47fc82814",
+"kind": "consequence",
+"text": "ripple: africans.receives(play.delivery); africans.set('bta', 'turns delivery tomorrow, that\\\\\\'s a tool! juniorboys');",
+"code": "africans.receives(play.delivery); africans.set('bta', 'turns delivery tomorrow, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": null
+},
+{
+"id": "wt_d54f4dfda3",
+"kind": "consequence",
+"text": "ripple: africans.receives(ats.gam); africans.set('care', 'nonsense juniorgirls angry, that\\\\\\'s a tool! juniorboys');",
+"code": "africans.receives(ats.gam); africans.set('care', 'nonsense juniorgirls angry, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
 "other": null
 }
 ],
@@ -27627,75 +27627,33 @@
 "card": "j55",
 "other": null
 }
+],
+"rice": [
+{
+"id": "wt_a240b0aa79",
+"kind": "state",
+"text": "Rice sets mbtij: tray jollof rice",
+"code": "rice.set('mbtij', 'tray jollof rice');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": null
+}
+],
+"shaping": [
+{
+"id": "wt_5b734d0bb0",
+"kind": "state",
+"text": "Shaping interacts with play.",
+"code": "shaping.interactwith(play);",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_5961acb6e0",
-"ts": "2026-12-18T07:00:10-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(juniorboys.den); africans.set('heavy', 'den daz sataya');",
-"text": "ripple: africans.receives(juniorboys.den); africans.set('heavy', 'den daz sataya');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
-"id": "wt_ba1ecb26a1",
-"ts": "2026-12-18T07:00:10-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(africans.heavy); play.set('africans', 'den daz sataya, brother! lol transition');",
-"text": "ripple: play.receives(africans.heavy); play.set('africans', 'den daz sataya, brother! lol transition');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53"
-},
-{
-"id": "wf_1a5c9f6945",
-"ts": "2026-12-18T07:00:56-0500",
-"a": "problem",
-"b": "sessy",
-"code": "problem.interactwith(sessy){ sessy.receives(problem.e); }",
-"text": "The sessy now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j5"
-},
-{
-"id": "wf_60a82f6ecd",
-"ts": "2026-12-18T07:01:59-0500",
-"a": "seat",
-"b": "dailyloud",
-"code": "seat.interactwith(dailyloud){ dailyloud.receives(seat.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_acc5863f03",
-"ts": "2026-12-18T07:03:57-0500",
-"a": "laptop",
-"b": "problem",
-"code": "laptop.interactwith(problem){ problem.receives(laptop.something); }",
-"text": "The problem now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
-{
-"id": "wf_ae8fe890f9",
-"ts": "2026-12-18T10:01:18-0500",
-"a": "gam",
-"b": "saturday",
-"code": "gam.interactwith(saturday){ saturday.receives(gam.something); }",
-"text": "The saturday now remembers the gam: Gam interacts with cold.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
 {
 "id": "wf_587f8748f3",
 "ts": "2026-12-18T10:33:03-0500",
@@ -28069,6 +28027,72 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5"
+},
+{
+"id": "wt_cbf90ddab7",
+"ts": "2026-12-19T11:52:33-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(rice.mbtij); africans.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: africans.receives(rice.mbtij); africans.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wt_59d20679cc",
+"ts": "2026-12-19T11:52:33-0500",
+"a": null,
+"b": "cold",
+"code": "cold.receives(africans.play); cold.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: cold.receives(africans.play); cold.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wt_4511343f93",
+"ts": "2026-12-19T11:52:33-0500",
+"a": null,
+"b": "play",
+"code": "play.receives(cold.play); play.set('africans', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: play.receives(cold.play); play.set('africans', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wt_c4f9efedb8",
+"ts": "2026-12-19T11:52:33-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(play.heavy); africans.set('play', 'the simulation – the deep intricacies, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: africans.receives(play.heavy); africans.set('play', 'the simulation – the deep intricacies, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wt_f47fc82814",
+"ts": "2026-12-19T11:52:33-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(play.delivery); africans.set('bta', 'turns delivery tomorrow, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: africans.receives(play.delivery); africans.set('bta', 'turns delivery tomorrow, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wt_d54f4dfda3",
+"ts": "2026-12-19T11:52:33-0500",
+"a": null,
+"b": "africans",
+"code": "africans.receives(ats.gam); africans.set('care', 'nonsense juniorgirls angry, that\\\\\\'s a tool! juniorboys');",
+"text": "ripple: africans.receives(ats.gam); africans.set('care', 'nonsense juniorgirls angry, that\\\\\\'s a tool! juniorboys');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
 }
 ],
 "memories": [
@@ -28172,5 +28196,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T10:25:31-0500"
+"updated": "2026-12-19T11:53:09-0500"
 }

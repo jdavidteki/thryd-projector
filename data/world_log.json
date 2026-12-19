@@ -63650,7 +63650,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "9d6d8b9701",
+   "head": "68435c6193",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -69893,12 +69893,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "whole",
-        "Quantity"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -69994,16 +69989,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "playgam",
-        "Thing"
-       ],
-       [
-        "care",
-        "Feeling"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -70958,10 +70944,6 @@
        [
         "boat",
         "Place"
-       ],
-       [
-        "play",
-        "Action"
        ]
       ]
      }
@@ -71335,11 +71317,11 @@
      }
     },
     {
-     "id": "9d6d8b9701",
+     "id": "68435c6193",
      "parent": "d69035e5a1",
      "branch": "run-78af48",
      "job": "j57",
-     "at": "2026-12-16T05:56:22-0500",
+     "at": "2026-12-19T11:52:33-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -71383,11 +71365,145 @@
         "code": "folake.interactwith(amebo){ amebo.receives(folake.d); }",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_a240b0aa79",
+        "object": "rice",
+        "kind": "state",
+        "code": "rice.set('mbtij', 'tray jollof rice');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_cbf90ddab7",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(rice.mbtij); africans.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_59d20679cc",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.play); cold.set('play', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4511343f93",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('africans', 'tray jollof rice, that\\\\\\'s a tool! juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5b734d0bb0",
+        "object": "shaping",
+        "kind": "state",
+        "code": "shaping.interactwith(play);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c4f9efedb8",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(play.heavy); africans.set('play', 'the simulation – the deep intricacies, that\\\\\\'s a tool! juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_12a0d95e8b",
+        "object": "play",
+        "kind": "state",
+        "code": "play.give(delivery);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f47fc82814",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(play.delivery); africans.set('bta', 'turns delivery tomorrow, that\\\\\\'s a tool! juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7d99b69909",
+        "object": "ats",
+        "kind": "state",
+        "code": "ats.receives(play.gam);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d54f4dfda3",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(ats.gam); africans.set('care', 'nonsense juniorgirls angry, that\\\\\\'s a tool! juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_496b1fbdcb",
+        "object": "bladder",
+        "kind": "state",
+        "code": "bladder.setcapacity('5000', 'l');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_203917d861",
+        "object": "studio",
+        "kind": "state",
+        "code": "studio.booknewsession();",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 5,
-      "functions": [],
-      "instances": []
+      "facts_total": 17,
+      "functions": [
+       {
+        "func": "play.give",
+        "title": "play.give(delivery)",
+        "op": "call"
+       },
+       {
+        "func": "ats.receives",
+        "title": "ats.receives(play.gam)",
+        "op": "define"
+       },
+       {
+        "func": "rice.set",
+        "title": "rice.set(mbtij)",
+        "op": "define"
+       },
+       {
+        "func": "shaping.interactwith",
+        "title": "shaping.interactwith(play)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "delivery",
+        "Thing"
+       ],
+       [
+        "playgam",
+        "Thing"
+       ],
+       [
+        "mbtij",
+        "Thing"
+       ],
+       [
+        "play",
+        "Action"
+       ]
+      ]
      }
     }
    ]
@@ -71427,8 +71543,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "9d6d8b9701"
+  "run-78af48": "68435c6193"
  },
  "commits": 584,
- "updated": "2026-12-19T10:25:43-05:00"
+ "updated": "2026-12-19T11:54:12-05:00"
 }
