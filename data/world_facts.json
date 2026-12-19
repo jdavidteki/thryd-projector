@@ -26848,16 +26848,6 @@
 ],
 "amebo": [
 {
-"id": "wf_ad4d5bc9a5",
-"kind": "consequence",
-"text": "The amebo now remembers the gam: Gam interacts with cold.",
-"code": "gam.interactwith(amebo){ amebo.receives(gam.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "gam"
-},
-{
 "id": "wf_34e12492dd",
 "kind": "consequence",
 "text": "The amebo now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -26896,6 +26886,16 @@
 "run": "run-78af48",
 "card": "j40",
 "other": "saturday"
+},
+{
+"id": "wf_7679083ca6",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_18639aee1b at the amebo.",
+"code": "sheep.interactwith(amebo){ amebo.receives(sheep.number); amebo.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "diehard": [
@@ -27142,16 +27142,6 @@
 ],
 "saturday": [
 {
-"id": "wt_2c24a14a19",
-"kind": "state",
-"text": "Saturday hands over mind to whoever is nearest. (strong)",
-"code": "saturday.give('mind');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_cff273ec6a",
 "kind": "state",
 "text": "saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
@@ -27190,6 +27180,16 @@
 "run": "run-78af48",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_f11493e619",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
+"code": "two.interactwith(saturday){ saturday.receives(two.envelope); saturday.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "cash": [
@@ -27631,28 +27631,6 @@
 },
 "consequences": [
 {
-"id": "wf_29ef0421ac",
-"ts": "2026-12-18T06:53:11-0500",
-"a": "bta",
-"b": "cleacky",
-"code": "bta.interactwith(cleacky){ cleacky.receives(bta.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
-"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_d9deb7e018",
-"ts": "2026-12-18T06:58:57-0500",
-"a": "two",
-"b": "cell_phone",
-"code": "two.interactwith(cell_phone){ cell_phone.receives(two.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wt_fdc9f08064",
 "ts": "2026-12-18T07:00:10-0500",
 "a": null,
@@ -28069,6 +28047,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w20"
+},
+{
+"id": "wf_7679083ca6",
+"ts": "2026-12-19T06:47:36-0500",
+"a": "sheep",
+"b": "amebo",
+"code": "sheep.interactwith(amebo){ amebo.receives(sheep.number); amebo.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_18639aee1b at the amebo.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7"
+},
+{
+"id": "wf_f11493e619",
+"ts": "2026-12-19T06:48:42-0500",
+"a": "two",
+"b": "saturday",
+"code": "two.interactwith(saturday){ saturday.receives(two.envelope); saturday.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28172,5 +28172,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T06:35:21-0500"
+"updated": "2026-12-19T06:48:42-0500"
 }
