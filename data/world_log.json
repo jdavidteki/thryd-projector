@@ -63650,7 +63650,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "0b4e5e4a41",
+   "head": "9f73d15aad",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -69728,12 +69728,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "zush",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -69859,10 +69854,6 @@
        }
       ],
       "instances": [
-       [
-        "transition",
-        "Thing"
-       ],
        [
         "whole",
         "Quantity"
@@ -71236,11 +71227,11 @@
      }
     },
     {
-     "id": "7dfd02a710",
+     "id": "5a81cbfe3e",
      "parent": "af0f722ffc",
      "branch": "run-78af48",
      "job": "j56",
-     "at": "2026-12-19T06:10:59-0500",
+     "at": "2026-12-19T06:10:59-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -71279,13 +71270,33 @@
        }
       ],
       "facts_total": 4,
-      "functions": [],
-      "instances": []
+      "functions": [
+       {
+        "func": "play.give",
+        "title": "play.give(heal)",
+        "op": "call"
+       },
+       {
+        "func": "ami.receives",
+        "title": "ami.receives(play.heavy)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "heal",
+        "Thing"
+       ],
+       [
+        "playheavy",
+        "Thing"
+       ]
+      ]
      }
     },
     {
-     "id": "0b4e5e4a41",
-     "parent": "7dfd02a710",
+     "id": "9f73d15aad",
+     "parent": "5a81cbfe3e",
      "branch": "run-78af48",
      "job": "j57",
      "at": "2026-12-16T05:56:22-0500",
@@ -71368,8 +71379,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "0b4e5e4a41"
+  "run-78af48": "9f73d15aad"
  },
  "commits": 584,
- "updated": "2026-12-19T06:11:36-05:00"
+ "updated": "2026-12-19T06:12:33-05:00"
 }
