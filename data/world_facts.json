@@ -26858,16 +26858,6 @@
 ],
 "amebo": [
 {
-"id": "wf_7a3cfdedd5",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
-"code": "bta.interactwith(amebo){ amebo.receives(bta.envelope); amebo.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wf_d3923a6181",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
@@ -26906,6 +26896,16 @@
 "run": "run-78af48",
 "card": "j57",
 "other": "folake"
+},
+{
+"id": "wf_bfa7a45622",
+"kind": "consequence",
+"text": "The amebo now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(amebo){ amebo.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "diehard": [
@@ -27689,17 +27689,6 @@
 },
 "consequences": [
 {
-"id": "wf_89f7d6b8b7",
-"ts": "2026-12-18T14:50:47-0500",
-"a": "tie",
-"b": "cleacky",
-"code": "tie.interactwith(cleacky){ cleacky.receives(tie.something); }",
-"text": "The cleacky now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w20"
-},
-{
 "id": "wf_ff83c2ee87",
 "ts": "2026-12-18T15:10:18-0500",
 "a": "saturday",
@@ -28127,6 +28116,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j58"
+},
+{
+"id": "wf_bfa7a45622",
+"ts": "2026-12-19T16:51:29-0500",
+"a": "cell_phone",
+"b": "amebo",
+"code": "cell_phone.interactwith(amebo){ amebo.receives(cell_phone.something); }",
+"text": "The amebo now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
 }
 ],
 "memories": [
@@ -28230,5 +28230,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T16:42:17-0500"
+"updated": "2026-12-19T16:51:29-0500"
 }
