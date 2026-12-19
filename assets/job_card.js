@@ -2276,12 +2276,39 @@ function stripTweetUrls(s){
     if(!el){
       el = document.createElement('span');
       el.id = 'thryd-mode';
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.style.cursor = 'pointer';
+      // 2026-12-19 (Jesuye 6:05 AM "we should be able to click in bones and it switch to milk and vice versa")
+      const flip = () => switchMode(storyMode.mode === 'milk' ? 'bones' : 'milk');
+      el.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); flip(); });
+      el.addEventListener('keydown', ev => { if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); flip(); } });
       head.appendChild(el);
     }
     const label = MODE_EMOJI[mode] + ' ' + mode;
     if(el.textContent !== label) el.textContent = label;
-    el.title = MODE_TIP[mode];
-    el.setAttribute('aria-label', MODE_TIP[mode]);
+    const other = mode === 'milk' ? 'bones' : 'milk';
+    el.title = MODE_TIP[mode] + ' · click to switch to ' + other;
+    el.setAttribute('aria-label', MODE_TIP[mode] + '. Click to switch to ' + other);
+  }
+  let modeSwitching = false;
+  function switchMode(want){
+    if(modeSwitching || (want !== 'milk' && want !== 'bones')) return;
+    modeSwitching = true;
+    const prev = storyMode;
+    storyMode = {mode: want, since: 'local-' + Date.now()};
+    paintModeBadge();
+    const eid = 'mode-' + want + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    const body = {v: 1, type: 'menu_action', event_id: eid, rid: eid + '-r', run: card && card.run, job: card && card.job,
+      card: card && card.card, action: 'setmode: ' + want, label: MODE_EMOJI[want] + ' ' + want, source: 'projector',
+      client_ts: new Date().toISOString()};
+    post(body, null).then(r => {
+      if(!(r && r.ok)) storyMode = prev;
+    }).catch(() => { storyMode = prev; }).finally(() => {
+      modeSwitching = false;
+      paintModeBadge();
+      setTimeout(fetchMode, 4000);
+    });
   }
   function fetchMode(){
     const opts = {cache: 'no-store'};
