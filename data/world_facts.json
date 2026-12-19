@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_9cc17a9bba",
-"kind": "consequence",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bta.interactwith(cup){ cup.receives(bta.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wf_fc7276e078",
 "kind": "consequence",
 "text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_f95e3491df",
+"kind": "consequence",
+"text": "The cup now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
+"code": "saturday.interactwith(cup){ cup.receives(saturday.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j40",
+"other": "saturday"
 },
 {
 "id": "wt_9a530635c7",
@@ -27026,16 +27026,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_d9b3ef97e7",
-"kind": "consequence",
-"text": "The dailyloud now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
-"code": "cleacky.interactwith(dailyloud){ dailyloud.receives(cleacky.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32",
-"other": "cleacky"
-},
-{
 "id": "wf_f19f53c8a4",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
@@ -27074,6 +27064,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_d854c5ac6a",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"code": "bta.interactwith(dailyloud){ dailyloud.receives(bta.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "tnf": [
@@ -27679,28 +27679,6 @@
 },
 "consequences": [
 {
-"id": "wf_587f8748f3",
-"ts": "2026-12-18T10:33:03-0500",
-"a": "gam",
-"b": "sleep",
-"code": "gam.interactwith(sleep){ sleep.receives(gam.something); }",
-"text": "The sleep now remembers the gam: Gam interacts with cold.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
-"id": "wf_9834b1130a",
-"ts": "2026-12-18T10:46:37-0500",
-"a": "folake",
-"b": "sessy",
-"code": "folake.interactwith(sessy){ sessy.receives(folake.d); }",
-"text": "The sessy now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57"
-},
-{
 "id": "wf_884426d7f9",
 "ts": "2026-12-18T14:36:45-0500",
 "a": "actionfilms",
@@ -28117,6 +28095,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j57"
+},
+{
+"id": "wf_f95e3491df",
+"ts": "2026-12-19T12:00:44-0500",
+"a": "saturday",
+"b": "cup",
+"code": "saturday.interactwith(cup){ cup.receives(saturday.d); }",
+"text": "The cup now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j40"
+},
+{
+"id": "wf_d854c5ac6a",
+"ts": "2026-12-19T12:05:48-0500",
+"a": "bta",
+"b": "dailyloud",
+"code": "bta.interactwith(dailyloud){ dailyloud.receives(bta.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28220,5 +28220,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T11:54:06-0500"
+"updated": "2026-12-19T12:05:48-0500"
 }
