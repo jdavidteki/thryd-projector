@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_8dab980054",
-"kind": "consequence",
-"text": "The cleacky now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
-"code": "diehard.interactwith(cleacky){ cleacky.receives(diehard.adbd); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4",
-"other": "diehard"
-},
-{
 "id": "wf_84fa986cba",
 "kind": "consequence",
 "text": "The cleacky now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "w20",
 "other": "tie"
+},
+{
+"id": "wf_97977cae8c",
+"kind": "consequence",
+"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(cleacky){ cleacky.receives(true.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "laff": [
@@ -27609,17 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_d0f9baff31",
-"ts": "2026-12-18T01:39:18-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('awa', '*senior gehs heal* (community – impact)');",
-"text": "ripple: play.receives(cold.play); play.set('awa', '*senior gehs heal* (community – impact)');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j50"
-},
-{
 "id": "wt_62d0a20c29",
 "ts": "2026-12-18T01:39:18-0500",
 "a": null,
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j29"
+},
+{
+"id": "wf_97977cae8c",
+"ts": "2026-12-19T05:01:52-0500",
+"a": "true",
+"b": "cleacky",
+"code": "true.interactwith(cleacky){ cleacky.receives(true.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
+"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T04:58:58-0500"
+"updated": "2026-12-19T05:01:52-0500"
 }
