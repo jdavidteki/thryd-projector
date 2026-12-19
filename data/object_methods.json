@@ -42227,15 +42227,15 @@
      "tweets": [],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j47",
-     "resolved": "seniorboys.receives(what=transition:Thing) from j46",
+     "resolved": "seniorboys.receives(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "transition",
+       "instance": "mreazi",
        "from_run": "run-78af48",
-       "from_job": "j46",
-       "source": "pick"
+       "from_job": "j45",
+       "source": "typed"
       }
      ]
     },
@@ -51558,15 +51558,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
      "consequence_job": "j46",
-     "resolved": "juniorboys.receives(what=zush:Thing) from j45",
+     "resolved": "juniorboys.receives(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "zush",
+       "instance": "mreazi",
        "from_run": "run-78af48",
        "from_job": "j45",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -54860,15 +54860,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
      "consequence_job": "j46",
-     "resolved": "world.set(what=zush:Thing) from j45",
+     "resolved": "world.set(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "zush",
+       "instance": "mreazi",
        "from_run": "run-78af48",
        "from_job": "j45",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -59122,15 +59122,15 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#sessy - want to suck my ahole!\", \"as we were o, my brother!",
      "consequence_job": "j47",
-     "resolved": "brother.set(what=transition:Thing) from j46",
+     "resolved": "brother.set(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "transition",
+       "instance": "mreazi",
        "from_run": "run-78af48",
-       "from_job": "j46",
-       "source": "pick"
+       "from_job": "j45",
+       "source": "typed"
       }
      ]
     },
@@ -86332,7 +86332,8 @@
     "zush",
     "longing",
     "boat",
-    "love"
+    "love",
+    "heal"
    ],
    "runs": [
     "run-78af48"
@@ -86345,8 +86346,29 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 7,
+   "calls": 8,
    "titles": [
+    {
+     "title": "play.give(heal)",
+     "emoji": "📀",
+     "arg": "heal",
+     "run": "run-78af48",
+     "job": "j56",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j56): “this is where we heal awa childhood trauma” · “ami - can you handle the ocean of my #sessy?”.",
+     "consequence_job": "j57",
+     "resolved": "play.give(what=heal:Thing) from j56",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "heal",
+       "from_run": "run-78af48",
+       "from_job": "j56",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(love)",
      "emoji": "📟",
@@ -86419,15 +86441,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j45): “somebody will nau make zush a expensive mistake” · “#juniorboys - abeg i need that sound for the intro” · “Pastor AY: We have to develop like us!” · “#ttb - it's the most complex thing in th",
      "consequence_job": "j46",
-     "resolved": "play.give(what=zush:Thing) from j45",
+     "resolved": "play.give(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "zush",
+       "instance": "mreazi",
        "from_run": "run-78af48",
        "from_job": "j45",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -86516,32 +86538,6 @@
        "source": "stage"
       }
      ]
-    },
-    {
-     "title": "play.give(doubt)",
-     "emoji": "🧊",
-     "arg": "doubt",
-     "run": "run-78af48",
-     "job": "j2",
-     "tweets": [
-      {
-       "text": "[[play]] — so we don’t have to work?",
-       "year": "2025"
-      }
-     ],
-     "consequence": "📖 Now: Now Iffy has to prove that play can carry real weight before the drum goes cold.",
-     "consequence_job": "j3",
-     "resolved": "play.give(what=actionfilms:Thing)",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "actionfilms",
-       "from_run": "run-78af48",
-       "from_job": null,
-       "source": "stage"
-      }
-     ]
     }
    ],
    "source": null,
@@ -86560,6 +86556,14 @@
    },
    "receiver_class": "Action",
    "prior": [
+    {
+     "id": "play.give",
+     "title": "play.give(love)",
+     "run": "run-78af48",
+     "job": "j55",
+     "at": "2026-12-19T06:09:27-05:00",
+     "why": "same method"
+    },
     {
      "id": "play.give",
      "title": "play.give(boat)",
@@ -86582,14 +86586,6 @@
      "run": "run-78af48",
      "job": "j49",
      "at": "2026-12-18T01:10:12-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "cold.give",
-     "title": "cold.give(seniorboys)",
-     "run": "run-78af48",
-     "job": "j48",
-     "at": "2026-12-18T00:53:22-05:00",
      "why": "same method"
     }
    ],
@@ -88277,15 +88273,15 @@
      "tweets": [],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j47",
-     "resolved": "play.interactwith(what=transition:Thing) from j46",
+     "resolved": "play.interactwith(what=mreazi:Thing) from j45",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "transition",
+       "instance": "mreazi",
        "from_run": "run-78af48",
-       "from_job": "j46",
-       "source": "pick"
+       "from_job": "j45",
+       "source": "typed"
       }
      ]
     },
@@ -92030,6 +92026,99 @@
    ],
    "faded": false,
    "last_run": "run-78af48"
+  },
+  "ami.receives": {
+   "object": "ami",
+   "method": "receives",
+   "args": [
+    "play.heavy"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j56",
+    "card": "w56",
+    "title": "ami.receives(play.heavy)",
+    "emoji": "💾",
+    "at": "2026-12-19T06:10:59-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "ami.receives(play.heavy)",
+     "emoji": "💾",
+     "arg": "play.heavy",
+     "run": "run-78af48",
+     "job": "j56",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j56): “this is where we heal awa childhood trauma” · “ami - can you handle the ocean of my #sessy?”.",
+     "consequence_job": "j57",
+     "resolved": "ami.receives(what=playheavy:Thing) from j56",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playheavy",
+       "from_run": "run-78af48",
+       "from_job": "j56",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "playheavy",
+      "first_run": "run-78af48",
+      "first_job": "j26"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "play.receives",
+     "title": "play.receives(africans.ttb)",
+     "run": "run-78af48",
+     "job": "j52",
+     "at": "2026-12-18T06:47:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.receives",
+     "title": "seniorgehs.receives(cell_phone.state)",
+     "run": "run-78af48",
+     "job": "j50",
+     "at": "2026-12-18T01:39:18-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(africans.stop)",
+     "run": "run-78af48",
+     "job": "j49",
+     "at": "2026-12-18T01:10:12-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(play.gam)",
+     "run": "run-78af48",
+     "job": "j47",
+     "at": "2026-12-18T00:44:47-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -96438,7 +96527,8 @@
    "object.look"
   ],
   "ami": [
-   "ami.genius"
+   "ami.genius",
+   "ami.receives"
   ],
   "amono": [
    "amono.tete"
@@ -96878,10 +96968,10 @@
   ],
   "cooler_subject": [
    "person.rest",
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -98274,9 +98364,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -99354,9 +99444,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -99650,6 +99740,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -100387,6 +100478,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -100952,6 +101044,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -105481,6 +105574,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -108105,6 +108199,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -109315,6 +109410,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -109883,6 +109979,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -110988,6 +111085,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -113336,6 +113434,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -113896,6 +113995,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -126226,6 +126326,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -126328,6 +126429,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -128101,6 +128203,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -130528,6 +130631,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -131011,6 +131115,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -131378,6 +131483,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -131996,6 +132102,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -135877,6 +135984,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -136502,6 +136610,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -137419,6 +137528,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "ami.receives",
      "fwr.set",
      "play.receives",
      "pastor.mend",
@@ -139652,7 +139762,8 @@
     "cold.set",
     "pastor.mend",
     "play.receives",
-    "fwr.set"
+    "fwr.set",
+    "ami.receives"
    ]
   },
   "run-7c51d3": {
@@ -140841,7 +140952,8 @@
     "cold.set",
     "pastor.mend",
     "play.receives",
-    "fwr.set"
+    "fwr.set",
+    "ami.receives"
    ],
    "runs": [
     "run-78af48"
@@ -148814,7 +148926,8 @@
    "always.believed"
   ],
   "ami": [
-   "ami.genius"
+   "ami.genius",
+   "ami.receives"
   ],
   "amono": [
    "amono.tete"
@@ -152165,6 +152278,7 @@
   ],
   "run-78af48": [
    "africans",
+   "ami",
    "bomb",
    "brother",
    "cash",
@@ -152441,5 +152555,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-19T06:10:39-05:00"
+ "updated": "2026-12-19T06:11:37-05:00"
 }
