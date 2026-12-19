@@ -2146,7 +2146,7 @@ function stripTweetUrls(s){
       go.textContent = waitingReceipt ? 'sending\u2026' : (locked ? 'sent \u2713' : (resendFor(c) ? '#thryd again' : '#thryd')); go.disabled = locked;
       // v649 (Jesuye 5:28 PM "instead of 'send', that button on god should be '#thryd'"): same send, new name
       go.setAttribute('aria-label', '#thryd \u2014 send your pick'); go.title = '#thryd \u2014 send your pick (Enter)';
-      go.addEventListener('pointerdown', () => { try{ if(!go.disabled) root.__thrydWakePing('thryd_button', currentRun() || ''); }catch(e){} }, {passive: true});   // v685: the first touch wakes the box, before any tap filter
+      go.addEventListener('pointerdown', () => { try{ if(!go.disabled) root.__thrydWakePing('thryd_button', wakeRun()); }catch(e){} }, {passive: true});   // v685: the first touch wakes the box, before any tap filter
       tapOnce(go, () => sendCard(go));
       row.append(n, go);
       dock.appendChild(row);
@@ -2382,8 +2382,15 @@ function stripTweetUrls(s){
       if(p && p.then) p.then(r => { st.status = r && r.status; if(r && r.status >= 500) root.__thrydLastWakeTs = 0; }, () => { beacon(); });
       else beacon();
     }catch(e){} }; }
+  // 2026-12-19 fix (Jesuye 11:54 AM "fix it!"): both wake calls passed currentRun(), which is not defined in this script,
+  // so each call threw ReferenceError and the silent catch dropped the Vercel wake ping. Use the open card's run instead.
+  function wakeRun(){
+    try{ if(card && card.run) return String(card.run); }catch(e){}
+    try{ if(typeof root.currentRun === 'function') return String(root.currentRun() || ''); }catch(e){}
+    return '';
+  }
   async function sendCard(btn){
-    try{ root.__thrydWakePing('card_send', currentRun() || ''); }catch(e){}
+    try{ root.__thrydWakePing('card_send', wakeRun()); }catch(e){}
     if(sending){ setStatus('still sending\u2026', 'busy'); return; }
     if(!card || !card.open){ setStatus('This card is closed \u2014 there is no open job right now.', 'err'); return; }
     if(wasSent(card.job)){ setStatus('Already sent for ' + card.job + ' \u2014 next job coming.', 'ok'); return; }
