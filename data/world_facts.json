@@ -27016,16 +27016,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_8646efb5ce",
-"kind": "consequence",
-"text": "The dailyloud now remembers the bus: Bus sets eyes: use eyes see.",
-"code": "bus.interactwith(dailyloud){ dailyloud.receives(bus.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37",
-"other": "bus"
-},
-{
 "id": "wf_d9b3ef97e7",
 "kind": "consequence",
 "text": "The dailyloud now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
@@ -27064,6 +27054,16 @@
 "run": "run-78af48",
 "card": "w48",
 "other": "laptop"
+},
+{
+"id": "wf_8ac8f323a2",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"code": "true.interactwith(dailyloud){ dailyloud.receives(true.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "tnf": [
@@ -27609,17 +27609,6 @@
 },
 "consequences": [
 {
-"id": "wt_087097abb4",
-"ts": "2026-12-18T01:39:18-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('gam', 'that\\'s a tool! juniorboys');",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'that\\'s a tool! juniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j50"
-},
-{
 "id": "wt_3b69c1aa41",
 "ts": "2026-12-18T06:26:26-0500",
 "a": null,
@@ -28047,6 +28036,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j32"
+},
+{
+"id": "wf_8ac8f323a2",
+"ts": "2026-12-19T05:14:24-0500",
+"a": "true",
+"b": "dailyloud",
+"code": "true.interactwith(dailyloud){ dailyloud.receives(true.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28150,5 +28150,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-19T05:11:28-0500"
+"updated": "2026-12-19T05:14:24-0500"
 }
