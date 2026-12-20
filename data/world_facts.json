@@ -2926,16 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_f3c9ebc81e",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cell phone and called cell_phone.set(what=playafricans:Thing) from j42, first seated in run-ff3591 j21.",
-"code": "cell_phone.set('playafricans');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w43",
-"other": null
-},
-{
 "id": "wt_495ad765fd",
 "kind": "state",
 "text": "Cell_phone sets playafricans. (state-only)",
@@ -2964,6 +2954,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "two"
+},
+{
+"id": "wf_155c53001f",
+"kind": "consequence",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(cell_phone){ cell_phone.receives(true.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 },
 {
 "id": "wt_775c701ecb",
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_224ada2ab2",
-"ts": "2026-12-20T05:39:10-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.enemies); play.set('awa', 'for matured audience? thryd - hmmmmm, i spouse to for you');",
-"text": "ripple: play.receives(cold.enemies); play.set('awa', 'for matured audience? thryd - hmmmmm, i spouse to for you');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j63"
-},
-{
 "id": "wt_055bf4737f",
 "ts": "2026-12-20T06:02:46-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j32"
+},
+{
+"id": "wf_155c53001f",
+"ts": "2026-12-20T09:25:05-0500",
+"a": "true",
+"b": "cell_phone",
+"code": "true.interactwith(cell_phone){ cell_phone.receives(true.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
+"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T09:08:25-0500"
+"updated": "2026-12-20T09:25:05-0500"
 }
