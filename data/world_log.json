@@ -7201,7 +7201,7 @@
   },
   "run-0bd7c0": {
    "forked_from": "safe:607ddf1a0207",
-   "head": "04fa6e5a21",
+   "head": "dd2f7fe646",
    "commits": [
     {
      "id": "85c87cb225",
@@ -13714,7 +13714,7 @@
      }
     },
     {
-     "id": "04fa6e5a21",
+     "id": "dd2f7fe646",
      "parent": "2494e6cb90",
      "branch": "run-0bd7c0",
      "job": "j40",
@@ -14138,9 +14138,73 @@
         "code": "person.rest('delivery');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_87f041da65",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('den');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_bc4562fe16",
+        "object": "africans",
+        "kind": "func_call",
+        "code": "africans.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_87f041da65"
+       },
+       {
+        "id": "wt_3cc021a2ce",
+        "object": "ami",
+        "kind": "func_call",
+        "code": "ami.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_87f041da65"
+       },
+       {
+        "id": "wt_0e3cea2397",
+        "object": "ats",
+        "kind": "func_call",
+        "code": "ats.hears(person, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_87f041da65"
+       },
+       {
+        "id": "wt_e9ab9627fc",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('den');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4c39868c94",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('regret');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_eae5ee95f5",
+        "object": "africans",
+        "kind": "func_call",
+        "code": "africans.hears(omo_mummy_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_4c39868c94"
+       },
+       {
+        "id": "wt_110631646f",
+        "object": "ami",
+        "kind": "func_call",
+        "code": "ami.hears(omo_mummy_figure, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_4c39868c94"
        }
       ],
-      "facts_total": 52,
+      "facts_total": 66,
       "functions": [],
       "instances": []
      }
@@ -63690,7 +63754,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "904a8f4e05",
+   "head": "ff43318cdd",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -71618,7 +71682,7 @@
      }
     },
     {
-     "id": "904a8f4e05",
+     "id": "ff43318cdd",
      "parent": "b0d4d4b596",
      "branch": "run-78af48",
      "job": "j59",
@@ -71770,9 +71834,65 @@
         "code": "pastor.interactwith('play');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_9d94bec4ed",
+        "object": "juniorboys",
+        "kind": "state",
+        "code": "juniorboys.set('tll', 'god go do am');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_6c2762c1b8",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(juniorboys.tll); africans.set('play', 'god go do am');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_aeb1be5143",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.play); cold.set('play', 'god go do am, dey play juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2c65f35db9",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('awa', 'god go do am, summon the grace to mend them, dey play juniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_e0b1edb9c2",
+        "object": "africans",
+        "kind": "state",
+        "code": "africans.stand(wana);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_cceb4a8ba5",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.wana); cold.set('play', 'stand up? i dont wana look, what! you have to switch positions');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_b4cfea7ed5",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('gam', 'stand up? i dont wana look, summon the grace to mend them');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 18,
+      "facts_total": 25,
       "functions": [],
       "instances": []
      }
@@ -71784,7 +71904,7 @@
   "run-9e3e84": "0c56470f1e",
   "run-9780ba": "42bff842ec",
   "run-b9b963": "1efc9a3f81",
-  "run-0bd7c0": "04fa6e5a21",
+  "run-0bd7c0": "dd2f7fe646",
   "run-ff3591": "fd4dae5a08",
   "run-fa5946": "addd1ab394",
   "run-bd649b": "30c7bb6f36",
@@ -71814,8 +71934,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "904a8f4e05"
+  "run-78af48": "ff43318cdd"
  },
  "commits": 586,
- "updated": "2026-12-19T21:05:54-05:00"
+ "updated": "2026-12-20T03:49:48-05:00"
 }
