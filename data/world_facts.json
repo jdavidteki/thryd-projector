@@ -26940,16 +26940,6 @@
 ],
 "diehard": [
 {
-"id": "wf_b51b4ff0c1",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
-"code": "bta.interactwith(diehard){ diehard.receives(bta.envelope); diehard.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wf_5a84b08458",
 "kind": "consequence",
 "text": "The diehard now remembers the gam: Gam interacts with cold.",
@@ -26988,6 +26978,16 @@
 "run": "run-78af48",
 "card": "w48",
 "other": "laptop"
+},
+{
+"id": "wf_da090a4fcd",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"code": "sheep.interactwith(diehard){ diehard.receives(sheep.number); diehard.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "problem": [
@@ -27833,17 +27833,6 @@
 },
 "consequences": [
 {
-"id": "wt_150f49181a",
-"ts": "2026-12-20T05:39:10-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(studio.sessy); cold.set('play', 'is in love with the sun');",
-"text": "ripple: cold.receives(studio.sessy); cold.set('play', 'is in love with the sun');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j63"
-},
-{
 "id": "wt_b547583c36",
 "ts": "2026-12-20T05:39:10-0500",
 "a": null,
@@ -28271,6 +28260,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w48"
+},
+{
+"id": "wf_da090a4fcd",
+"ts": "2026-12-20T07:33:12-0500",
+"a": "sheep",
+"b": "diehard",
+"code": "sheep.interactwith(diehard){ diehard.receives(sheep.number); diehard.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7"
 }
 ],
 "memories": [
@@ -28374,5 +28374,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T07:25:23-0500"
+"updated": "2026-12-20T07:33:13-0500"
 }
