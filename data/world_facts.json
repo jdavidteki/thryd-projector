@@ -2822,16 +2822,6 @@
 ],
 "cup": [
 {
-"id": "wf_fc7276e078",
-"kind": "consequence",
-"text": "The cup leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "seat.interactwith(cup){ cup.receives(seat.envelope); cup.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "seat"
-},
-{
 "id": "wf_884426d7f9",
 "kind": "consequence",
 "text": "The cup now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
@@ -2860,6 +2850,16 @@
 "run": "run-78af48",
 "card": "j40",
 "other": "saturday"
+},
+{
+"id": "wf_4e74cf1ef8",
+"kind": "consequence",
+"text": "The cup now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"code": "folake.interactwith(cup){ cup.receives(folake.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": "folake"
 },
 {
 "id": "wt_9a530635c7",
@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_29ef0421ac",
-"kind": "consequence",
-"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bta.interactwith(cleacky){ cleacky.receives(bta.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wf_89f7d6b8b7",
 "kind": "consequence",
 "text": "The cleacky now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "two"
+},
+{
+"id": "wf_9d6114eee7",
+"kind": "consequence",
+"text": "The cleacky now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(cleacky){ cleacky.receives(bird.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29",
+"other": "bird"
 }
 ],
 "laff": [
@@ -27843,28 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_0f382c2cdc",
-"ts": "2026-12-20T06:02:46-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('gam', 'i newyork rn');",
-"text": "ripple: play.receives(cold.play); play.set('gam', 'i newyork rn');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j64"
-},
-{
-"id": "wf_8913507824",
-"ts": "2026-12-20T06:05:58-0500",
-"a": "saturday",
-"b": "sessy",
-"code": "saturday.interactwith(sessy){ sessy.receives(saturday.d); }",
-"text": "The sessy now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
 "id": "wf_b7f51978cd",
 "ts": "2026-12-20T06:07:58-0500",
 "a": "dailyloud",
@@ -28281,6 +28259,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j40"
+},
+{
+"id": "wf_9d6114eee7",
+"ts": "2026-12-20T09:37:57-0500",
+"a": "bird",
+"b": "cleacky",
+"code": "bird.interactwith(cleacky){ cleacky.receives(bird.something); }",
+"text": "The cleacky now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j29"
+},
+{
+"id": "wf_4e74cf1ef8",
+"ts": "2026-12-20T09:40:17-0500",
+"a": "folake",
+"b": "cup",
+"code": "folake.interactwith(cup){ cup.receives(folake.d); }",
+"text": "The cup now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T09:32:10-0500"
+"updated": "2026-12-20T09:40:17-0500"
 }
