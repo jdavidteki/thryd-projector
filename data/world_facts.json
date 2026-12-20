@@ -26898,16 +26898,6 @@
 ],
 "amebo": [
 {
-"id": "wf_bfa7a45622",
-"kind": "consequence",
-"text": "The amebo now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(amebo){ amebo.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "cell_phone"
-},
-{
 "id": "wf_5c4981656a",
 "kind": "consequence",
 "text": "The amebo now remembers the cup: Cup setname two: handled the cutlasses at a time.",
@@ -26946,6 +26936,16 @@
 "run": "run-78af48",
 "card": "j5",
 "other": "problem"
+},
+{
+"id": "wf_29aa556d0b",
+"kind": "consequence",
+"text": "The amebo now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "diehard.interactwith(amebo){ amebo.receives(diehard.adbd); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4",
+"other": "diehard"
 }
 ],
 "diehard": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_28d63eeb7c",
-"ts": "2026-12-20T06:43:06-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(tbu.pepu); africans.set('bta', 'drunkard! management will take it from');",
-"text": "ripple: africans.receives(tbu.pepu); africans.set('bta', 'drunkard! management will take it from');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j66"
-},
-{
 "id": "wf_8b11138ea5",
 "ts": "2026-12-20T06:48:40-0500",
 "a": "dailyloud",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_29aa556d0b",
+"ts": "2026-12-20T14:06:28-0500",
+"a": "diehard",
+"b": "amebo",
+"code": "diehard.interactwith(amebo){ amebo.receives(diehard.adbd); }",
+"text": "The amebo now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j4"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T13:54:18-0500"
+"updated": "2026-12-20T14:06:28-0500"
 }
