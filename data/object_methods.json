@@ -50944,15 +50944,15 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#juniorboys [[tll]] - no worry, god go do am\" and \"what if she doesn't stand up?",
      "consequence_job": "j60",
-     "resolved": "juniorboys.set(where=boat:Place) from j53",
+     "resolved": "juniorboys.set(where=inside:Place) from j32",
      "injected": [
       {
        "param": "where",
        "class": "Place",
-       "instance": "boat",
-       "from_run": "run-78af48",
-       "from_job": "j53",
-       "source": "pick"
+       "instance": "inside",
+       "from_run": "run-5a58c4",
+       "from_job": "j32",
+       "source": "original"
       }
      ]
     },
@@ -50965,15 +50965,15 @@
      "tweets": [],
      "consequence": "lol” · “#juniorboys - den daz a sataya!”.",
      "consequence_job": "j54",
-     "resolved": "juniorboys.set(where=boat:Place) from j53",
+     "resolved": "juniorboys.set(where=inside:Place) from j32",
      "injected": [
       {
        "param": "where",
        "class": "Place",
-       "instance": "boat",
-       "from_run": "run-78af48",
-       "from_job": "j53",
-       "source": "pick"
+       "instance": "inside",
+       "from_run": "run-5a58c4",
+       "from_job": "j32",
+       "source": "original"
       }
      ]
     },
@@ -86388,8 +86388,29 @@
     "emoji": "🧊",
     "at": "2026-12-15T01:49:32-05:00"
    },
-   "calls": 10,
+   "calls": 11,
    "titles": [
+    {
+     "title": "play.give(love)",
+     "emoji": "📃",
+     "arg": "love",
+     "run": "run-78af48",
+     "job": "j65",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j65): “I am your blood — your forgotten kin” · “how can you not love this guy😂😂😂” · “eating rice and stew — fine.",
+     "consequence_job": "j66",
+     "resolved": "play.give(what=stew:Thing) from j65",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "stew",
+       "from_run": "run-78af48",
+       "from_job": "j65",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "play.give(regret)",
      "emoji": "🎏",
@@ -86420,12 +86441,12 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j57): “mbtij — 32 ounce tray of jollof rice” · “Step 3: Forces Shaping the Simulation – The Deep Intricacies” · “wrong turns — delivery by tomorrow” · “ats - nonsense #juniorgirls - so angry”.",
      "consequence_job": "j58",
-     "resolved": "play.give(what=delivery:Thing) from j57",
+     "resolved": "play.give(what=mbtij:Thing) from j57",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "delivery",
+       "instance": "mbtij",
        "from_run": "run-78af48",
        "from_job": "j57",
        "source": "pick"
@@ -86441,15 +86462,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j56): “this is where we heal awa childhood trauma” · “ami - can you handle the ocean of my #sessy?”.",
      "consequence_job": "j57",
-     "resolved": "play.give(what=heal:Thing) from j56",
+     "resolved": "play.give(what=milk:Thing) from j54",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "heal",
+       "instance": "milk",
        "from_run": "run-78af48",
-       "from_job": "j56",
-       "source": "pick"
+       "from_job": "j54",
+       "source": "typed"
       }
      ]
     },
@@ -86462,15 +86483,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j55): “we love a good plot twist!",
      "consequence_job": "j56",
-     "resolved": "play.give(what=spouse:Thing) from j55",
+     "resolved": "play.give(what=milk:Thing) from j54",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "spouse",
+       "instance": "milk",
        "from_run": "run-78af48",
-       "from_job": "j55",
-       "source": "pick"
+       "from_job": "j54",
+       "source": "typed"
       }
      ]
     },
@@ -86536,32 +86557,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "play.give(juniorgirls)",
-     "emoji": "🦚",
-     "arg": "juniorgirls",
-     "run": "run-78af48",
-     "job": "j19",
-     "tweets": [
-      {
-       "text": "— he say he want to play",
-       "year": "2024"
-      }
-     ],
-     "consequence": "What just happened: the lines that landed (j19): “It’s like a Mad Libs game, filling in gaps with your own tedium” · “he say he want to play”.",
-     "consequence_job": "j20",
-     "resolved": "play.give(what=obm:Thing) from j18",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "obm",
-       "from_run": "run-78af48",
-       "from_job": "j18",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -86581,6 +86576,22 @@
    "receiver_class": "Action",
    "prior": [
     {
+     "id": "juniorboys.give",
+     "title": "juniorboys.give(thryd)",
+     "run": "run-78af48",
+     "job": "j63",
+     "at": "2026-12-20T05:39:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "play.give",
+     "title": "play.give(regret)",
+     "run": "run-78af48",
+     "job": "j58",
+     "at": "2026-12-19T16:41:53-05:00",
+     "why": "same method"
+    },
+    {
      "id": "play.give",
      "title": "play.give(delivery)",
      "run": "run-78af48",
@@ -86594,22 +86605,6 @@
      "run": "run-78af48",
      "job": "j56",
      "at": "2026-12-19T06:10:59-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.give",
-     "title": "play.give(love)",
-     "run": "run-78af48",
-     "job": "j55",
-     "at": "2026-12-19T06:09:27-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.give",
-     "title": "play.give(boat)",
-     "run": "run-78af48",
-     "job": "j53",
-     "at": "2026-12-18T07:00:10-05:00",
      "why": "same method"
     }
    ],
@@ -92029,15 +92024,15 @@
      "tweets": [],
      "consequence": "lol!” · “fwr - was i spouse to wait for you?”.",
      "consequence_job": "j56",
-     "resolved": "fwr.set(what=spouse:Thing) from j55",
+     "resolved": "fwr.set(what=milk:Thing) from j54",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "spouse",
+       "instance": "milk",
        "from_run": "run-78af48",
-       "from_job": "j55",
-       "source": "pick"
+       "from_job": "j54",
+       "source": "typed"
       }
      ]
     }
@@ -92122,15 +92117,15 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j56): “this is where we heal awa childhood trauma” · “ami - can you handle the ocean of my #sessy?”.",
      "consequence_job": "j57",
-     "resolved": "ami.receives(what=heal:Thing) from j56",
+     "resolved": "ami.receives(what=milk:Thing) from j54",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "heal",
+       "instance": "milk",
        "from_run": "run-78af48",
-       "from_job": "j56",
-       "source": "pick"
+       "from_job": "j54",
+       "source": "typed"
       }
      ]
     }
@@ -92215,12 +92210,12 @@
      "tweets": [],
      "consequence": "What just happened: the lines that landed (j57): “mbtij — 32 ounce tray of jollof rice” · “Step 3: Forces Shaping the Simulation – The Deep Intricacies” · “wrong turns — delivery by tomorrow” · “ats - nonsense #juniorgirls - so angry”.",
      "consequence_job": "j58",
-     "resolved": "ats.receives(what=playgam:Thing) from j57",
+     "resolved": "ats.receives(what=mbtij:Thing) from j57",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "playgam",
+       "instance": "mbtij",
        "from_run": "run-78af48",
        "from_job": "j57",
        "source": "pick"
@@ -92284,7 +92279,8 @@
    "object": "rice",
    "method": "set",
    "args": [
-    "mbtij"
+    "mbtij",
+    "stew"
    ],
    "runs": [
     "run-78af48"
@@ -92297,8 +92293,29 @@
     "emoji": "📸",
     "at": "2026-12-19T11:52:33-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "rice.set(stew)",
+     "emoji": "📩",
+     "arg": "stew",
+     "run": "run-78af48",
+     "job": "j65",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j65): “I am your blood — your forgotten kin” · “how can you not love this guy😂😂😂” · “eating rice and stew — fine.",
+     "consequence_job": "j66",
+     "resolved": "rice.set(what=stew:Thing) from j65",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "stew",
+       "from_run": "run-78af48",
+       "from_job": "j65",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "rice.set(mbtij)",
      "emoji": "📸",
@@ -92338,35 +92355,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "fwr.set",
-     "title": "fwr.set(spouse)",
+     "id": "wsr.set",
+     "title": "wsr.set(newyork)",
      "run": "run-78af48",
-     "job": "j55",
-     "at": "2026-12-19T06:09:27-05:00",
+     "job": "j64",
+     "at": "2026-12-20T06:02:45-05:00",
      "why": "same method"
     },
     {
-     "id": "juniorboys.set",
-     "title": "juniorboys.set(den)",
+     "id": "solvingafrica.set",
+     "title": "solvingafrica.set(revolution)",
      "run": "run-78af48",
-     "job": "j53",
-     "at": "2026-12-18T07:00:10-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "cold.set",
-     "title": "cold.set(refresh)",
-     "run": "run-78af48",
-     "job": "j52",
-     "at": "2026-12-18T06:47:15-05:00",
+     "job": "j62",
+     "at": "2026-12-20T05:08:27-05:00",
      "why": "same method"
     },
     {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(lait)",
+     "title": "seniorboys.set(shhhheeeettttt)",
      "run": "run-78af48",
-     "job": "j51",
-     "at": "2026-12-18T06:26:26-05:00",
+     "job": "j60",
+     "at": "2026-12-20T04:20:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.set",
+     "title": "juniorboys.set(tll)",
+     "run": "run-78af48",
+     "job": "j59",
+     "at": "2026-12-20T03:49:39-05:00",
      "why": "same method"
     }
    ],
@@ -93092,6 +93109,99 @@
    ],
    "faded": false,
    "last_run": "run-78af48"
+  },
+  "africans.receives": {
+   "object": "africans",
+   "method": "receives",
+   "args": [
+    "play.regret"
+   ],
+   "runs": [
+    "run-78af48"
+   ],
+   "defined": {
+    "run": "run-78af48",
+    "job": "j65",
+    "card": "w65",
+    "title": "africans.receives(play.regret)",
+    "emoji": "🩰",
+    "at": "2026-12-20T06:16:28-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "africans.receives(play.regret)",
+     "emoji": "🩰",
+     "arg": "play.regret",
+     "run": "run-78af48",
+     "job": "j65",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j65): “I am your blood — your forgotten kin” · “how can you not love this guy😂😂😂” · “eating rice and stew — fine.",
+     "consequence_job": "j66",
+     "resolved": "africans.receives(what=playregret:Thing) from j65",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "playregret",
+       "from_run": "run-78af48",
+       "from_job": "j65",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "playregret",
+      "first_run": "run-78af48",
+      "first_job": "j65"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "magic.receives",
+     "title": "magic.receives(play.heavy)",
+     "run": "run-78af48",
+     "job": "j63",
+     "at": "2026-12-20T05:39:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yoki.receives",
+     "title": "yoki.receives(play.heavy)",
+     "run": "run-78af48",
+     "job": "j62",
+     "at": "2026-12-20T05:08:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ats.receives",
+     "title": "ats.receives(play.gam)",
+     "run": "run-78af48",
+     "job": "j57",
+     "at": "2026-12-19T11:52:33-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "ami.receives",
+     "title": "ami.receives(play.heavy)",
+     "run": "run-78af48",
+     "job": "j56",
+     "at": "2026-12-19T06:10:59-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -97441,7 +97551,8 @@
   "africans": [
    "africans.give",
    "africans.interactwith",
-   "africans.stand"
+   "africans.stand",
+   "africans.receives"
   ],
   "africans_heaven_figure": [
    "person.rest"
@@ -97943,10 +98054,10 @@
   ],
   "cooler_subject": [
    "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -98036,8 +98147,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -99346,9 +99457,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -100435,9 +100546,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -100737,6 +100848,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -101485,6 +101597,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -102061,6 +102174,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -106601,6 +106715,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -109236,6 +109351,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -110457,6 +110573,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -111036,6 +111153,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -112152,6 +112270,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -114511,6 +114630,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -115082,6 +115202,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -127423,6 +127544,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -127536,6 +127658,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -129320,6 +129443,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -131758,6 +131882,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -132252,6 +132377,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -132630,6 +132756,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -133259,6 +133386,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -137151,6 +137279,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -137787,6 +137916,7 @@
     "scope": "run",
     "from": "run-78af48",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -138715,6 +138845,7 @@
     "from": "1390c7e1eb9f",
     "title": "802. wizkid, sarkodie, [[ami]], and reeky",
     "funcs": [
+     "africans.receives",
      "wsr.set",
      "magic.receives",
      "juniorboys.give",
@@ -140970,7 +141101,8 @@
     "yoki.receives",
     "juniorboys.give",
     "magic.receives",
-    "wsr.set"
+    "wsr.set",
+    "africans.receives"
    ]
   },
   "run-7c51d3": {
@@ -142170,7 +142302,8 @@
     "yoki.receives",
     "juniorboys.give",
     "magic.receives",
-    "wsr.set"
+    "wsr.set",
+    "africans.receives"
    ],
    "runs": [
     "run-78af48"
@@ -150108,7 +150241,8 @@
   "africans": [
    "africans.give",
    "africans.interactwith",
-   "africans.stand"
+   "africans.stand",
+   "africans.receives"
   ],
   "agbada": [
    "agbada.interactwith",
@@ -153815,5 +153949,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-20T06:11:18-05:00"
+ "updated": "2026-12-20T06:17:23-05:00"
 }
