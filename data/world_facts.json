@@ -6702,16 +6702,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_9f3c1e8b1d",
-"kind": "consequence",
-"text": "The cleacky now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
-"code": "saturday.interactwith(cleacky){ cleacky.receives(saturday.d); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40",
-"other": "saturday"
-},
-{
 "id": "wf_29ef0421ac",
 "kind": "consequence",
 "text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -6750,6 +6740,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_5b699c489a",
+"kind": "consequence",
+"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "two.interactwith(cleacky){ cleacky.receives(two.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "laff": [
@@ -25838,6 +25838,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_e4683c23a0",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the true, and Bisola reads the name twice.",
+"code": "seat.interactwith(true){ true.receives(seat.envelope); true.remembers(bisola, 'brown envelope'); true.tucks(seat, 'yaba bookshop receipt into the brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "boses": [
@@ -27833,28 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_f01f6dae21",
-"ts": "2026-12-20T05:39:10-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', 'so much! this is my president, love a good plot twist! lol');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'so much! this is my president, love a good plot twist! lol');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j63"
-},
-{
-"id": "wt_2fb79b6879",
-"ts": "2026-12-20T05:39:10-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(juniorboys.thryd); africans.set('bta', 'for matured audience? thryd - hmmmmm, handle the ocean of my sessy');",
-"text": "ripple: africans.receives(juniorboys.thryd); africans.set('bta', 'for matured audience? thryd - hmmmmm, handle the ocean of my sessy');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j63"
-},
-{
 "id": "wt_b674f1bbf1",
 "ts": "2026-12-20T05:39:10-0500",
 "a": null,
@@ -28271,6 +28259,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_5b699c489a",
+"ts": "2026-12-20T08:20:48-0500",
+"a": "two",
+"b": "cleacky",
+"code": "two.interactwith(cleacky){ cleacky.receives(two.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
+"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_e4683c23a0",
+"ts": "2026-12-20T08:25:36-0500",
+"a": "seat",
+"b": "true",
+"code": "seat.interactwith(true){ true.receives(seat.envelope); true.remembers(bisola, 'brown envelope'); true.tucks(seat, 'yaba bookshop receipt into the brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the true, and Bisola reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28374,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T07:57:27-0500"
+"updated": "2026-12-20T08:25:36-0500"
 }
