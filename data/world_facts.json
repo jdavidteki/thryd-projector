@@ -27192,16 +27192,6 @@
 ],
 "saturday": [
 {
-"id": "wf_ae8fe890f9",
-"kind": "consequence",
-"text": "The saturday now remembers the gam: Gam interacts with cold.",
-"code": "gam.interactwith(saturday){ saturday.receives(gam.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "gam"
-},
-{
 "id": "wf_13b5a82a3d",
 "kind": "consequence",
 "text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_22d4156746 at the saturday.",
@@ -27240,6 +27230,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "dailyloud"
+},
+{
+"id": "wf_5d58f17ae4",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
+"code": "seat.interactwith(saturday){ saturday.receives(seat.envelope); saturday.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "cash": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_546171f5e7",
-"ts": "2026-12-20T06:59:05-0500",
-"a": "actionfilms",
-"b": "gam",
-"code": "actionfilms.interactwith(gam){ gam.receives(actionfilms.d); }",
-"text": "The gam now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
-{
 "id": "wf_861989bcf1",
 "ts": "2026-12-20T07:01:04-0500",
 "a": "dailyloud",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_5d58f17ae4",
+"ts": "2026-12-20T17:42:08-0500",
+"a": "seat",
+"b": "saturday",
+"code": "seat.interactwith(saturday){ saturday.receives(seat.envelope); saturday.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T17:33:40-0500"
+"updated": "2026-12-20T17:42:09-0500"
 }
