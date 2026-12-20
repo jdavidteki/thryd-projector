@@ -26730,16 +26730,6 @@
 ],
 "sleep": [
 {
-"id": "wf_a9687b141d",
-"kind": "consequence",
-"text": "The sleep now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
-"code": "problem.interactwith(sleep){ sleep.receives(problem.e); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j5",
-"other": "problem"
-},
-{
 "id": "wf_587f8748f3",
 "kind": "consequence",
 "text": "The sleep now remembers the gam: Gam interacts with cold.",
@@ -26778,6 +26768,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "dailyloud"
+},
+{
+"id": "wf_aa5a204dca",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
+"code": "two.interactwith(sleep){ sleep.receives(two.envelope); sleep.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "heart": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_8937e2bec4",
-"ts": "2026-12-20T06:43:06-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(september.awa); africans.set('play', '2025');",
-"text": "ripple: africans.receives(september.awa); africans.set('play', '2025');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j66"
-},
-{
 "id": "wt_28d63eeb7c",
 "ts": "2026-12-20T06:43:06-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5"
+},
+{
+"id": "wf_aa5a204dca",
+"ts": "2026-12-20T13:54:18-0500",
+"a": "two",
+"b": "sleep",
+"code": "two.interactwith(sleep){ sleep.receives(two.envelope); sleep.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T13:37:41-0500"
+"updated": "2026-12-20T13:54:18-0500"
 }
