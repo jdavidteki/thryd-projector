@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wt_d0817291f1",
-"kind": "func_call",
-"text": "Someone at the projector saw the tie meets the mouth big figure.",
-"code": "tie.meets(mouth_big_figure);",
-"author": "projector",
-"run": "run-78af48",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_79041fd03f",
 "kind": "func_call",
 "text": "Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
@@ -2244,6 +2234,16 @@
 "run": "run-fa5946",
 "card": "j6",
 "other": "json_life"
+},
+{
+"id": "wf_241fee4fdc",
+"kind": "consequence",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "two.interactwith(tie){ tie.receives(two.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "laptop": [
@@ -27833,17 +27833,6 @@
 },
 "consequences": [
 {
-"id": "wt_b547583c36",
-"ts": "2026-12-20T05:39:10-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'is in love with the sun');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'is in love with the sun');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j63"
-},
-{
 "id": "wt_f01f6dae21",
 "ts": "2026-12-20T05:39:10-0500",
 "a": null,
@@ -28271,6 +28260,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w7"
+},
+{
+"id": "wf_241fee4fdc",
+"ts": "2026-12-20T07:57:27-0500",
+"a": "two",
+"b": "tie",
+"code": "two.interactwith(tie){ tie.receives(two.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28374,5 +28374,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T07:33:13-0500"
+"updated": "2026-12-20T07:57:27-0500"
 }
