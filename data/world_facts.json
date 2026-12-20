@@ -27002,16 +27002,6 @@
 ],
 "problem": [
 {
-"id": "wf_ab22792ebc",
-"kind": "consequence",
-"text": "The problem now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"code": "actionfilms.interactwith(problem){ problem.receives(actionfilms.d); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "actionfilms"
-},
-{
 "id": "wf_effa88b46d",
 "kind": "consequence",
 "text": "The problem now remembers the gam: Gam interacts with cold.",
@@ -27050,6 +27040,16 @@
 "run": "run-78af48",
 "card": "j4",
 "other": "diehard"
+},
+{
+"id": "wf_21df8972eb",
+"kind": "consequence",
+"text": "The problem now remembers the bus: Bus sets eyes: use eyes see.",
+"code": "bus.interactwith(problem){ problem.receives(bus.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37",
+"other": "bus"
 }
 ],
 "people": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_b317b53a4f",
-"ts": "2026-12-20T06:16:29-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.enemies); play.set('africans', '— fine. we will vote tomorrow');",
-"text": "ripple: play.receives(cold.enemies); play.set('africans', '— fine. we will vote tomorrow');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j65"
-},
-{
 "id": "wf_20e3fcc100",
 "ts": "2026-12-20T06:17:10-0500",
 "a": "cell_phone",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j4"
+},
+{
+"id": "wf_21df8972eb",
+"ts": "2026-12-20T11:21:42-0500",
+"a": "bus",
+"b": "problem",
+"code": "bus.interactwith(problem){ problem.receives(bus.something); }",
+"text": "The problem now remembers the bus: Bus sets eyes: use eyes see.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T11:03:05-0500"
+"updated": "2026-12-20T11:21:42-0500"
 }
