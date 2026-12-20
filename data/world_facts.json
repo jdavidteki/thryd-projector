@@ -27076,16 +27076,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_60a82f6ecd",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
-"code": "seat.interactwith(dailyloud){ dailyloud.receives(seat.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "seat"
-},
-{
 "id": "wf_3017067b95",
 "kind": "consequence",
 "text": "The dailyloud now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -27124,6 +27114,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "amebo"
+},
+{
+"id": "wf_135049b698",
+"kind": "consequence",
+"text": "The dailyloud now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "problem.interactwith(dailyloud){ dailyloud.receives(problem.e); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5",
+"other": "problem"
 }
 ],
 "tnf": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_e5ee6068d7",
-"ts": "2026-12-20T07:08:02-0500",
-"a": "diehard",
-"b": "sessy",
-"code": "diehard.interactwith(sessy){ sessy.receives(diehard.adbd); }",
-"text": "The sessy now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4"
-},
-{
 "id": "wf_914a23b143",
 "ts": "2026-12-20T07:12:52-0500",
 "a": "two",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_135049b698",
+"ts": "2026-12-20T18:49:21-0500",
+"a": "problem",
+"b": "dailyloud",
+"code": "problem.interactwith(dailyloud){ dailyloud.receives(problem.e); }",
+"text": "The dailyloud now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j5"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T17:49:47-0500"
+"updated": "2026-12-20T18:49:21-0500"
 }
