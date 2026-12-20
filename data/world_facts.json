@@ -2342,16 +2342,6 @@
 ],
 "sheep": [
 {
-"id": "wf_4b9f8ea742",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
-"code": "kweshon.interactwith(sheep){ sheep.receives(kweshon.envelope); … }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "kweshon"
-},
-{
 "id": "wf_c5d64ec4d4",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
@@ -2380,6 +2370,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_1e80db2d67",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"code": "seat.interactwith(sheep){ sheep.receives(seat.envelope); … }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 },
 {
 "id": "wt_5dd9c9e121",
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_ddcd6fbcde",
-"ts": "2026-12-20T06:57:06-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(god.nnb); africans.set('play', 'what you have done to me, ehn, one go soar! lol');",
-"text": "ripple: africans.receives(god.nnb); africans.set('play', 'what you have done to me, ehn, one go soar! lol');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j67"
-},
-{
 "id": "wt_8aa3d7734c",
 "ts": "2026-12-20T06:57:06-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_1e80db2d67",
+"ts": "2026-12-20T15:00:19-0500",
+"a": "seat",
+"b": "sheep",
+"code": "seat.interactwith(sheep){ sheep.receives(seat.envelope); … }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the scorched container number at the sheep, and Kunle reads the name twice.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T14:51:49-0500"
+"updated": "2026-12-20T15:00:19-0500"
 }
