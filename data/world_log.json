@@ -63754,7 +63754,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "fcd77f4b91",
+   "head": "057c8359a2",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -70698,16 +70698,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "cold",
-        "Thing"
-       ],
-       [
-        "wordsmith",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -70881,14 +70872,6 @@
        }
       ],
       "instances": [
-       [
-        "refresh",
-        "Thing"
-       ],
-       [
-        "summon",
-        "Thing"
-       ],
        [
         "africansttb",
         "Thing"
@@ -71432,10 +71415,6 @@
       "instances": [
        [
         "heal",
-        "Thing"
-       ],
-       [
-        "playheavy",
         "Thing"
        ]
       ]
@@ -72099,11 +72078,11 @@
      }
     },
     {
-     "id": "fcd77f4b91",
+     "id": "057c8359a2",
      "parent": "c9d6c8241a",
      "branch": "run-78af48",
      "job": "j62",
-     "at": "2026-12-20T04:58:08-0500",
+     "at": "2026-12-20T05:08:27-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -72139,11 +72118,79 @@
         "code": "ats.hears(person, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_f3b3a16dc5"
+       },
+       {
+        "id": "wt_9e4445d008",
+        "object": "yoki",
+        "kind": "state",
+        "code": "yoki.receives(play.heavy);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5c63ecf2f9",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(yoki.heavy); africans.set('play', 'do everything a good mother should, love a good plot twist! lol');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ba4be043e9",
+        "object": "solvingafrica",
+        "kind": "state",
+        "code": "solvingafrica.set('revolution', 'one step at a time. solvingafrica');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_02ba08cf6c",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(solvingafrica.revolution); africans.set('bta', 'one step at a time. solvingafrica, i spouse to for you');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_03d69911f8",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.bta); cold.set('enemies', 'one step at a time. solvingafrica, i spouse to for you');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3d68c2b7f9",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.enemies); play.set('africans', 'one step at a time. solvingafrica, i spouse to for you');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 4,
-      "functions": [],
-      "instances": []
+      "facts_total": 10,
+      "functions": [
+       {
+        "func": "solvingafrica.set",
+        "title": "solvingafrica.set(revolution)",
+        "op": "define"
+       },
+       {
+        "func": "yoki.receives",
+        "title": "yoki.receives(play.heavy)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "revolution",
+        "Thing"
+       ],
+       [
+        "playheavy",
+        "Thing"
+       ]
+      ]
      }
     }
    ]
@@ -72183,8 +72230,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "fcd77f4b91"
+  "run-78af48": "057c8359a2"
  },
  "commits": 589,
- "updated": "2026-12-20T05:08:12-05:00"
+ "updated": "2026-12-20T05:10:09-05:00"
 }
