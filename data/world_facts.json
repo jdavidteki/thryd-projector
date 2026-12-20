@@ -1998,16 +1998,6 @@
 ],
 "bird": [
 {
-"id": "wt_8b99eb046e",
-"kind": "state",
-"text": "bird and enough are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
-"code": "bird.give('enough');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j40",
-"other": "enough"
-},
-{
 "id": "wf_d502ec161d",
 "kind": "consequence",
 "text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2026,6 +2016,16 @@
 "run": "run-0bd7c0",
 "card": "w40",
 "other": null
+},
+{
+"id": "wf_e8e9fc3b0d",
+"kind": "consequence",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(bird){ bird.receives(bta.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 },
 {
 "id": "wt_c6ff1d186b",
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wt_b953698fba",
-"kind": "func_call",
-"text": "The ats hears it (because pastor.interactwith(act=play:Action) from j21).",
-"code": "ats.hears(cut4, 'interactwith');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w59",
-"other": null
-},
-{
 "id": "wt_0e3cea2397",
 "kind": "func_call",
 "text": "The ats hears it (because person.rest(what=den:Thing) from j53).",
@@ -4275,6 +4265,16 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w40",
+"other": null
+},
+{
+"id": "wt_0ddd2700bf",
+"kind": "func_call",
+"text": "The ats hears it (because person.rest(what=den:Thing) from j53).",
+"code": "ats.hears(person, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w62",
 "other": null
 },
 {
@@ -11932,16 +11932,6 @@
 ],
 "ami": [
 {
-"id": "wt_a599de0bd1",
-"kind": "func_call",
-"text": "The ami hears it (because pastor.interactwith(act=play:Action) from j21).",
-"code": "ami.hears(cut4, 'interactwith');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w59",
-"other": null
-},
-{
 "id": "wt_3cc021a2ce",
 "kind": "func_call",
 "text": "The ami hears it (because person.rest(what=den:Thing) from j53).",
@@ -11969,6 +11959,16 @@
 "author": "projector",
 "run": "run-0bd7c0",
 "card": "w40",
+"other": null
+},
+{
+"id": "wt_0ddb97dee9",
+"kind": "func_call",
+"text": "The ami hears it (because person.rest(what=den:Thing) from j53).",
+"code": "ami.hears(person, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w62",
 "other": null
 },
 {
@@ -12344,16 +12344,6 @@
 ],
 "person": [
 {
-"id": "wt_87f041da65",
-"kind": "func_call",
-"text": "Someone at the projector tapped the person and called person.rest(what=den:Thing) from j53, first seated in run-788e05 j4.",
-"code": "person.rest('den');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_4c39868c94",
 "kind": "func_call",
 "text": "Someone at the projector tapped the omo mummy figure and called person.rest(what=regret:Thing) from j58, first seated in run-788e05 j4.",
@@ -12391,6 +12381,16 @@
 "author": "cos",
 "run": "run-0bd7c0",
 "card": "j40",
+"other": null
+},
+{
+"id": "wt_f3b3a16dc5",
+"kind": "func_call",
+"text": "Someone at the projector tapped the person and called person.rest(what=den:Thing) from j53, first seated in run-788e05 j4.",
+"code": "person.rest('den');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w62",
 "other": null
 }
 ],
@@ -27110,16 +27110,6 @@
 ],
 "africans": [
 {
-"id": "wt_acb08be097",
-"kind": "func_call",
-"text": "The africans hears it (because person.rest(what=regret:Thing) from j58).",
-"code": "africans.hears(notnotnotnotyn_may_figure, 'rest');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_d065e4aab6",
 "kind": "consequence",
 "text": "ripple: africans.receives(play.heavy); africans.set('play', 'you can juss say money loss, whole thing fishy');",
@@ -27157,6 +27147,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j61",
+"other": null
+},
+{
+"id": "wt_268b132208",
+"kind": "func_call",
+"text": "The africans hears it (because person.rest(what=den:Thing) from j53).",
+"code": "africans.hears(person, 'rest');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w62",
 "other": null
 }
 ],
@@ -27729,20 +27729,21 @@
 "card": "j60",
 "other": null
 }
+],
+"police": [
+{
+"id": "wt_0f64fb28e7",
+"kind": "state",
+"text": "Police collectbribes 20. (state-only)",
+"code": "police.collectbribe('20');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j61",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_a133f7f161",
-"ts": "2026-12-19T06:09:27-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'i spouse to for you, celebration syndrome seniorboys');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'i spouse to for you, celebration syndrome seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j55"
-},
 {
 "id": "wt_459f47a6cd",
 "ts": "2026-12-19T06:10:59-0500",
@@ -28171,6 +28172,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_e8e9fc3b0d",
+"ts": "2026-12-20T05:00:03-0500",
+"a": "bta",
+"b": "bird",
+"code": "bta.interactwith(bird){ bird.receives(bta.envelope); bird.remembers(bisola, 'brown envelope'); }",
+"text": "The bird leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28274,5 +28286,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T04:47:38-0500"
+"updated": "2026-12-20T05:00:03-0500"
 }
