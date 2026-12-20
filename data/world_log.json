@@ -63754,7 +63754,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "df71e5a408",
+   "head": "74a233ef41",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -71049,10 +71049,6 @@
       ],
       "instances": [
        [
-        "den",
-        "Thing"
-       ],
-       [
         "boat",
         "Place"
        ]
@@ -72320,6 +72316,65 @@
        ]
       ]
      }
+    },
+    {
+     "id": "74a233ef41",
+     "parent": "df71e5a408",
+     "branch": "run-78af48",
+     "job": "j64",
+     "at": "2026-12-20T06:02:45-05:00",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_7c724cfd84",
+        "object": "wsr",
+        "kind": "state",
+        "code": "wsr.set('newyork', 'i newyork rn');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_055bf4737f",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(wsr.newyork); africans.set('play', 'i newyork rn, the simulation – the deep intricacies');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_30137b5649",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.play); cold.set('play', 'i newyork rn, the simulation – the deep intricacies');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0f382c2cdc",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('gam', 'i newyork rn');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 4,
+      "functions": [
+       {
+        "func": "wsr.set",
+        "title": "wsr.set(newyork)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "newyork",
+        "Thing"
+       ]
+      ]
+     }
     }
    ]
   }
@@ -72358,8 +72413,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "df71e5a408"
+  "run-78af48": "74a233ef41"
  },
- "commits": 590,
- "updated": "2026-12-20T05:40:26-05:00"
+ "commits": 591,
+ "updated": "2026-12-20T06:04:09-05:00"
 }
