@@ -2874,16 +2874,6 @@
 ],
 "chair": [
 {
-"id": "wt_43eeae3ec9",
-"kind": "func_call",
-"text": "Someone at the projector saw the chair gets tangled up with the dog.",
-"code": "chair.interactwith(dog);",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w32",
-"other": null
-},
-{
 "id": "wf_4b230f0a31",
 "kind": "consequence",
 "text": "The chair now remembers the dog: Someone at the projector saw the dog meets the notnotnotnotyn oct figure.",
@@ -2912,6 +2902,16 @@
 "run": "run-fa5946",
 "card": "w20",
 "other": "reverse_poverty_capital"
+},
+{
+"id": "wf_f31ed8b78b",
+"kind": "consequence",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seat.interactwith(chair){ chair.receives(seat.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 },
 {
 "id": "wt_d7412f0d94",
@@ -26700,16 +26700,6 @@
 ],
 "sleep": [
 {
-"id": "wf_049233e53e",
-"kind": "consequence",
-"text": "The sleep now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
-"code": "cleacky.interactwith(sleep){ sleep.receives(cleacky.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32",
-"other": "cleacky"
-},
-{
 "id": "wf_944aeb8102",
 "kind": "consequence",
 "text": "The sleep now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
@@ -26748,6 +26738,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_aa064591a1",
+"kind": "consequence",
+"text": "The sleep now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"code": "laptop.interactwith(sleep){ sleep.receives(laptop.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48",
+"other": "laptop"
 }
 ],
 "heart": [
@@ -26868,16 +26868,6 @@
 ],
 "amebo": [
 {
-"id": "wf_d3923a6181",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
-"code": "seat.interactwith(amebo){ amebo.receives(seat.envelope); amebo.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "seat"
-},
-{
 "id": "wf_0c935937f3",
 "kind": "consequence",
 "text": "The amebo now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
@@ -26916,6 +26906,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_5c4981656a",
+"kind": "consequence",
+"text": "The amebo now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"code": "cup.interactwith(amebo){ amebo.receives(cup.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53",
+"other": "cup"
 }
 ],
 "diehard": [
@@ -27745,39 +27745,6 @@
 },
 "consequences": [
 {
-"id": "wt_459f47a6cd",
-"ts": "2026-12-19T06:10:59-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heal); africans.set('play', 'heal awa childhood trauma');",
-"text": "ripple: africans.receives(play.heal); africans.set('play', 'heal awa childhood trauma');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j56"
-},
-{
-"id": "wt_7ed8b63e8c",
-"ts": "2026-12-19T06:10:59-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(ami.heavy); africans.set('bta', 'handle the ocean of my sessy');",
-"text": "ripple: africans.receives(ami.heavy); africans.set('bta', 'handle the ocean of my sessy');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j56"
-},
-{
-"id": "wf_effa88b46d",
-"ts": "2026-12-19T06:16:11-0500",
-"a": "gam",
-"b": "problem",
-"code": "gam.interactwith(problem){ problem.receives(gam.something); }",
-"text": "The problem now remembers the gam: Gam interacts with cold.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
 "id": "wf_471b4a0c43",
 "ts": "2026-12-19T06:24:43-0500",
 "a": "true",
@@ -28183,6 +28150,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_f31ed8b78b",
+"ts": "2026-12-20T05:02:02-0500",
+"a": "seat",
+"b": "chair",
+"code": "seat.interactwith(chair){ chair.receives(seat.envelope); chair.remembers(bisola, 'brown envelope'); }",
+"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_aa064591a1",
+"ts": "2026-12-20T05:03:05-0500",
+"a": "laptop",
+"b": "sleep",
+"code": "laptop.interactwith(sleep){ sleep.receives(laptop.something); }",
+"text": "The sleep now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w48"
+},
+{
+"id": "wf_5c4981656a",
+"ts": "2026-12-20T05:05:04-0500",
+"a": "cup",
+"b": "amebo",
+"code": "cup.interactwith(amebo){ amebo.receives(cup.something); }",
+"text": "The amebo now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j53"
 }
 ],
 "memories": [
@@ -28286,5 +28286,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T05:00:03-0500"
+"updated": "2026-12-20T05:05:04-0500"
 }
