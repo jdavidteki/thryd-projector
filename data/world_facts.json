@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_5808e9e6c5",
-"kind": "consequence",
-"text": "The sessy now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "bicycle.interactwith(sessy){ sessy.receives(bicycle.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "bicycle"
-},
-{
 "id": "wf_1a5c9f6945",
 "kind": "consequence",
 "text": "The sessy now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
@@ -4844,6 +4834,16 @@
 "run": "run-78af48",
 "card": "j4",
 "other": "diehard"
+},
+{
+"id": "wf_dda9d0a4af",
+"kind": "consequence",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seat.interactwith(sessy){ sessy.receives(seat.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "mushin_mechanic_bay": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_36c166c33b",
-"ts": "2026-12-20T06:16:29-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heavy); africans.set('play', 'can you not love this guy😂😂😂, i toking about');",
-"text": "ripple: africans.receives(play.heavy); africans.set('play', 'can you not love this guy😂😂😂, i toking about');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j65"
-},
-{
 "id": "wt_43da452127",
 "ts": "2026-12-20T06:16:29-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_dda9d0a4af",
+"ts": "2026-12-20T10:22:45-0500",
+"a": "seat",
+"b": "sessy",
+"code": "seat.interactwith(sessy){ sessy.receives(seat.envelope); sessy.remembers(bisola, 'brown envelope'); }",
+"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T10:18:01-0500"
+"updated": "2026-12-20T10:22:45-0500"
 }
