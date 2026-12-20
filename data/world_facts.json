@@ -26678,16 +26678,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_80614cc06e",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_89dc1a649d at the actionfilms.",
-"code": "bta.interactwith(actionfilms){ actionfilms.receives(bta.envelope); actionfilms.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wf_7ed51188d0",
 "kind": "consequence",
 "text": "The actionfilms now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
@@ -26726,6 +26716,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "amebo"
+},
+{
+"id": "wf_c05563da43",
+"kind": "consequence",
+"text": "The actionfilms now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"code": "tie.interactwith(actionfilms){ actionfilms.receives(tie.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w20",
+"other": "tie"
 }
 ],
 "sleep": [
@@ -26950,16 +26950,6 @@
 ],
 "diehard": [
 {
-"id": "wf_b7c1657bdf",
-"kind": "consequence",
-"text": "The diehard now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "bicycle.interactwith(diehard){ diehard.receives(bicycle.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "bicycle"
-},
-{
 "id": "wf_914a23b143",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
@@ -26998,6 +26988,16 @@
 "run": "run-78af48",
 "card": "j40",
 "other": "saturday"
+},
+{
+"id": "wf_6a65e4664f",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"code": "sports_ball.interactwith(diehard){ diehard.receives(sports_ball.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "sports_ball"
 }
 ],
 "problem": [
@@ -27843,28 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_b7f51978cd",
-"ts": "2026-12-20T06:07:58-0500",
-"a": "dailyloud",
-"b": "folake",
-"code": "dailyloud.interactwith(folake){ folake.receives(dailyloud.b); }",
-"text": "The folake now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_f24c0e2785",
-"ts": "2026-12-20T06:11:05-0500",
-"a": "laptop",
-"b": "saturday",
-"code": "laptop.interactwith(saturday){ saturday.receives(laptop.something); }",
-"text": "The saturday now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
-{
 "id": "wt_6b75141abc",
 "ts": "2026-12-20T06:16:29-0500",
 "a": null,
@@ -28281,6 +28259,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j57"
+},
+{
+"id": "wf_6a65e4664f",
+"ts": "2026-12-20T09:51:02-0500",
+"a": "sports_ball",
+"b": "diehard",
+"code": "sports_ball.interactwith(diehard){ diehard.receives(sports_ball.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_c05563da43",
+"ts": "2026-12-20T09:56:58-0500",
+"a": "tie",
+"b": "actionfilms",
+"code": "tie.interactwith(actionfilms){ actionfilms.receives(tie.something); }",
+"text": "The actionfilms now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w20"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T09:40:17-0500"
+"updated": "2026-12-20T09:56:58-0500"
 }
