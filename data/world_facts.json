@@ -27182,16 +27182,6 @@
 ],
 "saturday": [
 {
-"id": "wf_0471d0a76f",
-"kind": "consequence",
-"text": "The saturday now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"code": "actionfilms.interactwith(saturday){ saturday.receives(actionfilms.d); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2",
-"other": "actionfilms"
-},
-{
 "id": "wf_ae8fe890f9",
 "kind": "consequence",
 "text": "The saturday now remembers the gam: Gam interacts with cold.",
@@ -27230,6 +27220,16 @@
 "run": "run-78af48",
 "card": "w48",
 "other": "laptop"
+},
+{
+"id": "wf_861989bcf1",
+"kind": "consequence",
+"text": "The saturday now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
+"code": "dailyloud.interactwith(saturday){ saturday.receives(dailyloud.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "dailyloud"
 }
 ],
 "cash": [
@@ -27404,16 +27404,6 @@
 ],
 "gam": [
 {
-"id": "wf_5ca79cb08c",
-"kind": "consequence",
-"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "seat.interactwith(gam){ gam.receives(seat.envelope); gam.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "seat"
-},
-{
 "id": "wf_d379684a77",
 "kind": "consequence",
 "text": "The gam now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -27452,6 +27442,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_546171f5e7",
+"kind": "consequence",
+"text": "The gam now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"code": "actionfilms.interactwith(gam){ gam.receives(actionfilms.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "actionfilms"
 }
 ],
 "two": [
@@ -27832,28 +27832,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_f31ed8b78b",
-"ts": "2026-12-20T05:02:02-0500",
-"a": "seat",
-"b": "chair",
-"code": "seat.interactwith(chair){ chair.receives(seat.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_aa064591a1",
-"ts": "2026-12-20T05:03:05-0500",
-"a": "laptop",
-"b": "sleep",
-"code": "laptop.interactwith(sleep){ sleep.receives(laptop.something); }",
-"text": "The sleep now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
 {
 "id": "wf_5c4981656a",
 "ts": "2026-12-20T05:05:04-0500",
@@ -28271,6 +28249,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j67"
+},
+{
+"id": "wf_546171f5e7",
+"ts": "2026-12-20T06:59:05-0500",
+"a": "actionfilms",
+"b": "gam",
+"code": "actionfilms.interactwith(gam){ gam.receives(actionfilms.d); }",
+"text": "The gam now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
+},
+{
+"id": "wf_861989bcf1",
+"ts": "2026-12-20T07:01:04-0500",
+"a": "dailyloud",
+"b": "saturday",
+"code": "dailyloud.interactwith(saturday){ saturday.receives(dailyloud.b); }",
+"text": "The saturday now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28374,5 +28374,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T06:57:08-0500"
+"updated": "2026-12-20T07:01:04-0500"
 }
