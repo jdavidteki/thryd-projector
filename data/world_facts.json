@@ -26678,16 +26678,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_90c16bb717",
-"kind": "consequence",
-"text": "The actionfilms now remembers the bed: Bed give seniorgehs: should it go.",
-"code": "bed.interactwith(actionfilms){ actionfilms.receives(bed.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "bed"
-},
-{
 "id": "wf_64cf414ee8",
 "kind": "consequence",
 "text": "The actionfilms now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
@@ -26726,6 +26716,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "seat"
+},
+{
+"id": "wf_55b1c634a9",
+"kind": "consequence",
+"text": "The actionfilms now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(actionfilms){ actionfilms.receives(chair.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32",
+"other": "chair"
 }
 ],
 "sleep": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_20e3fcc100",
-"ts": "2026-12-20T06:17:10-0500",
-"a": "cell_phone",
-"b": "gam",
-"code": "cell_phone.interactwith(gam){ gam.receives(cell_phone.something); }",
-"text": "The gam now remembers the cell phone: Cell phone receives life.mid.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22"
-},
-{
 "id": "wt_f5cdb7a83c",
 "ts": "2026-12-20T06:43:06-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j37"
+},
+{
+"id": "wf_55b1c634a9",
+"ts": "2026-12-20T11:32:40-0500",
+"a": "chair",
+"b": "actionfilms",
+"code": "chair.interactwith(actionfilms){ actionfilms.receives(chair.something); }",
+"text": "The actionfilms now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T11:21:42-0500"
+"updated": "2026-12-20T11:32:40-0500"
 }
