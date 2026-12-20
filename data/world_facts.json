@@ -26950,16 +26950,6 @@
 ],
 "diehard": [
 {
-"id": "wf_914a23b143",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
-"code": "two.interactwith(diehard){ diehard.receives(two.envelope); diehard.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_55e4d276b4",
 "kind": "consequence",
 "text": "The diehard now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -26998,6 +26988,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "sports_ball"
+},
+{
+"id": "wf_c221322acc",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"code": "seat.interactwith(diehard){ diehard.receives(seat.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "problem": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_8aa3d7734c",
-"ts": "2026-12-20T06:57:06-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', 'what you have done to me, shhhheeeettttt seniorboys lol');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'what you have done to me, shhhheeeettttt seniorboys lol');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j67"
-},
-{
 "id": "wt_a8d9ad1729",
 "ts": "2026-12-20T06:57:06-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_c221322acc",
+"ts": "2026-12-20T15:21:52-0500",
+"a": "seat",
+"b": "diehard",
+"code": "seat.interactwith(diehard){ diehard.receives(seat.envelope); diehard.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T15:00:19-0500"
+"updated": "2026-12-20T15:21:52-0500"
 }
