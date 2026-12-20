@@ -27414,16 +27414,6 @@
 ],
 "gam": [
 {
-"id": "wf_d379684a77",
-"kind": "consequence",
-"text": "The gam now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"code": "bird.interactwith(gam){ gam.receives(bird.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29",
-"other": "bird"
-},
-{
 "id": "wf_67007e530d",
 "kind": "consequence",
 "text": "The gam now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
@@ -27462,6 +27452,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": "actionfilms"
+},
+{
+"id": "wf_4de5b8e8cf",
+"kind": "consequence",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(gam){ gam.receives(bta.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "two": [
@@ -27842,17 +27842,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_308783e557",
-"ts": "2026-12-20T06:43:06-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.play); cold.set('play', 'time - and i love him, stand up? i dont wana look');",
-"text": "ripple: cold.receives(africans.play); cold.set('play', 'time - and i love him, stand up? i dont wana look');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j66"
-},
 {
 "id": "wt_f6c53cf73c",
 "ts": "2026-12-20T06:43:06-0500",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_4de5b8e8cf",
+"ts": "2026-12-20T13:18:13-0500",
+"a": "bta",
+"b": "gam",
+"code": "bta.interactwith(gam){ gam.receives(bta.envelope); gam.remembers(bisola, 'brown envelope'); }",
+"text": "The gam leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T12:56:50-0500"
+"updated": "2026-12-20T13:18:13-0500"
 }
