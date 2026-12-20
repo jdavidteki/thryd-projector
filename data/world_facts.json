@@ -27076,16 +27076,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_f19f53c8a4",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
-"code": "two.interactwith(dailyloud){ dailyloud.receives(two.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_60a82f6ecd",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
@@ -27124,6 +27114,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_808a28ef28",
+"kind": "consequence",
+"text": "The dailyloud now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"code": "amebo.interactwith(dailyloud){ dailyloud.receives(amebo.b); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "amebo"
 }
 ],
 "tnf": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_861989bcf1",
-"ts": "2026-12-20T07:01:04-0500",
-"a": "dailyloud",
-"b": "saturday",
-"code": "dailyloud.interactwith(saturday){ saturday.receives(dailyloud.b); }",
-"text": "The saturday now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_e5ee6068d7",
 "ts": "2026-12-20T07:08:02-0500",
 "a": "diehard",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_808a28ef28",
+"ts": "2026-12-20T17:49:47-0500",
+"a": "amebo",
+"b": "dailyloud",
+"code": "amebo.interactwith(dailyloud){ dailyloud.receives(amebo.b); }",
+"text": "The dailyloud now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T17:42:09-0500"
+"updated": "2026-12-20T17:49:47-0500"
 }
