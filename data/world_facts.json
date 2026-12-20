@@ -3220,16 +3220,6 @@
 ],
 "bed": [
 {
-"id": "wf_85ff5b3369",
-"kind": "consequence",
-"text": "The bed leaves with a Ttb note with Ejiro's name and 'juju code' on it, 5:30pm, 13 Nov 2026.",
-"code": "wwgbtaycbmba.interactwith(bed){ bed.receives(wwgbtaycbmba.code); bed.remembers(ejiro, 'juju code'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j2",
-"other": "wwgbtaycbmba"
-},
-{
 "id": "wf_cadb011659",
 "kind": "consequence",
 "text": "The bed leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
@@ -3258,6 +3248,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "notnotnotnotyn_nov"
+},
+{
+"id": "wf_9d1e979d37",
+"kind": "consequence",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(bed){ bed.receives(true.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 },
 {
 "id": "wt_740c0937a2",
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_7656b12e96",
-"ts": "2026-12-20T06:53:37-0500",
-"a": "two",
-"b": "amebo",
-"code": "two.interactwith(amebo){ amebo.receives(two.envelope); amebo.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_18639aee1b at the amebo.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wt_ddcd6fbcde",
 "ts": "2026-12-20T06:57:06-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j4"
+},
+{
+"id": "wf_9d1e979d37",
+"ts": "2026-12-20T14:51:49-0500",
+"a": "true",
+"b": "bed",
+"code": "true.interactwith(bed){ bed.receives(true.envelope); bed.remembers(bisola, 'brown envelope'); }",
+"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T14:16:22-0500"
+"updated": "2026-12-20T14:51:49-0500"
 }
