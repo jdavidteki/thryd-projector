@@ -12794,16 +12794,6 @@
 ],
 "folake": [
 {
-"id": "wf_4bcdf00398",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
-"code": "true.interactwith(folake){ folake.receives(true.envelope); folake.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_cca2a41722",
 "kind": "consequence",
 "text": "The folake now remembers the bed: Bed give seniorgehs: should it go.",
@@ -12842,6 +12832,16 @@
 "run": "run-78af48",
 "card": "j5",
 "other": "problem"
+},
+{
+"id": "wf_bdae26c713",
+"kind": "consequence",
+"text": "The folake now remembers the cell phone: Cell phone receives life.mid.",
+"code": "cell_phone.interactwith(folake){ folake.receives(cell_phone.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "cell_phone"
 }
 ],
 "shyamoli_chatterjee": [
@@ -26648,16 +26648,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_6c686588ea",
-"kind": "consequence",
-"text": "The actionfilms now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(actionfilms){ actionfilms.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "cell_phone"
-},
-{
 "id": "wf_b7fa2c4cec",
 "kind": "consequence",
 "text": "The actionfilms now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -26696,6 +26686,16 @@
 "run": "run-78af48",
 "card": "j32",
 "other": "cleacky"
+},
+{
+"id": "wf_90c16bb717",
+"kind": "consequence",
+"text": "The actionfilms now remembers the bed: Bed give seniorgehs: should it go.",
+"code": "bed.interactwith(actionfilms){ actionfilms.receives(bed.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "bed"
 }
 ],
 "sleep": [
@@ -26972,16 +26972,6 @@
 ],
 "problem": [
 {
-"id": "wf_acc5863f03",
-"kind": "consequence",
-"text": "The problem now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"code": "laptop.interactwith(problem){ problem.receives(laptop.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48",
-"other": "laptop"
-},
-{
 "id": "wf_ff83c2ee87",
 "kind": "consequence",
 "text": "The problem now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
@@ -27020,6 +27010,16 @@
 "run": "run-78af48",
 "card": "w32",
 "other": "chair"
+},
+{
+"id": "wf_e5253b334e",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_1cfb47b9e0 at the problem.",
+"code": "seat.interactwith(problem){ problem.receives(seat.envelope); problem.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 }
 ],
 "people": [
@@ -27733,39 +27733,6 @@
 },
 "consequences": [
 {
-"id": "wt_35f42b0a39",
-"ts": "2026-12-19T06:09:27-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heavy); africans.set('play', 'love a good plot twist! lol, celebration syndrome seniorboys');",
-"text": "ripple: africans.receives(play.heavy); africans.set('play', 'love a good plot twist! lol, celebration syndrome seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j55"
-},
-{
-"id": "wt_c4ab598086",
-"ts": "2026-12-19T06:09:27-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(fwr.spouse); africans.set('care', 'i spouse to for you, celebration syndrome seniorboys');",
-"text": "ripple: africans.receives(fwr.spouse); africans.set('care', 'i spouse to for you, celebration syndrome seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j55"
-},
-{
-"id": "wt_0b9bced4f2",
-"ts": "2026-12-19T06:09:27-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.care); cold.set('play', 'i spouse to for you, celebration syndrome seniorboys');",
-"text": "ripple: cold.receives(africans.care); cold.set('play', 'i spouse to for you, celebration syndrome seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j55"
-},
-{
 "id": "wt_a133f7f161",
 "ts": "2026-12-19T06:09:27-0500",
 "a": null,
@@ -28171,6 +28138,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_90c16bb717",
+"ts": "2026-12-20T04:44:36-0500",
+"a": "bed",
+"b": "actionfilms",
+"code": "bed.interactwith(actionfilms){ actionfilms.receives(bed.something); }",
+"text": "The actionfilms now remembers the bed: Bed give seniorgehs: should it go.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
+},
+{
+"id": "wf_e5253b334e",
+"ts": "2026-12-20T04:45:39-0500",
+"a": "seat",
+"b": "problem",
+"code": "seat.interactwith(problem){ problem.receives(seat.envelope); problem.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_1cfb47b9e0 at the problem.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
+},
+{
+"id": "wf_bdae26c713",
+"ts": "2026-12-20T04:47:38-0500",
+"a": "cell_phone",
+"b": "folake",
+"code": "cell_phone.interactwith(folake){ folake.receives(cell_phone.something); }",
+"text": "The folake now remembers the cell phone: Cell phone receives life.mid.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
 }
 ],
 "memories": [
@@ -28274,5 +28274,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T04:41:38-0500"
+"updated": "2026-12-20T04:47:38-0500"
 }
