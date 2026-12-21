@@ -27032,16 +27032,6 @@
 ],
 "problem": [
 {
-"id": "wf_6a4dfd6ab9",
-"kind": "consequence",
-"text": "The problem now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
-"code": "chair.interactwith(problem){ problem.receives(chair.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w32",
-"other": "chair"
-},
-{
 "id": "wf_e5253b334e",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_1cfb47b9e0 at the problem.",
@@ -27080,6 +27070,16 @@
 "run": "run-78af48",
 "card": "j57",
 "other": "folake"
+},
+{
+"id": "wf_b698f69a18",
+"kind": "consequence",
+"text": "The problem now remembers the sessy: Sessy sets atp: sessy thing.",
+"code": "sessy.interactwith(problem){ problem.receives(sessy.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j38",
+"other": "sessy"
 }
 ],
 "people": [
@@ -27444,16 +27444,6 @@
 ],
 "gam": [
 {
-"id": "wf_20e3fcc100",
-"kind": "consequence",
-"text": "The gam now remembers the cell phone: Cell phone receives life.mid.",
-"code": "cell_phone.interactwith(gam){ gam.receives(cell_phone.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "cell_phone"
-},
-{
 "id": "wf_546171f5e7",
 "kind": "consequence",
 "text": "The gam now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
@@ -27492,6 +27482,16 @@
 "run": "run-78af48",
 "card": "j57",
 "other": "folake"
+},
+{
+"id": "wf_24ccffd120",
+"kind": "consequence",
+"text": "The gam now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(gam){ gam.receives(chair.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32",
+"other": "chair"
 }
 ],
 "two": [
@@ -27909,28 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_bb6083a59e",
-"ts": "2026-12-20T22:09:20-0500",
-"a": "sleep",
-"b": "actionfilms",
-"code": "sleep.interactwith(actionfilms){ actionfilms.receives(sleep.dc); }",
-"text": "The actionfilms now remembers the sleep: Sleep setdurations 12. (state-only).",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
-{
-"id": "wf_470cdb1062",
-"ts": "2026-12-20T23:10:00-0500",
-"a": "folake",
-"b": "actionfilms",
-"code": "folake.interactwith(actionfilms){ actionfilms.receives(folake.d); }",
-"text": "The actionfilms now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57"
-},
-{
 "id": "wf_d5b5c2743e",
 "ts": "2026-12-20T23:43:01-0500",
 "a": "sports_ball",
@@ -28347,6 +28325,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w32"
+},
+{
+"id": "wf_24ccffd120",
+"ts": "2026-12-21T06:28:17-0500",
+"a": "chair",
+"b": "gam",
+"code": "chair.interactwith(gam){ gam.receives(chair.something); }",
+"text": "The gam now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32"
+},
+{
+"id": "wf_b698f69a18",
+"ts": "2026-12-21T06:33:03-0500",
+"a": "sessy",
+"b": "problem",
+"code": "sessy.interactwith(problem){ problem.receives(sessy.something); }",
+"text": "The problem now remembers the sessy: Sessy sets atp: sessy thing.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j38"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T06:25:10-0500"
+"updated": "2026-12-21T06:33:03-0500"
 }
