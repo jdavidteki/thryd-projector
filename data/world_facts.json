@@ -27192,16 +27192,6 @@
 ],
 "saturday": [
 {
-"id": "wf_13b5a82a3d",
-"kind": "consequence",
-"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the entangle:en_22d4156746 at the saturday.",
-"code": "sheep.interactwith(saturday){ saturday.receives(sheep.number); saturday.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_f11493e619",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
@@ -27240,6 +27230,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "seat"
+},
+{
+"id": "wf_ded5a94727",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
+"code": "bta.interactwith(saturday){ saturday.receives(bta.envelope); saturday.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "cash": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_4a614f362e",
-"ts": "2026-12-20T07:13:02-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(seniorgehs.stop); cold.set('enemies', 'seniorgehs disturbing, the cracks into a thousand eyes');",
-"text": "ripple: cold.receives(seniorgehs.stop); cold.set('enemies', 'seniorgehs disturbing, the cracks into a thousand eyes');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j68"
-},
-{
 "id": "wt_e3acf4b654",
 "ts": "2026-12-20T07:13:02-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j29"
+},
+{
+"id": "wf_ded5a94727",
+"ts": "2026-12-20T19:39:48-0500",
+"a": "bta",
+"b": "saturday",
+"code": "bta.interactwith(saturday){ saturday.receives(bta.envelope); saturday.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T19:17:25-0500"
+"updated": "2026-12-20T19:39:49-0500"
 }
