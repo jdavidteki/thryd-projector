@@ -27212,16 +27212,6 @@
 ],
 "saturday": [
 {
-"id": "wf_f11493e619",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_22d4156746 at the saturday.",
-"code": "two.interactwith(saturday){ saturday.receives(two.envelope); saturday.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_f24c0e2785",
 "kind": "consequence",
 "text": "The saturday now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -27260,6 +27250,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_545b562d78",
+"kind": "consequence",
+"text": "The saturday now remembers the bus: Bus sets eyes: use eyes see.",
+"code": "bus.interactwith(saturday){ saturday.receives(bus.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37",
+"other": "bus"
 }
 ],
 "cash": [
@@ -27887,17 +27887,6 @@
 },
 "consequences": [
 {
-"id": "wf_e4683c23a0",
-"ts": "2026-12-20T08:25:36-0500",
-"a": "seat",
-"b": "true",
-"code": "seat.interactwith(true){ true.receives(seat.envelope); true.remembers(bisola, 'brown envelope'); true.tucks(seat, 'yaba bookshop receipt into the brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up inside the brown envelope at the true, and Bisola reads the name twice.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_c7d4e75938",
 "ts": "2026-12-20T09:08:25-0500",
 "a": "cleacky",
@@ -28325,6 +28314,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_545b562d78",
+"ts": "2026-12-20T21:56:48-0500",
+"a": "bus",
+"b": "saturday",
+"code": "bus.interactwith(saturday){ saturday.receives(bus.something); }",
+"text": "The saturday now remembers the bus: Bus sets eyes: use eyes see.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j37"
 }
 ],
 "memories": [
@@ -28428,5 +28428,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T21:40:49-0500"
+"updated": "2026-12-20T21:56:48-0500"
 }
