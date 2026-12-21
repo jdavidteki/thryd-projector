@@ -2926,26 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wt_495ad765fd",
-"kind": "state",
-"text": "Cell_phone sets playafricans. (state-only)",
-"code": "cell_phone.set('playafricans');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43",
-"other": null
-},
-{
-"id": "wt_382c612d4a",
-"kind": "state",
-"text": "cell_phone and playafricans are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "cell_phone.set('playafricans');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j43",
-"other": "playafricans"
-},
-{
 "id": "wf_d9deb7e018",
 "kind": "consequence",
 "text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2964,6 +2944,26 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wt_37fdff3ca0",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cooler subject and called cell_phone.interactwith(what=lifemid:Thing) from j22, first seated in run-ff3591 j16.",
+"code": "cell_phone.interactwith('lifemid');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
+"other": null
+},
+{
+"id": "wt_b8f186ede2",
+"kind": "state",
+"text": "Cell_phone interactwiths the middle of a life. (light)",
+"code": "cell_phone.interactwith('lifemid');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j78",
+"other": null
 },
 {
 "id": "wt_775c701ecb",
@@ -3220,16 +3220,6 @@
 ],
 "bed": [
 {
-"id": "wf_25c7b85e82",
-"kind": "consequence",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "wsr.interactwith(bed){ bed.receives(wsr.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "wsr"
-},
-{
 "id": "wf_84093c324b",
 "kind": "consequence",
 "text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3257,6 +3247,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j76",
+"other": null
+},
+{
+"id": "wt_e5e5b772b4",
+"kind": "func_call",
+"text": "The bed hears it (because cell_phone.interactwith(what=lifemid:Thing) from j22).",
+"code": "bed.hears(cooler_subject, 'interactwith');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
 "other": null
 },
 {
@@ -4238,16 +4238,6 @@
 ],
 "ats": [
 {
-"id": "wt_62726f5430",
-"kind": "func_call",
-"text": "The ats hears it (because person.rest(what=playawa:Thing) from j67).",
-"code": "ats.hears(person, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w69",
-"other": null
-},
-{
 "id": "wt_6fa7d1320e",
 "kind": "func_call",
 "text": "The ats hears it (because person.rest(what=africansbta:Thing) from j68).",
@@ -4275,6 +4265,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w73",
+"other": null
+},
+{
+"id": "wt_b3c5ae1a78",
+"kind": "func_call",
+"text": "The ats hears it (because blender.line(amount=liters:Quantity) from j31).",
+"code": "ats.hears(true_love_figure, 'line');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
 "other": null
 },
 {
@@ -7390,36 +7390,6 @@
 ],
 "blender": [
 {
-"id": "wt_54a2869baf",
-"kind": "func_call",
-"text": "The blender hears it (because teo.respond(what=bank:Thing) from j59).",
-"code": "blender.hears(person, 'respond');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
-"id": "wt_036c4010a5",
-"kind": "func_call",
-"text": "The blender hears it (because teo.respond(what=bank:Thing) from j59).",
-"code": "blender.hears(person, 'respond');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
-"id": "wt_3867be0826",
-"kind": "func_call",
-"text": "The blender hears it (because teo.guess(what=bank:Thing) from j59).",
-"code": "blender.hears(person, 'guess');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w10",
-"other": null
-},
-{
 "id": "wt_215aaeb552",
 "kind": "func_call",
 "text": "The blender hears it (because teo.respond(what=bank:Thing) from j59).",
@@ -7438,6 +7408,36 @@
 "run": "run-fa5946",
 "card": "w6",
 "other": null
+},
+{
+"id": "wt_948961b3a4",
+"kind": "func_call",
+"text": "Someone at the projector tapped the true love figure and called blender.line(amount=liters:Quantity) from j31 from its safe, first seated in run-5a58c4 j31.",
+"code": "blender.line('liters');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
+"other": null
+},
+{
+"id": "wt_c9e6115670",
+"kind": "state",
+"text": "Blender lines liters. (state-only)",
+"code": "blender.line('liters');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j78",
+"other": null
+},
+{
+"id": "wt_2a78c4281b",
+"kind": "state",
+"text": "blender and liters are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "blender.line('liters');",
+"author": "cos",
+"run": "run-78af48",
+"card": "j78",
+"other": "liters"
 }
 ],
 "code": [
@@ -11942,16 +11942,6 @@
 ],
 "ami": [
 {
-"id": "wt_479e01c421",
-"kind": "func_call",
-"text": "The ami hears it (because person.rest(what=playawa:Thing) from j67).",
-"code": "ami.hears(person, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w69",
-"other": null
-},
-{
 "id": "wt_d5e8b0728d",
 "kind": "func_call",
 "text": "The ami hears it (because person.rest(what=africansbta:Thing) from j68).",
@@ -11979,6 +11969,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w73",
+"other": null
+},
+{
+"id": "wt_c735687616",
+"kind": "func_call",
+"text": "The ami hears it (because blender.line(amount=liters:Quantity) from j31).",
+"code": "ami.hears(true_love_figure, 'line');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
 "other": null
 },
 {
@@ -22026,16 +22026,6 @@
 ],
 "ancestors": [
 {
-"id": "wt_cc96c3c6e0",
-"kind": "func_call",
-"text": "The ancestors hears it (because person.rest(what=lifemid:Thing) from j22).",
-"code": "ancestors.hears(person, 'rest');",
-"author": "projector",
-"run": "run-17efb0",
-"card": "w16",
-"other": null
-},
-{
 "id": "wt_de3dddc197",
 "kind": "func_call",
 "text": "The ancestors hears it (because person.rest(what=lifemid:Thing) from j22).",
@@ -22074,19 +22064,19 @@
 "run": "run-17efb0",
 "card": "w19",
 "other": null
+},
+{
+"id": "wt_b104baa757",
+"kind": "func_call",
+"text": "The ancestors hears it (because cell_phone.interactwith(what=lifemid:Thing) from j22).",
+"code": "ancestors.hears(cooler_subject, 'interactwith');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
+"other": null
 }
 ],
 "brother": [
-{
-"id": "wt_696d8b1e0c",
-"kind": "func_call",
-"text": "The brother hears it (because person.rest(what=den:Thing) from j53).",
-"code": "brother.hears(notnotnotnotyn_apr_figure, 'rest');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w54",
-"other": null
-},
 {
 "id": "wt_2e7206197d",
 "kind": "func_call",
@@ -22125,6 +22115,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w54",
+"other": null
+},
+{
+"id": "wt_cc947ea50b",
+"kind": "func_call",
+"text": "The brother hears it (because cell_phone.interactwith(what=lifemid:Thing) from j22).",
+"code": "brother.hears(cooler_subject, 'interactwith');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
 "other": null
 }
 ],
@@ -27180,16 +27180,6 @@
 ],
 "africans": [
 {
-"id": "wt_a9df0f170e",
-"kind": "consequence",
-"text": "ripple: africans.receives(namco.ill); africans.set('play', 'ensure that your will only be');",
-"code": "africans.receives(namco.ill); africans.set('play', 'ensure that your will only be');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j76",
-"other": null
-},
-{
 "id": "wt_87e4970c63",
 "kind": "consequence",
 "text": "ripple: africans.receives(yorubbbygehinny.awa); africans.set('play', 'trauma everywhere! yorubbbygehinny, of us kuku dey hustle seniorboys');",
@@ -27227,6 +27217,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j77",
+"other": null
+},
+{
+"id": "wt_70db15ad42",
+"kind": "func_call",
+"text": "The africans hears it (because blender.line(amount=liters:Quantity) from j31).",
+"code": "africans.hears(true_love_figure, 'line');",
+"author": "projector",
+"run": "run-78af48",
+"card": "w78",
 "other": null
 }
 ],
@@ -27927,6 +27927,18 @@
 "card": "j77",
 "other": null
 }
+],
+"juicebottle": [
+{
+"id": "wt_b180e79be1",
+"kind": "state",
+"text": "Juicebottle setcaps. (light)",
+"code": "juicebottle.setcap();",
+"author": "cos",
+"run": "run-78af48",
+"card": "j77",
+"other": null
+}
 ]
 },
 "consequences": [
@@ -28472,5 +28484,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T07:36:16-0500"
+"updated": "2026-12-21T07:40:41-0500"
 }
