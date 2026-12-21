@@ -26750,16 +26750,6 @@
 ],
 "sleep": [
 {
-"id": "wf_321bf1309c",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
-"code": "true.interactwith(sleep){ sleep.receives(true.envelope); sleep.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_aa064591a1",
 "kind": "consequence",
 "text": "The sleep now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
@@ -26798,6 +26788,16 @@
 "run": "run-78af48",
 "card": "j29",
 "other": "bird"
+},
+{
+"id": "wf_1098984f3f",
+"kind": "consequence",
+"text": "The sleep now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"code": "tie.interactwith(sleep){ sleep.receives(tie.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w20",
+"other": "tie"
 }
 ],
 "heart": [
@@ -27887,17 +27887,6 @@
 },
 "consequences": [
 {
-"id": "wf_241fee4fdc",
-"ts": "2026-12-20T07:57:27-0500",
-"a": "two",
-"b": "tie",
-"code": "two.interactwith(tie){ tie.receives(two.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_5b699c489a",
 "ts": "2026-12-20T08:20:48-0500",
 "a": "two",
@@ -28325,6 +28314,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_1098984f3f",
+"ts": "2026-12-20T21:00:59-0500",
+"a": "tie",
+"b": "sleep",
+"code": "tie.interactwith(sleep){ sleep.receives(tie.something); }",
+"text": "The sleep now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w20"
 }
 ],
 "memories": [
@@ -28428,5 +28428,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T20:20:12-0500"
+"updated": "2026-12-20T21:00:59-0500"
 }
