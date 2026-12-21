@@ -26760,16 +26760,6 @@
 ],
 "sleep": [
 {
-"id": "wf_8b11138ea5",
-"kind": "consequence",
-"text": "The sleep now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
-"code": "dailyloud.interactwith(sleep){ sleep.receives(dailyloud.b); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "dailyloud"
-},
-{
 "id": "wf_aa5a204dca",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
@@ -26808,6 +26798,16 @@
 "run": "run-78af48",
 "card": "j4",
 "other": "diehard"
+},
+{
+"id": "wf_0a1e7348ee",
+"kind": "consequence",
+"text": "The sleep now remembers the bed: Bed give seniorgehs: should it go.",
+"code": "bed.interactwith(sleep){ sleep.receives(bed.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22",
+"other": "bed"
 }
 ],
 "heart": [
@@ -27909,17 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_362c6998d8",
-"ts": "2026-12-20T18:58:52-0500",
-"a": "bta",
-"b": "bicycle",
-"code": "bta.interactwith(bicycle){ bicycle.receives(bta.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
-"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_b9c65b3905",
 "ts": "2026-12-20T19:12:25-0500",
 "a": "bus",
@@ -28347,6 +28336,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j4"
+},
+{
+"id": "wf_0a1e7348ee",
+"ts": "2026-12-21T01:26:25-0500",
+"a": "bed",
+"b": "sleep",
+"code": "bed.interactwith(sleep){ sleep.receives(bed.something); }",
+"text": "The sleep now remembers the bed: Bed give seniorgehs: should it go.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j22"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T00:45:47-0500"
+"updated": "2026-12-21T01:26:25-0500"
 }
