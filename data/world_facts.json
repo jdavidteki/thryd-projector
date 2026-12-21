@@ -27002,16 +27002,6 @@
 ],
 "problem": [
 {
-"id": "wf_effa88b46d",
-"kind": "consequence",
-"text": "The problem now remembers the gam: Gam interacts with cold.",
-"code": "gam.interactwith(problem){ problem.receives(gam.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j22",
-"other": "gam"
-},
-{
 "id": "wf_6a4dfd6ab9",
 "kind": "consequence",
 "text": "The problem now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
@@ -27050,6 +27040,16 @@
 "run": "run-78af48",
 "card": "j37",
 "other": "bus"
+},
+{
+"id": "wf_f801d2ee1a",
+"kind": "consequence",
+"text": "The problem now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"code": "folake.interactwith(problem){ problem.receives(folake.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": "folake"
 }
 ],
 "people": [
@@ -27075,16 +27075,6 @@
 }
 ],
 "dailyloud": [
-{
-"id": "wf_3017067b95",
-"kind": "consequence",
-"text": "The dailyloud now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"code": "laptop.interactwith(dailyloud){ dailyloud.receives(laptop.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48",
-"other": "laptop"
-},
 {
 "id": "wf_8ac8f323a2",
 "kind": "consequence",
@@ -27124,6 +27114,16 @@
 "run": "run-78af48",
 "card": "j5",
 "other": "problem"
+},
+{
+"id": "wf_3bf3c919fd",
+"kind": "consequence",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"code": "sheep.interactwith(dailyloud){ dailyloud.receives(sheep.number); dailyloud.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "tnf": [
@@ -27843,28 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wt_e3acf4b654",
-"ts": "2026-12-20T07:13:02-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.enemies); play.set('africans', 'seniorgehs disturbing, the cracks into a thousand eyes');",
-"text": "ripple: play.receives(cold.enemies); play.set('africans', 'seniorgehs disturbing, the cracks into a thousand eyes');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j68"
-},
-{
-"id": "wf_be0451b71b",
-"ts": "2026-12-20T07:23:21-0500",
-"a": "amebo",
-"b": "actionfilms",
-"code": "amebo.interactwith(actionfilms){ actionfilms.receives(amebo.b); }",
-"text": "The actionfilms now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_55e4d276b4",
 "ts": "2026-12-20T07:25:23-0500",
 "a": "laptop",
@@ -28281,6 +28259,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_f801d2ee1a",
+"ts": "2026-12-20T19:46:57-0500",
+"a": "folake",
+"b": "problem",
+"code": "folake.interactwith(problem){ problem.receives(folake.d); }",
+"text": "The problem now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wf_3bf3c919fd",
+"ts": "2026-12-20T19:53:27-0500",
+"a": "sheep",
+"b": "dailyloud",
+"code": "sheep.interactwith(dailyloud){ dailyloud.receives(sheep.number); dailyloud.remembers(kunle, 'scorched container number'); }",
+"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w7"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T19:39:49-0500"
+"updated": "2026-12-20T19:53:27-0500"
 }
