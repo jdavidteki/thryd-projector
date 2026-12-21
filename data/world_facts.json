@@ -2592,16 +2592,6 @@
 ],
 "bus": [
 {
-"id": "wf_d66cb31a63",
-"kind": "consequence",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "let.interactwith(bus){ bus.receives(let.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j6",
-"other": "let"
-},
-{
 "id": "wt_f694363a15",
 "kind": "state",
 "text": "Bus setleavetimes thirtyminsdelay. (state-only)",
@@ -2640,6 +2630,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "two"
+},
+{
+"id": "wf_42252db9c8",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "true.interactwith(bus){ bus.receives(true.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "true"
 }
 ],
 "hands": [
@@ -27909,17 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_545b562d78",
-"ts": "2026-12-20T21:56:48-0500",
-"a": "bus",
-"b": "saturday",
-"code": "bus.interactwith(saturday){ saturday.receives(bus.something); }",
-"text": "The saturday now remembers the bus: Bus sets eyes: use eyes see.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37"
-},
-{
 "id": "wf_3762b1ef16",
 "ts": "2026-12-20T22:01:23-0500",
 "a": "folake",
@@ -28347,6 +28336,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_42252db9c8",
+"ts": "2026-12-21T06:07:20-0500",
+"a": "true",
+"b": "bus",
+"code": "true.interactwith(bus){ bus.receives(true.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T05:20:30-0500"
+"updated": "2026-12-21T06:07:20-0500"
 }
