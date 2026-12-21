@@ -27106,16 +27106,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_8ac8f323a2",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
-"code": "true.interactwith(dailyloud){ dailyloud.receives(true.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wf_d854c5ac6a",
 "kind": "consequence",
 "text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
@@ -27154,6 +27144,16 @@
 "run": "run-78af48",
 "card": "w7",
 "other": "sheep"
+},
+{
+"id": "wf_e74ba76453",
+"kind": "consequence",
+"text": "The dailyloud now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"code": "chair.interactwith(dailyloud){ dailyloud.receives(chair.something); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32",
+"other": "chair"
 }
 ],
 "tnf": [
@@ -27909,17 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_e1f3335114",
-"ts": "2026-12-20T19:17:25-0500",
-"a": "bird",
-"b": "sleep",
-"code": "bird.interactwith(sleep){ sleep.receives(bird.something); }",
-"text": "The sleep now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j29"
-},
-{
 "id": "wf_ded5a94727",
 "ts": "2026-12-20T19:39:48-0500",
 "a": "bta",
@@ -28347,6 +28336,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wf_e74ba76453",
+"ts": "2026-12-21T02:33:15-0500",
+"a": "chair",
+"b": "dailyloud",
+"code": "chair.interactwith(dailyloud){ dailyloud.receives(chair.something); }",
+"text": "The dailyloud now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
+"author": "cos",
+"run": "run-78af48",
+"card": "w32"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T02:17:50-0500"
+"updated": "2026-12-21T02:33:15-0500"
 }
