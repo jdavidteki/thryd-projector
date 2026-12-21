@@ -12804,16 +12804,6 @@
 ],
 "folake": [
 {
-"id": "wf_f987af1ab6",
-"kind": "consequence",
-"text": "The folake now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
-"code": "problem.interactwith(folake){ folake.receives(problem.e); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j5",
-"other": "problem"
-},
-{
 "id": "wf_bdae26c713",
 "kind": "consequence",
 "text": "The folake now remembers the cell phone: Cell phone receives life.mid.",
@@ -12852,6 +12842,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_e20af76230",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
+"code": "two.interactwith(folake){ folake.receives(two.envelope); folake.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "two"
 }
 ],
 "shyamoli_chatterjee": [
@@ -27909,17 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_f801d2ee1a",
-"ts": "2026-12-20T19:46:57-0500",
-"a": "folake",
-"b": "problem",
-"code": "folake.interactwith(problem){ problem.receives(folake.d); }",
-"text": "The problem now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j57"
-},
-{
 "id": "wf_3bf3c919fd",
 "ts": "2026-12-20T19:53:27-0500",
 "a": "sheep",
@@ -28347,6 +28336,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_e20af76230",
+"ts": "2026-12-21T03:25:23-0500",
+"a": "two",
+"b": "folake",
+"code": "two.interactwith(folake){ folake.receives(two.envelope); folake.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T02:39:05-0500"
+"updated": "2026-12-21T03:25:23-0500"
 }
