@@ -12794,16 +12794,6 @@
 ],
 "folake": [
 {
-"id": "wf_15bc2e98e0",
-"kind": "consequence",
-"text": "The folake now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
-"code": "tie.interactwith(folake){ folake.receives(tie.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w20",
-"other": "tie"
-},
-{
 "id": "wf_f987af1ab6",
 "kind": "consequence",
 "text": "The folake now remembers the problem: Problem enters the world in the yard as an object that acts on the scene (what it does.",
@@ -12842,6 +12832,16 @@
 "run": "run-78af48",
 "card": "j15",
 "other": "bicycle"
+},
+{
+"id": "wf_753a888af6",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
+"code": "bta.interactwith(folake){ folake.receives(bta.envelope); folake.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "shyamoli_chatterjee": [
@@ -27887,17 +27887,6 @@
 },
 "consequences": [
 {
-"id": "wf_5b699c489a",
-"ts": "2026-12-20T08:20:48-0500",
-"a": "two",
-"b": "cleacky",
-"code": "two.interactwith(cleacky){ cleacky.receives(two.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
-"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_e4683c23a0",
 "ts": "2026-12-20T08:25:36-0500",
 "a": "seat",
@@ -28325,6 +28314,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w20"
+},
+{
+"id": "wf_753a888af6",
+"ts": "2026-12-20T21:40:49-0500",
+"a": "bta",
+"b": "folake",
+"code": "bta.interactwith(folake){ folake.receives(bta.envelope); folake.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28428,5 +28428,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T21:00:59-0500"
+"updated": "2026-12-20T21:40:49-0500"
 }
