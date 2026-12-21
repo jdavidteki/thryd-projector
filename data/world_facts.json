@@ -2248,16 +2248,6 @@
 ],
 "laptop": [
 {
-"id": "wf_cca0a1e71b",
-"kind": "consequence",
-"text": "The laptop leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"code": "omo_mummy.interactwith(laptop){ laptop.receives(omo_mummy.joke); laptop.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j1",
-"other": "omo_mummy"
-},
-{
 "id": "wf_43c48d7829",
 "kind": "consequence",
 "text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2266,6 +2256,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wf_1721a451c6",
+"kind": "consequence",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "seat.interactwith(laptop){ laptop.receives(seat.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "seat"
 },
 {
 "id": "wt_00586a397c",
@@ -27909,17 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_b9c65b3905",
-"ts": "2026-12-20T19:12:25-0500",
-"a": "bus",
-"b": "actionfilms",
-"code": "bus.interactwith(actionfilms){ actionfilms.receives(bus.something); }",
-"text": "The actionfilms now remembers the bus: Bus sets eyes: use eyes see.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j37"
-},
-{
 "id": "wf_e1f3335114",
 "ts": "2026-12-20T19:17:25-0500",
 "a": "bird",
@@ -28347,6 +28336,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j22"
+},
+{
+"id": "wf_1721a451c6",
+"ts": "2026-12-21T02:17:50-0500",
+"a": "seat",
+"b": "laptop",
+"code": "seat.interactwith(laptop){ laptop.receives(seat.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T01:26:25-0500"
+"updated": "2026-12-21T02:17:50-0500"
 }
