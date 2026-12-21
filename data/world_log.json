@@ -63754,7 +63754,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "a6dfebaca2",
+   "head": "45284267e3",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -72484,16 +72484,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "thryd",
-        "Thing"
-       ],
-       [
-        "playheavy",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -72979,10 +72970,6 @@
        [
         "cricket",
         "Thing"
-       ],
-       [
-        "play",
-        "Action"
        ]
       ]
      }
@@ -73164,11 +73151,11 @@
      }
     },
     {
-     "id": "a6dfebaca2",
+     "id": "fdc285f314",
      "parent": "c771b449ff",
      "branch": "run-78af48",
      "job": "j70",
-     "at": "2026-12-21T00:11:24-0500",
+     "at": "2026-12-21T00:11:23-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -73239,6 +73226,115 @@
        }
       ],
       "facts_total": 8,
+      "functions": [
+       {
+        "func": "seniorboys.set",
+        "title": "seniorboys.set(kuku)",
+        "op": "call"
+       },
+       {
+        "func": "house.interactwith",
+        "title": "house.interactwith(play)",
+        "op": "define"
+       },
+       {
+        "func": "play.love",
+        "title": "play.love(wondafoo)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "kuku",
+        "Thing"
+       ],
+       [
+        "play",
+        "Action"
+       ],
+       [
+        "wondafoo",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "45284267e3",
+     "parent": "fdc285f314",
+     "branch": "run-78af48",
+     "job": "j71",
+     "at": "2026-12-21T00:18:08-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_cadedde0fc",
+        "object": "eye",
+        "kind": "state",
+        "code": "eye.give(passive);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4a99d3e8bf",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(eye.passive); africans.set('play', 'audience becomes the \"thryd\" (third eye), for matured audience? thryd - hmmmmm');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8d638a8391",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.play); cold.set('play', 'audience becomes the \"thryd\" (third eye), for matured audience? thryd - hmmmmm');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8ee62c6905",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('africans', 'audience becomes the \"thryd\" (third eye), for matured audience? thryd - hmmmmm');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_25134f9da7",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.receives(play.awa);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c7516884c8",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(thryd.awa); africans.set('play', '- spiritual time -- 80% loading, for matured audience? thryd - hmmmmm');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_11dff06ce3",
+        "object": "play",
+        "kind": "state",
+        "code": "play.interactwith(cold);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f2639e2d5a",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(play.heavy); africans.set('bta', 'balance must be restored, i newyork rn');",
+        "scope": null,
+        "cause_id": null
+       }
+      ],
+      "facts_total": 8,
       "functions": [],
       "instances": []
      }
@@ -73280,8 +73376,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "a6dfebaca2"
+  "run-78af48": "45284267e3"
  },
- "commits": 597,
- "updated": "2026-12-21T00:11:33-05:00"
+ "commits": 598,
+ "updated": "2026-12-21T00:18:12-05:00"
 }
