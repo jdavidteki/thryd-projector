@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wf_d48fb254c9",
-"kind": "consequence",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "mouth_big.interactwith(tie){ tie.receives(mouth_big.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "mouth_big"
-},
-{
 "id": "wf_929928ffbf",
 "kind": "consequence",
 "text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
@@ -2244,6 +2234,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_3a89a30080",
+"kind": "consequence",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(tie){ tie.receives(bta.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "laptop": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_55e4d276b4",
-"ts": "2026-12-20T07:25:23-0500",
-"a": "laptop",
-"b": "diehard",
-"code": "laptop.interactwith(diehard){ diehard.receives(laptop.something); }",
-"text": "The diehard now remembers the laptop: Someone at the projector saw the laptop meets the notnotnotnotyn apr figure.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w48"
-},
-{
 "id": "wf_da090a4fcd",
 "ts": "2026-12-20T07:33:12-0500",
 "a": "sheep",
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "w7"
+},
+{
+"id": "wf_3a89a30080",
+"ts": "2026-12-20T20:11:35-0500",
+"a": "bta",
+"b": "tie",
+"code": "bta.interactwith(tie){ tie.receives(bta.envelope); tie.remembers(bisola, 'brown envelope'); }",
+"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T19:53:27-0500"
+"updated": "2026-12-20T20:11:35-0500"
 }
