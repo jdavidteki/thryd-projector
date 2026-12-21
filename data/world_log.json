@@ -63754,7 +63754,7 @@
   },
   "run-78af48": {
    "forked_from": "safe:1390c7e1eb9f",
-   "head": "90e6045c67",
+   "head": "db9aaf8689",
    "commits": [
     {
      "id": "8cebc4176e",
@@ -72938,16 +72938,7 @@
         "op": "call"
        }
       ],
-      "instances": [
-       [
-        "africansbta",
-        "Thing"
-       ],
-       [
-        "cricket",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -73219,20 +73210,7 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "kuku",
-        "Thing"
-       ],
-       [
-        "play",
-        "Action"
-       ],
-       [
-        "wondafoo",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
@@ -73329,10 +73307,6 @@
        }
       ],
       "instances": [
-       [
-        "playawa",
-        "Thing"
-       ],
        [
         "cold",
         "Thing"
@@ -73454,11 +73428,11 @@
      }
     },
     {
-     "id": "90e6045c67",
+     "id": "db9aaf8689",
      "parent": "e568208b56",
      "branch": "run-78af48",
      "job": "j73",
-     "at": "2026-12-21T00:26:46-0500",
+     "at": "2026-12-21T00:37:36-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -73502,11 +73476,145 @@
         "code": "person.rest('tob');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_61ac0dbcf4",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.interactwith(play);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ce8fc94213",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(play.heavy); africans.set('play', 'abeg epp me reduce that scissors, drunkard! management will take it from');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7c5af4d63e",
+        "object": "juniorboys",
+        "kind": "state",
+        "code": "juniorboys.love(name);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_14d6a9e600",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(juniorboys.den); africans.set('bta', '-- na this guy babalawo we, drunkard! management will take it from');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3d6957e559",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.bta); cold.set('play', '-- na this guy babalawo we, drunkard! management will take it from');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_71851c9611",
+        "object": "play",
+        "kind": "consequence",
+        "code": "play.receives(cold.play); play.set('africans', '-- na this guy babalawo we, time - and i love him');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a73ce89d9c",
+        "object": "thryd",
+        "kind": "state",
+        "code": "thryd.set('olmost', '- this guy olmost get me');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_cecfa49394",
+        "object": "juniorboys",
+        "kind": "consequence",
+        "code": "juniorboys.receives(thryd.olmost); juniorboys.set('den', '- this guy olmost get me');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dc2b9ceee2",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(juniorboys.den); africans.set('bta', '- this guy olmost get me, drunkard! management will take it from');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_118fe89027",
+        "object": "cold",
+        "kind": "consequence",
+        "code": "cold.receives(africans.bta); cold.set('play', '- this guy olmost get me, drunkard! management will take it from');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_faed2a6a4c",
+        "object": "play",
+        "kind": "state",
+        "code": "play.give(love);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_8a6b74836c",
+        "object": "africans",
+        "kind": "consequence",
+        "code": "africans.receives(play.heavy); africans.set('bta', 'it takes to love me properly, drunkard! management will take it from');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 5,
-      "functions": [],
-      "instances": []
+      "facts_total": 17,
+      "functions": [
+       {
+        "func": "thryd.set",
+        "title": "thryd.set(olmost)",
+        "op": "call"
+       },
+       {
+        "func": "thryd.interactwith",
+        "title": "thryd.interactwith(play)",
+        "op": "call"
+       },
+       {
+        "func": "play.give",
+        "title": "play.give(love)",
+        "op": "call"
+       },
+       {
+        "func": "juniorboys.love",
+        "title": "juniorboys.love(name)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "olmost",
+        "Thing"
+       ],
+       [
+        "play",
+        "Action"
+       ],
+       [
+        "love",
+        "Feeling"
+       ],
+       [
+        "name",
+        "Thing"
+       ]
+      ]
      }
     }
    ]
@@ -73546,8 +73654,8 @@
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
-  "run-78af48": "90e6045c67"
+  "run-78af48": "db9aaf8689"
  },
  "commits": 600,
- "updated": "2026-12-21T00:28:46-05:00"
+ "updated": "2026-12-21T00:39:14-05:00"
 }
