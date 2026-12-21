@@ -26760,16 +26760,6 @@
 ],
 "sleep": [
 {
-"id": "wf_aa5a204dca",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
-"code": "two.interactwith(sleep){ sleep.receives(two.envelope); sleep.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_e1f3335114",
 "kind": "consequence",
 "text": "The sleep now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -26808,6 +26798,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "bed"
+},
+{
+"id": "wf_d411a262c5",
+"kind": "consequence",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
+"code": "bta.interactwith(sleep){ sleep.receives(bta.envelope); sleep.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "heart": [
@@ -27909,17 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wf_3a89a30080",
-"ts": "2026-12-20T20:11:35-0500",
-"a": "bta",
-"b": "tie",
-"code": "bta.interactwith(tie){ tie.receives(bta.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wf_dc9cae9300",
 "ts": "2026-12-20T20:20:11-0500",
 "a": "sports_ball",
@@ -28347,6 +28336,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j15"
+},
+{
+"id": "wf_d411a262c5",
+"ts": "2026-12-21T03:48:37-0500",
+"a": "bta",
+"b": "sleep",
+"code": "bta.interactwith(sleep){ sleep.receives(bta.envelope); sleep.remembers(bisola, 'brown envelope'); }",
+"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_29c3dc2769 at the sleep.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T03:35:47-0500"
+"updated": "2026-12-21T03:48:37-0500"
 }
