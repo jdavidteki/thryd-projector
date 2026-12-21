@@ -26698,16 +26698,6 @@
 ],
 "actionfilms": [
 {
-"id": "wf_be0451b71b",
-"kind": "consequence",
-"text": "The actionfilms now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
-"code": "amebo.interactwith(actionfilms){ actionfilms.receives(amebo.b); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "amebo"
-},
-{
 "id": "wf_c05563da43",
 "kind": "consequence",
 "text": "The actionfilms now remembers the tie: Someone at the projector saw the tie gets tangled up with the omo mummy figure.",
@@ -26746,6 +26736,16 @@
 "run": "run-78af48",
 "card": "j37",
 "other": "bus"
+},
+{
+"id": "wf_bb6083a59e",
+"kind": "consequence",
+"text": "The actionfilms now remembers the sleep: Sleep setdurations 12. (state-only).",
+"code": "sleep.interactwith(actionfilms){ actionfilms.receives(sleep.dc); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "sleep"
 }
 ],
 "sleep": [
@@ -27434,16 +27434,6 @@
 ],
 "gam": [
 {
-"id": "wf_e33184ffdc",
-"kind": "consequence",
-"text": "The gam now remembers the sessy: Sessy sets atp: sessy thing.",
-"code": "sessy.interactwith(gam){ gam.receives(sessy.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j38",
-"other": "sessy"
-},
-{
 "id": "wf_20e3fcc100",
 "kind": "consequence",
 "text": "The gam now remembers the cell phone: Cell phone receives life.mid.",
@@ -27482,6 +27472,16 @@
 "run": "run-78af48",
 "card": "j4",
 "other": "diehard"
+},
+{
+"id": "wf_3762b1ef16",
+"kind": "consequence",
+"text": "The gam now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"code": "folake.interactwith(gam){ gam.receives(folake.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57",
+"other": "folake"
 }
 ],
 "two": [
@@ -27886,28 +27886,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_c7d4e75938",
-"ts": "2026-12-20T09:08:25-0500",
-"a": "cleacky",
-"b": "amebo",
-"code": "cleacky.interactwith(amebo){ amebo.receives(cleacky.something); }",
-"text": "The amebo now remembers the cleacky: Cleacky rest clear: clear difference between us and them.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j32"
-},
-{
-"id": "wf_155c53001f",
-"ts": "2026-12-20T09:25:05-0500",
-"a": "true",
-"b": "cell_phone",
-"code": "true.interactwith(cell_phone){ cell_phone.receives(true.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wf_d099d7fadf",
 "ts": "2026-12-20T09:26:11-0500",
@@ -28325,6 +28303,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j37"
+},
+{
+"id": "wf_3762b1ef16",
+"ts": "2026-12-20T22:01:23-0500",
+"a": "folake",
+"b": "gam",
+"code": "folake.interactwith(gam){ gam.receives(folake.d); }",
+"text": "The gam now remembers the folake: folake and lines are entangled (contact, medium 0.62): what changes one shows lightly in.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j57"
+},
+{
+"id": "wf_bb6083a59e",
+"ts": "2026-12-20T22:09:20-0500",
+"a": "sleep",
+"b": "actionfilms",
+"code": "sleep.interactwith(actionfilms){ actionfilms.receives(sleep.dc); }",
+"text": "The actionfilms now remembers the sleep: Sleep setdurations 12. (state-only).",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
 }
 ],
 "memories": [
@@ -28428,5 +28428,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T21:56:48-0500"
+"updated": "2026-12-20T22:09:20-0500"
 }
