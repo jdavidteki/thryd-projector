@@ -6712,16 +6712,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_9e42a97064",
-"kind": "consequence",
-"text": "The cleacky now remembers the bicycle: Bicycle receives agbada.joke.",
-"code": "bicycle.interactwith(cleacky){ cleacky.receives(bicycle.something); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j15",
-"other": "bicycle"
-},
-{
 "id": "wf_5b699c489a",
 "kind": "consequence",
 "text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -6760,6 +6750,16 @@
 "run": "run-78af48",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_cef8c736e6",
+"kind": "consequence",
+"text": "The cleacky now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"code": "actionfilms.interactwith(cleacky){ cleacky.receives(actionfilms.d); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "actionfilms"
 }
 ],
 "laff": [
@@ -27106,16 +27106,6 @@
 ],
 "dailyloud": [
 {
-"id": "wf_d854c5ac6a",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b836445613 at the dailyloud.",
-"code": "bta.interactwith(dailyloud){ dailyloud.receives(bta.envelope); dailyloud.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wf_808a28ef28",
 "kind": "consequence",
 "text": "The dailyloud now remembers the amebo: amebo and folake are entangled (contact, medium 0.66): what changes one shows lightly in.",
@@ -27154,6 +27144,16 @@
 "run": "run-78af48",
 "card": "w32",
 "other": "chair"
+},
+{
+"id": "wf_cd7aeb7144",
+"kind": "consequence",
+"text": "The dailyloud now remembers the sleep: Sleep setdurations 12. (state-only).",
+"code": "sleep.interactwith(dailyloud){ dailyloud.receives(sleep.dc); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2",
+"other": "sleep"
 }
 ],
 "tnf": [
@@ -27909,28 +27909,6 @@
 },
 "consequences": [
 {
-"id": "wt_8ee62c6905",
-"ts": "2026-12-21T00:18:08-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'audience becomes the \"thryd\" (third eye), for matured audience? thryd - hmmmmm');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'audience becomes the \"thryd\" (third eye), for matured audience? thryd - hmmmmm');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j71"
-},
-{
-"id": "wt_c7516884c8",
-"ts": "2026-12-21T00:18:08-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(thryd.awa); africans.set('play', '- spiritual time -- 80% loading, for matured audience? thryd - hmmmmm');",
-"text": "ripple: africans.receives(thryd.awa); africans.set('play', '- spiritual time -- 80% loading, for matured audience? thryd - hmmmmm');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j71"
-},
-{
 "id": "wt_f2639e2d5a",
 "ts": "2026-12-21T00:18:08-0500",
 "a": null,
@@ -28347,6 +28325,28 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j74"
+},
+{
+"id": "wf_cd7aeb7144",
+"ts": "2026-12-21T06:40:38-0500",
+"a": "sleep",
+"b": "dailyloud",
+"code": "sleep.interactwith(dailyloud){ dailyloud.receives(sleep.dc); }",
+"text": "The dailyloud now remembers the sleep: Sleep setdurations 12. (state-only).",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
+},
+{
+"id": "wf_cef8c736e6",
+"ts": "2026-12-21T06:42:38-0500",
+"a": "actionfilms",
+"b": "cleacky",
+"code": "actionfilms.interactwith(cleacky){ cleacky.receives(actionfilms.d); }",
+"text": "The cleacky now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j2"
 }
 ],
 "memories": [
@@ -28450,5 +28450,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-21T06:35:39-0500"
+"updated": "2026-12-21T06:42:38-0500"
 }
