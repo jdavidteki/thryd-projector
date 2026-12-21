@@ -1894,16 +1894,6 @@
 ],
 "bicycle": [
 {
-"id": "wt_f40809cc62",
-"kind": "consequence",
-"text": "ripple: bicycle.receives(apapa_container_yard.asking); bicycle.set('asking', 'now. 🤣🤣🤣🤣! she won\\'t go dye');",
-"code": "bicycle.receives(apapa_container_yard.asking); bicycle.set('asking', 'now. 🤣🤣🤣🤣! she won\\'t go dye');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j28",
-"other": null
-},
-{
 "id": "wt_0b030e3484",
 "kind": "consequence",
 "text": "ripple: bicycle.receives(apapa_container_yard.zuzu); bicycle.set('asking', 'a letter from a real ministry, been close before he went home');",
@@ -1942,6 +1932,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_362c6998d8",
+"kind": "consequence",
+"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "bta.interactwith(bicycle){ bicycle.receives(bta.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6",
+"other": "bta"
 }
 ],
 "ronke": [
@@ -27843,17 +27843,6 @@
 },
 "consequences": [
 {
-"id": "wf_914a23b143",
-"ts": "2026-12-20T07:12:52-0500",
-"a": "two",
-"b": "diehard",
-"code": "two.interactwith(diehard){ diehard.receives(two.envelope); diehard.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
 "id": "wt_80e87651ee",
 "ts": "2026-12-20T07:13:02-0500",
 "a": null,
@@ -28281,6 +28270,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j5"
+},
+{
+"id": "wf_362c6998d8",
+"ts": "2026-12-20T18:58:52-0500",
+"a": "bta",
+"b": "bicycle",
+"code": "bta.interactwith(bicycle){ bicycle.receives(bta.envelope); bicycle.remembers(bisola, 'brown envelope'); }",
+"text": "The bicycle leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j6"
 }
 ],
 "memories": [
@@ -28384,5 +28384,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-20T18:49:21-0500"
+"updated": "2026-12-20T18:58:52-0500"
 }
