@@ -27,7 +27,7 @@ header,main{position:relative;z-index:1}
 #fig{position:relative;max-width:1440px;margin:0 auto;background:#fff;border-radius:6px}
 #paint{display:none;width:100%;height:auto;aspect-ratio:1440/900;background:#fff}
 #fig.live #paint{display:block}#fig.live #story{display:none}
-#fig.drawing #paint{cursor:grab;touch-action:none}
+#fig.drawing #paint{cursor:grab;touch-action:pan-y}
 #fig.drawing.spin-drag #paint{cursor:grabbing}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;margin:12px auto 0;font:600 13px ui-monospace,Menlo,Consolas,monospace;color:#333}
 .ctl label{display:flex;align-items:center;gap:8px}
@@ -115,6 +115,20 @@ header,main{position:relative;z-index:1}
 #shapecar .nav{position:absolute;top:38%;width:38px;height:38px;border-radius:50%;border:1.5px solid #7c3aed;background:#fffffff0;color:#7c3aed;font-size:20px;cursor:pointer;z-index:2}
 #shapecar .prev{left:-6px}#shapecar .next{right:-6px}
 @media (max-width:640px){#shapecar .nav{display:none}}
+
+#liveviews{max-width:1280px;margin:18px auto 48px;text-align:left}
+#liveviews h2{font:700 18px/1.2 ui-monospace,Menlo,Consolas,monospace;margin:0 0 4px;text-align:center}
+#liveviews .sub{font:500 12px ui-monospace,Menlo,Consolas,monospace;color:#777;text-align:center;margin:0 0 12px}
+#lvtabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px}
+#lvtabs button{font:600 12px ui-monospace,Menlo,Consolas,monospace;padding:5px 12px;border-radius:14px;border:1.5px solid #d4d4d8;background:#fff;color:#333;cursor:pointer}
+#lvtabs button.on{border-color:#7c3aed;background:#7c3aed;color:#fff}
+#lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lvcard{display:flex;flex-direction:column;background:#fafafa;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
+.lvcard:hover{border-color:#7c3aed;box-shadow:0 4px 14px #7c3aed1a}
+.lvcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.lvcard .lvmeta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px 4px;font:700 12px ui-monospace,Menlo,Consolas,monospace;color:#222}
+.lvcard .lvrun{font-weight:600;color:#7c3aed;font-size:11px}
+.lvcard .lvcap{padding:0 10px 10px;font:400 12px/1.4 system-ui,-apple-system,sans-serif;color:#555;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -133,7 +147,7 @@ header,main{position:relative;z-index:1}
 <noscript><img src="story_painted_3d.png" alt="The #thryd story building (still)" style="width:100%;max-width:1440px"></noscript>
 </figure>
 <div class="ctl" id="ctl"><label for="speed">speed <input type="range" id="speed" min="-2" max="2" step="0.05" value="0" aria-label="painting speed, 0.25× to 4× (also the drift of the floating objects and sparkles, and the projector page's pace on this device)"><output id="speedv" for="speed">1×</output></label><button type="button" id="chime" aria-pressed="false" title="soft chime as each stroke lands (off by default)">🔇 chime</button></div>
-<p class="meta" id="meta"><a id="still" href="story_painted_3d.png">still (PNG)</a></p>
+<p class="meta" id="meta"><a id="still" href="story_painted_3d.png">still (PNG)</a> · <a href="#liveviews">↓ all live views</a></p>
 <section id="shapecar" aria-labelledby="shapecarh" hidden><h2 id="shapecarh">what shape wants to come out</h2><p class="sub" id="shapecarsub"></p><div id="shapecarrows"></div></section>
 <section id="gode" aria-labelledby="godet" hidden>
 <h2 id="godet">painted by gode</h2>
@@ -150,6 +164,12 @@ header,main{position:relative;z-index:1}
 <div class="scenemeta" id="scenevidm"></div>
 <p class="scenecap" id="scenevidc"></p>
 <p class="scenelink"><a href="../videos/">all scenes on the videos page</a></p>
+</section>
+<section id="liveviews" aria-labelledby="liveviewsh">
+<h2 id="liveviewsh">🎥 live views</h2>
+<p class="sub" id="liveviewssub">loading live views…</p>
+<div id="lvtabs" role="tablist" aria-label="Filter live views"></div>
+<div id="lvgrid"></div>
 </section>
 </main>
 <script>
@@ -274,7 +294,7 @@ header,main{position:relative;z-index:1}
   load();setInterval(load,300000);
 })();
 </script>
-<script src="gode.js?v=24"></script>
+<script src="gode.js?v=25"></script>
 <script src="gode_fx.js?v=7"></script>
 <script>
 /* v747 agenda switcher + destination state-update check + auto-follow of the active agenda */
@@ -316,6 +336,56 @@ header,main{position:relative;z-index:1}
       (function go(i){if(i>=u.length)return;fetch(u[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(follow2).catch(function(){go(i+1);});})(0);}
     check2();setInterval(check2,15000);
   }
+})();
+</script>
+<script>
+/* v749: all live views at the bottom of the story card page (lazy-loaded, newest first, optional agenda filter) */
+(function(){
+  var grid=document.getElementById('lvgrid'),sub=document.getElementById('liveviewssub'),tabs=document.getElementById('lvtabs');
+  if(!grid||!window.fetch)return;
+  var RUN=window.THRYD_RUN||'';
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){var im=e.target;if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}io.unobserve(im);}});
+  },{rootMargin:'300px 0px'}):null;
+  var allViews=[], mode='all';
+  function render(){
+    var list=mode==='run'&&RUN?allViews.filter(function(v){return v.run===RUN;}):allViews;
+    grid.textContent='';
+    if(!list.length){sub.textContent='No live views yet for '+(mode==='run'?RUN:'this view')+'.';return;}
+    sub.textContent=list.length+' live view'+(list.length===1?'':'s')+(mode==='run'&&RUN?(' in '+RUN):' across all agendas')+' · newest first';
+    list.forEach(function(v,idx){
+      var a=document.createElement('a');a.className='lvcard';a.href=v.url;a.target='_blank';a.rel='noopener';
+      var im=document.createElement('img');im.alt=v.title||((v.card||'')+' · '+(v.run||''));im.loading='lazy';im.decoding='async';
+      if(idx<6||!io){im.src=v.url;}else{im.dataset.src=v.url;io.observe(im);}
+      a.appendChild(im);
+      var m=document.createElement('div');m.className='lvmeta';
+      var t=document.createElement('span');t.textContent=(v.card||v.title||'live view')+(v.alternate?' (alt)':'');
+      var r=document.createElement('span');r.className='lvrun';r.textContent=v.run||'';
+      m.appendChild(t);m.appendChild(r);a.appendChild(m);
+      if(v.scene){var c=document.createElement('div');c.className='lvcap';c.textContent=v.scene;a.appendChild(c);}
+      grid.appendChild(a);
+    });
+  }
+  function drawTabs(){
+    tabs.textContent='';
+    if(!RUN)return;
+    var runCount=allViews.filter(function(v){return v.run===RUN;}).length;
+    [['all','All live views ('+allViews.length+')'],['run',RUN+' ('+runCount+')']].forEach(function(pair){
+      var b=document.createElement('button');b.type='button';b.textContent=pair[1];
+      if(mode===pair[0])b.className='on';
+      b.addEventListener('click',function(){mode=pair[0];drawTabs();render();});
+      tabs.appendChild(b);
+    });
+  }
+  function rawBase(){var host=location.hostname||'',m=host.match(/^([^.]+)\.github\.io$/i),parts=(location.pathname||'/').split('/').filter(Boolean),repo=parts[0]||'';return (m&&repo)?('https://raw.githubusercontent.com/'+m[1]+'/'+repo+'/main/'):'';}
+  var t=Date.now(),b=rawBase(),urls=b?[b+'data/live_views.json?t='+t,'../data/live_views.json?t='+t]:['../data/live_views.json?t='+t];
+  (function go(i){
+    if(i>=urls.length){sub.textContent='Could not load live views.';return;}
+    fetch(urls[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
+      allViews=((d&&d.views)||[]).filter(function(v){return v&&v.url;});
+      drawTabs();render();
+    }).catch(function(){go(i+1);});
+  })(0);
 })();
 </script>
 </body>

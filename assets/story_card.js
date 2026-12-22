@@ -248,11 +248,20 @@
     }
     return best;
   }
+  var OPEN_JOB=null, OPEN_RUN=null;
+  function jobNum(j){var m=String(j||'').match(/^j(\d+)$/i);return m?parseInt(m[1],10):-1;}
+  function bestJob(fallback){
+    var cand=fallback||null;
+    if(OPEN_JOB&&(!AGENDA||OPEN_RUN===AGENDA)){
+      if(!cand||jobNum(OPEN_JOB)>=jobNum(cand))cand=OPEN_JOB;
+    }
+    return cand;
+  }
   function medges(d){if(!d||!d.edges)return;
-    var seated=newestFromDrawing(mdrawing)||(d.story&&d.story.latest_seated)||d.latest_seated;
+    var seated=bestJob(newestFromDrawing(mdrawing)||(d.story&&d.story.latest_seated)||d.latest_seated);
     var chip=edgeChip(seated,mdrawing);
     var e=chip||(seated?d.edges.filter(function(x){return x.job===seated;})[0]:null);
-    if(seated&&!e)e={job:seated,dot:'',hex:''};
+    if(seated&&!e)e={job:seated,dot:'',hex:'#7c3aed'};
     if(!e)e=d.edges.filter(function(x){return x.status==='current';})[0];
     mcur=e?e.job:(seated||null);
     jb.textContent=e?('· '+e.job+(e.dot?(' '+e.dot):'')):'';if(e&&e.hex)jb.style.color=e.hex;a.dataset.job=mcur||'';a.dataset.edgesAt=d.at||'';}
@@ -294,12 +303,12 @@
       if(RMc){mlay.forEach(function(L){L.gd(md,1);});cx.clearRect(0,0,MW,MH);cx.drawImage(mdone,0,0);if(a.classList.contains('drawing'))mpaintOutlineCount(cx);a.dataset.mini='done:0';applySeatedChip();return;}
       mph='mesh';mi=0;mt=0;mkick();applySeatedChip();});}
   function applySeatedChip(){
-    var job=newestFromDrawing(mdrawing)||mcur||a.dataset.job;
+    var job=bestJob(newestFromDrawing(mdrawing)||mcur||a.dataset.job);
+    if(!job||!jb)return;
     var chip=edgeChip(job,mdrawing);
-    if(!chip||!jb)return;
-    mcur=chip.job;a.dataset.job=chip.job;
-    jb.textContent='· '+chip.job+(chip.dot?(' '+chip.dot):'');
-    jb.style.color=chip.hex;
+    mcur=job;a.dataset.job=job;
+    jb.textContent='· '+job+(chip&&chip.dot?(' '+chip.dot):'');
+    jb.style.color=(chip&&chip.hex)||'#7c3aed';
   }
   function mpoll(){var t=Date.now();
     fetch(SP+'layers.json?t='+t,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(mload).catch(function(){});
@@ -327,7 +336,7 @@
       fetch('story/agendas/'+run+'/drawing.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}).then(function(d){
         AINFO[run]=d?{run:run,d:d.d,d_word:d.d_word}:null;useAgenda(run,AINFO[run]);});});}
   var LAST_RUN=null;
-  function onOpen(oc){if(!oc)return;var run=oc.run||'';if(run===LAST_RUN){if(AGENDA)mpoll();return;}LAST_RUN=run;pickAgenda(run);}
+  function onOpen(oc){if(!oc)return;var run=oc.run||'';OPEN_RUN=run||null;OPEN_JOB=oc.job?String(oc.job):null;if(run===LAST_RUN){applySeatedChip();if(AGENDA)mpoll();return;}LAST_RUN=run;pickAgenda(run);applySeatedChip();}
   function checkOpen(){var t=Date.now(),b=rawBase(),urls=b?[b+'data/open_card.json?t='+t,'data/open_card.json?t='+t]:['data/open_card.json?t='+t];
     (function go(i){if(i>=urls.length)return;fetch(urls[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(onOpen).catch(function(){go(i+1);});})(0);}
   window.addEventListener('thryd:open-card',function(e){var d=e&&e.detail;if(d&&d.run){AINFO={};onOpen(d);}});
