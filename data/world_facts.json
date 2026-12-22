@@ -7028,26 +7028,6 @@
 ],
 "god": [
 {
-"id": "wf_c4b05ef6d8",
-"kind": "consequence",
-"text": "The speaker is still warm when someone in the yard shouts that the night should be written down, so the notebook gets the log: the speaker coming back, the juniors cheering, Lateef dancing first.",
-"code": "danfo_speaker.interactwith(god){ god.receives(danfo_speaker, 'sound'); … }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j26",
-"other": "danfo_speaker"
-},
-{
-"id": "wt_3f146fac00",
-"kind": "state",
-"text": "God receives play.awa.",
-"code": "god.receives(play.awa);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j38",
-"other": null
-},
-{
 "id": "wt_cbddf2558a",
 "kind": "state",
 "text": "God sets nnb: god said nnb",
@@ -7075,6 +7055,26 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j9",
+"other": null
+},
+{
+"id": "wt_b7bd05e27b",
+"kind": "consequence",
+"text": "ripple: god.receives(mama.country); god.set('country', 'people noh dey suffer like this');",
+"code": "god.receives(mama.country); god.set('country', 'people noh dey suffer like this');",
+"author": "cos",
+"run": "run-d290",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_51d9c18451",
+"kind": "state",
+"text": "God hide ayam: god says ayam",
+"code": "god.hide(ayam);",
+"author": "cos",
+"run": "run-d290",
+"card": "j12",
 "other": null
 }
 ],
@@ -17584,16 +17584,6 @@
 ],
 "mama": [
 {
-"id": "wt_c6d7d1e656",
-"kind": "consequence",
-"text": "He counts it once out loud, finds it short, and learns what she has been carrying. Cut to a slow push-in on the hands.",
-"code": "mama.interactwith(pastor_obi){ mama.set('mama_asks_pastor_obi_to_count', 'yes: He counts it once out loud, finds it short, and learns what she has been carrying. Cut to…",
-"author": "cos",
-"run": "run-0e8c",
-"card": "p5",
-"other": "pastor_obi"
-},
-{
 "id": "wt_319dcef335",
 "kind": "state",
 "text": "Mama ask blue: ask can see",
@@ -17621,6 +17611,26 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j5",
+"other": null
+},
+{
+"id": "wt_323d3d0eab",
+"kind": "state",
+"text": "Mama setmood country: people noh dey suffer like this",
+"code": "mama.setmood(country);",
+"author": "cos",
+"run": "run-d290",
+"card": "j12",
+"other": null
+},
+{
+"id": "wt_4ea219741e",
+"kind": "consequence",
+"text": "ripple: mama.receives(god.ayam); mama.set('ayam', 'god says ayam');",
+"code": "mama.receives(god.ayam); mama.set('ayam', 'god says ayam');",
+"author": "cos",
+"run": "run-d290",
+"card": "j12",
 "other": null
 }
 ],
@@ -24466,16 +24476,6 @@
 ],
 "african": [
 {
-"id": "wt_a3fce76706",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=ignite:Thing) from j39).",
-"code": "african.hears(people_scene_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w6",
-"other": null
-},
-{
 "id": "wt_7f01e2e754",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=ignite:Thing) from j39).",
@@ -24513,6 +24513,16 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w17",
+"other": null
+},
+{
+"id": "wt_c84724566f",
+"kind": "state",
+"text": "African interacts with mama.",
+"code": "african.interactwith(mama);",
+"author": "cos",
+"run": "run-d290",
+"card": "j12",
 "other": null
 }
 ],
@@ -27980,6 +27990,16 @@
 "run": "run-d290",
 "card": "j5",
 "other": null
+},
+{
+"id": "wt_701474f12e",
+"kind": "consequence",
+"text": "ripple: queen.receives(african.state); queen.set('state', 'go juss dey hear something');",
+"code": "queen.receives(african.state); queen.set('state', 'go juss dey hear something');",
+"author": "cos",
+"run": "run-d290",
+"card": "j12",
+"other": null
 }
 ],
 "his_wife": [
@@ -28212,39 +28232,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wf_5fce397a77",
-"ts": "2026-12-21T03:52:01-0500",
-"a": "saturday",
-"b": "sleep",
-"code": "saturday.interactwith(sleep){ sleep.receives(saturday.d); }",
-"text": "The sleep now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j40"
-},
-{
-"id": "wf_943814f166",
-"ts": "2026-12-21T03:59:03-0500",
-"a": "true",
-"b": "chair",
-"code": "true.interactwith(chair){ chair.receives(true.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_6d360c1b84",
-"ts": "2026-12-21T05:20:29-0500",
-"a": "seat",
-"b": "folake",
-"code": "seat.interactwith(folake){ folake.receives(seat.envelope); folake.remembers(bisola, 'brown envelope'); }",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up beside the entangle:en_532446cd1d at the folake.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wf_42252db9c8",
 "ts": "2026-12-21T06:07:20-0500",
@@ -28651,6 +28638,39 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j6"
+},
+{
+"id": "wt_701474f12e",
+"ts": "2026-12-22T05:40:59-0500",
+"a": null,
+"b": "queen",
+"code": "queen.receives(african.state); queen.set('state', 'go juss dey hear something');",
+"text": "ripple: queen.receives(african.state); queen.set('state', 'go juss dey hear something');",
+"author": "cos",
+"run": "run-d290",
+"card": "j12"
+},
+{
+"id": "wt_b7bd05e27b",
+"ts": "2026-12-22T05:40:59-0500",
+"a": null,
+"b": "god",
+"code": "god.receives(mama.country); god.set('country', 'people noh dey suffer like this');",
+"text": "ripple: god.receives(mama.country); god.set('country', 'people noh dey suffer like this');",
+"author": "cos",
+"run": "run-d290",
+"card": "j12"
+},
+{
+"id": "wt_4ea219741e",
+"ts": "2026-12-22T05:40:59-0500",
+"a": null,
+"b": "mama",
+"code": "mama.receives(god.ayam); mama.set('ayam', 'god says ayam');",
+"text": "ripple: mama.receives(god.ayam); mama.set('ayam', 'god says ayam');",
+"author": "cos",
+"run": "run-d290",
+"card": "j12"
 }
 ],
 "memories": [
@@ -28754,5 +28774,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-22T04:45:53-0500"
+"updated": "2026-12-22T05:41:27-0500"
 }
