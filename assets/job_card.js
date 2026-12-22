@@ -264,6 +264,92 @@
   let meta = null; // v629: newest fetched payload (seat line / pending / lock), even while a sent card is kept
   // Selection lives in JS, not only in the DOM, so a poll / re-render never wipes a pick (v621).
   let sel = {job: null, values: new Set(), text: ''};
+  // v745 (Jesuye 21 Dec 2026 11:25 PM ET "make refresh page not remove my options selection and command inputs"):
+  // unsent option selections, the card's own typed line, and the command typeline are kept in localStorage
+  // and put back after a refresh. A sent pick clears the card draft. A sent command clears the typeline draft.
+  // A draft belongs to one run + job, so the next card does not inherit the previous card's picks.
+  const DRAFT_STORE = 'thryd_card_draft_v745';
+  const DRAFT_TTL = 2 * 24 * 3600 * 1000;
+  let draftRestoredSel = false;
+  function draftRead(){
+    try{
+      const d = JSON.parse(localStorage.getItem(DRAFT_STORE) || 'null');
+      if(!d || typeof d !== 'object') return null;
+      if(d.at && Date.now() - (+d.at || 0) > DRAFT_TTL) return null;
+      return d;
+    }catch(e){ return null; }
+  }
+  function draftWrite(d){ try{ localStorage.setItem(DRAFT_STORE, JSON.stringify(d)); }catch(e){} }
+  function cmdBox(){ return document.querySelector('form.airow textarea, form.airow input:not([type=hidden])'); }
+  function saveDraft(){
+    const prev = draftRead() || {};
+    const d = Object.assign({}, prev, {at: Date.now()});
+    if(sel.job){
+      d.run = String((card && card.run) || (meta && meta.run) || prev.run || '');
+      d.job = sel.job;
+      d.values = Array.from(sel.values || []);
+      d.text = sel.text || '';
+    }
+    const ta = cmdBox();
+    if(ta) d.cmd = String(ta.value || '');
+    draftWrite(d);
+  }
+  function restoreSel(c){
+    if(!c || !c.job) return;
+    const d = draftRead();
+    if(!d || d.job !== c.job) return;
+    if(d.run && c.run && d.run !== c.run) return;
+    const vals = Array.isArray(d.values) ? d.values.filter(v => typeof v === 'string') : [];
+    const text = typeof d.text === 'string' ? d.text : '';
+    if(!vals.length && !text) return;
+    sel = {job: c.job, values: new Set(vals), text: text};
+    draftRestoredSel = true;
+  }
+  function clearCardDraft(){
+    const d = draftRead(); if(!d) return;
+    d.values = []; d.text = ''; d.at = Date.now();
+    draftWrite(d);
+  }
+  function restoreCmd(){
+    const ta = cmdBox(); if(!ta) return false;
+    if(String(ta.value || '')) return true;
+    const d = draftRead();
+    if(d && typeof d.cmd === 'string' && d.cmd) ta.value = d.cmd;
+    return true;
+  }
+  function hookDraftInputs(){
+    if(document._thrydDraftHook) return;
+    document._thrydDraftHook = true;
+    document.addEventListener('input', ev => {
+      const t = ev.target; if(!t || !t.matches) return;
+      if(t.matches('form.airow textarea, form.airow input:not([type=hidden])') || (t.classList && t.classList.contains('aicfree'))) saveDraft();
+    }, true);
+    const clearCmdSoon = () => setTimeout(() => {
+      const ta = cmdBox();
+      if(ta && !String(ta.value || '')){
+        const d = draftRead() || {};
+        d.cmd = ''; d.at = Date.now(); draftWrite(d);
+      }
+    }, 0);
+    document.addEventListener('click', ev => {
+      const t = ev.target && ev.target.closest && ev.target.closest('#aisend');
+      if(t) clearCmdSoon();
+    }, true);
+    document.addEventListener('submit', ev => {
+      if(ev.target && ev.target.classList && ev.target.classList.contains('airow')) clearCmdSoon();
+    }, true);
+    addEventListener('pagehide', saveDraft);
+    addEventListener('beforeunload', saveDraft);
+    document.addEventListener('click', ev => {
+      const t = ev.target && ev.target.closest && ev.target.closest('#aicmd');
+      if(!t) return;
+      setTimeout(restoreCmd, 0);
+      setTimeout(restoreCmd, 250);
+    }, true);
+    let tries = 0;
+    const boot = () => { if(restoreCmd() || ++tries > 40) return; setTimeout(boot, 150); };
+    boot();
+  }
   let status = {job: null, text: '', kind: ''};
   let asyncOpen = new Set(); // v634: which async-job pills are expanded
   // v644 send_receipt (Jesuye "yes" 11/27 1:27 PM ET; j64/j66 sends that looked sent but had not reached the box):
@@ -2043,7 +2129,8 @@ function stripTweetUrls(s){
     const els = mount(); if(!els) return;
     const {jobEl, menuEl} = els;
     const c = card;
-    if(c && sel.job !== c.job){ sel = {job: c.job, values: new Set(), text: ''}; }
+    if(c && sel.job !== c.job){ sel = {job: c.job, values: new Set(), text: ''}; restoreSel(c); }
+    else if(c && sel.job === c.job && !draftRestoredSel && !sel.values.size && !sel.text){ restoreSel(c); }
     const keepScroll = (jobEl.querySelector('.aicbody') || jobEl).scrollTop;
     const keepHold = (c && c._narrHold) ? jobEl.querySelector('.aicnarr:has(.aicprompt.narrhold)') : null;
     if(keepHold) keepHold.remove();
@@ -2119,6 +2206,7 @@ function stripTweetUrls(s){
           const toggle = () => {
             if(sel.values.has(o.value)) sel.values.delete(o.value); else sel.values.add(o.value);
             const on = sel.values.has(o.value);
+            saveDraft();
             b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
             if(status.kind === 'err') setStatus('', '');
           };
@@ -2133,7 +2221,7 @@ function stripTweetUrls(s){
         const t = document.createElement('input'); t.type = 'text'; t.className = 'aicfree'; t.placeholder = 'or type your own line'; t.autocomplete = 'off';
         t.value = sel.text || '';
         t.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Enter'){ e.preventDefault(); sendCard(document.querySelector('#aicard .aicgo')); } });
-        t.addEventListener('input', () => { sel.text = t.value; });
+        t.addEventListener('input', () => { sel.text = t.value; saveDraft(); });
         dock.appendChild(t);
       }
       const row = document.createElement('div'); row.className = 'aicsend';
@@ -2449,6 +2537,7 @@ function stripTweetUrls(s){
     }
     ps.r = r;
     markSent(job, card);   // holds the card while the receipt is pending (no second pick)
+    clearCardDraft();
     logSent({kind: 'pick', run: body.run, job, label: labels.join(', ').slice(0, 80), event_id: eid});
     // v663: ntfy holds the pick now, so the queue keeps it and the next banked card (if any) shows at once.
     {
@@ -2855,6 +2944,7 @@ function stripTweetUrls(s){
 
   addEventListener('thryd-update-ready', () => { try{ updateStrip(); }catch(e){} });
   function ready(){
+    hookDraftInputs();
     laneOpen();                                   // v632: lane from load, panel open or not
     if(!hookTyped()) setTimeout(hookTyped, 1500); // v645: typed lines get a pill with a \u2715 while unanswered
     if(sentLog().some(e => !e.done_at)){ pillTick(); watchTyped(); }
