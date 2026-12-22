@@ -2078,17 +2078,33 @@ function stripTweetUrls(s){
       }); }
       box.appendChild(d);
     });
-    const chips = Array.isArray(col.steer) ? col.steer : [];
-    if(chips.length && !locked){
+    // v748: always keep `more [[@ma]]` up in the steer bar, and resolve steer taps to `[[@ma]]; ` (never `; [[@ma]]`)
+    const rawChips = Array.isArray(col.steer) ? col.steer.filter(ch => ch && ch.label && ch.text) : [];
+    const maChip = {label: 'more [[@ma]]', text: '[[@ma]]'};
+    const chips = [maChip, ...rawChips.filter(ch => String(ch.text).trim().toLowerCase() !== '[[@ma]]')];
+    if(chips.length){
       const row = document.createElement('div'); row.className = 'cc-steer';
-      chips.slice(0, 3).forEach(ch => {
-        if(!ch || !ch.label || !ch.text) return;
+      chips.slice(0, 4).forEach(ch => {
         const b = document.createElement('button'); b.type = 'button'; b.textContent = ch.label;
+        if(locked){ b.disabled = true; b.style.opacity = '0.5'; }
         tapOnce(b, () => {
-          const cur = (sel.text || '').trim();
-          sel.text = cur ? (cur.includes(ch.text) ? cur : cur + '; ' + ch.text) : ch.text;
+          if(locked) return;
           const inp = document.querySelector('#aicard .aicfree');
-          if(inp){ inp.value = sel.text; try{ inp.focus(); }catch(e){} }
+          const raw = ((inp ? inp.value : sel.text) || '').trim();
+          const base = String(ch.text || '').replace(/;+\s*$/, '');
+          const tok = base + '; ';
+          if(!raw || /^;+$/.test(raw)){
+            sel.text = tok;
+          } else if(!raw.includes(base)){
+            sel.text = /;\s*$/.test(raw) ? (raw + ' ' + tok) : (tok + raw);
+          } else {
+            sel.text = (inp ? inp.value : sel.text) || raw;
+          }
+          saveDraft();
+          if(inp){
+            inp.value = sel.text;
+            try{ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }catch(e){}
+          }
         });
         row.appendChild(b);
       });
@@ -2193,8 +2209,8 @@ function stripTweetUrls(s){
       else if(c._narrHold) body.appendChild(promptEl(c.prompt, true, false));
       else if(c.prompt) body.appendChild(promptEl(angleText(c), false, !!c._narrFade, c));
       if(c.helpText){ const h = document.createElement('div'); h.className = 'aichelt'; h.textContent = stripTweetUrls(stripTownhallEcho(c.helpText)); body.appendChild(h); }
-      const col = (meta && meta.collab) || c.collab;
-      if(col){ const cel = collabEl(col, locked); if(cel) body.appendChild(cel); if(col.trace) flashCollabTrace(col.trace); }
+      const col = (meta && meta.collab) || c.collab || {};
+      { const cel = collabEl(col, locked); if(cel) body.appendChild(cel); if(col.trace) flashCollabTrace(col.trace); }
       const opts = document.createElement('div'); opts.className = 'aicopts';
       // v659: 🎥 Live stays on the menu pill only; job cards list the 4 line options.
       // v739 (Jesuye 16 Dec 2026 5:44 AM ET "label every option from a-d so its easy to see"): display-only a/b/c/d badge
