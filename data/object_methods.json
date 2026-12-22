@@ -94834,7 +94834,8 @@
    "method": "feel",
    "args": [
     "glow",
-    "paused"
+    "paused",
+    "electric"
    ],
    "runs": [
     "run-d290"
@@ -94847,8 +94848,29 @@
     "emoji": "🕯️",
     "at": "2026-12-22T00:24:50-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "orishirishi.feel(electric)",
+     "emoji": "📯",
+     "arg": "electric",
+     "run": "run-d290",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "You shift your foot against the metal leg of a folding chair and catch a sharp electric jolt straight up your calf from the taped extension wire running across the damp concrete.",
+     "consequence_job": "j15",
+     "resolved": "orishirishi.feel(what=electric:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "electric",
+       "from_run": "run-d290",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "orishirishi.feel(paused)",
      "emoji": "🪕",
@@ -94910,6 +94932,14 @@
    "prior": [
     {
      "id": "orishirishi.feel",
+     "title": "orishirishi.feel(paused)",
+     "run": "run-d290",
+     "job": "j13",
+     "at": "2026-12-22T07:30:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "orishirishi.feel",
      "title": "orishirishi.feel(glow)",
      "run": "run-d290",
      "job": "j6",
@@ -94930,14 +94960,6 @@
      "run": "run-6fb0c0",
      "job": "j22",
      "at": "2026-12-07T01:05:26-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "temptation.feel",
-     "title": "temptation.feel(good)",
-     "run": "run-6fb0c0",
-     "job": "j15",
-     "at": "2026-12-06T22:01:30-05:00",
      "why": "same method"
     }
    ],
@@ -96284,6 +96306,192 @@
    ],
    "faded": false,
    "last_run": "run-d290"
+  },
+  "fac.hide": {
+   "object": "fac",
+   "method": "hide",
+   "args": [
+    "shoe"
+   ],
+   "runs": [
+    "run-d290"
+   ],
+   "defined": {
+    "run": "run-d290",
+    "job": "j14",
+    "card": "w14",
+    "title": "fac.hide(shoe)",
+    "emoji": "🪄",
+    "at": "2026-12-22T07:49:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "fac.hide(shoe)",
+     "emoji": "🪄",
+     "arg": "shoe",
+     "run": "run-d290",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "What just happened: You crouch by the front row and lift the loose leather heel beside the folding chairs, turning it toward the lantern to show that the sole underneath is spotless without a grain of Surulere dust.",
+     "consequence_job": "j15",
+     "resolved": "fac.hide(what=shoe:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "shoe",
+       "from_run": "run-d290",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "shoe",
+      "first_run": "run-d290",
+      "first_job": "j14"
+     }
+    ],
+    "text": "hide(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "god.hide",
+     "title": "god.hide(ayam)",
+     "run": "run-d290",
+     "job": "j12",
+     "at": "2026-12-22T05:40:59-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "orishirishi.hide",
+     "title": "orishirishi.hide(rada)",
+     "run": "run-d290",
+     "job": "j11",
+     "at": "2026-12-22T04:45:50-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "amhaih.hide",
+     "title": "amhaih.hide(yuwee)",
+     "run": "run-d290",
+     "job": "j10",
+     "at": "2026-12-22T03:46:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "orishirishi.hide",
+     "title": "orishirishi.hide(owe)",
+     "run": "run-d290",
+     "job": "j9",
+     "at": "2026-12-22T03:38:08-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "man.need": {
+   "object": "man",
+   "method": "need",
+   "args": [
+    "table"
+   ],
+   "runs": [
+    "run-d290"
+   ],
+   "defined": {
+    "run": "run-d290",
+    "job": "j14",
+    "card": "w14",
+    "title": "man.need(table)",
+    "emoji": "🔮",
+    "at": "2026-12-22T07:49:29-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "man.need(table)",
+     "emoji": "🔮",
+     "arg": "table",
+     "run": "run-d290",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "You push through the folding chairs as a tall visitor climbs straight onto the wooden offering table, rocking the legs while half the yard shouts for him to jump down.",
+     "consequence_job": "j15",
+     "resolved": "man.need(what=table:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "table",
+       "from_run": "run-d290",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "table",
+      "first_run": "run-5a58c4",
+      "first_job": "j58"
+     }
+    ],
+    "text": "need(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "oyinboman.need",
+     "title": "oyinboman.need(gods)",
+     "run": "run-d290",
+     "job": "j13",
+     "at": "2026-12-22T07:30:46-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.need",
+     "title": "oyinboman.need(youll)",
+     "run": "run-d290",
+     "job": "j7",
+     "at": "2026-12-22T01:25:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "orishirishi.need",
+     "title": "orishirishi.need(reframes)",
+     "run": "run-d290",
+     "job": "j6",
+     "at": "2026-12-22T00:24:50-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "match.need",
+     "title": "match.need(switch)",
+     "run": "run-606ed7",
+     "job": "j5",
+     "at": "2026-11-29T02:58:23-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -100776,7 +100984,8 @@
    "man.stand",
    "man.interactwith",
    "man.sing",
-   "man.give"
+   "man.give",
+   "man.need"
   ],
   "ayok_focus_figure_second": [
    "woman.interactwith",
@@ -101141,11 +101350,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "cup.setname"
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -101219,8 +101428,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
-   "cup.setname"
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -101540,6 +101749,9 @@
   ],
   "eye": [
    "eye.give"
+  ],
+  "fac": [
+   "fac.hide"
   ],
   "faith_figure": [
    "person.rest"
@@ -102427,7 +102639,8 @@
    "man.stand",
    "man.interactwith",
    "man.sing",
-   "man.give"
+   "man.give",
+   "man.need"
   ],
   "map": [
    "map.which"
@@ -145072,7 +145285,9 @@
     "lie.give",
     "african.interactwith",
     "mama.setmood",
-    "man.give"
+    "man.give",
+    "fac.hide",
+    "man.need"
    ]
   },
   "run-d6fc": {
@@ -154356,6 +154571,9 @@
   "eye": [
    "eye.give"
   ],
+  "fac": [
+   "fac.hide"
+  ],
   "false": [
    "false.agenda"
   ],
@@ -154949,7 +155167,8 @@
    "man.stand",
    "man.interactwith",
    "man.sing",
-   "man.give"
+   "man.give",
+   "man.need"
   ],
   "map": [
    "map.which"
@@ -156730,6 +156949,9 @@
   ],
   "senator": [],
   "eddie": [],
+  "fac": [
+   "Foldable"
+  ],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -157221,6 +157443,7 @@
    "african",
    "amhaih",
    "eddie",
+   "fac",
    "god",
    "lie",
    "mama",
@@ -157607,5 +157830,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-22T07:47:38-05:00"
+ "updated": "2026-12-22T07:50:31-05:00"
 }
