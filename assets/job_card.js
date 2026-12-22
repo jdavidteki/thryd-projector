@@ -2911,6 +2911,8 @@ function stripTweetUrls(s){
   }
   function applyCard(j, src){
     j = holdSheet(j);
+    // v747: tell the story card which agenda is open, so its per-agenda shape switches with zero wait.
+    try{ if(j && j.run && j.run !== window.__thrydOpenRun){ window.__thrydOpenRun = j.run; window.dispatchEvent(new CustomEvent('thryd:open-card', {detail: {run: j.run, job: j.job || ''}})); } }catch(e){}
     if(j && !j.sheet) fillSheetFromPages();
     cacheBanks(j);
     const v = viewFor(j);

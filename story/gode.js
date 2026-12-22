@@ -7,6 +7,12 @@
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY='thryd_gode_speed';
+  /* v747 per-agenda story (Jesuye 22 Dec 2026 3:33 AM ET): ?run=<run> reads agendas/<run>/ so every /story/ feature
+     works on one agenda; with no ?run, /story/ follows the active agenda from ../data/open_card.json. */
+  var QS=new URLSearchParams(location.search), RUN=(QS.get('run')||'').trim(), PIN=QS.get('pin')==='1'||RUN==='all';
+  if(RUN==='all')RUN='';
+  if(RUN&&!/^run-[a-z0-9]+$/i.test(RUN))RUN='';
+  var SP=RUN?('agendas/'+RUN+'/'):'';
   var cv=document.getElementById('paint'),img=document.getElementById('story'),fig=document.getElementById('fig');
   var rng=document.getElementById('speed'),out=document.getElementById('speedv');
   if(!cv||!cv.getContext)return;
@@ -97,7 +103,7 @@
     // only new strokes: a layer whose hash we already show stays; a grown live layer paints on from where it was
     var changed=m.layers.filter(function(L){var o=shown[L.key];return !o||o.hash!==L.hash;});
     if(!changed.length)return;
-    Promise.all(changed.map(function(L){return load(L.src+'?v='+m.v).then(function(i){imgs[L.key]=i;});})).then(function(){
+    Promise.all(changed.map(function(L){return load(SP+L.src+'?v='+m.v).then(function(i){imgs[L.key]=i;});})).then(function(){
       var keep={};m.layers.forEach(function(L){keep[L.key]=1;});
       man=m;reset();
       m.layers.forEach(function(L){var o=prev[L.key];if(o&&o.hash===L.hash&&imgs[L.key])commit(L);});
@@ -107,7 +113,7 @@
     });
     var prev=shown;
   }
-  function poll(){if(GM){pollGraph();return;}fetch('layers.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(n){if(n&&man&&n.v!==man.v)apply(n);}).catch(function(){});}
+  function poll(){if(GM){pollGraph();return;}fetch(SP+'layers.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(n){if(n&&man&&n.v!==man.v)apply(n);}).catch(function(){});}
 
   // ---------------- object-to-object graph mode (story/graph.json, exported from story_paint.py as story_graph.json)
   // Vertices = objects, characters and methods at fixed, data-derived places in the building; edges = one per call
@@ -155,7 +161,7 @@
     cv.width=done.width=work.width=1440;cv.height=done.height=work.height=900;dctx=done.getContext('2d');wctx=work.getContext('2d');
     base=b;fig.classList.add('live');fig.classList.add('graph');ctx.drawImage(base,0,0);playAll();
     setInterval(pollGraph,60000);return true;}
-  function pollGraph(){fetch('graph.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(g){
+  function pollGraph(){fetch(SP+'graph.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(g){
     if(!g||!g.edges||!GM)return;var gu=graphUnits(g);var have={};man.layers.forEach(function(u){have[u.key]=u.hash;});
     var add=gu.units.filter(function(u){return have[u.key]!==u.hash;});if(!add.length)return;
     // new jobs only append: the old edges keep their place; only the new ones paint in
@@ -165,7 +171,7 @@
     add.forEach(function(u){queue.push({L:u,s0:0});});phase='paint';ph=0;kick();}).catch(function(){});}
   function boot(m){
     man=m;cv.width=done.width=work.width=m.w;cv.height=done.height=work.height=m.h;dctx=done.getContext('2d');wctx=work.getContext('2d');
-    Promise.all([load(m.base+'?v='+m.v)].concat(m.layers.map(function(L){return load(L.src+'?v='+m.v).then(function(i){imgs[L.key]=i;});}))).then(function(r){
+    Promise.all([load(SP+m.base+'?v='+m.v)].concat(m.layers.map(function(L){return load(SP+L.src+'?v='+m.v).then(function(i){imgs[L.key]=i;});}))).then(function(r){
       base=r[0];if(!base)return;fig.classList.add('live');ctx.drawImage(base,0,0);playAll();
       setInterval(poll,60000);
     });
@@ -344,7 +350,7 @@
     base=b;fig.classList.add('live');fig.classList.add('drawing');ctx.drawImage(base,0,0);playAll();loadAgendaDots();loadVertexLabels();
     setInterval(pollDrawing,60000);return true;
   }
-  function pollDrawing(){fetch('drawing.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  function pollDrawing(){fetch(SP+'drawing.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d||!d.edges||!DM)return;if(String(d.v||d.sig)===String(DM.v||DM.sig))return;
     fitView(d);
     var units=drawingUnits(d),have={};man.layers.forEach(function(u){have[u.key]=u.hash;});
@@ -355,15 +361,15 @@
     reset();man.layers.forEach(function(u){if(have[u.key]===u.hash)commit(u);});
     add.forEach(function(u){queue.push({L:u,s0:0});});phase='paint';ph=0;kick();}).catch(function(){});}
   function bootFromLayers(m){
-    fetch('graph.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}).then(function(g){
-      if(g&&g.edges&&g.edges.length){load(m.base+'?v='+m.v).then(function(b){if(!(b&&bootGraph(g,b)))boot(m);});}else boot(m);});
+    fetch(SP+'graph.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}).then(function(g){
+      if(g&&g.edges&&g.edges.length){load(SP+m.base+'?v='+m.v).then(function(b){if(!(b&&bootGraph(g,b)))boot(m);});}else boot(m);});
   }
-  fetch('layers.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(m){
+  fetch(SP+'layers.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(m){
     if(!m||!m.layers)return;
     if(DRAW_BUILDING){bootFromLayers(m);return;}
-    fetch('drawing.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}).then(function(d){
+    fetch(SP+'drawing.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;}).then(function(d){
       if(d&&d.edges&&d.edges.length){
-        load((d.base||'drawing_base.png')+'?v='+(d.v||m.v)).then(function(b){if(!(b&&bootDrawing(d,b)))bootFromLayers(m);});
+        load(SP+(d.base||'drawing_base.png')+'?v='+(d.v||m.v)).then(function(b){if(!(b&&bootDrawing(d,b)))bootFromLayers(m);});
       }else bootFromLayers(m);
     });
   }).catch(function(){});
@@ -380,10 +386,10 @@
   var VX=null,VXv=null,AGD={},EDD={},VLAB=null;
   // story/vertex_labels.json (story_edges_page.py, from the church copy: plain names out of world_objects). Used only when its
   // drawing_sig matches the drawing on screen; otherwise (or if it is missing) the corners fall back to the object ids in drawing.json.
-  function loadVertexLabels(){fetch('vertex_labels.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  function loadVertexLabels(){fetch(SP+'vertex_labels.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
     VLAB=(d&&Array.isArray(d.vertices))?d:null;VXv=null;}).catch(function(){VLAB=null;VXv=null;});}
   function vkey(p){return (+p[0]).toFixed(3)+','+(+p[1]).toFixed(3)+','+(+p[2]).toFixed(3);}
-  function loadAgendaDots(){fetch('edges.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
+  function loadAgendaDots(){fetch(SP+'edges.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
     (d.agendas||[]).forEach(function(a){if(a&&a.run)AGD[a.run]={dot:a.dot||'',hex:a.hex||''};});
     (d.edges||[]).forEach(function(e){if(e&&e.k!=null)EDD[String(e.k)]={dot:e.dot||'',beam:e.beam||'',hex:e.hex||''};});}).catch(function(){});}
   function buildVX(){
@@ -528,7 +534,7 @@
   }
   window.thrydFloaters={rect:function(){exRect();return ex;},items:function(){return F.map(function(f){var r=f.e.getBoundingClientRect();return {id:f.e.dataset.id,x:r.left,y:r.top,w:r.width,h:r.height,c:getComputedStyle(f.e).borderColor};});}};
   var fl0='';
-  function loadF(){fetch('edges.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  function loadF(){fetch(SP+'edges.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d||!d.floaters)return;var k=JSON.stringify(d.floaters.map(function(o){return [o.id,o.hex]}));if(k===fl0)return;fl0=k;makeFloaters(d.floaters);}).catch(function(){});}
   // reduced motion: floaters stay still, but if a scroll or zoom brings the building under one, it is quietly re-placed (no animation)
   function settle(){if(!RM)return;exRect();F.forEach(function(f){if(inEx(f.x,f.y,f.w,f.h)){var p=spot(f.w,f.h);f.x=p[0];f.y=p[1];f.e.style.transform='translate3d('+f.x.toFixed(1)+'px,'+f.y.toFixed(1)+'px,0)';}});}

@@ -124,6 +124,8 @@ header,main{position:relative;z-index:1}
 <p class="cap" id="cap">The story so far, painted by gode: a textbook isometric solid whose shape follows the story's budgets and dynamics. Grey lines are still to colour. A planned line inks solid only when its edge closed YES, dashed if open or NO. sweducers = impression & placement · artists = edges & connections.</p>
 </header>
 <main>
+<nav id="agsw" aria-label="agendas" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto 4px;max-width:1100px;font:13px/1.3 system-ui,sans-serif"></nav>
+<div id="destck" style="text-align:center;font:13px/1.4 system-ui,sans-serif;margin:0 auto 6px;color:#444"></div>
 <figure id="fig">
 <canvas id="paint" width="1440" height="900" role="img" aria-label="The story solid painting itself in, line by line (painted by gode)"></canvas>
 <canvas id="fx" width="720" height="450" aria-hidden="true"></canvas>
@@ -151,17 +153,29 @@ header,main{position:relative;z-index:1}
 </section>
 </main>
 <script>
+/* v747 per-agenda story (Jesuye 22 Dec 2026 3:33 AM ET): ?run=<run> shows that agenda's own shape with every /story/ feature;
+   ?run=all shows the whole story; with no ?run the page follows the active agenda (../data/open_card.json) and switches by itself. */
+(function(){
+  var qs=new URLSearchParams(location.search), run=(qs.get('run')||'').trim();
+  if(run&&run!=='all'&&!/^run-[a-z0-9]+$/i.test(run))run='';
+  window.THRYD_RUN=(run&&run!=='all')?run:'';
+  window.THRYD_ALL=run==='all';
+  window.THRYD_SP=window.THRYD_RUN?('agendas/'+window.THRYD_RUN+'/'):'';
+  window.THRYD_AUTO=!run;
+})();
+</script>
+<script>
 /* GIF first, PNG still as the fallback. ?v= = the GIF's version from story.json (its mtime), so a re-render is never served stale. */
 (function(){
   var img=document.getElementById('story'),meta=document.getElementById('meta'),still=document.getElementById('still');
   function show(j){
     var v=(j&&j.v)||Date.now();
-    img.onerror=function(){img.onerror=null;img.src='story_painted_3d.png?v='+v;};
-    img.src='story_painted_3d.gif?v='+v; still.href='story_painted_3d.png?v='+v;
+    img.onerror=function(){img.onerror=null;img.src=window.THRYD_SP+'story_painted_3d.png?v='+v;};
+    img.src=window.THRYD_SP+(window.THRYD_SP?'story_painted_3d.png':'story_painted_3d.gif')+'?v='+v; still.href=window.THRYD_SP+'story_painted_3d.png?v='+v;
     if(j&&j.caption)document.getElementById('cap').textContent=j.caption;
     if(j&&j.at){var s=document.createElement('span');s.textContent=' · drawn '+j.at;meta.appendChild(s);}
   }
-  fetch('story.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(show).catch(function(){show(null)});
+  fetch(window.THRYD_SP+'story.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(show).catch(function(){show(null)});
 })();
 /* painted by gode: every agenda and edge in its own colour, from edges.json (regenerated + published as data after every seat/jump).
    Re-fetched every 60 s, cache-busted; this never reloads the page. */
@@ -193,7 +207,7 @@ header,main{position:relative;z-index:1}
     });
     sec.hidden=false;sec.classList.remove('ink');void sec.offsetWidth;sec.classList.add('ink');window.thrydGodeEdges=d;document.dispatchEvent(new CustomEvent('gode:edges',{detail:d}));
   }
-  function load(){fetch('edges.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)render(d);}).catch(function(){});}
+  function load(){fetch(window.THRYD_SP+'edges.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)render(d);}).catch(function(){});}
   load();setInterval(load,60000);
 })();
 </script>
@@ -260,7 +274,49 @@ header,main{position:relative;z-index:1}
   load();setInterval(load,300000);
 })();
 </script>
-<script src="gode.js?v=23"></script>
+<script src="gode.js?v=24"></script>
 <script src="gode_fx.js?v=7"></script>
+<script>
+/* v747 agenda switcher + destination state-update check + auto-follow of the active agenda */
+(function(){
+  var nav=document.getElementById('agsw'), dc=document.getElementById('destck'), RUN=window.THRYD_RUN||'';
+  function chip(href,label,on,title){var a=document.createElement('a');a.href=href;a.textContent=label;if(title)a.title=title;
+    a.style.cssText='padding:3px 9px;border-radius:999px;border:1px solid '+(on?'#111':'#ccc')+';text-decoration:none;color:'+(on?'#fff':'#333')+';background:'+(on?'#111':'#fff');return a;}
+  function draw(ix){if(!nav)return;nav.textContent='';var act=(ix&&ix.active_run)||'';
+    nav.appendChild(chip('./?run=all','all story',!RUN,'every agenda painted on one building'));
+    ((ix&&ix.agendas)||[]).forEach(function(x){var lab=(x.d_word||x.run)+(x.run===act?' ●':'');
+      nav.appendChild(chip('./?run='+encodeURIComponent(x.run),lab,x.run===RUN,x.run+(x.d?' → '+x.d:'')+(x.dest_summary?' · '+x.dest_summary:'')));});}
+  function loadIx(){return fetch('agendas/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null;});}
+  loadIx().then(draw);setInterval(function(){loadIx().then(draw);},30000);
+  if(RUN){
+    document.title='#thryd · '+RUN+' · painted by gode';
+    var h=document.querySelector('h1');
+    fetch(window.THRYD_SP+'drawing.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d)return;if(h)h.textContent=RUN+' → '+(d.d_word||d.d||'')+', painted by gode';
+      var c=d.dest_check;if(c&&dc){dc.textContent='destination check · '+(c.summary||'');dc.title=(c.stages||[]).map(function(st){return (st.met?'✓ ':'✗ ')+st.name+(st.evidence&&st.evidence.length?' ('+st.evidence.join(', ')+')':'');}).join('\n');}
+    }).catch(function(){});
+  }
+  if(window.THRYD_AUTO){
+    var cur='';
+    function rawBase(){var host=location.hostname||'',m=host.match(/^([^.]+)\.github\.io$/i),parts=(location.pathname||'/').split('/').filter(Boolean),repo=parts[0]||'';return (m&&repo)?('https://raw.githubusercontent.com/'+m[1]+'/'+repo+'/main/'):'';}
+    function follow(oc){if(!oc||!oc.run)return;var run=oc.run;if(run===cur)return;
+      loadIx().then(function(ix){var has=((ix&&ix.agendas)||[]).some(function(x){return x.run===run;});if(!has)return;
+        if(!cur){cur=run;location.replace('./?run='+encodeURIComponent(run));return;}
+        cur=run;location.replace('./?run='+encodeURIComponent(run));});}
+    function check(){var t=Date.now(),b=rawBase(),u=b?[b+'data/open_card.json?t='+t,'../data/open_card.json?t='+t]:['../data/open_card.json?t='+t];
+      (function go(i){if(i>=u.length)return;fetch(u[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(follow).catch(function(){go(i+1);});})(0);}
+    check();setInterval(check,15000);
+  } else if(RUN){
+    /* an agenda page opened from the card keeps following only if it is the live agenda and the live agenda changes */
+    var start=null;
+    function rawBase2(){var host=location.hostname||'',m=host.match(/^([^.]+)\.github\.io$/i),parts=(location.pathname||'/').split('/').filter(Boolean),repo=parts[0]||'';return (m&&repo)?('https://raw.githubusercontent.com/'+m[1]+'/'+repo+'/main/'):'';}
+    function follow2(oc){if(!oc||!oc.run)return;if(start===null){start=oc.run;return;}
+      if(oc.run!==start&&start===RUN){loadIx().then(function(ix){if(((ix&&ix.agendas)||[]).some(function(x){return x.run===oc.run;}))location.replace('./?run='+encodeURIComponent(oc.run));});}}
+    function check2(){var t=Date.now(),b=rawBase2(),u=b?[b+'data/open_card.json?t='+t,'../data/open_card.json?t='+t]:['../data/open_card.json?t='+t];
+      (function go(i){if(i>=u.length)return;fetch(u[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(follow2).catch(function(){go(i+1);});})(0);}
+    check2();setInterval(check2,15000);
+  }
+})();
+</script>
 </body>
 </html>
