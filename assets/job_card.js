@@ -623,8 +623,15 @@
     const DG = (root.thrydDrag && root.thrydDrag()) || root.DRAG || {};
     return DG.endpoint ? String(DG.endpoint).replace(/\/?$/, '') + '-c' : null;
   }
-  async function laneFetch(){
-    const base = laneBase(); if(!base) return null;
+  // v746 (2026-12-22): ntfy.sh has a 250/day IP quota; listen on ntfy.envs.net first and ntfy.sh too.
+  function laneBasesFrom(base){
+    if(!base) return [];
+    const out = [];
+    if(/\/\/ntfy\.sh\//i.test(base)) out.push(base.replace(/\/\/ntfy\.sh\//i, '//ntfy.envs.net/'));
+    out.push(base);
+    return out;
+  }
+  async function laneFetchOne(base){
     const getter = root.thrydNtfyGet || ((u, ms) => fetch(u, {cache: 'no-store'}));
     const tx = await (await getter(base + '/json?poll=1&since=15m', 8000)).text();
     const by = {};
@@ -640,10 +647,22 @@
     if(!best) return null;
     try{ let raw = ''; for(let i = 0; i < best.n; i++) raw += best.parts[i]; return JSON.parse(raw); }catch(e){ return null; }
   }
-  // v632 (Jesuye 3:00 PM "pls implement!"): the lane is read ALWAYS, not only while a Send waits: one ntfy SSE
-  // stream (EventSource, idle = no CPU, no polling) with since=10m, reopened when the tab comes back; if the stream
+  async function laneFetch(){
+    const base = laneBase(); if(!base) return null;
+    let best = null;
+    for(const b of laneBasesFrom(base)){
+      try{
+        const j = await laneFetchOne(b);
+        if(j && (!best || atMs(j.at) > atMs(best.at))) best = j;
+      }catch(e){}
+    }
+    return best;
+  }
+  // v632 (Jesuye 3:00 PM "pls implement!"): the lane is read ALWAYS, not only while a Send waits: ntfy SSE
+  // streams (EventSource, idle = no CPU, no polling) with since=10m, reopened when the tab comes back; if streams
   // cannot open, a 10 s JSON poll. Whichever of lane or Pages has the newest `at` wins; chunks dedupe by card id.
-  let es = null, esFails = 0, laneBuf = {}, laneSeen = '';
+  let esList = [], esFails = 0, laneBuf = {}, laneSeen = '';
+  function laneAnyOpen(){ return esList.some(x => x && x.readyState !== 2); }
   function laneTake(x, t){
     if(!x || x.k !== 'open_card' || !x.id || x.id === laneSeen) return;
     const g = laneBuf[x.id] = laneBuf[x.id] || {n: x.n, parts: {}, t: 0};
@@ -661,9 +680,9 @@
   }
   function laneTick(){
     laneTimer = 0;
-    if(document.hidden || (es && es.readyState !== 2)) return;
+    if(document.hidden || laneAnyOpen()) return;
     laneFetch().then(j => laneOffer(j)).catch(() => {})
-      .finally(() => { if(!laneTimer && !(es && es.readyState !== 2)) laneTimer = setTimeout(laneTick, 10000); });
+      .finally(() => { if(!laneTimer && !laneAnyOpen()) laneTimer = setTimeout(laneTick, 10000); });
   }
   let laneBaseP = null;
   function laneBaseAsync(){
@@ -674,19 +693,30 @@
     return laneBaseP;
   }
   function laneOpen(){
-    if(document.hidden || (es && es.readyState !== 2)) return;
+    if(document.hidden || laneAnyOpen()) return;
     laneBaseAsync().then(base => {
-      if(!base || document.hidden || (es && es.readyState !== 2)) return;
+      if(!base || document.hidden || laneAnyOpen()) return;
       if(typeof root.EventSource !== 'function' || esFails >= 3){ if(!laneTimer) laneTimer = setTimeout(laneTick, 500); return; }
-      try{
-        es = new EventSource(base + '/sse?since=10m');
-        es.onopen = () => { esFails = 0; };
-        es.onmessage = ev => { try{ const m = JSON.parse(ev.data); if(m && m.message) laneTake(JSON.parse(m.message), m.time); }catch(e){} };
-        es.onerror = () => { if(es && es.readyState === 2){ esFails++; es = null; setTimeout(laneOpen, 5000 * esFails); } };
-      }catch(e){ esFails++; es = null; if(!laneTimer) laneTimer = setTimeout(laneTick, 500); }
+      const bases = laneBasesFrom(base);
+      esList = [];
+      for(const b of bases){
+        try{
+          const s = new EventSource(b + '/sse?since=10m');
+          s.onopen = () => { esFails = 0; };
+          s.onmessage = ev => { try{ const m = JSON.parse(ev.data); if(m && m.message) laneTake(JSON.parse(m.message), m.time); }catch(e){} };
+          s.onerror = () => {
+            if(s.readyState === 2){
+              esList = esList.filter(x => x !== s);
+              if(!laneAnyOpen()){ esFails++; setTimeout(laneOpen, 5000 * esFails); }
+            }
+          };
+          esList.push(s);
+        }catch(e){}
+      }
+      if(!esList.length){ esFails++; if(!laneTimer) laneTimer = setTimeout(laneTick, 500); }
     });
   }
-  function laneClose(){ try{ es && es.close(); }catch(e){} es = null; if(laneTimer){ clearTimeout(laneTimer); laneTimer = 0; } }
+  function laneClose(){ esList.forEach(s => { try{ s && s.close(); }catch(e){} }); esList = []; if(laneTimer){ clearTimeout(laneTimer); laneTimer = 0; } }
   document.addEventListener('visibilitychange', () => { if(document.hidden) laneClose(); else laneOpen(); });
   function kickLane(){ laneOpen(); if(!laneTimer) laneTimer = setTimeout(laneTick, 1500); }
   // v622 (Jesuye 12:39 PM "there is a http error", HTTP 429): card picks and menu taps no longer share the
@@ -2714,7 +2744,16 @@ function stripTweetUrls(s){
   // narration of the picked option (published as open_card.json narr_ahead) when the pick is exactly one option with no
   // typed text; otherwise no preview is shown and the sent card stays until the live next card (final text) arrives.
   let narrAheadCache = {};            // run -> narr_ahead
-  function normOpt(x){ return String(x || '').replace(/^j\d+:\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  // v746 (2026-12-22): strip a)-d) option prefixes and compose multi-option banked previews the exact same way
+  // story_mode.wjh_recap does (lead sentence per picked option + last picked option's Now), even when typed commands
+  // ride along, so the next banked card opens at once with zero wait and freezeDesc keeps the text unchanged.
+  function normOpt(x){ return String(x || '').replace(/^j\d+:\s*/, '').replace(/^[a-d]\)\s*/i, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function firstSent(txt){
+    const s = String(txt || '').replace(/\s+/g, ' ').trim();
+    if(!s) return '';
+    const m = s.match(/^(.+?[.!?])(?:\s|$)/);
+    return m ? m[1].trim() : s;
+  }
   function previewNarration(j, q, live, top){
     try{
       if(j && j.narr_ahead && j.narr_ahead.job) narrAheadCache[j.run] = j.narr_ahead;
@@ -2722,11 +2761,28 @@ function stripTweetUrls(s){
       const seatJob = 'j' + top;
       if(!na || na.job !== seatJob || top !== live) return null;
       const e = q.find(x => x.job === seatJob);
-      if(!e || e.typed || !Array.isArray(e.labels) || e.labels.length !== 1) return null;
-      const lab = normOpt(e.labels[0]);
-      const vals = (e.values || []).map(normOpt);
-      const hit = (na.options || []).find(o => (lab && normOpt(o.label) === lab) || vals.includes(normOpt(o.value)));
-      return hit && hit.what ? hit : null;
+      if(!e) return null;
+      const opts = Array.isArray(na.options) ? na.options : [];
+      const labs = Array.isArray(e.labels) ? e.labels : [];
+      const vals = Array.isArray(e.values) ? e.values : [];
+      const n = Math.max(labs.length, vals.length);
+      if(!n) return null;
+      const seen = new Set(), hits = [];
+      for(let i = 0; i < n; i++){
+        const lb = normOpt(labs[i]), vl = normOpt(vals[i]);
+        const idx = opts.findIndex(o => (lb && normOpt(o.label) === lb) || (vl && normOpt(o.value) === vl));
+        if(idx >= 0 && !seen.has(idx) && opts[idx] && opts[idx].what){ seen.add(idx); hits.push(opts[idx]); }
+      }
+      if(!hits.length) return null;
+      if(hits.length === 1) return hits[0];
+      const leads = [];
+      for(const h of hits){
+        const fs = firstSent(h.what);
+        if(fs && !leads.includes(fs)) leads.push(fs);
+      }
+      const what = leads.join(' ').trim();
+      const now = (hits[hits.length - 1].now || hits[0].now || '').trim();
+      return what ? {what, now} : null;
     }catch(err){ return null; }
   }
   function previewPromptBanked(j, job, hit){
