@@ -74294,7 +74294,7 @@
   },
   "run-d290": {
    "forked_from": null,
-   "head": "7b64b66261",
+   "head": "f6598c1e6c",
    "commits": [
     {
      "id": "dbca4cb55a",
@@ -75068,11 +75068,11 @@
      }
     },
     {
-     "id": "7b64b66261",
+     "id": "f6598c1e6c",
      "parent": "0d096fcc46",
      "branch": "run-d290",
      "job": "j13",
-     "at": "2026-12-22T07:21:19-0500",
+     "at": "2026-12-22T07:30:46-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -75196,11 +75196,112 @@
         "code": "eddie.hears(person, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_c0c36a57d3"
+       },
+       {
+        "id": "wt_2927e56d32",
+        "object": "orishirishi",
+        "kind": "state",
+        "code": "orishirishi.feel(paused);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c3d4b945f9",
+        "object": "glow",
+        "kind": "consequence",
+        "code": "glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_725672acbf",
+        "object": "oyinboman",
+        "kind": "state",
+        "code": "oyinboman.need(gods);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4e05f85b2b",
+        "object": "orishirishi",
+        "kind": "consequence",
+        "code": "orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a49f7c2e01",
+        "object": "man",
+        "kind": "state",
+        "code": "man.give(gowan);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_0c276ff5a0",
+        "object": "orishirishi",
+        "kind": "consequence",
+        "code": "orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_53d56b4cb2",
+        "object": "hand",
+        "kind": "state",
+        "code": "hand.speed('567');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_795686208c",
+        "object": "jenga",
+        "kind": "state",
+        "code": "jenga.startnewgame();",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_34b86337de",
+        "object": "bobrisky",
+        "kind": "state",
+        "code": "bobrisky.appear('steps');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 15,
-      "functions": [],
-      "instances": []
+      "facts_total": 24,
+      "functions": [
+       {
+        "func": "orishirishi.feel",
+        "title": "orishirishi.feel(paused)",
+        "op": "call"
+       },
+       {
+        "func": "oyinboman.need",
+        "title": "oyinboman.need(gods)",
+        "op": "call"
+       },
+       {
+        "func": "man.give",
+        "title": "man.give(gowan)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "paused",
+        "Thing"
+       ],
+       [
+        "gods",
+        "Thing"
+       ],
+       [
+        "gowan",
+        "Action"
+       ]
+      ]
      }
     }
    ]
@@ -75241,8 +75342,8 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
   "run-78af48": "20b34434e4",
-  "run-d290": "7b64b66261"
+  "run-d290": "f6598c1e6c"
  },
  "commits": 614,
- "updated": "2026-12-22T07:22:41-05:00"
+ "updated": "2026-12-22T07:32:37-05:00"
 }

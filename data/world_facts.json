@@ -3926,16 +3926,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_bea3e2093a",
-"kind": "state",
-"text": "Oyinboman give play: awa destiny play golf in malta",
-"code": "oyinboman.give(play);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j9",
-"other": null
-},
-{
 "id": "wt_3c27b9c682",
 "kind": "state",
 "text": "Oyinboman give play: you want to carry annointing play",
@@ -3973,6 +3963,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j7",
+"other": null
+},
+{
+"id": "wt_725672acbf",
+"kind": "state",
+"text": "Oyinboman need gods: sugar + needs = god's wholeness",
+"code": "oyinboman.need(gods);",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
 "other": null
 }
 ],
@@ -21858,16 +21858,6 @@
 ],
 "man": [
 {
-"id": "wt_0ba6634a85",
-"kind": "state",
-"text": "Man sets iwytti: man is going to kee me",
-"code": "man.set('iwytti', 'man is going to kee me');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j43",
-"other": null
-},
-{
 "id": "wt_c0f858c264",
 "kind": "state",
 "text": "Man sets car: man tapping on his car window",
@@ -21905,6 +21895,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j52",
+"other": null
+},
+{
+"id": "wt_a49f7c2e01",
+"kind": "state",
+"text": "Man give gowan: to gowan slap that oda man",
+"code": "man.give(gowan);",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
 "other": null
 }
 ],
@@ -28016,36 +28016,6 @@
 ],
 "orishirishi": [
 {
-"id": "wt_c54632b848",
-"kind": "state",
-"text": "Orishirishi break tortoise: will use the tortoise story. goodnight",
-"code": "orishirishi.break(tortoise);",
-"author": "cos",
-"run": "run-d290",
-"card": "j9",
-"other": null
-},
-{
-"id": "wt_6ed939025e",
-"kind": "state",
-"text": "Orishirishi return homo: see?! no homo",
-"code": "orishirishi.return(homo);",
-"author": "cos",
-"run": "run-d290",
-"card": "j9",
-"other": null
-},
-{
-"id": "wt_2f1197655b",
-"kind": "state",
-"text": "Orishirishi break hugo: na smo smo",
-"code": "orishirishi.break(hugo);",
-"author": "cos",
-"run": "run-d290",
-"card": "j10",
-"other": null
-},
-{
 "id": "wt_ce25a2a9f4",
 "kind": "state",
 "text": "Orishirishi hide rada: else i'd rada be",
@@ -28063,6 +28033,36 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j11",
+"other": null
+},
+{
+"id": "wt_2927e56d32",
+"kind": "state",
+"text": "Orishirishi feel paused: but we know you.” she paused",
+"code": "orishirishi.feel(paused);",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_4e05f85b2b",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
+"code": "orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
+"other": null
+},
+{
+"id": "wt_0c276ff5a0",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
+"code": "orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
 "other": null
 }
 ],
@@ -28289,42 +28289,57 @@
 "card": "w13",
 "other": null
 }
+],
+"glow": [
+{
+"id": "wt_c3d4b945f9",
+"kind": "consequence",
+"text": "ripple: glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
+"code": "glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
+"other": null
+}
+],
+"hand": [
+{
+"id": "wt_53d56b4cb2",
+"kind": "state",
+"text": "Hand speeds 567. (state-only)",
+"code": "hand.speed('567');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
+"other": null
+}
+],
+"jenga": [
+{
+"id": "wt_795686208c",
+"kind": "state",
+"text": "Jenga startnewgames. (light)",
+"code": "jenga.startnewgame();",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
+"other": null
+}
+],
+"bobrisky": [
+{
+"id": "wt_34b86337de",
+"kind": "state",
+"text": "Bobrisky enters the world on the steps as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as bobrisky) (strong)",
+"code": "bobrisky.appear('steps');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_42252db9c8",
-"ts": "2026-12-21T06:07:20-0500",
-"a": "true",
-"b": "bus",
-"code": "true.interactwith(bus){ bus.receives(true.envelope); bus.remembers(bisola, 'brown envelope'); }",
-"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_7d7dbe6954",
-"ts": "2026-12-21T06:25:10-0500",
-"a": "chair",
-"b": "amebo",
-"code": "chair.interactwith(amebo){ amebo.receives(chair.something); }",
-"text": "The amebo now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w32"
-},
-{
-"id": "wf_24ccffd120",
-"ts": "2026-12-21T06:28:17-0500",
-"a": "chair",
-"b": "gam",
-"code": "chair.interactwith(gam){ gam.receives(chair.something); }",
-"text": "The gam now remembers the chair: Someone at the projector saw the chair gets tangled up with the dog.",
-"author": "cos",
-"run": "run-78af48",
-"card": "w32"
-},
 {
 "id": "wf_b698f69a18",
 "ts": "2026-12-21T06:33:03-0500",
@@ -28731,6 +28746,39 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j12"
+},
+{
+"id": "wt_c3d4b945f9",
+"ts": "2026-12-22T07:30:46-0500",
+"a": null,
+"b": "glow",
+"code": "glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
+"text": "ripple: glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13"
+},
+{
+"id": "wt_4e05f85b2b",
+"ts": "2026-12-22T07:30:46-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
+"text": "ripple: orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13"
+},
+{
+"id": "wt_0c276ff5a0",
+"ts": "2026-12-22T07:30:46-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
+"text": "ripple: orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
+"author": "cos",
+"run": "run-d290",
+"card": "j13"
 }
 ],
 "memories": [
@@ -28834,5 +28882,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-22T07:22:34-0500"
+"updated": "2026-12-22T07:31:27-0500"
 }
