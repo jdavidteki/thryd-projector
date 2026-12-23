@@ -38,8 +38,8 @@
   var a=document.createElement('div'); a.id='videocard';
   a.title='🎬 scene video'; a.setAttribute('aria-label','🎬 scene video, looping');
   a.setAttribute('role','group'); a.draggable=false; a.hidden=true;
-  a.innerHTML='<video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video><img class="lvimg" alt="" aria-hidden="true" hidden><span class="sl"><span>🎬 <span class="jb">scene</span></span><a class="go" href="'+URL_+'" target="_blank" rel="noopener">open ↗</a></span>';
-  var vid=a.querySelector('video'), jb=a.querySelector('.jb'), go=a.querySelector('.go'), lvimg=a.querySelector('img.lvimg');
+  a.innerHTML='<video muted autoplay loop playsinline preload="auto" aria-hidden="true"></video><img class="lvimg" alt="" aria-hidden="true" hidden>';
+  var vid=a.querySelector('video'), jb=a.querySelector('.jb'), go=a.querySelector('.go'), lvimg=a.querySelector('img.lvimg'), curJob='scene';
   /* v728 (Jesuye 15 Dec 2026 7:47 AM ET, staffroom: "project recently live views to main view and video card on the side"):
      the RECENT_N newest staged live views (data/live_views.json, newest first) join this card's rotation and play prominently:
      the card opens on the newest live view, and after every people/scene clip the next recent live view plays (round-robin,
@@ -213,7 +213,7 @@
     if(!row||!row.url||!lvimg) return false;
     cur=row; lastWasLive=true; clipsSince=0;
     var job=row.label||('\ud83c\udfa5 '+(row.card||''));
-    jb.textContent=job;
+    curJob=job; if(jb) jb.textContent=job;
     a.title=job+' — recent live view';
     a.setAttribute('aria-label',job+', recent live view');
     a.dataset.item=row.id||'';
@@ -246,7 +246,7 @@
     var src=rel(row.card_video||row.video), poster=row.poster?rel(row.poster):'';
     cur=row;
     var job=row.label||((row.j||'scene')+(row.place?(' · '+row.place):''));
-    jb.textContent=job;
+    curJob=job; if(jb) jb.textContent=job;
     a.title='🎬 '+job+' — looping';
     a.setAttribute('aria-label','🎬 '+job+' video, looping');
     a.dataset.item=row.id||'';
@@ -319,5 +319,5 @@
     moveTo:function(x,y){place(x,y);syncPlay();},
     apply:apply,
     syncPlay:syncPlay,
-    video:function(){return {src:vid.currentSrc||vid.src,poster:vid.poster,muted:vid.muted,loop:vid.loop,autoplay:vid.autoplay,paused:vid.paused,time:vid.currentTime,ready:vid.readyState,job:jb.textContent,preload:vid.preload,onScreen:onScreen()};}};
+    video:function(){return {src:vid.currentSrc||vid.src,poster:vid.poster,muted:vid.muted,loop:vid.loop,autoplay:vid.autoplay,paused:vid.paused,time:vid.currentTime,ready:vid.readyState,job:curJob,preload:vid.preload,onScreen:onScreen()};}};
 })();
