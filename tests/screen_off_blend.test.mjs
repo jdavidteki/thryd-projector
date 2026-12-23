@@ -142,7 +142,7 @@ function loadExtras(opts = {}) {
 }
 
 for (const mode of ['rain', 'talking']) {
-  test(`v752 ${mode}: screen-off / different screen never locks loop=true and crossfades into the next clip`, async () => {
+  test(`v754 ${mode}: screen-off keeps loop=true safety rail AND crossfades into the next clip`, async () => {
     const L = loadExtras({ store: { thryd_mute: '1' } });
     try {
       await L.ctx.thrydSound.set(mode);
@@ -157,20 +157,17 @@ for (const mode of ['rain', 'talking']) {
       fire(L.listeners, 'visibilitychange', {});
       await tick(10);
 
-      assert.equal(a0.loop, false, `${mode} must NOT lock loop=true when screen is off`);
+      assert.equal(a0.loop, true, `${mode} keeps loop=true safety rail so AudioFocus never drops`);
       assert.equal(a0.paused, false, `${mode} keeps playing when screen is off`);
 
       // Simulate playback approaching end (inside prep window -> preloads + warms)
-      a0.currentTime = 102; // 18s left (inside prep 22-25s)
+      a0.currentTime = 102;
       a0.emit('timeupdate');
       await tick(10);
       assert.ok(L.audios.length >= 2, `${mode} preloaded next deck while screen is off`);
 
-      // Advance past preEnd (10s for rain, 8s for talking) after 2.5s fade guard
-      a0.currentTime = 113; // 7s left
-      // wait for talkFadeAt guard (2.5s) is not triggered if first fade was just now; simulate elapsed time by advancing ended or waiting?
-      // Actually let's check: firstFade set talkFadeAt = Date.now(), so let's test hold/preEnd with real Date or wait?
-      // Instead of waiting 2.5s, let's trigger ended OR wait 2.6s (fast enough for 2 modes: 2.6s total!)
+      // Advance past preEnd after 2.5s fade guard
+      a0.currentTime = 113;
       await tick(2600);
       a0.emit('timeupdate');
       await tick(30);
@@ -180,13 +177,13 @@ for (const mode of ['rain', 'talking']) {
       assert.equal(st.paused, false, `${mode} new clip is actively playing while screen is off`);
       const active = L.audios.find(x => x.src === st.src && !x.paused);
       assert.ok(active, `${mode} active audio element found`);
-      assert.equal(active.loop, false, `${mode} new clip also has loop=false`);
+      assert.equal(active.loop, true, `${mode} new clip keeps loop=true safety rail`);
     } finally {
       L.cleanup();
     }
   });
 
-  test(`v752 ${mode}: if browser blocks second Audio on screen-off, falls back cleanly on same element without looping`, async () => {
+  test(`v754 ${mode}: if browser blocks second Audio on screen-off, falls back cleanly on same element with loop safety rail`, async () => {
     const L = loadExtras({ store: { thryd_mute: '1' }, blockSecondPlayWhenHidden: true });
     try {
       await L.ctx.thrydSound.set(mode);
@@ -198,7 +195,7 @@ for (const mode of ['rain', 'talking']) {
       L.doc.visibilityState = 'hidden';
       fire(L.listeners, 'visibilitychange', {});
       await tick(10);
-      assert.equal(a0.loop, false, `${mode} loop stays false`);
+      assert.equal(a0.loop, true, `${mode} loop safety rail stays true`);
 
       // Trigger clip end while hidden (and second Audio is blocked)
       a0.ended = true;
@@ -207,9 +204,44 @@ for (const mode of ['rain', 'talking']) {
 
       assert.notEqual(a0.src, firstSrc, `${mode} swapped to a new clip on the same element`);
       assert.equal(a0.paused, false, `${mode} same element resumed playing`);
-      assert.equal(a0.loop, false, `${mode} same element still does NOT lock loop=true`);
+      assert.equal(a0.loop, true, `${mode} same element keeps loop=true safety rail`);
     } finally {
       L.cleanup();
     }
   });
 }
+
+test('v754 rain: stale ended/error on outgoing element never interrupts active clip', async () => {
+  const L = loadExtras({ store: { thryd_mute: '1' } });
+  try {
+    await L.ctx.thrydSound.set('rain');
+    await tick(30);
+    const a0 = L.audios[0];
+    assert.ok(a0 && !a0.paused);
+
+    L.doc.hidden = true;
+    L.doc.visibilityState = 'hidden';
+    fire(L.listeners, 'visibilitychange', {});
+    await tick(2600);
+
+    a0.currentTime = 113;
+    a0.emit('timeupdate');
+    await tick(30);
+
+    const st = L.ctx.thrydSound.state();
+    const a1 = L.audios.find(x => x !== a0 && x.src === st.src && !x.paused);
+    assert.ok(a1, 'second rain clip is playing');
+    const activeSrc = a1.src;
+
+    // Fire stale error/ended/stalled on old element a0: must NOT disturb a1
+    a0.emit('error');
+    a0.emit('ended');
+    a0.emit('stalled');
+    await tick(30);
+
+    assert.equal(L.ctx.thrydSound.state().src, activeSrc, 'active rain clip unchanged after stale old-element events');
+    assert.equal(a1.paused, false, 'active rain clip still playing');
+  } finally {
+    L.cleanup();
+  }
+});
