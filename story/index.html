@@ -123,12 +123,13 @@ header,main{position:relative;z-index:1}
 #lvtabs button{font:600 12px ui-monospace,Menlo,Consolas,monospace;padding:5px 12px;border-radius:14px;border:1.5px solid #d4d4d8;background:#fff;color:#333;cursor:pointer}
 #lvtabs button.on{border-color:#7c3aed;background:#7c3aed;color:#fff}
 #lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.lvcard{display:flex;flex-direction:column;background:#fafafa;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
+.lvcard{display:flex;flex-direction:column;background:#fafafa;border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;color:inherit}
 .lvcard:hover{border-color:#7c3aed;box-shadow:0 4px 14px #7c3aed1a}
+.lvcard .lvlink{display:block;text-decoration:none;color:inherit}
 .lvcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
 .lvcard .lvmeta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px 4px;font:700 12px ui-monospace,Menlo,Consolas,monospace;color:#222}
 .lvcard .lvrun{font-weight:600;color:#7c3aed;font-size:11px}
-.lvcard .lvcap{padding:0 10px 10px;font:400 12px/1.4 system-ui,-apple-system,sans-serif;color:#555;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lvcard .lvcap{padding:4px 10px 10px;font:400 12px/1.45 system-ui,-apple-system,sans-serif;color:#555;max-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
 </style>
 </head>
 <body>
@@ -354,7 +355,8 @@ header,main{position:relative;z-index:1}
     if(!list.length){sub.textContent='No live views yet for '+(mode==='run'?RUN:'this view')+'.';return;}
     sub.textContent=list.length+' live view'+(list.length===1?'':'s')+(mode==='run'&&RUN?(' in '+RUN):' across all agendas')+' · newest first';
     list.forEach(function(v,idx){
-      var a=document.createElement('a');a.className='lvcard';a.href=v.url;a.target='_blank';a.rel='noopener';
+      var card=document.createElement('article');card.className='lvcard';
+      var a=document.createElement('a');a.className='lvlink';a.href=v.url;a.target='_blank';a.rel='noopener';
       var im=document.createElement('img');im.alt=v.title||((v.card||'')+' · '+(v.run||''));im.loading='lazy';im.decoding='async';
       if(idx<6||!io){im.src=v.url;}else{im.dataset.src=v.url;io.observe(im);}
       a.appendChild(im);
@@ -362,8 +364,10 @@ header,main{position:relative;z-index:1}
       var t=document.createElement('span');t.textContent=(v.card||v.title||'live view')+(v.alternate?' (alt)':'');
       var r=document.createElement('span');r.className='lvrun';r.textContent=v.run||'';
       m.appendChild(t);m.appendChild(r);a.appendChild(m);
-      if(v.scene){var c=document.createElement('div');c.className='lvcap';c.textContent=v.scene;a.appendChild(c);}
-      grid.appendChild(a);
+      card.appendChild(a);
+      var txt=v.scene_full||v.scene||'';
+      if(txt){var c=document.createElement('div');c.className='lvcap';c.textContent=txt;card.appendChild(c);}
+      grid.appendChild(card);
     });
   }
   function drawTabs(){
