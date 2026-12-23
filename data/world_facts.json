@@ -4796,16 +4796,6 @@
 ],
 "sessy": [
 {
-"id": "wf_e5ee6068d7",
-"kind": "consequence",
-"text": "The sessy now remembers the diehard: Diehard enters the world in the yard as an object that acts on the scene (what it does.",
-"code": "diehard.interactwith(sessy){ sessy.receives(diehard.adbd); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j4",
-"other": "diehard"
-},
-{
 "id": "wf_dda9d0a4af",
 "kind": "consequence",
 "text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -4843,6 +4833,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j8",
+"other": null
+},
+{
+"id": "wt_1f9f9d5e4d",
+"kind": "state",
+"text": "Sessy appear dance: - oda tyn - oda tin",
+"code": "sessy.appear(dance);",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
 "other": null
 }
 ],
@@ -28016,46 +28016,6 @@
 ],
 "orishirishi": [
 {
-"id": "wt_4e05f85b2b",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
-"code": "orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
-"author": "cos",
-"run": "run-d290",
-"card": "j13",
-"other": null
-},
-{
-"id": "wt_0c276ff5a0",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
-"code": "orishirishi.receives(man.gowan); orishirishi.set('gowan', 'to gowan slap that oda man');",
-"author": "cos",
-"run": "run-d290",
-"card": "j13",
-"other": null
-},
-{
-"id": "wt_f6891d945f",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(fac.shoe); orishirishi.set('shoe', 'see shoe clean');",
-"code": "orishirishi.receives(fac.shoe); orishirishi.set('shoe', 'see shoe clean');",
-"author": "cos",
-"run": "run-d290",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_fd091e83c8",
-"kind": "state",
-"text": "Orishirishi feel electric: feel the electric for your leg",
-"code": "orishirishi.feel(electric);",
-"author": "cos",
-"run": "run-d290",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_c0a26e547d",
 "kind": "consequence",
 "text": "ripple: orishirishi.receives(man.table); orishirishi.set('table', 'man on the table to jump');",
@@ -28063,6 +28023,46 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_16ebf603eb",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(verdict.shrine); orishirishi.set('shrine', 'verdict shrine\" (finale – awakening eternal)');",
+"code": "orishirishi.receives(verdict.shrine); orishirishi.set('shrine', 'verdict shrine\" (finale – awakening eternal)');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_d764dd9aaa",
+"kind": "state",
+"text": "Orishirishi need emphasizing: between indulgence (sugar) and essentials (needs)",
+"code": "orishirishi.need(emphasizing);",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_df15d47209",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(sessy.dance); orishirishi.set('dance', '- oda tyn - oda tin');",
+"code": "orishirishi.receives(sessy.dance); orishirishi.set('dance', '- oda tyn - oda tin');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
+"other": null
+},
+{
+"id": "wt_6ad38de243",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(opalescent.lagos); orishirishi.set('lagos', 'already yours');",
+"code": "orishirishi.receives(opalescent.lagos); orishirishi.set('lagos', 'already yours');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
 "other": null
 }
 ],
@@ -28380,6 +28380,16 @@
 "run": "run-d290",
 "card": "j14",
 "other": null
+},
+{
+"id": "wt_a6c7f77b4c",
+"kind": "consequence",
+"text": "ripple: chicken.receives(orishirishi.emphasizing); chicken.set('emphasizing', 'between indulgence (sugar) and essentials (needs)');",
+"code": "chicken.receives(orishirishi.emphasizing); chicken.set('emphasizing', 'between indulgence (sugar) and essentials (needs)');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
+"other": null
 }
 ],
 "miketyson": [
@@ -28405,53 +28415,33 @@
 "card": "j14",
 "other": null
 }
+],
+"verdict": [
+{
+"id": "wt_c35b75ed03",
+"kind": "state",
+"text": "Verdict give shrine: verdict shrine\" (finale – awakening eternal)",
+"code": "verdict.give(shrine);",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
+"other": null
+}
+],
+"opalescent": [
+{
+"id": "wt_ca2f6d7b3d",
+"kind": "state",
+"text": "Opalescent isinorder lagos: already yours",
+"code": "opalescent.isinorder(lagos);",
+"author": "cos",
+"run": "run-d290",
+"card": "j15",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_bd04fe42c4",
-"ts": "2026-12-21T06:35:36-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'seniorboys love izal, what you have done to me');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'seniorboys love izal, what you have done to me');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j74"
-},
-{
-"id": "wt_0feae7a506",
-"ts": "2026-12-21T06:35:36-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(thryd.awa); africans.set('play', 'found it thryd - emaa worry, don dey look me dat look');",
-"text": "ripple: africans.receives(thryd.awa); africans.set('play', 'found it thryd - emaa worry, don dey look me dat look');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j74"
-},
-{
-"id": "wt_33a54c3329",
-"ts": "2026-12-21T06:35:36-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.heavy); africans.set('bta', 'mirroring 811’s fragments, yes seniorboys, shhhheeeettttt seniorboys lol');",
-"text": "ripple: africans.receives(play.heavy); africans.set('bta', 'mirroring 811’s fragments, yes seniorboys, shhhheeeettttt seniorboys lol');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j74"
-},
-{
-"id": "wt_9ae7e630a2",
-"ts": "2026-12-21T06:35:36-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(seniorboys.picture); africans.set('care', 'him not to touch him again, yes seniorboys, shhhheeeettttt seniorboys lol');",
-"text": "ripple: africans.receives(seniorboys.picture); africans.set('care', 'him not to touch him again, yes seniorboys, shhhheeeettttt seniorboys lol');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j74"
-},
 {
 "id": "wt_a26e765cd9",
 "ts": "2026-12-21T06:35:36-0500",
@@ -28847,6 +28837,50 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j14"
+},
+{
+"id": "wt_16ebf603eb",
+"ts": "2026-12-22T22:46:26-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(verdict.shrine); orishirishi.set('shrine', 'verdict shrine\" (finale – awakening eternal)');",
+"text": "ripple: orishirishi.receives(verdict.shrine); orishirishi.set('shrine', 'verdict shrine\" (finale – awakening eternal)');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15"
+},
+{
+"id": "wt_a6c7f77b4c",
+"ts": "2026-12-22T22:46:26-0500",
+"a": null,
+"b": "chicken",
+"code": "chicken.receives(orishirishi.emphasizing); chicken.set('emphasizing', 'between indulgence (sugar) and essentials (needs)');",
+"text": "ripple: chicken.receives(orishirishi.emphasizing); chicken.set('emphasizing', 'between indulgence (sugar) and essentials (needs)');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15"
+},
+{
+"id": "wt_df15d47209",
+"ts": "2026-12-22T22:46:26-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(sessy.dance); orishirishi.set('dance', '- oda tyn - oda tin');",
+"text": "ripple: orishirishi.receives(sessy.dance); orishirishi.set('dance', '- oda tyn - oda tin');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15"
+},
+{
+"id": "wt_6ad38de243",
+"ts": "2026-12-22T22:46:26-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(opalescent.lagos); orishirishi.set('lagos', 'already yours');",
+"text": "ripple: orishirishi.receives(opalescent.lagos); orishirishi.set('lagos', 'already yours');",
+"author": "cos",
+"run": "run-d290",
+"card": "j15"
 }
 ],
 "memories": [
@@ -28950,5 +28984,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-22T21:46:05-0500"
+"updated": "2026-12-22T22:47:26-0500"
 }
