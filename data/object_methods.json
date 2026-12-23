@@ -94734,12 +94734,12 @@
      "tweets": [],
      "consequence": "One senior boy keeps a small parcel tucked behind his back, a gift he means to hand her today, and near the offering bucket a woman taps the tin as if this evening is the reason they still need God.",
      "consequence_job": "j6",
-     "resolved": "mama.give(what=god:Thing) from j5",
+     "resolved": "mama.give(what=african:Thing) from j5",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "god",
+       "instance": "african",
        "from_run": "run-d290",
        "from_job": "j5",
        "source": "pick"
@@ -95511,7 +95511,8 @@
    "method": "need",
    "args": [
     "youll",
-    "gods"
+    "gods",
+    "god"
    ],
    "runs": [
     "run-d290"
@@ -95524,8 +95525,29 @@
     "emoji": "🧲",
     "at": "2026-12-22T01:25:24-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "oyinboman.need(god)",
+     "emoji": "🍄",
+     "arg": "god",
+     "run": "run-d290",
+     "job": "j20",
+     "tweets": [],
+     "consequence": "What just happened: You lean over the low block wall as a beat-up boombox on the steps starts spitting a loud nickyminaj verse right across the folding chairs.",
+     "consequence_job": "j21",
+     "resolved": "oyinboman.need(what=god:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "god",
+       "from_run": "run-d290",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "oyinboman.need(gods)",
      "emoji": "🥁",
@@ -95586,35 +95608,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "orishirishi.need",
+     "title": "orishirishi.need(emphasizing)",
+     "run": "run-d290",
+     "job": "j15",
+     "at": "2026-12-22T22:46:25-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.need",
+     "title": "man.need(table)",
+     "run": "run-d290",
+     "job": "j14",
+     "at": "2026-12-22T07:49:29-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.need",
+     "title": "oyinboman.need(gods)",
+     "run": "run-d290",
+     "job": "j13",
+     "at": "2026-12-22T07:30:46-05:00",
+     "why": "same method"
+    },
+    {
      "id": "oyinboman.need",
      "title": "oyinboman.need(youll)",
      "run": "run-d290",
      "job": "j7",
      "at": "2026-12-22T01:25:24-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "orishirishi.need",
-     "title": "orishirishi.need(reframes)",
-     "run": "run-d290",
-     "job": "j6",
-     "at": "2026-12-22T00:24:50-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "match.need",
-     "title": "match.need(switch)",
-     "run": "run-606ed7",
-     "job": "j5",
-     "at": "2026-11-29T02:58:23-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "grok.need",
-     "title": "grok.need(verdict)",
-     "run": "run-606ed7",
-     "job": "j4",
-     "at": "2026-11-29T02:45:56-05:00",
      "why": "same method"
     }
    ],
@@ -97474,6 +97496,192 @@
    ],
    "faded": false,
    "last_run": "run-d290"
+  },
+  "man.appear": {
+   "object": "man",
+   "method": "appear",
+   "args": [
+    "oyinboman"
+   ],
+   "runs": [
+    "run-d290"
+   ],
+   "defined": {
+    "run": "run-d290",
+    "job": "j20",
+    "card": "w20",
+    "title": "man.appear(oyinboman)",
+    "emoji": "🌾",
+    "at": "2026-12-23T07:48:27-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "man.appear(oyinboman)",
+     "emoji": "🌾",
+     "arg": "oyinboman",
+     "run": "run-d290",
+     "job": "j20",
+     "tweets": [],
+     "consequence": "What just happened: You lean over the low block wall as a beat-up boombox on the steps starts spitting a loud nickyminaj verse right across the folding chairs.",
+     "consequence_job": "j21",
+     "resolved": "man.appear(who=oyinboman:Person) from j20",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "oyinboman",
+       "from_run": "run-d290",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "oyinboman",
+      "first_run": "run-0bd7c0",
+      "first_job": "j15"
+     }
+    ],
+    "text": "appear(who: Person)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "orishirishi.appear",
+     "title": "orishirishi.appear(typed)",
+     "run": "run-d290",
+     "job": "j18",
+     "at": "2026-12-22T23:48:38-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "women.appear",
+     "title": "women.appear(aliens)",
+     "run": "run-fa5946",
+     "job": "j53",
+     "at": "2026-12-15T00:51:31-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jol.appear",
+     "title": "jol.appear(play)",
+     "run": "run-fa5946",
+     "job": "j52",
+     "at": "2026-12-14T22:33:35-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "music.appear",
+     "title": "music.appear(create)",
+     "run": "run-fa5946",
+     "job": "j48",
+     "at": "2026-12-14T20:49:54-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "water.receives": {
+   "object": "water",
+   "method": "receives",
+   "args": [
+    "orishirishi.gowan"
+   ],
+   "runs": [
+    "run-d290"
+   ],
+   "defined": {
+    "run": "run-d290",
+    "job": "j20",
+    "card": "w20",
+    "title": "water.receives(orishirishi.gowan)",
+    "emoji": "🍁",
+    "at": "2026-12-23T07:48:27-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "water.receives(orishirishi.gowan)",
+     "emoji": "🍁",
+     "arg": "orishirishi.gowan",
+     "run": "run-d290",
+     "job": "j20",
+     "tweets": [],
+     "consequence": "From your spot along the compound wall, you watch Tomi set a cold basin of water beside the steps while a nickyminaj chorus thumps from the boombox on the porch.",
+     "consequence_job": "j21",
+     "resolved": "water.receives(what=orishirishigowan:Thing) from j20",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "orishirishigowan",
+       "from_run": "run-d290",
+       "from_job": "j20",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "orishirishigowan",
+      "first_run": "run-d290",
+      "first_job": "j20"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "queen.receives",
+     "title": "queen.receives(god.country)",
+     "run": "run-d290",
+     "job": "j19",
+     "at": "2026-12-23T07:38:51-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yorubbbygehinny.receives",
+     "title": "yorubbbygehinny.receives(play.awa)",
+     "run": "run-78af48",
+     "job": "j77",
+     "at": "2026-12-21T07:35:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "generation.receives",
+     "title": "generation.receives(folake.envelope)",
+     "run": "run-78af48",
+     "job": "j76",
+     "at": "2026-12-21T07:16:17-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(cold.enemies)",
+     "run": "run-78af48",
+     "job": "j75",
+     "at": "2026-12-21T07:02:16-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -101967,7 +102175,8 @@
    "man.interactwith",
    "man.sing",
    "man.give",
-   "man.need"
+   "man.need",
+   "man.appear"
   ],
   "ayok_focus_figure_second": [
    "woman.interactwith",
@@ -102332,11 +102541,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "cup.setname",
-   "person.rest"
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -102410,8 +102619,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -102426,8 +102635,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -103623,7 +103832,8 @@
    "man.interactwith",
    "man.sing",
    "man.give",
-   "man.need"
+   "man.need",
+   "man.appear"
   ],
   "map": [
    "map.which"
@@ -104986,7 +105196,8 @@
   "water": [
    "water.ask",
    "water.set",
-   "water.break"
+   "water.break",
+   "water.receives"
   ],
   "way": [
    "way.throw"
@@ -146294,7 +146505,9 @@
     "music.hide",
     "orishirishi.appear",
     "mama.hide",
-    "queen.receives"
+    "queen.receives",
+    "man.appear",
+    "water.receives"
    ]
   },
   "run-d6fc": {
@@ -156176,7 +156389,8 @@
    "man.interactwith",
    "man.sing",
    "man.give",
-   "man.need"
+   "man.need",
+   "man.appear"
   ],
   "map": [
    "map.which"
@@ -157072,7 +157286,8 @@
   "water": [
    "water.ask",
    "water.set",
-   "water.break"
+   "water.break",
+   "water.receives"
   ],
   "way": [
    "way.throw"
@@ -158482,7 +158697,8 @@
    "senator",
    "seniorboys",
    "textyng",
-   "verdict"
+   "verdict",
+   "water"
   ],
   "run-606ed7": [
    "baba",
@@ -158859,5 +159075,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-23T07:47:53-05:00"
+ "updated": "2026-12-23T07:48:52-05:00"
 }
