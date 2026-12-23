@@ -7028,16 +7028,6 @@
 ],
 "god": [
 {
-"id": "wt_cbddf2558a",
-"kind": "state",
-"text": "God sets nnb: god said nnb",
-"code": "god.set('nnb', 'god said nnb');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39",
-"other": null
-},
-{
 "id": "wt_74947c335a",
 "kind": "state",
 "text": "God sets oyinboman: what you have done to me",
@@ -7075,6 +7065,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_b49fa4b964",
+"kind": "state",
+"text": "God break calculation: should be 2037",
+"code": "god.break(calculation);",
+"author": "cos",
+"run": "run-d290",
+"card": "j16",
 "other": null
 }
 ],
@@ -17584,16 +17584,6 @@
 ],
 "mama": [
 {
-"id": "wt_319dcef335",
-"kind": "state",
-"text": "Mama ask blue: ask can see",
-"code": "mama.ask(blue);",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j11",
-"other": null
-},
-{
 "id": "wt_7c65c0c729",
 "kind": "state",
 "text": "Mama hope blue: i will tie and die dye",
@@ -17631,6 +17621,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j12",
+"other": null
+},
+{
+"id": "wt_1425cf6e24",
+"kind": "consequence",
+"text": "ripple: mama.receives(cares.calculation); mama.set('calculation', 'should be 2037');",
+"code": "mama.receives(cares.calculation); mama.set('calculation', 'should be 2037');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16",
 "other": null
 }
 ],
@@ -19003,6 +19003,16 @@
 "author": "cos",
 "run": "run-10dc",
 "card": "j23",
+"other": null
+},
+{
+"id": "wt_a0a20c742a",
+"kind": "state",
+"text": "Textyng give open: ex while you were [open homework]",
+"code": "textyng.give(open);",
+"author": "cos",
+"run": "run-d290",
+"card": "j16",
 "other": null
 }
 ],
@@ -28016,26 +28026,6 @@
 ],
 "orishirishi": [
 {
-"id": "wt_c0a26e547d",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(man.table); orishirishi.set('table', 'man on the table to jump');",
-"code": "orishirishi.receives(man.table); orishirishi.set('table', 'man on the table to jump');",
-"author": "cos",
-"run": "run-d290",
-"card": "j14",
-"other": null
-},
-{
-"id": "wt_16ebf603eb",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(verdict.shrine); orishirishi.set('shrine', 'verdict shrine\" (finale – awakening eternal)');",
-"code": "orishirishi.receives(verdict.shrine); orishirishi.set('shrine', 'verdict shrine\" (finale – awakening eternal)');",
-"author": "cos",
-"run": "run-d290",
-"card": "j15",
-"other": null
-},
-{
 "id": "wt_d764dd9aaa",
 "kind": "state",
 "text": "Orishirishi need emphasizing: between indulgence (sugar) and essentials (needs)",
@@ -28063,6 +28053,26 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j15",
+"other": null
+},
+{
+"id": "wt_e762d7817f",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(textyng.open); orishirishi.set('open', 'ex while you were [open homework]');",
+"code": "orishirishi.receives(textyng.open); orishirishi.set('open', 'ex while you were [open homework]');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16",
+"other": null
+},
+{
+"id": "wt_84f3af9e53",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(mama.calculation); orishirishi.set('calculation', 'should be 2037');",
+"code": "orishirishi.receives(mama.calculation); orishirishi.set('calculation', 'should be 2037');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16",
 "other": null
 }
 ],
@@ -28439,53 +28449,21 @@
 "card": "j15",
 "other": null
 }
+],
+"cares": [
+{
+"id": "wt_3c5e2a06ff",
+"kind": "consequence",
+"text": "ripple: cares.receives(god.calculation); cares.set('calculation', 'should be 2037');",
+"code": "cares.receives(god.calculation); cares.set('calculation', 'should be 2037');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_a26e765cd9",
-"ts": "2026-12-21T06:35:36-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.care); cold.set('play', 'him not to touch him again, what you have done to me');",
-"text": "ripple: cold.receives(africans.care); cold.set('play', 'him not to touch him again, what you have done to me');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j74"
-},
-{
-"id": "wt_eccd25e79b",
-"ts": "2026-12-21T06:35:36-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('awa', 'him not to touch him again, what you have done to me');",
-"text": "ripple: play.receives(cold.play); play.set('awa', 'him not to touch him again, what you have done to me');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j74"
-},
-{
-"id": "wf_cd7aeb7144",
-"ts": "2026-12-21T06:40:38-0500",
-"a": "sleep",
-"b": "dailyloud",
-"code": "sleep.interactwith(dailyloud){ dailyloud.receives(sleep.dc); }",
-"text": "The dailyloud now remembers the sleep: Sleep setdurations 12. (state-only).",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
-{
-"id": "wf_cef8c736e6",
-"ts": "2026-12-21T06:42:38-0500",
-"a": "actionfilms",
-"b": "cleacky",
-"code": "actionfilms.interactwith(cleacky){ cleacky.receives(actionfilms.d); }",
-"text": "The cleacky now remembers the actionfilms: Actionfilms enters the world in the yard as an object that acts on the scene (what it.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j2"
-},
 {
 "id": "wf_fe91d73944",
 "ts": "2026-12-21T06:52:25-0500",
@@ -28881,6 +28859,50 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j15"
+},
+{
+"id": "wt_e762d7817f",
+"ts": "2026-12-22T23:03:56-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(textyng.open); orishirishi.set('open', 'ex while you were [open homework]');",
+"text": "ripple: orishirishi.receives(textyng.open); orishirishi.set('open', 'ex while you were [open homework]');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16"
+},
+{
+"id": "wt_3c5e2a06ff",
+"ts": "2026-12-22T23:03:56-0500",
+"a": null,
+"b": "cares",
+"code": "cares.receives(god.calculation); cares.set('calculation', 'should be 2037');",
+"text": "ripple: cares.receives(god.calculation); cares.set('calculation', 'should be 2037');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16"
+},
+{
+"id": "wt_1425cf6e24",
+"ts": "2026-12-22T23:03:56-0500",
+"a": null,
+"b": "mama",
+"code": "mama.receives(cares.calculation); mama.set('calculation', 'should be 2037');",
+"text": "ripple: mama.receives(cares.calculation); mama.set('calculation', 'should be 2037');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16"
+},
+{
+"id": "wt_84f3af9e53",
+"ts": "2026-12-22T23:03:56-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(mama.calculation); orishirishi.set('calculation', 'should be 2037');",
+"text": "ripple: orishirishi.receives(mama.calculation); orishirishi.set('calculation', 'should be 2037');",
+"author": "cos",
+"run": "run-d290",
+"card": "j16"
 }
 ],
 "memories": [
@@ -28984,5 +29006,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-22T22:47:26-0500"
+"updated": "2026-12-22T23:03:57-0500"
 }
