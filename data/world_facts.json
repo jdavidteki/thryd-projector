@@ -2248,24 +2248,24 @@
 ],
 "laptop": [
 {
-"id": "wf_43c48d7829",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bta.interactwith(laptop){ laptop.receives(bta.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"id": "wt_d5c7bdbc2e",
+"kind": "state",
+"text": "Laptop addbiometrics sandrafingerprint. (state-only)",
+"code": "laptop.addbiometric('sandrafingerprint');",
 "author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
+"run": "run-d290",
+"card": "j27",
+"other": null
 },
 {
-"id": "wf_1721a451c6",
-"kind": "consequence",
-"text": "The laptop leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "seat.interactwith(laptop){ laptop.receives(seat.envelope); laptop.remembers(bisola, 'brown envelope'); }",
+"id": "wt_50249cc531",
+"kind": "state",
+"text": "laptop and sandrafingerprint are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "laptop.addbiometric(sandrafingerprint);",
 "author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "seat"
+"run": "run-d290",
+"card": "j27",
+"other": "sandrafingerprint"
 },
 {
 "id": "wt_00586a397c",
@@ -3926,16 +3926,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_d984cfdc99",
-"kind": "state",
-"text": "Oyinboman need youll: always need oyinboman",
-"code": "oyinboman.need(youll);",
-"author": "cos",
-"run": "run-d290",
-"card": "j7",
-"other": null
-},
-{
 "id": "wt_725672acbf",
 "kind": "state",
 "text": "Oyinboman need gods: sugar + needs = god's wholeness",
@@ -3973,6 +3963,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j22",
+"other": null
+},
+{
+"id": "wt_5f9ffc63ef",
+"kind": "state",
+"text": "Oyinboman sets wonderful: oyinboman juss wonderful",
+"code": "oyinboman.set('wonderful', 'oyinboman juss wonderful');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
 "other": null
 }
 ],
@@ -7028,16 +7028,6 @@
 ],
 "god": [
 {
-"id": "wt_07f37e12a4",
-"kind": "state",
-"text": "God give gratitude: god new tech",
-"code": "god.give(gratitude);",
-"author": "cos",
-"run": "run-d290",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_2009a5d4d0",
 "kind": "consequence",
 "text": "ripple: god.receives(country.return); god.set('country', 'want return line, people noh dey suffer like this');",
@@ -7075,6 +7065,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j26",
+"other": null
+},
+{
+"id": "wt_ebad15ebc0",
+"kind": "state",
+"text": "God interacts with orishirishi.",
+"code": "god.interactwith(orishirishi);",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
 "other": null
 }
 ],
@@ -28086,26 +28086,6 @@
 ],
 "orishirishi": [
 {
-"id": "wt_1d4303663c",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(december.modern); orishirishi.set('calculation', '2025), god new tech');",
-"code": "orishirishi.receives(december.modern); orishirishi.set('calculation', '2025), god new tech');",
-"author": "cos",
-"run": "run-d290",
-"card": "j24",
-"other": null
-},
-{
-"id": "wt_afd6b1aa50",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(cohesion.storytelling); orishirishi.set('calculation', '*bta cohesion* (storytelling – musical legacy), woman. dat was my granny seniorboys');",
-"code": "orishirishi.receives(cohesion.storytelling); orishirishi.set('calculation', '*bta cohesion* (storytelling – musical legacy), woman. dat was my granny seniorboys');",
-"author": "cos",
-"run": "run-d290",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_c32726f552",
 "kind": "consequence",
 "text": "ripple: orishirishi.receives(world.state); orishirishi.set('dance', 'my world view is limited yorubbbygehinny, woman. dat was my granny seniorboys');",
@@ -28133,6 +28113,26 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j26",
+"other": null
+},
+{
+"id": "wt_319531457c",
+"kind": "state",
+"text": "Orishirishi need bta: dem two steps",
+"code": "orishirishi.need(bta);",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_11e51831ff",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(oyinboman.wonderful); orishirishi.set('calculation', 'oyinboman juss wonderful, i juss hear');",
+"code": "orishirishi.receives(oyinboman.wonderful); orishirishi.set('calculation', 'oyinboman juss wonderful, i juss hear');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
 "other": null
 }
 ],
@@ -28442,26 +28442,6 @@
 ],
 "chicken": [
 {
-"id": "wt_a6c7f77b4c",
-"kind": "consequence",
-"text": "ripple: chicken.receives(orishirishi.emphasizing); chicken.set('emphasizing', 'between indulgence (sugar) and essentials (needs)');",
-"code": "chicken.receives(orishirishi.emphasizing); chicken.set('emphasizing', 'between indulgence (sugar) and essentials (needs)');",
-"author": "cos",
-"run": "run-d290",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_dfc476d97b",
-"kind": "consequence",
-"text": "ripple: chicken.receives(orishirishi.passport); chicken.set('passport', 'say you want a passport');",
-"code": "chicken.receives(orishirishi.passport); chicken.set('passport', 'say you want a passport');",
-"author": "cos",
-"run": "run-d290",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_2cc4586116",
 "kind": "consequence",
 "text": "ripple: chicken.receives(orishirishi.typed); chicken.set('typed', 'typed cassette.spine.gettext() and d1()');",
@@ -28489,6 +28469,26 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j24",
+"other": null
+},
+{
+"id": "wt_05080e95a7",
+"kind": "consequence",
+"text": "ripple: chicken.receives(orishirishi.bta); chicken.set('emphasizing', 'dem two steps, him! daz his a.i. oh ok');",
+"code": "chicken.receives(orishirishi.bta); chicken.set('emphasizing', 'dem two steps, him! daz his a.i. oh ok');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_32e6fac0ac",
+"kind": "consequence",
+"text": "ripple: chicken.receives(god.country); chicken.set('gowan', 'want! shey you get am now, him! daz his a.i. oh ok');",
+"code": "chicken.receives(god.country); chicken.set('gowan', 'want! shey you get am now, him! daz his a.i. oh ok');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
 "other": null
 }
 ],
@@ -29025,42 +29025,55 @@
 "card": "j26",
 "other": "teknomiles"
 }
+],
+"verandah": [
+{
+"id": "wt_9b0440d5eb",
+"kind": "state",
+"text": "Verandah setnumpeoples 4. (state-only)",
+"code": "verandah.setnumpeople('4');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
+"other": null
+}
+],
+"shalipopi": [
+{
+"id": "wt_3999323f86",
+"kind": "state",
+"text": "Shalipopi enters the world on the steps as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as shalipopi) (strong)",
+"code": "shalipopi.appear('steps');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
+"other": null
+}
+],
+"neighbour": [
+{
+"id": "wt_d24c4ff9d1",
+"kind": "state",
+"text": "Neighbour setnames asake. (state-only)",
+"code": "neighbour.setname('asake');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_692117fa5d",
+"kind": "state",
+"text": "neighbour and asake are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "neighbour.setname(asake);",
+"author": "cos",
+"run": "run-d290",
+"card": "j27",
+"other": "asake"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_69af1fe139",
-"ts": "2026-12-22T23:48:38-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(transition.politics); orishirishi.set('politics', 'tech');",
-"text": "ripple: orishirishi.receives(transition.politics); orishirishi.set('politics', 'tech');",
-"author": "cos",
-"run": "run-d290",
-"card": "j18"
-},
-{
-"id": "wt_46fdbc9056",
-"ts": "2026-12-22T23:48:38-0500",
-"a": null,
-"b": "transition",
-"code": "transition.receives(music.king); transition.set('king', 'like king sunny adé’s performances');",
-"text": "ripple: transition.receives(music.king); transition.set('king', 'like king sunny adé’s performances');",
-"author": "cos",
-"run": "run-d290",
-"card": "j18"
-},
-{
-"id": "wt_89cf88434f",
-"ts": "2026-12-22T23:48:38-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(transition.king); orishirishi.set('king', 'like king sunny adé’s performances');",
-"text": "ripple: orishirishi.receives(transition.king); orishirishi.set('king', 'like king sunny adé’s performances');",
-"author": "cos",
-"run": "run-d290",
-"card": "j18"
-},
 {
 "id": "wt_9508294d58",
 "ts": "2026-12-22T23:48:38-0500",
@@ -29467,6 +29480,39 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j26"
+},
+{
+"id": "wt_05080e95a7",
+"ts": "2026-12-23T09:39:08-0500",
+"a": null,
+"b": "chicken",
+"code": "chicken.receives(orishirishi.bta); chicken.set('emphasizing', 'dem two steps, him! daz his a.i. oh ok');",
+"text": "ripple: chicken.receives(orishirishi.bta); chicken.set('emphasizing', 'dem two steps, him! daz his a.i. oh ok');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27"
+},
+{
+"id": "wt_32e6fac0ac",
+"ts": "2026-12-23T09:39:08-0500",
+"a": null,
+"b": "chicken",
+"code": "chicken.receives(god.country); chicken.set('gowan', 'want! shey you get am now, him! daz his a.i. oh ok');",
+"text": "ripple: chicken.receives(god.country); chicken.set('gowan', 'want! shey you get am now, him! daz his a.i. oh ok');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27"
+},
+{
+"id": "wt_11e51831ff",
+"ts": "2026-12-23T09:39:08-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(oyinboman.wonderful); orishirishi.set('calculation', 'oyinboman juss wonderful, i juss hear');",
+"text": "ripple: orishirishi.receives(oyinboman.wonderful); orishirishi.set('calculation', 'oyinboman juss wonderful, i juss hear');",
+"author": "cos",
+"run": "run-d290",
+"card": "j27"
 }
 ],
 "memories": [
@@ -29570,5 +29616,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-23T09:01:05-0500"
+"updated": "2026-12-23T09:40:07-0500"
 }
