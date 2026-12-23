@@ -264,6 +264,7 @@
   let meta = null; // v629: newest fetched payload (seat line / pending / lock), even while a sent card is kept
   // Selection lives in JS, not only in the DOM, so a poll / re-render never wipes a pick (v621).
   let sel = {job: null, values: new Set(), text: ''};
+  let forceScrollTop = false;
   // v745 (Jesuye 21 Dec 2026 11:25 PM ET "make refresh page not remove my options selection and command inputs"):
   // unsent option selections, the card's own typed line, and the command typeline are kept in localStorage
   // and put back after a refresh. A sent pick clears the card draft. A sent command clears the typeline draft.
@@ -2175,9 +2176,11 @@ function stripTweetUrls(s){
     const els = mount(); if(!els) return;
     const {jobEl, menuEl} = els;
     const c = card;
-    if(c && sel.job !== c.job){ sel = {job: c.job, values: new Set(), text: ''}; restoreSel(c); }
+    const jobChanged = !!(c && sel.job !== c.job);
+    if(jobChanged){ sel = {job: c.job, values: new Set(), text: ''}; restoreSel(c); }
     else if(c && sel.job === c.job && !draftRestoredSel && !sel.values.size && !sel.text){ restoreSel(c); }
-    const keepScroll = (jobEl.querySelector('.aicbody') || jobEl).scrollTop;
+    const keepScroll = (jobChanged || forceScrollTop) ? 0 : (jobEl.querySelector('.aicbody') || jobEl).scrollTop;
+    forceScrollTop = false;
     const keepHold = (c && c._narrHold) ? jobEl.querySelector('.aicnarr:has(.aicprompt.narrhold)') : null;
     if(keepHold) keepHold.remove();
     // --- job card (options scroll; typeline docked above the menu) ---
@@ -2582,6 +2585,8 @@ function stripTweetUrls(s){
       setStatus('Not sent \u2014 ' + friendly(r ? 'HTTP ' + r.status : '') + '. Your pick is kept; tap #thryd again in a moment (same send, no double pick).', 'err'); return;
     }
     ps.r = r;
+    forceScrollTop = true;
+    try{ const scNow = document.querySelector('#aicard .aicbody'); if(scNow) scNow.scrollTop = 0; }catch(e){}
     markSent(job, card);   // holds the card while the receipt is pending (no second pick)
     clearCardDraft();
     logSent({kind: 'pick', run: body.run, job, label: labels.join(', ').slice(0, 80), event_id: eid});
