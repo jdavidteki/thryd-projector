@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wf_929928ffbf",
-"kind": "consequence",
-"text": "The tie leaves with an Egbe note with Bisola's name and 'boss joke' on it, 7:20am, 2 May 1997.",
-"code": "omo_mummy.interactwith(tie){ tie.receives(omo_mummy.joke); tie.remembers(bisola, 'boss joke'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j1",
-"other": "omo_mummy"
-},
-{
 "id": "wf_f65a88abaf",
 "kind": "consequence",
 "text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2244,6 +2234,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "bta"
+},
+{
+"id": "wt_aa839a0c77",
+"kind": "func_call",
+"text": "The tie hears it (because person.rest(what=king:Thing) from j18).",
+"code": "tie.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
 }
 ],
 "laptop": [
@@ -7028,26 +7028,6 @@
 ],
 "god": [
 {
-"id": "wt_4a0f96e91a",
-"kind": "state",
-"text": "God give cares: about white people",
-"code": "god.give(cares);",
-"author": "cos",
-"run": "run-d290",
-"card": "j9",
-"other": null
-},
-{
-"id": "wt_b7bd05e27b",
-"kind": "consequence",
-"text": "ripple: god.receives(mama.country); god.set('country', 'people noh dey suffer like this');",
-"code": "god.receives(mama.country); god.set('country', 'people noh dey suffer like this');",
-"author": "cos",
-"run": "run-d290",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_51d9c18451",
 "kind": "state",
 "text": "God hide ayam: god says ayam",
@@ -7075,6 +7055,26 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_2009a5d4d0",
+"kind": "consequence",
+"text": "ripple: god.receives(country.return); god.set('country', 'want return line, people noh dey suffer like this');",
+"code": "god.receives(country.return); god.set('country', 'want return line, people noh dey suffer like this');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_c7787cf404",
+"kind": "state",
+"text": "God break neurons: form the basis of people’s minds",
+"code": "god.break(neurons);",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
 "other": null
 }
 ],
@@ -12354,46 +12354,6 @@
 ],
 "person": [
 {
-"id": "wt_48e9ee75fc",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn nov figure and called person.rest(what=electric:Thing) from j14, first seated in run-788e05 j4.",
-"code": "person.rest('electric');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
-"id": "wt_fe59ccadb3",
-"kind": "state",
-"text": "Person stops for electric: a pause in what they were doing. (strong)",
-"code": "person.rest('electric');",
-"author": "cos",
-"run": "run-d290",
-"card": "j15",
-"other": null
-},
-{
-"id": "wt_114341a608",
-"kind": "note",
-"text": "Person stops for electric: a pause in what they were doing.",
-"code": "person.rest('electric');",
-"author": "cos",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
-"id": "wt_81bd66b90e",
-"kind": "func_call",
-"text": "Someone at the projector tapped the bird and called person.rest(what=electric:Thing) from j14, first seated in run-788e05 j4.",
-"code": "person.rest('electric');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_7cbe0b1808",
 "kind": "func_call",
 "text": "Someone at the projector tapped the omo mummy figure and called person.rest(what=electric:Thing) from j14, first seated in run-788e05 j4.",
@@ -12401,6 +12361,46 @@
 "author": "projector",
 "run": "run-d290",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_c4a02d77fb",
+"kind": "func_call",
+"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=king:Thing) from j18, first seated in run-788e05 j4.",
+"code": "person.rest('king');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_d3b80854dd",
+"kind": "state",
+"text": "Person stops for king: a pause in what they were doing. (strong)",
+"code": "person.rest('king');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_87faa5e218",
+"kind": "func_call",
+"text": "Someone at the projector tapped the wife and called person.rest(what=emphasizing:Thing) from j15, first seated in run-788e05 j4.",
+"code": "person.rest('emphasizing');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_6098d07937",
+"kind": "state",
+"text": "Person stops for emphasizing: a pause in what they were doing. (strong)",
+"code": "person.rest('emphasizing');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
 "other": null
 }
 ],
@@ -13980,16 +13980,6 @@
 ],
 "object": [
 {
-"id": "wt_e3c00206df",
-"kind": "func_call",
-"text": "Someone at the projector tapped the json life subject and called object.look(what=football:Thing) from j14, first seated in run-888ea9 j7.",
-"code": "object.look('football');",
-"author": "projector",
-"run": "run-606ed7",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_329ba68500",
 "kind": "func_call",
 "text": "Someone at the projector tapped the fear and called object.look(what=debby:Thing) from j16, first seated in run-888ea9 j7.",
@@ -14027,6 +14017,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w16",
+"other": null
+},
+{
+"id": "wt_8ac42978ff",
+"kind": "func_call",
+"text": "Someone at the projector tapped the json life subject and called object.look(what=king:Thing) from j18, first seated in run-888ea9 j7.",
+"code": "object.look('king');",
+"author": "projector",
+"run": "run-d290",
+"card": "w20",
 "other": null
 }
 ],
@@ -17594,36 +17594,6 @@
 ],
 "mama": [
 {
-"id": "wt_8254fc8e08",
-"kind": "state",
-"text": "Mama give god: - you see y we need",
-"code": "mama.give(god);",
-"author": "cos",
-"run": "run-d290",
-"card": "j5",
-"other": null
-},
-{
-"id": "wt_323d3d0eab",
-"kind": "state",
-"text": "Mama setmood country: people noh dey suffer like this",
-"code": "mama.setmood(country);",
-"author": "cos",
-"run": "run-d290",
-"card": "j12",
-"other": null
-},
-{
-"id": "wt_4ea219741e",
-"kind": "consequence",
-"text": "ripple: mama.receives(god.ayam); mama.set('ayam', 'god says ayam');",
-"code": "mama.receives(god.ayam); mama.set('ayam', 'god says ayam');",
-"author": "cos",
-"run": "run-d290",
-"card": "j12",
-"other": null
-},
-{
 "id": "wt_1425cf6e24",
 "kind": "consequence",
 "text": "ripple: mama.receives(cares.calculation); mama.set('calculation', 'should be 2037');",
@@ -17641,6 +17611,36 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_dcd417c151",
+"kind": "state",
+"text": "Mama hide return: want return line",
+"code": "mama.hide(return);",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_1d1b5acfae",
+"kind": "consequence",
+"text": "ripple: mama.receives(cares.state); mama.set('ayam', 'shey you get, god says ayam');",
+"code": "mama.receives(cares.state); mama.set('ayam', 'shey you get, god says ayam');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_1cbe19f595",
+"kind": "consequence",
+"text": "ripple: mama.receives(cares.neurons); mama.set('neurons', 'form the basis of people’s minds, god says ayam');",
+"code": "mama.receives(cares.neurons); mama.set('neurons', 'form the basis of people’s minds, god says ayam');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
 "other": null
 }
 ],
@@ -21878,16 +21878,6 @@
 ],
 "man": [
 {
-"id": "wt_0c59836dc0",
-"kind": "state",
-"text": "Man interacts with music.",
-"code": "man.interactwith(music);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j50",
-"other": null
-},
-{
 "id": "wt_46a0a012b3",
 "kind": "state",
 "text": "Man sing along: kids",
@@ -21925,6 +21915,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j14",
+"other": null
+},
+{
+"id": "wt_bdf7bf9f95",
+"kind": "state",
+"text": "Man jumps 4. (state-only)",
+"code": "man.jump('4');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
 "other": null
 }
 ],
@@ -24496,46 +24496,6 @@
 ],
 "african": [
 {
-"id": "wt_caca8c9605",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=cares:Thing) from j9).",
-"code": "african.hears(person, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w13",
-"other": null
-},
-{
-"id": "wt_5429333d10",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=electric:Thing) from j14).",
-"code": "african.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
-"id": "wt_118757c6c8",
-"kind": "note",
-"text": "The african hears it, because person.rest(electric) on w15.",
-"code": "african.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "cos",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
-"id": "wt_7684d27d72",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=electric:Thing) from j14).",
-"code": "african.hears(bird, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_a52305e0bc",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=electric:Thing) from j14).",
@@ -24543,6 +24503,46 @@
 "author": "projector",
 "run": "run-d290",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_7596947dd3",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=king:Thing) from j18).",
+"code": "african.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_94b0bc7cb5",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=emphasizing:Thing) from j15).",
+"code": "african.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_ff08dfd620",
+"kind": "consequence",
+"text": "ripple: african.receives(mama.return); african.set('return', 'want return line');",
+"code": "african.receives(mama.return); african.set('return', 'want return line');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_ef7ef32d85",
+"kind": "func_call",
+"text": "The african hears it (because object.look(what=king:Thing) from j18).",
+"code": "african.hears(json_life_subject, 'look');",
+"author": "projector",
+"run": "run-d290",
+"card": "w20",
 "other": null
 }
 ],
@@ -26354,6 +26354,16 @@
 "run": "run-fa5946",
 "card": "j35",
 "other": null
+},
+{
+"id": "wt_2ebfa24c9a",
+"kind": "consequence",
+"text": "ripple: country.receives(african.return); country.set('return', 'want return line');",
+"code": "country.receives(african.return); country.set('return', 'want return line');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
 }
 ],
 "michaelbolton": [
@@ -28020,6 +28030,16 @@
 "run": "run-d290",
 "card": "j12",
 "other": null
+},
+{
+"id": "wt_befce00773",
+"kind": "state",
+"text": "Queen receives god.country.",
+"code": "queen.receives(god.country);",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
 }
 ],
 "his_wife": [
@@ -28170,36 +28190,6 @@
 ],
 "amhaih": [
 {
-"id": "wt_8b631131ac",
-"kind": "func_call",
-"text": "The amhaih hears it (because person.rest(what=cares:Thing) from j9).",
-"code": "amhaih.hears(person, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w13",
-"other": null
-},
-{
-"id": "wt_4a0cc367c3",
-"kind": "func_call",
-"text": "The amhaih hears it (because person.rest(what=cares:Thing) from j9).",
-"code": "amhaih.hears(person, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w13",
-"other": null
-},
-{
-"id": "wt_6c80e14dce",
-"kind": "func_call",
-"text": "The amhaih hears it (because person.rest(what=electric:Thing) from j14).",
-"code": "amhaih.hears(notnotnotnotyn_nov_figure, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_d0b5c793f0",
 "kind": "func_call",
 "text": "The amhaih hears it (because person.rest(what=electric:Thing) from j14).",
@@ -28217,6 +28207,36 @@
 "author": "projector",
 "run": "run-d290",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_6cc2c09226",
+"kind": "func_call",
+"text": "The amhaih hears it (because person.rest(what=king:Thing) from j18).",
+"code": "amhaih.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_40478755aa",
+"kind": "func_call",
+"text": "The amhaih hears it (because person.rest(what=emphasizing:Thing) from j15).",
+"code": "amhaih.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_3ec98c6093",
+"kind": "func_call",
+"text": "The amhaih hears it (because object.look(what=king:Thing) from j18).",
+"code": "amhaih.hears(json_life_subject, 'look');",
+"author": "projector",
+"run": "run-d290",
+"card": "w20",
 "other": null
 }
 ],
@@ -28280,26 +28300,6 @@
 ],
 "eddie": [
 {
-"id": "wt_9d9a0014fe",
-"kind": "func_call",
-"text": "The eddie hears it (because person.rest(what=cares:Thing) from j9).",
-"code": "eddie.hears(person, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w13",
-"other": null
-},
-{
-"id": "wt_856fcc00ef",
-"kind": "func_call",
-"text": "The eddie hears it (because person.rest(what=cares:Thing) from j9).",
-"code": "eddie.hears(person, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w13",
-"other": null
-},
-{
 "id": "wt_3f1406040a",
 "kind": "func_call",
 "text": "The eddie hears it (because person.rest(what=electric:Thing) from j14).",
@@ -28327,6 +28327,26 @@
 "author": "projector",
 "run": "run-d290",
 "card": "w15",
+"other": null
+},
+{
+"id": "wt_fd34d3768b",
+"kind": "func_call",
+"text": "The eddie hears it (because person.rest(what=emphasizing:Thing) from j15).",
+"code": "eddie.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w19",
+"other": null
+},
+{
+"id": "wt_54b3ac888f",
+"kind": "func_call",
+"text": "The eddie hears it (because object.look(what=king:Thing) from j18).",
+"code": "eddie.hears(json_life_subject, 'look');",
+"author": "projector",
+"run": "run-d290",
+"card": "w20",
 "other": null
 }
 ],
@@ -28500,6 +28520,26 @@
 "run": "run-d290",
 "card": "j17",
 "other": null
+},
+{
+"id": "wt_eb61c25cb7",
+"kind": "consequence",
+"text": "ripple: cares.receives(ayam.state); cares.set('state', 'shey you get');",
+"code": "cares.receives(ayam.state); cares.set('state', 'shey you get');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_d6ef2a9891",
+"kind": "consequence",
+"text": "ripple: cares.receives(ayam.neurons); cares.set('neurons', 'form the basis of people’s minds');",
+"code": "cares.receives(ayam.neurons); cares.set('neurons', 'form the basis of people’s minds');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
 }
 ],
 "delegiwa": [
@@ -28605,108 +28645,89 @@
 "card": "j18",
 "other": null
 }
+],
+"ayam": [
+{
+"id": "wt_c01d7f1865",
+"kind": "consequence",
+"text": "ripple: ayam.receives(queen.state); ayam.set('state', 'shey you get, go juss dey hear something');",
+"code": "ayam.receives(queen.state); ayam.set('state', 'shey you get, go juss dey hear something');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_7ad430d4db",
+"kind": "consequence",
+"text": "ripple: ayam.receives(god.neurons); ayam.set('neurons', 'form the basis of people’s minds');",
+"code": "ayam.receives(god.neurons); ayam.set('neurons', 'form the basis of people’s minds');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+}
+],
+"tomi": [
+{
+"id": "wt_92dd1393d2",
+"kind": "state",
+"text": "Tomi setages 99. (state-only)",
+"code": "tomi.setage('99');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+}
+],
+"nickyminaj": [
+{
+"id": "wt_6f36614da2",
+"kind": "state",
+"text": "Nickyminaj enters the world in the compound as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as nickyminaj) (strong)",
+"code": "nickyminaj.appear('compound');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+}
+],
+"stairs": [
+{
+"id": "wt_7ccebe4a1d",
+"kind": "state",
+"text": "Stairs setnumstepses 44. (state-only)",
+"code": "stairs.setnumsteps('44');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+}
+],
+"boombox": [
+{
+"id": "wt_fca3bbce0d",
+"kind": "state",
+"text": "Boombox setbrands arabaribiti. (state-only)",
+"code": "boombox.setbrand('arabaribiti');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": null
+},
+{
+"id": "wt_af34b02781",
+"kind": "state",
+"text": "boombox and arabaribiti are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "boombox.setbrand(arabaribiti);",
+"author": "cos",
+"run": "run-d290",
+"card": "j19",
+"other": "arabaribiti"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_e066808bbb",
-"ts": "2026-12-21T07:16:17-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('cricket', 'ensure that your will only be');",
-"text": "ripple: play.receives(cold.play); play.set('cricket', 'ensure that your will only be');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j76"
-},
-{
-"id": "wt_87e4970c63",
-"ts": "2026-12-21T07:35:46-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(yorubbbygehinny.awa); africans.set('play', 'trauma everywhere! yorubbbygehinny, of us kuku dey hustle seniorboys');",
-"text": "ripple: africans.receives(yorubbbygehinny.awa); africans.set('play', 'trauma everywhere! yorubbbygehinny, of us kuku dey hustle seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j77"
-},
-{
-"id": "wt_881bd1ee40",
-"ts": "2026-12-21T07:35:46-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(kitchen.htc); africans.set('bta', 'kitchen, wondafoo story');",
-"text": "ripple: africans.receives(kitchen.htc); africans.set('bta', 'kitchen, wondafoo story');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j77"
-},
-{
-"id": "wt_fe0fc4136f",
-"ts": "2026-12-21T07:35:46-0500",
-"a": null,
-"b": "cold",
-"code": "cold.receives(africans.bta); cold.set('play', 'kitchen, of us kuku dey hustle seniorboys, wondafoo story');",
-"text": "ripple: cold.receives(africans.bta); cold.set('play', 'kitchen, of us kuku dey hustle seniorboys, wondafoo story');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j77"
-},
-{
-"id": "wt_58f08ea133",
-"ts": "2026-12-21T07:35:46-0500",
-"a": null,
-"b": "play",
-"code": "play.receives(cold.play); play.set('africans', 'kitchen, of us kuku dey hustle seniorboys');",
-"text": "ripple: play.receives(cold.play); play.set('africans', 'kitchen, of us kuku dey hustle seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j77"
-},
-{
-"id": "wt_c1d8e4cd58",
-"ts": "2026-12-21T07:35:46-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(play.lead); africans.set('bta', 'have to lead this your people, wondafoo story');",
-"text": "ripple: africans.receives(play.lead); africans.set('bta', 'have to lead this your people, wondafoo story');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j77"
-},
-{
-"id": "wt_694b449248",
-"ts": "2026-12-21T07:35:46-0500",
-"a": null,
-"b": "africans",
-"code": "africans.receives(seniorboys.bta); africans.set('care', 'tell his seniorboys, of us kuku dey hustle seniorboys');",
-"text": "ripple: africans.receives(seniorboys.bta); africans.set('care', 'tell his seniorboys, of us kuku dey hustle seniorboys');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j77"
-},
-{
-"id": "wf_29a3ce97ce",
-"ts": "2026-12-21T07:36:15-0500",
-"a": "dailyloud",
-"b": "problem",
-"code": "dailyloud.interactwith(problem){ problem.receives(dailyloud.b); }",
-"text": "The problem now remembers the dailyloud: Dailyloud enters the world in the yard as an object that acts on the scene (what it does.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
-{
-"id": "wf_2929682505",
-"ts": "2026-12-21T07:50:13-0500",
-"a": "bta",
-"b": "sessy",
-"code": "bta.interactwith(sessy){ sessy.receives(bta.envelope); sessy.remembers(bisola, 'brown envelope'); }",
-"text": "The sessy leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6"
-},
 {
 "id": "wt_701474f12e",
 "ts": "2026-12-22T05:40:59-0500",
@@ -29047,6 +29068,105 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j18"
+},
+{
+"id": "wt_ff08dfd620",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "african",
+"code": "african.receives(mama.return); african.set('return', 'want return line');",
+"text": "ripple: african.receives(mama.return); african.set('return', 'want return line');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_2ebfa24c9a",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "country",
+"code": "country.receives(african.return); country.set('return', 'want return line');",
+"text": "ripple: country.receives(african.return); country.set('return', 'want return line');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_2009a5d4d0",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "god",
+"code": "god.receives(country.return); god.set('country', 'want return line, people noh dey suffer like this');",
+"text": "ripple: god.receives(country.return); god.set('country', 'want return line, people noh dey suffer like this');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_c01d7f1865",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "ayam",
+"code": "ayam.receives(queen.state); ayam.set('state', 'shey you get, go juss dey hear something');",
+"text": "ripple: ayam.receives(queen.state); ayam.set('state', 'shey you get, go juss dey hear something');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_eb61c25cb7",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "cares",
+"code": "cares.receives(ayam.state); cares.set('state', 'shey you get');",
+"text": "ripple: cares.receives(ayam.state); cares.set('state', 'shey you get');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_1d1b5acfae",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "mama",
+"code": "mama.receives(cares.state); mama.set('ayam', 'shey you get, god says ayam');",
+"text": "ripple: mama.receives(cares.state); mama.set('ayam', 'shey you get, god says ayam');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_7ad430d4db",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "ayam",
+"code": "ayam.receives(god.neurons); ayam.set('neurons', 'form the basis of people’s minds');",
+"text": "ripple: ayam.receives(god.neurons); ayam.set('neurons', 'form the basis of people’s minds');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_d6ef2a9891",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "cares",
+"code": "cares.receives(ayam.neurons); cares.set('neurons', 'form the basis of people’s minds');",
+"text": "ripple: cares.receives(ayam.neurons); cares.set('neurons', 'form the basis of people’s minds');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
+},
+{
+"id": "wt_1cbe19f595",
+"ts": "2026-12-23T07:38:52-0500",
+"a": null,
+"b": "mama",
+"code": "mama.receives(cares.neurons); mama.set('neurons', 'form the basis of people’s minds, god says ayam');",
+"text": "ripple: mama.receives(cares.neurons); mama.set('neurons', 'form the basis of people’s minds, god says ayam');",
+"author": "cos",
+"run": "run-d290",
+"card": "j19"
 }
 ],
 "memories": [
@@ -29150,5 +29270,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-22T23:48:49-0500"
+"updated": "2026-12-23T07:39:31-0500"
 }

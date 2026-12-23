@@ -74294,7 +74294,7 @@
   },
   "run-d290": {
    "forked_from": null,
-   "head": "dd574cabf8",
+   "head": "afad6e9a96",
    "commits": [
     {
      "id": "dbca4cb55a",
@@ -76050,11 +76050,11 @@
      }
     },
     {
-     "id": "dd574cabf8",
+     "id": "98d188d1db",
      "parent": "32a02571bf",
      "branch": "run-d290",
      "job": "j19",
-     "at": "2026-12-23T07:36:58-0500",
+     "at": "2026-12-23T07:38:51-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -76098,9 +76098,270 @@
         "code": "person.rest('king');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_87faa5e218",
+        "object": "person",
+        "kind": "func_call",
+        "code": "person.rest('emphasizing');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_94b0bc7cb5",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(wife, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_87faa5e218"
+       },
+       {
+        "id": "wt_40478755aa",
+        "object": "amhaih",
+        "kind": "func_call",
+        "code": "amhaih.hears(wife, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_87faa5e218"
+       },
+       {
+        "id": "wt_fd34d3768b",
+        "object": "eddie",
+        "kind": "func_call",
+        "code": "eddie.hears(wife, 'rest');",
+        "scope": "ripple",
+        "cause_id": "wt_87faa5e218"
+       },
+       {
+        "id": "wt_6098d07937",
+        "object": "person",
+        "kind": "state",
+        "code": "person.rest('emphasizing');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_dcd417c151",
+        "object": "mama",
+        "kind": "state",
+        "code": "mama.hide(return);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_ff08dfd620",
+        "object": "african",
+        "kind": "consequence",
+        "code": "african.receives(mama.return); african.set('return', 'want return line');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2ebfa24c9a",
+        "object": "country",
+        "kind": "consequence",
+        "code": "country.receives(african.return); country.set('return', 'want return line');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2009a5d4d0",
+        "object": "god",
+        "kind": "consequence",
+        "code": "god.receives(country.return); god.set('country', 'want return line, people noh dey suffer like this');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_befce00773",
+        "object": "queen",
+        "kind": "state",
+        "code": "queen.receives(god.country);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c01d7f1865",
+        "object": "ayam",
+        "kind": "consequence",
+        "code": "ayam.receives(queen.state); ayam.set('state', 'shey you get, go juss dey hear something');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_eb61c25cb7",
+        "object": "cares",
+        "kind": "consequence",
+        "code": "cares.receives(ayam.state); cares.set('state', 'shey you get');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1d1b5acfae",
+        "object": "mama",
+        "kind": "consequence",
+        "code": "mama.receives(cares.state); mama.set('ayam', 'shey you get, god says ayam');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_c7787cf404",
+        "object": "god",
+        "kind": "state",
+        "code": "god.break(neurons);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7ad430d4db",
+        "object": "ayam",
+        "kind": "consequence",
+        "code": "ayam.receives(god.neurons); ayam.set('neurons', 'form the basis of people’s minds');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d6ef2a9891",
+        "object": "cares",
+        "kind": "consequence",
+        "code": "cares.receives(ayam.neurons); cares.set('neurons', 'form the basis of people’s minds');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1cbe19f595",
+        "object": "mama",
+        "kind": "consequence",
+        "code": "mama.receives(cares.neurons); mama.set('neurons', 'form the basis of people’s minds, god says ayam');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_92dd1393d2",
+        "object": "tomi",
+        "kind": "state",
+        "code": "tomi.setage('99');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_6f36614da2",
+        "object": "nickyminaj",
+        "kind": "state",
+        "code": "nickyminaj.appear('compound');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_7ccebe4a1d",
+        "object": "stairs",
+        "kind": "state",
+        "code": "stairs.setnumsteps('44');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_bdf7bf9f95",
+        "object": "man",
+        "kind": "state",
+        "code": "man.jump('4');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_fca3bbce0d",
+        "object": "boombox",
+        "kind": "state",
+        "code": "boombox.setbrand('arabaribiti');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_af34b02781",
+        "object": "boombox",
+        "kind": "state",
+        "code": "boombox.setbrand(arabaribiti);",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 5,
+      "facts_total": 28,
+      "functions": [
+       {
+        "func": "god.break",
+        "title": "god.break(neurons)",
+        "op": "call"
+       },
+       {
+        "func": "mama.hide",
+        "title": "mama.hide(return)",
+        "op": "define"
+       },
+       {
+        "func": "queen.receives",
+        "title": "queen.receives(god.country)",
+        "op": "define"
+       }
+      ],
+      "instances": [
+       [
+        "neurons",
+        "Thing"
+       ],
+       [
+        "return",
+        "Thing"
+       ],
+       [
+        "godcountry",
+        "Thing"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "afad6e9a96",
+     "parent": "98d188d1db",
+     "branch": "run-d290",
+     "job": "j20",
+     "at": "2026-12-23T07:39:05-0500",
+     "genre": "rising",
+     "beat": "now",
+     "diff": {
+      "facts": [
+       {
+        "id": "wt_8ac42978ff",
+        "object": "object",
+        "kind": "func_call",
+        "code": "object.look('king');",
+        "scope": "own",
+        "cause_id": null
+       },
+       {
+        "id": "wt_ef7ef32d85",
+        "object": "african",
+        "kind": "func_call",
+        "code": "african.hears(json_life_subject, 'look');",
+        "scope": "ripple",
+        "cause_id": "wt_8ac42978ff"
+       },
+       {
+        "id": "wt_3ec98c6093",
+        "object": "amhaih",
+        "kind": "func_call",
+        "code": "amhaih.hears(json_life_subject, 'look');",
+        "scope": "ripple",
+        "cause_id": "wt_8ac42978ff"
+       },
+       {
+        "id": "wt_54b3ac888f",
+        "object": "eddie",
+        "kind": "func_call",
+        "code": "eddie.hears(json_life_subject, 'look');",
+        "scope": "ripple",
+        "cause_id": "wt_8ac42978ff"
+       }
+      ],
+      "facts_total": 4,
       "functions": [],
       "instances": []
      }
@@ -76143,8 +76404,8 @@
   "run-17efb0": "cc95dc0540",
   "run-6fb0c0": "f8c715df73",
   "run-78af48": "20b34434e4",
-  "run-d290": "dd574cabf8"
+  "run-d290": "afad6e9a96"
  },
- "commits": 620,
- "updated": "2026-12-23T07:37:03-05:00"
+ "commits": 621,
+ "updated": "2026-12-23T07:40:36-05:00"
 }
