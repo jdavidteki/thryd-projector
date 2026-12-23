@@ -20042,16 +20042,6 @@
 ],
 "car": [
 {
-"id": "wf_7f3a65afd9",
-"kind": "consequence",
-"text": "The car leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "sports_ball.interactwith(car){ car.receives(sports_ball.envelope); car.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j6",
-"other": "sports_ball"
-},
-{
 "id": "wt_d6df534d92",
 "kind": "func_call",
 "text": "The customer typed car.setlocation(j16.getlocation().offset(15)).time(j16.gettime().offset(twoweeks)); on run-17efb0 j16. It came back: The car is now 15 km past the border barrier, on the far side, along the road through the border crossing, Fri 13 Nov 2026 18:40 WAT: 15 km further along the road through the border crossing from j16 (the truck line at the border barrier, Fri 30 Oct 2026 18:40 WAT), 2 weeks after j16. Open thread: nothing schedules it back; if the agenda's own timeline ever reaches that day it is there, if not it stays out there.. Implementation: function car(){\n  // setlocation(15 km (no unit typed: km, the everyday reading for a car)).time(2 weeks) saved once, read back forever\n  return {\"location\": \"15 km past the border barrier, on the far side, along the road through the border crossing\", \"time\": \"2026-11-13T18:40\"};\n}. car now has car.setlocation as a method on this agenda, and it can be called again.",
@@ -20080,6 +20070,26 @@
 "run": "run-d290",
 "card": "j6",
 "other": null
+},
+{
+"id": "wt_bcfb89680c",
+"kind": "state",
+"text": "Car setcolours green. (state-only)",
+"code": "car.setcolour('green');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": null
+},
+{
+"id": "wt_61abbb0432",
+"kind": "state",
+"text": "car and green are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "car.setcolour(green);",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": "green"
 }
 ],
 "hon_ibinabo_kemefa": [
@@ -21878,16 +21888,6 @@
 ],
 "man": [
 {
-"id": "wt_8d3acf78cf",
-"kind": "state",
-"text": "Man sets fully: dat the man is not well",
-"code": "man.set('fully', 'dat the man is not well, man is going to kee me');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j52",
-"other": null
-},
-{
 "id": "wt_a49f7c2e01",
 "kind": "state",
 "text": "Man give gowan: to gowan slap that oda man",
@@ -21925,6 +21925,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_853b00a7da",
+"kind": "state",
+"text": "Man receives orishirishi.gowan.",
+"code": "man.receives(orishirishi.gowan);",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
 "other": null
 }
 ],
@@ -24178,16 +24188,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_5dc6d568a6",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=car:Thing) from j47).",
-"code": "abeokutakodes.hears(pain_suffering_figure, 'rest');",
-"author": "projector",
-"run": "run-fa5946",
-"card": "w48",
-"other": null
-},
-{
 "id": "wt_11ee6235a7",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because titi.listen(where=music:Place) from j51).",
@@ -24225,6 +24225,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w16",
+"other": null
+},
+{
+"id": "wt_bef047fae1",
+"kind": "state",
+"text": "Abeokutakodes sets ywa: man",
+"code": "abeokutakodes.set('ywa', 'man');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
 "other": null
 }
 ],
@@ -25644,26 +25654,6 @@
 ],
 "pastor": [
 {
-"id": "wt_facc70fe2c",
-"kind": "state",
-"text": "Pastor mend summon: summon the grace to mend them",
-"code": "pastor.mend(summon);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j52",
-"other": null
-},
-{
-"id": "wt_b617a6ee09",
-"kind": "state",
-"text": "Pastor interacts with play.",
-"code": "pastor.interactwith(play);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j53",
-"other": null
-},
-{
 "id": "wt_61ee3a8081",
 "kind": "func_call",
 "text": "Someone at the projector tapped the cut4 and called pastor.interactwith(act=play:Action) from j21 from its agenda run-78af48, first seated in run-78af48 j45.",
@@ -25692,6 +25682,26 @@
 "run": "run-78af48",
 "card": "j59",
 "other": "play"
+},
+{
+"id": "wt_c2dcff9739",
+"kind": "state",
+"text": "Pastor setmoods angry. (state-only)",
+"code": "pastor.setmood('angry');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": null
+},
+{
+"id": "wt_fb3775d30c",
+"kind": "state",
+"text": "pastor and angry are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "pastor.setmood(angry);",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": "angry"
 }
 ],
 "vagina": [
@@ -28056,16 +28066,6 @@
 ],
 "orishirishi": [
 {
-"id": "wt_89cf88434f",
-"kind": "consequence",
-"text": "ripple: orishirishi.receives(transition.king); orishirishi.set('king', 'like king sunny adé’s performances');",
-"code": "orishirishi.receives(transition.king); orishirishi.set('king', 'like king sunny adé’s performances');",
-"author": "cos",
-"run": "run-d290",
-"card": "j18",
-"other": null
-},
-{
 "id": "wt_6ab9187127",
 "kind": "consequence",
 "text": "ripple: orishirishi.receives(principality.woman); orishirishi.set('woman', 'woman. dat was my granny seniorboys');",
@@ -28103,6 +28103,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j20",
+"other": null
+},
+{
+"id": "wt_cda1acba97",
+"kind": "consequence",
+"text": "ripple: orishirishi.receives(abeokutakodes.ywa); orishirishi.set('gods', 'man');",
+"code": "orishirishi.receives(abeokutakodes.ywa); orishirishi.set('gods', 'man');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
 "other": null
 }
 ],
@@ -28735,31 +28745,57 @@
 "card": "j19",
 "other": "arabaribiti"
 }
+],
+"gowan": [
+{
+"id": "wt_8df652e710",
+"kind": "consequence",
+"text": "ripple: gowan.receives(man.gowan); gowan.set('gowan', 'doing man can');",
+"code": "gowan.receives(man.gowan); gowan.set('gowan', 'doing man can');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": null
+}
+],
+"breeze": [
+{
+"id": "wt_6afee58ad0",
+"kind": "state",
+"text": "Breeze setspeeds 34. (state-only)",
+"code": "breeze.setspeed('34');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": null
+}
+],
+"worshipsession": [
+{
+"id": "wt_27d64a84cc",
+"kind": "state",
+"text": "Worshipsession setdurations 30. (state-only)",
+"code": "worshipsession.setduration('30');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": null
+}
+],
+"funkeakindele": [
+{
+"id": "wt_a3b33a938f",
+"kind": "state",
+"text": "Funkeakindele enters the world in the compound as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as funkeakindele) (strong)",
+"code": "funkeakindele.appear('compound');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_c3d4b945f9",
-"ts": "2026-12-22T07:30:46-0500",
-"a": null,
-"b": "glow",
-"code": "glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
-"text": "ripple: glow.receives(orishirishi.paused); glow.set('paused', 'but we know you.” she paused');",
-"author": "cos",
-"run": "run-d290",
-"card": "j13"
-},
-{
-"id": "wt_4e05f85b2b",
-"ts": "2026-12-22T07:30:46-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
-"text": "ripple: orishirishi.receives(oyinboman.gods); orishirishi.set('gods', 'sugar + needs = god\\'s wholeness');",
-"author": "cos",
-"run": "run-d290",
-"card": "j13"
-},
 {
 "id": "wt_0c276ff5a0",
 "ts": "2026-12-22T07:30:46-0500",
@@ -29177,6 +29213,28 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j20"
+},
+{
+"id": "wt_cda1acba97",
+"ts": "2026-12-23T07:57:49-0500",
+"a": null,
+"b": "orishirishi",
+"code": "orishirishi.receives(abeokutakodes.ywa); orishirishi.set('gods', 'man');",
+"text": "ripple: orishirishi.receives(abeokutakodes.ywa); orishirishi.set('gods', 'man');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21"
+},
+{
+"id": "wt_8df652e710",
+"ts": "2026-12-23T07:57:49-0500",
+"a": null,
+"b": "gowan",
+"code": "gowan.receives(man.gowan); gowan.set('gowan', 'doing man can');",
+"text": "ripple: gowan.receives(man.gowan); gowan.set('gowan', 'doing man can');",
+"author": "cos",
+"run": "run-d290",
+"card": "j21"
 }
 ],
 "memories": [
@@ -29280,5 +29338,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-23T07:48:44-0500"
+"updated": "2026-12-23T07:58:12-0500"
 }
