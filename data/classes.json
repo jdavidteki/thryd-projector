@@ -30,7 +30,7 @@
     "hide"
    ],
    "instances": 73,
-   "arg_instances": 37,
+   "arg_instances": 38,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -112,8 +112,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1174,
-   "arg_instances": 674,
+   "instances": 1178,
+   "arg_instances": 676,
    "parent": null,
    "chain": [
     "Thing"
@@ -4618,6 +4618,17 @@
    "cue": "default",
    "first_run": "run-d290",
    "first_job": "j10",
+   "source": "typed",
+   "runs": [
+    "run-d290"
+   ],
+   "tweets": []
+  },
+  "dearwhitepeople": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-d290",
+   "first_job": "j18",
    "source": "typed",
    "runs": [
     "run-d290"
@@ -9680,6 +9691,7 @@
    "source": "pick",
    "runs": [
     "run-ff3591",
+    "run-d290",
     "run-78af48"
    ],
    "tweets": []
@@ -12664,12 +12676,13 @@
    "tweets": []
   },
   "oliviapope": {
-   "class": "Person",
-   "cue": "on stage: character",
-   "first_run": "run-merge-m1",
-   "first_job": null,
-   "source": "stage",
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-d290",
+   "first_job": "j18",
+   "source": "typed",
    "runs": [
+    "run-d290",
     "run-merge-m1"
    ],
    "tweets": []
@@ -13686,6 +13699,17 @@
      "year": "2026"
     }
    ]
+  },
+  "politics": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-d290",
+   "first_job": "j18",
+   "source": "pick",
+   "runs": [
+    "run-d290"
+   ],
+   "tweets": []
   },
   "popsmoke": {
    "class": "Thing",
@@ -18178,6 +18202,17 @@
     }
    ]
   },
+  "typed": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-d290",
+   "first_job": "j18",
+   "source": "pick",
+   "runs": [
+    "run-d290"
+   ],
+   "tweets": []
+  },
   "typedomestic": {
    "class": "Thing",
    "cue": "default",
@@ -19121,6 +19156,17 @@
    "source": "typed",
    "runs": [
     "run-b70200"
+   ],
+   "tweets": []
+  },
+  "woman": {
+   "class": "Person",
+   "cue": "word",
+   "first_run": "run-d290",
+   "first_job": "j18",
+   "source": "pick",
+   "runs": [
+    "run-d290"
    ],
    "tweets": []
   },
@@ -26903,6 +26949,30 @@
     "pick"
    ],
    [
+    "woman",
+    "Person",
+    "j18",
+    "pick"
+   ],
+   [
+    "king",
+    "Thing",
+    "j18",
+    "pick"
+   ],
+   [
+    "politics",
+    "Thing",
+    "j18",
+    "pick"
+   ],
+   [
+    "typed",
+    "Thing",
+    "j18",
+    "pick"
+   ],
+   [
     "angry",
     "Feeling",
     "j5",
@@ -26972,6 +27042,18 @@
     "oldflamebysdc",
     "Thing",
     "j17",
+    "typed"
+   ],
+   [
+    "oliviapope",
+    "Thing",
+    "j18",
+    "typed"
+   ],
+   [
+    "dearwhitepeople",
+    "Thing",
+    "j18",
     "typed"
    ]
   ],
@@ -29861,6 +29943,9 @@
   "textyng.give": "give(what: Thing)",
   "orishirishi.setsize": "setsize(what: Thing)",
   "oyinboman.break": "break(what: Thing)",
+  "music.break": "break(what: Thing)",
+  "music.hide": "hide(what: Thing)",
+  "orishirishi.appear": "appear(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -30125,6 +30210,7 @@
     "man",
     "match",
     "money",
+    "music",
     "office",
     "omo",
     "orishirishi",
@@ -31180,5 +31266,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-22T23:31:27-05:00"
+ "updated": "2026-12-22T23:48:55-05:00"
 }
