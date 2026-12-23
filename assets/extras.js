@@ -114,7 +114,7 @@ let wdUserPause=false; // v669: the lock-screen/media-key pause is respected by 
 let mode='off', au=null, want=false, waitTap=false, tries=0, si=0, retryT=0, credit=null, lyr=null, lifeRow=null, lifePepu=null;
 let ylist=null, ybase='', ybag=[], ysong=null, yfail=0, ylrc=[], yreq=0;
 let talkFadeCur=null;
-let talkLists={talking:null, rain:null}, talkCur=null, talkRecents={talking:[], rain:[]}, talkHold=0, talkHoldUntil=0, talkTok=0, talkFails=0, talkPrev=null, talkWatch=0, talkBurst=0, talkBad=new Set(), talkSlow={}, talkFadeAt=0, _oggOk=null, talkNextClip=null, talkHanding=false, talkPre=null;
+let talkLists={talking:null, rain:null}, talkCur=null, talkRecents={talking:[], rain:[]}, talkHold=0, talkHoldUntil=0, talkTok=0, talkFails=0, talkPrev=null, talkWatch=0, talkBurst=0, talkBad=new Set(), talkSlow={}, talkFadeAt=0, _oggOk=null, talkNextClip=null, talkHanding=false, talkPre=null, talkSpare=null;
 function normSet(x){ const a=Array.isArray(x)?x:String(x==null?'':x).split(/[+,|\s]+/); const out={}; a.forEach(m=>{ m=String(m||'').trim(); if(m==='market') m='talking'; if(PRIO.indexOf(m)>=0) out[m]=1; }); return PRIO.filter(m=>out[m]); }
 const primaryOf=s=>PRIO.find(m=>s.indexOf(m)>=0)||'off';
 function savedSet(){ if(LAYER) return [LAYER]; const m=savedMode();
@@ -510,7 +510,7 @@ function talkClearWatch(){ if(talkWatch){clearTimeout(talkWatch); talkWatch=0;} 
 function talkArmHold(){ talkClearHold(); const tok=talkTok;
   const ms=(clipCfg().minHold+Math.random()*(clipCfg().maxHold-clipCfg().minHold))*1000*(TYT.on?3:1);
   talkHoldUntil=Date.now()+ms;
-  talkHold=setTimeout(()=>{talkHold=0; if(tok===talkTok&&want&&isClipMode()){ if(document.hidden) return talkLoopHidden(); talkNext(false);} }, ms); }
+  talkHold=setTimeout(()=>{talkHold=0; if(tok===talkTok&&want&&isClipMode()){ talkNext(false);} }, ms); }
 function talkMarkSlow(clip, a){ const u=(clip&&clip.url)||(a&&a.src)||''; if(u) talkSlow[u]=Date.now()+10*60*1000; talkFails++; talkBurst++; } // slow/hung (not 404): rest the clip for 10 min instead of banning it
 function talkMarkBad(clip, a){ const u=(clip&&clip.url)||(a&&a.src)||''; if(u) talkBad.add(u); talkFails++; talkBurst++; }
 function talkOnHeard(el){ if(!isClipMode()||!el) return; talkFails=0; talkBurst=0; RC.heardAt=Date.now(); talkClearWatch(); if(!talkHold) talkArmHold(); talkArmNext(); rainEarly(el); talkEarly(el); }
@@ -595,46 +595,48 @@ function talkPlay(fromTap){ const tok=++talkTok; const go=()=>{
       talkMarkBad(clip,a); return talkNext(true); }); };
   return go(); }
 function talkDirectOk(c){ return !!(c&&talkUsable(c)&&c.url&&!c.yt&&!c.embed); } // hidden play: direct <audio> only (no YouTube / iframe / embed)
-function talkDropPre(){ if(talkPre&&talkPre!==au){ try{ talkPre.pause(); if(talkPre.removeAttribute) talkPre.removeAttribute('src'); }catch(e){} } talkPre=null; }
-function talkArmNext(){ if(!want||!isClipMode()||document.hidden||TYT.on||TYT.pending) return; if(!talkNextClip||!talkDirectOk(talkNextClip)){ talkNextClip=talkPick(); } }
-function talkPreload(){ if(!want||!isClipMode()||document.hidden||TYT.on||TYT.pending) return;
+function talkPark(el){ if(!el||el===au) return;
+  try{ el.pause(); el.loop=false; }catch(e){}
+  if(!talkSpare&&el!==talkPre){ talkSpare=el; return; }
+  if(el!==talkSpare){ try{ if(el.removeAttribute) el.removeAttribute('src'); }catch(e){} } }
+function talkDropPre(){ if(talkPre&&talkPre!==au) talkPark(talkPre); talkPre=null; }
+function talkArmNext(){ if(!want||!isClipMode()||TYT.on||TYT.pending) return; if(!talkNextClip||!talkDirectOk(talkNextClip)){ talkNextClip=talkPick(); } }
+function talkPreload(){ if(!want||!isClipMode()||TYT.on||TYT.pending) return;
   talkArmNext(); const clip=talkNextClip; if(!clip||!clip.url) return;
   if(talkPre&&talkPre._clipUrl===clip.url) return;
   talkDropPre();
-  const a=new Audio(); a.preload='auto'; a._clipUrl=clip.url; a.src=clip.url; a.volume=QUIET; try{ a.muted=false; }catch(e){}
+  const a=(talkSpare&&talkSpare!==au)?talkSpare:new Audio(); if(a===talkSpare) talkSpare=null;
+  a.preload='auto'; a.loop=false; a._clipUrl=clip.url; a._early=false; a.src=clip.url; a.volume=QUIET; try{ a.muted=false; }catch(e){}
   const off=()=>{ const t=talkOffset(clip,a); if(t>0){ try{ a.currentTime=t; }catch(e){} } };
   if(a.readyState>=1) off(); else if(a.addEventListener) a.addEventListener('loadedmetadata', off, {once:true});
   try{ a.load(); }catch(e){}
   talkPre=a; if(document.body&&document.body.appendChild&&!a.parentNode) document.body.appendChild(a); }
-function talkWarm(){ if(!talkPre||document.hidden||!want||!isClipMode()||!talkPre.paused) return;
+function talkWarm(){ if(!talkPre||!want||!isClipMode()||!talkPre.paused) return;
   try{ talkPre.muted=false; if(!(+talkPre.volume>=QUIET)) talkPre.volume=QUIET; }catch(e){}
   try{ const p=talkPre.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
 function talkEarly(el){ if(!isClipMode()||!want||waitTap||!el||el!==au||TYT.on||TYT.pending) return;
+  if(el.loop&&!(talkCur&&talkCur.live)){ try{ el.loop=false; }catch(e){} }
   const dur=+el.duration, ct=+el.currentTime||0, known=isFinite(dur)&&dur>0, left=known?dur-ct:Infinity;
-  if(document.hidden){
-    if(el._early||(el.loop&&!(talkCur&&talkCur.live))) return; // v686: a hidden clip loops, it is never swapped on a timer
-    const holdDue=!!(talkHoldUntil&&Date.now()>=talkHoldUntil);
-    if(!holdDue&&!(known&&left<=0.8&&left>0)) return;
-    el._early=true; talkAdoptSync(null, holdDue?'hidden hold early':'hidden early'); return; }
-  // v750: Yoki-style preload, warm, and equal-power early bleed for both people talking and rain while visible
+  // v752: Yoki-style preload, warm, and equal-power early bleed for both people talking and rain — visible AND screen-off (no more hidden single-clip loop)
   const cfg=clipCfg(), preEnd=cfg.preEnd||8, prep=cfg.prep||22, warm=cfg.warm||3;
   const holdLeft=talkHoldUntil?Math.max(0,(talkHoldUntil-Date.now())/1000):Infinity;
+  const holdDue=!!(talkHoldUntil&&Date.now()>=talkHoldUntil);
   const rem=Math.min(left, holdLeft);
   if(rem<=prep){ if(!talkPre) talkPreload(); if(talkPre&&rem<=preEnd+warm&&rem>preEnd+0.35) talkWarm(); }
-  if(el._early||!known) return;
-  if(left<=preEnd+0.35&&left>0.05&&Date.now()-talkFadeAt>=2500){ el._early=true; talkNext(false); } }
-// v686 (Jesuye 5 Dec 2026 2:43 AM EST "people talking also stops when i leave the screen everytime"): ROOT CAUSE = every hidden rotation (the 60-120 s hold, a clip ending,
-// the watchdog) changed <audio>.src and had to fetch a NEW recording from a third-party CDN (freesound, archive.org, Commons) while the page was hidden. For a moment
-// nothing is audible, and Android Chrome then drops the page's background-audio priority and freezes it, so the new clip never starts (yoki survives because its next song is
-// pre-resolved on one fast host). Fix: a hidden page never swaps clips on its own; the playing element loops (gapless, no network), and the next clip starts only when the
-// page is visible again. Live streams are the exception (they cannot loop and never end). A media-key "next" still swaps on the same element.
+  if(el._early) return;
+  const nearEnd=known&&left<=preEnd+0.35&&left>0.05;
+  if((holdDue||nearEnd)&&Date.now()-talkFadeAt>=2500){ el._early=true; talkNext(false); } }
+// v752 (Jesuye 23 Dec 2026 3:14 PM EST "on screen off the rain sounds going in to one another stops and just keeps playing the same sound on a loop. fix for people talking too"):
+// v686 had locked hidden clips to a.loop=true to avoid cold CDN stalls. Now both rain and people talking keep preloading and reusing unlocked ping-pong decks (talkSpare)
+// while screen-off so clips keep equal-power crossfading into one another; if a strict mobile browser rejects the second element while hidden, talkAdoptSync falls back
+// cleanly on the same playing element with a.loop=false and a gentle fade-in (never stuck looping one sound).
 function talkLoopHidden(){ if(!want||!isClipMode()||!document.hidden) return false; const a=au; if(!a||!(a.src||(a.getAttribute&&a.getAttribute('src')))) return false;
-  if(talkCur&&talkCur.live) return false;
-  try{ a.loop=true; a.muted=false; a._shadow=false; if(!(+a.volume>=QUIET)) a.volume=bedVol(); }catch(e){}
-  if(a.paused&&!wdUserPause){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+  try{ a.loop=false; a.muted=false; a._shadow=false; if(!(+a.volume>=QUIET)) a.volume=bedVol(); }catch(e){}
+  if(a.paused&&!a.ended&&!wdUserPause){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+  talkArmNext(); if(!talkHold) talkArmHold();
   return true; }
 function talkLoopOff(){ const a=au; if(a&&a.loop&&isClipMode()){ try{ a.loop=false; }catch(e){} } }
-function talkAdoptSync(clip, why){ // v683: same already-playing element, no second Audio, no YouTube, no awaited fetch, no seek — safe while hidden
+function talkAdoptSync(clip, why){ // same already-playing element fallback when a second Audio is blocked or old clip already ended — never locks a.loop=true
   if(!want||!isClipMode()) return false;
   if(TYT.on||TYT.pending) ytHandoff(why||'hidden adopt');
   clip=clip||talkNextClip;
@@ -642,27 +644,27 @@ function talkAdoptSync(clip, why){ // v683: same already-playing element, no sec
   if(!talkDirectOk(clip)) return false;
   const a=au; if(!a) return false; // never new Audio() while hidden: a fresh element cannot play()
   const tok=++talkTok; talkHanding=true; talkNextClip=null; talkCur=clip; talkClearHold(); talkClearWatch(); talkDropPre();
-  if(talkPrev&&talkPrev!==a){ try{ talkPrev.pause(); if(talkPrev.removeAttribute) talkPrev.removeAttribute('src'); }catch(e){} talkPrev=null; }
+  if(talkPrev&&talkPrev!==a){ talkPark(talkPrev); talkPrev=null; }
   if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(e){} }
   try{ a.loop=false; a.preload='auto'; a.muted=false; a._shadow=false; a._early=false; }catch(e){}
-  a.volume=bedVol();
+  a.volume=QUIET;
   a.src=clip.url;
   try{ a.currentTime=0; }catch(e){} // real browsers reset this on src change; the handoff must not seek to an in-point
   wdTrackEl(a); a._wdPlaying=true;
   try{ if(navigator.mediaSession) navigator.mediaSession.playbackState='playing'; }catch(e){}
-  try{ a.loop=!!(document.hidden&&!clip.live); }catch(e){} // v686: a hidden clip loops until the page is visible
   waitTap=false; muted=false; show(); setCredit(); setSession(); // v684: setCredit after muted=false so the badge is not left display:none
   let ok=true;
-  try{ const p=a.play(); if(p&&p.then) p.then(()=>{ talkHanding=false; if(tok!==talkTok||!want||!isClipMode()) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); talkArmHold(); talkArmNext(); }).catch(e=>{ talkHanding=false; if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,a); }); }
+  const fadeInSecs=Math.min(3, clipCfg().firstFade||2);
+  try{ const p=a.play();
+    talkFade(a, bedVol(), fadeInSecs, null, null);
+    if(p&&p.then) p.then(()=>{ talkHanding=false; if(tok!==talkTok||!want||!isClipMode()) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); talkArmHold(); talkArmNext(); }).catch(e=>{ talkHanding=false; if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,a); }); }
   catch(e){ talkHanding=false; if(e&&e.name==='NotAllowedError') played(e,true); else talkMarkBad(clip,a); ok=false; }
   talkArmHold(); talkArmNext(); return ok; }
 function talkNext(hard, noYt){ if(!want||!isClipMode()) return;
-  if(document.hidden){ // v683: same already-playing element; no YouTube, no second Audio, no awaited fetch, no seek
-    if(TYT.on||TYT.pending) ytHandoff('hidden next');
-    if(talkBurst>=(clipCfg().burst||12)){ talkBurst=0; talkBad.clear(); talkSlow={}; }
-    return talkAdoptSync(null,'hidden next'); }
   const tok=++talkTok; talkClearWatch();
-  if(talkBurst>=(clipCfg().burst||12)) return talkAfterBurst(()=>{ if(tok===talkTok||true) return talkNext(hard); });
+  if(talkBurst>=(clipCfg().burst||12)){
+    if(document.hidden){ talkBurst=0; talkBad.clear(); talkSlow={}; }
+    else return talkAfterBurst(()=>{ if(tok===talkTok||true) return talkNext(hard); }); }
   if(!noYt&&ytWant(hard)) return ytStart(tok, hard); // v671: visible tab only; falls back to direct audio on any failure
   if(TYT.on||TYT.pending){ if(TYT.on&&au){ try{ au.volume=0; }catch(e){} } ytStop(); } // leaving YouTube: the shadow is unmuted at 0 and faded out by the crossfade below
   const usePre=(talkNextClip&&talkDirectOk(talkNextClip));
@@ -674,34 +676,42 @@ function talkNext(hard, noYt){ if(!want||!isClipMode()) return;
   let incoming=(talkPre&&talkPre._clipUrl===clip.url)?talkPre:null;
   if(incoming) talkPre=null; else talkDropPre();
   const adoptSame=()=>{ if(tok!==talkTok||!want||!isClipMode()) return;
+    if(document.hidden&&au) return talkAdoptSync(clip, 'hidden fallback');
     talkCur=clip; const a=au||mkAudio(); a.loop=false; a._early=false; a.src=clip.url; a.volume=bedVol(); try{ a.muted=false; a._shadow=false; }catch(e){}
     if(a.readyState>=1) applyOff(a); else if(a.addEventListener) a.addEventListener('loadedmetadata',()=>applyOff(a),{once:true});
     wdTrackEl(a); a._wdPlaying=false; talkArmPlayWatch(clip,a,tok);
     let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
-    return Promise.resolve(p).then(()=>{ if(tok!==talkTok) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); talkArmNext(); })
+    return Promise.resolve(p).then(()=>{ if(tok!==talkTok) return; waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,a,tok); talkArmHold(); talkArmNext(); })
       .catch(e=>{ if(e&&e.name==='NotAllowedError') return played(e,true); talkMarkBad(clip,a); return talkHandleErr(e,hard); }); };
   // v670: nothing to crossfade out of -> reuse the user-unlocked `au` directly.
   const old=au, oldPlaying=!!(old&&!old.ended&&!old.paused&&(old.src||(old.getAttribute&&old.getAttribute('src'))));
-  if(typeof requestAnimationFrame!=='function'||!oldPlaying){ if(incoming&&incoming!==au){ try{ incoming.pause(); incoming.removeAttribute('src'); }catch(e){} } return adoptSame(); }
-  if(!incoming){ incoming=new Audio(); incoming.preload='auto'; incoming.src=clip.url; incoming.volume=QUIET;
+  if(typeof requestAnimationFrame!=='function'||!oldPlaying){ if(incoming&&incoming!==au) talkPark(incoming); return adoptSame(); }
+  if(!incoming){ incoming=(talkSpare&&talkSpare!==old)?talkSpare:new Audio(); if(incoming===talkSpare) talkSpare=null;
+    incoming.preload='auto'; incoming.loop=false; incoming._clipUrl=clip.url; incoming.src=clip.url; incoming.volume=QUIET;
     if(incoming.addEventListener) incoming.addEventListener('loadedmetadata',()=>applyOff(incoming),{once:true}); }
-  if(!(+incoming.volume>0)) incoming.volume=QUIET; try{ incoming.muted=false; incoming._shadow=false; incoming._early=false; }catch(e){}
+  if(!(+incoming.volume>0)) incoming.volume=QUIET; try{ incoming.loop=false; incoming.muted=false; incoming._shadow=false; incoming._early=false; }catch(e){}
   wdTrackEl(incoming); talkWire(incoming); talkArmPlayWatch(clip,incoming,tok);
   const fadeSecs=talkFadeSecs(old, hard);
-  if(talkPrev&&talkPrev!==old&&talkPrev!==incoming){ try{ talkPrev.pause(); if(talkPrev.removeAttribute) talkPrev.removeAttribute('src'); }catch(e){} }
-  talkCur=clip; talkPrev=(old&&old!==incoming)?old:null; au=incoming;
-  show(); setCredit(); setSession();
-  // v750: start equal-power bleed immediately (like Yoki v681) so outgoing fades smoothly into incoming with zero gap
-  talkFade(incoming, bedVol(), fadeSecs, ()=>{
-    if(tok!==talkTok) return; if(talkPrev&&talkPrev!==incoming){ try{talkPrev.pause(); if(talkPrev.removeAttribute) talkPrev.removeAttribute('src');}catch(e){} }
-    talkPrev=null; show(); setCredit(); setSession(); talkArmStartWatch(clip,incoming,tok); talkArmNext(); }, old);
+  if(talkPrev&&talkPrev!==old&&talkPrev!==incoming){ talkPark(talkPrev); talkPrev=null; }
+  const startFade=()=>{
+    talkCur=clip; talkPrev=(old&&old!==incoming)?old:null; au=incoming;
+    show(); setCredit(); setSession();
+    // v750/v752: equal-power bleed so outgoing fades smoothly into incoming with zero gap (visible and screen-off)
+    talkFade(incoming, bedVol(), fadeSecs, ()=>{
+      if(tok!==talkTok) return;
+      if(talkPrev&&talkPrev!==incoming){ talkPark(talkPrev); }
+      talkPrev=null; show(); setCredit(); setSession(); talkArmStartWatch(clip,incoming,tok); talkArmHold(); talkArmNext(); }, old); };
+  const hiddenDeferred=!!(document.hidden&&incoming.paused);
+  if(!hiddenDeferred) startFade();
   let p; try{p=incoming.play();}catch(e){p=Promise.reject(e);}
-  return Promise.resolve(p).then(()=>{ if(tok!==talkTok||!want||!isClipMode()){ try{incoming.pause();}catch(e){} return; }
+  return Promise.resolve(p).then(()=>{ if(tok!==talkTok||!want||!isClipMode()){ talkPark(incoming); return; }
+    if(hiddenDeferred) startFade();
     waitTap=false; muted=false; show(); setCredit(); setSession(); talkArmStartWatch(clip,incoming,tok);
-  }).catch(e=>{ if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(x){} }
-    try{ incoming.pause(); if(incoming.removeAttribute) incoming.removeAttribute('src'); }catch(x){}
+  }).catch(e=>{ if(!hiddenDeferred&&talkFadeCur){ try{ talkFadeCur.finish(); }catch(x){} }
+    talkPark(incoming);
     if(old&&old!==incoming) au=old; talkPrev=null;
     if(e&&e.name==='NotAllowedError'){ if(au&&tok===talkTok) return adoptSame(); return played(e,true); }
+    if(document.hidden&&au&&tok===talkTok) return talkAdoptSync(clip, 'hidden error fallback');
     talkMarkBad(clip,incoming); return talkHandleErr(e,hard); }); }
 
 // ---------- v671 YouTube people talking (IFrame Player API). Only while the tab is visible; never on the first start (that one is direct
@@ -790,7 +800,7 @@ function ytHandoff(why){ if(!TYT.on&&!TYT.pending) return; const wasOn=TYT.on; c
   if(!wasOn||!want||!isClipMode()) return; const a=au;
   if(a&&(a.src||(a.getAttribute&&a.getAttribute('src')))){ if(shadow) talkCur=shadow; try{ a.muted=false; a._shadow=false; a.volume=bedVol(); }catch(e){}
     if(a.paused){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>talkNext(true,true)); }catch(e){ talkNext(true,true); } }
-    talkTok++; talkClearHold(); talkArmHold(); talkLoopHidden(); show(); setCredit(); setSession(); try{ console.info(mode+': '+why+' -> direct audio'); }catch(e){} return; }
+    try{ a.loop=false; }catch(e){} talkTok++; talkClearHold(); talkArmHold(); talkArmNext(); show(); setCredit(); setSession(); try{ console.info(mode+': '+why+' -> direct audio'); }catch(e){} return; }
   talkNext(true,true); }
 // v675: every way of leaving the page runs the same synchronous, gesture-free routine on the already-unlocked element (no rAF, no new Audio, no deferred play)
 function bgKeep(why){ if(!want) return;
@@ -805,14 +815,10 @@ function bgKeep(why){ if(!want) return;
   if(!isClipMode()) return;
   if(TYT.on||TYT.pending) ytHandoff(why);
   else if(au&&(au.src||(au.getAttribute&&au.getAttribute('src')))){
-    if(talkFadeCur){ try{ talkFadeCur.finish(); }catch(e){} }
-    if(talkPrev&&talkPrev!==au){ try{ talkPrev.pause(); if(talkPrev.removeAttribute) talkPrev.removeAttribute('src'); }catch(e){} talkPrev=null; }
-    talkDropPre();
-    const a=au; try{ a.muted=false; a._shadow=false; if(!(+a.volume>=QUIET)||(+a.volume<.05&&!(SPEECH&&window.speechSynthesis&&speechSynthesis.speaking))) a.volume=bedVol(); }catch(e){}
+    const a=au; try{ a.loop=false; a.muted=false; a._shadow=false; if(!talkFadeCur&&(!(+a.volume>=QUIET)||(+a.volume<.05&&!(SPEECH&&window.speechSynthesis&&speechSynthesis.speaking)))) a.volume=bedVol(); }catch(e){}
     if(a.ended&&!wdUserPause) talkAdoptSync(null, why||'hidden ended');
     else if(a.paused&&!a.ended&&!wdUserPause){ try{ const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
-    else talkArmNext();
-    if(document.hidden) talkLoopHidden(); } // v686: loop, never swap, while hidden
+    talkArmNext(); if(!talkHold) talkArmHold(); } // v752: keep blending clips on screen-off instead of looping one clip
   try{ setSession(); }catch(e){} }
 try{ addEventListener('visibilitychange',()=>{ if(document.hidden) bgKeep('tab hidden'); else if(want&&(isClipMode()||mode==='brown')){ if(isClipMode()) talkLoopOff(); if(mode==='brown'&&au){ try{ au.loop=true; }catch(e){} } if(au&&au.paused&&!au.ended&&!wdUserPause&&(au.src||'')){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} } try{ show(); setCredit(); setSession(); }catch(e){} } },{passive:true}); }catch(e){}
 try{ addEventListener('pagehide',()=>bgKeep('pagehide'),{passive:true}); addEventListener('freeze',()=>bgKeep('freeze'),{passive:true});
@@ -916,7 +922,7 @@ function start(fromTap){ want=true; wdUserPause=false; if(mode==='brown'){ if(re
   const st=lofiSt(); a.src=st.urls[tries%st.urls.length]+(tries?('?r='+Date.now()):''); a.volume=(window.speechSynthesis&&speechSynthesis.speaking)?LOFI.duck:LOFI.vol;
   let p; try{p=a.play();}catch(e){p=Promise.reject(e);}
   return Promise.resolve(p).then(()=>{waitTap=false; muted=false; show(); setCredit();}).catch(e=>played(e,fromTap)); }
-function stop(){ want=false; waitTap=false; tries=0; yfail=0; yokiClear(); talkTok++; talkCur=null; talkNextClip=null; talkHanding=false; talkDropPre(); rcStop(); if(TYT.on||TYT.pending||TYT.player) ytStop(); TYT.shadow=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
+function stop(){ want=false; waitTap=false; tries=0; yfail=0; yokiClear(); talkTok++; talkCur=null; talkNextClip=null; talkHanding=false; talkDropPre(); if(talkSpare&&talkSpare!==au){ try{talkSpare.pause(); if(talkSpare.removeAttribute) talkSpare.removeAttribute('src');}catch(e){} } talkSpare=null; rcStop(); if(TYT.on||TYT.pending||TYT.player) ytStop(); TYT.shadow=null; talkClearHold(); talkClearWatch(); talkStopExtra(); if(retryT){clearTimeout(retryT);retryT=0;} brownStop(); if(au){ try{au.pause(); au.removeAttribute('src'); au.load();}catch(e){} }
   muted=true; ylrc=[]; yreq++; ytok++; try{ if(window.thrydYokiDJ&&window.thrydYokiDJ.setActive) window.thrydYokiDJ.setActive(false); }catch(e){} if(credit) credit.className='off'; if(lyr){lyr.className='off'; lyr.textContent='';} try{ setLifePepu(false); }catch(e){} setSession(); }
 function setMode(m, fromTap, inSet){ if(m==='market') m='talking'; if(MODES.indexOf(m)<0) m='off'; if(!inSet&&!LAYER){ SET=m==='off'?[]:[m]; syncLayers(); } stop(); TYT.fails=0; RD.direct=null; RD.yt=null; RD.local=null; mode=m; save(m); show();
   if(m==='off'){ if(window.speechSynthesis) speechSynthesis.cancel(); gate.classList.add('off'); return Promise.resolve(); }
