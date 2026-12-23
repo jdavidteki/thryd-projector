@@ -2874,16 +2874,6 @@
 ],
 "chair": [
 {
-"id": "wf_d92bd9b8e9",
-"kind": "consequence",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_nov.interactwith(chair){ chair.receives(notnotnotnotyn_nov.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6",
-"other": "notnotnotnotyn_nov"
-},
-{
 "id": "wf_35ecb6802e",
 "kind": "consequence",
 "text": "The chair now remembers the reverse poverty capital: Someone at the projector saw the reverse poverty capital gets tangled up with the bird.",
@@ -2912,6 +2902,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wt_689f4288e9",
+"kind": "func_call",
+"text": "The chair hears it (because yoruba.break(who=oyinboman:Person) from j28).",
+"code": "chair.hears(onomatopeia_people_figure, 'break');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
 },
 {
 "id": "wt_d7412f0d94",
@@ -12354,16 +12354,6 @@
 ],
 "person": [
 {
-"id": "wt_d3b80854dd",
-"kind": "state",
-"text": "Person stops for king: a pause in what they were doing. (strong)",
-"code": "person.rest('king');",
-"author": "cos",
-"run": "run-d290",
-"card": "j19",
-"other": null
-},
-{
 "id": "wt_87faa5e218",
 "kind": "func_call",
 "text": "Someone at the projector tapped the wife and called person.rest(what=emphasizing:Thing) from j15, first seated in run-788e05 j4.",
@@ -12401,6 +12391,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j29",
+"other": null
+},
+{
+"id": "wt_48548d8095",
+"kind": "func_call",
+"text": "Someone at the projector tapped the wife and called person.rest(what=caresstate:Thing) from j26, first seated in run-788e05 j4.",
+"code": "person.rest('caresstate');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
 "other": null
 }
 ],
@@ -13536,36 +13536,6 @@
 ],
 "ahan": [
 {
-"id": "wt_b873542933",
-"kind": "func_call",
-"text": "The ahan hears it (because once.kill(what=errors:Thing) from j52).",
-"code": "ahan.hears(cut7, 'kill');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w64",
-"other": null
-},
-{
-"id": "wt_aa6ce7af7b",
-"kind": "func_call",
-"text": "The ahan hears it (because bumbum.what()).",
-"code": "ahan.hears(person, 'what');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w65",
-"other": null
-},
-{
-"id": "wt_ecf1c90df4",
-"kind": "func_call",
-"text": "The ahan hears it (because adaora.write(where=generation:Place) from j71).",
-"code": "ahan.hears(does_mean_figure, 'write');",
-"author": "projector",
-"run": "run-cf203b",
-"card": "w79",
-"other": null
-},
-{
 "id": "wt_aa6fe92493",
 "kind": "func_call",
 "text": "The ahan hears it (because once.kill(what=errors:Thing) from j52).",
@@ -13584,6 +13554,36 @@
 "run": "run-788e05",
 "card": "w5",
 "other": null
+},
+{
+"id": "wt_3e85285fde",
+"kind": "func_call",
+"text": "Someone at the projector tapped the old men see figure and called ahan.wayayou(what=orishirishishrine:Thing) from j29 from its safe, first seated in run-cf203b j14.",
+"code": "ahan.wayayou('orishirishishrine');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_1930b13ec3",
+"kind": "state",
+"text": "Ahan wayayous orishirishishrine. (state-only)",
+"code": "ahan.wayayou('orishirishishrine');",
+"author": "cos",
+"run": "run-d290",
+"card": "j30",
+"other": null
+},
+{
+"id": "wt_7606db83d0",
+"kind": "state",
+"text": "ahan and orishirishishrine are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "ahan.wayayou('orishirishishrine');",
+"author": "cos",
+"run": "run-d290",
+"card": "j30",
+"other": "orishirishishrine"
 }
 ],
 "believe": [
@@ -23060,6 +23060,26 @@
 "run": "run-17efb0",
 "card": "j18",
 "other": null
+},
+{
+"id": "wt_7a033d360a",
+"kind": "func_call",
+"text": "Someone at the projector tapped the onomatopeia people figure and called yoruba.break(who=oyinboman:Person) from j28 from its safe, first seated in run-17efb0 j18.",
+"code": "yoruba.break('oyinboman');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_b4b034ffc2",
+"kind": "state",
+"text": "Yoruba breaks oyinboman: it is damaged and stays that way. (light)",
+"code": "yoruba.break('oyinboman');",
+"author": "cos",
+"run": "run-d290",
+"card": "j30",
+"other": null
 }
 ],
 "sheep_scene_figure": [
@@ -24208,36 +24228,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_bef047fae1",
-"kind": "state",
-"text": "Abeokutakodes sets ywa: man",
-"code": "abeokutakodes.set('ywa', 'man');",
-"author": "cos",
-"run": "run-d290",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_ec1ddda4f6",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because cell_phone.interactwith(what=orishirishi:Thing) from j27).",
-"code": "abeokutakodes.hears(cell_phone, 'interactwith');",
-"author": "projector",
-"run": "run-d290",
-"card": "w28",
-"other": null
-},
-{
-"id": "wt_ffddcd134d",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=caresstate:Thing) from j26).",
-"code": "abeokutakodes.hears(pastor, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w29",
-"other": null
-},
-{
 "id": "wt_d52a888ae5",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(oyinboman.shrine); abeokutakodes.set('ywa', '- and yet lagos is smelling');",
@@ -24252,6 +24242,36 @@
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because bird.interactwith(what=orishirishishrine:Thing) from j29).",
 "code": "abeokutakodes.hears(bird, 'interactwith');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_cd016e21e3",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because ahan.wayayou(what=orishirishishrine:Thing) from j29).",
+"code": "abeokutakodes.hears(old_men_see_figure, 'wayayou');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_b9e47104c1",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=caresstate:Thing) from j26).",
+"code": "abeokutakodes.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_f13e120eb8",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because yoruba.break(who=oyinboman:Person) from j28).",
+"code": "abeokutakodes.hears(onomatopeia_people_figure, 'break');",
 "author": "projector",
 "run": "run-d290",
 "card": "w30",
@@ -24526,36 +24546,6 @@
 ],
 "african": [
 {
-"id": "wt_ff08dfd620",
-"kind": "consequence",
-"text": "ripple: african.receives(mama.return); african.set('return', 'want return line');",
-"code": "african.receives(mama.return); african.set('return', 'want return line');",
-"author": "cos",
-"run": "run-d290",
-"card": "j19",
-"other": null
-},
-{
-"id": "wt_ef7ef32d85",
-"kind": "func_call",
-"text": "The african hears it (because object.look(what=king:Thing) from j18).",
-"code": "african.hears(json_life_subject, 'look');",
-"author": "projector",
-"run": "run-d290",
-"card": "w20",
-"other": null
-},
-{
-"id": "wt_487fa56274",
-"kind": "func_call",
-"text": "The african hears it (because cell_phone.interactwith(what=orishirishi:Thing) from j27).",
-"code": "african.hears(cell_phone, 'interactwith');",
-"author": "projector",
-"run": "run-d290",
-"card": "w28",
-"other": null
-},
-{
 "id": "wt_7abf4c23c7",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=caresstate:Thing) from j26).",
@@ -24570,6 +24560,36 @@
 "kind": "func_call",
 "text": "The african hears it (because bird.interactwith(what=orishirishishrine:Thing) from j29).",
 "code": "african.hears(bird, 'interactwith');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_600efe6165",
+"kind": "func_call",
+"text": "The african hears it (because ahan.wayayou(what=orishirishishrine:Thing) from j29).",
+"code": "african.hears(old_men_see_figure, 'wayayou');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_a6b28074f0",
+"kind": "func_call",
+"text": "The african hears it (because person.rest(what=caresstate:Thing) from j26).",
+"code": "african.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_32ae6b1208",
+"kind": "func_call",
+"text": "The african hears it (because yoruba.break(who=oyinboman:Person) from j28).",
+"code": "african.hears(onomatopeia_people_figure, 'break');",
 "author": "projector",
 "run": "run-d290",
 "card": "w30",
@@ -28220,26 +28240,6 @@
 ],
 "amhaih": [
 {
-"id": "wt_40478755aa",
-"kind": "func_call",
-"text": "The amhaih hears it (because person.rest(what=emphasizing:Thing) from j15).",
-"code": "amhaih.hears(wife, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w19",
-"other": null
-},
-{
-"id": "wt_3ec98c6093",
-"kind": "func_call",
-"text": "The amhaih hears it (because object.look(what=king:Thing) from j18).",
-"code": "amhaih.hears(json_life_subject, 'look');",
-"author": "projector",
-"run": "run-d290",
-"card": "w20",
-"other": null
-},
-{
 "id": "wt_957de4750b",
 "kind": "func_call",
 "text": "The amhaih hears it (because cell_phone.interactwith(what=orishirishi:Thing) from j27).",
@@ -28264,6 +28264,26 @@
 "kind": "func_call",
 "text": "The amhaih hears it (because bird.interactwith(what=orishirishishrine:Thing) from j29).",
 "code": "amhaih.hears(bird, 'interactwith');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_f40df8713b",
+"kind": "func_call",
+"text": "The amhaih hears it (because ahan.wayayou(what=orishirishishrine:Thing) from j29).",
+"code": "amhaih.hears(old_men_see_figure, 'wayayou');",
+"author": "projector",
+"run": "run-d290",
+"card": "w30",
+"other": null
+},
+{
+"id": "wt_5f9f254659",
+"kind": "func_call",
+"text": "The amhaih hears it (because person.rest(what=caresstate:Thing) from j26).",
+"code": "amhaih.hears(wife, 'rest');",
 "author": "projector",
 "run": "run-d290",
 "card": "w30",
@@ -29660,5 +29680,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-23T10:19:25-0500"
+"updated": "2026-12-23T10:20:27-0500"
 }
