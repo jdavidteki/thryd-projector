@@ -2926,36 +2926,6 @@
 ],
 "cell_phone": [
 {
-"id": "wf_d9deb7e018",
-"kind": "consequence",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "two.interactwith(cell_phone){ cell_phone.receives(two.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
-"id": "wf_155c53001f",
-"kind": "consequence",
-"text": "The cell phone leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "true.interactwith(cell_phone){ cell_phone.receives(true.envelope); cell_phone.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
-"id": "wt_37fdff3ca0",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject and called cell_phone.interactwith(what=lifemid:Thing) from j22, first seated in run-ff3591 j16.",
-"code": "cell_phone.interactwith('lifemid');",
-"author": "projector",
-"run": "run-78af48",
-"card": "w78",
-"other": null
-},
-{
 "id": "wt_b8f186ede2",
 "kind": "state",
 "text": "Cell_phone interactwiths the middle of a life. (light)",
@@ -2964,6 +2934,36 @@
 "run": "run-78af48",
 "card": "j78",
 "other": null
+},
+{
+"id": "wt_ec575507e8",
+"kind": "func_call",
+"text": "Someone at the projector tapped the cell phone and called cell_phone.interactwith(what=orishirishi:Thing) from j27, first seated in run-ff3591 j16.",
+"code": "cell_phone.interactwith('orishirishi');",
+"author": "projector",
+"run": "run-d290",
+"card": "w28",
+"other": null
+},
+{
+"id": "wt_b5b59a71bb",
+"kind": "state",
+"text": "Cell_phone interactwiths orishirishi. (light)",
+"code": "cell_phone.interactwith('orishirishi');",
+"author": "cos",
+"run": "run-d290",
+"card": "j28",
+"other": null
+},
+{
+"id": "wt_98632d98c3",
+"kind": "state",
+"text": "cell_phone and orishirishi are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "cell_phone.interactwith('orishirishi');",
+"author": "cos",
+"run": "run-d290",
+"card": "j28",
+"other": "orishirishi"
 },
 {
 "id": "wt_775c701ecb",
@@ -24208,16 +24208,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_11ee6235a7",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because titi.listen(where=music:Place) from j51).",
-"code": "abeokutakodes.hears(laptop, 'listen');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
 "id": "wt_330f9e5698",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=rubochi:Thing) from j52).",
@@ -24255,6 +24245,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j21",
+"other": null
+},
+{
+"id": "wt_ec1ddda4f6",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because cell_phone.interactwith(what=orishirishi:Thing) from j27).",
+"code": "abeokutakodes.hears(cell_phone, 'interactwith');",
+"author": "projector",
+"run": "run-d290",
+"card": "w28",
 "other": null
 }
 ],
@@ -24526,16 +24526,6 @@
 ],
 "african": [
 {
-"id": "wt_a52305e0bc",
-"kind": "func_call",
-"text": "The african hears it (because person.rest(what=electric:Thing) from j14).",
-"code": "african.hears(omo_mummy_figure, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_7596947dd3",
 "kind": "func_call",
 "text": "The african hears it (because person.rest(what=king:Thing) from j18).",
@@ -24573,6 +24563,16 @@
 "author": "projector",
 "run": "run-d290",
 "card": "w20",
+"other": null
+},
+{
+"id": "wt_487fa56274",
+"kind": "func_call",
+"text": "The african hears it (because cell_phone.interactwith(what=orishirishi:Thing) from j27).",
+"code": "african.hears(cell_phone, 'interactwith');",
+"author": "projector",
+"run": "run-d290",
+"card": "w28",
 "other": null
 }
 ],
@@ -28220,16 +28220,6 @@
 ],
 "amhaih": [
 {
-"id": "wt_d0b5c793f0",
-"kind": "func_call",
-"text": "The amhaih hears it (because person.rest(what=electric:Thing) from j14).",
-"code": "amhaih.hears(bird, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w15",
-"other": null
-},
-{
 "id": "wt_50eaa69913",
 "kind": "func_call",
 "text": "The amhaih hears it (because person.rest(what=electric:Thing) from j14).",
@@ -28267,6 +28257,16 @@
 "author": "projector",
 "run": "run-d290",
 "card": "w20",
+"other": null
+},
+{
+"id": "wt_957de4750b",
+"kind": "func_call",
+"text": "The amhaih hears it (because cell_phone.interactwith(what=orishirishi:Thing) from j27).",
+"code": "amhaih.hears(cell_phone, 'interactwith');",
+"author": "projector",
+"run": "run-d290",
+"card": "w28",
 "other": null
 }
 ],
@@ -29616,5 +29616,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-23T09:40:07-0500"
+"updated": "2026-12-23T10:06:56-0500"
 }
