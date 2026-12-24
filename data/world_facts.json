@@ -3776,16 +3776,6 @@
 ],
 "bowl": [
 {
-"id": "wf_109ee5c2e8",
-"kind": "consequence",
-"text": "The bowl now remembers the clock: The clock hears it (because titi.listen(where=image:Place) from j14).",
-"code": "clock.interactwith(bowl){ bowl.receives(clock.something); }",
-"author": "cos",
-"run": "run-10dc",
-"card": "w24",
-"other": "clock"
-},
-{
 "id": "wt_27970b51d2",
 "kind": "func_call",
 "text": "Someone at the projector saw the bowl meets the ubkd.",
@@ -3823,6 +3813,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j31",
+"other": null
+},
+{
+"id": "wt_cf35f6be1b",
+"kind": "consequence",
+"text": "ripple: bowl.receives(temptation.anyway); bowl.set('anyway', 'answers (which aren’t swaying my way)');",
+"code": "bowl.receives(temptation.anyway); bowl.set('anyway', 'answers (which aren’t swaying my way)');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j32",
 "other": null
 }
 ],
@@ -23248,16 +23248,6 @@
 ],
 "temptation": [
 {
-"id": "wt_b63dd9faeb",
-"kind": "consequence",
-"text": "ripple: temptation.receives(author.acknowledge); temptation.set('acknowledge', 'to also want to acknowledge hauwa');",
-"code": "temptation.receives(author.acknowledge); temptation.set('acknowledge', 'to also want to acknowledge hauwa');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j25",
-"other": null
-},
-{
 "id": "wt_689a97ea58",
 "kind": "consequence",
 "text": "With the cooler shut beside it, the envelope on the desk stays unopened; nobody reaches past a shut cooler to take it.",
@@ -23295,6 +23285,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j30",
+"other": null
+},
+{
+"id": "wt_d093533433",
+"kind": "state",
+"text": "Temptation receives add.love.",
+"code": "temptation.receives(add.love);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j32",
 "other": null
 }
 ],
@@ -29179,17 +29179,6 @@
 },
 "consequences": [
 {
-"id": "wt_cda1acba97",
-"ts": "2026-12-23T07:57:49-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(abeokutakodes.ywa); orishirishi.set('gods', 'man');",
-"text": "ripple: orishirishi.receives(abeokutakodes.ywa); orishirishi.set('gods', 'man');",
-"author": "cos",
-"run": "run-d290",
-"card": "j21"
-},
-{
 "id": "wt_8df652e710",
 "ts": "2026-12-23T07:57:49-0500",
 "a": null,
@@ -29617,6 +29606,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j27"
+},
+{
+"id": "wt_cf35f6be1b",
+"ts": "2026-12-24T07:15:01-0500",
+"a": null,
+"b": "bowl",
+"code": "bowl.receives(temptation.anyway); bowl.set('anyway', 'answers (which aren’t swaying my way)');",
+"text": "ripple: bowl.receives(temptation.anyway); bowl.set('anyway', 'answers (which aren’t swaying my way)');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j32"
 }
 ],
 "memories": [
@@ -29720,5 +29720,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-24T07:11:45-0500"
+"updated": "2026-12-24T07:15:41-0500"
 }

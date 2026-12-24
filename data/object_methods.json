@@ -65881,7 +65881,8 @@
    "object": "temptation",
    "method": "receives",
    "args": [
-    "bicycle_scene.envelope"
+    "bicycle_scene.envelope",
+    "add.love"
    ],
    "runs": [
     "run-6fb0c0"
@@ -65894,8 +65895,29 @@
     "emoji": "📯",
     "at": "2026-12-07T01:01:54-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "temptation.receives(add.love)",
+     "emoji": "🐠",
+     "arg": "add.love",
+     "run": "run-6fb0c0",
+     "job": "j32",
+     "tweets": [],
+     "consequence": "What just happened: You lean over the stone balustrade from the neighbouring veranda as Eleanor draws Rachel past the orchids toward the koi pond.",
+     "consequence_job": "j33",
+     "resolved": "temptation.receives(what=addlove:Thing) from j32",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "addlove",
+       "from_run": "run-6fb0c0",
+       "from_job": "j32",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "temptation.receives(bicycle_scene.envelope)",
      "emoji": "📯",
@@ -65940,35 +65962,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "cell_phone.receives",
-     "title": "cell_phone.receives(life.mid)",
-     "run": "run-ff3591",
-     "job": "j22",
-     "at": "2026-12-05T21:59:06-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "wife.receives",
-     "title": "wife.receives(bed.content)",
-     "run": "run-ff3591",
-     "job": "j21",
-     "at": "2026-12-05T21:29:36-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oiatotm.receives",
-     "title": "oiatotm.receives(bed.hard)",
-     "run": "run-ff3591",
-     "job": "j19",
-     "at": "2026-12-05T21:13:59-05:00",
+     "id": "add.receives",
+     "title": "add.receives(temptation.love)",
+     "run": "run-6fb0c0",
+     "job": "j31",
+     "at": "2026-12-24T07:09:32-05:00",
      "why": "same method"
     },
     {
      "id": "oyinboman.receives",
-     "title": "oyinboman.receives(bed.life)",
-     "run": "run-ff3591",
-     "job": "j18",
-     "at": "2026-12-05T21:00:36-05:00",
+     "title": "oyinboman.receives(orishirishi.dance)",
+     "run": "run-d290",
+     "job": "j30",
+     "at": "2026-12-24T06:42:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(orishirishi.shrine)",
+     "run": "run-d290",
+     "job": "j29",
+     "at": "2026-12-23T10:17:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.receives",
+     "title": "god.receives(cares.state)",
+     "run": "run-d290",
+     "job": "j26",
+     "at": "2026-12-23T09:00:45-05:00",
      "why": "same method"
     }
    ],
@@ -104286,10 +104308,10 @@
   ],
   "cooler_subject": [
    "cup.setname",
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -104379,8 +104401,8 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -160925,5 +160947,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-24T07:14:51-05:00"
+ "updated": "2026-12-24T07:17:45-05:00"
 }
