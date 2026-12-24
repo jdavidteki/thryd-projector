@@ -1,11 +1,11 @@
-// v756: #thryd Character Voice & Messaging Handset (DB + Archive + Logistics Math + Cast + Method Bridge)
+// v757: #thryd Character Voice & Messaging — Archive-first, Tap-to-Inspect Provenance, Simple & Classy
 (function(root){
   if (root.thrydChat) return;
 
   const PHONE_MODE = /[?&](?:phone|mobile|handset)=1\b/i.test(location.search || '');
-  const STORE_KEY = 'thryd_entity_chat_v2';
+  const STORE_KEY = 'thryd_entity_chat_v3';
 
-  // --- Nokia 3310-inspired subtle WebAudio tones (optional, silent if autoplay blocked) ---
+  // --- Subtle WebAudio tones (silent if autoplay blocked) ---
   let _actx = null;
   function tone(notes){
     try{
@@ -18,10 +18,10 @@
       let t = _actx.currentTime + 0.01;
       for (const [freq, dur, vol] of notes){
         const o = _actx.createOscillator(), g = _actx.createGain();
-        o.type = 'triangle';
+        o.type = 'sine';
         o.frequency.setValueAtTime(freq, t);
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(vol || 0.035, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(vol || 0.025, t + 0.01);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         o.connect(g); g.connect(_actx.destination);
         o.start(t); o.stop(t + dur + 0.02);
@@ -30,112 +30,128 @@
     }catch(e){}
   }
   const SFX = {
-    open:   () => tone([[659, 0.05, 0.025], [880, 0.06, 0.025]]),
-    send:   () => tone([[587, 0.045, 0.025], [784, 0.055, 0.025]]),
-    reply:  () => tone([[880, 0.06, 0.03], [1175, 0.09, 0.03]]),
-    defer:  () => tone([[440, 0.07, 0.025], [349, 0.09, 0.022]]),
-    method: () => tone([[740, 0.045, 0.025], [988, 0.065, 0.025]]),
+    open:   () => tone([[587, 0.045, 0.018], [880, 0.055, 0.018]]),
+    send:   () => tone([[523, 0.04, 0.018], [659, 0.05, 0.018]]),
+    reply:  () => tone([[659, 0.055, 0.022], [988, 0.08, 0.022]]),
+    defer:  () => tone([[440, 0.06, 0.018], [349, 0.08, 0.016]]),
+    method: () => tone([[698, 0.045, 0.018], [880, 0.06, 0.018]]),
   };
 
-  // --- Styles (crisp on both stage-white and dark stage, mobile-friendly) ---
+  // --- Simple, classy, editorial styling ---
   const CSS = document.createElement('style');
   CSS.textContent = `
-#gchat-fab{position:fixed;right:14px;bottom:14px;z-index:20500;display:flex;align-items:center;gap:6px;
-  padding:8px 12px;border-radius:999px;background:rgba(12,14,20,0.92);color:#f3f6fb;
-  border:1px solid rgba(125,211,252,0.42);box-shadow:0 8px 24px rgba(0,0,0,0.34);
-  font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;backdrop-filter:blur(8px);
-  transition:transform .12s ease,box-shadow .12s ease}
-#gchat-fab:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,0,0,0.44);border-color:#7dd3fc}
-#gchat-fab .fab-badge{display:none;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
-  background:#22c55e;color:#052e16;font:700 10px/16px monospace;text-align:center}
+#gchat-fab{position:fixed;right:16px;bottom:16px;z-index:20500;display:flex;align-items:center;gap:7px;
+  padding:9px 14px;border-radius:999px;background:rgba(15,17,22,0.92);color:#f1f5f9;
+  border:1px solid rgba(255,255,255,0.16);box-shadow:0 8px 26px rgba(0,0,0,0.28);
+  font:500 12px/1 'Inter',system-ui,-apple-system,sans-serif;letter-spacing:0.01em;cursor:pointer;
+  backdrop-filter:blur(10px);transition:transform .14s ease,border-color .14s ease}
+#gchat-fab:hover{transform:translateY(-1px);border-color:rgba(255,255,255,0.34)}
+#gchat-fab .fab-badge{display:none;min-width:16px;height:16px;padding:0 5px;border-radius:999px;
+  background:#e2e8f0;color:#0f172a;font:600 10px/16px 'JetBrains Mono',monospace;text-align:center}
 #gchat-fab .fab-badge.show{display:inline-block}
 
-#gchat{position:fixed;right:14px;bottom:14px;width:min(384px,calc(100vw - 24px));max-height:min(590px,calc(100vh - 82px));
-  display:none;flex-direction:column;background:rgba(11,13,18,0.96);color:#edf2f7;
-  border:1px solid rgba(148,163,184,0.30);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,0.58);
-  backdrop-filter:blur(14px);font:12.5px/1.42 'Inter',system-ui,-apple-system,sans-serif;z-index:21000;overflow:hidden}
+#gchat{position:fixed;right:16px;bottom:16px;width:min(392px,calc(100vw - 24px));max-height:min(600px,calc(100vh - 82px));
+  display:none;flex-direction:column;background:rgba(14,16,21,0.96);color:#eceff4;
+  border:1px solid rgba(255,255,255,0.12);border-radius:16px;box-shadow:0 22px 60px rgba(0,0,0,0.50);
+  backdrop-filter:blur(18px);font:13px/1.48 'Inter',system-ui,-apple-system,sans-serif;z-index:21000;overflow:hidden}
 #gchat.open{display:flex}
-#gchat.phone{left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(410px,calc(100vw - 16px));max-height:calc(100vh - 76px);border-radius:20px;border:2px solid rgba(125,211,252,0.45)}
-#gchat-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,0.045);border-bottom:1px solid rgba(255,255,255,0.09)}
-#gchat-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#94a3b8;box-shadow:0 0 8px currentColor}
-#gchat-dot.off_work{background:#22c55e;color:#22c55e}
-#gchat-dot.at_work{background:#f59e0b;color:#f59e0b}
-#gchat-dot.sleeping{background:#6366f1;color:#6366f1}
-#gchat-dot.in_transit{background:#fb923c;color:#fb923c}
-#gchat-dot.resting{background:#38bdf8;color:#38bdf8}
+#gchat.phone{left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(410px,calc(100vw - 16px));
+  max-height:calc(100vh - 76px);border-radius:20px;border:1px solid rgba(255,255,255,0.20)}
+
+#gchat-hd{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+#gchat-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#64748b}
+#gchat-dot.off_work{background:#34d399}
+#gchat-dot.at_work{background:#fbbf24}
+#gchat-dot.sleeping{background:#818cf8}
+#gchat-dot.in_transit{background:#fb923c}
+#gchat-dot.resting{background:#7dd3fc}
 #gchat-who{flex:1;min-width:0}
-#gchat-name{font:700 13.5px/1.2 'JetBrains Mono',ui-monospace,monospace;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gchat-sub{font:10.5px/1.25 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.gchat-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#cbd5e1;
-  border-radius:7px;padding:4px 7px;font:600 10.5px/1 'JetBrains Mono',monospace;cursor:pointer;flex:none}
-.gchat-btn:hover,.gchat-btn.on{background:rgba(125,211,252,0.20);border-color:rgba(125,211,252,0.5);color:#f0f9ff}
+#gchat-name{font:600 13.5px/1.2 'Inter',system-ui,sans-serif;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gchat-sub{font:10.5px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.gchat-btn{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;
+  border-radius:8px;padding:4px 8px;font:500 10.5px/1.1 'JetBrains Mono',monospace;cursor:pointer;flex:none}
+.gchat-btn:hover,.gchat-btn.on{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.26);color:#fff}
 
-#gchat-cast{display:none;padding:7px 10px;background:rgba(3,7,14,0.88);border-bottom:1px solid rgba(255,255,255,0.08);
-  gap:5px;flex-wrap:wrap;max-height:110px;overflow-y:auto}
+#gchat-cast{display:none;padding:8px 12px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.07);
+  gap:6px;flex-wrap:wrap;max-height:112px;overflow-y:auto}
 #gchat-cast.open{display:flex}
-.gchat-contact{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;
-  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;
-  font:10.5px/1 'JetBrains Mono',monospace;cursor:pointer}
-.gchat-contact:hover,.gchat-contact.active{background:rgba(56,189,248,0.20);border-color:rgba(125,211,252,0.55);color:#fff}
-.gchat-contact .cd{width:6px;height:6px;border-radius:50%;background:#94a3b8}
-.gchat-contact .cd.off_work{background:#22c55e}
-.gchat-contact .cd.at_work{background:#f59e0b}
-.gchat-contact .cd.sleeping{background:#6366f1}
+.gchat-contact{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);color:#cbd5e1;
+  font:10.5px/1.1 'JetBrains Mono',monospace;cursor:pointer}
+.gchat-contact:hover,.gchat-contact.active{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff}
+.gchat-contact .cd{width:6px;height:6px;border-radius:50%;background:#64748b}
+.gchat-contact .cd.off_work{background:#34d399}
+.gchat-contact .cd.at_work{background:#fbbf24}
+.gchat-contact .cd.sleeping{background:#818cf8}
 .gchat-contact .cd.in_transit{background:#fb923c}
-.gchat-contact .cd.resting{background:#38bdf8}
+.gchat-contact .cd.resting{background:#7dd3fc}
 
-#gchat-math{display:none;padding:8px 12px;background:rgba(2,6,14,0.82);border-bottom:1px solid rgba(255,255,255,0.08);
-  font:10.5px/1.45 'JetBrains Mono',ui-monospace,monospace;color:#93c5fd}
+#gchat-math{display:none;padding:9px 14px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.07);
+  font:10.5px/1.45 'JetBrains Mono',ui-monospace,monospace;color:#cbd5e1}
 #gchat-math.open{display:block}
-#gchat-math .mbar-row{display:flex;align-items:center;gap:6px;margin:2px 0}
-#gchat-math .mbar-lbl{width:76px;color:#94a3b8;flex:none}
-#gchat-math .mbar-trk{flex:1;height:5px;background:rgba(255,255,255,0.10);border-radius:3px;overflow:hidden}
-#gchat-math .mbar-fill{height:100%;background:#38bdf8;border-radius:3px}
+#gchat-math .mbar-row{display:flex;align-items:center;gap:8px;margin:2px 0}
+#gchat-math .mbar-lbl{width:72px;color:#94a3b8;flex:none}
+#gchat-math .mbar-trk{flex:1;height:4px;background:rgba(255,255,255,0.09);border-radius:2px;overflow:hidden}
+#gchat-math .mbar-fill{height:100%;background:#cbd5e1;border-radius:2px}
 #gchat-math .mbar-val{width:34px;text-align:right;color:#e2e8f0;flex:none}
-#gchat-math .mmeta{color:#94a3b8;font-size:10px;margin-top:4px}
+#gchat-math .mmeta{color:#94a3b8;font-size:10px;margin-top:5px}
 
-#gchat-methods{display:none;padding:5px 10px;gap:5px;flex-wrap:wrap;background:rgba(255,255,255,0.025);
-  border-bottom:1px solid rgba(255,255,255,0.07)}
+#gchat-methods{display:none;padding:6px 12px;gap:6px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,0.06)}
 #gchat-methods.show{display:flex}
-.gchat-mchip{font:10.5px/1 'JetBrains Mono',monospace;padding:4px 8px;border-radius:6px;
-  background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.34);color:#ddd6fe;cursor:pointer}
-.gchat-mchip:hover{background:rgba(167,139,250,0.28);color:#fff}
+.gchat-mchip{font:10.5px/1.1 'JetBrains Mono',monospace;padding:4px 8px;border-radius:6px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;cursor:pointer}
+.gchat-mchip:hover{background:rgba(255,255,255,0.10);color:#fff}
 
-#gchat-log{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:148px}
-.gchat-msg{max-width:88%;padding:8px 10px;border-radius:11px;word-wrap:break-word;white-space:pre-wrap}
-.gchat-msg.user{align-self:flex-end;background:rgba(37,99,235,0.34);border:1px solid rgba(96,165,250,0.40);color:#f0f9ff;border-bottom-right-radius:3px}
-.gchat-msg.entity{align-self:flex-start;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.13);color:#f8fafc;border-bottom-left-radius:3px}
-.gchat-msg.deferred{align-self:flex-start;background:rgba(245,158,11,0.12);border:1px dashed rgba(245,158,11,0.45);color:#fde68a;font-size:11.5px}
-.gchat-msg.sys{align-self:center;background:transparent;color:#94a3b8;font:10.5px/1.3 'JetBrains Mono',monospace;padding:2px 6px;max-width:100%;text-align:center}
-.gchat-meta{font:9.5px/1.2 'JetBrains Mono',monospace;color:#94a3b8;margin-top:4px;opacity:0.9}
-.gchat-defer-acts{display:flex;gap:6px;margin-top:6px}
-.gchat-defer-btn{font:10px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:6px;
-  background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.5);color:#fef3c7;cursor:pointer}
-.gchat-defer-btn:hover{background:rgba(245,158,11,0.38)}
+#gchat-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:156px}
+.gchat-msg{max-width:90%;padding:9px 12px;border-radius:12px;word-wrap:break-word;white-space:pre-wrap}
+.gchat-msg.user{align-self:flex-end;background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.14);color:#f8fafc;border-bottom-right-radius:3px}
+.gchat-msg.entity{align-self:flex-start;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.09);color:#f1f5f9;border-bottom-left-radius:3px;cursor:pointer;transition:border-color .14s ease,background .14s ease}
+.gchat-msg.entity:hover{border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.065)}
+.gchat-msg.deferred{align-self:flex-start;background:rgba(251,191,36,0.08);border:1px dashed rgba(251,191,36,0.35);color:#fde68a;font-size:12px}
+.gchat-msg.sys{align-self:center;background:transparent;color:#94a3b8;font:10.5px/1.35 'JetBrains Mono',monospace;padding:2px 6px;max-width:100%;text-align:center}
+.gchat-meta{font:9.5px/1.25 'JetBrains Mono',monospace;color:#8b9ab0;margin-top:5px}
 
-#gchat-quick{display:flex;gap:5px;padding:6px 10px 4px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.07)}
-.gchat-chip{font:10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:999px;
-  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;cursor:pointer}
-.gchat-chip:hover{background:rgba(125,211,252,0.18);color:#fff;border-color:rgba(125,211,252,0.42)}
-#gchat-bar{display:flex;gap:6px;padding:8px 10px;background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.08)}
-#gchat-in{flex:1;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.16);border-radius:9px;
-  color:#f8fafc;padding:7px 9px;font:12.5px/1.3 'Inter',system-ui,sans-serif;outline:none}
-#gchat-in:focus{border-color:rgba(125,211,252,0.65)}
-#gchat-send{background:#2563eb;color:#fff;border:none;border-radius:9px;padding:7px 12px;font:600 12px/1 'Inter',system-ui,sans-serif;cursor:pointer}
-#gchat-send:disabled{opacity:0.45;cursor:default}
+/* Classy tap-to-inspect provenance drawer inside a character message */
+.gchat-prov{display:none;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.10);
+  font:10.5px/1.45 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;white-space:normal}
+.gchat-msg.expanded .gchat-prov{display:block}
+.gchat-prov-hd{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:#64748b;margin:6px 0 4px}
+.gchat-prov-hd:first-child{margin-top:0}
+.gchat-prov-quote{border-left:2px solid rgba(255,255,255,0.20);padding-left:8px;margin:4px 0;color:#d6dde8;
+  font:italic 11.5px/1.42 Georgia,'Times New Roman',serif}
+.gchat-prov-tag{font:9.5px/1 'JetBrains Mono',monospace;font-style:normal;color:#64748b;margin-left:5px}
+.gchat-prov-state{font:10px/1.4 'JetBrains Mono',monospace;color:#94a3b8;margin:2px 0}
+
+.gchat-defer-acts{display:flex;gap:6px;margin-top:7px}
+.gchat-defer-btn{font:10px/1.1 'JetBrains Mono',monospace;padding:4px 8px;border-radius:6px;
+  background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.38);color:#fef3c7;cursor:pointer}
+.gchat-defer-btn:hover{background:rgba(251,191,36,0.26)}
+
+#gchat-quick{display:flex;gap:5px;padding:7px 12px 5px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.06)}
+.gchat-chip{font:10.5px/1.1 'Inter',system-ui,sans-serif;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);color:#cbd5e1;cursor:pointer}
+.gchat-chip:hover{background:rgba(255,255,255,0.10);color:#fff}
+
+#gchat-bar{display:flex;gap:7px;padding:9px 12px;border-top:1px solid rgba(255,255,255,0.08)}
+#gchat-in{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;
+  color:#f8fafc;padding:8px 10px;font:12.5px/1.3 'Inter',system-ui,sans-serif;outline:none}
+#gchat-in:focus{border-color:rgba(255,255,255,0.30)}
+#gchat-send{background:#f1f5f9;color:#0f172a;border:none;border-radius:10px;padding:8px 13px;font:600 12px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+#gchat-send:disabled{opacity:0.4;cursor:default}
+
 @media (max-width: 520px){
-  #gchat{right:8px;left:8px;width:auto;bottom:8px;max-height:70vh}
+  #gchat{right:8px;left:8px;width:auto;bottom:8px;max-height:72vh}
   #gchat-fab{right:10px;bottom:10px}
 }
 `;
   document.head.appendChild(CSS);
 
-  // --- Floating launcher button ---
+  // --- Floating launcher ---
   const FAB = document.createElement('button');
   FAB.id = 'gchat-fab';
   FAB.type = 'button';
   FAB.title = 'Message characters in the live agenda';
-  FAB.innerHTML = '<span>💬</span><span>Talk</span><span class="fab-badge" id="gchat-fab-badge">0</span>';
+  FAB.innerHTML = '<span>💬</span><span>Message</span><span class="fab-badge" id="gchat-fab-badge">0</span>';
   document.body.appendChild(FAB);
 
   // --- Handset DOM ---
@@ -147,10 +163,10 @@
       <span id="gchat-dot"></span>
       <div id="gchat-who">
         <div id="gchat-name">Character</div>
-        <div id="gchat-sub">checking world state…</div>
+        <div id="gchat-sub">listening to the world…</div>
       </div>
-      <button class="gchat-btn" id="gchat-cast-btn" title="Switch character">👥 Cast</button>
-      <button class="gchat-btn" id="gchat-math-btn" title="Show DB + logistics math">∑ Math</button>
+      <button class="gchat-btn" id="gchat-cast-btn" title="Switch character">Cast</button>
+      <button class="gchat-btn" id="gchat-math-btn" title="Logistics & DB math">∑ Math</button>
       <button class="gchat-btn" id="gchat-close" title="Close">✕</button>
     </div>
     <div id="gchat-cast"></div>
@@ -161,10 +177,10 @@
       <button class="gchat-chip" data-q="Where are you right now?">Where?</button>
       <button class="gchat-chip" data-q="What are you doing right now?">Doing?</button>
       <button class="gchat-chip" data-q="Who is with you?">Who?</button>
-      <button class="gchat-chip" data-q="Urgent — can you talk right now?">Urgent!</button>
+      <button class="gchat-chip" data-q="Urgent — can you talk right now?">Urgent</button>
     </div>
     <form id="gchat-bar">
-      <input id="gchat-in" type="text" placeholder="Message…" autocomplete="off" maxlength="400"/>
+      <input id="gchat-in" type="text" placeholder="Write to them…" autocomplete="off" maxlength="400"/>
       <button id="gchat-send" type="submit">Send</button>
     </form>
   `;
@@ -217,13 +233,12 @@
     b.classList.toggle('show', !state.open && state.unread > 0);
   }
 
-  // --- Reliable dual-path transport (backup host at 0ms in parallel with ntfy.sh) ---
+  // --- Reliable dual-path transport (0ms parallel backup host + ntfy) ---
   async function rpc(payload){
     const eid = mkId('em'), rid = eid + '-r';
     const body = Object.assign({v:1, event_id: eid, rid: rid, client_ts: new Date().toISOString()}, payload);
     const t0 = Math.floor(Date.now()/1000) - 5;
 
-    // Prefer thrydTypelinePost with kind='card' so backup host fires at 0ms in parallel!
     const post = root.thrydTypelinePost || root.thrydNtfyPost;
     if (!post) throw new Error('no_transport');
 
@@ -232,7 +247,7 @@
     let replyBase = (r && r.reply) || DG.reply || (DG.endpoint ? String(DG.endpoint).replace(/\/?$/,'') + '-r' : '');
     if (!replyBase) throw new Error('no_reply_topic');
 
-    const getter = root.thrydNtfyGet || ((u, ms)=>fetch(u, {cache:'no-store'}));
+    const getter = root.thrydNtfyGet || ((u)=>fetch(u, {cache:'no-store'}));
     const waits = [300, 600, 1000, 1500, 2200, 3200, 4500];
     for (const w of waits){
       await new Promise(res => setTimeout(res, w));
@@ -258,15 +273,15 @@
     const st = (av && av.state) || '';
     dot.className = st;
     if (!av){
-      $('gchat-sub').textContent = 'checking world state…';
+      $('gchat-sub').textContent = 'listening to the world…';
     } else {
       const clk = state.lastClock && state.lastClock.time_str ? state.lastClock.time_str : '';
       const place = av.entity_place ? (' · ' + av.entity_place) : '';
       const stLabel = st === 'at_work' ? ('at work · ' + (av.due_label || 'later'))
                     : st === 'sleeping' ? ('asleep · ' + (av.due_label || 'morning'))
                     : st === 'in_transit' ? ('moving · ' + (av.due_label || 'soon'))
-                    : st === 'resting' ? 'resting · available'
-                    : 'off work · available';
+                    : st === 'resting' ? 'resting'
+                    : 'off work';
       $('gchat-sub').textContent = stLabel + place + (clk ? (' · ' + clk) : '');
     }
   }
@@ -274,7 +289,7 @@
   function renderCast(){
     const box = $('gchat-cast');
     if (!state.cast || !state.cast.length){
-      box.innerHTML = '<span style="color:#94a3b8;font:10.5px monospace">Loading cast from world DB…</span>';
+      box.innerHTML = '<span style="color:#64748b;font:10.5px monospace">Loading cast…</span>';
       return;
     }
     box.innerHTML = '';
@@ -307,7 +322,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'gchat-mchip';
-      b.textContent = '⚡ ' + m.label;
+      b.textContent = m.label;
       b.addEventListener('click', () => runMethod(m));
       box.appendChild(b);
     }
@@ -321,11 +336,11 @@
       return;
     }
     const bars = [
-      ['P(reply)', m.p_reply, '#22c55e'],
-      ['Busy (B)', m.B, '#f59e0b'],
-      ['Bond (R)', m.R, '#38bdf8'],
-      ['Urgent (U)', m.U, '#ef4444'],
-      ['Mood (M)', (m.M + 1)/2, '#a78bfa'],
+      ['P(reply)', m.p_reply, '#34d399'],
+      ['Busy (B)', m.B, '#fbbf24'],
+      ['Bond (R)', m.R, '#7dd3fc'],
+      ['Urgent (U)', m.U, '#f87171'],
+      ['Mood (M)', ((Number(m.M)||0) + 1)/2, '#a78bfa'],
       ['Wear (W)', m.W, '#94a3b8'],
     ];
     let html = bars.map(([lbl, val, col]) => {
@@ -335,10 +350,46 @@
     const shift = av && av.shift_window ? `shift ${av.shift_window}` : '';
     const why = m.logistics_reason || (av && av.reason) || '';
     html += `<div class="mmeta">${why}${shift ? ' · ' + shift : ''}</div>`;
-    if (m.archive_hits && m.archive_hits.length){
-      html += `<div class="mmeta">archive: ${m.archive_hits.map(h => h.safe + ' (' + h.score + ')').join(', ')}</div>`;
-    }
     box.innerHTML = html;
+  }
+
+  function buildProvenanceEl(prov){
+    const wrap = document.createElement('div');
+    wrap.className = 'gchat-prov';
+    const lines = (prov && prov.archive_lines) || [];
+    const updates = (prov && prov.state_updates) || [];
+
+    if (lines.length){
+      const hd = document.createElement('div');
+      hd.className = 'gchat-prov-hd';
+      hd.textContent = 'Archive lines';
+      wrap.appendChild(hd);
+      for (const a of lines){
+        const q = document.createElement('div');
+        q.className = 'gchat-prov-quote';
+        q.textContent = '“' + (a.text || '') + '”';
+        if (a.card){
+          const tag = document.createElement('span');
+          tag.className = 'gchat-prov-tag';
+          tag.textContent = a.card;
+          q.appendChild(tag);
+        }
+        wrap.appendChild(q);
+      }
+    }
+    if (updates.length){
+      const hd2 = document.createElement('div');
+      hd2.className = 'gchat-prov-hd';
+      hd2.textContent = 'State & code';
+      wrap.appendChild(hd2);
+      for (const s of updates){
+        const row = document.createElement('div');
+        row.className = 'gchat-prov-state';
+        row.textContent = '· ' + s;
+        wrap.appendChild(row);
+      }
+    }
+    return wrap;
   }
 
   function renderThread(){
@@ -348,28 +399,43 @@
     if (!items.length){
       const d = document.createElement('div');
       d.className = 'gchat-msg sys';
-      d.textContent = `Direct line to ${state.pretty || state.entity}. Replies come from the live DB, world clock, and archive.`;
+      d.textContent = `${state.pretty || state.entity} answers from the archive, world clock, and DB. Tap any reply to see what led to it.`;
       log.appendChild(d);
       return;
     }
     for (const it of items){
       const d = document.createElement('div');
-      d.className = 'gchat-msg ' + (it.cls || it.sender || 'entity');
-      d.textContent = it.text || '';
-      if (it.meta){
+      d.className = 'gchat-msg ' + (it.cls || 'entity');
+
+      const body = document.createElement('div');
+      body.textContent = it.text || '';
+      d.appendChild(body);
+
+      const hasProv = it.cls === 'entity' && it.provenance && (
+        (it.provenance.archive_lines && it.provenance.archive_lines.length) ||
+        (it.provenance.state_updates && it.provenance.state_updates.length)
+      );
+
+      if (it.meta || hasProv){
         const sm = document.createElement('div');
         sm.className = 'gchat-meta';
-        sm.textContent = it.meta;
+        sm.textContent = [it.meta || '', hasProv ? 'tap for archive & state' : ''].filter(Boolean).join(' · ');
         d.appendChild(sm);
       }
+
+      if (hasProv){
+        d.appendChild(buildProvenanceEl(it.provenance));
+        d.addEventListener('click', () => d.classList.toggle('expanded'));
+      }
+
       if (it.cls === 'deferred'){
         const acts = document.createElement('div');
         acts.className = 'gchat-defer-acts';
         const b1 = document.createElement('button');
-        b1.type = 'button'; b1.className = 'gchat-defer-btn'; b1.textContent = '⚡ Urgent ping';
+        b1.type = 'button'; b1.className = 'gchat-defer-btn'; b1.textContent = 'Urgent ping';
         b1.onclick = () => sendMessage('URGENT — please answer right now, it cannot wait!');
         const b2 = document.createElement('button');
-        b2.type = 'button'; b2.className = 'gchat-defer-btn'; b2.textContent = '🔓 Check now';
+        b2.type = 'button'; b2.className = 'gchat-defer-btn'; b2.textContent = 'Check now';
         b2.onclick = () => refreshInbox(false);
         acts.appendChild(b1); acts.appendChild(b2);
         d.appendChild(acts);
@@ -399,20 +465,31 @@
     if (!Array.isArray(rows) || !rows.length) return;
     const mapped = [];
     for (const r of rows){
-      if (r.sender === 'user'){
-        mapped.push({cls:'user', text: r.text, meta: r.story_time || ''});
+      const isUser = r.direction === 'in' || r.sender === 'user';
+      const txt = r.body || r.text || '';
+      if (isUser){
+        mapped.push({cls:'user', text: txt, meta: r.story_time || ''});
         if (r.status === 'deferred'){
           mapped.push({
             cls:'deferred',
-            text: `⏳ Deferred (${r.logistics_state || 'busy'}) — waiting for ${r.due_story_hour ? ('~' + Math.floor(r.due_story_hour) + ':00') : 'window to open'}.`,
-            meta: 'Will auto-reply when story time moves or they clock off.'
+            text: `Deferred (${(r.availability_state || 'busy').replace('_',' ')}) — ${r.due_label || 'will answer when free'}.`,
+            meta: 'Answers automatically once story time moves or they clock off.'
           });
         }
       } else {
+        const prov = (r.math && r.math.provenance) || (r.archive_anchor ? {
+          archive_lines: [{text: r.archive_anchor, card: '', score: 0}],
+          state_updates: [
+            r.story_time ? ('clock: ' + r.story_time + (r.place ? ' · ' + r.place : '')) : '',
+            r.availability_state ? ('logistics: ' + r.availability_state.replace('_',' ')) : '',
+            r.code_line ? ('code: ' + r.code_line) : '',
+          ].filter(Boolean)
+        } : null);
         mapped.push({
           cls:'entity',
-          text: r.text,
-          meta: (r.story_time || '') + (r.logistics_state ? (' · ' + r.logistics_state) : '')
+          text: txt,
+          meta: (r.story_time || ''),
+          provenance: prov
         });
       }
     }
@@ -446,7 +523,7 @@
       }
     }catch(e){
       if (!silent){
-        $('gchat-sub').textContent = 'retrying world link…';
+        $('gchat-sub').textContent = 'reconnecting to world…';
       }
     }
   }
@@ -456,9 +533,9 @@
     state.busy = true;
     SFX.method();
     const callTxt = `${state.entity}.${m.fn}(${(m.args||[]).map(a=>JSON.stringify(a)).join(', ')})`;
-    pushLocal(state.entity, {cls:'sys', text: `⚡ Running ${callTxt}…`});
+    pushLocal(state.entity, {cls:'sys', text: `Running ${callTxt}…`});
     try{
-      const res = await rpc({
+      await rpc({
         type: 'call',
         object: state.entity,
         fn: m.fn,
@@ -467,8 +544,7 @@
         run: currentRun()
       });
       writeStageCode(callTxt);
-      pushLocal(state.entity, {cls:'sys', text: `✓ ${callTxt} applied to world DB.`});
-      // Immediately re-check inbox & logistics (e.g. offwork() unlocks deferred messages!)
+      pushLocal(state.entity, {cls:'sys', text: `${callTxt} applied to world DB.`});
       await refreshInbox(true);
     }catch(e){
       pushLocal(state.entity, {cls:'sys', text: `Could not run ${callTxt} (${e && e.message || e}).`});
@@ -502,18 +578,23 @@
         renderMath();
         if (res.status === 'replied'){
           SFX.reply();
+          const bodyTxt = (res.reply && typeof res.reply === 'object') ? (res.reply.body || '') : String(res.reply || '');
+          const prov = (res.reply && res.reply.provenance) || (res.math && res.math.provenance) || null;
           pushLocal(state.entity, {
             cls: 'entity',
-            text: res.reply,
-            meta: `${res.clock && res.clock.time_str || ''} · P=${Math.round((res.math && res.math.p_reply || 0)*100)}%`
+            text: bodyTxt,
+            meta: (res.clock && res.clock.time_str) || '',
+            provenance: prov
           });
-          writeStageCode(res.code_line);
+          writeStageCode(res.code_line || (res.reply && res.reply.code_line));
         } else if (res.status === 'deferred'){
           SFX.defer();
+          const due = (res.availability && res.availability.due_label) || 'later';
+          const why = (res.availability && res.availability.reason) || 'busy right now';
           pushLocal(state.entity, {
             cls: 'deferred',
-            text: `⏳ ${res.notice || 'Busy right now — will reply later.'}`,
-            meta: `P(now)=${Math.round((res.math && res.math.p_reply || 0)*100)}% · ${res.availability && res.availability.state || 'busy'}`
+            text: `No answer yet — ${why} (${due}).`,
+            meta: `P(now)=${Math.round((res.math && res.math.p_reply || 0)*100)}%`
           });
           writeStageCode(res.code_line);
         }
@@ -587,7 +668,6 @@
     if (ev.key === 'Escape' && state.open) closeChat();
   });
 
-  // Auto-open in ?phone=1 mode
   if (PHONE_MODE){
     setTimeout(() => {
       if (!state.open) openChat('mamaronke', {pretty: 'Mamaronke'});
