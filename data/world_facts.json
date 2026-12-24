@@ -27260,16 +27260,6 @@
 ],
 "diehard": [
 {
-"id": "wf_da090a4fcd",
-"kind": "consequence",
-"text": "A Sheep note with Kunle's name and 'scorched container number' on it, turns up beside the cmdfx:cx_b308f2adbd at the diehard.",
-"code": "sheep.interactwith(diehard){ diehard.receives(sheep.number); diehard.remembers(kunle, 'scorched container number'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "w7",
-"other": "sheep"
-},
-{
 "id": "wf_64c5d25227",
 "kind": "consequence",
 "text": "The diehard now remembers the saturday: saturday and mind are entangled (contact, strong 0.7): what changes one shows lightly in.",
@@ -27308,6 +27298,16 @@
 "run": "run-78af48",
 "card": "w20",
 "other": "tie"
+},
+{
+"id": "wf_500f33a599",
+"kind": "consequence",
+"text": "The diehard now remembers the laptop: laptop and sandrafingerprint are entangled (contact, medium 0.62): what changes one shows.",
+"code": "laptop.interactwith(diehard){ diehard.receives(laptop.e); }",
+"author": "cos",
+"run": "run-78af48",
+"card": "j27",
+"other": "laptop"
 }
 ],
 "problem": [
@@ -29473,17 +29473,6 @@
 },
 "consequences": [
 {
-"id": "wt_32e6fac0ac",
-"ts": "2026-12-23T09:39:08-0500",
-"a": null,
-"b": "chicken",
-"code": "chicken.receives(god.country); chicken.set('gowan', 'want! shey you get am now, him! daz his a.i. oh ok');",
-"text": "ripple: chicken.receives(god.country); chicken.set('gowan', 'want! shey you get am now, him! daz his a.i. oh ok');",
-"author": "cos",
-"run": "run-d290",
-"card": "j27"
-},
-{
 "id": "wt_11e51831ff",
 "ts": "2026-12-23T09:39:08-0500",
 "a": null,
@@ -29911,6 +29900,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j27"
+},
+{
+"id": "wf_500f33a599",
+"ts": "2026-12-24T10:47:04-0500",
+"a": "laptop",
+"b": "diehard",
+"code": "laptop.interactwith(diehard){ diehard.receives(laptop.e); }",
+"text": "The diehard now remembers the laptop: laptop and sandrafingerprint are entangled (contact, medium 0.62): what changes one shows.",
+"author": "cos",
+"run": "run-78af48",
+"card": "j27"
 }
 ],
 "memories": [
@@ -30014,5 +30014,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-24T09:23:59-0500"
+"updated": "2026-12-24T10:47:04-0500"
 }
