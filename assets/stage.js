@@ -1715,7 +1715,7 @@
   let tapD = null; // (was swallowed by the comment above: every pointerdown threw 'tapD is not defined')
   function cutAt(t){ if(!t || !t.closest) return null; let best = null; S.cuts.forEach(c => { if(!best && c.el && c.el.isConnected && (c.el === t || c.el.contains(t))) best = c; }); return best; }
   // forgiving input (17 Nov 2026 2:54 PM ET): a tap that lands just off an object (24 px, 36 px on touch) snaps to the nearest one
-  const UIQ = 'button,select,input,textarea,a,#gmeth,#gtweet,#gpinpop,#bar,#zoomui,#gundo,#uxhint,.bubble,#phone3310,[role=dialog]';
+  const UIQ = 'button,select,input,textarea,a,#gmeth,#gchat,#gchat-badge,#gtweet,#gpinpop,#bar,#zoomui,#gundo,#uxhint,.bubble,#phone3310,[role=dialog]';
   function nearCut(x, y, touch){ const R = touch ? 36 : 24; let best = null, bd = R + 1;
     S.cuts.forEach(c => { if(!c.el || !c.el.isConnected || c.leaving) return; const r = c.el.getBoundingClientRect(); if(r.width < 2) return;
       const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if(d <= R && d < bd){ bd = d; best = c; } });
@@ -3172,6 +3172,23 @@
     // by kind (17 Nov 2026 1:25 PM ET): #thryd's soft genre_mismatch is a twist, never a block; any other kind (or none) stays a hard throw
     exceptionsFor(c).slice(0, 2).forEach(e => { const x = document.createElement('div'), soft = isSoft(e); x.className = 'gmx' + (soft ? ' soft' : '');
       x.textContent = (soft ? '\u21af twist: ' : '\u26a0 throws: ') + e.text + (e.job ? ' (' + e.job + ')' : ''); box.appendChild(x); });
+    if(root.ThrydEntityChat && root.ThrydEntityChat.phoneMode && !(opts && opts.full)){
+      closeMethods();
+      const H = c.home || {};
+      root.ThrydEntityChat.open(name, {run: H.run || AG.active || null, card: H.card || root.__thrydCard || null, cut: c});
+      return;
+    }
+    if(root.ThrydEntityChat){
+      const mb = document.createElement('button'); mb.type = 'button'; mb.setAttribute('role', 'menuitem'); mb.className = 'gmsg';
+      mb.textContent = '💬 Message';
+      mb.addEventListener('pointerdown', ev => ev.stopPropagation());
+      mb.addEventListener('click', ev => {
+        ev.stopPropagation(); ev.preventDefault(); closeMethods();
+        const H = c.home || {};
+        root.ThrydEntityChat.open(name, {run: H.run || AG.active || null, card: H.card || root.__thrydCard || null, cut: c});
+      });
+      box.appendChild(mb);
+    }
     if(c.g && c.g.map){
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.className = 'gfn';
       b.textContent = 'Place';
@@ -3215,7 +3232,7 @@
     box.style.left = x.toFixed(1) + 'px'; box.style.top = y.toFixed(1) + 'px';
     M.timer = setTimeout(closeMethods, 12000);
   }
-  S.openMethods = openMethods;
+  S.openMethods = openMethods; S.codeLine = codeLine;
   addEventListener('pointerdown', e => { if(M.el && !M.el.contains(e.target)) closeMethods(); const t = e.target; if(pinPop.el && !(t && t.closest && t.closest('#gpinpop'))) try{ closePinPop(); }catch(err){} }, {capture: true, passive: true}); // outside tap closes menus / pin popup
   addEventListener('keydown', e => { if(e.key === 'Escape'){ closeMethods(); try{ closePinPop(); }catch(err){} } });
   function lookOn(c, fn, args){ // the tapped cut only, through the same VERBS/FNS as typed commands
