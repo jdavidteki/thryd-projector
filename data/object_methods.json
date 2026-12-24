@@ -35115,15 +35115,15 @@
      "tweets": [],
      "consequence": "You watch her and remember she has always done this, turned a room into family before it asks.",
      "consequence_job": "j14",
-     "resolved": "family.hide(what=sound:Thing) from j13",
+     "resolved": "family.hide(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sound",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j13",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     },
@@ -55187,14 +55187,14 @@
      "tweets": [],
      "consequence": "What just happened: You sit beside your friend by the desk while the older man taps his stick against the tiled floor, expecting her to sign.",
      "consequence_job": "j29",
-     "resolved": "woman.interactwith(what=fantasyliberty:Thing) from j28",
+     "resolved": "woman.interactwith(what=clueless:Thing) from j27",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "fantasyliberty",
+       "instance": "clueless",
        "from_run": "run-6fb0c0",
-       "from_job": "j28",
+       "from_job": "j27",
        "source": "pick"
       }
      ]
@@ -64529,15 +64529,15 @@
      ],
      "consequence": "What just happened: Back inside the office, the water cooler bottle has a crack in it, and a slow drip is spreading across the tiles while the senior girls step around it like it isn't there.",
      "consequence_job": "j14",
-     "resolved": "oyinboman.give(what=sound:Thing) from j13",
+     "resolved": "oyinboman.give(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sound",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j13",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     }
@@ -64627,15 +64627,15 @@
      ],
      "consequence": "What just happened: Back inside the office, the water cooler bottle has a crack in it, and a slow drip is spreading across the tiles while the senior girls step around it like it isn't there.",
      "consequence_job": "j14",
-     "resolved": "temptation.break(what=wearing:Thing) from j13",
+     "resolved": "temptation.break(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "wearing",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j13",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     }
@@ -64725,15 +64725,15 @@
      ],
      "consequence": "What just happened: You're on the bench by the door, close enough to hear the man in the good suit start talking to the sister.",
      "consequence_job": "j15",
-     "resolved": "htss.give(what=tyn:Thing) from j14",
+     "resolved": "htss.give(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tyn",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j14",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     }
@@ -64850,15 +64850,15 @@
      ],
      "consequence": "What just happened: You're on the bench by the door, close enough to hear the man in the good suit start talking to the sister.",
      "consequence_job": "j15",
-     "resolved": "room.ask(what=happened:Thing) from j14",
+     "resolved": "room.ask(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "happened",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j14",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     }
@@ -65961,8 +65961,29 @@
     "emoji": "📯",
     "at": "2026-12-07T01:01:54-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "temptation.receives(fantasy_liberty.envelope)",
+     "emoji": "🐺",
+     "arg": "fantasy_liberty.envelope",
+     "run": "run-6fb0c0",
+     "job": "j36",
+     "tweets": [],
+     "consequence": "What just happened: You stand quietly on the verandah steps at Tyersall Park, watching Eleanor slide the envelope across the rattan table beside a bowl of sliced lychees while the aide waits near the drained koi pond.",
+     "consequence_job": "j37",
+     "resolved": "temptation.receives(what=fantasylibertyenvelope:Thing) from j36",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "fantasylibertyenvelope",
+       "from_run": "run-6fb0c0",
+       "from_job": "j36",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "temptation.receives(fantasy_liberty.envelope)",
      "emoji": "🐖",
@@ -82276,11 +82297,13 @@
    "method": "set",
    "args": [
     "sheks",
-    "enemies"
+    "enemies",
+    "oyinboman"
    ],
    "runs": [
     "run-fa5946",
-    "run-78af48"
+    "run-78af48",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-fa5946",
@@ -82290,8 +82313,29 @@
     "emoji": "🌿",
     "at": "2026-12-12T04:05:22-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "sister.set(oyinboman)",
+     "emoji": "🦝",
+     "arg": "oyinboman",
+     "run": "run-6fb0c0",
+     "job": "j36",
+     "tweets": [],
+     "consequence": "What just happened: You stand quietly on the verandah steps at Tyersall Park, watching Eleanor slide the envelope across the rattan table beside a bowl of sliced lychees while the aide waits near the drained koi pond.",
+     "consequence_job": "j37",
+     "resolved": "sister.set(what=fantasylibertyenvelope:Thing) from j36",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "fantasylibertyenvelope",
+       "from_run": "run-6fb0c0",
+       "from_job": "j36",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "sister.set(enemies)",
      "emoji": "🧬",
@@ -82363,35 +82407,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "life.set",
+     "title": "life.set(billionaires)",
+     "run": "run-6fb0c0",
+     "job": "j35",
+     "at": "2026-12-24T08:24:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.set",
+     "title": "temptation.set(smell)",
+     "run": "run-6fb0c0",
+     "job": "j34",
+     "at": "2026-12-24T07:47:40-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(bta)",
-     "run": "run-78af48",
-     "job": "j15",
-     "at": "2026-12-15T07:43:10-05:00",
+     "title": "seniorboys.set(tyeh)",
+     "run": "run-6fb0c0",
+     "job": "j33",
+     "at": "2026-12-24T07:34:39-05:00",
      "why": "same method"
     },
     {
-     "id": "play.set",
-     "title": "play.set(hantiiieee)",
-     "run": "run-78af48",
-     "job": "j14",
-     "at": "2026-12-15T07:29:39-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "play.set",
-     "title": "play.set(gam)",
-     "run": "run-78af48",
-     "job": "j13",
-     "at": "2026-12-15T07:17:28-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "juniorgirls.set",
-     "title": "juniorgirls.set(ooohhhh)",
-     "run": "run-78af48",
-     "job": "j12",
-     "at": "2026-12-15T03:53:56-05:00",
+     "id": "man.set",
+     "title": "man.set(yorubbbygehinny)",
+     "run": "run-6fb0c0",
+     "job": "j30",
+     "at": "2026-12-24T07:07:05-05:00",
      "why": "same method"
     }
    ],
@@ -100022,12 +100066,12 @@
      "tweets": [],
      "consequence": "What just happened: Across the lacquered sideboard at Tyersall Park, Eleanor taps a finger beside the cream envelope and counts out your four published essays as if a slim stack of academic prizes could never weigh against a Singapore estat",
      "consequence_job": "j36",
-     "resolved": "fantasy_liberty.interactwith(what=temptation:Thing) from j35",
+     "resolved": "fantasy_liberty.interactwith(what=billionaires:Thing) from j35",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "temptation",
+       "instance": "billionaires",
        "from_run": "run-6fb0c0",
        "from_job": "j35",
        "source": "pick"
@@ -100086,6 +100130,192 @@
    ],
    "faded": true,
    "last_run": "run-6fb0c0"
+  },
+  "fantasy_liberty.give": {
+   "object": "fantasy_liberty",
+   "method": "give",
+   "args": [
+    "temptation"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j36",
+    "card": "w36",
+    "title": "fantasy_liberty.give(temptation)",
+    "emoji": "🦊",
+    "at": "2026-12-24T08:33:55-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "fantasy_liberty.give(temptation)",
+     "emoji": "🦊",
+     "arg": "temptation",
+     "run": "run-6fb0c0",
+     "job": "j36",
+     "tweets": [],
+     "consequence": "What just happened: You stand quietly on the verandah steps at Tyersall Park, watching Eleanor slide the envelope across the rattan table beside a bowl of sliced lychees while the aide waits near the drained koi pond.",
+     "consequence_job": "j37",
+     "resolved": "fantasy_liberty.give(what=temptation:Thing) from j36",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "temptation",
+       "from_run": "run-6fb0c0",
+       "from_job": "j36",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "temptation",
+      "first_run": "run-6fb0c0",
+      "first_job": "j15"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "tll.give",
+     "title": "tll.give(god)",
+     "run": "run-6fb0c0",
+     "job": "j35",
+     "at": "2026-12-24T08:24:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tll.give",
+     "title": "tll.give(tok)",
+     "run": "run-6fb0c0",
+     "job": "j34",
+     "at": "2026-12-24T07:47:40-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tll.give",
+     "title": "tll.give(clueless)",
+     "run": "run-6fb0c0",
+     "job": "j27",
+     "at": "2026-12-24T06:54:17-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "orishirishi.give",
+     "title": "orishirishi.give(witnesses)",
+     "run": "run-d290",
+     "job": "j24",
+     "at": "2026-12-23T08:32:35-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "market.interactwith": {
+   "object": "market",
+   "method": "interactwith",
+   "args": [
+    "fantasy_liberty"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j36",
+    "card": "w36",
+    "title": "market.interactwith(fantasy_liberty)",
+    "emoji": "🦨",
+    "at": "2026-12-24T08:33:55-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "market.interactwith(fantasy_liberty)",
+     "emoji": "🦨",
+     "arg": "fantasy_liberty",
+     "run": "run-6fb0c0",
+     "job": "j36",
+     "tweets": [],
+     "consequence": "What just happened: You stand quietly on the verandah steps at Tyersall Park, watching Eleanor slide the envelope across the rattan table beside a bowl of sliced lychees while the aide waits near the drained koi pond.",
+     "consequence_job": "j37",
+     "resolved": "market.interactwith(what=fantasyliberty:Thing) from j36",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "fantasyliberty",
+       "from_run": "run-6fb0c0",
+       "from_job": "j36",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "fantasyliberty",
+      "first_run": "run-6fb0c0",
+      "first_job": "j28"
+     }
+    ],
+    "text": "interactwith(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "fantasy_liberty.interactwith",
+     "title": "fantasy_liberty.interactwith(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j35",
+     "at": "2026-12-24T08:24:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "investor.interactwith",
+     "title": "investor.interactwith(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j34",
+     "at": "2026-12-24T07:47:40-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.interactwith",
+     "title": "temptation.interactwith(cooler)",
+     "run": "run-6fb0c0",
+     "job": "j33",
+     "at": "2026-12-24T07:34:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "woman.interactwith",
+     "title": "woman.interactwith(fantasy_liberty)",
+     "run": "run-6fb0c0",
+     "job": "j28",
+     "at": "2026-12-24T06:56:34-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -105396,7 +105626,8 @@
    "titi.receives"
   ],
   "fantasy_liberty": [
-   "fantasy_liberty.interactwith"
+   "fantasy_liberty.interactwith",
+   "fantasy_liberty.give"
   ],
   "father": [
    "father.interactwith"
@@ -106310,6 +106541,9 @@
    "marisol.wait",
    "marisol.send",
    "marisol.need"
+  ],
+  "market": [
+   "market.interactwith"
   ],
   "match": [
    "match.hide",
@@ -110962,6 +111196,8 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "market.interactwith",
+     "fantasy_liberty.give",
      "fantasy_liberty.interactwith",
      "temptation.set",
      "investor.interactwith",
@@ -110969,6 +111205,7 @@
      "return.appear",
      "investor.receives",
      "add.receives",
+     "sister.set",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -124284,6 +124521,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "market.interactwith",
+     "fantasy_liberty.give",
      "fantasy_liberty.interactwith",
      "temptation.set",
      "investor.interactwith",
@@ -124291,6 +124530,7 @@
      "return.appear",
      "investor.receives",
      "add.receives",
+     "sister.set",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -127314,6 +127554,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "market.interactwith",
+     "fantasy_liberty.give",
      "fantasy_liberty.interactwith",
      "temptation.set",
      "investor.interactwith",
@@ -127321,6 +127563,7 @@
      "return.appear",
      "investor.receives",
      "add.receives",
+     "sister.set",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -135088,6 +135331,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "market.interactwith",
+     "fantasy_liberty.give",
      "fantasy_liberty.interactwith",
      "temptation.set",
      "investor.interactwith",
@@ -135095,6 +135340,7 @@
      "return.appear",
      "investor.receives",
      "add.receives",
+     "sister.set",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -135233,7 +135479,6 @@
      "defensive.appear",
      "slipper.love",
      "hard.iswet",
-     "sister.set",
      "pastor.receives",
      "ankara.dance",
      "cooler.love",
@@ -135381,6 +135626,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "market.interactwith",
+     "fantasy_liberty.give",
      "fantasy_liberty.interactwith",
      "temptation.set",
      "investor.interactwith",
@@ -135388,6 +135635,7 @@
      "return.appear",
      "investor.receives",
      "add.receives",
+     "sister.set",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -145491,6 +145739,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "market.interactwith",
+     "fantasy_liberty.give",
      "fantasy_liberty.interactwith",
      "temptation.set",
      "investor.interactwith",
@@ -145498,6 +145748,7 @@
      "return.appear",
      "investor.receives",
      "add.receives",
+     "sister.set",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -148366,13 +148617,16 @@
     "god.rest",
     "goldman.love",
     "man.set",
+    "sister.set",
     "add.receives",
     "investor.receives",
     "return.appear",
     "temptation.interactwith",
     "investor.interactwith",
     "temptation.set",
-    "fantasy_liberty.interactwith"
+    "fantasy_liberty.interactwith",
+    "fantasy_liberty.give",
+    "market.interactwith"
    ]
   },
   "run-788e05": {
@@ -152024,13 +152278,16 @@
     "god.rest",
     "goldman.love",
     "man.set",
+    "sister.set",
     "add.receives",
     "investor.receives",
     "return.appear",
     "temptation.interactwith",
     "investor.interactwith",
     "temptation.set",
-    "fantasy_liberty.interactwith"
+    "fantasy_liberty.interactwith",
+    "fantasy_liberty.give",
+    "market.interactwith"
    ],
    "runs": [
     "run-6fb0c0"
@@ -158436,7 +158693,8 @@
    "family.tucks"
   ],
   "fantasy_liberty": [
-   "fantasy_liberty.interactwith"
+   "fantasy_liberty.interactwith",
+   "fantasy_liberty.give"
   ],
   "father": [
    "father.interactwith"
@@ -159051,6 +159309,9 @@
    "marisol.wait",
    "marisol.send",
    "marisol.need"
+  ],
+  "market": [
+   "market.interactwith"
   ],
   "match": [
    "match.hide",
@@ -160857,6 +161118,7 @@
   "nickyminaj": [],
   "return": [],
   "fantasy_liberty": [],
+  "market": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -160918,11 +161180,13 @@
    "life",
    "lola",
    "man",
+   "market",
    "oyinboman",
    "return",
    "room",
    "seniorboys",
    "seniorgehs",
+   "sister",
    "temptation",
    "tll",
    "uncleebo",
@@ -161756,5 +162020,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-24T08:33:14-05:00"
+ "updated": "2026-12-24T08:34:14-05:00"
 }
