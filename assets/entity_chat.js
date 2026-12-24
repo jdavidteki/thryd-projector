@@ -146,6 +146,18 @@
 #gchat-send{background:#f1f5f9;color:#0f172a;border:none;border-radius:10px;padding:8px 13px;font:600 12px/1 'Inter',system-ui,sans-serif;cursor:pointer}
 #gchat-send:disabled{opacity:0.4;cursor:default}
 
+/* v762: natural texting cadence — receipts, typing bubble, multi-beat bubbles */
+.gchat-msg.user.receipt-seen .gchat-meta{color:#a5d8ff}
+.gchat-msg.typing{align-self:flex-start;padding:10px 14px;display:flex;gap:4px;align-items:center}
+.gchat-msg.typing i{width:6px;height:6px;border-radius:50%;background:#94a3b8;display:inline-block;animation:gchatDot 1.1s infinite ease-in-out}
+.gchat-msg.typing i:nth-child(2){animation-delay:.16s}
+.gchat-msg.typing i:nth-child(3){animation-delay:.32s}
+.gchat-msg.typing.paused i{animation:none;opacity:.45}
+@keyframes gchatDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+.gchat-msg.entity.beat{margin-top:-6px}
+.gchat-msg.entity.beat-more{border-bottom-left-radius:12px}
+@media (prefers-reduced-motion: reduce){.gchat-msg.typing i{animation:none}}
+
 @media (max-width: 520px){
   #gchat{right:8px;left:8px;width:auto;bottom:8px;max-height:72vh}
   #gchat-fab{right:10px;bottom:10px}
@@ -400,6 +412,97 @@
     return wrap;
   }
 
+  // --- v762 cadence helpers ---
+  const sleep = ms => new Promise(res => setTimeout(res, Math.max(0, ms || 0)));
+  const TEST_FAST = /[?&]chatfast=1\b/.test(location.search || '');
+  function splitBubbles(text){
+    const t = String(text || '').trim();
+    if (!t) return [];
+    let parts = [];
+    for (const line of t.split('\n')){
+      parts = parts.concat(line.trim().split(/(?<=[.!?…])\s+(?=[^\s])/).map(x => x.trim()).filter(Boolean));
+    }
+    if (parts.length <= 1 || t.length < 48) return [t];
+    const merged = [];
+    for (const p of parts){
+      if (merged.length && (p.length < 14 || merged[merged.length - 1].length < 14)) merged[merged.length - 1] += ' ' + p;
+      else merged.push(p);
+    }
+    while (merged.length > 3){
+      let best = 0;
+      for (let i = 1; i < merged.length - 1; i++){
+        if (merged[i].length + merged[i + 1].length < merged[best].length + merged[best + 1].length) best = i;
+      }
+      merged[best] += ' ' + merged[best + 1];
+      merged.splice(best + 1, 1);
+    }
+    return merged;
+  }
+  function cadenceOf(rep, tmisu, text){
+    const c = (rep && rep.cadence) || null;
+    const n = String(text || '').length;
+    let read = c ? Number(c.read_ms) : 900, typing = c ? Number(c.typing_ms) : 600 + n * 26;
+    let pause = c ? Number(c.pause_ms) : 300, between = c ? Number(c.between_ms) : 600;
+    if (tmisu){ read = Math.min(read, 250); typing = Math.min(typing, 900); }
+    const k = TEST_FAST ? 0.05 : 1;
+    return {
+      read: Math.min(2600, Math.max(150, read || 0)) * k,
+      typing: Math.min(4200, Math.max(350, typing || 0)) * k,
+      pause: Math.min(900, Math.max(80, pause || 0)) * k,
+      between: Math.min(1300, Math.max(350, between || 600)) * k,
+    };
+  }
+  function setReceipt(ent, item, label){
+    item.receipt = label;
+    if (state.entity === ent) renderThread();
+  }
+  function showTyping(ent, paused){
+    state.typing = {ent, paused: !!paused};
+    if (state.entity === ent) renderThread();
+  }
+  function hideTyping(){
+    if (!state.typing) return;
+    const ent = state.typing.ent;
+    state.typing = null;
+    if (state.entity === ent) renderThread();
+  }
+  async function playReply(ent, bubbles, prov, meta, cad, t0){
+    // delivered -> seen -> typing -> brief mid-thought pause -> bubbles
+    const items = state.threads[ent] || [];
+    const lastUser = [...items].reverse().find(it => it.cls === 'user');
+    const waited = Date.now() - t0;
+    await sleep(Math.max(0, cad.read - waited));
+    if (lastUser) setReceipt(ent, lastUser, 'Seen');
+    await sleep(Math.min(500, cad.read * 0.25));
+    showTyping(ent, false);
+    await sleep(cad.typing * 0.62);
+    if (bubbles.length > 1 || cad.pause > 300){
+      showTyping(ent, true);   // mid-thought pause
+      await sleep(cad.pause);
+      showTyping(ent, false);
+      await sleep(cad.typing * 0.38);
+    } else {
+      await sleep(cad.typing * 0.38);
+    }
+    for (let i = 0; i < bubbles.length; i++){
+      if (i > 0){
+        showTyping(ent, false);
+        await sleep(cad.between);
+      }
+      hideTyping();
+      pushLocal(ent, {
+        cls: 'entity',
+        text: bubbles[i],
+        meta: i === bubbles.length - 1 ? meta : '',
+        provenance: prov,
+        beat: i > 0,
+        more: i < bubbles.length - 1,
+      });
+      if (i < bubbles.length - 1) await sleep(120);
+    }
+    hideTyping();
+  }
+
   function renderThread(){
     const log = $('gchat-log');
     log.innerHTML = '';
@@ -413,7 +516,8 @@
     }
     for (const it of items){
       const d = document.createElement('div');
-      d.className = 'gchat-msg ' + (it.cls || 'entity');
+      d.className = 'gchat-msg ' + (it.cls || 'entity') + (it.beat ? ' beat' : '') + (it.more ? ' beat-more' : '')
+        + (it.cls === 'user' && it.receipt === 'Seen' ? ' receipt-seen' : '');
 
       const body = document.createElement('div');
       body.textContent = it.text || '';
@@ -429,7 +533,7 @@
         foot.className = 'gchat-foot';
         const sm = document.createElement('div');
         sm.className = 'gchat-meta';
-        sm.textContent = it.meta || '';
+        sm.textContent = (it.meta || '') + (it.cls === 'user' && it.receipt ? ((it.meta ? ' · ' : '') + it.receipt) : '');
         foot.appendChild(sm);
         if (hasProv){
           const ab = document.createElement('button');
@@ -466,6 +570,13 @@
       }
       log.appendChild(d);
     }
+    if (state.typing && state.typing.ent === state.entity){
+      const t = document.createElement('div');
+      t.className = 'gchat-msg entity typing' + (state.typing.paused ? ' paused' : '');
+      t.setAttribute('aria-label', (state.pretty || state.entity) + ' is typing');
+      t.innerHTML = '<i></i><i></i><i></i>';
+      log.appendChild(t);
+    }
     log.scrollTop = log.scrollHeight;
   }
 
@@ -487,6 +598,7 @@
 
   function applyServerThread(ent, rows){
     if (!Array.isArray(rows) || !rows.length) return;
+    if (state.busy && ent === state.entity) return;  // don't clobber an in-flight cadence
     const mapped = [];
     for (const r of rows){
       const isUser = r.direction === 'in' || r.sender === 'user';
@@ -509,12 +621,15 @@
             r.code_line ? ('code: ' + r.code_line) : '',
           ].filter(Boolean)
         } : null);
-        mapped.push({
+        const parts = splitBubbles(txt);
+        parts.forEach((p, i) => mapped.push({
           cls:'entity',
-          text: txt,
-          meta: (r.story_time || ''),
-          provenance: prov
-        });
+          text: p,
+          meta: i === parts.length - 1 ? (r.story_time || '') : '',
+          provenance: prov,
+          beat: i > 0,
+          more: i < parts.length - 1,
+        }));
       }
     }
     state.threads[ent] = mapped;
@@ -615,7 +730,11 @@
     $('gchat-send').disabled = true;
     $('gchat-tmisu').disabled = true;
     SFX.send();
-    pushLocal(state.entity, {cls:'user', text: msg, meta: ((state.lastClock && state.lastClock.time_str) || 'now') + (tmisu ? ' · #tmisu' : '')});
+    const ent0 = state.entity;
+    const userItem = {cls:'user', text: msg, meta: ((state.lastClock && state.lastClock.time_str) || 'now') + (tmisu ? ' · #tmisu' : ''), receipt: 'Sending…'};
+    pushLocal(ent0, userItem);
+    const t0 = Date.now();
+    const deliveredTimer = setTimeout(() => { if (userItem.receipt === 'Sending…') setReceipt(ent0, userItem, 'Delivered'); }, TEST_FAST ? 20 : 450);
     try{
       const req = {
         type: 'entity_msg',
@@ -635,17 +754,18 @@
         renderMethods();
         renderMath();
         if (res.status === 'replied'){
+          clearTimeout(deliveredTimer);
+          if (userItem.receipt === 'Sending…') userItem.receipt = 'Delivered';
+          const replyObj = (res.reply && typeof res.reply === 'object') ? res.reply : null;
+          const bodyTxt = replyObj ? (replyObj.body || '') : String(res.reply || '');
+          const prov = (replyObj && replyObj.provenance) || (res.math && res.math.provenance) || null;
+          const bubbles = (replyObj && Array.isArray(replyObj.bubbles) && replyObj.bubbles.length) ? replyObj.bubbles : splitBubbles(bodyTxt);
+          await playReply(ent0, bubbles.length ? bubbles : [bodyTxt], prov, (res.clock && res.clock.time_str) || '', cadenceOf(replyObj, tmisu, bodyTxt), t0);
           SFX.reply();
-          const bodyTxt = (res.reply && typeof res.reply === 'object') ? (res.reply.body || '') : String(res.reply || '');
-          const prov = (res.reply && res.reply.provenance) || (res.math && res.math.provenance) || null;
-          pushLocal(state.entity, {
-            cls: 'entity',
-            text: bodyTxt,
-            meta: (res.clock && res.clock.time_str) || '',
-            provenance: prov
-          });
           writeStageCode(res.code_line || (res.reply && res.reply.code_line));
         } else if (res.status === 'deferred'){
+          clearTimeout(deliveredTimer);
+          userItem.receipt = 'Delivered';
           SFX.defer();
           const due = (res.availability && res.availability.due_label) || 'later';
           const why = (res.availability && res.availability.reason) || 'busy right now';
@@ -662,6 +782,8 @@
     }catch(e){
       pushLocal(state.entity, {cls:'sys', text: `Could not reach the world (${e && e.message || e}).`});
     }finally{
+      clearTimeout(deliveredTimer);
+      hideTyping();
       state.busy = false;
       $('gchat-send').disabled = false;
       $('gchat-tmisu').disabled = false;
@@ -753,6 +875,7 @@
     phoneMode: PHONE_MODE,
     isPhoneMode: () => PHONE_MODE,
     state: state,
+    splitBubbles: splitBubbles,
   };
   root.thrydChat = API;
   root.ThrydEntityChat = API;
