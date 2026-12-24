@@ -1,448 +1,605 @@
-// #thryd Character Voice & Messaging Handset (v755).
-// Reuses Nokia 3310 tones & phone-mode (?phone=1) DNA from phone3310_ui.js.
-// Talks live to /workspace/thryd-drag/server.py via thrydNtfyPost + replyBase
-// (type: 'entity_msg' | 'entity_inbox'). The DB, code, and seated archive control
-// what they say, when they say it (e.g. at work vs off work), and how they say it.
+// v756: #thryd Character Voice & Messaging Handset (DB + Archive + Logistics Math + Cast + Method Bridge)
 (function(root){
-  'use strict';
-  if(root.ThrydEntityChat) return;
+  if (root.thrydChat) return;
 
-  const PHONE_MODE = /(?:^|[?&])phone=1(?:&|$)/.test(location.search);
-  const STORE_KEY = 'thryd.entity.chat.v1';
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const PHONE_MODE = /[?&](?:phone|mobile|handset)=1\b/i.test(location.search || '');
+  const STORE_KEY = 'thryd_entity_chat_v2';
 
-  // ---------- Nokia 3310 audio tones (respects thryd_mute === '0') ----------
-  let actx = null;
-  function soundOn(){ try{ return localStorage.getItem('thryd_mute') === '0'; }catch(e){ return false; } }
-  function tone(seq){
-    if(!soundOn()) return;
+  // --- Nokia 3310-inspired subtle WebAudio tones (optional, silent if autoplay blocked) ---
+  let _actx = null;
+  function tone(notes){
     try{
-      actx = actx || new (root.AudioContext || root.webkitAudioContext)();
-      let t = actx.currentTime + 0.01;
-      seq.forEach(n => {
-        if(n[0]){
-          const o = actx.createOscillator(), g = actx.createGain();
-          o.type = 'square'; o.frequency.value = n[0]; g.gain.value = 0.032;
-          o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + n[1] / 1000);
-        }
-        t += (n[1] + (n[2] || 0)) / 1000;
-      });
+      if (!_actx) {
+        const AC = root.AudioContext || root.webkitAudioContext;
+        if (!AC) return;
+        _actx = new AC();
+      }
+      if (_actx.state === 'suspended') _actx.resume().catch(()=>{});
+      let t = _actx.currentTime + 0.01;
+      for (const [freq, dur, vol] of notes){
+        const o = _actx.createOscillator(), g = _actx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.035, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(_actx.destination);
+        o.start(t); o.stop(t + dur + 0.02);
+        t += dur + 0.025;
+      }
     }catch(e){}
   }
-  const keyBeep = () => tone([[1760, 28]]);
-  const smsTone = () => { const d = 65, D = 195, f = 1568; tone([[f,d,55],[f,d,55],[f,d,150],[f,D,55],[f,D,150],[f,d,55],[f,d,55],[f,d,0]]); };
+  const SFX = {
+    open:   () => tone([[659, 0.05, 0.025], [880, 0.06, 0.025]]),
+    send:   () => tone([[587, 0.045, 0.025], [784, 0.055, 0.025]]),
+    reply:  () => tone([[880, 0.06, 0.03], [1175, 0.09, 0.03]]),
+    defer:  () => tone([[440, 0.07, 0.025], [349, 0.09, 0.022]]),
+    method: () => tone([[740, 0.045, 0.025], [988, 0.065, 0.025]]),
+  };
 
-  // ---------- local cache ----------
-  function readStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }catch(e){ return {}; } }
-  function writeStore(o){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(e){} }
-  function normKey(s){ return String(s || '').trim().toLowerCase().replace(/[^a-z0-9_ -]+/g, '').replace(/\s+/g, '_') || 'someone'; }
-  function prettyName(s){ return String(s || 'Someone').replace(/_[0-9a-f]{4,6}$/i, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); }
-  function uid(p){
-    try{ if(root.crypto && crypto.randomUUID) return (p || 'msg') + '-' + crypto.randomUUID(); }catch(e){}
-    return (p || 'msg') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-  }
-
-  // ---------- CSS ----------
+  // --- Styles (crisp on both stage-white and dark stage, mobile-friendly) ---
   const CSS = document.createElement('style');
-  CSS.id = 'gchatcss';
-  CSS.textContent = [
-    '#gchat{position:fixed;right:14px;bottom:14px;z-index:10090;width:min(94vw,390px);max-height:min(78vh,600px);display:flex;flex-direction:column;border-radius:14px;background:rgba(14,17,15,.96);color:#e9efe6;border:1px solid rgba(154,196,120,.38);box-shadow:0 12px 38px rgba(0,0,0,.62);font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;backdrop-filter:blur(8px)}',
-    '#gchat *{box-sizing:border-box}',
-    '#gchat .gc-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(180deg,rgba(45,62,38,.78),rgba(22,30,20,.92));border-bottom:1px solid rgba(154,196,120,.25)}',
-    '#gchat .gc-who{font-weight:700;font-size:14px;color:#d6f5b0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '#gchat .gc-pill{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.08);color:#c7d4bf;white-space:nowrap}',
-    '#gchat .gc-pill.free{background:rgba(76,175,80,.22);color:#a7f3a8}',
-    '#gchat .gc-pill.busy{background:rgba(255,193,7,.20);color:#ffe082}',
-    '#gchat .gc-pill.sleep{background:rgba(121,134,203,.24);color:#c5cae9}',
-    '#gchat .gc-btn{font:inherit;font-size:11px;color:#d6f5b0;background:rgba(255,255,255,.07);border:1px solid rgba(154,196,120,.35);border-radius:7px;padding:4px 8px;cursor:pointer}',
-    '#gchat .gc-btn:hover{background:rgba(154,196,120,.2)}',
-    '#gchat .gc-math{display:none;padding:8px 11px;background:rgba(10,14,10,.92);border-bottom:1px solid rgba(154,196,120,.2);font-size:11px;color:#b8cca9;gap:5px;flex-direction:column}',
-    '#gchat .gc-math.open{display:flex}',
-    '#gchat .gc-mrow{display:flex;flex-wrap:wrap;gap:6px 10px}',
-    '#gchat .gc-mbar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:2px}',
-    '#gchat .gc-mcell{background:rgba(255,255,255,.05);padding:3px 5px;border-radius:5px;text-align:center}',
-    '#gchat .gc-mcell b{display:block;color:#d6f5b0;font-size:10px}',
-    '#gchat .gc-log{flex:1;overflow-y:auto;padding:10px 11px;display:flex;flex-direction:column;gap:8px;min-height:150px}',
-    '#gchat .gc-msg{max-width:86%;padding:7px 10px;border-radius:10px;word-wrap:break-word;white-space:pre-wrap}',
-    '#gchat .gc-msg.in{align-self:flex-end;background:#274428;color:#ecfaea;border:1px solid rgba(154,196,120,.35);border-bottom-right-radius:3px}',
-    '#gchat .gc-msg.out{align-self:flex-start;background:#1c221d;color:#eef3eb;border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:3px}',
-    '#gchat .gc-msg.sys{align-self:center;max-width:96%;background:rgba(255,193,7,.11);color:#ffe082;border:1px dashed rgba(255,193,7,.35);font-size:11px;text-align:center}',
-    '#gchat .gc-meta{font-size:10px;color:#93a88a;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}',
-    '#gchat .gc-anc{font-size:10px;color:#a5c790;opacity:.85;margin-top:3px;border-left:2px solid rgba(154,196,120,.45);padding-left:6px}',
-    '#gchat .gc-chips{display:flex;gap:5px;padding:6px 10px 4px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.08)}',
-    '#gchat .gc-chip{font:inherit;font-size:11px;white-space:nowrap;color:#cfe4c0;background:rgba(255,255,255,.06);border:1px solid rgba(154,196,120,.25);border-radius:999px;padding:4px 9px;cursor:pointer}',
-    '#gchat .gc-chip:hover{background:rgba(154,196,120,.18)}',
-    '#gchat .gc-form{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid rgba(154,196,120,.2);background:rgba(10,13,10,.9)}',
-    '#gchat .gc-inp{flex:1;min-width:0;font:inherit;font-size:13px;color:#f1f7ee;background:#1a211b;border:1px solid rgba(154,196,120,.35);border-radius:8px;padding:7px 9px;outline:none}',
-    '#gchat .gc-inp:focus{border-color:#a7f3a8}',
-    '#gchat .gc-send{font:inherit;font-weight:700;color:#111a10;background:#9ed87a;border:none;border-radius:8px;padding:7px 12px;cursor:pointer}',
-    '#gchat .gc-send:disabled{opacity:.45;cursor:default}',
-    '#gchat-badge{position:fixed;right:14px;bottom:14px;z-index:10085;display:none;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(16,22,16,.94);color:#d6f5b0;border:1px solid rgba(154,196,120,.55);box-shadow:0 4px 18px rgba(0,0,0,.5);font:600 12px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
-    '#gmeth button.gmsg{border-color:#6ca85a;background:#1f3320;color:#d6f5b0}',
-    '#gmeth button.gmsg:hover{background:#2b472c;border-color:#a7f3a8}'
-  ].join('');
+  CSS.textContent = `
+#gchat-fab{position:fixed;right:14px;bottom:14px;z-index:20500;display:flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:999px;background:rgba(12,14,20,0.92);color:#f3f6fb;
+  border:1px solid rgba(125,211,252,0.42);box-shadow:0 8px 24px rgba(0,0,0,0.34);
+  font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;backdrop-filter:blur(8px);
+  transition:transform .12s ease,box-shadow .12s ease}
+#gchat-fab:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,0,0,0.44);border-color:#7dd3fc}
+#gchat-fab .fab-badge{display:none;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:#22c55e;color:#052e16;font:700 10px/16px monospace;text-align:center}
+#gchat-fab .fab-badge.show{display:inline-block}
+
+#gchat{position:fixed;right:14px;bottom:14px;width:min(384px,calc(100vw - 24px));max-height:min(590px,calc(100vh - 82px));
+  display:none;flex-direction:column;background:rgba(11,13,18,0.96);color:#edf2f7;
+  border:1px solid rgba(148,163,184,0.30);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,0.58);
+  backdrop-filter:blur(14px);font:12.5px/1.42 'Inter',system-ui,-apple-system,sans-serif;z-index:21000;overflow:hidden}
+#gchat.open{display:flex}
+#gchat.phone{left:50%;right:auto;bottom:12px;transform:translateX(-50%);width:min(410px,calc(100vw - 16px));max-height:calc(100vh - 76px);border-radius:20px;border:2px solid rgba(125,211,252,0.45)}
+#gchat-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,0.045);border-bottom:1px solid rgba(255,255,255,0.09)}
+#gchat-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#94a3b8;box-shadow:0 0 8px currentColor}
+#gchat-dot.off_work{background:#22c55e;color:#22c55e}
+#gchat-dot.at_work{background:#f59e0b;color:#f59e0b}
+#gchat-dot.sleeping{background:#6366f1;color:#6366f1}
+#gchat-dot.in_transit{background:#fb923c;color:#fb923c}
+#gchat-dot.resting{background:#38bdf8;color:#38bdf8}
+#gchat-who{flex:1;min-width:0}
+#gchat-name{font:700 13.5px/1.2 'JetBrains Mono',ui-monospace,monospace;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gchat-sub{font:10.5px/1.25 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.gchat-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#cbd5e1;
+  border-radius:7px;padding:4px 7px;font:600 10.5px/1 'JetBrains Mono',monospace;cursor:pointer;flex:none}
+.gchat-btn:hover,.gchat-btn.on{background:rgba(125,211,252,0.20);border-color:rgba(125,211,252,0.5);color:#f0f9ff}
+
+#gchat-cast{display:none;padding:7px 10px;background:rgba(3,7,14,0.88);border-bottom:1px solid rgba(255,255,255,0.08);
+  gap:5px;flex-wrap:wrap;max-height:110px;overflow-y:auto}
+#gchat-cast.open{display:flex}
+.gchat-contact{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;
+  font:10.5px/1 'JetBrains Mono',monospace;cursor:pointer}
+.gchat-contact:hover,.gchat-contact.active{background:rgba(56,189,248,0.20);border-color:rgba(125,211,252,0.55);color:#fff}
+.gchat-contact .cd{width:6px;height:6px;border-radius:50%;background:#94a3b8}
+.gchat-contact .cd.off_work{background:#22c55e}
+.gchat-contact .cd.at_work{background:#f59e0b}
+.gchat-contact .cd.sleeping{background:#6366f1}
+.gchat-contact .cd.in_transit{background:#fb923c}
+.gchat-contact .cd.resting{background:#38bdf8}
+
+#gchat-math{display:none;padding:8px 12px;background:rgba(2,6,14,0.82);border-bottom:1px solid rgba(255,255,255,0.08);
+  font:10.5px/1.45 'JetBrains Mono',ui-monospace,monospace;color:#93c5fd}
+#gchat-math.open{display:block}
+#gchat-math .mbar-row{display:flex;align-items:center;gap:6px;margin:2px 0}
+#gchat-math .mbar-lbl{width:76px;color:#94a3b8;flex:none}
+#gchat-math .mbar-trk{flex:1;height:5px;background:rgba(255,255,255,0.10);border-radius:3px;overflow:hidden}
+#gchat-math .mbar-fill{height:100%;background:#38bdf8;border-radius:3px}
+#gchat-math .mbar-val{width:34px;text-align:right;color:#e2e8f0;flex:none}
+#gchat-math .mmeta{color:#94a3b8;font-size:10px;margin-top:4px}
+
+#gchat-methods{display:none;padding:5px 10px;gap:5px;flex-wrap:wrap;background:rgba(255,255,255,0.025);
+  border-bottom:1px solid rgba(255,255,255,0.07)}
+#gchat-methods.show{display:flex}
+.gchat-mchip{font:10.5px/1 'JetBrains Mono',monospace;padding:4px 8px;border-radius:6px;
+  background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.34);color:#ddd6fe;cursor:pointer}
+.gchat-mchip:hover{background:rgba(167,139,250,0.28);color:#fff}
+
+#gchat-log{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:148px}
+.gchat-msg{max-width:88%;padding:8px 10px;border-radius:11px;word-wrap:break-word;white-space:pre-wrap}
+.gchat-msg.user{align-self:flex-end;background:rgba(37,99,235,0.34);border:1px solid rgba(96,165,250,0.40);color:#f0f9ff;border-bottom-right-radius:3px}
+.gchat-msg.entity{align-self:flex-start;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.13);color:#f8fafc;border-bottom-left-radius:3px}
+.gchat-msg.deferred{align-self:flex-start;background:rgba(245,158,11,0.12);border:1px dashed rgba(245,158,11,0.45);color:#fde68a;font-size:11.5px}
+.gchat-msg.sys{align-self:center;background:transparent;color:#94a3b8;font:10.5px/1.3 'JetBrains Mono',monospace;padding:2px 6px;max-width:100%;text-align:center}
+.gchat-meta{font:9.5px/1.2 'JetBrains Mono',monospace;color:#94a3b8;margin-top:4px;opacity:0.9}
+.gchat-defer-acts{display:flex;gap:6px;margin-top:6px}
+.gchat-defer-btn{font:10px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:6px;
+  background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.5);color:#fef3c7;cursor:pointer}
+.gchat-defer-btn:hover{background:rgba(245,158,11,0.38)}
+
+#gchat-quick{display:flex;gap:5px;padding:6px 10px 4px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.07)}
+.gchat-chip{font:10.5px/1 'JetBrains Mono',monospace;padding:4px 7px;border-radius:999px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;cursor:pointer}
+.gchat-chip:hover{background:rgba(125,211,252,0.18);color:#fff;border-color:rgba(125,211,252,0.42)}
+#gchat-bar{display:flex;gap:6px;padding:8px 10px;background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.08)}
+#gchat-in{flex:1;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.16);border-radius:9px;
+  color:#f8fafc;padding:7px 9px;font:12.5px/1.3 'Inter',system-ui,sans-serif;outline:none}
+#gchat-in:focus{border-color:rgba(125,211,252,0.65)}
+#gchat-send{background:#2563eb;color:#fff;border:none;border-radius:9px;padding:7px 12px;font:600 12px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+#gchat-send:disabled{opacity:0.45;cursor:default}
+@media (max-width: 520px){
+  #gchat{right:8px;left:8px;width:auto;bottom:8px;max-height:70vh}
+  #gchat-fab{right:10px;bottom:10px}
+}
+`;
   document.head.appendChild(CSS);
 
-  // ---------- state ----------
-  let panel = null, curEntity = null, curRun = null, curCard = null, curCut = null, sending = false;
-  let mathOpen = false, lastClock = null, lastAvail = null, lastStyle = null, lastMath = null;
-  let badge = null, unreadList = [];
+  // --- Floating launcher button ---
+  const FAB = document.createElement('button');
+  FAB.id = 'gchat-fab';
+  FAB.type = 'button';
+  FAB.title = 'Message characters in the live agenda';
+  FAB.innerHTML = '<span>💬</span><span>Talk</span><span class="fab-badge" id="gchat-fab-badge">0</span>';
+  document.body.appendChild(FAB);
 
-  function ctxNow(){
-    const ctx = root.thrydCtx ? root.thrydCtx() : {};
-    return {
-      run: curRun || (ctx.AG && ctx.AG.active) || null,
-      card: curCard || root.__thrydCard || null,
-      toast: ctx.toast || (()=>{}),
-      DG: ctx.DRAG || null,
-    };
+  // --- Handset DOM ---
+  const EL = document.createElement('div');
+  EL.id = 'gchat';
+  if (PHONE_MODE) EL.classList.add('phone');
+  EL.innerHTML = `
+    <div id="gchat-hd">
+      <span id="gchat-dot"></span>
+      <div id="gchat-who">
+        <div id="gchat-name">Character</div>
+        <div id="gchat-sub">checking world state…</div>
+      </div>
+      <button class="gchat-btn" id="gchat-cast-btn" title="Switch character">👥 Cast</button>
+      <button class="gchat-btn" id="gchat-math-btn" title="Show DB + logistics math">∑ Math</button>
+      <button class="gchat-btn" id="gchat-close" title="Close">✕</button>
+    </div>
+    <div id="gchat-cast"></div>
+    <div id="gchat-math"></div>
+    <div id="gchat-methods"></div>
+    <div id="gchat-log"></div>
+    <div id="gchat-quick">
+      <button class="gchat-chip" data-q="Where are you right now?">Where?</button>
+      <button class="gchat-chip" data-q="What are you doing right now?">Doing?</button>
+      <button class="gchat-chip" data-q="Who is with you?">Who?</button>
+      <button class="gchat-chip" data-q="Urgent — can you talk right now?">Urgent!</button>
+    </div>
+    <form id="gchat-bar">
+      <input id="gchat-in" type="text" placeholder="Message…" autocomplete="off" maxlength="400"/>
+      <button id="gchat-send" type="submit">Send</button>
+    </form>
+  `;
+  document.body.appendChild(EL);
+
+  const $ = id => document.getElementById(id);
+  const state = {
+    open: false,
+    entity: null,
+    pretty: '',
+    run: null,
+    busy: false,
+    unread: 0,
+    cast: [],
+    methods: [],
+    threads: {},
+    lastMath: null,
+    lastAvail: null,
+    lastClock: null,
+    pollTimer: null,
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (saved && typeof saved === 'object') state.threads = saved.threads || {};
+  } catch(e){}
+  function saveLocal(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({threads: state.threads})); } catch(e){}
   }
 
-  // ---------- transport: rides exact same ntfy post + replyBase poll as stage.js fireMethod ----------
-  async function rpc(body){
-    const ctx = ctxNow();
-    const net = root.thrydNetFetch || ((u, o) => fetch(u, o));
-    const post = root.thrydNtfyPost;
-    let replyBase = ctx.DG && ctx.DG.reply;
-    const t0 = Math.floor(Date.now() / 1000) - 5;
+  function normEntity(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function prettyName(s){
+    return String(s||'').replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim() || 'Character';
+  }
+  function mkId(p){
+    try{ if (root.crypto && crypto.randomUUID) return p + '-' + crypto.randomUUID().slice(0,12); }catch(e){}
+    return p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+  }
+  function currentRun(){
+    try {
+      const m = (location.search || '').match(/[?&]run=([^&]+)/i);
+      if (m) return decodeURIComponent(m[1]);
+    } catch(e){}
+    return state.run || '';
+  }
+  function updateBadge(){
+    const b = $('gchat-fab-badge');
+    if (!b) return;
+    b.textContent = String(state.unread || 0);
+    b.classList.toggle('show', !state.open && state.unread > 0);
+  }
 
-    let ok = false;
-    if(post){
-      const r = await post(body, 'call');
-      if(r && r.reply) replyBase = r.reply;
-      if(r && r.ok) ok = true;
-    } else if(ctx.DG && ctx.DG.endpoint){
-      const r = await net(ctx.DG.endpoint, {method:'POST', body:JSON.stringify(body)}, 15000, 'normal');
-      if(r && r.ok) ok = true;
-    }
-    if(!ok || !replyBase) throw new Error('relay_unavailable');
+  // --- Reliable dual-path transport (backup host at 0ms in parallel with ntfy.sh) ---
+  async function rpc(payload){
+    const eid = mkId('em'), rid = eid + '-r';
+    const body = Object.assign({v:1, event_id: eid, rid: rid, client_ts: new Date().toISOString()}, payload);
+    const t0 = Math.floor(Date.now()/1000) - 5;
 
-    for(const w of [900, 1500, 2400, 4000, 7000]){
-      await sleep(w);
+    // Prefer thrydTypelinePost with kind='card' so backup host fires at 0ms in parallel!
+    const post = root.thrydTypelinePost || root.thrydNtfyPost;
+    if (!post) throw new Error('no_transport');
+
+    const r = await post(body, 'card');
+    const DG = (root.thrydDrag && root.thrydDrag()) || root.DRAG || {};
+    let replyBase = (r && r.reply) || DG.reply || (DG.endpoint ? String(DG.endpoint).replace(/\/?$/,'') + '-r' : '');
+    if (!replyBase) throw new Error('no_reply_topic');
+
+    const getter = root.thrydNtfyGet || ((u, ms)=>fetch(u, {cache:'no-store'}));
+    const waits = [300, 600, 1000, 1500, 2200, 3200, 4500];
+    for (const w of waits){
+      await new Promise(res => setTimeout(res, w));
       try{
-        const getter = root.thrydNtfyGet || net;
-        const tx = await (await getter(replyBase + '/json?poll=1&since=' + t0, 8000)).text();
-        for(const line of tx.split('\n')){
-          if(!line) continue;
-          let m;
-          try{ m = JSON.parse(line); m = JSON.parse(m.message || '{}'); }catch(e){ continue; }
-          if(m.rid === body.rid || m.event_id === body.event_id) return m;
+        const res = await getter(replyBase + '/json?poll=1&since=' + t0, 8000);
+        const tx = await res.text();
+        for (const line of tx.split('\n')){
+          if (!line.trim()) continue;
+          let row; try{ row = JSON.parse(line); }catch(e){ continue; }
+          let msg = row.message || row;
+          if (typeof msg === 'string'){ try{ msg = JSON.parse(msg); }catch(e){ continue; } }
+          if (msg && msg.rid === rid) return msg;
         }
       }catch(e){}
     }
-    throw new Error('no_reply');
+    throw new Error('reply_timeout');
   }
 
-  // ---------- UI rendering ----------
-  function availClass(st){
-    if(st === 'off_work' || st === 'free') return 'free';
-    if(st === 'sleeping') return 'sleep';
-    return 'busy';
+  function renderHeader(){
+    $('gchat-name').textContent = state.pretty || prettyName(state.entity);
+    const dot = $('gchat-dot');
+    const av = state.lastAvail;
+    const st = (av && av.state) || '';
+    dot.className = st;
+    if (!av){
+      $('gchat-sub').textContent = 'checking world state…';
+    } else {
+      const clk = state.lastClock && state.lastClock.time_str ? state.lastClock.time_str : '';
+      const place = av.entity_place ? (' · ' + av.entity_place) : '';
+      const stLabel = st === 'at_work' ? ('at work · ' + (av.due_label || 'later'))
+                    : st === 'sleeping' ? ('asleep · ' + (av.due_label || 'morning'))
+                    : st === 'in_transit' ? ('moving · ' + (av.due_label || 'soon'))
+                    : st === 'resting' ? 'resting · available'
+                    : 'off work · available';
+      $('gchat-sub').textContent = stLabel + place + (clk ? (' · ' + clk) : '');
+    }
   }
-  function availLabel(av, clk){
-    if(!av) return clk ? (clk.place || 'live') : 'checking…';
-    const st = (av.state || 'live').replace(/_/g, ' ');
-    const pl = av.entity_place || (clk && clk.place) || '';
-    return st + (pl ? ' · ' + pl : '');
+
+  function renderCast(){
+    const box = $('gchat-cast');
+    if (!state.cast || !state.cast.length){
+      box.innerHTML = '<span style="color:#94a3b8;font:10.5px monospace">Loading cast from world DB…</span>';
+      return;
+    }
+    box.innerHTML = '';
+    for (const c of state.cast){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gchat-contact' + (c.entity === state.entity ? ' active' : '');
+      b.title = `${c.pretty}: ${c.state} (P=${Math.round((c.p_reply||0)*100)}%)`;
+      b.innerHTML = `<span class="cd ${c.state||''}"></span><span>${c.pretty}</span>`;
+      b.addEventListener('click', () => {
+        $('gchat-cast').classList.remove('open');
+        $('gchat-cast-btn').classList.remove('on');
+        openChat(c.entity, {pretty: c.pretty});
+      });
+      box.appendChild(b);
+    }
+  }
+
+  function renderMethods(){
+    const box = $('gchat-methods');
+    const ms = state.methods || [];
+    if (!ms.length){
+      box.classList.remove('show');
+      box.innerHTML = '';
+      return;
+    }
+    box.classList.add('show');
+    box.innerHTML = '';
+    for (const m of ms){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gchat-mchip';
+      b.textContent = '⚡ ' + m.label;
+      b.addEventListener('click', () => runMethod(m));
+      box.appendChild(b);
+    }
   }
 
   function renderMath(){
-    if(!panel) return;
-    const box = panel.querySelector('.gc-math');
-    if(!box) return;
-    box.classList.toggle('open', mathOpen);
-    if(!lastMath && !lastAvail){ box.textContent = 'Waiting for DB & story clock…'; return; }
-    const m = lastMath || {}, s = lastStyle || {}, av = lastAvail || {};
-    const pPct = typeof m.p_reply === 'number' ? Math.round(m.p_reply * 100) + '%' : '—';
-    box.innerHTML = '';
-    const r1 = document.createElement('div'); r1.className = 'gc-mrow';
-    r1.textContent = `P(now)=${pPct} · B=${m.B ?? '—'} · R=${m.R ?? '—'} · U=${m.U ?? '—'} · M=${m.M ?? '—'} · W=${m.W ?? '—'}`;
-    box.appendChild(r1);
-    if(av.reason || av.work_window){
-      const r2 = document.createElement('div');
-      r2.textContent = (av.work_window ? `shift ${av.work_window} · ` : '') + (av.reason || '');
-      box.appendChild(r2);
+    const box = $('gchat-math');
+    const m = state.lastMath, av = state.lastAvail;
+    if (!m){
+      box.innerHTML = '<div class="mmeta">No math snapshot yet.</div>';
+      return;
     }
-    if(Object.keys(s).length){
-      const bar = document.createElement('div'); bar.className = 'gc-mbar';
-      [['brev', s.brevity], ['warm', s.warmth], ['guard', s.guardedness], ['urg', s.urgency], ['slang', s.slang]].forEach(([k, v]) => {
-        const c = document.createElement('div'); c.className = 'gc-mcell';
-        c.innerHTML = `<b>${k}</b>${v != null ? v : '—'}`;
-        bar.appendChild(c);
-      });
-      box.appendChild(bar);
+    const bars = [
+      ['P(reply)', m.p_reply, '#22c55e'],
+      ['Busy (B)', m.B, '#f59e0b'],
+      ['Bond (R)', m.R, '#38bdf8'],
+      ['Urgent (U)', m.U, '#ef4444'],
+      ['Mood (M)', (m.M + 1)/2, '#a78bfa'],
+      ['Wear (W)', m.W, '#94a3b8'],
+    ];
+    let html = bars.map(([lbl, val, col]) => {
+      const pct = Math.max(0, Math.min(100, Math.round((Number(val)||0)*100)));
+      return `<div class="mbar-row"><span class="mbar-lbl">${lbl}</span><span class="mbar-trk"><span class="mbar-fill" style="width:${pct}%;background:${col}"></span></span><span class="mbar-val">${pct}%</span></div>`;
+    }).join('');
+    const shift = av && av.shift_window ? `shift ${av.shift_window}` : '';
+    const why = m.logistics_reason || (av && av.reason) || '';
+    html += `<div class="mmeta">${why}${shift ? ' · ' + shift : ''}</div>`;
+    if (m.archive_hits && m.archive_hits.length){
+      html += `<div class="mmeta">archive: ${m.archive_hits.map(h => h.safe + ' (' + h.score + ')').join(', ')}</div>`;
     }
+    box.innerHTML = html;
   }
 
-  function renderThread(items){
-    if(!panel) return;
-    const log = panel.querySelector('.gc-log');
-    if(!log) return;
+  function renderThread(){
+    const log = $('gchat-log');
     log.innerHTML = '';
-    if(!items || !items.length){
-      const d = document.createElement('div'); d.className = 'gc-msg sys';
-      d.textContent = `Text ${prettyName(curEntity)}. Their reply depends on thryd.db, story time, and the seated archive.`;
+    const items = state.threads[state.entity] || [];
+    if (!items.length){
+      const d = document.createElement('div');
+      d.className = 'gchat-msg sys';
+      d.textContent = `Direct line to ${state.pretty || state.entity}. Replies come from the live DB, world clock, and archive.`;
       log.appendChild(d);
       return;
     }
-    items.forEach(it => {
+    for (const it of items){
       const d = document.createElement('div');
-      d.className = 'gc-msg ' + (it.direction === 'in' ? 'in' : (it.direction === 'sys' ? 'sys' : 'out'));
-      const body = document.createElement('div');
-      body.textContent = it.body || '';
-      d.appendChild(body);
-      if(it.archive_anchor){
-        const anc = document.createElement('div'); anc.className = 'gc-anc';
-        anc.textContent = 'archive: ' + it.archive_anchor;
-        d.appendChild(anc);
+      d.className = 'gchat-msg ' + (it.cls || it.sender || 'entity');
+      d.textContent = it.text || '';
+      if (it.meta){
+        const sm = document.createElement('div');
+        sm.className = 'gchat-meta';
+        sm.textContent = it.meta;
+        d.appendChild(sm);
       }
-      const meta = document.createElement('div'); meta.className = 'gc-meta';
-      const bits = [];
-      if(it.story_time) bits.push(it.story_time.split(',')[0]);
-      if(it.direction === 'in'){
-        if(it.status === 'deferred') bits.push('⏳ ' + (it.due_label || 'deferred'));
-        else if(it.status === 'delivered_late') bits.push('✓✓ answered later');
-        else if(it.status === 'replied') bits.push('✓✓');
-        else bits.push('✓');
-      } else if(it.direction === 'out' && typeof it.p_reply === 'number'){
-        bits.push('P=' + Math.round(it.p_reply * 100) + '%');
+      if (it.cls === 'deferred'){
+        const acts = document.createElement('div');
+        acts.className = 'gchat-defer-acts';
+        const b1 = document.createElement('button');
+        b1.type = 'button'; b1.className = 'gchat-defer-btn'; b1.textContent = '⚡ Urgent ping';
+        b1.onclick = () => sendMessage('URGENT — please answer right now, it cannot wait!');
+        const b2 = document.createElement('button');
+        b2.type = 'button'; b2.className = 'gchat-defer-btn'; b2.textContent = '🔓 Check now';
+        b2.onclick = () => refreshInbox(false);
+        acts.appendChild(b1); acts.appendChild(b2);
+        d.appendChild(acts);
       }
-      meta.textContent = bits.join(' · ');
-      d.appendChild(meta);
       log.appendChild(d);
-    });
+    }
     log.scrollTop = log.scrollHeight;
   }
 
-  function updateHeader(){
-    if(!panel) return;
-    const who = panel.querySelector('.gc-who');
-    const pill = panel.querySelector('.gc-pill');
-    if(who) who.textContent = '📱 ' + prettyName(curEntity);
-    if(pill){
-      pill.className = 'gc-pill ' + (lastAvail ? availClass(lastAvail.state) : '');
-      pill.textContent = availLabel(lastAvail, lastClock);
-    }
-    renderMath();
+  function pushLocal(ent, item){
+    if (!state.threads[ent]) state.threads[ent] = [];
+    state.threads[ent].push(item);
+    if (state.threads[ent].length > 60) state.threads[ent] = state.threads[ent].slice(-60);
+    saveLocal();
+    if (state.entity === ent) renderThread();
   }
 
-  function cacheThread(ent, thread){
-    const st = readStore();
-    st[ent] = {thread: (thread || []).slice(-30), updated: Date.now()};
-    writeStore(st);
-  }
-  function getCachedThread(ent){
-    const st = readStore();
-    return (st[ent] && Array.isArray(st[ent].thread)) ? st[ent].thread : [];
-  }
-
-  function ensureBadge(){
-    if(badge) return badge;
-    badge = document.createElement('button');
-    badge.id = 'gchat-badge';
-    badge.type = 'button';
-    badge.addEventListener('click', () => {
-      const next = unreadList.shift();
-      updateBadge();
-      if(next) open(next.entity, {run: next.run});
-      else if(curEntity) open(curEntity);
-    });
-    document.body.appendChild(badge);
-    return badge;
-  }
-  function updateBadge(){
-    const b = ensureBadge();
-    if(unreadList.length){
-      b.style.display = 'flex';
-      b.textContent = `📩 ${unreadList.length} message${unreadList.length > 1 ? 's' : ''} (${prettyName(unreadList[0].entity)})`;
-    } else if(PHONE_MODE && !panel){
-      b.style.display = 'flex';
-      b.textContent = '📱 Phone mode';
-    } else {
-      b.style.display = 'none';
-    }
-  }
-
-  function close(){
-    if(panel){ panel.remove(); panel = null; }
-    updateBadge();
-  }
-
-  async function sendText(raw){
-    const text = String(raw || '').trim();
-    if(!text || sending || !curEntity) return;
-    sending = true;
-    keyBeep();
-    const inp = panel && panel.querySelector('.gc-inp');
-    const btn = panel && panel.querySelector('.gc-send');
-    if(inp) inp.value = '';
-    if(btn) btn.disabled = true;
-
-    const ent = normKey(curEntity);
-    const ctx = ctxNow();
-    const thread = getCachedThread(ent).slice();
-    const eid = uid('emsg');
-    thread.push({event_id: eid, direction: 'in', status: 'sending', body: text, story_time: lastClock && lastClock.story_time || ''});
-    renderThread(thread);
-
-    // Show typing indicator
-    const log = panel && panel.querySelector('.gc-log');
-    const typ = document.createElement('div');
-    typ.className = 'gc-msg sys';
-    typ.textContent = `Checking ${prettyName(ent)}'s schedule & archive…`;
-    if(log){ log.appendChild(typ); log.scrollTop = log.scrollHeight; }
-
+  function writeStageCode(line){
     try{
-      const res = await rpc({
-        v: 1, type: 'entity_msg', event_id: eid, rid: eid + '-r',
-        run: ctx.run, card: ctx.card, object: ent, text,
-        cut: curCut && curCut.label ? String(curCut.label).slice(0, 60) : null,
-        client_ts: new Date().toISOString()
-      });
-      if(typ.isConnected) typ.remove();
-      lastClock = res.clock || lastClock;
-      lastAvail = res.availability || lastAvail;
-      lastStyle = res.style || lastStyle;
-      lastMath = res.math || lastMath;
-      updateHeader();
+      if (!line) return;
+      const st = root.__thrydStage;
+      if (st && typeof st.codeLine === 'function') st.codeLine(line);
+    }catch(e){}
+  }
 
-      if(res.status === 'replied' && res.reply){
-        // Brief realistic typing pause scaled down so UI feels alive
-        const waitMs = Math.min(2200, Math.max(450, Math.round((res.reply.delay_ms || 1200) * 0.45)));
-        const t2 = document.createElement('div'); t2.className = 'gc-msg sys'; t2.textContent = `${prettyName(ent)} is typing…`;
-        if(log){ log.appendChild(t2); log.scrollTop = log.scrollHeight; }
-        await sleep(waitMs);
-        if(t2.isConnected) t2.remove();
-        smsTone();
-      } else if(res.status === 'deferred'){
-        ctx.toast(`${prettyName(ent)} is ${(res.availability && res.availability.state || 'busy').replace(/_/g, ' ')} · ${res.availability && res.availability.due_label || 'will reply later'}`);
+  function applyServerThread(ent, rows){
+    if (!Array.isArray(rows) || !rows.length) return;
+    const mapped = [];
+    for (const r of rows){
+      if (r.sender === 'user'){
+        mapped.push({cls:'user', text: r.text, meta: r.story_time || ''});
+        if (r.status === 'deferred'){
+          mapped.push({
+            cls:'deferred',
+            text: `⏳ Deferred (${r.logistics_state || 'busy'}) — waiting for ${r.due_story_hour ? ('~' + Math.floor(r.due_story_hour) + ':00') : 'window to open'}.`,
+            meta: 'Will auto-reply when story time moves or they clock off.'
+          });
+        }
+      } else {
+        mapped.push({
+          cls:'entity',
+          text: r.text,
+          meta: (r.story_time || '') + (r.logistics_state ? (' · ' + r.logistics_state) : '')
+        });
       }
+    }
+    state.threads[ent] = mapped;
+    saveLocal();
+    if (state.entity === ent) renderThread();
+  }
 
-      if(Array.isArray(res.thread)){
-        cacheThread(ent, res.thread);
-        renderThread(res.thread);
+  async function refreshInbox(silent){
+    if (!state.entity) return;
+    try{
+      const res = await rpc({type:'entity_inbox', object: state.entity, run: currentRun()});
+      if (!res || !res.ok) return;
+      if (res.run) state.run = res.run;
+      if (res.clock) state.lastClock = res.clock;
+      if (res.availability) state.lastAvail = res.availability;
+      if (res.math) state.lastMath = res.math;
+      if (Array.isArray(res.cast) && res.cast.length) state.cast = res.cast;
+      if (Array.isArray(res.methods)) state.methods = res.methods;
+      renderHeader();
+      renderCast();
+      renderMethods();
+      renderMath();
+      if (Array.isArray(res.thread) && res.thread.length){
+        applyServerThread(state.entity, res.thread);
       }
-      // Show code line in #code column if stage exposes it
-      if(res.code_line && root.thrydStage && root.thrydStage.codeLine){
-        try{ root.thrydStage.codeLine(res.code_line, 'message · ' + res.status); }catch(e){}
+      if (res.deferred_unlocked && res.deferred_unlocked.length){
+        SFX.reply();
+        if (!state.open){ state.unread += res.deferred_unlocked.length; updateBadge(); }
+        for (const u of res.deferred_unlocked) writeStageCode(u.code_line);
       }
     }catch(e){
-      if(typ.isConnected) typ.remove();
-      thread.push({direction: 'sys', body: `Could not reach the box (${e && e.message || 'offline'}). Message kept locally.`});
-      renderThread(thread);
-    } finally {
-      sending = false;
-      if(btn) btn.disabled = false;
-      if(inp) inp.focus();
+      if (!silent){
+        $('gchat-sub').textContent = 'retrying world link…';
+      }
     }
   }
 
-  async function syncInbox(ent){
-    const ctx = ctxNow();
-    const eid = uid('einbox');
+  async function runMethod(m){
+    if (!state.entity || state.busy) return;
+    state.busy = true;
+    SFX.method();
+    const callTxt = `${state.entity}.${m.fn}(${(m.args||[]).map(a=>JSON.stringify(a)).join(', ')})`;
+    pushLocal(state.entity, {cls:'sys', text: `⚡ Running ${callTxt}…`});
     try{
-      const res = await rpc({v: 1, type: 'entity_inbox', event_id: eid, rid: eid + '-r', run: ctx.run, object: ent, client_ts: new Date().toISOString()});
-      lastClock = res.clock || lastClock;
-      lastAvail = res.availability || lastAvail;
-      lastStyle = res.style || lastStyle;
-      lastMath = res.math || lastMath;
-      if(Array.isArray(res.thread)){
-        cacheThread(ent, res.thread);
-        if(panel && normKey(curEntity) === ent) renderThread(res.thread);
-      }
-      if(res.deferred_unlocked && res.deferred_unlocked.length){
-        smsTone();
-        res.deferred_unlocked.forEach(u => {
-          if(!panel || normKey(curEntity) !== u.entity){
-            unreadList.push({entity: u.entity, run: ctx.run});
-          }
-        });
-        updateBadge();
-      }
-      if(panel && normKey(curEntity) === ent) updateHeader();
-    }catch(e){}
+      const res = await rpc({
+        type: 'call',
+        object: state.entity,
+        fn: m.fn,
+        args: m.args || [],
+        source: 'entity_chat',
+        run: currentRun()
+      });
+      writeStageCode(callTxt);
+      pushLocal(state.entity, {cls:'sys', text: `✓ ${callTxt} applied to world DB.`});
+      // Immediately re-check inbox & logistics (e.g. offwork() unlocks deferred messages!)
+      await refreshInbox(true);
+    }catch(e){
+      pushLocal(state.entity, {cls:'sys', text: `Could not run ${callTxt} (${e && e.message || e}).`});
+    }finally{
+      state.busy = false;
+    }
   }
 
-  function open(entityName, opts){
-    opts = opts || {};
-    const ent = normKey(entityName);
-    curEntity = ent;
-    curRun = opts.run || curRun || null;
-    curCard = opts.card || curCard || null;
-    curCut = opts.cut || null;
-    unreadList = unreadList.filter(u => u.entity !== ent);
-    if(panel) panel.remove();
+  async function sendMessage(text){
+    const msg = String(text || '').trim();
+    if (!msg || !state.entity || state.busy) return;
+    state.busy = true;
+    $('gchat-send').disabled = true;
+    SFX.send();
+    pushLocal(state.entity, {cls:'user', text: msg, meta: (state.lastClock && state.lastClock.time_str) || 'now'});
+    try{
+      const res = await rpc({
+        type: 'entity_msg',
+        object: state.entity,
+        text: msg,
+        run: currentRun()
+      });
+      if (res && res.ok){
+        if (res.run) state.run = res.run;
+        if (res.clock) state.lastClock = res.clock;
+        if (res.availability) state.lastAvail = res.availability;
+        if (res.math) state.lastMath = res.math;
+        if (Array.isArray(res.methods)) state.methods = res.methods;
+        renderHeader();
+        renderMethods();
+        renderMath();
+        if (res.status === 'replied'){
+          SFX.reply();
+          pushLocal(state.entity, {
+            cls: 'entity',
+            text: res.reply,
+            meta: `${res.clock && res.clock.time_str || ''} · P=${Math.round((res.math && res.math.p_reply || 0)*100)}%`
+          });
+          writeStageCode(res.code_line);
+        } else if (res.status === 'deferred'){
+          SFX.defer();
+          pushLocal(state.entity, {
+            cls: 'deferred',
+            text: `⏳ ${res.notice || 'Busy right now — will reply later.'}`,
+            meta: `P(now)=${Math.round((res.math && res.math.p_reply || 0)*100)}% · ${res.availability && res.availability.state || 'busy'}`
+          });
+          writeStageCode(res.code_line);
+        }
+      } else {
+        pushLocal(state.entity, {cls:'sys', text: 'World did not answer yet — try again.'});
+      }
+    }catch(e){
+      pushLocal(state.entity, {cls:'sys', text: `Could not reach the world (${e && e.message || e}).`});
+    }finally{
+      state.busy = false;
+      $('gchat-send').disabled = false;
+      $('gchat-in').focus();
+    }
+  }
 
-    panel = document.createElement('div');
-    panel.id = 'gchat';
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'Message ' + prettyName(ent));
-    panel.addEventListener('pointerdown', e => e.stopPropagation());
-
-    panel.innerHTML = [
-      '<div class="gc-hd">',
-      '  <div class="gc-who">📱 ' + prettyName(ent) + '</div>',
-      '  <span class="gc-pill">checking…</span>',
-      '  <button type="button" class="gc-btn gc-mbtn" title="Show response math">∑ Math</button>',
-      '  <button type="button" class="gc-btn gc-x" aria-label="Close">×</button>',
-      '</div>',
-      '<div class="gc-math"></div>',
-      '<div class="gc-log"></div>',
-      '<div class="gc-chips">',
-      '  <button type="button" class="gc-chip">Where are you?</button>',
-      '  <button type="button" class="gc-chip">What are you doing?</button>',
-      '  <button type="button" class="gc-chip">Who is with you?</button>',
-      '  <button type="button" class="gc-chip">Urgent — pick up!</button>',
-      '</div>',
-      '<form class="gc-form">',
-      '  <input class="gc-inp" type="text" maxlength="500" placeholder="Message ' + prettyName(ent) + '…" autocomplete="off">',
-      '  <button type="submit" class="gc-send">Send</button>',
-      '</form>'
-    ].join('');
-
-    panel.querySelector('.gc-x').addEventListener('click', close);
-    panel.querySelector('.gc-mbtn').addEventListener('click', () => { mathOpen = !mathOpen; renderMath(); });
-    panel.querySelectorAll('.gc-chip').forEach(ch => ch.addEventListener('click', () => sendText(ch.textContent)));
-    panel.querySelector('.gc-form').addEventListener('submit', e => {
-      e.preventDefault();
-      sendText(panel.querySelector('.gc-inp').value);
-    });
-    panel.querySelector('.gc-inp').addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
-
-    document.body.appendChild(panel);
+  function openChat(entity, opts){
+    const ent = normEntity(entity) || (state.cast[0] && state.cast[0].entity) || 'mamaronke';
+    state.entity = ent;
+    state.pretty = (opts && opts.pretty) || prettyName(entity || ent);
+    state.open = true;
+    state.unread = 0;
     updateBadge();
-    renderThread(getCachedThread(ent));
-    syncInbox(ent);
-    setTimeout(() => { try{ panel && panel.querySelector('.gc-inp').focus(); }catch(e){} }, 50);
+    FAB.style.display = 'none';
+    EL.classList.add('open');
+    SFX.open();
+    renderHeader();
+    renderCast();
+    renderMethods();
+    renderMath();
+    renderThread();
+    setTimeout(() => { try{ $('gchat-in').focus(); }catch(e){} }, 40);
+    refreshInbox(false);
+    if (!state.pollTimer){
+      state.pollTimer = setInterval(() => { if (state.entity) refreshInbox(true); }, 30000);
+    }
   }
 
-  // Background check for deferred replies when story time advances
-  async function checkDeferred(){
-    const st = readStore();
-    const hasDeferred = Object.keys(st).some(k => (st[k].thread || []).some(m => m.status === 'deferred'));
-    if(!hasDeferred) return;
-    const ctx = ctxNow();
-    try{
-      const eid = uid('edefer');
-      const res = await rpc({v: 1, type: 'entity_inbox', event_id: eid, rid: eid + '-r', run: ctx.run, client_ts: new Date().toISOString()});
-      if(res && res.deferred_unlocked && res.deferred_unlocked.length){
-        smsTone();
-        res.deferred_unlocked.forEach(u => {
-          unreadList.push({entity: u.entity, run: ctx.run});
-          ctx.toast(`📩 ${u.pretty}: ${u.body.slice(0, 70)}`);
-        });
-        updateBadge();
-      }
-    }catch(e){}
+  function closeChat(){
+    state.open = false;
+    EL.classList.remove('open');
+    FAB.style.display = 'flex';
+    updateBadge();
   }
 
-  setInterval(() => { if(!document.hidden) checkDeferred(); }, 45000);
-  if(PHONE_MODE) updateBadge();
+  // --- Events ---
+  FAB.addEventListener('click', () => {
+    const first = state.entity || (state.cast[0] && state.cast[0].entity) || 'mamaronke';
+    openChat(first, {pretty: prettyName(first)});
+  });
+  $('gchat-close').addEventListener('click', closeChat);
+  $('gchat-cast-btn').addEventListener('click', () => {
+    const on = $('gchat-cast').classList.toggle('open');
+    $('gchat-cast-btn').classList.toggle('on', on);
+    if (on && !state.cast.length) refreshInbox(true);
+  });
+  $('gchat-math-btn').addEventListener('click', () => {
+    const on = $('gchat-math').classList.toggle('open');
+    $('gchat-math-btn').classList.toggle('on', on);
+  });
+  $('gchat-bar').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const inp = $('gchat-in');
+    const v = inp.value;
+    inp.value = '';
+    sendMessage(v);
+  });
+  EL.querySelectorAll('.gchat-chip').forEach(btn => {
+    btn.addEventListener('click', () => sendMessage(btn.getAttribute('data-q')));
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && state.open) closeChat();
+  });
 
-  root.ThrydEntityChat = {
-    open, close,
-    isOpen: () => !!panel,
-    checkDeferred,
-    phoneMode: PHONE_MODE
+  // Auto-open in ?phone=1 mode
+  if (PHONE_MODE){
+    setTimeout(() => {
+      if (!state.open) openChat('mamaronke', {pretty: 'Mamaronke'});
+    }, 900);
+  }
+
+  root.thrydChat = {
+    open: openChat,
+    close: closeChat,
+    send: sendMessage,
+    refresh: refreshInbox,
+    isPhoneMode: () => PHONE_MODE,
+    state: state,
   };
 })(window);
