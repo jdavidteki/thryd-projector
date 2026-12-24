@@ -257,12 +257,16 @@
   function markVis(now){
     if(now - visAt < 350 && now >= visAt) return; visAt = now;
     const w = vw(), h = vh(), m = 160;
+    // v762 perf: read all bounding rects first, then mutate willChange in a second pass (zero layout thrash)
     for(let i = 0; i < S.cuts.length; i++){ const c = S.cuts[i], el = c.el;
       if(!el || !el.isConnected){ c._vis = false; continue; }
       const r = el.getBoundingClientRect(); c._vis = r.right > -m && r.left < w + m && r.bottom > -m && r.top < h + m;
-      // v617 heat: only promote on-screen cuts (off-screen will-change layers still cost compositor memory/GPU)
+    }
+    for(let i = 0; i < S.cuts.length; i++){ const c = S.cuts[i], el = c.el;
+      if(!el || !el.isConnected) continue;
       if(c._vis){ if(c._wc !== 1){ el.style.willChange = 'transform'; c._wc = 1; } }
-      else if(c._wc !== 0){ el.style.willChange = 'auto'; c._wc = 0; } }
+      else if(c._wc !== 0){ el.style.willChange = 'auto'; c._wc = 0; }
+    }
   }
   S.markVis = markVis;
   function frame(now){
@@ -658,7 +662,9 @@
       try{
         const frs = await decodeAnimUrls(urls, L.frames[j] && L.frames[j][0]);
         if(frs && frs.frames && frs.frames.length){
+          const prev = L.frames[j];
           L.frames[j] = frs.frames; delays = frs.delays; any = true;
+          if(prev) prev.forEach(b => { if(b && frs.frames.indexOf(b) < 0){ try{ b.close ? b.close() : (b.width = 0); }catch(e){} } });
         }
       }catch(e){ note('anim fallback still', mid, String(e && e.message || e)); }
     }
@@ -761,6 +767,16 @@
     if(g.cuts.length <= 2 && Math.random() < 0.5) S.near = g;
     S.recent.push(g.mid); if(S.recent.length > 40) S.recent.shift();
     S.maxSeen = Math.max(S.maxSeen, storyCuts().length);
+    // v762 perf: sweep any detached zombie cuts and cap long-session Maps so 1h+ runs stay crisp
+    for(let i = S.cuts.length - 1; i >= 0; i--){
+      const c = S.cuts[i];
+      if(!c || !c.el || (!c.el.isConnected && !c.entering)) unloadCut(c);
+    }
+    try{
+      if(WM && WM.shown && WM.shown.size > 300){ const ks = Array.from(WM.shown.keys()); for(let i = 0; i < ks.length - 200; i++) WM.shown.delete(ks[i]); }
+      if(WM && WM.pair && WM.pair.size > 300){ const ks = Array.from(WM.pair.keys()); for(let i = 0; i < ks.length - 200; i++) WM.pair.delete(ks[i]); }
+      if(typeof SIDE !== 'undefined' && SIDE && SIDE.size > 300){ const ks = Array.from(SIDE.keys()); for(let i = 0; i < ks.length - 200; i++) SIDE.delete(ks[i]); }
+    }catch(e){}
     note('spawn', g.mid, L.kind, g.cuts.length + ' cuts', 'on stage ' + storyCuts().length + '/' + CAP, g.title || '');
     if(L.animated && L.kind !== 'live_view') animate(g, L.delays);
     setTimeout(()=> carry(g), 6000 + Math.random() * 3000); // once it has walked in, earlier moves of the same object carry over here
@@ -802,8 +818,11 @@
           // draw into bitmaps the size of the cut canvas
           // (kept as-is if drawImage can scale each tick; we still set the first frame now)
         }
-        S.bytes -= (cut.bytes || 0);
+        const prevFrames = cut.frames || [];
+        S.bytes = Math.max(0, S.bytes - (cut.bytes || 0));
         cut.frames = fitted; cut.bytes = bytesOf(fitted); S.bytes += cut.bytes;
+        prevFrames.forEach(b => { if(b && fitted.indexOf(b) < 0){ try{ b.close ? b.close() : (b.width = 0); }catch(e){} } });
+        try{ if(root.ThrydCutAnimate && root.ThrydCutAnimate.disposeCut) root.ThrydCutAnimate.disposeCut(cut); }catch(e){}
         if(cut.ctx){ cut.ctx.clearRect(0, 0, cut.el.width, cut.el.height); cut.ctx.drawImage(fitted[0], 0, 0, cut.el.width, cut.el.height); }
         n++;
       }catch(e){}
@@ -840,10 +859,18 @@
     return Promise.all(jobs);
   }
   function unloadCut(cut){
+    if(!cut || cut._unloaded) return;
+    cut._unloaded = true;
+    clearTimeout(cut.goT); clearTimeout(cut.offT); clearTimeout(cut.peT); clearTimeout(cut.backT);
     const at = S.cuts.indexOf(cut); if(at >= 0) S.cuts.splice(at, 1);
     if(cut.g){ const j = cut.g.cuts.indexOf(cut); if(j >= 0) cut.g.cuts.splice(j, 1); }
-    cut.frames.forEach(b => { try{ b.close ? b.close() : (b.width = 0); }catch(e){} }); cut.frames = [];
-    try{ cut.el.width = 0; cut.el.height = 0; }catch(e){} cut.el.remove(); S.bytes -= cut.bytes; S.left++;
+    (cut.frames || []).forEach(b => { try{ b && (b.close ? b.close() : (b.width = 0)); }catch(e){} }); cut.frames = [];
+    // v762 perf: release offscreen ambient srcCanvas + _animFr so GPU/VRAM never leaks over long sessions
+    try{ if(root.ThrydCutAnimate && root.ThrydCutAnimate.disposeCut) root.ThrydCutAnimate.disposeCut(cut); else if(cut.srcCanvas){ cut.srcCanvas.width = 0; cut.srcCanvas.height = 0; cut.srcCanvas = null; } }catch(e){}
+    cut._animFr = null;
+    try{ cut.el.style.willChange = 'auto'; cut.el.width = 0; cut.el.height = 0; }catch(e){}
+    try{ cut.el.remove(); }catch(e){}
+    S.bytes = Math.max(0, S.bytes - (cut.bytes || 0)); cut.bytes = 0; S.left++;
     // a home group whose last own cut left stops its GIF clock
     const h = cut.home; if(h && h.gone && !S.cuts.some(c => c.home === h)) clearTimeout(h.timer);
   }
@@ -912,7 +939,7 @@
     });
     if(g.bgEl){ g.bgEl.classList.remove('on'); try{ g.bgEl.classList.add('leaving'); }catch(e){}
       g.bgEl.style.transition = walk ? 'opacity 4s ease' : 'opacity 1.5s ease'; g.bgEl.style.opacity = '0';
-      setTimeout(()=>{ try{ g.bgEl.width = 0; }catch(e){} g.bgEl.remove(); S.bytes -= g.bgBytes || 0; }, walk ? 4000 : 1600); }
+      setTimeout(()=>{ try{ g.bgEl.width = 0; g.bgEl.height = 0; }catch(e){} g.bgEl.remove(); S.bytes = Math.max(0, S.bytes - (g.bgBytes || 0)); }, walk ? 4000 : 1600); }
     if(g.tag) g.tag.remove();
     if(!g.cuts.length) clearTimeout(g.timer);
     note('exit', g.mid, why, how, onScreen ? 'on-screen' : 'off-screen', 'on stage ' + storyCuts().length);

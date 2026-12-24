@@ -51,9 +51,9 @@
 
   // Sample the ambient pose at time t (ms). Returns strip offsets, not CSS on the whole cut.
   function sampleAmbient(cut, t, w, h){
-    const seed = seedOf(cut);
-    const kind = kindOf(cut && cut.klass, cut && cut.label, cut && cut.object);
-    const P = phases(seed, 8);
+    const seed = (cut && cut._ambSeed != null) ? cut._ambSeed : (cut ? (cut._ambSeed = seedOf(cut)) : seedOf(cut));
+    const kind = (cut && cut._ambKind) || (cut ? (cut._ambKind = kindOf(cut.klass, cut.label, cut.object)) : 'other');
+    const P = (cut && cut._ambPhases) || (cut ? (cut._ambPhases = phases(seed, 8)) : phases(seed, 8));
     const tS = t / 1000;
     const rows = 6;
     const strips = [];
@@ -134,19 +134,31 @@
     return s;
   }
 
+  // v762 perf: release offscreen source canvas + cached ambient data when a cut leaves
+  function disposeCut(cut){
+    if(!cut) return;
+    if(cut.srcCanvas){
+      try{ cut.srcCanvas.width = 0; cut.srcCanvas.height = 0; }catch(e){}
+      cut.srcCanvas = null;
+    }
+    cut._animFr = null;
+    cut._ambAt = 0;
+    cut._ambKind = null;
+    cut._ambPhases = null;
+  }
+
+  const AMBIENT_MS = 55; // ~18 Hz staggered per cut: smooth 3.6-6.2s breath/sway, ~70% less 2D GPU upload churn
+
   function paintAmbient(cut, now, srcFrame){
     if(!cut || !cut.ctx || !cut.el) return false;
+    // Animated GIF cuts already redraw their own frames; skip 6-strip double-painting
+    if(cut.frames && cut.frames.length > 1) return false;
     const w = cut.el.width, h = cut.el.height;
     if(w < 4 || h < 4) return false;
-    let src = srcFrame || null;
-    if(!src){
-      if(cut.frames && cut.frames.length > 1){
-        // GIF / anim: caller should pass the current frame; fall back to last drawn
-        src = cut._animFr || cut.frames[0];
-      } else {
-        src = keepSrc(cut);
-      }
-    }
+    const seed = cut._ambSeed != null ? cut._ambSeed : (cut._ambSeed = seedOf(cut));
+    if(cut._ambAt && (now - cut._ambAt) < AMBIENT_MS && now >= cut._ambAt) return false;
+    cut._ambAt = cut._ambAt ? now : (now - (seed % AMBIENT_MS));
+    const src = srcFrame || keepSrc(cut);
     if(!src) return false;
     const pose = sampleAmbient(cut, now, w, h);
     const ctx = cut.ctx;
@@ -236,7 +248,7 @@
 
   const API = {
     PERSON, VERBS, DEFAULT_MS, ANIM_DWELL_K: 3.5,
-    hash, seedOf, kindOf, phases, sampleAmbient, keepSrc, paintAmbient,
+    hash, seedOf, kindOf, phases, sampleAmbient, keepSrc, disposeCut, paintAmbient,
     makeScript, sampleScript, applyScript,
     verbOf: function(name){ return VERBS[String(name || '').toLowerCase()] || null; }
   };
