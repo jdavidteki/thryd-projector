@@ -3220,16 +3220,6 @@
 ],
 "bed": [
 {
-"id": "wf_84093c324b",
-"kind": "consequence",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "notnotnotnotyn_nov.interactwith(bed){ bed.receives(notnotnotnotyn_nov.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "notnotnotnotyn_nov"
-},
-{
 "id": "wf_9d1e979d37",
 "kind": "consequence",
 "text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -3257,6 +3247,16 @@
 "author": "projector",
 "run": "run-78af48",
 "card": "w78",
+"other": null
+},
+{
+"id": "wt_544556a2f6",
+"kind": "consequence",
+"text": "ripple: bed.receives(room.billionaires); bed.set('car', 'can\\'t dance to save her life');",
+"code": "bed.receives(room.billionaires); bed.set('car', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
 "other": null
 },
 {
@@ -11302,16 +11302,6 @@
 ],
 "life": [
 {
-"id": "wt_07519ab013",
-"kind": "state",
-"text": "Life feel seniorboys: feels right",
-"code": "life.feel(seniorboys);",
-"author": "cos",
-"run": "run-ff3591",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_48b13c8de7",
 "kind": "state",
 "text": "Life interacts with cell_phone.",
@@ -11349,6 +11339,16 @@
 "author": "cos",
 "run": "run-d290",
 "card": "j30",
+"other": null
+},
+{
+"id": "wt_d199f4cda5",
+"kind": "state",
+"text": "Life sets billionaires: can't dance to save her life",
+"code": "life.set('billionaires', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
 "other": null
 }
 ],
@@ -22462,6 +22462,16 @@
 "run": "run-6fb0c0",
 "card": "j21",
 "other": null
+},
+{
+"id": "wt_8876918012",
+"kind": "state",
+"text": "Fantasy liberty interacts with temptation.",
+"code": "fantasy_liberty.interactwith(temptation);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
+"other": null
 }
 ],
 "state_capture_figure": [
@@ -22924,16 +22934,6 @@
 ],
 "room": [
 {
-"id": "wt_ef32f60a2c",
-"kind": "state",
-"text": "Room ask happened: room answered yes",
-"code": "room.ask(happened);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j14",
-"other": null
-},
-{
 "id": "wt_4d2fe96326",
 "kind": "state",
 "text": "Room ask life: room for awa happy wedded life",
@@ -22971,6 +22971,16 @@
 "author": "cos",
 "run": "run-fa5946",
 "card": "j9",
+"other": null
+},
+{
+"id": "wt_1799a094e4",
+"kind": "consequence",
+"text": "ripple: room.receives(life.billionaires); room.set('billionaires', 'can\\'t dance to save her life');",
+"code": "room.receives(life.billionaires); room.set('billionaires', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
 "other": null
 }
 ],
@@ -23268,26 +23278,6 @@
 ],
 "temptation": [
 {
-"id": "wt_3e7d8293d3",
-"kind": "state",
-"text": "Temptation interacts with cooler.",
-"code": "temptation.interactwith(cooler);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j33",
-"other": null
-},
-{
-"id": "wt_21a7f719c4",
-"kind": "consequence",
-"text": "ripple: temptation.receives(seniorboys.tyeh); temptation.set('acknowledge', 'ass up seniorboys - no homo, stays unopened on the desk beside the shut cooler');",
-"code": "temptation.receives(seniorboys.tyeh); temptation.set('acknowledge', 'ass up seniorboys - no homo, stays unopened on the desk beside the shut cooler');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j33",
-"other": null
-},
-{
 "id": "wt_e75645034a",
 "kind": "consequence",
 "text": "ripple: temptation.receives(return.outro); temptation.set('ambience', '*return to nothing* (outro – legacy), stays unopened on the desk beside the shut cooler');",
@@ -23315,6 +23305,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j34",
+"other": null
+},
+{
+"id": "wt_17b83bfc57",
+"kind": "state",
+"text": "Temptation receives fantasy_liberty.envelope.",
+"code": "temptation.receives(fantasy_liberty.envelope);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
+"other": null
+},
+{
+"id": "wt_7db7f21372",
+"kind": "consequence",
+"text": "ripple: temptation.receives(tll.god); temptation.set('acknowledge', 'only so much i can do, really retires from is the waiting');",
+"code": "temptation.receives(tll.god); temptation.set('acknowledge', 'only so much i can do, really retires from is the waiting');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
 "other": null
 }
 ],
@@ -23374,6 +23384,16 @@
 "run": "run-6fb0c0",
 "card": "j6",
 "other": "fantasy_liberty"
+},
+{
+"id": "wt_b1e1d3d92e",
+"kind": "consequence",
+"text": "ripple: bicycle_scene.receives(temptation.envelope); bicycle_scene.set('envelope', '— mere quartet of literary conquests');",
+"code": "bicycle_scene.receives(temptation.envelope); bicycle_scene.set('envelope', '— mere quartet of literary conquests');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
+"other": null
 }
 ],
 "notnotnotnotyn_jun_figure": [
@@ -23550,6 +23570,16 @@
 "run": "run-6fb0c0",
 "card": "j34",
 "other": null
+},
+{
+"id": "wt_65b2ccd779",
+"kind": "state",
+"text": "Tll give god: only so much i can do",
+"code": "tll.give(god);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
+"other": null
 }
 ],
 "maninsuit": [
@@ -23612,16 +23642,6 @@
 ],
 "add": [
 {
-"id": "wt_59b2d0d640",
-"kind": "state",
-"text": "Add receives temptation.love.",
-"code": "add.receives(temptation.love);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j31",
-"other": null
-},
-{
 "id": "wt_c1b508b220",
 "kind": "consequence",
 "text": "ripple: add.receives(investor.envelope); add.set('love', 'to use a type for dat, handed back unopened; he checks it twice before saying thank you');",
@@ -23659,6 +23679,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j34",
+"other": null
+},
+{
+"id": "wt_f969cdf8a2",
+"kind": "consequence",
+"text": "ripple: add.receives(fantasy_liberty.envelope); add.set('love', 'open it! eez a bomb! nnb');",
+"code": "add.receives(fantasy_liberty.envelope); add.set('love', 'open it! eez a bomb! nnb');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
 "other": null
 }
 ],
@@ -29343,75 +29373,21 @@
 "card": "j34",
 "other": null
 }
+],
+"beef_figure": [
+{
+"id": "wt_cf67908a83",
+"kind": "consequence",
+"text": "ripple: beef_figure.receives(bed.car); beef_figure.set('car', 'can\\'t dance to save her life');",
+"code": "beef_figure.receives(bed.car); beef_figure.set('car', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_c32726f552",
-"ts": "2026-12-23T08:47:38-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(world.state); orishirishi.set('dance', 'my world view is limited yorubbbygehinny, woman. dat was my granny seniorboys');",
-"text": "ripple: orishirishi.receives(world.state); orishirishi.set('dance', 'my world view is limited yorubbbygehinny, woman. dat was my granny seniorboys');",
-"author": "cos",
-"run": "run-d290",
-"card": "j25"
-},
-{
-"id": "wt_983edc41b1",
-"ts": "2026-12-23T08:47:38-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(pain.understand); orishirishi.set('gods', '” toké said gently, woman. dat was my granny seniorboys');",
-"text": "ripple: orishirishi.receives(pain.understand); orishirishi.set('gods', '” toké said gently, woman. dat was my granny seniorboys');",
-"author": "cos",
-"run": "run-d290",
-"card": "j25"
-},
-{
-"id": "wt_316f8ad6cc",
-"ts": "2026-12-23T09:00:46-0500",
-"a": null,
-"b": "ayam",
-"code": "ayam.receives(god.state); ayam.set('neurons', 'able god seniorboys, form the basis of people’s minds');",
-"text": "ripple: ayam.receives(god.state); ayam.set('neurons', 'able god seniorboys, form the basis of people’s minds');",
-"author": "cos",
-"run": "run-d290",
-"card": "j26"
-},
-{
-"id": "wt_0516563143",
-"ts": "2026-12-23T09:00:46-0500",
-"a": null,
-"b": "mama",
-"code": "mama.receives(ayam.neurons); mama.set('ayam', 'able god seniorboys, shey you get, form the basis of people’s minds');",
-"text": "ripple: mama.receives(ayam.neurons); mama.set('ayam', 'able god seniorboys, shey you get, form the basis of people’s minds');",
-"author": "cos",
-"run": "run-d290",
-"card": "j26"
-},
-{
-"id": "wt_ccb3cca8e3",
-"ts": "2026-12-23T09:00:46-0500",
-"a": null,
-"b": "calculation",
-"code": "calculation.receives(mama.ayam); calculation.set('ayam', 'able god seniorboys, shey you get');",
-"text": "ripple: calculation.receives(mama.ayam); calculation.set('ayam', 'able god seniorboys, shey you get');",
-"author": "cos",
-"run": "run-d290",
-"card": "j26"
-},
-{
-"id": "wt_bb4b7e7049",
-"ts": "2026-12-23T09:00:46-0500",
-"a": null,
-"b": "king",
-"code": "king.receives(nickyminaj.music); king.set('music', 'can never make me [8] you');",
-"text": "ripple: king.receives(nickyminaj.music); king.set('music', 'can never make me [8] you');",
-"author": "cos",
-"run": "run-d290",
-"card": "j26"
-},
 {
 "id": "wt_2fb88c0de3",
 "ts": "2026-12-23T09:00:46-0500",
@@ -29785,6 +29761,72 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j34"
+},
+{
+"id": "wt_b1e1d3d92e",
+"ts": "2026-12-24T08:24:19-0500",
+"a": null,
+"b": "bicycle_scene",
+"code": "bicycle_scene.receives(temptation.envelope); bicycle_scene.set('envelope', '— mere quartet of literary conquests');",
+"text": "ripple: bicycle_scene.receives(temptation.envelope); bicycle_scene.set('envelope', '— mere quartet of literary conquests');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35"
+},
+{
+"id": "wt_1799a094e4",
+"ts": "2026-12-24T08:24:19-0500",
+"a": null,
+"b": "room",
+"code": "room.receives(life.billionaires); room.set('billionaires', 'can\\'t dance to save her life');",
+"text": "ripple: room.receives(life.billionaires); room.set('billionaires', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35"
+},
+{
+"id": "wt_544556a2f6",
+"ts": "2026-12-24T08:24:19-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(room.billionaires); bed.set('car', 'can\\'t dance to save her life');",
+"text": "ripple: bed.receives(room.billionaires); bed.set('car', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35"
+},
+{
+"id": "wt_cf67908a83",
+"ts": "2026-12-24T08:24:19-0500",
+"a": null,
+"b": "beef_figure",
+"code": "beef_figure.receives(bed.car); beef_figure.set('car', 'can\\'t dance to save her life');",
+"text": "ripple: beef_figure.receives(bed.car); beef_figure.set('car', 'can\\'t dance to save her life');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35"
+},
+{
+"id": "wt_7db7f21372",
+"ts": "2026-12-24T08:24:19-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(tll.god); temptation.set('acknowledge', 'only so much i can do, really retires from is the waiting');",
+"text": "ripple: temptation.receives(tll.god); temptation.set('acknowledge', 'only so much i can do, really retires from is the waiting');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35"
+},
+{
+"id": "wt_f969cdf8a2",
+"ts": "2026-12-24T08:24:19-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(fantasy_liberty.envelope); add.set('love', 'open it! eez a bomb! nnb');",
+"text": "ripple: add.receives(fantasy_liberty.envelope); add.set('love', 'open it! eez a bomb! nnb');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j35"
 }
 ],
 "memories": [
@@ -29888,5 +29930,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-24T07:48:38-0500"
+"updated": "2026-12-24T08:24:26-0500"
 }
