@@ -157,8 +157,8 @@
   const FAB = document.createElement('button');
   FAB.id = 'gchat-fab';
   FAB.type = 'button';
-  FAB.title = 'Message characters in the live agenda';
-  FAB.innerHTML = '<span>💬</span><span>Message</span><span class="fab-badge" id="gchat-fab-badge">0</span>';
+  FAB.title = '#textyng characters in the live agenda';
+  FAB.innerHTML = '<span>💬</span><span id="gchat-fab-lbl">#textyng</span><span class="fab-badge" id="gchat-fab-badge">0</span>';
   document.body.appendChild(FAB);
 
   // --- Handset DOM ---
@@ -699,9 +699,18 @@
   }
 
   // --- Events ---
+  function setFocus(name){
+    const ent = normEntity(name);
+    if (!ent) return;
+    state.lastTapped = ent;
+    state.lastTappedPretty = prettyName(name);
+    const lbl = $('gchat-fab-lbl');
+    if (lbl) lbl.textContent = '#textyng ' + state.lastTappedPretty;
+  }
   FAB.addEventListener('click', () => {
-    const first = state.entity || (state.cast[0] && state.cast[0].entity) || 'mamaronke';
-    openChat(first, {pretty: prettyName(first)});
+    const first = state.lastTapped || state.entity || (state.cast[0] && state.cast[0].entity) || 'mamaronke';
+    const pr = (state.lastTapped === first && state.lastTappedPretty) || prettyName(first);
+    openChat(first, {pretty: pr});
   });
   $('gchat-close').addEventListener('click', closeChat);
   $('gchat-cast-btn').addEventListener('click', () => {
@@ -740,6 +749,7 @@
     send: sendMessage,
     tmisu: forceTmisu,
     refresh: refreshInbox,
+    setFocus: setFocus,
     phoneMode: PHONE_MODE,
     isPhoneMode: () => PHONE_MODE,
     state: state,

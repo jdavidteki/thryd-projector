@@ -2921,17 +2921,25 @@
   function orderByPref(c, xs){ const hist = histOf(c); if(!hist.length && !(root.thrydIntentAI && root.thrydIntentAI.hasContext && root.thrydIntentAI.hasContext())) return xs; const g = genreOf(c);
     return xs.map((x, i) => ({x, i, s: scoreOf(c, x, hist, g)})).sort((a, b) => (b.s - a.s) || (a.i - b.i)).map(o => o.x); }
   let UT = null;
-  function undoToast(text, onUndo){ if(UT){ UT.remove(); UT = null; }
+  function undoToast(text, onUndo, onTextyng){ if(UT){ UT.remove(); UT = null; }
     const t = document.createElement('div'); t.id = 'gundo'; t.setAttribute('role', 'status');
     const sp = document.createElement('span'); sp.textContent = text; t.appendChild(sp);
+    if(onTextyng){
+      const tb = document.createElement('button'); tb.type = 'button'; tb.textContent = '💬 #textyng'; tb.style.background = '#fff'; tb.style.color = '#0f172a';
+      tb.addEventListener('pointerdown', ev => ev.stopPropagation());
+      tb.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); onTextyng(); t.remove(); if(UT === t) UT = null; });
+      t.appendChild(tb);
+    }
     const b = document.createElement('button'); b.type = 'button'; b.textContent = 'undo'; b.setAttribute('aria-label', 'Undo ' + text);
     b.addEventListener('pointerdown', ev => ev.stopPropagation()); b.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); onUndo(); t.remove(); if(UT === t) UT = null; });
     t.appendChild(b); t.addEventListener('click', ev => ev.stopPropagation()); document.body.appendChild(t); UT = t; requestAnimationFrame(()=> t.classList.add('on'));
-    setTimeout(()=>{ t.classList.remove('on'); setTimeout(()=>{ t.remove(); if(UT === t) UT = null; }, 400); }, 3000); return t; }
+    setTimeout(()=>{ t.classList.remove('on'); setTimeout(()=>{ t.remove(); if(UT === t) UT = null; }, 400); }, 5000); return t; }
   async function runIntent(c, ch){ const name = objName(c), x = ch.x, id = choiceId(x); remember(c, id);
     const p = x.it ? fireFunc(c, name, x.it, 'intent') : fireMethod(c, name, x.m.fn, x.m.args, 'intent');
     const rec = M.sent[M.sent.length - 1]; if(rec){ rec.intent = {why: ch.why, conf: ch.conf}; }
-    undoToast('\u2728 ' + (x.it ? x.it.t.title : name + '.' + x.m.fn + '(' + qstr(x.m.args) + ')') + ' \u00b7 ' + ch.why, ()=> undoIntent(c, rec, id));
+    const H = c.home || {};
+    const openChat = root.ThrydEntityChat ? ()=> root.ThrydEntityChat.open(name, {run: H.run || AG.active || null, card: H.card || root.__thrydCard || null, cut: c}) : null;
+    undoToast('\u2728 ' + (x.it ? x.it.t.title : name + '.' + x.m.fn + '(' + qstr(x.m.args) + ')') + ' \u00b7 ' + ch.why, ()=> undoIntent(c, rec, id), openChat);
     note('intent', id, ch.why); return p; }
   function undoIntent(c, rec, id){ if(!rec || rec.undone) return; rec.undone = true; forget(c, id);
     (c._ripT || []).forEach(clearTimeout); [c].concat(c._ripL || []).forEach(x => { if(x.el) [...x.el.classList].forEach(k => { if(/^gfx-/.test(k)) x.el.classList.remove(k); }); });
@@ -2940,7 +2948,7 @@
     codeLine('undo ' + rec.code, 'smart tap undone \u00b7 logging the undo\u2026'); const eid = uid();
     const u = {code: 'undo ' + rec.code, body: {v: 1, type: 'undo', event_id: eid, rid: eid + '-r', undo_of: rec.body.event_id, client_ts: new Date().toISOString()}, status: 'sending', at: Date.now(), undo: true};
     M.sent.push(u); if(M.sent.length > 40) M.sent.shift(); sendCall(u, u.code, eid); return u; }
-  function tapIntent(c){ const ch = intentFor(c); if(ch && ch.x){ closeMethods(); runIntent(c, ch); return ch; } openMethods(c); return null; }
+  function tapIntent(c){ try{ if(root.ThrydEntityChat && root.ThrydEntityChat.setFocus) root.ThrydEntityChat.setFocus(objName(c)); }catch(e){} const ch = intentFor(c); if(ch && ch.x){ closeMethods(); runIntent(c, ch); return ch; } openMethods(c); return null; }
   S.objName = objName; S.intentFor = intentFor; S.tapIntent = tapIntent; S.undoIntent = undoIntent; S.intentHistory = ()=> IH; S.smartOn = smartOn; S.choicesFor = choicesFor;
   // the setting: one button in the controls, on by default
   function smartButton(){ const bar = document.getElementById('modes'); if(!bar){ setTimeout(smartButton, 1000); return; } if(document.getElementById('smarttap')) return;
@@ -3180,7 +3188,7 @@
     }
     if(root.ThrydEntityChat){
       const mb = document.createElement('button'); mb.type = 'button'; mb.setAttribute('role', 'menuitem'); mb.className = 'gmsg';
-      mb.textContent = '💬 Message';
+      mb.textContent = '💬 #textyng';
       mb.addEventListener('pointerdown', ev => ev.stopPropagation());
       mb.addEventListener('click', ev => {
         ev.stopPropagation(); ev.preventDefault(); closeMethods();
