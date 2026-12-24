@@ -105,11 +105,14 @@
 #gchat-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:156px}
 .gchat-msg{max-width:90%;padding:9px 12px;border-radius:12px;word-wrap:break-word;white-space:pre-wrap}
 .gchat-msg.user{align-self:flex-end;background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.14);color:#f8fafc;border-bottom-right-radius:3px}
-.gchat-msg.entity{align-self:flex-start;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.09);color:#f1f5f9;border-bottom-left-radius:3px;cursor:pointer;transition:border-color .14s ease,background .14s ease}
-.gchat-msg.entity:hover{border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.065)}
+.gchat-msg.entity{align-self:flex-start;background:rgba(255,255,255,0.065);border:1px solid rgba(255,255,255,0.09);color:#f1f5f9;border-bottom-left-radius:3px}
 .gchat-msg.deferred{align-self:flex-start;background:rgba(251,191,36,0.08);border:1px dashed rgba(251,191,36,0.35);color:#fde68a;font-size:12px}
 .gchat-msg.sys{align-self:center;background:transparent;color:#94a3b8;font:10.5px/1.35 'JetBrains Mono',monospace;padding:2px 6px;max-width:100%;text-align:center}
-.gchat-meta{font:9.5px/1.25 'JetBrains Mono',monospace;color:#8b9ab0;margin-top:5px}
+.gchat-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.gchat-meta{font:9.5px/1.25 'JetBrains Mono',monospace;color:#8b9ab0}
+.gchat-arch-btn{font:9.5px/1 'JetBrains Mono',monospace;padding:3px 8px;border-radius:999px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);color:#94a3b8;cursor:pointer;white-space:nowrap}
+.gchat-arch-btn:hover,.gchat-msg.expanded .gchat-arch-btn{background:rgba(255,255,255,0.13);color:#f8fafc;border-color:rgba(255,255,255,0.30)}
 
 /* Classy tap-to-inspect provenance drawer inside a character message */
 .gchat-prov{display:none;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.10);
@@ -422,15 +425,30 @@
       );
 
       if (it.meta || hasProv){
+        const foot = document.createElement('div');
+        foot.className = 'gchat-foot';
         const sm = document.createElement('div');
         sm.className = 'gchat-meta';
-        sm.textContent = [it.meta || '', hasProv ? 'tap for archive & state' : ''].filter(Boolean).join(' · ');
-        d.appendChild(sm);
+        sm.textContent = it.meta || '';
+        foot.appendChild(sm);
+        if (hasProv){
+          const ab = document.createElement('button');
+          ab.type = 'button';
+          ab.className = 'gchat-arch-btn';
+          ab.textContent = 'Archive';
+          ab.title = 'Show archive lines & state behind this text';
+          ab.addEventListener('click', ev => {
+            ev.stopPropagation();
+            const on = d.classList.toggle('expanded');
+            ab.textContent = on ? 'Hide archive' : 'Archive';
+          });
+          foot.appendChild(ab);
+        }
+        d.appendChild(foot);
       }
 
       if (hasProv){
         d.appendChild(buildProvenanceEl(it.provenance));
-        d.addEventListener('click', () => d.classList.toggle('expanded'));
       }
 
       if (it.cls === 'deferred'){
