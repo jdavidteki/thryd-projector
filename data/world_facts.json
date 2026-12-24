@@ -9472,16 +9472,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_470f6dd6f9",
-"kind": "state",
-"text": "Seniorgehs receives cold.enemies.",
-"code": "seniorgehs.receives(cold.enemies);",
-"author": "cos",
-"run": "run-78af48",
-"card": "j39",
-"other": null
-},
-{
 "id": "wt_72be7354f5",
 "kind": "state",
 "text": "Seniorgehs receives play.africans.",
@@ -9519,6 +9509,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j68",
+"other": null
+},
+{
+"id": "wt_c66d2c6708",
+"kind": "state",
+"text": "Seniorgehs receives temptation.anyway.",
+"code": "seniorgehs.receives(temptation.anyway);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -12604,16 +12604,6 @@
 ],
 "investor": [
 {
-"id": "wt_ae5f543dc2",
-"kind": "consequence",
-"text": "Back at the Ojuelegba bus stop, Ronke shows the investor the 400 naira receipt from the cooler tin; he reads it twice, and his trust in the hall warms a step, though he still says he is waiting on the next egusi pot.",
-"code": "ronke.interactwith(investor){ investor.receives(ronke, 'change tin'); … }",
-"author": "cos",
-"run": "story-4b1689",
-"card": "j88",
-"other": "ronke"
-},
-{
 "id": "wt_2158955248",
 "kind": "consequence",
 "text": "At the bus stop the investor buys two oranges from Ronke and softens a little, though he is still waiting on the next egusi pot.",
@@ -12651,6 +12641,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j33",
+"other": null
+},
+{
+"id": "wt_b9c5c4570c",
+"kind": "state",
+"text": "Investor interacts with temptation.",
+"code": "investor.interactwith(temptation);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -17950,26 +17950,6 @@
 ],
 "family": [
 {
-"id": "wt_59a4971381",
-"kind": "state",
-"text": "Family love car: leaving the family on foot",
-"code": "family.love(car);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22",
-"other": null
-},
-{
-"id": "wt_89f0f50a84",
-"kind": "func_call",
-"text": "The family hears it (because person.rest(what=lola:Thing) from j23).",
-"code": "family.hears(bowl, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w24",
-"other": null
-},
-{
 "id": "wt_12ea9a47cc",
 "kind": "func_call",
 "text": "The family hears it (because person.rest(what=lola:Thing) from j23).",
@@ -17998,6 +17978,26 @@
 "run": "run-b9b963",
 "card": "j21",
 "other": null
+},
+{
+"id": "wt_acfe23fa12",
+"kind": "state",
+"text": "Family buys privatejet. (state-only)",
+"code": "family.buy('privatejet');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_59b02ed0a4",
+"kind": "state",
+"text": "family and privatejet are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "family.buy(privatejet);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": "privatejet"
 }
 ],
 "seniorboys": [
@@ -23268,26 +23268,6 @@
 ],
 "temptation": [
 {
-"id": "wt_6e3efcf36d",
-"kind": "consequence",
-"text": "ripple: temptation.receives(man.yorubbbygehinny); temptation.set('ambience', 'yorubbbygehinny prefer man, a good fit for their company');",
-"code": "temptation.receives(man.yorubbbygehinny); temptation.set('ambience', 'yorubbbygehinny prefer man, a good fit for their company');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j30",
-"other": null
-},
-{
-"id": "wt_d093533433",
-"kind": "state",
-"text": "Temptation receives add.love.",
-"code": "temptation.receives(add.love);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j32",
-"other": null
-},
-{
 "id": "wt_3e7d8293d3",
 "kind": "state",
 "text": "Temptation interacts with cooler.",
@@ -23315,6 +23295,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j33",
+"other": null
+},
+{
+"id": "wt_187662fa9c",
+"kind": "consequence",
+"text": "ripple: temptation.receives(tll.tok); temptation.set('acknowledge', 'no know wetin him dey tok, e go tok');",
+"code": "temptation.receives(tll.tok); temptation.set('acknowledge', 'no know wetin him dey tok, e go tok');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_f6a54d1018",
+"kind": "state",
+"text": "Temptation sets smell: the meat on her skin burning",
+"code": "temptation.set('smell', 'the meat on her skin burning, e go tok');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -23540,6 +23540,16 @@
 "run": "run-6fb0c0",
 "card": "j27",
 "other": null
+},
+{
+"id": "wt_c36a1c5932",
+"kind": "state",
+"text": "Tll give tok: no know wetin him dey tok",
+"code": "tll.give(tok);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
 }
 ],
 "maninsuit": [
@@ -23602,36 +23612,6 @@
 ],
 "add": [
 {
-"id": "wt_b4c792c0f6",
-"kind": "func_call",
-"text": "The add hears it (because person.rest(what=lola:Thing) from j23).",
-"code": "add.hears(bowl, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_531461e1d9",
-"kind": "func_call",
-"text": "The add hears it (because person.rest(what=lola:Thing) from j23).",
-"code": "add.hears(cardi_king_women_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w24",
-"other": null
-},
-{
-"id": "wt_832703ac0a",
-"kind": "consequence",
-"text": "ripple: add.receives(temptation.love); add.set('love', 'still want me to you');",
-"code": "add.receives(temptation.love); add.set('love', 'still want me to you');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j24",
-"other": null
-},
-{
 "id": "wt_59b2d0d640",
 "kind": "state",
 "text": "Add receives temptation.love.",
@@ -23649,6 +23629,36 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j33",
+"other": null
+},
+{
+"id": "wt_da9bcc2ab0",
+"kind": "consequence",
+"text": "ripple: add.receives(investor.envelope); add.set('love', 'if you hadn’t died in 2072, handed back unopened; he checks it twice before saying thank you');",
+"code": "add.receives(investor.envelope); add.set('love', 'if you hadn’t died in 2072, handed back unopened; he checks it twice before saying thank you');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_2992fdc56b",
+"kind": "consequence",
+"text": "ripple: add.receives(temptation.smell); add.set('smell', 'the meat on her skin burning');",
+"code": "add.receives(temptation.smell); add.set('smell', 'the meat on her skin burning');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_225e020e4c",
+"kind": "consequence",
+"text": "ripple: add.receives(seniorgehs.freedoms); add.set('freedoms', 'fine seniorgehs - am already yours');",
+"code": "add.receives(seniorgehs.freedoms); add.set('freedoms', 'fine seniorgehs - am already yours');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
 "other": null
 }
 ],
@@ -28372,6 +28382,16 @@
 "run": "run-d290",
 "card": "j10",
 "other": null
+},
+{
+"id": "wt_1275d1fc66",
+"kind": "state",
+"text": "Nollywood Drama plays on the phone; the neighbours gather to watch. (typed as nollywooddrama) (strong)",
+"code": "nollywood_drama.play('phone');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
 }
 ],
 "boobs": [
@@ -29253,53 +29273,79 @@
 "card": "j33",
 "other": null
 }
+],
+"koipond": [
+{
+"id": "wt_1555fd3e5c",
+"kind": "state",
+"text": "Koipond setemptys. (light)",
+"code": "koipond.setempty();",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+},
+{
+"id": "wt_f91fb9e6d1",
+"kind": "state",
+"text": "Koipond setnumfisheses 56. (state-only)",
+"code": "koipond.setnumfishes('56');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+}
+],
+"k_drama": [
+{
+"id": "wt_9e279d8ea5",
+"kind": "state",
+"text": "K Drama plays on the phone; the neighbours gather to watch. (typed as k-drama) (strong)",
+"code": "k_drama.play('phone');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+}
+],
+"getout": [
+{
+"id": "wt_b75fd8885f",
+"kind": "state",
+"text": "Getout enters the world on the steps as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as getout) (strong)",
+"code": "getout.appear('steps');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+}
+],
+"globalcurrentaffairs": [
+{
+"id": "wt_b5298270ff",
+"kind": "state",
+"text": "Globalcurrentaffairs enters the world on the steps as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as globalcurrentaffairs) (strong)",
+"code": "globalcurrentaffairs.appear('steps');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+}
+],
+"familybanker": [
+{
+"id": "wt_49c69da8d0",
+"kind": "state",
+"text": "Familybanker setheights 5. (light)",
+"code": "familybanker.setheight('5', '11');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_1d4682942c",
-"ts": "2026-12-23T08:32:35-0500",
-"a": null,
-"b": "chicken",
-"code": "chicken.receives(orishirishi.witnesses); chicken.set('electric', 'to the eternal dance of creation');",
-"text": "ripple: chicken.receives(orishirishi.witnesses); chicken.set('electric', 'to the eternal dance of creation');",
-"author": "cos",
-"run": "run-d290",
-"card": "j24"
-},
-{
-"id": "wt_1d4303663c",
-"ts": "2026-12-23T08:32:35-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(december.modern); orishirishi.set('calculation', '2025), god new tech');",
-"text": "ripple: orishirishi.receives(december.modern); orishirishi.set('calculation', '2025), god new tech');",
-"author": "cos",
-"run": "run-d290",
-"card": "j24"
-},
-{
-"id": "wt_afd6b1aa50",
-"ts": "2026-12-23T08:47:38-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(cohesion.storytelling); orishirishi.set('calculation', '*bta cohesion* (storytelling – musical legacy), woman. dat was my granny seniorboys');",
-"text": "ripple: orishirishi.receives(cohesion.storytelling); orishirishi.set('calculation', '*bta cohesion* (storytelling – musical legacy), woman. dat was my granny seniorboys');",
-"author": "cos",
-"run": "run-d290",
-"card": "j25"
-},
-{
-"id": "wt_1dff1b3e24",
-"ts": "2026-12-23T08:47:38-0500",
-"a": null,
-"b": "ayam",
-"code": "ayam.receives(god.country); ayam.set('country', 'delivery by tomorrow');",
-"text": "ripple: ayam.receives(god.country); ayam.set('country', 'delivery by tomorrow');",
-"author": "cos",
-"run": "run-d290",
-"card": "j25"
-},
 {
 "id": "wt_c32726f552",
 "ts": "2026-12-23T08:47:38-0500",
@@ -29695,6 +29741,50 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wt_da9bcc2ab0",
+"ts": "2026-12-24T07:47:41-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(investor.envelope); add.set('love', 'if you hadn’t died in 2072, handed back unopened; he checks it twice before saying thank you');",
+"text": "ripple: add.receives(investor.envelope); add.set('love', 'if you hadn’t died in 2072, handed back unopened; he checks it twice before saying thank you');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34"
+},
+{
+"id": "wt_187662fa9c",
+"ts": "2026-12-24T07:47:41-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(tll.tok); temptation.set('acknowledge', 'no know wetin him dey tok, e go tok');",
+"text": "ripple: temptation.receives(tll.tok); temptation.set('acknowledge', 'no know wetin him dey tok, e go tok');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34"
+},
+{
+"id": "wt_2992fdc56b",
+"ts": "2026-12-24T07:47:41-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(temptation.smell); add.set('smell', 'the meat on her skin burning');",
+"text": "ripple: add.receives(temptation.smell); add.set('smell', 'the meat on her skin burning');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34"
+},
+{
+"id": "wt_225e020e4c",
+"ts": "2026-12-24T07:47:41-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(seniorgehs.freedoms); add.set('freedoms', 'fine seniorgehs - am already yours');",
+"text": "ripple: add.receives(seniorgehs.freedoms); add.set('freedoms', 'fine seniorgehs - am already yours');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j34"
 }
 ],
 "memories": [
@@ -29798,5 +29888,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-24T07:41:46-0500"
+"updated": "2026-12-24T07:48:38-0500"
 }
