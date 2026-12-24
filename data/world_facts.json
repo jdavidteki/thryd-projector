@@ -2592,16 +2592,6 @@
 ],
 "bus": [
 {
-"id": "wt_f694363a15",
-"kind": "state",
-"text": "Bus setleavetimes thirtyminsdelay. (state-only)",
-"code": "bus.setleavetime('thirtyminsdelay');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j30",
-"other": null
-},
-{
 "id": "wt_afa4201159",
 "kind": "state",
 "text": "bus and thirtyminsdelay are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
@@ -2640,6 +2630,16 @@
 "run": "run-78af48",
 "card": "j6",
 "other": "true"
+},
+{
+"id": "wf_2114343190",
+"kind": "consequence",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"code": "uncle_ebo.interactwith(bus){ bus.receives(uncle_ebo.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6",
+"other": "uncle_ebo"
 }
 ],
 "hands": [
@@ -29473,17 +29473,6 @@
 },
 "consequences": [
 {
-"id": "wt_11e51831ff",
-"ts": "2026-12-23T09:39:08-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(oyinboman.wonderful); orishirishi.set('calculation', 'oyinboman juss wonderful, i juss hear');",
-"text": "ripple: orishirishi.receives(oyinboman.wonderful); orishirishi.set('calculation', 'oyinboman juss wonderful, i juss hear');",
-"author": "cos",
-"run": "run-d290",
-"card": "j27"
-},
-{
 "id": "wt_23c92f3fc2",
 "ts": "2026-12-23T10:15:26-0500",
 "a": null,
@@ -29911,6 +29900,17 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j27"
+},
+{
+"id": "wf_2114343190",
+"ts": "2026-12-24T11:31:16-0500",
+"a": "uncle_ebo",
+"b": "bus",
+"code": "uncle_ebo.interactwith(bus){ bus.receives(uncle_ebo.envelope); bus.remembers(bisola, 'brown envelope'); }",
+"text": "The bus leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j6"
 }
 ],
 "memories": [
@@ -30014,5 +30014,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-24T11:12:44-0500"
+"updated": "2026-12-24T11:31:16-0500"
 }
