@@ -734,13 +734,16 @@
     }, 900);
   }
 
-  root.thrydChat = {
+  const API = {
     open: openChat,
     close: closeChat,
     send: sendMessage,
     tmisu: forceTmisu,
     refresh: refreshInbox,
+    phoneMode: PHONE_MODE,
     isPhoneMode: () => PHONE_MODE,
     state: state,
   };
+  root.thrydChat = API;
+  root.ThrydEntityChat = API;
 })(window);
