@@ -136,6 +136,10 @@
 #gchat-in{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;
   color:#f8fafc;padding:8px 10px;font:12.5px/1.3 'Inter',system-ui,sans-serif;outline:none}
 #gchat-in:focus{border-color:rgba(255,255,255,0.30)}
+#gchat-tmisu{background:rgba(251,191,36,0.12);color:#fde68a;border:1px solid rgba(251,191,36,0.38);border-radius:10px;padding:8px 10px;font:600 11.5px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;white-space:nowrap;letter-spacing:-0.01em}
+#gchat-tmisu:hover{background:rgba(251,191,36,0.24);border-color:rgba(251,191,36,0.62);color:#fffbeb}
+#gchat-tmisu:disabled{opacity:0.4;cursor:default}
+.gchat-defer-btn.tmisu{background:rgba(251,191,36,0.22);border-color:rgba(251,191,36,0.58);color:#fffbeb;font-weight:600}
 #gchat-send{background:#f1f5f9;color:#0f172a;border:none;border-radius:10px;padding:8px 13px;font:600 12px/1 'Inter',system-ui,sans-serif;cursor:pointer}
 #gchat-send:disabled{opacity:0.4;cursor:default}
 
@@ -181,6 +185,7 @@
     </div>
     <form id="gchat-bar">
       <input id="gchat-in" type="text" placeholder="Write to them…" autocomplete="off" maxlength="400"/>
+      <button id="gchat-tmisu" type="button" title="Force an immediate reply right now">#tmisu</button>
       <button id="gchat-send" type="submit">Send</button>
     </form>
   `;
@@ -432,8 +437,9 @@
         const acts = document.createElement('div');
         acts.className = 'gchat-defer-acts';
         const b1 = document.createElement('button');
-        b1.type = 'button'; b1.className = 'gchat-defer-btn'; b1.textContent = 'Urgent ping';
-        b1.onclick = () => sendMessage('URGENT — please answer right now, it cannot wait!');
+        b1.type = 'button'; b1.className = 'gchat-defer-btn tmisu'; b1.textContent = '#tmisu';
+        b1.title = 'Force them to answer immediately';
+        b1.onclick = () => forceTmisu();
         const b2 = document.createElement('button');
         b2.type = 'button'; b2.className = 'gchat-defer-btn'; b2.textContent = 'Check now';
         b2.onclick = () => refreshInbox(false);
@@ -498,10 +504,12 @@
     if (state.entity === ent) renderThread();
   }
 
-  async function refreshInbox(silent){
+  async function refreshInbox(silent, forceNow){
     if (!state.entity) return;
     try{
-      const res = await rpc({type:'entity_inbox', object: state.entity, run: currentRun()});
+      const payload = {type:'entity_inbox', object: state.entity, run: currentRun()};
+      if (forceNow) payload.tmisu = true;
+      const res = await rpc(payload);
       if (!res || !res.ok) return;
       if (res.run) state.run = res.run;
       if (res.clock) state.lastClock = res.clock;
@@ -553,20 +561,52 @@
     }
   }
 
-  async function sendMessage(text){
+  async function forceTmisu(){
+    if (!state.entity || state.busy) return;
+    const inp = $('gchat-in');
+    const typed = String(inp && inp.value || '').trim();
+    if (typed){
+      inp.value = '';
+      return sendMessage(typed, {tmisu: true});
+    }
+    const cur = state.threads[state.entity] || [];
+    const hasDeferred = cur.some(it => it.cls === 'deferred');
+    if (hasDeferred){
+      state.busy = true;
+      $('gchat-send').disabled = true;
+      $('gchat-tmisu').disabled = true;
+      SFX.method();
+      try{
+        await refreshInbox(false, true);
+      }finally{
+        state.busy = false;
+        $('gchat-send').disabled = false;
+        $('gchat-tmisu').disabled = false;
+        $('gchat-in').focus();
+      }
+      return;
+    }
+    return sendMessage('#tmisu — answer right now.', {tmisu: true});
+  }
+
+  async function sendMessage(text, opts){
     const msg = String(text || '').trim();
+    const tmisu = !!(opts && opts.tmisu);
     if (!msg || !state.entity || state.busy) return;
     state.busy = true;
     $('gchat-send').disabled = true;
+    $('gchat-tmisu').disabled = true;
     SFX.send();
-    pushLocal(state.entity, {cls:'user', text: msg, meta: (state.lastClock && state.lastClock.time_str) || 'now'});
+    pushLocal(state.entity, {cls:'user', text: msg, meta: ((state.lastClock && state.lastClock.time_str) || 'now') + (tmisu ? ' · #tmisu' : '')});
     try{
-      const res = await rpc({
+      const req = {
         type: 'entity_msg',
         object: state.entity,
         text: msg,
         run: currentRun()
-      });
+      };
+      if (tmisu) req.tmisu = true;
+      const res = await rpc(req);
       if (res && res.ok){
         if (res.run) state.run = res.run;
         if (res.clock) state.lastClock = res.clock;
@@ -606,6 +646,7 @@
     }finally{
       state.busy = false;
       $('gchat-send').disabled = false;
+      $('gchat-tmisu').disabled = false;
       $('gchat-in').focus();
     }
   }
@@ -661,6 +702,7 @@
     inp.value = '';
     sendMessage(v);
   });
+  $('gchat-tmisu').addEventListener('click', () => forceTmisu());
   EL.querySelectorAll('.gchat-chip').forEach(btn => {
     btn.addEventListener('click', () => sendMessage(btn.getAttribute('data-q')));
   });
@@ -678,6 +720,7 @@
     open: openChat,
     close: closeChat,
     send: sendMessage,
+    tmisu: forceTmisu,
     refresh: refreshInbox,
     isPhoneMode: () => PHONE_MODE,
     state: state,
