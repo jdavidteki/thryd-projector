@@ -99327,6 +99327,99 @@
    "faded": false,
    "last_run": "run-d290"
   },
+  "add.receives": {
+   "object": "add",
+   "method": "receives",
+   "args": [
+    "temptation.love"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j31",
+    "card": "w31",
+    "title": "add.receives(temptation.love)",
+    "emoji": "🦑",
+    "at": "2026-12-24T07:09:32-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "add.receives(temptation.love)",
+     "emoji": "🦑",
+     "arg": "temptation.love",
+     "run": "run-6fb0c0",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: You stand by the glass doors of the Tyersall Park parlour as Bernard and Eddie lean over the verandah rail in the second wing, laughing too loudly into their champagne flutes.",
+     "consequence_job": "j32",
+     "resolved": "add.receives(what=temptationlove:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "temptationlove",
+       "from_run": "run-6fb0c0",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "temptationlove",
+      "first_run": "run-6fb0c0",
+      "first_job": "j31"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Action",
+   "prior": [
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(orishirishi.dance)",
+     "run": "run-d290",
+     "job": "j30",
+     "at": "2026-12-24T06:42:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(orishirishi.shrine)",
+     "run": "run-d290",
+     "job": "j29",
+     "at": "2026-12-23T10:17:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.receives",
+     "title": "god.receives(cares.state)",
+     "run": "run-d290",
+     "job": "j26",
+     "at": "2026-12-23T09:00:45-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "god.receives",
+     "title": "god.receives(orishirishi.gratitude)",
+     "run": "run-d290",
+     "job": "j25",
+     "at": "2026-12-23T08:47:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -103659,7 +103752,8 @@
    "adaora.interactwith"
   ],
   "add": [
-   "add.ask"
+   "add.ask",
+   "add.receives"
   ],
   "african": [
    "african.receives",
@@ -106757,9 +106851,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -110191,6 +110285,7 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "add.receives",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -123503,6 +123598,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "add.receives",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -126523,6 +126619,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "add.receives",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -134287,6 +134384,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "add.receives",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -134570,6 +134668,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "add.receives",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -144670,6 +144769,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "add.receives",
      "man.set",
      "goldman.love",
      "god.rest",
@@ -147531,7 +147631,8 @@
     "author.hears",
     "god.rest",
     "goldman.love",
-    "man.set"
+    "man.set",
+    "add.receives"
    ]
   },
   "run-788e05": {
@@ -151179,7 +151280,8 @@
     "author.hears",
     "god.rest",
     "goldman.love",
-    "man.set"
+    "man.set",
+    "add.receives"
    ],
    "runs": [
     "run-6fb0c0"
@@ -156938,7 +157040,8 @@
    "adaora.interactwith"
   ],
   "add": [
-   "add.ask"
+   "add.ask",
+   "add.receives"
   ],
   "african": [
    "african.receives",
@@ -160822,5 +160925,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-24T07:08:56-05:00"
+ "updated": "2026-12-24T07:09:55-05:00"
 }
