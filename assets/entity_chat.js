@@ -45,6 +45,10 @@
   border:1px solid rgba(255,255,255,0.16);box-shadow:0 8px 26px rgba(0,0,0,0.28);
   font:500 12px/1 'Inter',system-ui,-apple-system,sans-serif;letter-spacing:0.01em;cursor:pointer;
   backdrop-filter:blur(10px);transition:transform .14s ease,border-color .14s ease}
+/* v757: draggable #textyng pill (mouse + touch) */
+#gchat-fab{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gchat-fab.gchat-dragging{cursor:grabbing;transition:none}
+#gchat-fab.gchat-dragging:hover{transform:none}
 #gchat-fab:hover{transform:translateY(-1px);border-color:rgba(255,255,255,0.34)}
 #gchat-fab .fab-badge{display:none;min-width:16px;height:16px;padding:0 5px;border-radius:999px;
   background:#e2e8f0;color:#0f172a;font:600 10px/16px 'JetBrains Mono',monospace;text-align:center}
@@ -172,6 +176,133 @@
   FAB.title = '#textyng characters in the live agenda';
   FAB.innerHTML = '<span>💬</span><span id="gchat-fab-lbl">#textyng</span><span class="fab-badge" id="gchat-fab-badge">0</span>';
   document.body.appendChild(FAB);
+
+  // --- v757: drag the #textyng pill anywhere inside the screen (Jesuye 25 Dec 2026) ---
+  // Pointer Events cover mouse + touch. A move of more than 6px is a drag (the click that
+  // follows is swallowed so the drawer never opens by accident); <= 6px stays a normal tap.
+  // Position is kept as left/top px in localStorage 'thryd_textyng_pill_pos'; with no saved
+  // position the pill keeps its default bottom-right corner. Always clamped 10px inside the
+  // viewport (plus safe-area insets), and re-clamped on resize / label growth.
+  (function makePillDraggable(){
+    const POS_KEY = 'thryd_textyng_pill_pos';
+    const MARGIN = 10;
+    const THRESHOLD = 6;
+    let saved = null;          // {left, top} once the user has dragged it
+    let drag = null;           // active pointer gesture
+    let suppressClick = false;
+
+    // safe-area insets via a hidden probe (env() resolves to px in computed style)
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    function insets(){
+      try{
+        if (!probe.isConnected) document.body.appendChild(probe);
+        const cs = getComputedStyle(probe);
+        return {
+          top: parseFloat(cs.paddingTop) || 0, right: parseFloat(cs.paddingRight) || 0,
+          bottom: parseFloat(cs.paddingBottom) || 0, left: parseFloat(cs.paddingLeft) || 0,
+        };
+      }catch(e){ return {top: 0, right: 0, bottom: 0, left: 0}; }
+    }
+    function viewport(){
+      const vv = window.visualViewport;
+      if (vv && vv.width && vv.height) return {left: vv.offsetLeft || 0, top: vv.offsetTop || 0, width: vv.width, height: vv.height};
+      return {left: 0, top: 0, width: window.innerWidth, height: window.innerHeight};
+    }
+    function bounds(){
+      const vp = viewport(), ins = insets();
+      const w = FAB.offsetWidth || 0, h = FAB.offsetHeight || 0;
+      const minL = vp.left + Math.max(MARGIN, ins.left + MARGIN / 2);
+      const minT = vp.top + Math.max(MARGIN, ins.top + MARGIN / 2);
+      const maxL = vp.left + vp.width - w - Math.max(MARGIN, ins.right + MARGIN / 2);
+      const maxT = vp.top + vp.height - h - Math.max(MARGIN, ins.bottom + MARGIN / 2);
+      return {minL, minT, maxL: Math.max(minL, maxL), maxT: Math.max(minT, maxT)};
+    }
+    function clamp(left, top){
+      const b = bounds();
+      return {left: Math.round(Math.min(Math.max(left, b.minL), b.maxL)), top: Math.round(Math.min(Math.max(top, b.minT), b.maxT))};
+    }
+    function place(left, top){
+      const p = clamp(left, top);
+      FAB.style.left = p.left + 'px';
+      FAB.style.top = p.top + 'px';
+      FAB.style.right = 'auto';
+      FAB.style.bottom = 'auto';
+      return p;
+    }
+    function persist(){
+      try{
+        if (saved) localStorage.setItem(POS_KEY, JSON.stringify(saved));
+      }catch(e){}
+    }
+    let reclamping = false;
+    function reclamp(){
+      if (!saved || reclamping || drag) return;   // default corner: CSS right/bottom handles it; never fight an in-progress drag
+      if (FAB.style.display === 'none' || !FAB.offsetWidth) return;  // hidden while drawer open
+      reclamping = true;
+      try{ place(saved.left, saved.top); }       // keep saved spot, just pull it back on-screen
+      finally { reclamping = false; }
+    }
+    try{
+      const raw = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      if (raw && Number.isFinite(raw.left) && Number.isFinite(raw.top)) saved = {left: raw.left, top: raw.top};
+    }catch(e){ saved = null; }
+    if (saved) place(saved.left, saved.top);
+
+    FAB.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (drag) return;
+      const r = FAB.getBoundingClientRect();
+      drag = {id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, left0: r.left, top0: r.top, moved: false};
+      suppressClick = false;
+      try{ FAB.setPointerCapture(ev.pointerId); }catch(e){}
+    });
+    FAB.addEventListener('pointermove', ev => {
+      if (!drag || ev.pointerId !== drag.id) return;
+      const dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0;
+      if (!drag.moved){
+        if (Math.hypot(dx, dy) <= THRESHOLD) return;
+        drag.moved = true;
+        FAB.classList.add('gchat-dragging');
+      }
+      ev.preventDefault();
+      place(drag.left0 + dx, drag.top0 + dy);
+    });
+    function endDrag(ev, cancelled){
+      if (!drag || (ev && ev.pointerId !== drag.id)) return;
+      const wasDrag = drag.moved;
+      drag = null;
+      FAB.classList.remove('gchat-dragging');
+      try{ if (ev && FAB.hasPointerCapture && FAB.hasPointerCapture(ev.pointerId)) FAB.releasePointerCapture(ev.pointerId); }catch(e){}
+      if (!wasDrag) return;
+      const r = FAB.getBoundingClientRect();
+      if (cancelled && !FAB.offsetWidth){ if (saved) place(saved.left, saved.top); return; }
+      saved = place(r.left, r.top);
+      persist();
+      suppressClick = true;   // swallow the click generated by this release
+      setTimeout(() => { suppressClick = false; }, 400);
+    }
+    FAB.addEventListener('pointerup', ev => endDrag(ev, false));
+    FAB.addEventListener('pointercancel', ev => endDrag(ev, true));
+    FAB.addEventListener('lostpointercapture', ev => { if (drag && ev.pointerId === drag.id) endDrag(ev, true); });
+    FAB.addEventListener('click', ev => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      ev.preventDefault();
+      ev.stopPropagation();
+      ev.stopImmediatePropagation();
+    }, true);
+    // no native image/text drag ghost, no long-press context menu mid-drag
+    FAB.addEventListener('dragstart', ev => ev.preventDefault());
+
+    window.addEventListener('resize', reclamp);
+    window.addEventListener('orientationchange', () => setTimeout(reclamp, 120));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', reclamp);
+    // label text can grow ("#textyng <name>") and change the pill width
+    try{ new MutationObserver(reclamp).observe(FAB, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style']}); }catch(e){}
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reclamp).catch(() => {});
+  })();
 
   // --- Handset DOM ---
   const EL = document.createElement('div');
