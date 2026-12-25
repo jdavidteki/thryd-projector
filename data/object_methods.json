@@ -35375,15 +35375,15 @@
      ],
      "consequence": "Then she tells him, plainly, that God doesn't write muddled stories and she won't be the confused page in his.",
      "consequence_job": "j19",
-     "resolved": "god.give(what=author:Thing) from j18",
+     "resolved": "god.give(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "author",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j18",
-       "source": "pick"
+       "from_job": "j8",
+       "source": "typed"
       }
      ]
     },
@@ -64979,8 +64979,34 @@
     "emoji": "🕯️",
     "at": "2026-12-06T21:54:00-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "temptation.love(love)",
+     "emoji": "🎋",
+     "arg": "love",
+     "run": "run-6fb0c0",
+     "job": "j40",
+     "tweets": [
+      {
+       "text": "i love how you make me feel",
+       "year": "2022"
+      }
+     ],
+     "consequence": "What just happened: Midday heat pours down over the stone steps of Tyersall Park as you walk up beside Rachel, who is still blotting her wet cheeks with a folded tissue after the market morning.",
+     "consequence_job": "j41",
+     "resolved": "temptation.love(where=market:Place) from j36",
+     "injected": [
+      {
+       "param": "where",
+       "class": "Place",
+       "instance": "market",
+       "from_run": "run-6fb0c0",
+       "from_job": "j36",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "temptation.love(love)",
      "emoji": "🌿",
@@ -65784,12 +65810,12 @@
      ],
      "consequence": "What just happened: The office door opens behind the man in the good suit and two more people come in: an older man with a walking stick and a younger one carrying his folder.",
      "consequence_job": "j21",
-     "resolved": "man.arrive(what=anyway:Thing) from j20",
+     "resolved": "man.arrive(what=nnb:Thing) from j20",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "anyway",
+       "instance": "nnb",
        "from_run": "run-6fb0c0",
        "from_job": "j20",
        "source": "pick"
@@ -100922,6 +100948,192 @@
    "faded": true,
    "last_run": "run-6fb0c0"
   },
+  "seniorboys.setvictims": {
+   "object": "seniorboys",
+   "method": "setvictims",
+   "args": [
+    "murder"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j40",
+    "card": "w40",
+    "title": "seniorboys.setvictims(murder)",
+    "emoji": "🍂",
+    "at": "2026-12-25T06:20:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.setvictims(murder)",
+     "emoji": "🍂",
+     "arg": "murder",
+     "run": "run-6fb0c0",
+     "job": "j40",
+     "tweets": [],
+     "consequence": "What just happened: Midday heat pours down over the stone steps of Tyersall Park as you walk up beside Rachel, who is still blotting her wet cheeks with a folded tissue after the market morning.",
+     "consequence_job": "j41",
+     "resolved": "seniorboys.setvictims(what=murder:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "murder",
+       "from_run": "run-6fb0c0",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "murder",
+      "first_run": "run-6fb0c0",
+      "first_job": "j40"
+     }
+    ],
+    "text": "setvictims(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "yorubbbygehinny.set",
+     "title": "yorubbbygehinny.set(anger)",
+     "run": "run-6fb0c0",
+     "job": "j38",
+     "at": "2026-12-25T05:50:52-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "sister.set",
+     "title": "sister.set(oyinboman)",
+     "run": "run-6fb0c0",
+     "job": "j36",
+     "at": "2026-12-24T08:33:55-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "life.set",
+     "title": "life.set(billionaires)",
+     "run": "run-6fb0c0",
+     "job": "j35",
+     "at": "2026-12-24T08:24:19-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "temptation.set",
+     "title": "temptation.set(smell)",
+     "run": "run-6fb0c0",
+     "job": "j34",
+     "at": "2026-12-24T07:47:40-05:00",
+     "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "sun.set": {
+   "object": "sun",
+   "method": "set",
+   "args": [
+    "hot"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j40",
+    "card": "w40",
+    "title": "sun.set(hot)",
+    "emoji": "🎍",
+    "at": "2026-12-25T06:20:04-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "sun.set(hot)",
+     "emoji": "🎍",
+     "arg": "hot",
+     "run": "run-6fb0c0",
+     "job": "j40",
+     "tweets": [],
+     "consequence": "What just happened: Midday heat pours down over the stone steps of Tyersall Park as you walk up beside Rachel, who is still blotting her wet cheeks with a folded tissue after the market morning.",
+     "consequence_job": "j41",
+     "resolved": "sun.set(what=hot:Thing) from j40",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "hot",
+       "from_run": "run-6fb0c0",
+       "from_job": "j40",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "hot",
+      "first_run": "run-10dc",
+      "first_job": "j24"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "yorubbbygehinny.set",
+     "title": "yorubbbygehinny.set(anger)",
+     "run": "run-6fb0c0",
+     "job": "j38",
+     "at": "2026-12-25T05:50:52-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "sister.set",
+     "title": "sister.set(oyinboman)",
+     "run": "run-6fb0c0",
+     "job": "j36",
+     "at": "2026-12-24T08:33:55-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "life.set",
+     "title": "life.set(billionaires)",
+     "run": "run-6fb0c0",
+     "job": "j35",
+     "at": "2026-12-24T08:24:19-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.set",
+     "title": "temptation.set(smell)",
+     "run": "run-6fb0c0",
+     "job": "j34",
+     "at": "2026-12-24T07:47:40-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -105871,8 +106083,8 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "bowl.give",
    "cup.setname",
+   "bowl.give",
    "person.rest"
   ],
   "cooler_subject_sixth": [
@@ -105888,9 +106100,9 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
+   "cooler_subject_third.hears",
    "bowl.give",
-   "person.rest",
-   "cooler_subject_third.hears"
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -107238,9 +107450,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -107899,7 +108111,8 @@
    "seniorboys.hide",
    "seniorboys.tucks",
    "seniorboys.love",
-   "seniorboys.remembers"
+   "seniorboys.remembers",
+   "seniorboys.setvictims"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -108082,6 +108295,9 @@
   ],
   "suleja": [
    "suleja.texas"
+  ],
+  "sun": [
+   "sun.set"
   ],
   "sun_shining_figure": [
    "person.rest"
@@ -108377,9 +108593,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -111816,6 +112032,8 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "sun.set",
+     "seniorboys.setvictims",
      "yorubbbygehinny.interactwith",
      "bowl.give",
      "temptation.stay",
@@ -125150,6 +125368,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "sun.set",
+     "seniorboys.setvictims",
      "yorubbbygehinny.interactwith",
      "bowl.give",
      "temptation.stay",
@@ -128192,6 +128412,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "sun.set",
+     "seniorboys.setvictims",
      "yorubbbygehinny.interactwith",
      "bowl.give",
      "temptation.stay",
@@ -135978,6 +136200,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "sun.set",
+     "seniorboys.setvictims",
      "yorubbbygehinny.interactwith",
      "bowl.give",
      "temptation.stay",
@@ -136282,6 +136506,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "sun.set",
+     "seniorboys.setvictims",
      "yorubbbygehinny.interactwith",
      "bowl.give",
      "temptation.stay",
@@ -146404,6 +146630,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "sun.set",
+     "seniorboys.setvictims",
      "yorubbbygehinny.interactwith",
      "bowl.give",
      "temptation.stay",
@@ -149309,7 +149537,9 @@
     "yorubbbygehinny.love",
     "temptation.stay",
     "bowl.give",
-    "yorubbbygehinny.interactwith"
+    "yorubbbygehinny.interactwith",
+    "seniorboys.setvictims",
+    "sun.set"
    ]
   },
   "run-788e05": {
@@ -152979,7 +153209,9 @@
     "yorubbbygehinny.love",
     "temptation.stay",
     "bowl.give",
-    "yorubbbygehinny.interactwith"
+    "yorubbbygehinny.interactwith",
+    "seniorboys.setvictims",
+    "sun.set"
    ],
    "runs": [
     "run-6fb0c0"
@@ -160506,7 +160738,8 @@
    "seniorboys.hide",
    "seniorboys.tucks",
    "seniorboys.love",
-   "seniorboys.remembers"
+   "seniorboys.remembers",
+   "seniorboys.setvictims"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -160647,6 +160880,9 @@
   ],
   "suleja": [
    "suleja.texas"
+  ],
+  "sun": [
+   "sun.set"
   ],
   "sure": [
    "sure.idts"
@@ -161823,6 +162059,7 @@
   "market": [],
   "clone": [],
   "bowl": [],
+  "sun": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -161894,6 +162131,7 @@
    "seniorboys",
    "seniorgehs",
    "sister",
+   "sun",
    "temptation",
    "tll",
    "uncleebo",
@@ -162728,5 +162966,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-25T06:19:24-05:00"
+ "updated": "2026-12-25T06:20:39-05:00"
 }
