@@ -11302,16 +11302,6 @@
 ],
 "life": [
 {
-"id": "wt_502e5bf9f7",
-"kind": "state",
-"text": "Life sets style: u get",
-"code": "life.set('style', 'u get');",
-"author": "cos",
-"run": "run-175d",
-"card": "j20",
-"other": null
-},
-{
 "id": "wt_315739bf59",
 "kind": "state",
 "text": "A carton of Life is being sold at the gate; the kids ask what is inside. (typed as life) (strong)",
@@ -11350,6 +11340,16 @@
 "run": "run-6fb0c0",
 "card": "j43",
 "other": null
+},
+{
+"id": "wt_158ea9fdfa",
+"kind": "state",
+"text": "Because halfofayellowsun touched life on the steps, life answers uwsaas's standing nnb vow ('save shalewa life') with a live sign.",
+"code": "life.answer(uwsaas);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j43",
+"other": "uwsaas"
 }
 ],
 "yaba_bukka_counter_subject": [
@@ -13134,16 +13134,6 @@
 ],
 "uwsaas": [
 {
-"id": "wf_bd81e8e213",
-"kind": "consequence",
-"text": "The uwsaas leaves with a Club terrace admiralty bill with Kunle's name and 'jump leads' on it, 11:05am.",
-"code": "club_terrace_admiralty.interactwith(uwsaas){ uwsaas.receives(club_terrace_admiralty.leads); uwsaas.remembers(kunle, 'jump leads'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j5",
-"other": "club_terrace_admiralty"
-},
-{
 "id": "wf_e6305aae97",
 "kind": "consequence",
 "text": "The uwsaas leaves with a Marker note with Kunle's name and 'nice day sign' on it.",
@@ -13182,6 +13172,16 @@
 "run": "run-6fb0c0",
 "card": "j43",
 "other": null
+},
+{
+"id": "wt_7b73e48b3d",
+"kind": "consequence",
+"text": "Answering the vow steadies uwsaas on the steps and shifts temptation's ambience to morning light instead of night pressure.",
+"code": "uwsaas.note('steps_witness', 'halfofayellowsun_life_sign'); temptation.set('ambience', 'lit by morning steps');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j43",
+"other": "temptation"
 }
 ],
 "contol": [
@@ -29782,21 +29782,20 @@
 "run": "run-6fb0c0",
 "card": "j43",
 "other": null
+},
+{
+"id": "wt_99409e7ef2",
+"kind": "state",
+"text": "On the steps after j43, halfofayellowsun touches life where both appeared together, casting warm morning light over the scene.",
+"code": "halfofayellowsun.touch(life);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j43",
+"other": "life"
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_21a7f719c4",
-"ts": "2026-12-24T07:34:40-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(seniorboys.tyeh); temptation.set('acknowledge', 'ass up seniorboys - no homo, stays unopened on the desk beside the shut cooler');",
-"text": "ripple: temptation.receives(seniorboys.tyeh); temptation.set('acknowledge', 'ass up seniorboys - no homo, stays unopened on the desk beside the shut cooler');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j33"
-},
 {
 "id": "wt_e75645034a",
 "ts": "2026-12-24T07:34:40-0500",
@@ -30225,6 +30224,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j43"
+},
+{
+"id": "wt_7b73e48b3d",
+"ts": "2026-12-25T10:28:35-0500",
+"a": "temptation",
+"b": "uwsaas",
+"code": "uwsaas.note('steps_witness', 'halfofayellowsun_life_sign'); temptation.set('ambience', 'lit by morning steps');",
+"text": "Answering the vow steadies uwsaas on the steps and shifts temptation's ambience to morning light instead of night pressure.",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j43"
 }
 ],
 "memories": [
@@ -30328,5 +30338,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-25T10:16:41-0500"
+"updated": "2026-12-25T10:28:47-0500"
 }
