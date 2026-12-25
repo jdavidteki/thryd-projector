@@ -60,7 +60,7 @@
     "give"
    ],
    "instances": 17,
-   "arg_instances": 15,
+   "arg_instances": 16,
    "parent": "Thing",
    "chain": [
     "Manner",
@@ -112,8 +112,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1245,
-   "arg_instances": 711,
+   "instances": 1246,
+   "arg_instances": 712,
    "parent": null,
    "chain": [
     "Thing"
@@ -1656,6 +1656,17 @@
    "source": "typed",
    "runs": [
     "run-fa5946"
+   ],
+   "tweets": []
+  },
+  "atleast": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-6fb0c0",
+   "first_job": "j43",
+   "source": "pick",
+   "runs": [
+    "run-6fb0c0"
    ],
    "tweets": []
   },
@@ -19707,10 +19718,11 @@
   "well": {
    "class": "Manner",
    "cue": "word",
-   "first_run": "run-fa5946",
-   "first_job": "j38",
-   "source": "typed",
+   "first_run": "run-6fb0c0",
+   "first_job": "j43",
+   "source": "pick",
    "runs": [
+    "run-6fb0c0",
     "run-fa5946"
    ],
    "tweets": []
@@ -25070,24 +25082,6 @@
   ],
   "run-6fb0c0": [
    [
-    "loop",
-    "Thing",
-    "j24",
-    "pick"
-   ],
-   [
-    "acknowledge",
-    "Action",
-    "j25",
-    "pick"
-   ],
-   [
-    "sachs",
-    "Thing",
-    "j25",
-    "pick"
-   ],
-   [
     "clueless",
     "Thing",
     "j27",
@@ -25259,6 +25253,24 @@
     "temptationacknowledge",
     "Thing",
     "j42",
+    "pick"
+   ],
+   [
+    "atleast",
+    "Thing",
+    "j43",
+    "pick"
+   ],
+   [
+    "well",
+    "Manner",
+    "j43",
+    "pick"
+   ],
+   [
+    "nnb",
+    "Thing",
+    "j43",
     "pick"
    ],
    [
@@ -31028,6 +31040,8 @@
   "man.play": "play(what: Thing)",
   "oyinboman.buy": "buy(what: Thing)",
   "fantasy_liberty.receives": "receives(what: Thing)",
+  "inside.setbrand": "setbrand(how: Manner)",
+  "uwsaas.set": "set(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -31485,6 +31499,7 @@
    "htss",
    "humble",
    "ibidunnioyelade",
+   "inside",
    "investor",
    "life",
    "lola",
@@ -31502,6 +31517,7 @@
    "temptation",
    "tll",
    "uncleebo",
+   "uwsaas",
    "woman",
    "worship",
    "yorubbbygehinny"
@@ -32377,5 +32393,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-25T10:15:44-05:00"
+ "updated": "2026-12-25T10:16:48-05:00"
 }
