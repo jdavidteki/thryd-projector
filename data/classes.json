@@ -112,8 +112,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1234,
-   "arg_instances": 706,
+   "instances": 1235,
+   "arg_instances": 707,
    "parent": null,
    "chain": [
     "Thing"
@@ -6507,7 +6507,8 @@
    "source": "pick",
    "runs": [
     "run-cb805f",
-    "run-5a58c4"
+    "run-5a58c4",
+    "run-6fb0c0"
    ],
    "tweets": [
     {
@@ -17477,6 +17478,17 @@
     }
    ]
   },
+  "temptationambience": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-6fb0c0",
+   "first_job": "j37",
+   "source": "pick",
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "tweets": []
+  },
   "temptationanyway": {
    "class": "Thing",
    "cue": "default",
@@ -24941,18 +24953,6 @@
   ],
   "run-6fb0c0": [
    [
-    "eye",
-    "Place",
-    "j14",
-    "pick"
-   ],
-   [
-    "held",
-    "Thing",
-    "j15",
-    "pick"
-   ],
-   [
     "good",
     "Thing",
     "j15",
@@ -25063,12 +25063,6 @@
    [
     "loop",
     "Thing",
-    "j24",
-    "pick"
-   ],
-   [
-    "love",
-    "Feeling",
     "j24",
     "pick"
    ],
@@ -25187,6 +25181,24 @@
     "pick"
    ],
    [
+    "temptationambience",
+    "Thing",
+    "j37",
+    "pick"
+   ],
+   [
+    "follow",
+    "Action",
+    "j37",
+    "pick"
+   ],
+   [
+    "love",
+    "Feeling",
+    "j37",
+    "pick"
+   ],
+   [
     "gameofthrones",
     "Thing",
     "j19",
@@ -25295,12 +25307,6 @@
     "typed"
    ],
    [
-    "nollywooddrama",
-    "Thing",
-    "j34",
-    "typed"
-   ],
-   [
     "privatejet",
     "Thing",
     "j34",
@@ -25328,6 +25334,12 @@
     "randomnigerianbrand",
     "Thing",
     "j36",
+    "typed"
+   ],
+   [
+    "nollywooddrama",
+    "Thing",
+    "j37",
     "typed"
    ],
    [
@@ -30886,6 +30898,9 @@
   "fantasy_liberty.interactwith": "interactwith(what: Thing)",
   "fantasy_liberty.give": "give(what: Thing)",
   "market.interactwith": "interactwith(what: Thing)",
+  "clone.receives": "receives(what: Thing)",
+  "temptation.follow": "follow(act: Action)",
+  "yorubbbygehinny.love": "love(feeling: Feeling)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -31330,6 +31345,7 @@
   "run-6fb0c0": [
    "add",
    "author",
+   "clone",
    "family",
    "fantasy_liberty",
    "fstt",
@@ -31354,7 +31370,8 @@
    "tll",
    "uncleebo",
    "woman",
-   "worship"
+   "worship",
+   "yorubbbygehinny"
   ],
   "run-9780ba": [
    "dapo",
@@ -32227,5 +32244,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-24T08:34:13-05:00"
+ "updated": "2026-12-25T00:41:56-05:00"
 }

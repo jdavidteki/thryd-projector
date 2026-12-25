@@ -23308,16 +23308,6 @@
 ],
 "temptation": [
 {
-"id": "wt_17b83bfc57",
-"kind": "state",
-"text": "Temptation receives fantasy_liberty.envelope.",
-"code": "temptation.receives(fantasy_liberty.envelope);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j35",
-"other": null
-},
-{
 "id": "wt_7db7f21372",
 "kind": "consequence",
 "text": "ripple: temptation.receives(tll.god); temptation.set('acknowledge', 'only so much i can do, really retires from is the waiting');",
@@ -23355,6 +23345,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j36",
+"other": null
+},
+{
+"id": "wt_d94a88cb5e",
+"kind": "state",
+"text": "Temptation follow follow: dey follow talk",
+"code": "temptation.follow(follow);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37",
 "other": null
 }
 ],
@@ -23682,26 +23682,6 @@
 ],
 "add": [
 {
-"id": "wt_2992fdc56b",
-"kind": "consequence",
-"text": "ripple: add.receives(temptation.smell); add.set('smell', 'the meat on her skin burning');",
-"code": "add.receives(temptation.smell); add.set('smell', 'the meat on her skin burning');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j34",
-"other": null
-},
-{
-"id": "wt_225e020e4c",
-"kind": "consequence",
-"text": "ripple: add.receives(seniorgehs.freedoms); add.set('freedoms', 'fine seniorgehs - am already yours');",
-"code": "add.receives(seniorgehs.freedoms); add.set('freedoms', 'fine seniorgehs - am already yours');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j34",
-"other": null
-},
-{
 "id": "wt_f969cdf8a2",
 "kind": "consequence",
 "text": "ripple: add.receives(fantasy_liberty.envelope); add.set('love', 'open it! eez a bomb! nnb');",
@@ -23729,6 +23709,26 @@
 "author": "projector",
 "run": "run-6fb0c0",
 "card": "w37",
+"other": null
+},
+{
+"id": "wt_b4544b270a",
+"kind": "consequence",
+"text": "ripple: add.receives(clone.ambience); add.set('love', 'in clicks / clone any voice');",
+"code": "add.receives(clone.ambience); add.set('love', 'in clicks / clone any voice');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37",
+"other": null
+},
+{
+"id": "wt_598ebf8280",
+"kind": "consequence",
+"text": "ripple: add.receives(temptation.follow); add.set('follow', 'dey follow talk');",
+"code": "add.receives(temptation.follow); add.set('follow', 'dey follow talk');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37",
 "other": null
 }
 ],
@@ -29499,31 +29499,33 @@
 "card": "j36",
 "other": "redandwhite"
 }
+],
+"clone": [
+{
+"id": "wt_b4135669ed",
+"kind": "state",
+"text": "Clone receives temptation.ambience.",
+"code": "clone.receives(temptation.ambience);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37",
+"other": null
+}
+],
+"mango": [
+{
+"id": "wt_098fa9baba",
+"kind": "state",
+"text": "Mango setprices 46. (state-only)",
+"code": "mango.setprice('46');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_c691c99103",
-"ts": "2026-12-23T10:15:26-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(man.oyinboman); orishirishi.set('dance', 'oyinboman — wetin man for do, we know that god is real');",
-"text": "ripple: orishirishi.receives(man.oyinboman); orishirishi.set('dance', 'oyinboman — wetin man for do, we know that god is real');",
-"author": "cos",
-"run": "run-d290",
-"card": "j28"
-},
-{
-"id": "wt_f83e0b4e5f",
-"ts": "2026-12-23T10:15:26-0500",
-"a": null,
-"b": "orishirishi",
-"code": "orishirishi.receives(oyinboman.water); orishirishi.set('gods', 'like oyinboman doing, we know that god is real');",
-"text": "ripple: orishirishi.receives(oyinboman.water); orishirishi.set('gods', 'like oyinboman doing, we know that god is real');",
-"author": "cos",
-"run": "run-d290",
-"card": "j28"
-},
 {
 "id": "wt_d52a888ae5",
 "ts": "2026-12-23T10:17:28-0500",
@@ -29941,6 +29943,28 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j6"
+},
+{
+"id": "wt_b4544b270a",
+"ts": "2026-12-25T00:41:18-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(clone.ambience); add.set('love', 'in clicks / clone any voice');",
+"text": "ripple: add.receives(clone.ambience); add.set('love', 'in clicks / clone any voice');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37"
+},
+{
+"id": "wt_598ebf8280",
+"ts": "2026-12-25T00:41:18-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(temptation.follow); add.set('follow', 'dey follow talk');",
+"text": "ripple: add.receives(temptation.follow); add.set('follow', 'dey follow talk');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j37"
 }
 ],
 "memories": [
@@ -30044,5 +30068,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-24T22:37:42-0500"
+"updated": "2026-12-25T00:41:49-0500"
 }
