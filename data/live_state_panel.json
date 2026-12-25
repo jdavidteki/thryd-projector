@@ -3,8 +3,8 @@
  "source": "thryd-db/live_state.py + world_routines.py (local sqlite, zero credits)",
  "runs": {
   "run-6fb0c0": {
-   "header": "live state after j39: 0.26 real h = 1.56 story h (scale 6x)",
-   "last_job": "j39",
+   "header": "live state after j40: 0.28 real h = 1.68 story h (scale 6x)",
+   "last_job": "j40",
    "lines": [
     {
      "id": "lookup-j2-0-lateef.getallhobbies();",
@@ -94,6 +94,15 @@
      "story_at": "2026-12-25T05:50:52-05:00",
      "run": "run-6fb0c0",
      "t": "airport.getnextflightto(seoul);",
+     "note": "// in-world lookup (command input): someone needed this info [[because]] someone in the world needed this info at that moment so the code ran"
+    },
+    {
+     "id": "lookup-j40-7-angryhawker.getname();",
+     "kind": "in_world_lookup",
+     "ts": "2026-12-25T06:20:04-05:00",
+     "story_at": "2026-12-25T06:20:04-05:00",
+     "run": "run-6fb0c0",
+     "t": "angryhawker.getname();",
      "note": "// in-world lookup (command input): someone needed this info [[because]] someone in the world needed this info at that moment so the code ran"
     },
     {
@@ -1085,6 +1094,240 @@
      "run": "run-6fb0c0",
      "t": "rachel.hear(eleanor);",
      "note": "=> eleanor.slap(rachel) on j33 [daughter.hear] [[chain]] ch_6fb0c0_afternoon_12_rachel [[because]] guest/afternoon [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-13-h",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "// [[chain]] aide aide/evening [crazyrichasians+nollywooddrama] @ story 12-29 19:00",
+     "note": "9 steps, world.db veins"
+    },
+    {
+     "id": "chain-13-1",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.getlocation()",
+     "note": "=> tyersallpark [tunde.getlocation] [[chain]] ch_6fb0c0_evening_13_aide"
+    },
+    {
+     "id": "chain-13-2",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "household.check(aide)",
+     "note": "=> aide is at tyersallpark, evening [till.check] [[chain]] ch_6fb0c0_evening_13_aide"
+    },
+    {
+     "id": "chain-13-3",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.setactivity(servingdinner);",
+     "note": "=> servingdinner [state.update] [[chain]] ch_6fb0c0_evening_13_aide [[because]] aide/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-13-4",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.setenergy(tired);",
+     "note": "=> tired [person.rest] [[chain]] ch_6fb0c0_evening_13_aide [[because]] aide/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-13-5",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.setmood(relaxed);",
+     "note": "=> relaxed [mama.setmood] [[chain]] ch_6fb0c0_evening_13_aide [[because]] aide/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-13-6",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.setavailability(high);",
+     "note": "=> high [till.check] [[chain]] ch_6fb0c0_evening_13_aide"
+    },
+    {
+     "id": "chain-13-7",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.hear(eleanor);",
+     "note": "=> eleanor.setlocation(babalawoshrine) on j36 [daughter.hear] [[chain]] ch_6fb0c0_evening_13_aide [[because]] aide/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-13-8",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "mango.setmarketstatus(packedaway);",
+     "note": "=> mango price 46 packedaway [billionaires.pay] [[chain]] ch_6fb0c0_evening_13_aide [[because]] aide/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-13-9",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "gala.setprep(guestsarriving);",
+     "note": "=> guestsarriving [seniorboys.set] [[chain]] ch_6fb0c0_evening_13_aide [[because]] aide/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-14-h",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "// [[chain]] eleanor matriarch/evening [crazyrichasians+nollywooddrama] @ story 12-29 19:00",
+     "note": "7 steps, world.db veins"
+    },
+    {
+     "id": "chain-14-1",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "eleanor.getlocation()",
+     "note": "=> tyersallpark [tunde.getlocation] [[chain]] ch_6fb0c0_evening_14_eleanor"
+    },
+    {
+     "id": "chain-14-2",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.check(eleanor)",
+     "note": "=> eleanor is at tyersallpark, evening [till.check] [[chain]] ch_6fb0c0_evening_14_eleanor"
+    },
+    {
+     "id": "chain-14-3",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "eleanor.setactivity(familydinner);",
+     "note": "=> familydinner [state.update] [[chain]] ch_6fb0c0_evening_14_eleanor [[because]] matriarch/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-14-4",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "eleanor.setenergy(tired);",
+     "note": "=> tired [person.rest] [[chain]] ch_6fb0c0_evening_14_eleanor [[because]] matriarch/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-14-5",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "eleanor.setmood(watchful);",
+     "note": "=> watchful [mama.setmood] [[chain]] ch_6fb0c0_evening_14_eleanor [[because]] matriarch/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-14-6",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "eleanor.setavailability(high);",
+     "note": "=> high [till.check] [[chain]] ch_6fb0c0_evening_14_eleanor"
+    },
+    {
+     "id": "chain-14-7",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "eleanor.hear(rachel);",
+     "note": "=> eleanor.slap(rachel) on j33 [daughter.hear] [[chain]] ch_6fb0c0_evening_14_eleanor [[because]] matriarch/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-15-h",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "// [[chain]] rachel guest/evening [crazyrichasians+nollywooddrama] @ story 12-29 19:00",
+     "note": "7 steps, world.db veins"
+    },
+    {
+     "id": "chain-15-1",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "rachel.getlocation()",
+     "note": "=> tyersallpark [tunde.getlocation] [[chain]] ch_6fb0c0_evening_15_rachel"
+    },
+    {
+     "id": "chain-15-2",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "aide.check(rachel)",
+     "note": "=> rachel is at tyersallpark, evening [till.check] [[chain]] ch_6fb0c0_evening_15_rachel"
+    },
+    {
+     "id": "chain-15-3",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "rachel.setactivity(quietdinner);",
+     "note": "=> quietdinner [state.update] [[chain]] ch_6fb0c0_evening_15_rachel [[because]] guest/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-15-4",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "rachel.setenergy(tired);",
+     "note": "=> tired [person.rest] [[chain]] ch_6fb0c0_evening_15_rachel [[because]] guest/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-15-5",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "rachel.setmood(uneasy);",
+     "note": "=> uneasy [mama.setmood] [[chain]] ch_6fb0c0_evening_15_rachel [[because]] guest/evening [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "chain-15-6",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "rachel.setavailability(high);",
+     "note": "=> high [till.check] [[chain]] ch_6fb0c0_evening_15_rachel"
+    },
+    {
+     "id": "chain-15-7",
+     "kind": "chain",
+     "ts": "2026-12-25T06:36:51-05:00",
+     "story_at": "2026-12-29T19:00:00-05:00",
+     "run": "run-6fb0c0",
+     "t": "rachel.hear(eleanor);",
+     "note": "=> eleanor.slap(rachel) on j33 [daughter.hear] [[chain]] ch_6fb0c0_evening_15_rachel [[because]] guest/evening [crazyrichasians+nollywooddrama] routine"
     }
    ],
    "snapshot": [
@@ -1095,17 +1338,17 @@
     },
     {
      "t": "eleanor.getmood()",
-     "note": "=> restless  // live state, thryd.db",
+     "note": "=> watchful  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
      "t": "eleanor.getactivity()",
-     "note": "=> receivingvisitors  // live state, thryd.db",
+     "note": "=> familydinner  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
      "t": "eleanor.getenergy()",
-     "note": "=> dipping  // live state, thryd.db",
+     "note": "=> tired  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
@@ -1120,12 +1363,12 @@
     },
     {
      "t": "rachel.getmood()",
-     "note": "=> guarded  // live state, thryd.db",
+     "note": "=> uneasy  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
      "t": "rachel.getactivity()",
-     "note": "=> withfriends  // live state, thryd.db",
+     "note": "=> quietdinner  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
@@ -1140,7 +1383,7 @@
     },
     {
      "t": "aide.getactivity()",
-     "note": "=> runningerrands  // live state, thryd.db",
+     "note": "=> servingdinner  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
@@ -1150,7 +1393,7 @@
     },
     {
      "t": "gala.getprep()",
-     "note": "=> preparing  // live state, thryd.db",
+     "note": "=> guestsarriving  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
@@ -1160,7 +1403,7 @@
     },
     {
      "t": "mango.getmarketstatus()",
-     "note": "=> onsale  // live state, thryd.db",
+     "note": "=> packedaway  // live state, thryd.db",
      "run": "run-6fb0c0"
     },
     {
@@ -1169,8 +1412,8 @@
      "run": "run-6fb0c0"
     }
    ],
-   "snapshot_at": "2026-12-25T06:16:51-05:00",
-   "at": "2026-12-25T06:16:51-05:00",
+   "snapshot_at": "2026-12-25T06:36:51-05:00",
+   "at": "2026-12-25T06:36:51-05:00",
    "source": "thryd-db/live_state.py"
   }
  }
