@@ -39675,7 +39675,8 @@
     "kuku",
     "picture",
     "tyeh",
-    "understand"
+    "understand",
+    "material"
    ],
    "runs": [
     "run-606ed7",
@@ -39692,8 +39693,29 @@
     "emoji": "🎳",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 23,
+   "calls": 24,
    "titles": [
+    {
+     "title": "seniorboys.set(material)",
+     "emoji": "🥑",
+     "arg": "material",
+     "run": "run-6fb0c0",
+     "job": "j56",
+     "tweets": [],
+     "consequence": "What just happened: You sit beside Penny and Leonard in the Pasadena cinema lobby while Amaka folds her arms and calls out the older Caltech guys for assuming she would just back down and hand over control of the night.",
+     "consequence_job": "j57",
+     "resolved": "seniorboys.set(what=material:Thing) from j56",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "material",
+       "from_run": "run-6fb0c0",
+       "from_job": "j56",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorboys.set(understand)",
      "emoji": "🦙",
@@ -39840,27 +39862,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "seniorboys.set(content)",
-     "emoji": "🦣",
-     "arg": "content",
-     "run": "run-78af48",
-     "job": "j40",
-     "tweets": [],
-     "consequence": "whew!” · “#seniorboys - this wan no be even content”.",
-     "consequence_job": "j41",
-     "resolved": "seniorboys.set(what=donjazzystudio:Thing) from j40",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "donjazzystudio",
-       "from_run": "run-78af48",
-       "from_job": "j40",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39880,6 +39881,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "seniorgehs.set",
+     "title": "seniorgehs.set(tot)",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "at": "2026-12-26T11:10:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(understand)",
+     "run": "run-6fb0c0",
+     "job": "j51",
+     "at": "2026-12-26T04:57:00-05:00",
+     "why": "same method"
+    },
+    {
      "id": "senior.set",
      "title": "senior.set(kiyo)",
      "run": "run-6fb0c0",
@@ -39893,22 +39910,6 @@
      "run": "run-6fb0c0",
      "job": "j49",
      "at": "2026-12-26T04:07:41-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "temi.set",
-     "title": "temi.set(comparison)",
-     "run": "run-6fb0c0",
-     "job": "j48",
-     "at": "2026-12-25T16:54:21-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "aunty.set",
-     "title": "aunty.set(fics)",
-     "run": "run-6fb0c0",
-     "job": "j45",
-     "at": "2026-12-25T15:48:51-05:00",
      "why": "same method"
     }
    ],
@@ -41514,12 +41515,12 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorgehs - i tot dat was a punch line\", \"[[because]] waz your problem?",
      "consequence_job": "j56",
-     "resolved": "seniorgehs.set(what=tot:Thing) from j55",
+     "resolved": "seniorgehs.set(what=temicomparison:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tot",
+       "instance": "temicomparison",
        "from_run": "run-6fb0c0",
        "from_job": "j55",
        "source": "pick"
@@ -42430,12 +42431,12 @@
      "tweets": [],
      "consequence": "What just happened: On the stone steps outside the club where two hundred guests are spilling out toward the cars, Bernard and Eddie finally nod back at you with a slow grin, owning up to the trap they set for tomorrow's family vote.",
      "consequence_job": "j49",
-     "resolved": "seniorboys.receives(what=byn:Thing) from j48",
+     "resolved": "seniorboys.receives(what=comparison:Thing) from j48",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "byn",
+       "instance": "comparison",
        "from_run": "run-6fb0c0",
        "from_job": "j48",
        "source": "pick"
@@ -66135,12 +66136,12 @@
      "tweets": [],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j56",
-     "resolved": "temptation.receives(what=tot:Thing) from j55",
+     "resolved": "temptation.receives(what=temicomparison:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tot",
+       "instance": "temicomparison",
        "from_run": "run-6fb0c0",
        "from_job": "j55",
        "source": "pick"
@@ -102966,12 +102967,12 @@
      "tweets": [],
      "consequence": "What just happened: On the stone steps outside the club where two hundred guests are spilling out toward the cars, Bernard and Eddie finally nod back at you with a slow grin, owning up to the trap they set for tomorrow's family vote.",
      "consequence_job": "j49",
-     "resolved": "close.setperformancefee(what=byn:Thing) from j48",
+     "resolved": "close.setperformancefee(what=comparison:Thing) from j48",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "byn",
+       "instance": "comparison",
        "from_run": "run-6fb0c0",
        "from_job": "j48",
        "source": "pick"
@@ -103996,6 +103997,192 @@
    ],
    "faded": true,
    "last_run": "run-6fb0c0"
+  },
+  "club.setowner": {
+   "object": "club",
+   "method": "setowner",
+   "args": [
+    "tot"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j56",
+    "card": "w56",
+    "title": "club.setowner(tot)",
+    "emoji": "🌷",
+    "at": "2026-12-26T12:25:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "club.setowner(tot)",
+     "emoji": "🌷",
+     "arg": "tot",
+     "run": "run-6fb0c0",
+     "job": "j56",
+     "tweets": [],
+     "consequence": "What just happened: You sit beside Penny and Leonard in the Pasadena cinema lobby while Amaka folds her arms and calls out the older Caltech guys for assuming she would just back down and hand over control of the night.",
+     "consequence_job": "j57",
+     "resolved": "club.setowner(what=tot:Thing) from j56",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "tot",
+       "from_run": "run-6fb0c0",
+       "from_job": "j56",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "tot",
+      "first_run": "run-fa5946",
+      "first_job": "j12"
+     }
+    ],
+    "text": "setowner(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "seniorgehs.set",
+     "title": "seniorgehs.set(tot)",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "at": "2026-12-26T11:10:05-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "madam.setfavflowers",
+     "title": "madam.setfavflowers(landlord)",
+     "run": "run-6fb0c0",
+     "job": "j54",
+     "at": "2026-12-26T10:23:14-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(understand)",
+     "run": "run-6fb0c0",
+     "job": "j51",
+     "at": "2026-12-26T04:57:00-05:00",
+     "why": "same verb family (say)"
+    },
+    {
+     "id": "senior.set",
+     "title": "senior.set(kiyo)",
+     "run": "run-6fb0c0",
+     "job": "j50",
+     "at": "2026-12-26T04:22:50-05:00",
+     "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "piano.receives": {
+   "object": "piano",
+   "method": "receives",
+   "args": [
+    "temptation.anyway"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j56",
+    "card": "w56",
+    "title": "piano.receives(temptation.anyway)",
+    "emoji": "🍍",
+    "at": "2026-12-26T12:25:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "piano.receives(temptation.anyway)",
+     "emoji": "🍍",
+     "arg": "temptation.anyway",
+     "run": "run-6fb0c0",
+     "job": "j56",
+     "tweets": [],
+     "consequence": "Outside the cinema beside the small upright piano in the lounge, you watch Raj and Leonard lean in while Amaka motions for a private word away from the crowd.",
+     "consequence_job": "j57",
+     "resolved": "piano.receives(what=temptationanyway:Thing) from j56",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "temptationanyway",
+       "from_run": "run-6fb0c0",
+       "from_job": "j56",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "temptationanyway",
+      "first_run": "run-6fb0c0",
+      "first_job": "j34"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "temptation.receives",
+     "title": "temptation.receives(temi.comparison)",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "at": "2026-12-26T11:10:05-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(temptation.ambience)",
+     "run": "run-6fb0c0",
+     "job": "j53",
+     "at": "2026-12-26T10:23:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.receives",
+     "title": "temptation.receives(truth.total)",
+     "run": "run-6fb0c0",
+     "job": "j51",
+     "at": "2026-12-26T04:57:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(temptation.ambience)",
+     "run": "run-6fb0c0",
+     "job": "j50",
+     "at": "2026-12-26T04:22:50-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -108816,6 +109003,9 @@
   "closet": [
    "closet.get"
   ],
+  "club": [
+   "club.setowner"
+  ],
   "club_terrace_admiralty_subject": [
    "phone.volumeup",
    "phone.isforeign",
@@ -108883,11 +109073,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -108961,10 +109151,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "bowl.give",
-   "bowl.iscrying",
    "cup.setname",
-   "person.rest"
+   "person.rest",
+   "bowl.give",
+   "bowl.iscrying"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -108979,10 +109169,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
+   "person.rest",
    "bowl.give",
    "bowl.iscrying",
-   "person.rest"
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -110349,9 +110539,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -110691,7 +110881,8 @@
    "phones.make"
   ],
   "piano": [
-   "piano.interactwith"
+   "piano.interactwith",
+   "piano.receives"
   ],
   "pink": [
    "pink.face"
@@ -111502,9 +111693,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -114949,6 +115140,8 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "piano.receives",
+     "club.setowner",
      "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
@@ -128320,6 +128513,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "piano.receives",
+     "club.setowner",
      "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
@@ -131399,6 +131594,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "piano.receives",
+     "club.setowner",
      "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
@@ -139222,6 +139419,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "piano.receives",
+     "club.setowner",
      "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
@@ -139563,6 +139762,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "piano.receives",
+     "club.setowner",
      "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
@@ -149722,6 +149923,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "piano.receives",
+     "club.setowner",
      "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
@@ -152701,7 +152904,9 @@
     "eai.appear",
     "truth.isprego",
     "madam.setfavflowers",
-    "amaka.appear"
+    "amaka.appear",
+    "club.setowner",
+    "piano.receives"
    ]
   },
   "run-788e05": {
@@ -156408,7 +156613,9 @@
     "eai.appear",
     "truth.isprego",
     "madam.setfavflowers",
-    "amaka.appear"
+    "amaka.appear",
+    "club.setowner",
+    "piano.receives"
    ],
    "runs": [
     "run-6fb0c0"
@@ -162572,6 +162779,9 @@
   "closet": [
    "closet.get"
   ],
+  "club": [
+   "club.setowner"
+  ],
   "code": [
    "code.say"
   ],
@@ -163744,7 +163954,8 @@
    "phones.make"
   ],
   "piano": [
-   "piano.interactwith"
+   "piano.interactwith",
+   "piano.receives"
   ],
   "pink": [
    "pink.face"
@@ -165317,6 +165528,7 @@
   "eai": [],
   "madam": [],
   "amaka": [],
+  "club": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -165371,6 +165583,7 @@
    "bowl",
    "clone",
    "close",
+   "club",
    "eai",
    "family",
    "fantasy_liberty",
@@ -165397,6 +165610,7 @@
    "market",
    "name",
    "oyinboman",
+   "piano",
    "return",
    "room",
    "safe",
@@ -166243,5 +166457,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-26T12:22:24-05:00"
+ "updated": "2026-12-26T12:26:15-05:00"
 }
