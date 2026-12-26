@@ -41486,12 +41486,14 @@
    "args": [
     "money",
     "muscular",
-    "stop"
+    "stop",
+    "tot"
    ],
    "runs": [
     "run-606ed7",
     "run-175d",
-    "run-78af48"
+    "run-78af48",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -41501,8 +41503,29 @@
     "emoji": "🦎",
     "at": "2026-11-30T01:27:04-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "seniorgehs.set(tot)",
+     "emoji": "🪺",
+     "arg": "tot",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "tweets": [],
+     "consequence": "What just happened: You step out of your apartment on the fourth floor just as the stern building owner the grad students call Madam Landlord reaches the top of the stairs beside the broken elevator.",
+     "consequence_job": "j55",
+     "resolved": "seniorgehs.set(what=tot:Thing) from j55",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "tot",
+       "from_run": "run-6fb0c0",
+       "from_job": "j55",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.set(stop)",
      "emoji": "🐖",
@@ -41595,35 +41618,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "sbk.set",
-     "title": "sbk.set(bed)",
-     "run": "run-78af48",
-     "job": "j24",
-     "at": "2026-12-16T07:44:27-05:00",
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(understand)",
+     "run": "run-6fb0c0",
+     "job": "j51",
+     "at": "2026-12-26T04:57:00-05:00",
      "why": "same method"
     },
     {
-     "id": "oyinboman.set",
-     "title": "oyinboman.set(youre)",
-     "run": "run-78af48",
-     "job": "j21",
-     "at": "2026-12-16T06:13:12-05:00",
+     "id": "senior.set",
+     "title": "senior.set(kiyo)",
+     "run": "run-6fb0c0",
+     "job": "j50",
+     "at": "2026-12-26T04:22:50-05:00",
      "why": "same method"
     },
     {
-     "id": "play.set",
-     "title": "play.set(jbz)",
-     "run": "run-78af48",
-     "job": "j20",
-     "at": "2026-12-16T05:58:51-05:00",
+     "id": "lie.set",
+     "title": "lie.set(tok)",
+     "run": "run-6fb0c0",
+     "job": "j49",
+     "at": "2026-12-26T04:07:41-05:00",
      "why": "same method"
     },
     {
-     "id": "libs.set",
-     "title": "libs.set(mad)",
-     "run": "run-78af48",
-     "job": "j19",
-     "at": "2026-12-15T22:03:18-05:00",
+     "id": "temi.set",
+     "title": "temi.set(comparison)",
+     "run": "run-6fb0c0",
+     "job": "j48",
+     "at": "2026-12-25T16:54:21-05:00",
      "why": "same method"
     }
    ],
@@ -42407,12 +42430,12 @@
      "tweets": [],
      "consequence": "What just happened: On the stone steps outside the club where two hundred guests are spilling out toward the cars, Bernard and Eddie finally nod back at you with a slow grin, owning up to the trap they set for tomorrow's family vote.",
      "consequence_job": "j49",
-     "resolved": "seniorboys.receives(what=temptationacknowledge:Thing) from j48",
+     "resolved": "seniorboys.receives(what=byn:Thing) from j48",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "temptationacknowledge",
+       "instance": "byn",
        "from_run": "run-6fb0c0",
        "from_job": "j48",
        "source": "pick"
@@ -42428,15 +42451,15 @@
      "tweets": [],
      "consequence": "What just happened: You sit two stools down from Nick and Rachel at the Marina Bay Sands bar as Bernard and Eddie drift over from the velvet booth, their earlier mockery gone now that the room's gossip has swung in Rachel's favor.",
      "consequence_job": "j48",
-     "resolved": "seniorboys.receives(what=ive:Thing) from j47",
+     "resolved": "seniorboys.receives(what=fiftyshadesofgrey:Thing) from j47",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ive",
+       "instance": "fiftyshadesofgrey",
        "from_run": "run-6fb0c0",
        "from_job": "j47",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -66087,7 +66110,8 @@
     "bicycle_scene.envelope",
     "add.love",
     "fantasy_liberty.envelope",
-    "truth.total"
+    "truth.total",
+    "temi.comparison"
    ],
    "runs": [
     "run-6fb0c0"
@@ -66100,8 +66124,29 @@
     "emoji": "📯",
     "at": "2026-12-07T01:01:54-05:00"
    },
-   "calls": 4,
+   "calls": 5,
    "titles": [
+    {
+     "title": "temptation.receives(temi.comparison)",
+     "emoji": "🪹",
+     "arg": "temi.comparison",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "tweets": [],
+     "consequence": "What just happened: You step out of your apartment on the fourth floor just as the stern building owner the grad students call Madam Landlord reaches the top of the stairs beside the broken elevator.",
+     "consequence_job": "j55",
+     "resolved": "temptation.receives(what=tot:Thing) from j55",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "tot",
+       "from_run": "run-6fb0c0",
+       "from_job": "j55",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "temptation.receives(truth.total)",
      "emoji": "🐫",
@@ -66230,6 +66275,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(temptation.ambience)",
+     "run": "run-6fb0c0",
+     "job": "j53",
+     "at": "2026-12-26T10:23:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.receives",
+     "title": "temptation.receives(truth.total)",
+     "run": "run-6fb0c0",
+     "job": "j51",
+     "at": "2026-12-26T04:57:00-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorboys.receives",
      "title": "seniorboys.receives(temptation.ambience)",
      "run": "run-6fb0c0",
@@ -66243,22 +66304,6 @@
      "run": "run-6fb0c0",
      "job": "j49",
      "at": "2026-12-26T04:07:41-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.receives",
-     "title": "seniorboys.receives(temptation.acknowledge)",
-     "run": "run-6fb0c0",
-     "job": "j48",
-     "at": "2026-12-25T16:54:21-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "heart.receives",
-     "title": "heart.receives(temptation.ambience)",
-     "run": "run-6fb0c0",
-     "job": "j46",
-     "at": "2026-12-25T16:20:02-05:00",
      "why": "same method"
     }
    ],
@@ -102642,15 +102687,15 @@
      "tweets": [],
      "consequence": "The love moves quietly between two people as the story circles back toward where it began.",
      "consequence_job": "j47",
-     "resolved": "wsr.love(feeling=love:Feeling) from j46",
+     "resolved": "wsr.love(feeling=love:Feeling) from j58",
      "injected": [
       {
        "param": "feeling",
        "class": "Feeling",
        "instance": "love",
-       "from_run": "run-6fb0c0",
-       "from_job": "j46",
-       "source": "pick"
+       "from_run": "run-5a58c4",
+       "from_job": "j58",
+       "source": "original"
       }
      ]
     }
@@ -102735,15 +102780,15 @@
      "tweets": [],
      "consequence": "What just happened: You sit two stools down from Nick and Rachel at the Marina Bay Sands bar as Bernard and Eddie drift over from the velvet booth, their earlier mockery gone now that the room's gossip has swung in Rachel's favor.",
      "consequence_job": "j48",
-     "resolved": "sun.setvictims(what=ive:Thing) from j47",
+     "resolved": "sun.setvictims(what=fiftyshadesofgrey:Thing) from j47",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "ive",
+       "instance": "fiftyshadesofgrey",
        "from_run": "run-6fb0c0",
        "from_job": "j47",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -102828,15 +102873,15 @@
      "tweets": [],
      "consequence": "What just happened: You sit two stools down from Nick and Rachel at the Marina Bay Sands bar as Bernard and Eddie drift over from the velvet booth, their earlier mockery gone now that the room's gossip has swung in Rachel's favor.",
      "consequence_job": "j48",
-     "resolved": "temptation.setfavflowers(what=tot:Thing) from j47",
+     "resolved": "temptation.setfavflowers(what=fiftyshadesofgrey:Thing) from j47",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tot",
+       "instance": "fiftyshadesofgrey",
        "from_run": "run-6fb0c0",
        "from_job": "j47",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -103858,6 +103903,99 @@
    ],
    "faded": true,
    "last_run": "run-6fb0c0"
+  },
+  "amaka.appear": {
+   "object": "amaka",
+   "method": "appear",
+   "args": [
+    "stepped"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j55",
+    "card": "w55",
+    "title": "amaka.appear(stepped)",
+    "emoji": "🌻",
+    "at": "2026-12-26T11:10:05-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "amaka.appear(stepped)",
+     "emoji": "🌻",
+     "arg": "stepped",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "tweets": [],
+     "consequence": "What just happened: You step out of your apartment on the fourth floor just as the stern building owner the grad students call Madam Landlord reaches the top of the stairs beside the broken elevator.",
+     "consequence_job": "j55",
+     "resolved": "amaka.appear(what=stepped:Thing) from j55",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "stepped",
+       "from_run": "run-6fb0c0",
+       "from_job": "j55",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "stepped",
+      "first_run": "run-6fb0c0",
+      "first_job": "j55"
+     }
+    ],
+    "text": "appear(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "eai.appear",
+     "title": "eai.appear(gucci)",
+     "run": "run-6fb0c0",
+     "job": "j51",
+     "at": "2026-12-26T04:57:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.appear",
+     "title": "temptation.appear(opress)",
+     "run": "run-6fb0c0",
+     "job": "j50",
+     "at": "2026-12-26T04:22:50-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "return.appear",
+     "title": "return.appear(outro)",
+     "run": "run-6fb0c0",
+     "job": "j33",
+     "at": "2026-12-24T07:34:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cohesion.appear",
+     "title": "cohesion.appear(storytelling)",
+     "run": "run-d290",
+     "job": "j25",
+     "at": "2026-12-23T08:47:38-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -108267,6 +108405,9 @@
   "always_take_forever_figure": [
    "person.rest"
   ],
+  "amaka": [
+   "amaka.appear"
+  ],
   "american_olamide_subject": [
    "object.look"
   ],
@@ -108742,10 +108883,10 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
+   "person.rest",
    "cup.setname"
   ],
   "cooler_subject_2_fifth": [
@@ -110208,9 +110349,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -114808,6 +114949,7 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
      "eai.appear",
@@ -114891,6 +115033,7 @@
      "life.set",
      "yorubbbygehinny.set",
      "seniorboys.receives",
+     "seniorgehs.set",
      "seniorboys.set",
      "god.give",
      "family.hide"
@@ -128177,6 +128320,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
      "eai.appear",
@@ -128260,6 +128404,7 @@
      "life.set",
      "yorubbbygehinny.set",
      "seniorboys.receives",
+     "seniorgehs.set",
      "seniorboys.set",
      "god.give",
      "family.hide"
@@ -131254,6 +131399,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
      "eai.appear",
@@ -131337,6 +131483,7 @@
      "life.set",
      "yorubbbygehinny.set",
      "seniorboys.receives",
+     "seniorgehs.set",
      "seniorboys.set",
      "god.give",
      "family.hide"
@@ -139075,6 +139222,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
      "eai.appear",
@@ -139156,6 +139304,7 @@
      "life.set",
      "yorubbbygehinny.set",
      "seniorboys.receives",
+     "seniorgehs.set",
      "seniorboys.set",
      "god.give",
      "family.hide"
@@ -139414,6 +139563,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
      "eai.appear",
@@ -139495,6 +139645,7 @@
      "life.set",
      "yorubbbygehinny.set",
      "seniorboys.receives",
+     "seniorgehs.set",
      "seniorboys.set",
      "god.give",
      "family.hide"
@@ -149571,6 +149722,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "amaka.appear",
      "madam.setfavflowers",
      "truth.isprego",
      "eai.appear",
@@ -149654,6 +149806,7 @@
      "life.set",
      "yorubbbygehinny.set",
      "seniorboys.receives",
+     "seniorgehs.set",
      "seniorboys.set",
      "god.give",
      "family.hide"
@@ -152464,6 +152617,7 @@
     "family.hide",
     "god.give",
     "seniorboys.set",
+    "seniorgehs.set",
     "seniorboys.receives",
     "yorubbbygehinny.set",
     "life.set",
@@ -152546,7 +152700,8 @@
     "tll.interactwith",
     "eai.appear",
     "truth.isprego",
-    "madam.setfavflowers"
+    "madam.setfavflowers",
+    "amaka.appear"
    ]
   },
   "run-788e05": {
@@ -156169,6 +156324,7 @@
     "family.hide",
     "god.give",
     "seniorboys.set",
+    "seniorgehs.set",
     "seniorboys.receives",
     "yorubbbygehinny.set",
     "life.set",
@@ -156251,7 +156407,8 @@
     "tll.interactwith",
     "eai.appear",
     "truth.isprego",
-    "madam.setfavflowers"
+    "madam.setfavflowers",
+    "amaka.appear"
    ],
    "runs": [
     "run-6fb0c0"
@@ -162125,6 +162282,9 @@
   "always": [
    "always.believed"
   ],
+  "amaka": [
+   "amaka.appear"
+  ],
   "amhaih": [
    "amhaih.hide"
   ],
@@ -165156,6 +165316,7 @@
   "temi": [],
   "eai": [],
   "madam": [],
+  "amaka": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -165203,6 +165364,7 @@
  "casts": {
   "run-6fb0c0": [
    "add",
+   "amaka",
    "aunty",
    "author",
    "become",
@@ -166081,5 +166243,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-26T10:59:40-05:00"
+ "updated": "2026-12-26T11:10:14-05:00"
 }
