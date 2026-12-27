@@ -22,10 +22,41 @@
     return 'https://x.com/' + HANDLE + '/status/' + id;
   }
 
+  function isMediumRow(p){
+    return !!(p && p.kind === 'medium' && typeof p.line === 'string' && p.line.trim());
+  }
+
+  function mediumId(value){
+    if(typeof value !== 'string') return '';
+    var s = value.trim();
+    return /^m:[a-zA-Z0-9_-]{4,64}:\d+$/.test(s) ? s : '';
+  }
+
+  function formatMediumDate(pub){
+    var n = Number(pub);
+    if(!isFinite(n) || n <= 0) return '';
+    try{
+      var d = new Date(n);
+      if(isNaN(d.getTime())) return '';
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+    }catch(e){ return ''; }
+  }
+
   function deckRow(p){
     var row = {line: p && p.line, src: p && p.src, move: false};
-    var id = statusId(p && p.id);
-    if(id) row.id = id;
+    if(p && p.kind === 'medium'){
+      row.kind = 'medium';
+      var mid = mediumId(p.id);
+      if(mid) row.id = mid;
+      if(typeof p.mid === 'string' && p.mid.trim()) row.mid = p.mid.trim();
+      if(typeof p.title === 'string' && p.title.trim()) row.title = p.title.trim();
+      if(typeof p.pub === 'number' && isFinite(p.pub)) row.pub = p.pub;
+      if(typeof p.url === 'string' && /^https?:\/\//i.test(p.url.trim())) row.url = p.url.trim();
+    } else {
+      var id = statusId(p && p.id);
+      if(id) row.id = id;
+    }
     if(p && p.purged === true) row.purged = true;
     return row;
   }
@@ -161,6 +192,114 @@
         host.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
         host.addEventListener('click', function(ev){ ev.stopPropagation(); });
       }
+      function renderMediumCard(target, row){
+        var card = doc.createElement('div');
+        card.className = 'med-tweet-card';
+        var head = doc.createElement('div');
+        head.className = 'med-tweet-head';
+        var author = doc.createElement('div');
+        author.className = 'med-tweet-author';
+        var av = doc.createElement('div');
+        av.className = 'med-tweet-avatar';
+        av.textContent = 'N';
+        author.appendChild(av);
+        var names = doc.createElement('div');
+        names.className = 'med-tweet-names';
+        var disp = doc.createElement('div');
+        disp.className = 'med-tweet-name';
+        disp.textContent = HANDLE;
+        var handle = doc.createElement('div');
+        handle.className = 'med-tweet-handle';
+        handle.textContent = '@' + HANDLE;
+        names.appendChild(disp);
+        names.appendChild(handle);
+        author.appendChild(names);
+        head.appendChild(author);
+
+        var logoWrap = row.url ? doc.createElement('a') : doc.createElement('span');
+        logoWrap.className = 'med-tweet-logo';
+        if(row.url){
+          logoWrap.href = row.url;
+          logoWrap.target = '_blank';
+          logoWrap.rel = 'noopener noreferrer';
+          logoWrap.title = 'Medium';
+        }
+        logoWrap.setAttribute && logoWrap.setAttribute('aria-label', 'Medium');
+        var mGlyph = doc.createElement('span');
+        mGlyph.className = 'med-tweet-m';
+        mGlyph.textContent = 'M';
+        logoWrap.appendChild(mGlyph);
+        head.appendChild(logoWrap);
+        card.appendChild(head);
+
+        var body = doc.createElement('div');
+        body.className = 'med-tweet-body';
+        var text = String(row.line || '').trim();
+        var parts = text.split(/(#[A-Za-z0-9_]+)/g);
+        for(var i = 0; i < parts.length; i++){
+          var part = parts[i];
+          if(!part) continue;
+          if(part.charAt(0) === '#' && part.length > 1){
+            var tag = doc.createElement('span');
+            tag.className = 'med-tweet-tag';
+            tag.textContent = part;
+            body.appendChild(tag);
+          } else {
+            var seg = doc.createElement('span');
+            seg.textContent = part;
+            body.appendChild(seg);
+          }
+        }
+        card.appendChild(body);
+
+        var dateStr = formatMediumDate(row.pub);
+        var metaText = dateStr && row.title ? (dateStr + ' · ' + row.title) : (dateStr || row.title || 'Medium');
+        var meta = doc.createElement('div');
+        meta.className = 'med-tweet-meta';
+        if(row.url){
+          var metaLink = doc.createElement('a');
+          metaLink.href = row.url;
+          metaLink.target = '_blank';
+          metaLink.rel = 'noopener noreferrer';
+          metaLink.textContent = metaText;
+          meta.appendChild(metaLink);
+        } else {
+          meta.textContent = metaText;
+        }
+        card.appendChild(meta);
+
+        if(row.url){
+          var foot = doc.createElement('div');
+          foot.className = 'med-tweet-foot';
+          var read = doc.createElement('a');
+          read.className = 'med-tweet-read';
+          read.href = row.url;
+          read.target = '_blank';
+          read.rel = 'noopener noreferrer';
+          read.textContent = 'Read on Medium';
+          foot.appendChild(read);
+          card.appendChild(foot);
+        }
+        target.appendChild(card);
+        return card;
+      }
+
+      if(isMediumRow(item)){
+        if(purged){
+          clearTimeout(host._hide);
+          return Promise.resolve({ok: false, reason: 'purged'});
+        }
+        var mSlot = slotFor(host);
+        renderMediumCard(mSlot, item);
+        host.classList.remove('embed-wait');
+        host.classList.add('embed-on');
+        host.classList.add('on');
+        setChrome(host, false);
+        arm(host, readMs, my);
+        try{ notePop(item, 'medium'); }catch(e){}
+        return Promise.resolve({ok: true, reason: 'medium'});
+      }
+
       if(!id || purged){
         clearTimeout(host._hide);
         return Promise.resolve({ok: false, reason: id ? 'purged' : 'no_id'});
@@ -228,7 +367,7 @@
   var popListeners = [];
   var recentPops = [];
   function notePop(item, reason){
-    var rec = {id: statusId(item && item.id) || '', line: String((item && item.line) || ''), at: Date.now(), reason: reason || 'embed'};
+    var rec = {id: statusId(item && item.id) || mediumId(item && item.id) || '', line: String((item && item.line) || ''), at: Date.now(), reason: reason || 'embed'};
     if(!rec.line && !rec.id) return rec;
     if(recentPops.length && recentPops[recentPops.length-1].id === rec.id && recentPops[recentPops.length-1].line === rec.line) return rec;
     recentPops.push(rec);
@@ -237,7 +376,7 @@
     try{ if(typeof CustomEvent === 'function' && typeof document !== 'undefined' && document.dispatchEvent) document.dispatchEvent(new CustomEvent('thryd-tweet-pop', {detail: rec})); }catch(e){}
     return rec;
   }
-  var api = {create: create, statusId: statusId, postUrl: postUrl, deckRow: deckRow, HANDLE: HANDLE, WIDGETS: WIDGETS, EMBED_WIDTH: EMBED_WIDTH,
+  var api = {create: create, statusId: statusId, mediumId: mediumId, isMediumRow: isMediumRow, postUrl: postUrl, deckRow: deckRow, HANDLE: HANDLE, WIDGETS: WIDGETS, EMBED_WIDTH: EMBED_WIDTH,
     onPop: function(fn){ if(typeof fn === 'function') popListeners.push(fn); return function(){ popListeners = popListeners.filter(function(f){ return f !== fn; }); }; },
     recentPops: function(){ return recentPops.slice(); },
     notePop: notePop};

@@ -208,3 +208,45 @@ test('projector say() never writes the speaker label or archive line', () => {
   assert.match(say, /\.txt'\)\.textContent=''/);
   assert.doesNotMatch(say, /classList\.add\('on'\)/, 'only tweet_embed shows the bubble, after the embed renders');
 });
+
+test('medium archive rows render a Twitter-styled card with the Medium M logo and no widgets script load', async () => {
+  const h = host();
+  const api = Tw.create({document: h.doc, timeoutMs: 50, readMs: 1000});
+  const row = Tw.deckRow({
+    kind: 'medium',
+    id: 'm:66154094d376:1',
+    mid: '66154094d376',
+    line: '#juniorboys — overall best!',
+    src: 'medium · 717. award ceremonies',
+    title: '717. award ceremonies',
+    pub: 1721202640322,
+    url: 'https://medium.com/@notnotnotnotyn/66154094d376'
+  });
+  assert.equal(row.kind, 'medium');
+  assert.equal(row.id, 'm:66154094d376:1');
+  const res = await api.mount(h.bubble, row, 4000);
+  assert.equal(res.ok, true);
+  assert.equal(res.reason, 'medium');
+  assert.equal(api.loadCount(), 0);
+  assert.equal(h.bubble.classList.contains('on'), true);
+  assert.equal(h.bubble.classList.contains('embed-on'), true);
+  chromeHidden(h, true);
+  const slot = h.bubble.querySelector('.twembed');
+  assert.equal(slot.children.length, 1);
+  const card = slot.children[0];
+  assert.equal(card.className, 'med-tweet-card');
+  const flatText = (function collect(n){
+    return (n.textContent || '') + (n.children || []).map(collect).join(' ');
+  })(card);
+  assert.ok(flatText.includes('@notnotnotnotyn'));
+  assert.ok(flatText.includes('M'));
+  assert.ok(flatText.includes('#juniorboys'));
+  assert.ok(flatText.includes('717. award ceremonies'));
+  assert.ok(flatText.includes('Read on Medium'));
+
+  // Purged medium row stays hidden
+  const purged = await api.mount(h.bubble, Object.assign({}, row, {purged: true}), 4000);
+  assert.equal(purged.ok, false);
+  assert.equal(purged.reason, 'purged');
+  isHidden(h);
+});

@@ -1110,7 +1110,7 @@ function maybeBubble(lines,speakers){ CUR.lines=lines; CUR.speakers=speakers; si
 }
 function choose(lines){const pool=lines.filter(l=>ok(l.line)); if(!pool.length)return null;
   // only official post embeds are ever shown, so prefer deck rows that can embed (decimal id, not purged)
-  if(TDECK.length){for(let i=0;i<TDECK.length;i++){const t=TDECK[TI++%TDECK.length];if(t.id&&!t.purged&&ok(t.line))return t;}}
+  if(TDECK.length){for(let i=0;i<TDECK.length;i++){const t=TDECK[TI++%TDECK.length];if(((t.id&&!t.purged)||(t.kind==='medium'&&!t.purged))&&ok(t.line))return t;}}
   const mv=pool.filter(l=>l.move); const src=(mv.length&&Math.random()<.3)?mv:pool; return src[Math.floor(Math.random()*src.length)];}
 let TDECK=[],TI=0;
 function say(L,who){ const e=ents['c:'+who]; if(!e)return;

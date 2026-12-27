@@ -402,3 +402,15 @@ test('local fallback needs a strong match (FALLBACK_MIN) and never pops a broad 
   const weakOnly = {matched: [{id: '11', content: 12, score: 12, terms: ['a']}]};
   assert.equal(Feed.chooseScene(null, [], st, {session: Feed.newSession(), ranked: weakOnly}).choice, null);
 });
+
+test('medium lines with valid m: ids are ranked alongside decimal tweet ids', () => {
+  const state = Feed.buildState({objects:[{klass:'ceremony', x:50, y:50}]});
+  const deck = [
+    {kind:'medium', id:'m:66154094d376:1', mid:'66154094d376', line:'ceremony awards overall best', src:'medium · 717', title:'717', url:'https://medium.com/@notnotnotnotyn/66154094d376'},
+    {kind:'medium', id:'m:66154094d376:2', mid:'66154094d376', line:'ceremony awards purged', src:'medium · 717', purged:true}
+  ].map(p => Tw.deckRow(p));
+  const ranked = Feed.pick(deck, state, 5);
+  assert.equal(ranked.length, 1);
+  assert.equal(ranked[0].id, 'm:66154094d376:1');
+  assert.equal(ranked[0].tweet.kind, 'medium');
+});

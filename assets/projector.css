@@ -42,6 +42,24 @@
 .bubble .twembed{display:block;zoom:.6;width:250px;height:203px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .bubble .twembed::-webkit-scrollbar{display:none}
 .bubble .twembed .twitter-tweet,.bubble .twembed iframe{margin:0!important;max-width:250px!important}
+/* Twitter-styled card for Medium archive lines (Medium serif M logo in place of X) */
+.bubble .twembed .med-tweet-card{box-sizing:border-box;width:250px;background:#fff;color:#0f1419;border:1px solid #cfd9de;border-radius:12px;padding:11px 13px 9px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left}
+.bubble .twembed .med-tweet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bubble .twembed .med-tweet-author{display:flex;align-items:center;gap:8px;min-width:0}
+.bubble .twembed .med-tweet-avatar{width:34px;height:34px;border-radius:9999px;background:#0f1419;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:0 0 34px;letter-spacing:-.02em}
+.bubble .twembed .med-tweet-names{min-width:0;line-height:1.2}
+.bubble .twembed .med-tweet-name{font-size:13.5px;font-weight:700;color:#0f1419;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble .twembed .med-tweet-handle{font-size:12.5px;color:#536471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble .twembed .med-tweet-logo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:#0f1419;text-decoration:none;flex:0 0 22px}
+.bubble .twembed .med-tweet-m{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:20px;line-height:1;letter-spacing:-.06em;color:#0f1419}
+.bubble .twembed .med-tweet-body{margin:9px 0 7px;font-size:14.5px;line-height:1.36;color:#0f1419;white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word}
+.bubble .twembed .med-tweet-tag{color:#1d9bf0}
+.bubble .twembed .med-tweet-meta{font-size:12px;line-height:1.3;color:#536471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble .twembed .med-tweet-meta a{color:#536471;text-decoration:none}
+.bubble .twembed .med-tweet-meta a:hover{text-decoration:underline;color:#1d9bf0}
+.bubble .twembed .med-tweet-foot{margin-top:8px;padding-top:7px;border-top:1px solid #eff3f4}
+.bubble .twembed .med-tweet-read{font-size:12.5px;font-weight:700;color:#1d9bf0;text-decoration:none}
+.bubble .twembed .med-tweet-read:hover{text-decoration:underline}
 #bar{position:fixed;top:0;left:0;right:0;height:5vh;display:flex;align-items:center;justify-content:space-between;padding:0 1.5vw;background:linear-gradient(#000d,#0000);z-index:10;transition:opacity .8s,transform .8s}
 body.idle #bar{opacity:0;transform:translateY(-100%);pointer-events:none}body.idle{cursor:none}
 #title{font-size:1.7vh;color:var(--dim)}#title b{color:var(--ink);font-weight:500}

@@ -288,6 +288,9 @@
     if(!t) return false;
     if(t.purged) return false;
     var id = t.id == null ? '' : String(t.id);
+    if(t.kind === 'medium'){
+      return /^m:[a-zA-Z0-9_-]{4,64}:\d+$/.test(id) && typeof t.line === 'string' && t.line.trim().length > 0;
+    }
     if(!/^\d{1,22}$/.test(id)) return false;
     return true;
   }
@@ -1169,9 +1172,11 @@
       loadJson('data/state.json'),
       loadJson('data/scene_context.json'),
       loadJson('data/objects.json'),
-      loadJson('data/scene_tweets.json')
+      loadJson('data/scene_tweets.json'),
+      loadJson('data/medium_lines.json')
     ]).then(function(pair){
-      ingestTweets(pair[0] || []);
+      var combined = (Array.isArray(pair[0]) ? pair[0] : []).concat(Array.isArray(pair[7]) ? pair[7] : []);
+      ingestTweets(combined);
       safesAll = Array.isArray(pair[1]) ? pair[1] : [];
       cutsManifest = pair[2] || {assets:[]};
       story = pair[3] && !Array.isArray(pair[3]) ? pair[3] : null;
