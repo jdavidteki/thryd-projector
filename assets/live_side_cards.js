@@ -71,7 +71,7 @@
   }
   function mk(c){
     var a=document.createElement('a'); a.className='lvc'; a.setAttribute('role','listitem');
-    a.href=c.url; a.target='_blank'; a.rel='noopener'; a.dataset.id=c.id||''; a.dataset.run=c.run||''; a.dataset.card=c.card||'';
+    a.href=c.href||c.url; a.target='_blank'; a.rel='noopener'; a.dataset.id=c.id||''; a.dataset.run=c.run||''; a.dataset.card=c.card||'';
     var label=c.label||('🎥 '+(c.card||'')+' · '+(c.run||''));
     a.title=label+(c.scene?(' — '+c.scene):'');
     var m;
@@ -125,8 +125,21 @@
     if(busy) return; busy=true;
     Promise.all([getJSON(FALLBACK), getJSON(FEED)]).then(function(ds){
       var lv=ds[0], feed=ds[1];
-      if(lv && Array.isArray(lv.views)){ render(fromLiveViews(lv, sceneMap(feed))); return; }
-      if(feed && Array.isArray(feed.cards)) render(feed.cards.slice().sort(function(a,b){ return (b.mtime||0)-(a.mtime||0); }));
+      var base=(lv && Array.isArray(lv.views)) ? fromLiveViews(lv, sceneMap(feed)) : [];
+      var extra=(feed && Array.isArray(feed.cards)) ? feed.cards : [];
+      if(base.length){
+        var seen={}; base.forEach(function(c){ if(c.id) seen[c.id]=1; if(c.url) seen[c.url]=1; });
+        extra.forEach(function(c){
+          if(!c || !/^https?:/.test(c.url||'')) return;
+          if((c.id && seen[c.id]) || seen[c.url]) return;
+          if(c.id) seen[c.id]=1; seen[c.url]=1;
+          base.push(c);
+        });
+        base.sort(function(a,b){ return (b.mtime||0)-(a.mtime||0); });
+        render(base);
+        return;
+      }
+      if(extra.length) render(extra.slice().sort(function(a,b){ return (b.mtime||0)-(a.mtime||0); }));
     }).catch(function(){}).then(function(){ busy=false; });
   }
   function start(){ load(); setInterval(load, REFRESH_MS); setInterval(place, 1500); }
