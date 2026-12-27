@@ -192,13 +192,23 @@
     }
     return null;
   }
+  function cleanObj(v){
+    var t=String(v||'').trim().replace(/^['"]+|['"]+$/g,'');
+    if(!t||t.length>28)return '';
+    if(!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(t))return '';
+    return t;
+  }
   function extractObjectName(s){
     if(!s)return '';
-    if(s.object&&String(s.object).trim())return String(s.object).trim();
-    if(s.subject&&String(s.subject).trim())return String(s.subject).trim();
+    var to=cleanObj(String(s.to||'').split(/[.',]/)[0]);
+    var fr=cleanObj(String(s.from||'').split(/[.',]/)[0]);
+    if(s.object&&cleanObj(s.object))return cleanObj(s.object);
+    if(to)return to;
+    if(fr)return fr;
+    if(s.subject&&cleanObj(s.subject))return cleanObj(s.subject);
     var lab=String(s.label||'').replace(/^j\d+\s*[·:-]\s*/i,'').trim();
-    var m=lab.match(/^([a-zA-Z][a-zA-Z0-9_-]{1,28})\.[a-zA-Z0-9_]+/);
-    if(m)return m[1];
+    var m=lab.match(/^([a-zA-Z][a-zA-Z0-9_-]{1,28})\.[a-zA-Z0-9_]+\(([^)]*)\)/);
+    if(m){var arg=cleanObj(String(m[2]||'').split(/[.',]/)[0]); if(arg)return arg; return m[1];}
     var m2=String(s.call||'').match(/^j\d+_([a-zA-Z][a-zA-Z0-9]{1,24})_/i);
     if(m2)return m2[1];
     return '';
@@ -228,7 +238,7 @@
       var obj=extractObjectName(s);
       if(!obj)return;
       var low=obj.toLowerCase();
-      var rank=(s.kind==='outline'?4:0)+(!GENERIC_OBJ[low]&&low!==dWord?10:0);
+      var rank=(s.kind==='outline'?2:0)+(!GENERIC_OBJ[low]&&low!==dWord?10:0)+(cleanObj(String(s.to||'').split(/[.',]/)[0])===obj?3:0);
       cands.push({s:s,obj:obj,rank:rank});
     });
     if(!cands.length){
