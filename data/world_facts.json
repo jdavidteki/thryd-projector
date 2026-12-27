@@ -3220,16 +3220,6 @@
 ],
 "bed": [
 {
-"id": "wf_9d1e979d37",
-"kind": "consequence",
-"text": "The bed leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "true.interactwith(bed){ bed.receives(true.envelope); bed.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "true"
-},
-{
 "id": "wt_ddc6b3621b",
 "kind": "consequence",
 "text": "ripple: bed.receives(amebo.envelope); bed.set('envelope', 'come from that generation so');",
@@ -3257,6 +3247,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j35",
+"other": null
+},
+{
+"id": "wt_b81f3ebef2",
+"kind": "consequence",
+"text": "ripple: bed.receives(room.billionaires); bed.set('car', 'a white paper');",
+"code": "bed.receives(room.billionaires); bed.set('car', 'a white paper');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69",
 "other": null
 },
 {
@@ -9472,16 +9472,6 @@
 ],
 "seniorgehs": [
 {
-"id": "wt_237b77b3b0",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cut6 and called seniorgehs.setfavflowers(what=crazyrichasians:Thing) from j60 from its agenda run-6fb0c0, first seated in run-6fb0c0 j61.",
-"code": "seniorgehs.setfavflowers('crazyrichasians');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w62",
-"other": null
-},
-{
 "id": "wt_d327d4ecab",
 "kind": "state",
 "text": "Seniorgehs setfavflowerses crazyrichasians. (state-only)",
@@ -9519,6 +9509,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j63",
+"other": null
+},
+{
+"id": "wt_e831519fde",
+"kind": "state",
+"text": "Seniorgehs setfavflowers disturbance: seniorgehs disturbance pls",
+"code": "seniorgehs.setfavflowers(disturbance);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69",
 "other": null
 }
 ],
@@ -16223,6 +16223,16 @@
 "author": "customer",
 "run": "run-606ed7",
 "card": "j5",
+"other": null
+},
+{
+"id": "wt_bc7ef508f9",
+"kind": "state",
+"text": "Crazy sets step: – broader connections & wild interpretations",
+"code": "crazy.set('step', '– broader connections & wild interpretations');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69",
 "other": null
 }
 ],
@@ -23024,16 +23034,6 @@
 ],
 "room": [
 {
-"id": "wt_4d2fe96326",
-"kind": "state",
-"text": "Room ask life: room for awa happy wedded life",
-"code": "room.ask(life);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j22",
-"other": null
-},
-{
 "id": "wt_b32cb99efb",
 "kind": "state",
 "text": "Room sets led: him in before retiring to hers",
@@ -23071,6 +23071,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j35",
+"other": null
+},
+{
+"id": "wt_9429e81c44",
+"kind": "state",
+"text": "Room receives temptation.ambience.",
+"code": "room.receives(temptation.ambience);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69",
 "other": null
 }
 ],
@@ -23368,26 +23378,6 @@
 ],
 "temptation": [
 {
-"id": "wt_f0afd5db30",
-"kind": "consequence",
-"text": "ripple: temptation.receives(hard.plan); temptation.set('anyway', 'too ! what if ... what');",
-"code": "temptation.receives(hard.plan); temptation.set('anyway', 'too ! what if ... what');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j66",
-"other": null
-},
-{
-"id": "wt_c81f802cab",
-"kind": "state",
-"text": "Temptation appear bta: bta than",
-"code": "temptation.appear(bta);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j67",
-"other": null
-},
-{
 "id": "wt_d05ce71bd6",
 "kind": "consequence",
 "text": "ripple: temptation.receives(juniorboys.das); temptation.set('acknowledge', '- das how you knoweez real, to not be doing your laidat');",
@@ -23415,6 +23405,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j68",
+"other": null
+},
+{
+"id": "wt_b2c5409823",
+"kind": "consequence",
+"text": "ripple: temptation.receives(seniorgehs.disturbance); temptation.set('acknowledge', 'seniorgehs disturbance pls, juniorboys - who would have tot');",
+"code": "temptation.receives(seniorgehs.disturbance); temptation.set('acknowledge', 'seniorgehs disturbance pls, juniorboys - who would have tot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69",
+"other": null
+},
+{
+"id": "wt_e12e277580",
+"kind": "consequence",
+"text": "ripple: temptation.receives(crazy.step); temptation.set('ambience', '– broader connections & wild interpretations, juniorboys - who would have tot');",
+"code": "temptation.receives(crazy.step); temptation.set('ambience', '– broader connections & wild interpretations, juniorboys - who would have tot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69",
 "other": null
 }
 ],
@@ -30783,39 +30793,6 @@
 },
 "consequences": [
 {
-"id": "wt_d5a2e1e6d8",
-"ts": "2026-12-27T00:41:28-0500",
-"a": null,
-"b": "add",
-"code": "add.receives(scenarios.ambience); add.set('ambience', '*flexes on scenarios* (empowerment – mastery)');",
-"text": "ripple: add.receives(scenarios.ambience); add.set('ambience', '*flexes on scenarios* (empowerment – mastery)');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j57"
-},
-{
-"id": "wt_088bc1e483",
-"ts": "2026-12-27T00:41:28-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(oxlade.seniorgehs); temptation.set('ambience', 'too much to ask');",
-"text": "ripple: temptation.receives(oxlade.seniorgehs); temptation.set('ambience', 'too much to ask');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j57"
-},
-{
-"id": "wt_bb1f3a730c",
-"ts": "2026-12-27T01:08:47-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(truth.af48); temptation.set('acknowledge', 'j60–j68), j18–j30), release week');",
-"text": "ripple: temptation.receives(truth.af48); temptation.set('acknowledge', 'j60–j68), j18–j30), release week');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j58"
-},
-{
 "id": "wt_090f9fa1b1",
 "ts": "2026-12-27T01:08:47-0500",
 "a": null,
@@ -31221,6 +31198,39 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j68"
+},
+{
+"id": "wt_b2c5409823",
+"ts": "2026-12-27T10:00:56-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(seniorgehs.disturbance); temptation.set('acknowledge', 'seniorgehs disturbance pls, juniorboys - who would have tot');",
+"text": "ripple: temptation.receives(seniorgehs.disturbance); temptation.set('acknowledge', 'seniorgehs disturbance pls, juniorboys - who would have tot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69"
+},
+{
+"id": "wt_b81f3ebef2",
+"ts": "2026-12-27T10:00:56-0500",
+"a": null,
+"b": "bed",
+"code": "bed.receives(room.billionaires); bed.set('car', 'a white paper');",
+"text": "ripple: bed.receives(room.billionaires); bed.set('car', 'a white paper');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69"
+},
+{
+"id": "wt_e12e277580",
+"ts": "2026-12-27T10:00:56-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(crazy.step); temptation.set('ambience', '– broader connections & wild interpretations, juniorboys - who would have tot');",
+"text": "ripple: temptation.receives(crazy.step); temptation.set('ambience', '– broader connections & wild interpretations, juniorboys - who would have tot');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j69"
 }
 ],
 "memories": [
@@ -31324,5 +31334,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-27T09:56:53-0500"
+"updated": "2026-12-27T10:01:50-0500"
 }

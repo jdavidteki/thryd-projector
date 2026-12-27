@@ -105099,7 +105099,8 @@
    "object": "seniorgehs",
    "method": "setfavflowers",
    "args": [
-    "sugar"
+    "sugar",
+    "disturbance"
    ],
    "runs": [
     "run-6fb0c0"
@@ -105112,8 +105113,29 @@
     "emoji": "🪛",
     "at": "2026-12-27T02:38:03-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "seniorgehs.setfavflowers(disturbance)",
+     "emoji": "🏹",
+     "arg": "disturbance",
+     "run": "run-6fb0c0",
+     "job": "j69",
+     "tweets": [],
+     "consequence": "What just happened: You knock on Penny's door with Madam Landlord's spare key still in your pocket, and it opens on the senior girls from the third floor, five of them on the couch with their feet up.",
+     "consequence_job": "j70",
+     "resolved": "seniorgehs.setfavflowers(what=northcarolina:Thing) from j68",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "northcarolina",
+       "from_run": "run-6fb0c0",
+       "from_job": "j68",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.setfavflowers(sugar)",
      "emoji": "🪛",
@@ -105153,6 +105175,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "juniorboys.setfavflowers",
+     "title": "juniorboys.setfavflowers(note)",
+     "run": "run-6fb0c0",
+     "job": "j68",
+     "at": "2026-12-27T09:56:18-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.setfavflowers",
+     "title": "seniorgehs.setfavflowers(sugar)",
+     "run": "run-6fb0c0",
+     "job": "j61",
+     "at": "2026-12-27T02:38:03-05:00",
+     "why": "same method"
+    },
+    {
      "id": "madam.setfavflowers",
      "title": "madam.setfavflowers(landlord)",
      "run": "run-6fb0c0",
@@ -105167,22 +105205,6 @@
      "job": "j47",
      "at": "2026-12-25T16:37:05-05:00",
      "why": "same method"
-    },
-    {
-     "id": "author.set",
-     "title": "author.set(frank)",
-     "run": "run-6fb0c0",
-     "job": "j59",
-     "at": "2026-12-27T01:27:49-05:00",
-     "why": "same verb family (say)"
-    },
-    {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(wser)",
-     "run": "run-6fb0c0",
-     "job": "j58",
-     "at": "2026-12-27T01:08:47-05:00",
-     "why": "same verb family (say)"
     }
    ],
    "faded": false,
@@ -106144,6 +106166,192 @@
    ],
    "faded": true,
    "last_run": "run-6fb0c0"
+  },
+  "crazy.set": {
+   "object": "crazy",
+   "method": "set",
+   "args": [
+    "step"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j69",
+    "card": "w69",
+    "title": "crazy.set(step)",
+    "emoji": "🥌",
+    "at": "2026-12-27T10:00:56-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "crazy.set(step)",
+     "emoji": "🥌",
+     "arg": "step",
+     "run": "run-6fb0c0",
+     "job": "j69",
+     "tweets": [],
+     "consequence": "Sheldon has taken over Penny's whiteboard and labelled it Step 6, drawing arrows from the broken elevator to the flower rule to the new lease to the key in your hand.",
+     "consequence_job": "j70",
+     "resolved": "crazy.set(what=northcarolina:Thing) from j68",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "northcarolina",
+       "from_run": "run-6fb0c0",
+       "from_job": "j68",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "step",
+      "first_run": "run-6fb0c0",
+      "first_job": "j68"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "rebirth.set",
+     "title": "rebirth.set(step)",
+     "run": "run-6fb0c0",
+     "job": "j68",
+     "at": "2026-12-27T09:56:18-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.set",
+     "title": "juniorboys.set(das)",
+     "run": "run-6fb0c0",
+     "job": "j67",
+     "at": "2026-12-27T09:48:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(metaphor)",
+     "run": "run-6fb0c0",
+     "job": "j66",
+     "at": "2026-12-27T09:31:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(finish)",
+     "run": "run-6fb0c0",
+     "job": "j65",
+     "at": "2026-12-27T09:08:54-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "room.receives": {
+   "object": "room",
+   "method": "receives",
+   "args": [
+    "temptation.ambience"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j69",
+    "card": "w69",
+    "title": "room.receives(temptation.ambience)",
+    "emoji": "🛡️",
+    "at": "2026-12-27T10:00:56-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "room.receives(temptation.ambience)",
+     "emoji": "🛡️",
+     "arg": "temptation.ambience",
+     "run": "run-6fb0c0",
+     "job": "j69",
+     "tweets": [],
+     "consequence": "Four of you end up in Penny's living room: you, Penny, Sheldon standing guard by the armchair, and Madam Landlord holding a stapled white paper she calls the new house charter.",
+     "consequence_job": "j70",
+     "resolved": "room.receives(what=northcarolina:Thing) from j68",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "northcarolina",
+       "from_run": "run-6fb0c0",
+       "from_job": "j68",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "temptationambience",
+      "first_run": "run-6fb0c0",
+      "first_job": "j37"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Place",
+   "prior": [
+    {
+     "id": "abeokutakodes.receives",
+     "title": "abeokutakodes.receives(temptation.anyway)",
+     "run": "run-6fb0c0",
+     "job": "j68",
+     "at": "2026-12-27T09:56:18-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.receives",
+     "title": "juniorboys.receives(temptation.ambience)",
+     "run": "run-6fb0c0",
+     "job": "j67",
+     "at": "2026-12-27T09:48:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "amaka.receives",
+     "title": "amaka.receives(temptation.ambience)",
+     "run": "run-6fb0c0",
+     "job": "j66",
+     "at": "2026-12-27T09:31:14-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "add.receives",
+     "title": "add.receives(temptation.understand)",
+     "run": "run-6fb0c0",
+     "job": "j65",
+     "at": "2026-12-27T09:08:54-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -111042,10 +111250,10 @@
   ],
   "cooler_subject": [
    "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -111119,10 +111327,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "bowl.give",
-   "bowl.iscrying",
    "cup.setname",
-   "person.rest"
+   "person.rest",
+   "bowl.give",
+   "bowl.iscrying"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -111137,9 +111345,9 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
+   "person.rest",
    "bowl.give",
    "bowl.iscrying",
-   "person.rest",
    "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
@@ -111160,6 +111368,9 @@
   ],
   "cover": [
    "cover.interactwith"
+  ],
+  "crazy": [
+   "crazy.set"
   ],
   "crime": [
    "crime.know"
@@ -112520,9 +112731,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -113081,7 +113292,8 @@
    "room.ask",
    "room.set",
    "room.give",
-   "room.meets"
+   "room.meets",
+   "room.receives"
   ],
   "rossand4achelfriends": [
    "rossand4achelfriends.ispregnant"
@@ -113687,9 +113899,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -117134,6 +117346,8 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "room.receives",
+     "crazy.set",
      "rebirth.set",
      "juniorboys.setfavflowers",
      "add.interactwith",
@@ -130532,6 +130746,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "room.receives",
+     "crazy.set",
      "rebirth.set",
      "juniorboys.setfavflowers",
      "add.interactwith",
@@ -133638,6 +133854,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "room.receives",
+     "crazy.set",
      "rebirth.set",
      "juniorboys.setfavflowers",
      "add.interactwith",
@@ -141488,6 +141706,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "room.receives",
+     "crazy.set",
      "rebirth.set",
      "juniorboys.setfavflowers",
      "add.interactwith",
@@ -141853,6 +142073,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "room.receives",
+     "crazy.set",
      "rebirth.set",
      "juniorboys.setfavflowers",
      "add.interactwith",
@@ -152038,6 +152260,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "room.receives",
+     "crazy.set",
      "rebirth.set",
      "juniorboys.setfavflowers",
      "add.interactwith",
@@ -155071,7 +155295,9 @@
     "seniorboys.isangry",
     "add.interactwith",
     "juniorboys.setfavflowers",
-    "rebirth.set"
+    "rebirth.set",
+    "crazy.set",
+    "room.receives"
    ]
   },
   "run-788e05": {
@@ -158805,7 +159031,9 @@
     "seniorboys.isangry",
     "add.interactwith",
     "juniorboys.setfavflowers",
-    "rebirth.set"
+    "rebirth.set",
+    "crazy.set",
+    "room.receives"
    ],
    "runs": [
     "run-6fb0c0"
@@ -165044,6 +165272,9 @@
   "cover": [
    "cover.interactwith"
   ],
+  "crazy": [
+   "crazy.set"
+  ],
   "crime": [
    "crime.know"
   ],
@@ -166323,7 +166554,8 @@
    "room.ask",
    "room.set",
    "room.give",
-   "room.meets"
+   "room.meets",
+   "room.receives"
   ],
   "rossand4achelfriends": [
    "rossand4achelfriends.ispregnant"
@@ -167759,6 +167991,7 @@
   "mapping": [],
   "ataanj": [],
   "rebirth": [],
+  "crazy": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -167816,6 +168049,7 @@
    "clone",
    "close",
    "club",
+   "crazy",
    "daddy",
    "eai",
    "family",
@@ -168698,5 +168932,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-27T10:00:55-05:00"
+ "updated": "2026-12-27T10:01:58-05:00"
 }
