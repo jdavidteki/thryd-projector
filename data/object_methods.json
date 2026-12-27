@@ -39727,12 +39727,12 @@
      "tweets": [],
      "consequence": "What just happened: Back from the cinema, Apartment 4A feels like a tiny war room.",
      "consequence_job": "j58",
-     "resolved": "seniorboys.set(what=military:Thing) from j57",
+     "resolved": "seniorboys.set(what=temptationambience:Thing) from j57",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "military",
+       "instance": "temptationambience",
        "from_run": "run-6fb0c0",
        "from_job": "j57",
        "source": "pick"
@@ -39748,15 +39748,15 @@
      "tweets": [],
      "consequence": "What just happened: You sit beside Penny and Leonard in the Pasadena cinema lobby while Amaka folds her arms and calls out the older Caltech guys for assuming she would just back down and hand over control of the night.",
      "consequence_job": "j57",
-     "resolved": "seniorboys.set(what=material:Thing) from j56",
+     "resolved": "seniorboys.set(what=cinema:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "material",
+       "instance": "cinema",
        "from_run": "run-6fb0c0",
-       "from_job": "j56",
-       "source": "pick"
+       "from_job": "j55",
+       "source": "typed"
       }
      ]
     },
@@ -41517,15 +41517,15 @@
      "tweets": [],
      "consequence": "What just happened: The last run ended on \"#seniorgehs - i tot dat was a punch line\", \"[[because]] waz your problem?",
      "consequence_job": "j56",
-     "resolved": "seniorgehs.set(what=stepped:Thing) from j55",
+     "resolved": "seniorgehs.set(what=cinema:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "stepped",
+       "instance": "cinema",
        "from_run": "run-6fb0c0",
        "from_job": "j55",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -61135,10 +61135,12 @@
    "object": "god",
    "method": "hears",
    "args": [
-    "brother"
+    "brother",
+    "person"
    ],
    "runs": [
-    "run-ff3591"
+    "run-ff3591",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-ff3591",
@@ -61148,8 +61150,29 @@
     "emoji": "🪄",
     "at": "2026-12-05T21:13:59-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "god.hears(person)",
+     "emoji": "🧇",
+     "arg": "person",
+     "run": "run-6fb0c0",
+     "job": "j59",
+     "tweets": [],
+     "consequence": "What just happened: Sheldon squints at the stranger waiting by the broken elevator and decides, out loud, that he knows this type: the man is clearly a Frank.",
+     "consequence_job": "j60",
+     "resolved": "god.hears(who=seniorgehs:Person) from j57",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "seniorgehs",
+       "from_run": "run-6fb0c0",
+       "from_job": "j57",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "god.hears(brother)",
      "emoji": "🪄",
@@ -61189,19 +61212,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "cooler_subject_third.hears",
-     "title": "cooler_subject_third.hears(freak)",
-     "run": "run-10dc",
-     "job": "j34",
-     "at": "2026-12-03T01:16:42-05:00",
+     "id": "jesus.hears",
+     "title": "jesus.hears(cut4)",
+     "run": "run-78af48",
+     "job": "j50",
+     "at": "2026-12-18T01:39:18-05:00",
      "why": "same method"
     },
     {
-     "id": "baba.hears",
-     "title": "baba.hears(debby)",
-     "run": "run-788e05",
+     "id": "thryd.hears",
+     "title": "thryd.hears(abeokutakodes)",
+     "run": "run-fa5946",
+     "job": "j39",
+     "at": "2026-12-14T01:17:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "african.hears",
+     "title": "african.hears(person)",
+     "run": "run-0bd7c0",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jesus.hears",
+     "title": "jesus.hears(true_love_figure)",
+     "run": "run-175d",
      "job": "j19",
-     "at": "2026-11-28T16:24:40-05:00",
+     "at": "2026-12-07T16:34:05-05:00",
      "why": "same method"
     }
    ],
@@ -66160,15 +66199,15 @@
      "tweets": [],
      "consequence": "Where things stand: A week has passed.",
      "consequence_job": "j56",
-     "resolved": "temptation.receives(what=stepped:Thing) from j55",
+     "resolved": "temptation.receives(what=cinema:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "stepped",
+       "instance": "cinema",
        "from_run": "run-6fb0c0",
        "from_job": "j55",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -103978,15 +104017,15 @@
      "tweets": [],
      "consequence": "#ttb\" and \"He has just stepped in with Amaka, a tall dark-skinned girl.\".",
      "consequence_job": "j56",
-     "resolved": "amaka.appear(what=stepped:Thing) from j55",
+     "resolved": "amaka.appear(what=cinema:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "stepped",
+       "instance": "cinema",
        "from_run": "run-6fb0c0",
        "from_job": "j55",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -104071,15 +104110,15 @@
      "tweets": [],
      "consequence": "What just happened: You sit beside Penny and Leonard in the Pasadena cinema lobby while Amaka folds her arms and calls out the older Caltech guys for assuming she would just back down and hand over control of the night.",
      "consequence_job": "j57",
-     "resolved": "club.setowner(what=tot:Thing) from j56",
+     "resolved": "club.setowner(what=cinema:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tot",
+       "instance": "cinema",
        "from_run": "run-6fb0c0",
-       "from_job": "j56",
-       "source": "pick"
+       "from_job": "j55",
+       "source": "typed"
       }
      ]
     }
@@ -104164,15 +104203,15 @@
      "tweets": [],
      "consequence": "Outside the cinema beside the small upright piano in the lounge, you watch Raj and Leonard lean in while Amaka motions for a private word away from the crowd.",
      "consequence_job": "j57",
-     "resolved": "piano.receives(what=temptationanyway:Thing) from j56",
+     "resolved": "piano.receives(what=cinema:Thing) from j55",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "temptationanyway",
+       "instance": "cinema",
        "from_run": "run-6fb0c0",
-       "from_job": "j56",
-       "source": "pick"
+       "from_job": "j55",
+       "source": "typed"
       }
      ]
     }
@@ -104414,6 +104453,192 @@
    ],
    "faded": true,
    "last_run": "run-6fb0c0"
+  },
+  "author.set": {
+   "object": "author",
+   "method": "set",
+   "args": [
+    "frank"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j59",
+    "card": "w59",
+    "title": "author.set(frank)",
+    "emoji": "🥞",
+    "at": "2026-12-27T01:27:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "author.set(frank)",
+     "emoji": "🥞",
+     "arg": "frank",
+     "run": "run-6fb0c0",
+     "job": "j59",
+     "tweets": [],
+     "consequence": "What just happened: Sheldon squints at the stranger waiting by the broken elevator and decides, out loud, that he knows this type: the man is clearly a Frank.",
+     "consequence_job": "j60",
+     "resolved": "author.set(what=frank:Thing) from j59",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "frank",
+       "from_run": "run-6fb0c0",
+       "from_job": "j59",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "frank",
+      "first_run": "run-6fb0c0",
+      "first_job": "j59"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(wser)",
+     "run": "run-6fb0c0",
+     "job": "j58",
+     "at": "2026-12-27T01:08:47-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(military)",
+     "run": "run-6fb0c0",
+     "job": "j57",
+     "at": "2026-12-27T00:41:27-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(material)",
+     "run": "run-6fb0c0",
+     "job": "j56",
+     "at": "2026-12-26T12:25:20-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorgehs.set",
+     "title": "seniorgehs.set(tot)",
+     "run": "run-6fb0c0",
+     "job": "j55",
+     "at": "2026-12-26T11:10:05-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "kiyos.rest": {
+   "object": "kiyos",
+   "method": "rest",
+   "args": [
+    "frustration"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j59",
+    "card": "w59",
+    "title": "kiyos.rest(frustration)",
+    "emoji": "🧈",
+    "at": "2026-12-27T01:27:49-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "kiyos.rest(frustration)",
+     "emoji": "🧈",
+     "arg": "frustration",
+     "run": "run-6fb0c0",
+     "job": "j59",
+     "tweets": [],
+     "consequence": "What just happened: Sheldon squints at the stranger waiting by the broken elevator and decides, out loud, that he knows this type: the man is clearly a Frank.",
+     "consequence_job": "j60",
+     "resolved": "kiyos.rest(what=frustration:Thing) from j59",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "frustration",
+       "from_run": "run-6fb0c0",
+       "from_job": "j59",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "frustration",
+      "first_run": "run-6fb0c0",
+      "first_job": "j59"
+     }
+    ],
+    "text": "rest(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "truth.rest",
+     "title": "truth.rest(total)",
+     "run": "run-6fb0c0",
+     "job": "j44",
+     "at": "2026-12-25T10:34:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "cleacky.rest",
+     "title": "cleacky.rest(clear)",
+     "run": "run-fa5946",
+     "job": "j32",
+     "at": "2026-12-13T18:39:43-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "accra.rest",
+     "title": "accra.rest(nnb)",
+     "run": "run-0bd7c0",
+     "job": "j21",
+     "at": "2026-12-10T02:25:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "generative.rest",
+     "title": "generative.rest(clash)",
+     "run": "run-175d",
+     "job": "j19",
+     "at": "2026-12-07T16:34:05-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -108902,7 +109127,8 @@
    "aunty.set"
   ],
   "author": [
-   "author.hears"
+   "author.hears",
+   "author.set"
   ],
   "awakening": [
    "awakening.give"
@@ -109307,8 +109533,8 @@
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest",
-   "cup.setname"
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -109382,10 +109608,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
-   "cup.setname",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -109400,10 +109626,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -110406,6 +110632,9 @@
   "kitchen": [
    "kitchen.set"
   ],
+  "kiyos": [
+   "kiyos.rest"
+  ],
   "kmb": [
    "kmb.receives"
   ],
@@ -110770,9 +110999,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -115377,6 +115606,8 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "kiyos.rest",
+     "author.set",
      "scenarios.receives",
      "oxlade.appear",
      "piano.receives",
@@ -115457,6 +115688,7 @@
      "oyinboman.give",
      "seniorboys.hide",
      "lola.sigh",
+     "god.hears",
      "name.interactwith",
      "woman.interactwith",
      "seniorgehs.receives",
@@ -128752,6 +128984,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "kiyos.rest",
+     "author.set",
      "scenarios.receives",
      "oxlade.appear",
      "piano.receives",
@@ -128832,6 +129066,7 @@
      "oyinboman.give",
      "seniorboys.hide",
      "lola.sigh",
+     "god.hears",
      "name.interactwith",
      "woman.interactwith",
      "seniorgehs.receives",
@@ -131835,6 +132070,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "kiyos.rest",
+     "author.set",
      "scenarios.receives",
      "oxlade.appear",
      "piano.receives",
@@ -131915,6 +132152,7 @@
      "oyinboman.give",
      "seniorboys.hide",
      "lola.sigh",
+     "god.hears",
      "name.interactwith",
      "woman.interactwith",
      "seniorgehs.receives",
@@ -139662,6 +139900,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "kiyos.rest",
+     "author.set",
      "scenarios.receives",
      "oxlade.appear",
      "piano.receives",
@@ -139740,6 +139980,7 @@
      "htss.give",
      "temptation.break",
      "oyinboman.give",
+     "god.hears",
      "name.interactwith",
      "woman.interactwith",
      "seniorgehs.receives",
@@ -140007,6 +140248,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "kiyos.rest",
+     "author.set",
      "scenarios.receives",
      "oxlade.appear",
      "piano.receives",
@@ -140085,6 +140328,7 @@
      "htss.give",
      "temptation.break",
      "oyinboman.give",
+     "god.hears",
      "name.interactwith",
      "woman.interactwith",
      "seniorgehs.receives",
@@ -150170,6 +150414,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "kiyos.rest",
+     "author.set",
      "scenarios.receives",
      "oxlade.appear",
      "piano.receives",
@@ -150250,6 +150496,7 @@
      "oyinboman.give",
      "seniorboys.hide",
      "lola.sigh",
+     "god.hears",
      "name.interactwith",
      "woman.interactwith",
      "seniorgehs.receives",
@@ -153078,6 +153325,7 @@
     "seniorgehs.receives",
     "woman.interactwith",
     "name.interactwith",
+    "god.hears",
     "lola.sigh",
     "seniorboys.hide",
     "oyinboman.give",
@@ -153157,7 +153405,9 @@
     "club.setowner",
     "piano.receives",
     "oxlade.appear",
-    "scenarios.receives"
+    "scenarios.receives",
+    "author.set",
+    "kiyos.rest"
    ]
   },
   "run-788e05": {
@@ -156789,6 +157039,7 @@
     "seniorgehs.receives",
     "woman.interactwith",
     "name.interactwith",
+    "god.hears",
     "lola.sigh",
     "seniorboys.hide",
     "oyinboman.give",
@@ -156868,7 +157119,9 @@
     "club.setowner",
     "piano.receives",
     "oxlade.appear",
-    "scenarios.receives"
+    "scenarios.receives",
+    "author.set",
+    "kiyos.rest"
    ],
    "runs": [
     "run-6fb0c0"
@@ -162803,7 +163056,8 @@
    "aunty.set"
   ],
   "author": [
-   "author.hears"
+   "author.hears",
+   "author.set"
   ],
   "awakening": [
    "awakening.give"
@@ -163740,6 +163994,9 @@
   ],
   "kitchen": [
    "kitchen.set"
+  ],
+  "kiyos": [
+   "kiyos.rest"
   ],
   "kmb": [
    "kmb.receives"
@@ -165790,6 +166047,7 @@
   "club": [],
   "oxlade": [],
   "scenarios": [],
+  "kiyos": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -165863,6 +166121,7 @@
    "investor",
    "juniorboys",
    "king",
+   "kiyos",
    "lie",
    "life",
    "lola",
@@ -166720,5 +166979,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-27T01:21:36-05:00"
+ "updated": "2026-12-27T01:28:01-05:00"
 }
