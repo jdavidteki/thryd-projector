@@ -61825,7 +61825,7 @@
   },
   "run-6fb0c0": {
    "forked_from": "safe:7e8fc2f63e0e",
-   "head": "bbb883bcd8",
+   "head": "44ef7fcd51",
    "commits": [
     {
      "id": "290e1b0adc",
@@ -68590,7 +68590,7 @@
      }
     },
     {
-     "id": "bbb883bcd8",
+     "id": "44ef7fcd51",
      "parent": "7a63c5e3bc",
      "branch": "run-6fb0c0",
      "job": "j66",
@@ -68638,9 +68638,81 @@
         "code": "person.rest('penny');",
         "scope": null,
         "cause_id": null
+       },
+       {
+        "id": "wt_765bcdc413",
+        "object": "amaka",
+        "kind": "state",
+        "code": "amaka.receives(temptation.ambience);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_975d589793",
+        "object": "add",
+        "kind": "consequence",
+        "code": "add.receives(amaka.ambience); add.set('ambience', 'con dey wander! if nobody wants');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_1047a90a7d",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.set('metaphor', 'metaphor seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_45147c159c",
+        "object": "temptation",
+        "kind": "consequence",
+        "code": "temptation.receives(seniorboys.metaphor); temptation.set('acknowledge', 'metaphor seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_d31898980e",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.isangry(attract);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_3d20600860",
+        "object": "temptation",
+        "kind": "consequence",
+        "code": "temptation.receives(seniorboys.attract); temptation.set('ambience', 'attract seniorboys');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_4f4e4b8802",
+        "object": "hard",
+        "kind": "state",
+        "code": "hard.knock(plan);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_f0afd5db30",
+        "object": "temptation",
+        "kind": "consequence",
+        "code": "temptation.receives(hard.plan); temptation.set('anyway', 'too ! what if ... what');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_38b29f7ddf",
+        "object": "raj",
+        "kind": "state",
+        "code": "raj.setnextdate('j65.nextweek');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 5,
+      "facts_total": 14,
       "functions": [],
       "instances": []
      }
@@ -83060,10 +83132,10 @@
   "run-606ed7": "c6e19b8d32",
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
-  "run-6fb0c0": "bbb883bcd8",
+  "run-6fb0c0": "44ef7fcd51",
   "run-78af48": "36cc7a6e7b",
   "run-d290": "34ebbb37fc"
  },
  "commits": 670,
- "updated": "2026-12-27T09:21:47-05:00"
+ "updated": "2026-12-27T09:31:24-05:00"
 }

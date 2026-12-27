@@ -39701,7 +39701,8 @@
     "material",
     "military",
     "wser",
-    "finish"
+    "finish",
+    "metaphor"
    ],
    "runs": [
     "run-606ed7",
@@ -39718,8 +39719,29 @@
     "emoji": "🎳",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 27,
+   "calls": 28,
    "titles": [
+    {
+     "title": "seniorboys.set(metaphor)",
+     "emoji": "🪭",
+     "arg": "metaphor",
+     "run": "run-6fb0c0",
+     "job": "j66",
+     "tweets": [],
+     "consequence": "In the laundry room the senior boys have chalked a number on the dryer, thirty-four, and they insist it is a metaphor for something nobody can explain.",
+     "consequence_job": "j67",
+     "resolved": "seniorboys.set(what=willweaton:Thing) from j66",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "willweaton",
+       "from_run": "run-6fb0c0",
+       "from_job": "j66",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "seniorboys.set(finish)",
      "emoji": "📀",
@@ -39866,27 +39888,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "seniorboys.set(kuku)",
-     "emoji": "🕶️",
-     "arg": "kuku",
-     "run": "run-78af48",
-     "job": "j70",
-     "tweets": [],
-     "consequence": "What just happened: the lines that landed (j70): “tnw - let me tell you about the house party” · “a wondafoo story of love” · “na all of us kuku dey hustle #seniorboys”.",
-     "consequence_job": "j71",
-     "resolved": "seniorboys.set(what=kellyrowland:Thing) from j68",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "kellyrowland",
-       "from_run": "run-78af48",
-       "from_job": "j68",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39905,6 +39906,14 @@
    },
    "receiver_class": "Person",
    "prior": [
+    {
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(finish)",
+     "run": "run-6fb0c0",
+     "job": "j65",
+     "at": "2026-12-27T09:08:54-05:00",
+     "why": "same method"
+    },
     {
      "id": "thryd.set",
      "title": "thryd.set(track)",
@@ -39927,14 +39936,6 @@
      "run": "run-6fb0c0",
      "job": "j61",
      "at": "2026-12-27T02:38:03-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "author.set",
-     "title": "author.set(frank)",
-     "run": "run-6fb0c0",
-     "job": "j59",
-     "at": "2026-12-27T01:27:49-05:00",
      "why": "same method"
     }
    ],
@@ -66334,14 +66335,14 @@
      ],
      "consequence": "What just happened: The aide lays an envelope on the desk.",
      "consequence_job": "j22",
-     "resolved": "temptation.receives(what=oceanbyasa:Thing) from j21",
+     "resolved": "temptation.receives(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "oceanbyasa",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j21",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -105590,6 +105591,219 @@
    "faded": true,
    "last_run": "run-6fb0c0"
   },
+  "amaka.receives": {
+   "object": "amaka",
+   "method": "receives",
+   "args": [
+    "temptation.ambience"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j66",
+    "card": "w66",
+    "title": "amaka.receives(temptation.ambience)",
+    "emoji": "🎏",
+    "at": "2026-12-27T09:31:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "amaka.receives(temptation.ambience)",
+     "emoji": "🎏",
+     "arg": "temptation.ambience",
+     "run": "run-6fb0c0",
+     "job": "j66",
+     "tweets": [],
+     "consequence": "What just happened: Amaka comes back from the market with two bags of plantain and drifts into the hallway instead of going home, because nobody upstairs has asked her to stay and nobody has told her to leave.",
+     "consequence_job": "j67",
+     "resolved": "amaka.receives(what=willweaton:Thing) from j66",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "willweaton",
+       "from_run": "run-6fb0c0",
+       "from_job": "j66",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "temptationambience",
+      "first_run": "run-6fb0c0",
+      "first_job": "j37"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "add.receives",
+     "title": "add.receives(temptation.understand)",
+     "run": "run-6fb0c0",
+     "job": "j65",
+     "at": "2026-12-27T09:08:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(temptation.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j64",
+     "at": "2026-12-27T05:32:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mapping.receives",
+     "title": "mapping.receives(temptation.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j62",
+     "at": "2026-12-27T03:31:13-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "message.receives",
+     "title": "message.receives(temptation.ambience)",
+     "run": "run-6fb0c0",
+     "job": "j61",
+     "at": "2026-12-27T02:38:03-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "hard.knock": {
+   "object": "hard",
+   "method": "knock",
+   "args": [
+    "plan"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j66",
+    "card": "w66",
+    "title": "hard.knock(plan)",
+    "emoji": "🎎",
+    "at": "2026-12-27T09:31:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "hard.knock(plan)",
+     "emoji": "🎎",
+     "arg": "plan",
+     "run": "run-6fb0c0",
+     "job": "j66",
+     "tweets": [],
+     "consequence": "What just happened: Amaka comes back from the market with two bags of plantain and drifts into the hallway instead of going home, because nobody upstairs has asked her to stay and nobody has told her to leave.",
+     "consequence_job": "j67",
+     "resolved": "hard.knock(what=willweaton:Thing) from j66",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "willweaton",
+       "from_run": "run-6fb0c0",
+       "from_job": "j66",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "plan",
+      "first_run": "run-6fb0c0",
+      "first_job": "j66"
+     }
+    ],
+    "text": "knock(what: Thing)"
+   },
+   "receiver_class": "Manner",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
+  "seniorboys.isangry": {
+   "object": "seniorboys",
+   "method": "isangry",
+   "args": [
+    "attract"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j66",
+    "card": "w66",
+    "title": "seniorboys.isangry(attract)",
+    "emoji": "🧨",
+    "at": "2026-12-27T09:31:14-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "seniorboys.isangry(attract)",
+     "emoji": "🧨",
+     "arg": "attract",
+     "run": "run-6fb0c0",
+     "job": "j66",
+     "tweets": [],
+     "consequence": "What just happened: Amaka comes back from the market with two bags of plantain and drifts into the hallway instead of going home, because nobody upstairs has asked her to stay and nobody has told her to leave.",
+     "consequence_job": "j67",
+     "resolved": "seniorboys.isangry(what=willweaton:Thing) from j66",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "willweaton",
+       "from_run": "run-6fb0c0",
+       "from_job": "j66",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "attract",
+      "first_run": "run-6fb0c0",
+      "first_job": "j66"
+     }
+    ],
+    "text": "isangry(what: Thing)"
+   },
+   "receiver_class": "Person",
+   "prior": [],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -110000,7 +110214,8 @@
    "person.rest"
   ],
   "amaka": [
-   "amaka.appear"
+   "amaka.appear",
+   "amaka.receives"
   ],
   "american_olamide_subject": [
    "object.look"
@@ -110485,10 +110700,10 @@
   ],
   "cooler_subject": [
    "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -110580,10 +110795,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
+   "cooler_subject_third.hears",
    "bowl.give",
    "bowl.iscrying",
-   "person.rest",
-   "cooler_subject_third.hears"
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -111252,7 +111467,8 @@
   ],
   "hard": [
    "hard.interactwith",
-   "hard.iswet"
+   "hard.iswet",
+   "hard.knock"
   ],
   "has": [
    "has.bark"
@@ -112634,7 +112850,8 @@
    "seniorboys.love",
    "seniorboys.remembers",
    "seniorboys.setvictims",
-   "seniorboys.setnationality"
+   "seniorboys.setnationality",
+   "seniorboys.isangry"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -113124,9 +113341,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -116571,6 +116788,9 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "seniorboys.isangry",
+     "hard.knock",
+     "amaka.receives",
      "juniorboys.appear",
      "ataanj.love",
      "oxlade.interactwith",
@@ -129961,6 +130181,9 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "seniorboys.isangry",
+     "hard.knock",
+     "amaka.receives",
      "juniorboys.appear",
      "ataanj.love",
      "oxlade.interactwith",
@@ -133059,6 +133282,9 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "seniorboys.isangry",
+     "hard.knock",
+     "amaka.receives",
      "juniorboys.appear",
      "ataanj.love",
      "oxlade.interactwith",
@@ -140901,6 +141127,9 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "seniorboys.isangry",
+     "hard.knock",
+     "amaka.receives",
      "juniorboys.appear",
      "ataanj.love",
      "oxlade.interactwith",
@@ -141260,6 +141489,9 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "seniorboys.isangry",
+     "hard.knock",
+     "amaka.receives",
      "juniorboys.appear",
      "ataanj.love",
      "oxlade.interactwith",
@@ -151437,6 +151669,9 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "seniorboys.isangry",
+     "hard.knock",
+     "amaka.receives",
      "juniorboys.appear",
      "ataanj.love",
      "oxlade.interactwith",
@@ -154454,7 +154689,10 @@
     "mapping.receives",
     "oxlade.interactwith",
     "ataanj.love",
-    "juniorboys.appear"
+    "juniorboys.appear",
+    "amaka.receives",
+    "hard.knock",
+    "seniorboys.isangry"
    ]
   },
   "run-788e05": {
@@ -158180,7 +158418,10 @@
     "mapping.receives",
     "oxlade.interactwith",
     "ataanj.love",
-    "juniorboys.appear"
+    "juniorboys.appear",
+    "amaka.receives",
+    "hard.knock",
+    "seniorboys.isangry"
    ],
    "runs": [
     "run-6fb0c0"
@@ -164056,7 +164297,8 @@
    "always.believed"
   ],
   "amaka": [
-   "amaka.appear"
+   "amaka.appear",
+   "amaka.receives"
   ],
   "amhaih": [
    "amhaih.hide"
@@ -164826,7 +165068,8 @@
   ],
   "hard": [
    "hard.interactwith",
-   "hard.iswet"
+   "hard.iswet",
+   "hard.knock"
   ],
   "has": [
    "has.bark"
@@ -165771,7 +166014,8 @@
    "seniorboys.love",
    "seniorboys.remembers",
    "seniorboys.setvictims",
-   "seniorboys.setnationality"
+   "seniorboys.setnationality",
+   "seniorboys.isangry"
   ],
   "seniorgehs": [
    "seniorgehs.straight",
@@ -167189,6 +167433,7 @@
    "god",
    "goldman",
    "grandma",
+   "hard",
    "heart",
    "held",
    "house",
@@ -168061,5 +168306,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-27T09:28:29-05:00"
+ "updated": "2026-12-27T09:31:25-05:00"
 }
