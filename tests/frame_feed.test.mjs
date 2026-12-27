@@ -414,3 +414,35 @@ test('medium lines with valid m: ids are ranked alongside decimal tweet ids', ()
   assert.equal(ranked[0].id, 'm:66154094d376:1');
   assert.equal(ranked[0].tweet.kind, 'medium');
 });
+
+test('medium ids persist in localStorage cooldown and balance with X tweets in chooseOne', () => {
+  const mem = {};
+  const prev = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem: k => (k in mem ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); }
+  };
+  try {
+    const now = Date.now();
+    Feed.saveStore({ '1234567890123456789': now, 'm:66154094d376:1': now, 'bad:id': now });
+    const loaded = Feed.loadStore();
+    assert.equal(loaded['1234567890123456789'], now);
+    assert.equal(loaded['m:66154094d376:1'], now);
+    assert.equal(loaded['bad:id'], undefined);
+  } finally {
+    if (prev === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = prev;
+  }
+
+  const deck = [
+    { id: '1537852396017180673', line: 'elevator hallway pasadena speaker bass tonight', src: 'tweet 2022' },
+    { id: 'm:66154094d376:1', kind: 'medium', line: 'elevator hallway pasadena speaker bass tonight', src: 'medium' }
+  ];
+  const st = Feed.buildState({ objects: [{ label: 'elevator', klass: 'elevator' }, { label: 'speaker', klass: 'speaker' }], theme: 'pasadena hallway bass' });
+  const sess1 = Feed.newSession();
+  const rX = Feed.chooseOne(deck, st, { session: sess1, rng: () => 0.1 });
+  const sess2 = Feed.newSession();
+  const rM = Feed.chooseOne(deck, st, { session: sess2, rng: () => 0.9 });
+  assert.equal(rX.choice.id, '1537852396017180673');
+  assert.equal(rM.choice.id, 'm:66154094d376:1');
+});

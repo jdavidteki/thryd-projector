@@ -450,7 +450,7 @@
       var ls = root.localStorage; if(!ls) return {};
       var o = JSON.parse(ls.getItem(STORE_KEY) || '{}');
       var out = Object.create(null);
-      if(o && typeof o === 'object') Object.keys(o).forEach(function(k){ var t = +o[k]; if(/^\d{1,22}$/.test(k) && isFinite(t) && t > 0) out[k] = t; });
+      if(o && typeof o === 'object') Object.keys(o).forEach(function(k){ var t = +o[k]; if((/^\d{1,22}$/.test(k) || /^m:[a-zA-Z0-9_-]{4,64}:\d+$/.test(k)) && isFinite(t) && t > 0) out[k] = t; });
       return out;
     }catch(e){ return {}; }
   }
@@ -512,7 +512,10 @@
       genuine = genuine.filter(function(r){ return sess.elig[r.id] <= ELIG_CAP; });
       genuine = genuine.slice().sort(function(a, b){ return (b.content || 0) - (a.content || 0); });
       var fp = freshPool(genuine, sess, recent);
-      var spool = fp.pool.slice(0, k);
+      var xPool = fp.pool.filter(function(r){ return !(r.tweet && r.tweet.kind === 'medium') && !/^m:/.test(String(r.id)); });
+      var mPool = fp.pool.filter(function(r){ return (r.tweet && r.tweet.kind === 'medium') || /^m:/.test(String(r.id)); });
+      var pickedBucket = (xPool.length && mPool.length) ? (rng() < 0.5 ? xPool : mPool) : fp.pool;
+      var spool = pickedBucket.slice(0, k);
       if(!spool.length) return {choice: null, quiet: true, cooling: genuine.length > 0, pool: [], genuine: genuine.length, matched: ranked.matched, fallback: false, cursor: 0, terms: []};
       if(fp.reset) sess.resets++;
       // weighted random (not the top-1): sqrt of the match strength, split by how widely the tweet matches
@@ -989,9 +992,7 @@
     return {state: state, arch: arch, opts: chooseOpts(), reason: reason || 'tick'};
   }
   function chooseFrom(job, ranked){
-    var res = job.arch
-      ? chooseScene(job.arch, tweets, job.state, job.opts)
-      : chooseOne(tweets, job.state, Object.assign({}, job.opts, ranked ? {ranked: ranked} : {}));
+    var res = chooseScene(job.arch, tweets, job.state, Object.assign({}, job.opts, ranked ? {ranked: ranked} : {}));
     return finishShown(job.reason, job.state, res);
   }
   function nextShown(reason){
