@@ -23782,16 +23782,6 @@
 ],
 "add": [
 {
-"id": "wt_90992f0f3b",
-"kind": "consequence",
-"text": "ripple: add.receives(man.yorubbbygehinny); add.set('ambience', 'finished man, flinch');",
-"code": "add.receives(man.yorubbbygehinny); add.set('ambience', 'finished man, flinch');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j70",
-"other": null
-},
-{
 "id": "wt_9126d9b9c9",
 "kind": "consequence",
 "text": "ripple: add.receives(temptation.anyway); add.set('follow', 'i blew god\\'s brains out, flinch');",
@@ -23829,6 +23819,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j71",
+"other": null
+},
+{
+"id": "wt_9c686f8e75",
+"kind": "consequence",
+"text": "ripple: add.receives(husband.ambience); add.set('ambience', 'too much to bear, mouth dey smeh');",
+"code": "add.receives(husband.ambience); add.set('ambience', 'too much to bear, mouth dey smeh');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j74",
 "other": null
 }
 ],
@@ -30875,20 +30875,21 @@
 "card": "j71",
 "other": "true"
 }
+],
+"husband": [
+{
+"id": "wt_347afdaa2b",
+"kind": "state",
+"text": "Husband receives temptation.ambience.",
+"code": "husband.receives(temptation.ambience);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j74",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_b6ce4391eb",
-"ts": "2026-12-27T02:17:39-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(add.laidat); temptation.set('ambience', 'to not be doing your laidat');",
-"text": "ripple: temptation.receives(add.laidat); temptation.set('ambience', 'to not be doing your laidat');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j60"
-},
 {
 "id": "wt_220033f739",
 "ts": "2026-12-27T02:38:03-0500",
@@ -31317,6 +31318,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j73"
+},
+{
+"id": "wt_9c686f8e75",
+"ts": "2026-12-27T11:06:58-0500",
+"a": null,
+"b": "add",
+"code": "add.receives(husband.ambience); add.set('ambience', 'too much to bear, mouth dey smeh');",
+"text": "ripple: add.receives(husband.ambience); add.set('ambience', 'too much to bear, mouth dey smeh');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j74"
 }
 ],
 "memories": [
@@ -31420,5 +31432,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-27T11:01:01-0500"
+"updated": "2026-12-27T11:07:03-0500"
 }
