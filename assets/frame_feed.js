@@ -7,6 +7,9 @@
 (function(root){
   var TICK_MS = 4000;            // quiet re-check interval
   var POP_HOLD_MS = TICK_MS + 3000; // a popped tweet now stays 7000 ms (was replaced by the next 4000 ms tick) before anything replaces it
+  var QUIET_COOLDOWN_MS = 45000; // v760: minimum spacing between pops (23s read + ~22s quiet silence) so signs feel rare & divine
+  var READ_HOLD_MS = 23000;      // v760: never replace an active bubble mid-read
+  var NON_ARCHIVE_P = 0.25;      // v760: non-archive scenes stay quiet 75% of the time even on a match
   var FEED_DEBUG = false;
   try{ FEED_DEBUG = /(?:^|[?&])debug=1(?:&|$)/.test(String((typeof location!=='undefined'&&location.search)||'')); }catch(e){}
   function feedLog(){ if(!FEED_DEBUG) return; try{ console.info.apply(console, ['[thryd-feed]'].concat([].slice.call(arguments))); }catch(e){} }
@@ -511,10 +514,24 @@
       });
       genuine = genuine.filter(function(r){ return sess.elig[r.id] <= ELIG_CAP; });
       genuine = genuine.slice().sort(function(a, b){ return (b.content || 0) - (a.content || 0); });
+      var isMed = function(r){ return !!((r && r.tweet && r.tweet.kind === 'medium') || /^m:/.test(String((r && r.id) || ''))); };
       var fp = freshPool(genuine, sess, recent);
-      var xPool = fp.pool.filter(function(r){ return !(r.tweet && r.tweet.kind === 'medium') && !/^m:/.test(String(r.id)); });
-      var mPool = fp.pool.filter(function(r){ return (r.tweet && r.tweet.kind === 'medium') || /^m:/.test(String(r.id)); });
-      var pickedBucket = (xPool.length && mPool.length) ? (rng() < 0.5 ? xPool : mPool) : fp.pool;
+      var xPool = fp.pool.filter(function(r){ return !isMed(r); });
+      var mPool = fp.pool.filter(isMed);
+      // v760: if FALLBACK_MIN starved X because fallback_broad only filters X (667 rows) and not Medium,
+      // give genuine X matches (content >= 12, score >= MIN_SCORE) a fair chance to compete.
+      if(!xPool.length && mPool.length && opts.minScore && opts.minScore > MIN_SCORE){
+        var xRescue = ranked.matched.filter(function(r){
+          return !isMed(r) && !(excl && excl[String(r.id)]) && (r.score || 0) >= MIN_SCORE && (r.content || 0) >= 12 && (!sess.elig[r.id] || sess.elig[r.id] <= ELIG_CAP);
+        });
+        if(xRescue.length){
+          xRescue.sort(function(a, b){ return (b.content || 0) - (a.content || 0); });
+          xPool = freshPool(xRescue, sess, recent).pool;
+        }
+      }
+      // v760: never show two Medium cards in a row; X posts stay the primary voice (65/35 when both qualify).
+      if(opts.lastKind === 'medium') mPool = [];
+      var pickedBucket = (xPool.length && mPool.length) ? (rng() < 0.65 ? xPool : mPool) : (xPool.length ? xPool : mPool);
       var spool = pickedBucket.slice(0, k);
       if(!spool.length) return {choice: null, quiet: true, cooling: genuine.length > 0, pool: [], genuine: genuine.length, matched: ranked.matched, fallback: false, cursor: 0, terms: []};
       if(fp.reset) sess.resets++;
@@ -561,10 +578,10 @@
       return chooseArchive(row.ids || [], opts.session, opts.rng, opts.recent);
     }
     return chooseOne(list, state, {session: opts.session, recent: opts.recent, cursor: opts.cursor, rng: opts.rng,
-      minScore: opts.minScore == null ? FALLBACK_MIN : opts.minScore, exclude: opts.exclude, ranked: opts.ranked});
+      minScore: opts.minScore == null ? FALLBACK_MIN : opts.minScore, exclude: opts.exclude, ranked: opts.ranked, lastKind: opts.lastKind});
   }
 
-  var api = {TICK_MS: TICK_MS, POP_HOLD_MS: POP_HOLD_MS, TOP_N: TOP_N, TOP_K: TOP_K, NO_REPEAT: NO_REPEAT, MIN_SCORE: MIN_SCORE, BUBBLE_W: BUBBLE_W, BUBBLE_H: BUBBLE_H, tokens: tokens, stem: stem, expand: expand, score: score, pick: pick, rankTweets: rankTweets, weightedPick: weightedPick, chooseOne: chooseOne, qualifies: qualifies, weakTerm: weakTerm, buildState: buildState, buildIdf: buildIdf, tweetOk: tweetOk, zoneOf: zoneOf, POOL_K: POOL_K, ELIG_CAP: ELIG_CAP, SCENE_DF_MAX: SCENE_DF_MAX, newSession: newSession, markShown: markShown, loadStore: loadStore, saveStore: saveStore, COOLDOWN_MS: COOLDOWN_MS, STORE_KEY: STORE_KEY, STORE_MAX: STORE_MAX, chooseArchive: chooseArchive, archiveGate: archiveGate, chooseScene: chooseScene, FALLBACK_MIN: FALLBACK_MIN, addSceneTerms: addSceneTerms, resetSceneDf: resetSceneDf, sceneFactor: sceneFactor};
+  var api = {TICK_MS: TICK_MS, POP_HOLD_MS: POP_HOLD_MS, QUIET_COOLDOWN_MS: QUIET_COOLDOWN_MS, TOP_N: TOP_N, TOP_K: TOP_K, NO_REPEAT: NO_REPEAT, MIN_SCORE: MIN_SCORE, BUBBLE_W: BUBBLE_W, BUBBLE_H: BUBBLE_H, tokens: tokens, stem: stem, expand: expand, score: score, pick: pick, rankTweets: rankTweets, weightedPick: weightedPick, chooseOne: chooseOne, qualifies: qualifies, weakTerm: weakTerm, buildState: buildState, buildIdf: buildIdf, tweetOk: tweetOk, zoneOf: zoneOf, POOL_K: POOL_K, ELIG_CAP: ELIG_CAP, SCENE_DF_MAX: SCENE_DF_MAX, newSession: newSession, markShown: markShown, loadStore: loadStore, saveStore: saveStore, COOLDOWN_MS: COOLDOWN_MS, STORE_KEY: STORE_KEY, STORE_MAX: STORE_MAX, chooseArchive: chooseArchive, archiveGate: archiveGate, chooseScene: chooseScene, FALLBACK_MIN: FALLBACK_MIN, addSceneTerms: addSceneTerms, resetSceneDf: resetSceneDf, sceneFactor: sceneFactor};
   if(typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ThrydFrameFeed = api;
 
@@ -579,6 +596,7 @@
   var packMeta = {}; // medium_image_id -> {labels, klasses, colors, related, ...}
   var lastSig = '';
   var lastPick = null;
+  var lastKind = ''; // 'x' or 'medium' (v760: prevent consecutive Medium runs)
   var recentIds = [];
   var session = newSession({store: loadStore(), persist: true}); // this visit + every earlier visit on this device (30-day cooldown)
   var sceneTweets = null;     // data/scene_tweets.json: medium id -> {ids:[...], p} from the archive search
@@ -634,7 +652,7 @@
     return jobId;
   }
   function chooseOpts(){
-    return {session: session, recent: recentIds, cursor: rotateCursor, rng: Math.random, exclude: fallbackBroad};
+    return {session: session, recent: recentIds, cursor: rotateCursor, rng: Math.random, exclude: fallbackBroad, lastKind: lastKind};
   }
 
   function feedObj(){
@@ -926,7 +944,8 @@
     });
   }
 
-  function showPick(choice, baseMs){
+  var showPickSeq = 0;
+  function showPick(choice, baseMs, backups){
     var b = document.getElementById('bubble');
     if(!b || !choice || !root.ThrydTweet || !rawMount) return;
     var who = null;
@@ -954,17 +973,49 @@
     if(!who && !SB) x = M;
     b.style.left = x + 'px';
     b.style.top = Math.min(innerHeight - BH / 2 - M, Math.max(BH / 2 + M, (r.top + r.height / 2) || (innerHeight * 0.25))) + 'px';
-    var item = choice.tweet || {id: choice.id, line: choice.line, src: choice.src, purged: choice.purged};
-    shownAt = Date.now();
-    rawMount(b, item, baseMs == null ? 8000 : baseMs); // was 5000; +3000 (nominal: the embed's own timer and POP_HOLD_MS set the stay)
+    var isMedChoice = function(c){ return !!((c && c.tweet && c.tweet.kind === 'medium') || /^m:/.test(String((c && c.id) || ''))); };
+    var queue = [choice];
+    if(!isMedChoice(choice) && Array.isArray(backups)){
+      backups.forEach(function(bk){
+        if(bk && bk.id && String(bk.id) !== String(choice.id) && !isMedChoice(bk) && queue.length < 4) queue.push(bk);
+      });
+    }
+    var myTry = ++showPickSeq;
+    function tryNext(idx){
+      if(myTry !== showPickSeq || idx >= queue.length){
+        if(myTry === showPickSeq) shownAt = 0; // failed X embed shouldn't waste a 45s quiet cooldown
+        return;
+      }
+      var cur = queue[idx];
+      var item = cur.tweet || {id: cur.id, line: cur.line, src: cur.src, purged: cur.purged};
+      shownAt = Date.now();
+      var p = rawMount(b, item, baseMs == null ? 8000 : baseMs);
+      if(p && typeof p.then === 'function'){
+        p.then(function(res){
+          if(myTry !== showPickSeq) return;
+          if(res && res.ok){
+            lastKind = isMedChoice(cur) ? 'medium' : 'x';
+            if(idx > 0) rememberShown(cur.id);
+          } else if(!res || res.reason !== 'stale'){
+            tryNext(idx + 1);
+          }
+        }, function(){
+          if(myTry === showPickSeq) tryNext(idx + 1);
+        });
+      } else {
+        lastKind = isMedChoice(cur) ? 'medium' : 'x';
+      }
+    }
+    tryNext(0);
   }
-  // While a popup is up and younger than POP_HOLD_MS, nothing replaces it.
+  // v760: never clobber a bubble mid-read, and enforce QUIET_COOLDOWN_MS between pops so signs feel rare & divine.
   function holdLeft(){
     var b = document.getElementById('bubble');
     if(!b || !shownAt) return 0;
+    var elapsed = Date.now() - shownAt;
     var up = b.classList.contains('on') || b.classList.contains('embed-wait');
-    if(!up) return 0;
-    var left = shownAt + POP_HOLD_MS - Date.now();
+    var target = up ? Math.max(QUIET_COOLDOWN_MS, READ_HOLD_MS) : QUIET_COOLDOWN_MS;
+    var left = target - elapsed;
     return left > 0 ? left : 0;
   }
 
@@ -992,6 +1043,9 @@
     return {state: state, arch: arch, opts: chooseOpts(), reason: reason || 'tick'};
   }
   function chooseFrom(job, ranked){
+    if(!job.arch && Math.random() >= NON_ARCHIVE_P){
+      return finishShown(job.reason, job.state, {choice: null, quiet: true, gated: true, pool: [], genuine: 0, matched: []});
+    }
     var res = chooseScene(job.arch, tweets, job.state, Object.assign({}, job.opts, ranked ? {ranked: ranked} : {}));
     return finishShown(job.reason, job.state, res);
   }
@@ -1036,7 +1090,7 @@
     };
     record(row);
     if(top){
-      try{ showPick(top); }catch(e){}
+      try{ showPick(top, null, res.pool || []); }catch(e){}
     }
     return row;
   }
@@ -1208,7 +1262,7 @@
         if(!document.body.classList.contains('dragmode')){
           var row = evaluate('tick');
           if(row && row.held) wait = Math.max(250, row.hold_left_ms + 30);
-          else if(row && row.changed) wait = POP_HOLD_MS;
+          else if(row && row.changed) wait = QUIET_COOLDOWN_MS;
         }
       }catch(e){}
       timer = setTimeout(loop, wait);
