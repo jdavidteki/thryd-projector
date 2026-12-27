@@ -34690,15 +34690,15 @@
      "tweets": [],
      "consequence": "What just happened: You are still on the landing with Madam Landlord's brass key looped on your finger when the older man from the stairs comes up with his son.",
      "consequence_job": "j63",
-     "resolved": "seniorgehs.give(what=temptation:Thing) from j62",
+     "resolved": "seniorgehs.give(what=true:Thing) from j62",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "temptation",
+       "instance": "true",
        "from_run": "run-6fb0c0",
        "from_job": "j62",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -38203,13 +38203,15 @@
     "football",
     "cooler",
     "agbada",
-    "play"
+    "play",
+    "temptation"
    ],
    "runs": [
     "run-606ed7",
     "run-10dc",
     "run-0bd7c0",
-    "run-78af48"
+    "run-78af48",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-606ed7",
@@ -38219,8 +38221,29 @@
     "emoji": "🪗",
     "at": "2026-11-29T12:50:48-05:00"
    },
-   "calls": 9,
+   "calls": 10,
    "titles": [
+    {
+     "title": "seniorboys.interactwith(temptation)",
+     "emoji": "🪚",
+     "arg": "temptation",
+     "run": "run-6fb0c0",
+     "job": "j63",
+     "tweets": [],
+     "consequence": "What just happened: Penny finds the old building brochure in a drawer by the mailboxes, and you crowd around it with her, Bernadette and Amy on the landing.",
+     "consequence_job": "j64",
+     "resolved": "seniorboys.interactwith(what=caltech:Thing) from j63",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "caltech",
+       "from_run": "run-6fb0c0",
+       "from_job": "j63",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "seniorboys.interactwith(play)",
      "emoji": "🎭",
@@ -38372,32 +38395,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "seniorboys.interactwith(cooler)",
-     "emoji": "🛶",
-     "arg": "cooler",
-     "run": "run-10dc",
-     "job": "j20",
-     "tweets": [
-      {
-       "text": "how do we keep the people quiet, i'm living them#seniorboys",
-       "year": "2026"
-      }
-     ],
-     "consequence": "The lines that landed: \"how do we keep the people quiet, i'm living them#seniorboys\", \"[[production]] -- that's a bug #ttb - what happened there?\", \"We can now only see bits and pieces of reality.\" and \"#thryd - less see now!\".",
-     "consequence_job": "j21",
-     "resolved": "seniorboys.interactwith(what=cooler:Thing) from j20",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "cooler",
-       "from_run": "run-10dc",
-       "from_job": "j20",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -38417,35 +38414,35 @@
    "receiver_class": "Person",
    "prior": [
     {
-     "id": "play.interactwith",
-     "title": "play.interactwith(cold)",
-     "run": "run-78af48",
-     "job": "j75",
-     "at": "2026-12-21T07:02:16-05:00",
+     "id": "daddy.interactwith",
+     "title": "daddy.interactwith(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j62",
+     "at": "2026-12-27T03:31:13-05:00",
      "why": "same method"
     },
     {
-     "id": "lagos.interactwith",
-     "title": "lagos.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j74",
-     "at": "2026-12-21T06:35:35-05:00",
+     "id": "tll.interactwith",
+     "title": "tll.interactwith(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j50",
+     "at": "2026-12-26T04:22:50-05:00",
      "why": "same method"
     },
     {
-     "id": "thryd.interactwith",
-     "title": "thryd.interactwith(play)",
-     "run": "run-78af48",
-     "job": "j73",
-     "at": "2026-12-21T00:37:36-05:00",
+     "id": "temptation.interactwith",
+     "title": "temptation.interactwith(bowl)",
+     "run": "run-6fb0c0",
+     "job": "j46",
+     "at": "2026-12-25T16:20:02-05:00",
      "why": "same method"
     },
     {
-     "id": "play.interactwith",
-     "title": "play.interactwith(africans)",
-     "run": "run-78af48",
-     "job": "j72",
-     "at": "2026-12-21T00:26:12-05:00",
+     "id": "temptation.interactwith",
+     "title": "temptation.interactwith(yorubbbygehinny)",
+     "run": "run-6fb0c0",
+     "job": "j45",
+     "at": "2026-12-25T15:48:51-05:00",
      "why": "same method"
     }
    ],
@@ -41513,7 +41510,8 @@
     "money",
     "muscular",
     "stop",
-    "tot"
+    "tot",
+    "beautiful"
    ],
    "runs": [
     "run-606ed7",
@@ -41529,8 +41527,29 @@
     "emoji": "🦎",
     "at": "2026-11-30T01:27:04-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "seniorgehs.set(beautiful)",
+     "emoji": "⚖️",
+     "arg": "beautiful",
+     "run": "run-6fb0c0",
+     "job": "j63",
+     "tweets": [],
+     "consequence": "What just happened: Penny finds the old building brochure in a drawer by the mailboxes, and you crowd around it with her, Bernadette and Amy on the landing.",
+     "consequence_job": "j64",
+     "resolved": "seniorgehs.set(what=caltech:Thing) from j63",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "caltech",
+       "from_run": "run-6fb0c0",
+       "from_job": "j63",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "seniorgehs.set(tot)",
      "emoji": "🪺",
@@ -41644,35 +41663,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "man.set",
+     "title": "man.set(anyway)",
+     "run": "run-6fb0c0",
+     "job": "j61",
+     "at": "2026-12-27T02:38:03-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "author.set",
+     "title": "author.set(frank)",
+     "run": "run-6fb0c0",
+     "job": "j59",
+     "at": "2026-12-27T01:27:49-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorboys.set",
-     "title": "seniorboys.set(understand)",
+     "title": "seniorboys.set(wser)",
      "run": "run-6fb0c0",
-     "job": "j51",
-     "at": "2026-12-26T04:57:00-05:00",
+     "job": "j58",
+     "at": "2026-12-27T01:08:47-05:00",
      "why": "same method"
     },
     {
-     "id": "senior.set",
-     "title": "senior.set(kiyo)",
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(military)",
      "run": "run-6fb0c0",
-     "job": "j50",
-     "at": "2026-12-26T04:22:50-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "lie.set",
-     "title": "lie.set(tok)",
-     "run": "run-6fb0c0",
-     "job": "j49",
-     "at": "2026-12-26T04:07:41-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "temi.set",
-     "title": "temi.set(comparison)",
-     "run": "run-6fb0c0",
-     "job": "j48",
-     "at": "2026-12-25T16:54:21-05:00",
+     "job": "j57",
+     "at": "2026-12-27T00:41:27-05:00",
      "why": "same method"
     }
    ],
@@ -105101,15 +105120,15 @@
      "tweets": [],
      "consequence": "What just happened: You are still on the landing with Madam Landlord's brass key looped on your finger when the older man from the stairs comes up with his son.",
      "consequence_job": "j63",
-     "resolved": "daddy.interactwith(what=temptation:Thing) from j62",
+     "resolved": "daddy.interactwith(what=true:Thing) from j62",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "temptation",
+       "instance": "true",
        "from_run": "run-6fb0c0",
        "from_job": "j62",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -105194,15 +105213,15 @@
      "tweets": [],
      "consequence": "What just happened: You are still on the landing with Madam Landlord's brass key looped on your finger when the older man from the stairs comes up with his son.",
      "consequence_job": "j63",
-     "resolved": "mapping.receives(what=temptationacknowledge:Thing) from j62",
+     "resolved": "mapping.receives(what=true:Thing) from j62",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "temptationacknowledge",
+       "instance": "true",
        "from_run": "run-6fb0c0",
        "from_job": "j62",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -110150,11 +110169,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -110228,9 +110247,9 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
    "bowl.give",
    "bowl.iscrying",
+   "person.rest",
    "cup.setname"
   ],
   "cooler_subject_sixth": [
@@ -110246,9 +110265,9 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
    "bowl.give",
    "bowl.iscrying",
+   "person.rest",
    "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
@@ -111626,9 +111645,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -112788,9 +112807,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -116334,6 +116353,7 @@
      "seniorboys.receives",
      "seniorgehs.set",
      "seniorboys.set",
+     "seniorboys.interactwith",
      "god.give",
      "family.hide",
      "seniorgehs.give"
@@ -129719,6 +129739,7 @@
      "seniorboys.receives",
      "seniorgehs.set",
      "seniorboys.set",
+     "seniorboys.interactwith",
      "god.give",
      "family.hide",
      "seniorgehs.give"
@@ -132812,6 +132833,7 @@
      "seniorboys.receives",
      "seniorgehs.set",
      "seniorboys.set",
+     "seniorboys.interactwith",
      "god.give",
      "family.hide",
      "seniorgehs.give"
@@ -140647,6 +140669,7 @@
      "seniorboys.receives",
      "seniorgehs.set",
      "seniorboys.set",
+     "seniorboys.interactwith",
      "god.give",
      "family.hide",
      "seniorgehs.give"
@@ -141001,6 +141024,7 @@
      "seniorboys.receives",
      "seniorgehs.set",
      "seniorboys.set",
+     "seniorboys.interactwith",
      "god.give",
      "family.hide",
      "seniorgehs.give"
@@ -151175,6 +151199,7 @@
      "seniorboys.receives",
      "seniorgehs.set",
      "seniorboys.set",
+     "seniorboys.interactwith",
      "god.give",
      "family.hide",
      "seniorgehs.give"
@@ -153985,6 +154010,7 @@
     "seniorgehs.give",
     "family.hide",
     "god.give",
+    "seniorboys.interactwith",
     "seniorboys.set",
     "seniorgehs.set",
     "seniorboys.receives",
@@ -157706,6 +157732,7 @@
     "seniorgehs.give",
     "family.hide",
     "god.give",
+    "seniorboys.interactwith",
     "seniorboys.set",
     "seniorgehs.set",
     "seniorboys.receives",
@@ -167677,5 +167704,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-27T04:56:23-05:00"
+ "updated": "2026-12-27T05:06:56-05:00"
 }

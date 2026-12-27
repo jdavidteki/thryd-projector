@@ -61825,7 +61825,7 @@
   },
   "run-6fb0c0": {
    "forked_from": "safe:7e8fc2f63e0e",
-   "head": "c14aac9ac5",
+   "head": "5b03103f74",
    "commits": [
     {
      "id": "290e1b0adc",
@@ -67853,28 +67853,15 @@
         "op": "define"
        }
       ],
-      "instances": [
-       [
-        "juniorboys",
-        "Person"
-       ],
-       [
-        "temptation",
-        "Thing"
-       ],
-       [
-        "temptationacknowledge",
-        "Thing"
-       ]
-      ]
+      "instances": []
      }
     },
     {
-     "id": "c14aac9ac5",
+     "id": "5b03103f74",
      "parent": "8d8594be6b",
      "branch": "run-6fb0c0",
      "job": "j63",
-     "at": "2026-12-27T03:33:04-0500",
+     "at": "2026-12-27T04:57:31-05:00",
      "genre": "rising",
      "beat": "now",
      "diff": {
@@ -68030,10 +68017,53 @@
         "code": "aunty.hears(africans_heaven_figure, 'rest');",
         "scope": "ripple",
         "cause_id": "wt_c6a1fe17ef"
+       },
+       {
+        "id": "wt_8262c643ac",
+        "object": "seniorgehs",
+        "kind": "state",
+        "code": "seniorgehs.set('beautiful', '- she used to be so');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_5b0864bb52",
+        "object": "temptation",
+        "kind": "consequence",
+        "code": "temptation.receives(seniorgehs.beautiful); temptation.set('acknowledge', '- she used to be so, tot dat was a punch line');",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_2f2e6f7493",
+        "object": "seniorboys",
+        "kind": "state",
+        "code": "seniorboys.interactwith(temptation);",
+        "scope": null,
+        "cause_id": null
+       },
+       {
+        "id": "wt_a11a82b545",
+        "object": "add",
+        "kind": "consequence",
+        "code": "add.receives(seniorboys.tyeh); add.set('follow', 'flinch');",
+        "scope": null,
+        "cause_id": null
        }
       ],
-      "facts_total": 19,
-      "functions": [],
+      "facts_total": 23,
+      "functions": [
+       {
+        "func": "seniorboys.interactwith",
+        "title": "seniorboys.interactwith(temptation)",
+        "op": "call"
+       },
+       {
+        "func": "seniorgehs.set",
+        "title": "seniorgehs.set(beautiful)",
+        "op": "call"
+       }
+      ],
       "instances": []
      }
     }
@@ -82452,10 +82482,10 @@
   "run-606ed7": "c6e19b8d32",
   "run-10dc": "172efe7fbb",
   "run-17efb0": "cc95dc0540",
-  "run-6fb0c0": "c14aac9ac5",
+  "run-6fb0c0": "5b03103f74",
   "run-78af48": "36cc7a6e7b",
   "run-d290": "34ebbb37fc"
  },
  "commits": 667,
- "updated": "2026-12-27T04:39:54-05:00"
+ "updated": "2026-12-27T04:59:17-05:00"
 }
