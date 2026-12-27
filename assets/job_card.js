@@ -2764,10 +2764,11 @@ function stripTweetUrls(s){
   // used to repeat the PREVIOUS card's description, which the live card then replaced. Now the preview shows the banked
   // narration of the picked option (published as open_card.json narr_ahead) when the pick is exactly one option with no
   // typed text; otherwise no preview is shown and the sent card stays until the live next card (final text) arrives.
-  let narrAheadCache = {};            // run -> narr_ahead
-  // v746 (2026-12-22): strip a)-d) option prefixes and compose multi-option banked previews the exact same way
-  // story_mode.wjh_recap does (lead sentence per picked option + last picked option's Now), even when typed commands
-  // ride along, so the next banked card opens at once with zero wait and freezeDesc keeps the text unchanged.
+  let narrAheadCache = {};            // run -> narr_ahead (legacy single-job)
+  let narrAheadMapCache = {};         // run -> { 'jN': {job, options, neutral?}, ... }
+  // v746 + v765 (2026-12-27): strip a)-d) option prefixes, compose multi-option banked previews, support multi-step
+  // consecutive picks via narr_ahead_map (jN, jN+1, ...), and support typed-only picks via na.neutral so customers
+  // never wait on Pages or git pushes when banked narrations are ready.
   function normOpt(x){ return String(x || '').replace(/^j\d+:\s*/, '').replace(/^[a-d]\)\s*/i, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function firstSent(txt){
     const s = String(txt || '').replace(/\s+/g, ' ').trim();
@@ -2775,26 +2776,43 @@ function stripTweetUrls(s){
     const m = s.match(/^(.+?[.!?])(?:\s|$)/);
     return m ? m[1].trim() : s;
   }
+  function cacheNarrAhead(j){
+    if(!j || !j.run) return;
+    if(!narrAheadMapCache[j.run]) narrAheadMapCache[j.run] = {};
+    if(j.narr_ahead && j.narr_ahead.job){
+      narrAheadCache[j.run] = j.narr_ahead;
+      narrAheadMapCache[j.run][j.narr_ahead.job] = j.narr_ahead;
+    }
+    if(j.narr_ahead_map && typeof j.narr_ahead_map === 'object'){
+      Object.keys(j.narr_ahead_map).forEach(k => {
+        const v = j.narr_ahead_map[k];
+        if(v && (Array.isArray(v.options) || v.neutral)) narrAheadMapCache[j.run][k] = v;
+      });
+    }
+  }
   function previewNarration(j, q, live, top){
     try{
-      if(j && j.narr_ahead && j.narr_ahead.job) narrAheadCache[j.run] = j.narr_ahead;
-      const na = narrAheadCache[j.run];
+      cacheNarrAhead(j);
       const seatJob = 'j' + top;
-      if(!na || na.job !== seatJob || top !== live) return null;
+      const byRun = narrAheadMapCache[j.run] || {};
+      const na = byRun[seatJob] || (narrAheadCache[j.run] && narrAheadCache[j.run].job === seatJob ? narrAheadCache[j.run] : null);
+      if(!na) return null;
       const e = q.find(x => x.job === seatJob);
       if(!e) return null;
       const opts = Array.isArray(na.options) ? na.options : [];
       const labs = Array.isArray(e.labels) ? e.labels : [];
       const vals = Array.isArray(e.values) ? e.values : [];
       const n = Math.max(labs.length, vals.length);
-      if(!n) return null;
+      if(!n){
+        return (na.neutral && na.neutral.what) ? na.neutral : null;
+      }
       const seen = new Set(), hits = [];
       for(let i = 0; i < n; i++){
         const lb = normOpt(labs[i]), vl = normOpt(vals[i]);
         const idx = opts.findIndex(o => (lb && normOpt(o.label) === lb) || (vl && normOpt(o.value) === vl));
         if(idx >= 0 && !seen.has(idx) && opts[idx] && opts[idx].what){ seen.add(idx); hits.push(opts[idx]); }
       }
-      if(!hits.length) return null;
+      if(!hits.length) return (na.neutral && na.neutral.what) ? na.neutral : null;
       if(hits.length === 1) return hits[0];
       const leads = [];
       for(const h of hits){
