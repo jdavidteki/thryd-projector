@@ -29,12 +29,16 @@
     '#storycard .sl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
     '#storycard .go{display:none}'+
     '#storycard .oc{display:block;margin-top:3px;font:700 8px/1.25 system-ui,-apple-system,sans-serif;color:#222;pointer-events:none;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+    '#storycard .mp{display:flex;align-items:center;gap:3px;margin-top:2px;font:600 8px/1.2 system-ui,-apple-system,sans-serif;color:#444;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+    '#storycard .mp svg{flex:0 0 auto;width:9px;height:11px;display:block}'+
+    '#storycard .mp .mpt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+    '#storycard .mp.empty{display:none}'+
     '@media (max-width:640px){#storycard{width:100px;font-size:10px;padding:4px}#storycard .go{display:none}#storycard .sl{font-size:8px}#storycard .oc{font-size:7px}}';
   document.head.appendChild(css);
   var a=document.createElement('a'); a.id='storycard'; a.href=URL_; a.target='_blank'; a.rel='noopener';
   a.title='Open the story so far (painted by code)'; a.setAttribute('aria-label','📐 the story so far: open the story diagram in a new tab');
   a.draggable=false;
-  a.innerHTML='<canvas width="264" height="165" aria-hidden="true"></canvas><img alt="" src="story/story_painted_3d.png"><span class="sl"><span>📐 the story <span class="jb"></span></span><span class="go">open ↗</span></span><span class="oc" aria-live="polite">0 coloured · 0/319</span>';
+  a.innerHTML='<canvas width="264" height="165" aria-hidden="true"></canvas><img alt="" src="story/story_painted_3d.png"><span class="sl"><span>📐 the story <span class="jb"></span></span><span class="go">open ↗</span></span><span class="oc" aria-live="polite">0 coloured · 0/319</span><span class="mp empty" aria-live="polite"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.2 6 16 6 16s6-5.8 6-10.1C12 2.6 9.3 0 6 0z" fill="currentColor"/><circle cx="6" cy="5.8" r="2.2" fill="#fff"/></svg><span class="mpt"></span></span>';
   var img=a.querySelector('img');
   fetch(SP+'story.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v)img.src=SP+'story_painted_3d.png?v='+j.v;}).catch(function(){});
   function clamp(x,y){var w=a.offsetWidth||132,h=a.offsetHeight||100;return [Math.max(4,Math.min(innerWidth-w-4,x)),Math.max(4,Math.min(innerHeight-h-4,y))];}
@@ -173,6 +177,86 @@
     x.fillText(line, c.x*k, c.y*k);
     x.restore();
   }
+  /* v761 map pin on story card (Jesuye 27 Dec 2026 1:52 AM ET): live teardrop pin rides the active painting tip on the mini canvas
+     and displays the active agenda's real-world pin place from data/map_pins.json inside #storycard. */
+  var MPIN={place:'',color:'#e11d48',x:null,y:null};
+  var MAP_PINS=null;
+  function pinRowFor(run){
+    if(!MAP_PINS||!Array.isArray(MAP_PINS.runs))return null;
+    var r=run||AGENDA||OPEN_RUN||MAP_PINS.active_run||'';
+    for(var i=0;i<MAP_PINS.runs.length;i++){
+      if(MAP_PINS.runs[i]&&MAP_PINS.runs[i].run===r)return MAP_PINS.runs[i];
+    }
+    return null;
+  }
+  function updatePinRow(){
+    var el=a.querySelector('.mp'), txt=a.querySelector('.mpt');
+    if(!el||!txt)return;
+    var row=pinRowFor(AGENDA||OPEN_RUN);
+    var place=row&&row.place?String(row.place):'';
+    if(!place){
+      var wEl=document.getElementById('world');
+      var wt=wEl?String(wEl.textContent||'').trim():'';
+      if(wt&&wt!=='—'&&wt!=='loading')place=wt;
+      else if(AGENDA_D)place=AGENDA_D;
+    }
+    var col=(row&&row.color)||'#e11d48';
+    MPIN.place=place; MPIN.color=col;
+    if(place){
+      el.classList.remove('empty');
+      txt.textContent=place;
+      var svg=el.querySelector('svg');
+      if(svg)svg.style.color=col;
+      a.dataset.pinPlace=place;
+    }else{
+      el.classList.add('empty');
+      txt.textContent='';
+      a.dataset.pinPlace='';
+    }
+  }
+  function pollPins(){
+    var t=Date.now(), b=rawBase(), urls=b?[b+'data/map_pins.json?t='+t,'data/map_pins.json?t='+t]:['data/map_pins.json?t='+t];
+    (function go(i){if(i>=urls.length)return;
+      fetch(urls[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
+        MAP_PINS=d; updatePinRow();
+      }).catch(function(){go(i+1);});
+    })(0);
+  }
+  function drawMapPin(x,pt){
+    if(!x||!pt||!isFinite(pt[0])||!isFinite(pt[1]))return;
+    var px=Math.max(8,Math.min(MW-8,pt[0])), py=Math.max(16,Math.min(MH-4,pt[1]));
+    MPIN.x=+px.toFixed(1); MPIN.y=+py.toFixed(1);
+    var col=MPIN.color||'#e11d48';
+    x.save();
+    // subtle ground shadow at exact tip
+    x.fillStyle='rgba(0,0,0,0.22)';
+    x.beginPath(); x.ellipse(px,py+0.5,4.2,1.6,0,0,Math.PI*2); x.fill();
+    // classic teardrop map pin anchored at (px, py)
+    x.beginPath();
+    x.moveTo(px,py);
+    x.bezierCurveTo(px-6.5,py-6.5,px-6.5,py-14,px,py-14);
+    x.bezierCurveTo(px+6.5,py-14,px+6.5,py-6.5,px,py);
+    x.closePath();
+    x.fillStyle=col;
+    x.fill();
+    x.lineWidth=1.2;
+    x.strokeStyle='#ffffff';
+    x.stroke();
+    // crisp white inner hole
+    x.beginPath();
+    x.arc(px,py-9.2,2.1,0,Math.PI*2);
+    x.fillStyle='#ffffff';
+    x.fill();
+    x.restore();
+  }
+  function currentPinPt(L,gu){
+    if(L&&typeof L.pt==='function')return L.pt(gu);
+    if(mph==='hold'||RMc){
+      var last=mlay&&mlay.length?mlay[mlay.length-1]:null;
+      if(last&&typeof last.pt==='function')return last.pt(1);
+    }
+    return null;
+  }
   function mframe(t){mraf=0;if(document.hidden||!mm){mlast=0;return;}
     var step=liveMesh()?40:30,dt=mlast?Math.min(80,t-mlast):33;if(mlast&&t-mlast<step){mraf=(window.LH?LH.deco:requestAnimationFrame)(mframe);return;}mlast=t;
     if(liveMesh())tickView(dt);
@@ -194,6 +278,10 @@
     if(mph==='hold'){mt+=dt;cx.clearRect(0,0,MW,MH);cx.drawImage(mdone,0,0);if(mt>2200){mph='wash';mt=0;}}
     else if(mph==='wash'){mt+=dt;var w=Math.min(1,mt/1100);cx.clearRect(0,0,MW,MH);if(liveMesh())drawMesh(cx);else if(mbase)cx.drawImage(mbase,0,0);cx.globalAlpha=1-w;cx.drawImage(mdone,0,0);cx.globalAlpha=1;
       if(w>=1){mph=(a.classList.contains('drawing')?'mesh':'paint');mi=0;mt=0;mcyc++;mreset();}}
+    var pinPt=null;
+    if(mph==='paint'&&L&&L.pt)pinPt=L.pt(Math.min(1,mt/(L.T||1)));
+    else if(mph==='hold')pinPt=currentPinPt(null,1);
+    if(pinPt)drawMapPin(cx,pinPt);
     if(a.classList.contains('drawing'))mpaintOutlineCount(cx);
     a.dataset.mini=mph+':'+mcyc;mraf=(window.LH?LH.deco:requestAnimationFrame)(mframe);}
   function mkick(){if(!mraf&&!RMc)mraf=(window.LH?LH.deco:requestAnimationFrame)(mframe);}
@@ -206,7 +294,7 @@
     E.forEach(function(o,j){var e=o.e,A=gp(e,'from')||V[String(e.from)],B=gp(e,'to')||V[String(e.to)];if(!A||!B)return;var fa=String(e.from),tb=String(e.to);
       var pk=fa<tb?fa+'|'+tb:tb+'|'+fa,r=rep[pk]=(rep[pk]||0)+1,a=[A[0]*k,A[1]*k],b=[B[0]*k,B[1]*k],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,
           off=(len<0.5?0:Math.min(16,8+2*Math.floor((r-1)/2))*((r%2)?1:-1)*(fa<tb?1:-1))*k,c=[(a[0]+b[0])/2-dy/len*off,(a[1]+b[1])/2+dx/len*off],hex=e.hex||'#7c3aed';
-      out.push({T:T,key:'e'+j,gd:function(x,sv){var N=10,m=Math.max(1,Math.ceil(N*sv));x.save();x.strokeStyle=hex;x.globalAlpha=.85;x.lineWidth=1;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);
+      out.push({T:T,key:'e'+j,pt:function(sv){var t=Math.max(0,Math.min(1,sv||0)),u=1-t;return [u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]];},gd:function(x,sv){var N=10,m=Math.max(1,Math.ceil(N*sv));x.save();x.strokeStyle=hex;x.globalAlpha=.85;x.lineWidth=1;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);
         for(var q=1;q<=m;q++){var t=Math.min(sv,q/N),u=1-t;x.lineTo(u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]);}x.stroke();
         if(sv>=1){x.fillStyle='#444';x.globalAlpha=1;x.fillRect(a[0]-1,a[1]-1,2,2);x.fillRect(b[0]-1,b[1]-1,2,2);}x.restore();}});});
     return out;}
@@ -276,7 +364,7 @@
         if(!(s.a&&s.b)&&(!s.pa||!s.pb))return;
         /* v647: a seated returning (hook) line keeps its own colour (data/role_colors.json, carried as s.color) */
         var hex=(s.role==='hook'&&/^#[0-9a-f]{6}$/i.test(s.color||''))?s.color:(s.hex||'#2563eb'),conn=s.kind==='connection',story=(s.edge_k!=null&&s.edge_k!=='')||s.role==='hook',srcA=!story&&hex.toLowerCase()!=='#2563eb';
-        out.push({T:story?700:(srcA?320:120),key:'s'+j,hash:[s.index,s.call,hex,s.kind].join(':'),kind:s.kind,edge:s.edge,gd:function(x,sv){
+        out.push({T:story?700:(srcA?320:120),key:'s'+j,hash:[s.index,s.call,hex,s.kind].join(':'),kind:s.kind,edge:s.edge,pt:function(sv){var pq=inkPts(s);if(!pq)return null;var t=Math.max(0,Math.min(1,sv||0));return [pq[0][0]+(pq[1][0]-pq[0][0])*t,pq[0][1]+(pq[1][1]-pq[0][1])*t];},gd:function(x,sv){
           var pq=inkPts(s);if(!pq)return;var a=pq[0],b=pq[1];
           x.save();x.lineCap='round';x.strokeStyle=hex;
           /* v10 (Jesuye 20 Nov 1:01 AM ET "still one colour on thr projector"): live blue recedes, source agendas and
@@ -289,7 +377,7 @@
     }
     (d.fills||[]).forEach(function(f,j){
       var e=d.edges[f.edge];if(!e)return;var hex=f.hex||'#7c3aed';
-      out.push({T:480,key:'f'+j,hash:String(f.index)+':'+f.edge+':'+hex,gd:function(x,sv){
+      out.push({T:480,key:'f'+j,hash:String(f.index)+':'+f.edge+':'+hex,pt:function(sv){var pq=inkPts(e);if(!pq)return null;var t=Math.max(0,Math.min(1,sv||0));return [pq[0][0]+(pq[1][0]-pq[0][0])*t,pq[0][1]+(pq[1][1]-pq[0][1])*t];},gd:function(x,sv){
         var pq=inkPts(e);if(!pq)return;var a=pq[0],b=pq[1];
         x.save();x.lineCap='round';x.strokeStyle=hex;x.lineWidth=e.hidden?1.2:1.8;x.globalAlpha=e.hidden?0.78:1;
         if(e.style!=='solid'||e.hidden)x.setLineDash([4,3]);
@@ -300,7 +388,7 @@
   function mloadD(m,d){mdrawing=d;fitView(d);var gv='d'+(d.v||d.sig||d.n_edges);if(mv===gv)return;
     li(SP+''+(d.base||'drawing_base.png')+'?v='+(d.v||m.v)).then(function(b){if(!b)return;var k=MW/(d.w||m.w||1440);
       mm=m;mv=gv;mbase=shrink(b,MW,MH);mlay=dunits(d,k);a.classList.add('mini');a.classList.add('drawing');a.dataset.layersV=gv;mreset();
-      if(RMc){mlay.forEach(function(L){L.gd(md,1);});cx.clearRect(0,0,MW,MH);cx.drawImage(mdone,0,0);if(a.classList.contains('drawing'))mpaintOutlineCount(cx);a.dataset.mini='done:0';applySeatedChip();return;}
+      if(RMc){mlay.forEach(function(L){L.gd(md,1);});cx.clearRect(0,0,MW,MH);cx.drawImage(mdone,0,0);var lp=currentPinPt(null,1);if(lp)drawMapPin(cx,lp);if(a.classList.contains('drawing'))mpaintOutlineCount(cx);a.dataset.mini='done:0';applySeatedChip();return;}
       mph='mesh';mi=0;mt=0;mkick();applySeatedChip();});}
   function applySeatedChip(){
     var job=bestJob(newestFromDrawing(mdrawing)||mcur||a.dataset.job);
@@ -325,7 +413,7 @@
   function resetMini(){mv=null;mdrawing=null;mm=null;mcur=null;try{cx.clearRect(0,0,MW,MH);}catch(e){}}
   function useAgenda(run,info){var next=run&&info?run:null;var base=next?('story/agendas/'+next+'/'):'story/';
     if(base===SP&&(!info||info.d_word===AGENDA_D||!next)){return;}
-    SP=base;AGENDA=next;AGENDA_D=next?String((info&&(info.d_word||info.d))||next):'';setLabel();resetMini();
+    SP=base;AGENDA=next;AGENDA_D=next?String((info&&(info.d_word||info.d))||next):'';setLabel();updatePinRow();resetMini();
     fetch(SP+'story.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){img.src=SP+'story_painted_3d.png?v='+((j&&j.v)||Date.now());}).catch(function(){img.src=SP+'story_painted_3d.png';});
     mpoll();}
   function pickAgenda(run){if(!run||!/^run-[a-z0-9]+$/i.test(run)){useAgenda(null);return;}
@@ -343,10 +431,11 @@
   checkOpen();setInterval(function(){AINFO={};checkOpen();},15000);
 
   mpoll();setInterval(mpoll,45000);
+  pollPins();setInterval(pollPins,30000);
   // cut object code is lazy: cards call these only when they need a line, never on load (data/medium_cuts_code.json).
   function cardCutCode(mid,cut){var A=window.thrydCutCode;return A&&A.forCut?A.forCut(mid,cut):[];}
   function cardLoadCutCode(mid){var A=window.thrydCutCode;return A&&A.load?A.load(mid):Promise.resolve([]);}  
   function cardCutHops(mid,cut){var A=window.thrydCutCode;return A&&A.hops?A.hops(mid,cut):[];}
   window.thrydStoryCard={agenda:function(){return AGENDA;},base:function(){return SP;},el:a,url:URL_,home:function(){try{localStorage.removeItem(KEY);}catch(e){}home();},poll:mpoll,cutCode:cardCutCode,loadCutCode:cardLoadCutCode,hops:cardCutHops,
-    mini:function(){return {state:a.dataset.mini||'',job:a.dataset.job||'',label:jb.textContent,layersV:a.dataset.layersV||'',live:a.classList.contains('mini'),outline:a.dataset.outline||'',coloured:a.dataset.coloured||'',oc:(a.querySelector('.oc')||{}).textContent||'',yaw:view.yaw,pitch:view.pitch,spin:view.spin,rate:view.rate};},view:function(){return {yaw:view.yaw,pitch:view.pitch,spin:view.spin,rate:view.rate,ox:view.ox,oy:view.oy,S:view.S,cx:view.cx,cy:view.cy,cz:view.cz};},setView:function(o){if(!o)return;if(o.yaw!=null)view.yaw=+o.yaw;if(o.pitch!=null)view.pitch=+o.pitch;if(o.spin!=null)view.spin=!!o.spin;if(o.rate!=null&&isFinite(+o.rate))view.rate=+o.rate;}};
+    mini:function(){return {state:a.dataset.mini||'',job:a.dataset.job||'',label:jb.textContent,layersV:a.dataset.layersV||'',live:a.classList.contains('mini'),outline:a.dataset.outline||'',coloured:a.dataset.coloured||'',oc:(a.querySelector('.oc')||{}).textContent||'',pin:{place:MPIN.place,color:MPIN.color,x:MPIN.x,y:MPIN.y},yaw:view.yaw,pitch:view.pitch,spin:view.spin,rate:view.rate};},view:function(){return {yaw:view.yaw,pitch:view.pitch,spin:view.spin,rate:view.rate,ox:view.ox,oy:view.oy,S:view.S,cx:view.cx,cy:view.cy,cz:view.cz};},setView:function(o){if(!o)return;if(o.yaw!=null)view.yaw=+o.yaw;if(o.pitch!=null)view.pitch=+o.pitch;if(o.spin!=null)view.spin=!!o.spin;if(o.rate!=null&&isFinite(+o.rate))view.rate=+o.rate;}};
 })();
