@@ -214,16 +214,38 @@
     return '';
   }
   function selectPrevJobAnchor(d){
-    if(!d||!Array.isArray(d.strokes)||!d.strokes.length)return null;
+    if(!d)return null;
     var prevJob=d.latest_seated||newestFromDrawing(d)||'';
     if(OPEN_JOB&&(!AGENDA||OPEN_RUN===AGENDA)&&prevJob===OPEN_JOB){
       var openN=jobNum(OPEN_JOB), bestN=-1, bestJ='';
-      d.strokes.forEach(function(s){
+      (d.strokes||[]).forEach(function(s){
         var n=jobNum(s&&s.job);
         if(n>=0&&n<openN&&n>bestN){bestN=n;bestJ=s.job;}
       });
       if(bestJ)prevJob=bestJ;
     }
+    /* v763: prefer Sweducer-placed pin_anchor / objects from drawing.json */
+    if(d.pin_anchor&&d.pin_anchor.object&&(d.pin_anchor.p3||d.pin_anchor.p2)&&(!prevJob||d.pin_anchor.job===prevJob)){
+      return {
+        object:String(d.pin_anchor.object),
+        job:String(d.pin_anchor.job||prevJob||''),
+        zone:String(d.pin_anchor.zone||''),
+        p3:d.pin_anchor.p3||null,
+        p2:d.pin_anchor.p2||null
+      };
+    }
+    if(Array.isArray(d.objects)&&d.objects.length&&prevJob){
+      var dWord0=String(d.d_word||'').toLowerCase();
+      for(var oi=0;oi<d.objects.length;oi++){
+        var o=d.objects[oi];
+        if(!o||!o.name||!(o.p3||o.p2))continue;
+        var olow=String(o.name).toLowerCase();
+        if(Array.isArray(o.jobs)&&o.jobs.indexOf(prevJob)>=0&&!GENERIC_OBJ[olow]&&olow!==dWord0){
+          return {object:String(o.name),job:prevJob,zone:String(o.zone||''),p3:o.p3||null,p2:o.p2||null};
+        }
+      }
+    }
+    if(!Array.isArray(d.strokes)||!d.strokes.length)return null;
     var list=prevJob?d.strokes.filter(function(s){return s&&s.job===prevJob;}):[];
     if(!list.length){
       var maxN=-1, maxJ='';
