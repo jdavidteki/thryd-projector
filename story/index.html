@@ -361,7 +361,7 @@ header,main{position:relative;z-index:1}
       if(idx<6||!io){im.src=v.url;}else{im.dataset.src=v.url;io.observe(im);}
       a.appendChild(im);
       var m=document.createElement('div');m.className='lvmeta';
-      var t=document.createElement('span');t.textContent=(v.card||v.title||'live view')+(v.alternate?' (alt)':'');
+      var t=document.createElement('span');t.textContent=(v.card||v.title||'live view');
       var r=document.createElement('span');r.className='lvrun';r.textContent=v.run||'';
       m.appendChild(t);m.appendChild(r);a.appendChild(m);
       card.appendChild(a);
@@ -386,7 +386,7 @@ header,main{position:relative;z-index:1}
   (function go(i){
     if(i>=urls.length){sub.textContent='Could not load live views.';return;}
     fetch(urls[i],{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
-      allViews=((d&&d.views)||[]).filter(function(v){return v&&v.url;});
+      var seen={}; allViews=((d&&d.views)||[]).filter(function(v){if(!v||!v.url||v.stage===false||v.alternate||/\.v\d+\.gif(?:\?|$)/i.test(v.url))return false;var k=(v.run||'')+'|'+(v.card||v.url);if(seen[k])return false;seen[k]=1;return true;});
       drawTabs();render();
     }).catch(function(){go(i+1);});
   })(0);
