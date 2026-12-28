@@ -57,10 +57,6 @@
       + "font:400 13px/1.2 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}",
     '#tburl:focus{border-color:#ffd76a}',
     '#tbgo{flex:0 0 auto;height:32px;padding:0 11px;border-radius:7px;background:#ffd76a;color:#111;border:1px solid #c9a227;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
-    '#tbchips{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 10px 6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.06)}',
-    '#tbchips::-webkit-scrollbar{display:none}',
-    '#tbchips button{flex:0 0 auto;height:24px;padding:0 8px;border-radius:999px;background:#23211c;color:#ddd6c5;border:1px solid rgba(255,215,106,.22);font:500 11px/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer}',
-    '#tbchips button:hover{border-color:#ffd76a;color:#ffd76a}',
     '#tbwrap{flex:1 1 auto;min-height:0;position:relative;background:#111}',
     '#tbframe{width:100%;height:100%;border:0;display:block;background:#fff}',
     '#tbfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;'
@@ -691,23 +687,6 @@
     const goB = document.createElement('button'); goB.id = 'tbgo'; goB.type = 'submit'; goB.textContent = 'Go';
     bar.append(backB, fwdB, inp, goB);
 
-    const chips = document.createElement('div');
-    chips.id = 'tbchips';
-    const bookmarks = [
-      ['Search', 'https://www.bing.com/'],
-      ['Wikipedia', 'https://en.m.wikipedia.org/wiki/Main_Page'],
-      ['BBC', 'https://www.bbc.com/'],
-      ['Archive.org', 'https://archive.org'],
-      ['Videos', 'videos/'],
-      ['Podcasts', 'podcasts/'],
-      ['Lovemap', '?mode=lovemap'],
-    ];
-    bookmarks.forEach(([lbl, u]) => {
-      const c = document.createElement('button');
-      c.type = 'button'; c.textContent = lbl;
-      c.addEventListener('click', e => { e.stopPropagation(); loadUrl(u, true); });
-      chips.appendChild(c);
-    });
 
     const wrap = document.createElement('div');
     wrap.id = 'tbwrap';
@@ -744,7 +723,7 @@
     volRange.addEventListener('pointerdown', e => e.stopPropagation());
     volBar.append(volBtn, volDn, volRange, volUp, volPct);
     syncVolUi();
-    box.append(head, bar, volBar, chips, wrap, foot);
+    box.append(head, bar, volBar, wrap, foot);
     document.body.appendChild(box);
     bindDrag(head);
 
