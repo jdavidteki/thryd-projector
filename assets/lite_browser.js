@@ -363,6 +363,235 @@
     }, {passive: false});
   }
 
+  // ---------- 🕘 History drawer: You + every character's live browser history (2026-12-28)
+  const HIST_URL = 'story/browser_history.json';
+  const KIND_ICON = {search: '🔍', visit: '🌐', video: '🎬', shop: '🛒', map: '📍', recipe: '🍳', news: '📰', private: '🕶️', audio: '🔊'};
+  let histB = null, drawer = null, pillsEl = null, whoEl = null, listEl = null, histData = null, histSel = 'you', histLoading = false;
+
+  const histCss = document.createElement('style');
+  histCss.textContent = [
+    '#tbhead button.tbhist-on{border-color:#ffd76a;color:#ffd76a;background:rgba(255,215,106,.14)}',
+    '#tbhist{position:absolute;left:0;right:0;bottom:0;z-index:5;display:none;flex-direction:column;background:rgba(14,13,11,.97);'
+      + 'border-top:1px solid rgba(255,215,106,.22);transform:translateX(100%);transition:transform .22s ease;font:500 12px/1.35 ui-sans-serif,system-ui,sans-serif;color:#eee}',
+    '#tbhist.on{display:flex;transform:translateX(0)}',
+    '#tbhist .tbhpills{flex:0 0 auto;display:flex;gap:6px;padding:8px 10px 6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.06)}',
+    '#tbhist .tbhpills::-webkit-scrollbar{display:none}',
+    '#tbhist .tbhpill{flex:0 0 auto;height:26px;padding:0 10px;border-radius:999px;background:#23211c;color:#ddd6c5;border:1px solid rgba(255,215,106,.22);font:600 12px/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer;white-space:nowrap}',
+    '#tbhist .tbhpill .n{opacity:.65;margin-left:5px;font-weight:500}',
+    '#tbhist .tbhpill.sel{background:rgba(255,215,106,.18);border-color:#ffd76a;color:#ffd76a}',
+    '#tbhist .tbhwho{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;color:#cfc7b6;border-bottom:1px solid rgba(255,255,255,.06)}',
+    '#tbhist .tbhwho .who{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#tbhist .tbhwho .who b{color:#ffd76a}',
+    '#tbhist .tbhwho button{flex:0 0 auto;height:24px;padding:0 8px;border-radius:6px;background:#1e1c18;color:#e6dfd0;border:1px solid rgba(255,255,255,.14);cursor:pointer;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace}',
+    '#tbhist .tbhwho button:hover{border-color:#ffd76a;color:#ffd76a}',
+    '#tbhist .tbhlist{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 6px 8px}',
+    '#tbhist .tbhrow{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit}',
+    '#tbhist .tbhrow:hover,#tbhist .tbhrow:focus-visible{background:rgba(255,215,106,.09);outline:none}',
+    '#tbhist .tbhrow .ic{flex:0 0 auto;font-size:15px;line-height:1.3}',
+    '#tbhist .tbhrow .tx{flex:1 1 auto;min-width:0}',
+    '#tbhist .tbhrow .ti{display:block;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#tbhist .tbhrow:hover .ti{color:#ffd76a;text-decoration:underline}',
+    '#tbhist .tbhrow .mt{display:block;color:#9a9384;font-size:11px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#tbhist .tbhrow .nt{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:999px;background:rgba(255,215,106,.10);border:1px solid rgba(255,215,106,.25);color:#e8cf8a;font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#tbhist .tbhempty{padding:22px 14px;color:#9a9384;text-align:center}'
+  ].join('\n');
+  document.head.appendChild(histCss);
+
+  function relTime(ts){
+    ts = Number(ts) || 0;
+    if(!ts) return '';
+    const s = Math.max(0, (Date.now() - ts) / 1000);
+    if(s < 60) return 'just now';
+    if(s < 3600) return Math.floor(s / 60) + 'm ago';
+    if(s < 86400) return Math.floor(s / 3600) + 'h ago';
+    if(s < 7 * 86400) return Math.floor(s / 86400) + 'd ago';
+    try { return new Date(ts).toLocaleDateString(); } catch(e){ return ''; }
+  }
+
+  function hostOf(u){
+    const h = extractHost(u);
+    return h ? h.replace(/^www\./, '') : String(u || '').split(/[?#]/)[0];
+  }
+
+  function localHistory(){
+    try {
+      const arr = JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+
+  function youEntries(){
+    const remote = (histData && Array.isArray(histData.user_history)) ? histData.user_history : [];
+    const seen = new Set(), out = [];
+    remote.concat(localHistory()).forEach(e => {
+      if(!e || !e.url || e.url === 'about:blank') return;
+      const ts = Number(e.ts_ms || e.ts) || Date.parse(e.visited_at || '') || 0;
+      const key = String(e.url) + '|' + Math.round(ts / 1000);
+      const key2 = String(e.event_id || e.id || '');
+      if(seen.has(key) || (key2 && seen.has(key2))) return;
+      seen.add(key); if(key2) seen.add(key2);
+      const q = e.query || extractQuery(e.url);
+      out.push({
+        kind: q ? 'search' : (e.kind || 'visit'),
+        url: e.url,
+        host: e.host || hostOf(e.url),
+        title: e.title || q || e.url,
+        query: q,
+        ts_ms: ts,
+        note: e.snippet || '',
+      });
+    });
+    out.sort((a, b) => (b.ts_ms || 0) - (a.ts_ms || 0));
+    return out.slice(0, 80);
+  }
+
+  function characters(){
+    return (histData && Array.isArray(histData.characters)) ? histData.characters : [];
+  }
+
+  function buildDrawer(){
+    if(drawer) return;
+    drawer = document.createElement('div');
+    drawer.id = 'tbhist';
+    drawer.setAttribute('role', 'region');
+    drawer.setAttribute('aria-label', 'Browser history');
+    pillsEl = document.createElement('div'); pillsEl.className = 'tbhpills';
+    whoEl = document.createElement('div'); whoEl.className = 'tbhwho';
+    listEl = document.createElement('div'); listEl.className = 'tbhlist';
+    drawer.append(pillsEl, whoEl, listEl);
+    box.appendChild(drawer);
+    drawer.addEventListener('keydown', e => {
+      if(e.key === 'Escape'){ e.stopPropagation(); closeHistory(); }
+    });
+  }
+
+  function placeDrawer(){
+    if(!drawer || !box) return;
+    const hd = box.querySelector('#tbhead');
+    drawer.style.top = ((hd ? hd.offsetTop + hd.offsetHeight : 32)) + 'px';
+  }
+
+  function pill(id, label, count){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tbhpill' + (histSel === id ? ' sel' : '');
+    b.textContent = label;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(count);
+    b.appendChild(n);
+    b.addEventListener('click', e => { e.stopPropagation(); histSel = id; renderHistory(); });
+    return b;
+  }
+
+  function stateBits(c){
+    const bits = [];
+    if(c.location) bits.push('📍 ' + c.location);
+    if(c.mood) bits.push(c.mood);
+    if(c.activity) bits.push(c.activity);
+    return bits.join(' · ');
+  }
+
+  function renderHistory(){
+    if(!drawer) return;
+    pillsEl.textContent = '';
+    const you = youEntries();
+    pillsEl.appendChild(pill('you', 'You', you.length));
+    characters().forEach(c => pillsEl.appendChild(pill(c.id, c.name || c.id, c.count != null ? c.count : (c.entries || []).length)));
+
+    whoEl.textContent = '';
+    const who = document.createElement('span'); who.className = 'who';
+    const refresh = document.createElement('button'); refresh.type = 'button'; refresh.textContent = '↻'; refresh.title = 'Refresh history';
+    refresh.addEventListener('click', e => { e.stopPropagation(); loadHistory(); });
+    const closeB = document.createElement('button'); closeB.type = 'button'; closeB.textContent = '×'; closeB.title = 'Close history';
+    closeB.addEventListener('click', e => { e.stopPropagation(); closeHistory(); });
+
+    let entries = [];
+    if(histSel === 'you'){
+      who.innerHTML = '<b>You</b> · your visits in 🌐 browser';
+      entries = you;
+    } else {
+      const c = characters().find(x => x.id === histSel);
+      if(c){
+        const b = document.createElement('b'); b.textContent = c.name || c.id;
+        who.appendChild(b);
+        const sb = stateBits(c);
+        who.appendChild(document.createTextNode(sb ? ' · ' + sb : ''));
+        entries = (c.entries || []).slice().sort((a, b2) => (b2.ts_ms || 0) - (a.ts_ms || 0));
+      } else {
+        histSel = 'you';
+        return renderHistory();
+      }
+    }
+    whoEl.append(who, refresh, closeB);
+
+    listEl.textContent = '';
+    if(histLoading && !histData){
+      const d = document.createElement('div'); d.className = 'tbhempty'; d.textContent = 'loading history…'; listEl.appendChild(d); return;
+    }
+    if(!entries.length){
+      const d = document.createElement('div'); d.className = 'tbhempty';
+      d.textContent = histSel === 'you' ? 'No browsing yet — open a page and it shows up here.' : 'No history for this character yet.';
+      if(!histData && histSel !== 'you') d.textContent = 'Character history is not available yet.';
+      listEl.appendChild(d);
+      return;
+    }
+    entries.forEach(en => {
+      const row = document.createElement('button');
+      row.type = 'button'; row.className = 'tbhrow';
+      row.title = en.url;
+      const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = KIND_ICON[en.kind] || '🌐';
+      const tx = document.createElement('span'); tx.className = 'tx';
+      const ti = document.createElement('span'); ti.className = 'ti'; ti.textContent = en.title || en.query || en.url;
+      const mt = document.createElement('span'); mt.className = 'mt';
+      const when = [relTime(en.ts_ms || Date.parse(en.visited_at || ''))];
+      if(en.in_world_time) when.push('story ' + en.in_world_time);
+      mt.textContent = [(en.host || hostOf(en.url)).replace(/^www\./, '')].concat(when.filter(Boolean)).join(' · ');
+      tx.append(ti, mt);
+      if(en.note){
+        const nt = document.createElement('span'); nt.className = 'nt'; nt.textContent = en.note; tx.appendChild(nt);
+      }
+      row.append(ic, tx);
+      row.addEventListener('click', e => {
+        e.stopPropagation();
+        closeHistory();
+        loadUrl(en.url, true);
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  function loadHistory(){
+    histLoading = true;
+    renderHistory();
+    return fetch(HIST_URL + '?t=' + Date.now(), {cache: 'no-store'})
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(d => { histData = (d && typeof d === 'object') ? d : {characters: [], user_history: []}; })
+      .catch(() => { if(!histData) histData = {characters: [], user_history: [], _error: true}; })
+      .then(() => { histLoading = false; if(drawer && drawer.classList.contains('on')) renderHistory(); });
+  }
+
+  function openHistory(){
+    ui();
+    buildDrawer();
+    placeDrawer();
+    drawer.classList.add('on');
+    if(histB) histB.classList.add('tbhist-on');
+    loadHistory();
+  }
+
+  function closeHistory(){
+    if(drawer) drawer.classList.remove('on');
+    if(histB) histB.classList.remove('tbhist-on');
+  }
+
+  function toggleHistory(){
+    if(drawer && drawer.classList.contains('on')) closeHistory();
+    else openHistory();
+  }
+
+  function historyOpen(){
+    return !!(drawer && drawer.classList.contains('on'));
+  }
+
   function ui(){
     if(box) return;
     box = document.createElement('div');
@@ -377,7 +606,10 @@
     const relB = document.createElement('button'); relB.type = 'button'; relB.textContent = '↺'; relB.title = 'Reload page';
     const popB = document.createElement('button'); popB.type = 'button'; popB.textContent = '↗'; popB.title = 'Open in new tab';
     const clsB = document.createElement('button'); clsB.type = 'button'; clsB.textContent = '×'; clsB.title = 'Close (Esc)';
-    head.append(audB, relB, popB, clsB);
+    histB = document.createElement('button'); histB.type = 'button'; histB.id = 'tbhistbtn'; histB.textContent = '🕘 History'; histB.title = 'History: you + characters';
+    histB.setAttribute('aria-label', 'Browser history');
+    head.append(audB, histB, relB, popB, clsB);
+    histB.addEventListener('click', e => { e.stopPropagation(); toggleHistory(); });
 
     const bar = document.createElement('form');
     bar.id = 'tbbar';
@@ -478,6 +710,7 @@
     box.classList.add('on');
     if(btn) btn.classList.add('active');
     applyPos();
+    placeDrawer();
     if(url){
       booted = true;
       loadUrl(url, true);
@@ -491,6 +724,7 @@
   }
 
   function close(){
+    closeHistory();
     if(box) box.classList.remove('on');
     if(btn) btn.classList.remove('active');
     try { inp && inp.blur(); } catch(e){}
@@ -522,9 +756,9 @@
     else bar.appendChild(btn);
   }
 
-  addEventListener('resize', () => applyPos());
+  addEventListener('resize', () => { applyPos(); placeDrawer(); });
   addEventListener('keydown', e => {
-    if(e.key === 'Escape' && box && box.classList.contains('on')) close();
+    if(e.key === 'Escape' && box && box.classList.contains('on')){ if(historyOpen()) closeHistory(); else close(); }
   });
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => mountButton(0), {once: true});
@@ -533,6 +767,7 @@
   root.thrydBrowser = {
     open, close, toggle,
     navigate: u => open(u),
+    history: {open: openHistory, close: closeHistory, toggle: toggleHistory, data: () => histData, select: id => { histSel = id; renderHistory(); }},
     pauseProjectorAudio,
     resumeProjectorAudio,
     localLog: () => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch(e){ return []; } },
