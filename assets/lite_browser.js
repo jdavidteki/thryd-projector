@@ -1,10 +1,11 @@
-/* #thryd lightweight browser panel (Jesuye, 2026-12-28 7:10 AM EST, staffroom):
-   "we should add in a light weight browser. put it inside the main menu. it should open and close like the god panel."
+/* #thryd lightweight browser panel (Jesuye, 2026-12-28, staffroom):
    - Main menu button (#thrydbrowserbtn) right beside [[god]] (#aicmd) in #modes.
-   - Opens/closes exactly like [[god]] (#aibox): toggle button, Escape, or × in header.
-   - Free-drag by header (mouse + touch), can slide partly past any edge with GRIP=120 px kept on screen,
-     double-tap header to recenter, position & last URL remembered in localStorage.
-   - Zero overhead when closed: iframe stays about:blank until first opened. */
+   - Opens/closes like [[god]] (#aibox): toggle button, Escape, or × in header.
+   - Free-drag by header (mouse + touch), GRIP=120 px, double-tap header to recenter.
+   - Routes external sites through Cloudflare Worker proxy (strips X-Frame-Options/CSP),
+     auto-embeds YouTube/Vimeo/SoundCloud natively, and loads same-origin projector pages directly.
+   - Audio coordination: automatically pauses Yoki / projector sound & page media whenever
+     the browser plays audio or opens a media site, with one-tap & on-close resume. */
 (function(root){
   'use strict';
   const Q = (root.location && root.location.search) || '';
@@ -12,7 +13,9 @@
 
   const POS_KEY = 'thryd_browser_pos_v1';
   const URL_KEY = 'thryd_browser_url_v1';
-  const DEFAULT_URL = 'https://en.m.wikipedia.org/wiki/Main_Page';
+  const DEFAULT_URL = 'https://www.bing.com/';
+  const PROXY_BASE = 'https://thryd-browser-proxy.thryd-projector.workers.dev/?u=';
+  const PROXY_ORIGIN = 'https://thryd-browser-proxy.thryd-projector.workers.dev';
   const GRIP = 120;
 
   const css = document.createElement('style');
@@ -25,7 +28,7 @@
       + 'border:1px solid rgba(255,215,106,.24);box-shadow:0 10px 34px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.05);'
       + 'font:600 13px ui-monospace,Menlo,Consolas,monospace;color:#fff;resize:both}',
     '#tbbox.on{display:flex}',
-    '#tbhead{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px 6px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;'
+    '#tbhead{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 10px 6px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;'
       + 'font:700 12px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;color:#ffd76a;'
       + 'background:rgba(255,215,106,.06);border-bottom:1px solid rgba(255,255,255,.08)}',
     '#tbhead:active{cursor:grabbing}',
@@ -33,6 +36,7 @@
     '#tbhead button{flex:0 0 auto;touch-action:manipulation;min-width:26px;height:24px;padding:0 6px;border-radius:6px;'
       + 'background:#1e1c18;color:#e6dfd0;border:1px solid rgba(255,255,255,.14);font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
     '#tbhead button:hover{border-color:#ffd76a;color:#ffd76a}',
+    '#tbhead button.tbaudio-on{border-color:#ffd76a;color:#ffd76a;background:rgba(255,215,106,.14)}',
     '#tbbar{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 10px 6px;border-bottom:1px solid rgba(255,255,255,.07)}',
     '#tbbar .tbnav{flex:0 0 auto;min-width:28px;height:32px;padding:0 7px;border-radius:7px;background:#222;color:#eee;border:1px solid #4a463d;cursor:pointer;font:600 13px/1 ui-sans-serif,system-ui,sans-serif}',
     '#tbbar .tbnav:disabled{opacity:.38;cursor:default}',
@@ -49,16 +53,23 @@
     '#tbframe{width:100%;height:100%;border:0;display:block;background:#fff}',
     '#tbfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;'
       + 'font:400 11px/1.3 ui-sans-serif,system-ui,sans-serif;color:#9a9384;background:rgba(0,0,0,.35);border-top:1px solid rgba(255,255,255,.06)}',
-    '#tbfoot .tbstat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '#tbfoot .tbstat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}',
+    '#tbfoot .tbrs{display:none;flex:0 0 auto;padding:2px 7px;border-radius:999px;background:rgba(255,215,106,.16);color:#ffd76a;border:1px solid rgba(255,215,106,.38);font:600 11px/1.2 ui-sans-serif,system-ui,sans-serif;cursor:pointer}',
+    '#tbfoot .tbrs.on{display:inline-block}',
     '#tbfoot a{color:#ffd76a;text-decoration:none;flex:0 0 auto}',
     '#tbfoot a:hover{text-decoration:underline}'
   ].join('\n');
   document.head.appendChild(css);
 
-  let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null;
+  let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null, audB = null, resB = null;
   let pos = null, booted = false;
   const hist = [];
   let hIdx = -1;
+
+  // Audio coordination state
+  let savedSoundModes = null;
+  let pausedDomMedia = [];
+  let browserTookAudio = false;
 
   try { const p = JSON.parse(localStorage.getItem(POS_KEY) || 'null'); if(p && isFinite(p.left) && isFinite(p.top)) pos = {left: +p.left, top: +p.top}; } catch(e){}
 
@@ -100,13 +111,124 @@
     if(box){ box.style.left = '50%'; box.style.top = '10vh'; box.style.transform = 'translateX(-50%)'; }
   }
 
+  // ---------- Audio coordination (pause Yoki / projector audio when browser needs sound)
+  function syncAudioUi(){
+    if(audB){
+      audB.classList.toggle('tbaudio-on', browserTookAudio);
+      audB.textContent = browserTookAudio ? '🔇' : '🔊';
+      audB.title = browserTookAudio ? 'Projector audio paused — tap to resume projector sound' : 'Pause projector audio for browser';
+    }
+    if(resB){
+      resB.classList.toggle('on', browserTookAudio);
+    }
+  }
+
+  function pauseProjectorAudio(reason){
+    let pausedAny = false;
+    try {
+      const ts = root.thrydSound || root.thrydLofi;
+      if(ts && typeof ts.state === 'function'){
+        const st = ts.state();
+        const activeModes = (Array.isArray(st.modes) && st.modes.length)
+          ? st.modes.filter(m => m && m !== 'off')
+          : (st.mode && st.mode !== 'off' ? [st.mode] : []);
+        const isOn = activeModes.length > 0 && (st.want || !st.muted || !st.paused);
+        if(isOn){
+          if(!savedSoundModes) savedSoundModes = activeModes.slice();
+          if(typeof ts.stop === 'function') ts.stop();
+          else if(typeof ts.set === 'function') ts.set('off');
+          pausedAny = true;
+        }
+      }
+    } catch(e){}
+    try {
+      document.querySelectorAll('audio, video').forEach(el => {
+        if(!el.paused && !el.ended){
+          el.pause();
+          if(pausedDomMedia.indexOf(el) < 0) pausedDomMedia.push(el);
+          pausedAny = true;
+        }
+      });
+    } catch(e){}
+    if(pausedAny || reason === 'manual'){
+      browserTookAudio = true;
+      syncAudioUi();
+    }
+    return pausedAny;
+  }
+
+  function resumeProjectorAudio(){
+    try {
+      const ts = root.thrydSound || root.thrydLofi;
+      if(savedSoundModes && savedSoundModes.length && ts && typeof ts.set === 'function'){
+        ts.set(savedSoundModes.length === 1 ? savedSoundModes[0] : savedSoundModes);
+      }
+    } catch(e){}
+    try {
+      pausedDomMedia.forEach(el => {
+        if(el && el.isConnected){
+          const p = el.play();
+          if(p && p.catch) p.catch(() => {});
+        }
+      });
+    } catch(e){}
+    savedSoundModes = null;
+    pausedDomMedia = [];
+    browserTookAudio = false;
+    syncAudioUi();
+  }
+
+  function isMediaUrl(u){
+    const s = String(u || '').toLowerCase();
+    if(/^(?:videos\/?|podcasts\/?)/i.test(s)) return true;
+    if(/\.(?:mp3|mp4|m4a|wav|ogg|webm|m3u8)(?:[?#]|$)/i.test(s)) return true;
+    return /(?:youtube\.com|youtu\.be|youtube-nocookie\.com|vimeo\.com|soundcloud\.com|spotify\.com|twitch\.tv|tiktok\.com|bandcamp\.com|mixcloud\.com|music\.apple\.com|podcasts\.apple\.com)/i.test(s);
+  }
+
+  function isSameOriginPath(u){
+    if(/^(?:videos\/?|podcasts\/?|lovemap\.html|\?mode=|\/)/i.test(u)) return true;
+    try {
+      const parsed = new URL(u, root.location.href);
+      return parsed.origin === root.location.origin;
+    } catch(e){ return false; }
+  }
+
   function normalizeTarget(raw){
     const s = String(raw || '').trim();
     if(!s) return DEFAULT_URL;
     if(/^(?:https?:\/\/|about:)/i.test(s)) return s;
     if(/^(?:videos\/?|podcasts\/?|lovemap\.html|\?mode=)/i.test(s)) return s;
     if(/^[^\s]+\.[a-z]{2,}(?:\/.*)?$/i.test(s)) return 'https://' + s;
-    return 'https://en.m.wikipedia.org/w/index.php?search=' + encodeURIComponent(s);
+    return 'https://www.bing.com/search?q=' + encodeURIComponent(s);
+  }
+
+  function toFrameSrc(target){
+    if(!target || target === 'about:blank') return 'about:blank';
+    if(isSameOriginPath(target)) return target;
+
+    // Native embeds for major video/audio players
+    try {
+      const u = new URL(target);
+      const h = u.hostname.replace(/^www\.|^m\./i, '').toLowerCase();
+      if(h === 'youtube.com' || h === 'music.youtube.com'){
+        const vid = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{6,})/) || [])[1];
+        if(vid) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0&enablejsapi=1';
+      }
+      if(h === 'youtu.be'){
+        const vid = u.pathname.replace(/^\/+/, '').split('/')[0];
+        if(vid) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0&enablejsapi=1';
+      }
+      if(h === 'vimeo.com'){
+        const vid = (u.pathname.match(/^\/(\d+)/) || [])[1];
+        if(vid) return 'https://player.vimeo.com/video/' + vid + '?autoplay=1';
+      }
+      if(h === 'soundcloud.com' && u.pathname.split('/').filter(Boolean).length >= 2){
+        return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(target) + '&auto_play=true';
+      }
+    } catch(e){}
+
+    // All other external sites go through our header-stripping Cloudflare Worker proxy
+    return PROXY_BASE + encodeURIComponent(target);
   }
 
   function syncNav(){
@@ -121,13 +243,29 @@
       if(hIdx < hist.length - 1) hist.splice(hIdx + 1);
       if(hist[hIdx] !== target){ hist.push(target); hIdx = hist.length - 1; }
     }
+    if(isMediaUrl(target)) pauseProjectorAudio('media-url');
     if(inp) inp.value = target;
-    if(frame) frame.src = target;
+    if(frame) frame.src = toFrameSrc(target);
     if(extA) extA.href = target;
     if(statEl) statEl.textContent = target;
     try { localStorage.setItem(URL_KEY, target); } catch(e){}
     syncNav();
     return target;
+  }
+
+  function hookSameOriginAudio(){
+    try {
+      const doc = frame && frame.contentDocument;
+      if(!doc || doc.__thrydAudioHooked) return;
+      doc.__thrydAudioHooked = true;
+      const onPlay = e => {
+        if(e && e.target && (e.target.tagName === 'AUDIO' || e.target.tagName === 'VIDEO')){
+          pauseProjectorAudio('same-origin-media');
+        }
+      };
+      doc.addEventListener('play', onPlay, true);
+      doc.addEventListener('playing', onPlay, true);
+    } catch(e){}
   }
 
   function bindDrag(head){
@@ -165,10 +303,11 @@
     const head = document.createElement('div');
     head.id = 'tbhead';
     head.innerHTML = '<span>🌐 browser</span><span class="tbgrip" title="Drag to move · double-tap to recenter"></span>';
+    audB = document.createElement('button'); audB.type = 'button'; audB.textContent = '🔊'; audB.title = 'Pause projector audio for browser';
     const relB = document.createElement('button'); relB.type = 'button'; relB.textContent = '↺'; relB.title = 'Reload page';
     const popB = document.createElement('button'); popB.type = 'button'; popB.textContent = '↗'; popB.title = 'Open in new tab';
     const clsB = document.createElement('button'); clsB.type = 'button'; clsB.textContent = '×'; clsB.title = 'Close (Esc)';
-    head.append(relB, popB, clsB);
+    head.append(audB, relB, popB, clsB);
 
     const bar = document.createElement('form');
     bar.id = 'tbbar';
@@ -176,14 +315,16 @@
     backB = document.createElement('button'); backB.type = 'button'; backB.className = 'tbnav'; backB.textContent = '←'; backB.title = 'Back';
     fwdB = document.createElement('button'); fwdB.type = 'button'; fwdB.className = 'tbnav'; fwdB.textContent = '→'; fwdB.title = 'Forward';
     inp = document.createElement('input'); inp.id = 'tburl'; inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
-    inp.placeholder = 'enter URL or search Wikipedia…';
+    inp.placeholder = 'enter any URL or search the web…';
     const goB = document.createElement('button'); goB.id = 'tbgo'; goB.type = 'submit'; goB.textContent = 'Go';
     bar.append(backB, fwdB, inp, goB);
 
     const chips = document.createElement('div');
     chips.id = 'tbchips';
     const bookmarks = [
+      ['Search', 'https://www.bing.com/'],
       ['Wikipedia', 'https://en.m.wikipedia.org/wiki/Main_Page'],
+      ['BBC', 'https://www.bbc.com/'],
       ['Archive.org', 'https://archive.org'],
       ['Videos', 'videos/'],
       ['Podcasts', 'podcasts/'],
@@ -203,20 +344,30 @@
     frame.title = 'Lightweight browser';
     frame.src = 'about:blank';
     frame.setAttribute('referrerpolicy', 'no-referrer');
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation');
+    frame.addEventListener('load', hookSameOriginAudio);
     wrap.appendChild(frame);
 
     const foot = document.createElement('div');
     foot.id = 'tbfoot';
     statEl = document.createElement('span'); statEl.className = 'tbstat'; statEl.textContent = 'ready';
-    extA = document.createElement('a'); extA.href = DEFAULT_URL; extA.target = '_blank'; extA.rel = 'noopener noreferrer'; extA.textContent = 'site blocked embed? open ↗';
-    foot.append(statEl, extA);
+    resB = document.createElement('button'); resB.type = 'button'; resB.className = 'tbrs'; resB.textContent = '▶ resume projector audio';
+    extA = document.createElement('a'); extA.href = DEFAULT_URL; extA.target = '_blank'; extA.rel = 'noopener noreferrer'; extA.textContent = 'open ↗';
+    foot.append(statEl, resB, extA);
 
     box.append(head, bar, chips, wrap, foot);
     document.body.appendChild(box);
     bindDrag(head);
 
     ['pointerdown', 'click'].forEach(ev => box.addEventListener(ev, e => e.stopPropagation()));
+    audB.addEventListener('click', e => {
+      e.stopPropagation();
+      if(browserTookAudio) resumeProjectorAudio();
+      else pauseProjectorAudio('manual');
+    });
+    resB.addEventListener('click', e => { e.stopPropagation(); resumeProjectorAudio(); });
     clsB.addEventListener('click', e => { e.stopPropagation(); close(); });
     relB.addEventListener('click', e => { e.stopPropagation(); if(hIdx >= 0) loadUrl(hist[hIdx], false); });
     popB.addEventListener('click', e => { e.stopPropagation(); const u = (hIdx >= 0 && hist[hIdx]) || (inp && inp.value) || DEFAULT_URL; window.open(normalizeTarget(u), '_blank', 'noopener'); });
@@ -225,7 +376,30 @@
     bar.addEventListener('submit', e => { e.preventDefault(); e.stopPropagation(); loadUrl(inp.value, true); });
     inp.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape'){ close(); } });
     syncNav();
+    syncAudioUi();
   }
+
+  // Listen for navigation & audio playback messages from the Cloudflare proxy bridge
+  addEventListener('message', ev => {
+    if(!ev || !ev.data || typeof ev.data !== 'object') return;
+    if(ev.origin && ev.origin !== PROXY_ORIGIN && ev.origin !== root.location.origin) return;
+    const d = ev.data;
+    if(d.type === 'thryd-browser-audio' && d.playing){
+      pauseProjectorAudio('iframe-audio');
+    } else if(d.type === 'thryd-browser-nav' && d.url){
+      if(inp && document.activeElement !== inp) inp.value = d.url;
+      if(extA) extA.href = d.url;
+      if(statEl) statEl.textContent = d.title ? (d.title + ' · ' + d.url) : d.url;
+      if(hist[hIdx] !== d.url){
+        if(hIdx < hist.length - 1) hist.splice(hIdx + 1);
+        hist.push(d.url);
+        hIdx = hist.length - 1;
+        syncNav();
+      }
+      try { localStorage.setItem(URL_KEY, d.url); } catch(e){}
+      if(isMediaUrl(d.url)) pauseProjectorAudio('media-nav');
+    }
+  });
 
   function open(url){
     ui();
@@ -248,6 +422,11 @@
     if(box) box.classList.remove('on');
     if(btn) btn.classList.remove('active');
     try { inp && inp.blur(); } catch(e){}
+    if(browserTookAudio){
+      if(frame) frame.src = 'about:blank';
+      booted = false;
+      resumeProjectorAudio();
+    }
   }
 
   function toggle(){
@@ -282,6 +461,13 @@
   root.thrydBrowser = {
     open, close, toggle,
     navigate: u => open(u),
-    state: () => ({open: !!(box && box.classList.contains('on')), url: hIdx >= 0 ? hist[hIdx] : null, historyLen: hist.length}),
+    pauseProjectorAudio,
+    resumeProjectorAudio,
+    state: () => ({
+      open: !!(box && box.classList.contains('on')),
+      url: hIdx >= 0 ? hist[hIdx] : null,
+      historyLen: hist.length,
+      browserTookAudio,
+    }),
   };
 })(typeof window !== 'undefined' ? window : globalThis);
