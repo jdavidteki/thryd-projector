@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j86",
- "card": "w86",
- "sig": "90bd4cb61f2a",
- "generated": "2026-12-28T11:11:02-0500",
+ "job": "j87",
+ "card": "w87",
+ "sig": "712bf14784e4",
+ "generated": "2026-12-28T11:23:54-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j86",
-   "card": "w86",
+   "job": "j87",
+   "card": "w87",
    "weight": 1.0,
-   "n_mood": 74,
-   "activity": "2026-12-28T11:10:48-0500",
+   "n_mood": 75,
+   "activity": "2026-12-28T11:23:41-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -336,11 +336,26 @@
  "pulse": {
   "story": "The love moves quietly between two people as the story circles back toward where it began.",
   "place": "",
-  "problem": "Now: You hand Joey his jacket, and he takes the stairs two at a time.",
+  "problem": "Now: Now the napkin heart is still under the tape measure, and the boys have not gone downstairs yet.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j86",
+    "line": "- mr president, we will be ready for you",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j86",
+    "line": "#yorubbbygehinny[[wait]] + [[rE]] - 👀",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j86",
+    "line": "- when they fall in [[love]]",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j85",
     "line": "#oyinboman - 🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣",
@@ -365,41 +380,26 @@
     "job": "j85",
     "line": "Everyone was laughing, dancing, and having a great time.",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j85",
-    "line": "-- pls #yorubbbygehinny -- @grok , e so funwo",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j85",
-    "line": "- oh, i tole the engine to tell me",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j84",
-    "line": "- have you greeted me [[tdoa]]?",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
    "temptation",
    "yorubbbygehinny",
-   "time",
-   "seniorgehs",
+   "love",
    "juniorboys",
+   "_romance",
+   "president",
+   "fall",
+   "now",
    "oyinboman",
    "_time",
-   "precise",
-   "engine",
-   "tell",
-   "want",
-   "duality",
-   "recent",
-   "ojukwwuuuuuuuu",
-   "cavemen",
-   "music"
+   "time",
+   "mr",
+   "ready",
+   "wait",
+   "re",
+   "precise"
   ],
   "mood": {
    "vector": {
@@ -407,8 +407,8 @@
     "joy": 0.0,
     "sorrow": 0.0,
     "hope": 0.0,
-    "humour": 0.707,
-    "energy": 0.707
+    "humour": 0.447,
+    "energy": 0.894
    },
    "source": "unknown (no vec_ keys)",
    "lexicon_hits": {
@@ -416,13 +416,14 @@
      "laughing"
     ],
     "energy": [
-     "dancing"
+     "dancing",
+     "party"
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w86_mood.json"
+   "note": "run/w87_mood.json"
   },
-  "semantic_query": "Now: You hand Joey his jacket, and he takes the stairs two at a time. #oyinboman - 🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣 — most precise duality in recent time #juniorboys — ojukwwuuuuuuuu!!!! #yorubbbygehinny - this is [[when]] we do it! #juniorboys — i will not cavemen music"
+  "semantic_query": "Now: Now the napkin heart is still under the tape measure, and the boys have not gone downstairs yet. - mr president, we will be ready for you #yorubbbygehinny[[wait]] + [[rE]] - 👀 - when they fall in [[love]] #oyinboman - 🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -639,6 +640,24 @@
    "agenda_title": "1209. this ongoing revolution",
    "src_run": "run-888ea9",
    "src_job": "j11"
+  },
+  {
+   "id": "WBlz7Y5RpXY",
+   "title": "Electricity",
+   "artist": "Pheelz x Davido",
+   "score": 0.799,
+   "match": 1.0,
+   "mood": 0.81,
+   "semantic": 0.387,
+   "match_raw": 59.788,
+   "why": "♪ run-6fb0c0 j87: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 1.00 · mood 0.81 · sem 0.39",
+   "line": "Beautiful temptation tation",
+   "via": "run-6fb0c0 d: temptation (124. temptation)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j87"
   },
   {
    "id": "ocBG1DTN5nc",
@@ -1037,22 +1056,22 @@
    "src_job": "j11"
   },
   {
-   "id": "FCUk7rIBBAE",
-   "title": "Joro",
-   "artist": "Wizkid",
-   "score": 0.711,
-   "match": 0.921,
-   "mood": 0.665,
-   "semantic": 0.337,
-   "match_raw": 60.018,
-   "why": "♪ run-6fb0c0 j86: “omohjoro two time two time two times oh” ↔ run-6fb0c0 j85 seat “— most precise duality in recent time #juniorboy” · match 0.92 · mood 0.66 · sem 0.34",
-   "line": "omohjoro two time two time two times oh",
-   "via": "run-6fb0c0 j85 seat “— most precise duality in recent time #juniorboy”",
-   "trigger": "— most precise duality in recent time #juniorboys — ojukwwuuuuuuuu!!!!",
-   "trigger_job": "j85",
+   "id": "_tNFyE_WPgI",
+   "title": "Mad Over You",
+   "artist": "Runtown",
+   "score": 0.705,
+   "match": 0.82,
+   "mood": 0.726,
+   "semantic": 0.453,
+   "match_raw": 49.018,
+   "why": "♪ run-6fb0c0 j87: “Tell am one time for the love” ↔ run-6fb0c0 j86 seat “- when they fall in [[love]]” · match 0.82 · mood 0.73 · sem 0.45",
+   "line": "Tell am one time for the love",
+   "via": "run-6fb0c0 j86 seat “- when they fall in [[love]]”",
+   "trigger": "- when they fall in [[love]]",
+   "trigger_job": "j86",
    "agenda_title": "607. orishirishi",
    "src_run": "run-6fb0c0",
-   "src_job": "j86"
+   "src_job": "j87"
   },
   {
    "id": "0q4KRlPcnN4",
@@ -1127,24 +1146,6 @@
    "src_job": "j11"
   },
   {
-   "id": "iAbnEUA0wpA",
-   "title": "One Dance",
-   "artist": "Wizkid ::: Drake, Kyla",
-   "score": 0.687,
-   "match": 0.843,
-   "mood": 0.668,
-   "semantic": 0.396,
-   "match_raw": 54.95,
-   "why": "♪ run-6fb0c0 j86: “One more time fore I go” ↔ run-6fb0c0 j85 seat “— most precise duality in recent time #juniorboy” · match 0.84 · mood 0.67 · sem 0.40",
-   "line": "One more time fore I go",
-   "via": "run-6fb0c0 j85 seat “— most precise duality in recent time #juniorboy”",
-   "trigger": "— most precise duality in recent time #juniorboys — ojukwwuuuuuuuu!!!!",
-   "trigger_job": "j85",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j86"
-  },
-  {
    "id": "HE8p1lJaPyg",
    "title": "Olufunmi",
    "artist": "Styl-Plus",
@@ -1179,6 +1180,24 @@
    "agenda_title": "",
    "src_run": "run-44583f",
    "src_job": "j15"
+  },
+  {
+   "id": "BKtUjHzyeys",
+   "title": "Fall In Love",
+   "artist": "D’banj",
+   "score": 0.667,
+   "match": 0.915,
+   "mood": 0.43,
+   "semantic": 0.406,
+   "match_raw": 54.725,
+   "why": "♪ run-6fb0c0 j87: “Fall in love oh fall in love you don make me” ↔ run-6fb0c0 j86 seat “- when they fall in [[love]]” · match 0.92 · mood 0.43 · sem 0.41",
+   "line": "Fall in love oh fall in love you don make me",
+   "via": "run-6fb0c0 j86 seat “- when they fall in [[love]]”",
+   "trigger": "- when they fall in [[love]]",
+   "trigger_job": "j86",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j87"
   },
   {
    "id": "b1S9mqXxEKc",
@@ -1235,24 +1254,6 @@
    "src_job": "j15"
   },
   {
-   "id": "WBlz7Y5RpXY",
-   "title": "Electricity",
-   "artist": "Pheelz x Davido",
-   "score": 0.659,
-   "match": 0.81,
-   "mood": 0.658,
-   "semantic": 0.357,
-   "match_raw": 52.834,
-   "why": "♪ run-6fb0c0 j86: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.81 · mood 0.66 · sem 0.36",
-   "line": "Beautiful temptation tation",
-   "via": "run-6fb0c0 d: temptation (124. temptation)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j86"
-  },
-  {
    "id": "9410qCyQuJ4",
    "title": "AWAY",
    "artist": "Oxlade",
@@ -1263,6 +1264,24 @@
    "match_raw": 44.745,
    "why": "♪ run-143d69 j11: “Away away away away away away away away” ↔ run-143d69 j10 seat “[[mgwsf]] — the memories fade away” · match 1.00 · mood 0.38 · sem 0.19",
    "line": "Away away away away away away away away",
+   "via": "run-143d69 j10 seat “[[mgwsf]] — the memories fade away”",
+   "trigger": "[[mgwsf]] — the memories fade away",
+   "trigger_job": "j10",
+   "agenda_title": "204. hustle",
+   "src_run": "run-143d69",
+   "src_job": "j11"
+  },
+  {
+   "id": "iAbnEUA0wpA",
+   "title": "One Dance",
+   "artist": "Wizkid ::: Drake, Kyla",
+   "score": 0.631,
+   "match": 0.683,
+   "mood": 0.865,
+   "semantic": 0.293,
+   "match_raw": 30.543,
+   "why": "♪ run-143d69 j11: “Even when Im away” ↔ run-143d69 j10 seat “[[mgwsf]] — the memories fade away” · match 0.68 · mood 0.87 · sem 0.29",
+   "line": "Even when Im away",
    "via": "run-143d69 j10 seat “[[mgwsf]] — the memories fade away”",
    "trigger": "[[mgwsf]] — the memories fade away",
    "trigger_job": "j10",
@@ -1361,6 +1380,24 @@
    "src_job": "j1"
   },
   {
+   "id": "so4dgTRaWFk",
+   "title": "Anybody",
+   "artist": "Burna Boy",
+   "score": 0.612,
+   "match": 0.875,
+   "mood": 0.7,
+   "semantic": 0,
+   "match_raw": 31.223,
+   "why": "♪ run-bd649b j12: “I look you dey laugh you gon gon gon gongongon” ↔ run-bd649b d: 626. laugh (626. laugh) · match 0.88 · mood 0.70 · sem 0.00",
+   "line": "I look you dey laugh you gon gon gon gongongon",
+   "via": "run-bd649b d: 626. laugh (626. laugh)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-bd649b",
+   "src_job": "j12"
+  },
+  {
    "id": "9wBeNVp5UZY",
    "title": "Aii",
    "artist": "Kizz Daniel",
@@ -1395,24 +1432,6 @@
    "agenda_title": "417. scam likey",
    "src_run": "run-17efb0",
    "src_job": "j19"
-  },
-  {
-   "id": "7GME5jEkf2s",
-   "title": "Obianuju",
-   "artist": "Duncan Mighty",
-   "score": 0.606,
-   "match": 0.923,
-   "mood": 0.579,
-   "semantic": 0,
-   "match_raw": 32.92,
-   "why": "♪ run-bd649b j12: “Anytime I want to laugh” ↔ run-bd649b d: 626. laugh (626. laugh) · match 0.92 · mood 0.58 · sem 0.00",
-   "line": "Anytime I want to laugh",
-   "via": "run-bd649b d: 626. laugh (626. laugh)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-bd649b",
-   "src_job": "j12"
   },
   {
    "id": "TIKF16oagBY",
@@ -1481,24 +1500,6 @@
    "line": "Now oh",
    "via": "run-ff3591 j22 seat “#bta - ok, i want to hammer now”",
    "trigger": "#bta - ok, i want to hammer now",
-   "trigger_job": "j22",
-   "agenda_title": "326. what the arts can see",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
-  },
-  {
-   "id": "X9A0L0MD6T4",
-   "title": "Champion",
-   "artist": "Fireboy DML ft Dsmoke",
-   "score": 0.592,
-   "match": 0.431,
-   "mood": 0.965,
-   "semantic": 0.543,
-   "match_raw": 34.613,
-   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.54",
-   "line": "With this baby face fine girls them really hate me",
-   "via": "run-ff3591 j22 seat “- let them be girls”",
-   "trigger": "- let them be girls",
    "trigger_job": "j22",
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
