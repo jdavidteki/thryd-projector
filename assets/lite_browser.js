@@ -723,6 +723,7 @@
     wrap.id = 'tbwrap';
     frame = document.createElement('iframe');
     frame.id = 'tbframe';
+    frame.allow = 'autoplay; fullscreen; clipboard-read; clipboard-write';
     frame.title = 'Lightweight browser';
     frame.src = 'about:blank';
     frame.setAttribute('referrerpolicy', 'no-referrer');
