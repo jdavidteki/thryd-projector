@@ -29,8 +29,8 @@
   css.textContent = [
     '#thrydbrowserbtn{min-width:auto;white-space:nowrap}',
     '#thrydbrowserbtn.active{border-color:#ffd76a;color:#ffd76a}',
-    '#tbbox{position:fixed;left:50%;top:10.5vh;transform:translateX(-50%);z-index:10065;display:none;flex-direction:column;'
-      + 'width:min(94vw,760px);height:76vh;height:76dvh;max-height:76vh;max-height:76dvh;min-width:300px;min-height:240px;overflow:hidden;'
+    '#tbbox{position:fixed;left:50%;top:5vh;top:5dvh;transform:translateX(-50%);z-index:10065;display:none;flex-direction:column;'
+      + 'width:min(94vw,760px);height:90vh;height:90dvh;max-height:90vh;max-height:90dvh;min-width:300px;min-height:240px;overflow:hidden;'
       + 'border-radius:14px;background:rgba(16,15,13,.92);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);'
       + 'border:1px solid rgba(255,215,106,.24);box-shadow:0 10px 34px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.05);'
       + 'font:600 13px ui-monospace,Menlo,Consolas,monospace;color:#fff;resize:both}',
