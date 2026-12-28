@@ -434,6 +434,8 @@
 
   // ---------- 🕘 History drawer: You + every character's live browser history (2026-12-28)
   const HIST_URL = 'story/browser_history.json';
+  const CLEAR_KEY = 'thryd_browser_cleared_at_v1';
+  function clearedAt(){ try { return Number(localStorage.getItem(CLEAR_KEY) || 0) || 0; } catch(e){ return 0; } }
   const KIND_ICON = {search: '🔍', visit: '🌐', video: '🎬', shop: '🛒', map: '📍', recipe: '🍳', news: '📰', private: '🕶️', audio: '🔊'};
   let histB = null, drawer = null, pillsEl = null, whoEl = null, listEl = null, histData = null, histSel = 'you', histLoading = false;
 
@@ -495,6 +497,8 @@
     remote.concat(localHistory()).forEach(e => {
       if(!e || !e.url || e.url === 'about:blank') return;
       const ts = Number(e.ts_ms || e.ts) || Date.parse(e.visited_at || '') || 0;
+      const ca = clearedAt();
+      if(ca && (!ts || ts <= ca)) return;
       const key = String(e.url) + '|' + Math.round(ts / 1000);
       const key2 = String(e.event_id || e.id || '');
       if(seen.has(key) || (key2 && seen.has(key2))) return;
@@ -515,7 +519,16 @@
   }
 
   function characters(){
-    return (histData && Array.isArray(histData.characters)) ? histData.characters : [];
+    const list = (histData && Array.isArray(histData.characters)) ? histData.characters : [];
+    const ca = clearedAt();
+    if(!ca) return list;
+    return list.map(c => {
+      const ents = (c.entries || []).filter(e => {
+        const ts = Number(e.ts_ms || e.ts) || Date.parse(e.visited_at || '') || 0;
+        return ts > ca;
+      });
+      return Object.assign({}, c, { entries: ents, count: ents.length });
+    });
   }
 
   function buildDrawer(){
@@ -568,6 +581,41 @@
 
     whoEl.textContent = '';
     const who = document.createElement('span'); who.className = 'who';
+    const clearB = document.createElement('button'); clearB.type = 'button'; clearB.textContent = '🗑 Clear all'; clearB.title = 'Delete browser history for everyone including you';
+    let clearArmed = false, clearArmTimer = null;
+    clearB.addEventListener('click', e => {
+      e.stopPropagation();
+      if(!clearArmed){
+        clearArmed = true;
+        clearB.textContent = 'Confirm?';
+        clearB.style.borderColor = '#ff6b6b';
+        clearB.style.color = '#ff8a8a';
+        clearTimeout(clearArmTimer);
+        clearArmTimer = setTimeout(() => { clearArmed = false; clearB.textContent = '🗑 Clear all'; clearB.style.borderColor = ''; clearB.style.color = ''; }, 3500);
+        return;
+      }
+      clearArmed = false;
+      clearTimeout(clearArmTimer);
+      clearB.disabled = true;
+      clearB.textContent = 'Clearing…';
+      const nowMs = Date.now();
+      try { localStorage.setItem(CLEAR_KEY, String(nowMs)); } catch(err){}
+      try { localStorage.setItem(DB_KEY, '[]'); } catch(err){}
+      hist.length = 0; hIdx = -1; syncNav();
+      if(histData){
+        histData.user_history = [];
+        if(Array.isArray(histData.characters)){
+          histData.characters = histData.characters.map(c => Object.assign({}, c, { entries: [], count: 0 }));
+        }
+      }
+      const reqs = [
+        fetch(PROXY_ORIGIN + '/api/clear-history', { method: 'POST', keepalive: true }).catch(() => {}),
+      ];
+      if(liveMirrorUrl){
+        reqs.push(fetch(liveMirrorUrl + '/api/clear-history', { method: 'POST', keepalive: true }).catch(() => {}));
+      }
+      Promise.all(reqs).finally(() => { renderHistory(); });
+    });
     const refresh = document.createElement('button'); refresh.type = 'button'; refresh.textContent = '↻'; refresh.title = 'Refresh history';
     refresh.addEventListener('click', e => { e.stopPropagation(); loadHistory(); });
     const closeB = document.createElement('button'); closeB.type = 'button'; closeB.textContent = '×'; closeB.title = 'Close history';
@@ -590,7 +638,7 @@
         return renderHistory();
       }
     }
-    whoEl.append(who, refresh, closeB);
+    whoEl.append(who, clearB, refresh, closeB);
 
     listEl.textContent = '';
     if(histLoading && !histData){
