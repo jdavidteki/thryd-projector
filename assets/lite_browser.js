@@ -19,6 +19,8 @@
   const DEFAULT_URL = 'https://www.bing.com/';
   const PROXY_ORIGIN = 'https://thryd-browser-proxy.thryd-projector.workers.dev';
   const PROXY_BASE = PROXY_ORIGIN + '/?u=';
+  const DISTILL_BASE = PROXY_ORIGIN + '/distill?u=';
+  const MODE_KEY = 'thryd_browser_mode_v1';
   const EVENT_API = PROXY_ORIGIN + '/api/event';
   const GRIP = 120;
 
@@ -65,7 +67,9 @@
   ].join('\n');
   document.head.appendChild(css);
 
-  let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null, audB = null, resB = null;
+  let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null, audB = null, resB = null, modeB = null;
+  let browserMode = 'reader';
+  try { const m = localStorage.getItem(MODE_KEY); if(m === 'raw' || m === 'reader') browserMode = m; } catch(e){}
   let pos = null, booted = false;
   const hist = [];
   let hIdx = -1;
@@ -291,7 +295,7 @@
         return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(target) + '&auto_play=true';
       }
     } catch(e){}
-    return PROXY_BASE + encodeURIComponent(target);
+    return (browserMode === 'reader' ? DISTILL_BASE : PROXY_BASE) + encodeURIComponent(target);
   }
 
   function syncNav(){
@@ -608,7 +612,23 @@
     const clsB = document.createElement('button'); clsB.type = 'button'; clsB.textContent = '×'; clsB.title = 'Close (Esc)';
     histB = document.createElement('button'); histB.type = 'button'; histB.id = 'tbhistbtn'; histB.textContent = '🕘 History'; histB.title = 'History: you + characters';
     histB.setAttribute('aria-label', 'Browser history');
-    head.append(audB, histB, relB, popB, clsB);
+    modeB = document.createElement('button'); modeB.type = 'button'; modeB.id = 'tbmodebtn';
+    function syncModeUi(){
+      if(!modeB) return;
+      const isR = browserMode === 'reader';
+      modeB.textContent = isR ? '✨ Reader' : '🌐 Raw';
+      modeB.title = isR ? 'Distilled #thryd reader mode — tap for Raw site' : 'Raw proxy mode — tap for ✨ Reader';
+      modeB.classList.toggle('tbaudio-on', isR);
+    }
+    modeB.addEventListener('click', e => {
+      e.stopPropagation();
+      browserMode = (browserMode === 'reader') ? 'raw' : 'reader';
+      try { localStorage.setItem(MODE_KEY, browserMode); } catch(err){}
+      syncModeUi();
+      if(hIdx >= 0) loadUrl(hist[hIdx], false);
+    });
+    syncModeUi();
+    head.append(modeB, audB, histB, relB, popB, clsB);
     histB.addEventListener('click', e => { e.stopPropagation(); toggleHistory(); });
 
     const bar = document.createElement('form');
