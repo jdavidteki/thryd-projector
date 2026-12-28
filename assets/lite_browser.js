@@ -313,7 +313,6 @@
       if(hist[hIdx] !== target){ hist.push(target); hIdx = hist.length - 1; }
     }
     const media = isMediaUrl(target);
-    if(media) pauseProjectorAudio('media-url');
     if(inp) inp.value = target;
     if(frame) frame.src = toFrameSrc(target);
     if(extA) extA.href = target;
@@ -333,7 +332,6 @@
       if(doc.title) pushToDb({url: curUrl, title: doc.title, kind: 'visit'});
       const onPlay = e => {
         if(e && e.target && (e.target.tagName === 'AUDIO' || e.target.tagName === 'VIDEO')){
-          pauseProjectorAudio('same-origin-media');
           pushToDb({url: curUrl, title: doc.title || '', kind: 'audio', audio_played: 1});
         }
       };
@@ -706,7 +704,6 @@
     if(ev.origin && ev.origin !== PROXY_ORIGIN && ev.origin !== root.location.origin) return;
     const d = ev.data;
     if(d.type === 'thryd-browser-audio' && d.playing){
-      pauseProjectorAudio('iframe-audio');
       pushToDb({url: d.url || (hIdx >= 0 ? hist[hIdx] : ''), title: d.title || '', kind: 'audio', audio_played: 1});
     } else if(d.type === 'thryd-browser-nav' && d.url){
       if(inp && document.activeElement !== inp) inp.value = d.url;
@@ -720,7 +717,6 @@
       }
       try { localStorage.setItem(URL_KEY, d.url); } catch(e){}
       const media = isMediaUrl(d.url);
-      if(media) pauseProjectorAudio('media-nav');
       pushToDb({url: d.url, title: d.title || '', snippet: d.snippet || '', kind: extractQuery(d.url) ? 'search' : 'visit', audio_played: media ? 1 : 0});
     }
   });
