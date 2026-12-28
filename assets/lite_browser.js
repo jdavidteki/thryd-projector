@@ -20,7 +20,8 @@
   const PROXY_ORIGIN = 'https://thryd-browser-proxy.thryd-projector.workers.dev';
   const PROXY_BASE = PROXY_ORIGIN + '/?u=';
   const DISTILL_BASE = PROXY_ORIGIN + '/distill?u=';
-  const MODE_KEY = 'thryd_browser_mode_v1';
+  const MODE_KEY = 'thryd_browser_mode_v2';
+  const MIRROR_API = PROXY_ORIGIN + '/api/mirror-url';
   const VOL_KEY = 'thryd_browser_vol_v1';
   const EVENT_API = PROXY_ORIGIN + '/api/event';
   const GRIP = 120;
@@ -70,7 +71,10 @@
   document.head.appendChild(css);
 
   let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null, audB = null, resB = null, modeB = null;
-  let browserMode = 'reader';
+  let browserMode = 'live';
+  let liveMirrorUrl = "https://effectiveness-beaches-naturals-board.trycloudflare.com";
+  let liveFrameActive = false;
+  fetch(MIRROR_API, {cache:'no-store'}).then(r=>r.json()).then(d=>{ if(d&&d.url&&/^https:\/\//.test(d.url)) liveMirrorUrl = d.url; }).catch(()=>{});
   let browserVol = 0.7;
   let lastNonZeroVol = 0.7;
   let volRange = null, volBtn = null, volPct = null;
@@ -116,7 +120,7 @@
     setTimeout(kick, 350);
     setTimeout(kick, 1000);
   }
-  try { const m = localStorage.getItem(MODE_KEY); if(m === 'raw' || m === 'reader') browserMode = m; } catch(e){}
+  try { const m = localStorage.getItem(MODE_KEY); if(m === 'live' || m === 'raw' || m === 'reader') browserMode = m; } catch(e){}
   let pos = null, booted = false;
   const hist = [];
   let hIdx = -1;
@@ -342,10 +346,18 @@
         return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(target) + '&auto_play=true';
       }
     } catch(e){}
+    if(browserMode === 'live' && liveMirrorUrl){
+      return liveMirrorUrl + '/?u=' + encodeURIComponent(target) + '&vol=' + encodeURIComponent(browserVol);
+    }
     return (browserMode === 'reader' ? DISTILL_BASE : PROXY_BASE) + encodeURIComponent(target);
   }
 
   function syncNav(){
+    if(browserMode === 'live'){
+      if(backB) backB.disabled = false;
+      if(fwdB) fwdB.disabled = false;
+      return;
+    }
     if(backB) backB.disabled = hIdx <= 0;
     if(fwdB) fwdB.disabled = hIdx < 0 || hIdx >= hist.length - 1;
   }
@@ -361,7 +373,14 @@
     }
     const media = isMediaUrl(target);
     if(inp) inp.value = target;
-    if(frame) frame.src = toFrameSrc(target);
+    if(frame){
+      if(browserMode === 'live' && liveFrameActive && !isSameOriginPath(target) && frame.contentWindow){
+        try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'goto', url: target}, '*'); } catch(e){ frame.src = toFrameSrc(target); }
+      } else {
+        liveFrameActive = (browserMode === 'live' && !isSameOriginPath(target) && !!liveMirrorUrl);
+        frame.src = toFrameSrc(target);
+      }
+    }
     if(extA) extA.href = target;
     if(statEl) statEl.textContent = target;
     try { localStorage.setItem(URL_KEY, target); } catch(e){}
@@ -661,17 +680,29 @@
     modeB = document.createElement('button'); modeB.type = 'button'; modeB.id = 'tbmodebtn';
     function syncModeUi(){
       if(!modeB) return;
-      const isR = browserMode === 'reader';
-      modeB.textContent = isR ? '✨ Reader' : '🌐 Raw';
-      modeB.title = isR ? 'Distilled #thryd reader mode — tap for Raw site' : 'Raw proxy mode — tap for ✨ Reader';
-      modeB.classList.toggle('tbaudio-on', isR);
+      if(browserMode === 'live'){
+        modeB.textContent = '📺 Live';
+        modeB.title = 'Live Chrome mirror (real video, audio & clicks) — tap for ✨ Reader';
+        modeB.classList.add('tbaudio-on');
+      } else if(browserMode === 'reader'){
+        modeB.textContent = '✨ Reader';
+        modeB.title = 'Distilled #thryd reader mode — tap for 🌐 Raw';
+        modeB.classList.remove('tbaudio-on');
+      } else {
+        modeB.textContent = '🌐 Raw';
+        modeB.title = 'Raw proxy mode — tap for 📺 Live Chrome mirror';
+        modeB.classList.remove('tbaudio-on');
+      }
     }
     modeB.addEventListener('click', e => {
       e.stopPropagation();
-      browserMode = (browserMode === 'reader') ? 'raw' : 'reader';
+      browserMode = browserMode === 'live' ? 'reader' : (browserMode === 'reader' ? 'raw' : 'live');
+      liveFrameActive = false;
       try { localStorage.setItem(MODE_KEY, browserMode); } catch(err){}
       syncModeUi();
+      syncNav();
       if(hIdx >= 0) loadUrl(hist[hIdx], false);
+      else loadUrl(DEFAULT_URL, true);
     });
     syncModeUi();
     head.append(modeB, histB, relB, popB, clsB);
@@ -735,10 +766,28 @@
     });
     resB.addEventListener('click', e => { e.stopPropagation(); resumeProjectorAudio(); });
     clsB.addEventListener('click', e => { e.stopPropagation(); close(); });
-    relB.addEventListener('click', e => { e.stopPropagation(); if(hIdx >= 0) loadUrl(hist[hIdx], false); });
+    relB.addEventListener('click', e => {
+      e.stopPropagation();
+      if(browserMode === 'live' && liveFrameActive && frame && frame.contentWindow){
+        try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'reload'}, '*'); return; } catch(err){}
+      }
+      if(hIdx >= 0) loadUrl(hist[hIdx], false);
+    });
     popB.addEventListener('click', e => { e.stopPropagation(); const u = (hIdx >= 0 && hist[hIdx]) || (inp && inp.value) || DEFAULT_URL; window.open(normalizeTarget(u), '_blank', 'noopener'); });
-    backB.addEventListener('click', e => { e.stopPropagation(); if(hIdx > 0){ hIdx--; loadUrl(hist[hIdx], false); } });
-    fwdB.addEventListener('click', e => { e.stopPropagation(); if(hIdx < hist.length - 1){ hIdx++; loadUrl(hist[hIdx], false); } });
+    backB.addEventListener('click', e => {
+      e.stopPropagation();
+      if(browserMode === 'live' && liveFrameActive && frame && frame.contentWindow){
+        try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'back'}, '*'); return; } catch(err){}
+      }
+      if(hIdx > 0){ hIdx--; loadUrl(hist[hIdx], false); }
+    });
+    fwdB.addEventListener('click', e => {
+      e.stopPropagation();
+      if(browserMode === 'live' && liveFrameActive && frame && frame.contentWindow){
+        try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'forward'}, '*'); return; } catch(err){}
+      }
+      if(hIdx < hist.length - 1){ hIdx++; loadUrl(hist[hIdx], false); }
+    });
     bar.addEventListener('submit', e => { e.preventDefault(); e.stopPropagation(); loadUrl(inp.value, true); });
     inp.addEventListener('keydown', e => { e.stopPropagation(); if(e.key === 'Escape'){ close(); } });
     syncNav();
