@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j89",
- "card": "w89",
- "sig": "982dfbdbd43e",
- "generated": "2026-12-28T11:42:46-0500",
+ "job": "j90",
+ "card": "w90",
+ "sig": "0cc4f67ed18f",
+ "generated": "2026-12-28T11:54:51-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j89",
-   "card": "w89",
+   "job": "j90",
+   "card": "w90",
    "weight": 1.0,
-   "n_mood": 77,
-   "activity": "2026-12-28T11:42:37-0500",
+   "n_mood": 78,
+   "activity": "2026-12-28T11:54:35-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,23 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: You are halfway through a crossword at Central Perk when Ross sits down, still wearing his president lanyard. You set up the ping pong table in the building's back room, and the Yoruba babe from upstairs takes the first ",
+  "story": "What just happened: You stay by the chalked wall while the senior boys come down the back stairs carrying two more paddles and a tray of cups. You lean on the ping pong table while the Yoruba babe from upstairs rests a hand on her stomach a",
   "place": "",
-  "problem": "Now: You rub the chalk off the wall while she asks Ross whether he plays this badly on dates too.",
+  "problem": "Now: Now her hand is still on her stomach, and Ross has not answered.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j89",
+    "line": "-- pls keep dem coming",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j89",
+    "line": "- shey u wan give [[mi]] bele ni?",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j88",
     "line": "- ave u [[ever]] heard of egghead?",
@@ -355,41 +365,26 @@
     "job": "j87",
     "line": "- [[it]] + [[aotl]] + [[started]] ÷ ![[ni]] + [[1906]]",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j86",
-    "line": "- mr president, we will be ready for you",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j86",
-    "line": "#yorubbbygehinny[[wait]] + [[rE]] - 👀",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j86",
-    "line": "- when they fall in [[love]]",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
+   "pls",
+   "keep",
+   "bele",
    "temptation",
-   "yorubbbygehinny",
-   "ave",
-   "digtj",
+   "hand",
+   "stomach",
    "ross",
-   "set",
-   "president",
-   "ever",
-   "heard",
-   "egghead",
-   "laffed",
-   "aotl",
-   "started",
+   "ni",
    "now",
-   "rub",
-   "chalk"
+   "while",
+   "dem",
+   "coming",
+   "shey",
+   "wan",
+   "give",
+   "mi"
   ],
   "mood": {
    "vector": {
@@ -403,9 +398,9 @@
    "source": "unknown (no vec_ keys)",
    "lexicon_hits": {},
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w89_mood.json"
+   "note": "run/w90_mood.json"
   },
-  "semantic_query": "Now: You rub the chalk off the wall while she asks Ross whether he plays this badly on dates too. - ave u [[ever]] heard of egghead? #yorubbbygehinny [[digtj]] - i laffed! - [[it]] + [[aotl]] + [[started]] ÷ ![[ni]] + [[1906]] - mr president, we will be ready for you"
+  "semantic_query": "Now: Now her hand is still on her stomach, and Ross has not answered. -- pls keep dem coming - shey u wan give [[mi]] bele ni? - ave u [[ever]] heard of egghead? #yorubbbygehinny [[digtj]] - i laffed!"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -1254,6 +1249,24 @@
    "src_job": "j11"
   },
   {
+   "id": "MxOuB-H-9hY",
+   "title": "Bandana",
+   "artist": "Asake, Fireboy DML",
+   "score": 0.625,
+   "match": 1.0,
+   "mood": 0,
+   "semantic": 0.499,
+   "match_raw": 34.483,
+   "why": "♪ run-6fb0c0 j90: “Mo gbe wan ni is coming mo gbe wan ni” ↔ run-6fb0c0 j89 seat “- shey u wan give [[mi]] bele ni?” · match 1.00 · mood 0.00 · sem 0.50",
+   "line": "Mo gbe wan ni is coming mo gbe wan ni",
+   "via": "run-6fb0c0 j89 seat “- shey u wan give [[mi]] bele ni?”",
+   "trigger": "- shey u wan give [[mi]] bele ni?",
+   "trigger_job": "j89",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j90"
+  },
+  {
    "id": "Lk14JL-JcZQ",
    "title": "Keys to the Kingdom",
    "artist": "Tiwa Savage & Mr. Eazi",
@@ -1432,24 +1445,6 @@
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
    "src_job": "j23"
-  },
-  {
-   "id": "WBlz7Y5RpXY",
-   "title": "Electricity",
-   "artist": "Pheelz x Davido",
-   "score": 0.593,
-   "match": 1.0,
-   "mood": 0,
-   "semantic": 0.371,
-   "match_raw": 33.733,
-   "why": "♪ run-6fb0c0 j89: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 1.00 · mood 0.00 · sem 0.37",
-   "line": "Beautiful temptation tation",
-   "via": "run-6fb0c0 d: temptation (124. temptation)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j89"
   },
   {
    "id": "X9A0L0MD6T4",
