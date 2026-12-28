@@ -13,7 +13,7 @@
   const Q = (root.location && root.location.search) || '';
   if(/(?:^|[?&])slides=1(?:&|$)/.test(Q)) return;
 
-  const POS_KEY = 'thryd_browser_pos_v1';
+  const POS_KEY = 'thryd_browser_pos_v2';
   const URL_KEY = 'thryd_browser_url_v1';
   const DB_KEY = 'thryd_browser_db_v1';
   const DEFAULT_URL = 'https://www.bing.com/';
@@ -29,8 +29,8 @@
   css.textContent = [
     '#thrydbrowserbtn{min-width:auto;white-space:nowrap}',
     '#thrydbrowserbtn.active{border-color:#ffd76a;color:#ffd76a}',
-    '#tbbox{position:fixed;left:50%;top:5vh;top:5dvh;transform:translateX(-50%);z-index:10065;display:none;flex-direction:column;'
-      + 'width:min(94vw,760px);height:90vh;height:90dvh;max-height:90vh;max-height:90dvh;min-width:300px;min-height:240px;overflow:hidden;'
+    '#tbbox{position:fixed;left:50%;top:5vh;top:5dvh;bottom:auto;transform:translateX(-50%);z-index:10065;display:none;flex-direction:column;'
+      + 'width:min(94vw,760px);height:90vh;height:90dvh;min-height:88dvh;max-height:92dvh;min-width:300px;overflow:hidden;'
       + 'border-radius:14px;background:rgba(16,15,13,.92);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);'
       + 'border:1px solid rgba(255,215,106,.24);box-shadow:0 10px 34px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.05);'
       + 'font:600 13px ui-monospace,Menlo,Consolas,monospace;color:#fff;resize:both}',
@@ -75,11 +75,11 @@
   let lastNonZeroVol = 0.7;
   let volRange = null, volBtn = null, volPct = null;
   try { const sv = parseFloat(localStorage.getItem(VOL_KEY)); if(isFinite(sv) && sv >= 0 && sv <= 1){ browserVol = sv; if(sv > 0) lastNonZeroVol = sv; } } catch(e){}
-  function pushBrowserVolume(){
-    try { if(frame && frame.contentWindow) frame.contentWindow.postMessage({type:'thryd-browser-set-volume', volume: browserVol}, '*'); } catch(e){}
+  function pushBrowserVolume(explicit){
+    try { if(frame && frame.contentWindow) frame.contentWindow.postMessage({type:'thryd-browser-set-volume', volume: browserVol, explicit: !!explicit}, '*'); } catch(e){}
     try {
       const doc = frame && (frame.contentDocument || (frame.contentWindow && frame.contentWindow.document));
-      if(doc) doc.querySelectorAll('audio, video').forEach(el => { try { el.volume = browserVol; el.muted = (browserVol <= 0.001); } catch(e){} });
+      if(doc) doc.querySelectorAll('audio, video').forEach(el => { try { el.volume = browserVol; if(browserVol <= 0.001) el.muted = true; else if(explicit) el.muted = false; } catch(e){} });
     } catch(e){}
   }
   function syncVolUi(){
@@ -98,7 +98,7 @@
     if(nv > 0.01) lastNonZeroVol = nv;
     try { localStorage.setItem(VOL_KEY, String(browserVol)); } catch(e){}
     syncVolUi();
-    pushBrowserVolume();
+    pushBrowserVolume(true);
   }
   function keepProjectorPlaying(){
     if(browserTookAudio) return;
@@ -228,7 +228,7 @@
   function recenter(){
     pos = null;
     try { localStorage.removeItem(POS_KEY); } catch(e){}
-    if(box){ box.style.left = '50%'; box.style.top = '10vh'; box.style.transform = 'translateX(-50%)'; }
+    if(box){ box.style.left = '50%'; box.style.top = '5vh'; box.style.transform = 'translateX(-50%)'; }
   }
 
   // ---------- Audio coordination
@@ -751,7 +751,6 @@
     const d = ev.data;
     if(d.type === 'thryd-browser-audio' && d.playing){
       pushBrowserVolume();
-      keepProjectorPlaying();
       pushToDb({url: d.url || (hIdx >= 0 ? hist[hIdx] : ''), title: d.title || '', kind: 'audio', audio_played: 1});
     } else if(d.type === 'thryd-browser-nav' && d.url){
       pushBrowserVolume();
