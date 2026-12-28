@@ -44,9 +44,11 @@
       + 'background:#1e1c18;color:#e6dfd0;border:1px solid rgba(255,255,255,.14);font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
     '#tbhead button:hover{border-color:#ffd76a;color:#ffd76a}',
     '#tbhead button.tbaudio-on{border-color:#ffd76a;color:#ffd76a;background:rgba(255,215,106,.14)}',
-    '#tbvolwrap{display:inline-flex;align-items:center;gap:4px;padding:0 6px;height:24px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}',
-    '#tbvol{width:58px;height:4px;accent-color:#ffd76a;cursor:pointer;margin:0}',
-    '#tbvolbtn{border:0!important;background:transparent!important;padding:0 2px!important;height:20px!important;font-size:12px!important}',
+    '#tbvolbar{display:flex;align-items:center;gap:6px;padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);font-size:11px;color:rgba(255,255,255,.78)}',
+    '#tbvolbar button{min-width:26px;height:24px;padding:0 7px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f3ebd9;font-size:13px;font-weight:700;cursor:pointer;line-height:1}',
+    '#tbvolbar button:active,#tbvolbar button:hover{border-color:#ffd76a;color:#ffd76a}',
+    '#tbvol{flex:1;min-width:60px;height:6px;accent-color:#ffd76a;cursor:pointer;margin:0}',
+    '#tbvolpct{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#ffd76a;font-weight:700}',
     '#tbbar{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 10px 6px;border-bottom:1px solid rgba(255,255,255,.07)}',
     '#tbbar .tbnav{flex:0 0 auto;min-width:28px;height:32px;padding:0 7px;border-radius:7px;background:#222;color:#eee;border:1px solid #4a463d;cursor:pointer;font:600 13px/1 ui-sans-serif,system-ui,sans-serif}',
     '#tbbar .tbnav:disabled{opacity:.38;cursor:default}',
@@ -75,7 +77,7 @@
   let browserMode = 'reader';
   let browserVol = 0.7;
   let lastNonZeroVol = 0.7;
-  let volRange = null, volBtn = null;
+  let volRange = null, volBtn = null, volPct = null;
   try { const sv = parseFloat(localStorage.getItem(VOL_KEY)); if(isFinite(sv) && sv >= 0 && sv <= 1){ browserVol = sv; if(sv > 0) lastNonZeroVol = sv; } } catch(e){}
   function pushBrowserVolume(){
     try { if(frame && frame.contentWindow) frame.contentWindow.postMessage({type:'thryd-browser-set-volume', volume: browserVol}, '*'); } catch(e){}
@@ -85,10 +87,12 @@
     } catch(e){}
   }
   function syncVolUi(){
+    const pct = Math.round(browserVol * 100);
     if(volRange) volRange.value = String(browserVol);
+    if(volPct) volPct.textContent = pct + '%';
     if(volBtn){
       volBtn.textContent = browserVol <= 0.001 ? '🔇' : (browserVol < 0.45 ? '🔉' : '🔊');
-      volBtn.title = 'Browser volume (' + Math.round(browserVol * 100) + '%) — tap to mute/unmute browser only';
+      volBtn.title = 'Browser volume (' + pct + '%) — tap to mute/unmute browser only';
     }
   }
   function setBrowserVolume(v){
@@ -674,20 +678,7 @@
       if(hIdx >= 0) loadUrl(hist[hIdx], false);
     });
     syncModeUi();
-    const volWrap = document.createElement('span'); volWrap.id = 'tbvolwrap';
-    volBtn = document.createElement('button'); volBtn.type = 'button'; volBtn.id = 'tbvolbtn';
-    volRange = document.createElement('input'); volRange.id = 'tbvol'; volRange.type = 'range';
-    volRange.min = '0'; volRange.max = '1'; volRange.step = '0.05'; volRange.value = String(browserVol);
-    volRange.setAttribute('aria-label', 'Browser volume');
-    volBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      setBrowserVolume(browserVol <= 0.001 ? (lastNonZeroVol || 0.7) : 0);
-    });
-    volRange.addEventListener('input', e => { e.stopPropagation(); setBrowserVolume(volRange.value); });
-    volRange.addEventListener('pointerdown', e => e.stopPropagation());
-    volWrap.append(volBtn, volRange);
-    syncVolUi();
-    head.append(modeB, volWrap, histB, relB, popB, clsB);
+    head.append(modeB, histB, relB, popB, clsB);
     histB.addEventListener('click', e => { e.stopPropagation(); toggleHistory(); });
 
     const bar = document.createElement('form');
@@ -738,7 +729,22 @@
     extA = document.createElement('a'); extA.href = DEFAULT_URL; extA.target = '_blank'; extA.rel = 'noopener noreferrer'; extA.textContent = 'open ↗';
     foot.append(statEl, resB, extA);
 
-    box.append(head, bar, chips, wrap, foot);
+    const volBar = document.createElement('div'); volBar.id = 'tbvolbar';
+    volBtn = document.createElement('button'); volBtn.type = 'button'; volBtn.id = 'tbvolbtn';
+    const volDn = document.createElement('button'); volDn.type = 'button'; volDn.textContent = '−'; volDn.title = 'Lower browser volume';
+    volRange = document.createElement('input'); volRange.id = 'tbvol'; volRange.type = 'range';
+    volRange.min = '0'; volRange.max = '1'; volRange.step = '0.05'; volRange.value = String(browserVol);
+    volRange.setAttribute('aria-label', 'Browser volume');
+    const volUp = document.createElement('button'); volUp.type = 'button'; volUp.textContent = '+'; volUp.title = 'Raise browser volume';
+    volPct = document.createElement('span'); volPct.id = 'tbvolpct';
+    volBtn.addEventListener('click', e => { e.stopPropagation(); setBrowserVolume(browserVol <= 0.001 ? (lastNonZeroVol || 0.7) : 0); });
+    volDn.addEventListener('click', e => { e.stopPropagation(); setBrowserVolume(Math.round((browserVol - 0.1) * 100) / 100); });
+    volUp.addEventListener('click', e => { e.stopPropagation(); setBrowserVolume(Math.round((browserVol + 0.1) * 100) / 100); });
+    volRange.addEventListener('input', e => { e.stopPropagation(); setBrowserVolume(volRange.value); });
+    volRange.addEventListener('pointerdown', e => e.stopPropagation());
+    volBar.append(volBtn, volDn, volRange, volUp, volPct);
+    syncVolUi();
+    box.append(head, bar, volBar, chips, wrap, foot);
     document.body.appendChild(box);
     bindDrag(head);
 
