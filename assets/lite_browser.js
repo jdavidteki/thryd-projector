@@ -21,6 +21,7 @@
   const PROXY_BASE = PROXY_ORIGIN + '/?u=';
   const DISTILL_BASE = PROXY_ORIGIN + '/distill?u=';
   const MODE_KEY = 'thryd_browser_mode_v1';
+  const VOL_KEY = 'thryd_browser_vol_v1';
   const EVENT_API = PROXY_ORIGIN + '/api/event';
   const GRIP = 120;
 
@@ -43,6 +44,9 @@
       + 'background:#1e1c18;color:#e6dfd0;border:1px solid rgba(255,255,255,.14);font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
     '#tbhead button:hover{border-color:#ffd76a;color:#ffd76a}',
     '#tbhead button.tbaudio-on{border-color:#ffd76a;color:#ffd76a;background:rgba(255,215,106,.14)}',
+    '#tbvolwrap{display:inline-flex;align-items:center;gap:4px;padding:0 6px;height:24px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}',
+    '#tbvol{width:58px;height:4px;accent-color:#ffd76a;cursor:pointer;margin:0}',
+    '#tbvolbtn{border:0!important;background:transparent!important;padding:0 2px!important;height:20px!important;font-size:12px!important}',
     '#tbbar{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 10px 6px;border-bottom:1px solid rgba(255,255,255,.07)}',
     '#tbbar .tbnav{flex:0 0 auto;min-width:28px;height:32px;padding:0 7px;border-radius:7px;background:#222;color:#eee;border:1px solid #4a463d;cursor:pointer;font:600 13px/1 ui-sans-serif,system-ui,sans-serif}',
     '#tbbar .tbnav:disabled{opacity:.38;cursor:default}',
@@ -69,6 +73,49 @@
 
   let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null, audB = null, resB = null, modeB = null;
   let browserMode = 'reader';
+  let browserVol = 0.7;
+  let lastNonZeroVol = 0.7;
+  let volRange = null, volBtn = null;
+  try { const sv = parseFloat(localStorage.getItem(VOL_KEY)); if(isFinite(sv) && sv >= 0 && sv <= 1){ browserVol = sv; if(sv > 0) lastNonZeroVol = sv; } } catch(e){}
+  function pushBrowserVolume(){
+    try { if(frame && frame.contentWindow) frame.contentWindow.postMessage({type:'thryd-browser-set-volume', volume: browserVol}, '*'); } catch(e){}
+    try {
+      const doc = frame && (frame.contentDocument || (frame.contentWindow && frame.contentWindow.document));
+      if(doc) doc.querySelectorAll('audio, video').forEach(el => { try { el.volume = browserVol; el.muted = (browserVol <= 0.001); } catch(e){} });
+    } catch(e){}
+  }
+  function syncVolUi(){
+    if(volRange) volRange.value = String(browserVol);
+    if(volBtn){
+      volBtn.textContent = browserVol <= 0.001 ? '🔇' : (browserVol < 0.45 ? '🔉' : '🔊');
+      volBtn.title = 'Browser volume (' + Math.round(browserVol * 100) + '%) — tap to mute/unmute browser only';
+    }
+  }
+  function setBrowserVolume(v){
+    const nv = Math.max(0, Math.min(1, Number(v)));
+    if(!isFinite(nv)) return;
+    browserVol = nv;
+    if(nv > 0.01) lastNonZeroVol = nv;
+    try { localStorage.setItem(VOL_KEY, String(browserVol)); } catch(e){}
+    syncVolUi();
+    pushBrowserVolume();
+  }
+  function keepProjectorPlaying(){
+    if(browserTookAudio) return;
+    const kick = () => {
+      if(browserTookAudio) return;
+      try {
+        const ts = root.thrydSound || root.thrydLofi;
+        if(ts && typeof ts.state === 'function'){
+          const st = ts.state();
+          if(st && st.want && st.paused && typeof ts.start === 'function') ts.start();
+        }
+      } catch(e){}
+    };
+    kick();
+    setTimeout(kick, 350);
+    setTimeout(kick, 1000);
+  }
   try { const m = localStorage.getItem(MODE_KEY); if(m === 'raw' || m === 'reader') browserMode = m; } catch(e){}
   let pos = null, booted = false;
   const hist = [];
@@ -324,6 +371,7 @@
   }
 
   function hookSameOriginAudio(){
+    pushBrowserVolume();
     try {
       const doc = frame && frame.contentDocument;
       if(!doc || doc.__thrydAudioHooked) return;
@@ -626,7 +674,20 @@
       if(hIdx >= 0) loadUrl(hist[hIdx], false);
     });
     syncModeUi();
-    head.append(modeB, audB, histB, relB, popB, clsB);
+    const volWrap = document.createElement('span'); volWrap.id = 'tbvolwrap';
+    volBtn = document.createElement('button'); volBtn.type = 'button'; volBtn.id = 'tbvolbtn';
+    volRange = document.createElement('input'); volRange.id = 'tbvol'; volRange.type = 'range';
+    volRange.min = '0'; volRange.max = '1'; volRange.step = '0.05'; volRange.value = String(browserVol);
+    volRange.setAttribute('aria-label', 'Browser volume');
+    volBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setBrowserVolume(browserVol <= 0.001 ? (lastNonZeroVol || 0.7) : 0);
+    });
+    volRange.addEventListener('input', e => { e.stopPropagation(); setBrowserVolume(volRange.value); });
+    volRange.addEventListener('pointerdown', e => e.stopPropagation());
+    volWrap.append(volBtn, volRange);
+    syncVolUi();
+    head.append(modeB, volWrap, histB, relB, popB, clsB);
     histB.addEventListener('click', e => { e.stopPropagation(); toggleHistory(); });
 
     const bar = document.createElement('form');
@@ -704,8 +765,11 @@
     if(ev.origin && ev.origin !== PROXY_ORIGIN && ev.origin !== root.location.origin) return;
     const d = ev.data;
     if(d.type === 'thryd-browser-audio' && d.playing){
+      pushBrowserVolume();
+      keepProjectorPlaying();
       pushToDb({url: d.url || (hIdx >= 0 ? hist[hIdx] : ''), title: d.title || '', kind: 'audio', audio_played: 1});
     } else if(d.type === 'thryd-browser-nav' && d.url){
+      pushBrowserVolume();
       if(inp && document.activeElement !== inp) inp.value = d.url;
       if(extA) extA.href = d.url;
       if(statEl) statEl.textContent = d.title ? (d.title + ' · ' + d.url) : d.url;
