@@ -5,7 +5,9 @@
    - Routes external sites through Cloudflare Worker proxy (strips X-Frame-Options/CSP),
      auto-embeds YouTube/Vimeo/SoundCloud natively, and loads same-origin projector pages directly.
    - Audio coordination: automatically pauses Yoki / projector sound & page media whenever
-     the browser plays audio or opens a media site, with one-tap & on-close resume. */
+     the browser plays audio or opens a media site, with one-tap & on-close resume.
+   - DB sync: pushes every visit, search query, page title/snippet, and audio event to the
+     Cloudflare KV ingest (/api/event) so thryd.db browser_visits stays in sync. */
 (function(root){
   'use strict';
   const Q = (root.location && root.location.search) || '';
@@ -13,9 +15,11 @@
 
   const POS_KEY = 'thryd_browser_pos_v1';
   const URL_KEY = 'thryd_browser_url_v1';
+  const DB_KEY = 'thryd_browser_db_v1';
   const DEFAULT_URL = 'https://www.bing.com/';
-  const PROXY_BASE = 'https://thryd-browser-proxy.thryd-projector.workers.dev/?u=';
   const PROXY_ORIGIN = 'https://thryd-browser-proxy.thryd-projector.workers.dev';
+  const PROXY_BASE = PROXY_ORIGIN + '/?u=';
+  const EVENT_API = PROXY_ORIGIN + '/api/event';
   const GRIP = 120;
 
   const css = document.createElement('style');
@@ -65,6 +69,7 @@
   let pos = null, booted = false;
   const hist = [];
   let hIdx = -1;
+  let lastLoggedKey = '';
 
   // Audio coordination state
   let savedSoundModes = null;
@@ -72,6 +77,70 @@
   let browserTookAudio = false;
 
   try { const p = JSON.parse(localStorage.getItem(POS_KEY) || 'null'); if(p && isFinite(p.left) && isFinite(p.top)) pos = {left: +p.left, top: +p.top}; } catch(e){}
+
+  function currentRunId(){
+    try {
+      const S = root.thrydStage || root.ST;
+      if(S && typeof S.currentRun === 'function') return String(S.currentRun() || '');
+    } catch(e){}
+    try {
+      const m = (document.body && document.body.innerText || '').match(/\brun-[a-f0-9]{6}\b/i);
+      if(m) return m[0];
+    } catch(e){}
+    return '';
+  }
+
+  function extractQuery(url){
+    try {
+      const u = new URL(url, root.location.href);
+      return u.searchParams.get('q') || u.searchParams.get('search') || u.searchParams.get('query') || '';
+    } catch(e){ return ''; }
+  }
+
+  function extractHost(url){
+    try { return new URL(url, root.location.href).hostname; } catch(e){ return ''; }
+  }
+
+  function pushToDb(rec){
+    if(!rec || !rec.url || rec.url === 'about:blank') return;
+    const dedupe = (rec.kind || 'visit') + '|' + rec.url + '|' + (rec.title || '');
+    if(dedupe === lastLoggedKey) return;
+    lastLoggedKey = dedupe;
+    const ts = Date.now();
+    const payload = {
+      id: ts + '-' + Math.random().toString(36).slice(2, 8),
+      ts,
+      visited_at: new Date(ts).toISOString(),
+      run_id: currentRunId(),
+      kind: rec.kind || (rec.query ? 'search' : 'visit'),
+      url: String(rec.url).slice(0, 1024),
+      host: extractHost(rec.url).slice(0, 180),
+      title: String(rec.title || '').slice(0, 220),
+      query: String(rec.query || extractQuery(rec.url) || '').slice(0, 260),
+      snippet: String(rec.snippet || '').slice(0, 400),
+      audio_played: rec.audio_played ? 1 : 0,
+    };
+    try {
+      const arr = JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+      arr.push(payload);
+      if(arr.length > 200) arr.splice(0, arr.length - 200);
+      localStorage.setItem(DB_KEY, JSON.stringify(arr));
+    } catch(e){}
+    const body = JSON.stringify(payload);
+    try {
+      fetch(EVENT_API, {
+        method: 'POST',
+        keepalive: true,
+        cache: 'no-store',
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+        body,
+      }).catch(() => {
+        try { navigator.sendBeacon && navigator.sendBeacon(EVENT_API, new Blob([body], {type: 'text/plain;charset=UTF-8'})); } catch(e){}
+      });
+    } catch(e){
+      try { navigator.sendBeacon && navigator.sendBeacon(EVENT_API, new Blob([body], {type: 'text/plain;charset=UTF-8'})); } catch(e2){}
+    }
+  }
 
   function boxSize(){
     if(!box) return {w: 0, h: 0};
@@ -111,16 +180,14 @@
     if(box){ box.style.left = '50%'; box.style.top = '10vh'; box.style.transform = 'translateX(-50%)'; }
   }
 
-  // ---------- Audio coordination (pause Yoki / projector audio when browser needs sound)
+  // ---------- Audio coordination
   function syncAudioUi(){
     if(audB){
       audB.classList.toggle('tbaudio-on', browserTookAudio);
       audB.textContent = browserTookAudio ? '🔇' : '🔊';
       audB.title = browserTookAudio ? 'Projector audio paused — tap to resume projector sound' : 'Pause projector audio for browser';
     }
-    if(resB){
-      resB.classList.toggle('on', browserTookAudio);
-    }
+    if(resB) resB.classList.toggle('on', browserTookAudio);
   }
 
   function pauseProjectorAudio(reason){
@@ -205,8 +272,6 @@
   function toFrameSrc(target){
     if(!target || target === 'about:blank') return 'about:blank';
     if(isSameOriginPath(target)) return target;
-
-    // Native embeds for major video/audio players
     try {
       const u = new URL(target);
       const h = u.hostname.replace(/^www\.|^m\./i, '').toLowerCase();
@@ -226,8 +291,6 @@
         return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(target) + '&auto_play=true';
       }
     } catch(e){}
-
-    // All other external sites go through our header-stripping Cloudflare Worker proxy
     return PROXY_BASE + encodeURIComponent(target);
   }
 
@@ -238,17 +301,21 @@
 
   function loadUrl(url, push){
     ui();
-    const target = normalizeTarget(url);
+    const raw = String(url || '').trim();
+    const target = normalizeTarget(raw);
+    const typedQuery = (!/^(?:https?:\/\/|about:|videos\/?|podcasts\/?|lovemap\.html|\?mode=)/i.test(raw) && !/^[^\s]+\.[a-z]{2,}(?:\/.*)?$/i.test(raw)) ? raw : extractQuery(target);
     if(push !== false){
       if(hIdx < hist.length - 1) hist.splice(hIdx + 1);
       if(hist[hIdx] !== target){ hist.push(target); hIdx = hist.length - 1; }
     }
-    if(isMediaUrl(target)) pauseProjectorAudio('media-url');
+    const media = isMediaUrl(target);
+    if(media) pauseProjectorAudio('media-url');
     if(inp) inp.value = target;
     if(frame) frame.src = toFrameSrc(target);
     if(extA) extA.href = target;
     if(statEl) statEl.textContent = target;
     try { localStorage.setItem(URL_KEY, target); } catch(e){}
+    pushToDb({url: target, query: typedQuery, kind: typedQuery ? 'search' : 'visit', audio_played: media ? 1 : 0});
     syncNav();
     return target;
   }
@@ -258,9 +325,12 @@
       const doc = frame && frame.contentDocument;
       if(!doc || doc.__thrydAudioHooked) return;
       doc.__thrydAudioHooked = true;
+      const curUrl = (hIdx >= 0 && hist[hIdx]) || '';
+      if(doc.title) pushToDb({url: curUrl, title: doc.title, kind: 'visit'});
       const onPlay = e => {
         if(e && e.target && (e.target.tagName === 'AUDIO' || e.target.tagName === 'VIDEO')){
           pauseProjectorAudio('same-origin-media');
+          pushToDb({url: curUrl, title: doc.title || '', kind: 'audio', audio_played: 1});
         }
       };
       doc.addEventListener('play', onPlay, true);
@@ -379,13 +449,13 @@
     syncAudioUi();
   }
 
-  // Listen for navigation & audio playback messages from the Cloudflare proxy bridge
   addEventListener('message', ev => {
     if(!ev || !ev.data || typeof ev.data !== 'object') return;
     if(ev.origin && ev.origin !== PROXY_ORIGIN && ev.origin !== root.location.origin) return;
     const d = ev.data;
     if(d.type === 'thryd-browser-audio' && d.playing){
       pauseProjectorAudio('iframe-audio');
+      pushToDb({url: d.url || (hIdx >= 0 ? hist[hIdx] : ''), title: d.title || '', kind: 'audio', audio_played: 1});
     } else if(d.type === 'thryd-browser-nav' && d.url){
       if(inp && document.activeElement !== inp) inp.value = d.url;
       if(extA) extA.href = d.url;
@@ -397,7 +467,9 @@
         syncNav();
       }
       try { localStorage.setItem(URL_KEY, d.url); } catch(e){}
-      if(isMediaUrl(d.url)) pauseProjectorAudio('media-nav');
+      const media = isMediaUrl(d.url);
+      if(media) pauseProjectorAudio('media-nav');
+      pushToDb({url: d.url, title: d.title || '', snippet: d.snippet || '', kind: extractQuery(d.url) ? 'search' : 'visit', audio_played: media ? 1 : 0});
     }
   });
 
@@ -463,6 +535,7 @@
     navigate: u => open(u),
     pauseProjectorAudio,
     resumeProjectorAudio,
+    localLog: () => { try { return JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch(e){ return []; } },
     state: () => ({
       open: !!(box && box.classList.contains('on')),
       url: hIdx >= 0 ? hist[hIdx] : null,
