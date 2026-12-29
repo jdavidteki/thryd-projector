@@ -3874,16 +3874,6 @@
 ],
 "friend": [
 {
-"id": "wf_bc6cfd2036",
-"kind": "consequence",
-"text": "The friend leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(friend){ friend.receives(yaba_bukka_counter.rice); friend.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_a0ac5818ee",
 "kind": "consequence",
 "text": "The friend leaves with a Kerosene lamp note with Taiwo's name and 'change' on it.",
@@ -3922,19 +3912,19 @@
 "run": "run-b9b963",
 "card": "j3",
 "other": "isl"
+},
+{
+"id": "wt_088b641a67",
+"kind": "state",
+"text": "Friend receives abeokutakodes.bminy.",
+"code": "friend.receives(abeokutakodes.bminy);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j93",
+"other": null
 }
 ],
 "oyinboman": [
-{
-"id": "wt_34d0563f00",
-"kind": "state",
-"text": "Oyinboman setnextdate ttb: this side to register your slaps",
-"code": "oyinboman.setnextdate(ttb);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j82",
-"other": null
-},
 {
 "id": "wt_038dd83f65",
 "kind": "state",
@@ -3973,6 +3963,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j91",
+"other": null
+},
+{
+"id": "wt_bb405f1bfe",
+"kind": "state",
+"text": "Oyinboman interacts with temptation.",
+"code": "oyinboman.interactwith(temptation);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j93",
 "other": null
 }
 ],
@@ -12414,26 +12414,6 @@
 ],
 "person": [
 {
-"id": "wt_a7c5277017",
-"kind": "func_call",
-"text": "Someone at the projector tapped the cooler subject and called person.rest(what=voice:Thing) from j21, first seated in run-788e05 j4.",
-"code": "person.rest('voice');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w88",
-"other": null
-},
-{
-"id": "wt_61f51bca8d",
-"kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn dec figure and called person.rest(what=ross:Thing) from j86, first seated in run-788e05 j4.",
-"code": "person.rest('ross');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w88",
-"other": null
-},
-{
 "id": "wt_07b4a62c81",
 "kind": "state",
 "text": "Person stops for ross: a pause in what they were doing. (light)",
@@ -12461,6 +12441,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j90",
+"other": null
+},
+{
+"id": "wt_d3183d503a",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn may figure and called person.rest(what=chandler:Thing) from j93, first seated in run-788e05 j4.",
+"code": "person.rest('chandler');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
+"other": null
+},
+{
+"id": "wt_69462105e7",
+"kind": "state",
+"text": "Person stops for chandler: a pause in what they were doing. (light)",
+"code": "person.rest('chandler');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j94",
 "other": null
 }
 ],
@@ -23448,16 +23448,6 @@
 ],
 "temptation": [
 {
-"id": "wt_106b2cc0e5",
-"kind": "consequence",
-"text": "ripple: temptation.receives(yorubbbygehinny.anger); temptation.set('anyway', 'aaacchhhuuuu yorubbbygehinny slap, post explicitly states');",
-"code": "temptation.receives(yorubbbygehinny.anger); temptation.set('anyway', 'aaacchhhuuuu yorubbbygehinny slap, post explicitly states');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j90",
-"other": null
-},
-{
 "id": "wt_ce146ecd92",
 "kind": "state",
 "text": "Temptation hears seniorgehs.",
@@ -23495,6 +23485,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j92",
+"other": null
+},
+{
+"id": "wt_ae73cf4609",
+"kind": "consequence",
+"text": "ripple: temptation.receives(friend.bminy); temptation.set('acknowledge', 'oyinboman friend');",
+"code": "temptation.receives(friend.bminy); temptation.set('acknowledge', 'oyinboman friend');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j93",
 "other": null
 }
 ],
@@ -23832,16 +23832,6 @@
 ],
 "add": [
 {
-"id": "wt_dcf1c0a8b6",
-"kind": "func_call",
-"text": "The add hears it (because person.rest(what=ross:Thing) from j86).",
-"code": "add.hears(notnotnotnotyn_dec_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w88",
-"other": null
-},
-{
 "id": "wt_e4a45adad4",
 "kind": "state",
 "text": "Add sets bele: give bele ni",
@@ -23879,6 +23869,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j91",
+"other": null
+},
+{
+"id": "wt_24e59d494a",
+"kind": "func_call",
+"text": "The add hears it (because person.rest(what=chandler:Thing) from j93).",
+"code": "add.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
 "other": null
 }
 ],
@@ -24568,26 +24568,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_a26bd286ad",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=egypt:Thing) from j89).",
-"code": "abeokutakodes.hears(heal_must_first_figure, 'rest');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w90",
-"other": null
-},
-{
-"id": "wt_8ff0dc573f",
-"kind": "state",
-"text": "Abeokutakodes interacts with temptation.",
-"code": "abeokutakodes.interactwith(temptation);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j90",
-"other": null
-},
-{
 "id": "wt_206263cf1b",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(temptation.anyway); abeokutakodes.set('anyway', 'a dance bawo');",
@@ -24615,6 +24595,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j92",
+"other": null
+},
+{
+"id": "wt_8d4ceac784",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('acknowledge', 'oyinboman heart giant, will be ready for you');",
+"code": "abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('acknowledge', 'oyinboman heart giant, will be ready for you');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j93",
+"other": null
+},
+{
+"id": "wt_a6d0bed87b",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=chandler:Thing) from j93).",
+"code": "abeokutakodes.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
 "other": null
 }
 ],
@@ -30376,16 +30376,6 @@
 ],
 "amaka": [
 {
-"id": "wt_53bf58cb67",
-"kind": "func_call",
-"text": "The amaka hears it (because scenarios.receives(what=dd:Thing) from j79).",
-"code": "amaka.hears(cut6, 'receives');",
-"author": "projector",
-"run": "run-6fb0c0",
-"card": "w81",
-"other": null
-},
-{
 "id": "wt_eebd3d5e14",
 "kind": "func_call",
 "text": "The amaka hears it (because person.rest(what=dd:Thing) from j79).",
@@ -30423,6 +30413,16 @@
 "author": "projector",
 "run": "run-6fb0c0",
 "card": "w90",
+"other": null
+},
+{
+"id": "wt_6814db3fd2",
+"kind": "func_call",
+"text": "The amaka hears it (because person.rest(what=chandler:Thing) from j93).",
+"code": "amaka.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
 "other": null
 }
 ],
@@ -31179,28 +31179,6 @@
 },
 "consequences": [
 {
-"id": "wt_0c35864996",
-"ts": "2026-12-28T04:13:23-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(oyinboman.creative); temptation.set('acknowledge', 'is valued at nearly $15 billion, mama! on. my. hood');",
-"text": "ripple: temptation.receives(oyinboman.creative); temptation.set('acknowledge', 'is valued at nearly $15 billion, mama! on. my. hood');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j80"
-},
-{
-"id": "wt_abdccb4681",
-"ts": "2026-12-28T04:13:23-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(sprite.bag); temptation.set('ambience', 'took out of your bag yesterday, mama! on. my. hood');",
-"text": "ripple: temptation.receives(sprite.bag); temptation.set('ambience', 'took out of your bag yesterday, mama! on. my. hood');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j80"
-},
-{
 "id": "wt_32e5753624",
 "ts": "2026-12-28T04:13:23-0500",
 "a": null,
@@ -31617,6 +31595,28 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j92"
+},
+{
+"id": "wt_8d4ceac784",
+"ts": "2026-12-28T23:36:03-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('acknowledge', 'oyinboman heart giant, will be ready for you');",
+"text": "ripple: abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('acknowledge', 'oyinboman heart giant, will be ready for you');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j93"
+},
+{
+"id": "wt_ae73cf4609",
+"ts": "2026-12-28T23:36:03-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(friend.bminy); temptation.set('acknowledge', 'oyinboman friend');",
+"text": "ripple: temptation.receives(friend.bminy); temptation.set('acknowledge', 'oyinboman friend');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j93"
 }
 ],
 "memories": [
@@ -31720,5 +31720,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-28T23:26:54-0500"
+"updated": "2026-12-28T23:40:42-0500"
 }
