@@ -2874,16 +2874,6 @@
 ],
 "chair": [
 {
-"id": "wf_f31ed8b78b",
-"kind": "consequence",
-"text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "seat.interactwith(chair){ chair.receives(seat.envelope); chair.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "seat"
-},
-{
 "id": "wf_943814f166",
 "kind": "consequence",
 "text": "The chair leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2911,6 +2901,16 @@
 "author": "projector",
 "run": "run-6fb0c0",
 "card": "w76",
+"other": null
+},
+{
+"id": "wt_9c7979cc89",
+"kind": "func_call",
+"text": "The chair hears it (because titi.listen(where=content:Place) from j12).",
+"code": "chair.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
 "other": null
 },
 {
@@ -12340,26 +12340,6 @@
 ],
 "titi": [
 {
-"id": "wt_446403a2a1",
-"kind": "func_call",
-"text": "Someone at the projector tapped the laptop and called titi.listen(where=music:Place) from j51 from its safe, first seated in run-g1-B j12.",
-"code": "titi.listen('music');",
-"author": "projector",
-"run": "run-0bd7c0",
-"card": "w40",
-"other": null
-},
-{
-"id": "wt_6f839f2a81",
-"kind": "state",
-"text": "Titi listens music out loud; the people nearby hear it. (light)",
-"code": "titi.listen('music');",
-"author": "cos",
-"run": "run-0bd7c0",
-"card": "j40",
-"other": null
-},
-{
 "id": "wt_dc0177f287",
 "kind": "state",
 "text": "titi and averageblackwomanweight are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
@@ -12387,6 +12367,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j38",
+"other": null
+},
+{
+"id": "wt_d673fa5c86",
+"kind": "func_call",
+"text": "Someone at the projector tapped the laptop and called titi.listen(where=content:Place) from j12 from its safe, first seated in run-g1-B j12.",
+"code": "titi.listen('content');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
+"other": null
+},
+{
+"id": "wt_deebef1be8",
+"kind": "state",
+"text": "Titi listens content out loud; the people nearby hear it. (strong)",
+"code": "titi.listen('content');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j94",
 "other": null
 }
 ],
@@ -24568,16 +24568,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_206263cf1b",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(temptation.anyway); abeokutakodes.set('anyway', 'a dance bawo');",
-"code": "abeokutakodes.receives(temptation.anyway); abeokutakodes.set('anyway', 'a dance bawo');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j91",
-"other": null
-},
-{
 "id": "wt_5a650b28e6",
 "kind": "consequence",
 "text": "ripple: abeokutakodes.receives(temptation.grok); abeokutakodes.set('acknowledge', 'a.i take away the legal field, tole the engine to tell me');",
@@ -24612,6 +24602,16 @@
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=chandler:Thing) from j93).",
 "code": "abeokutakodes.hears(notnotnotnotyn_may_figure, 'rest');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
+"other": null
+},
+{
+"id": "wt_3a5661eec4",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because titi.listen(where=content:Place) from j12).",
+"code": "abeokutakodes.hears(laptop, 'listen');",
 "author": "projector",
 "run": "run-6fb0c0",
 "card": "w94",
@@ -31175,6 +31175,18 @@
 "card": "j92",
 "other": null
 }
+],
+"arts_can_see_figure": [
+{
+"id": "wt_5c293de9a8",
+"kind": "func_call",
+"text": "The arts can see figure hears it (because titi.listen(where=content:Place) from j12).",
+"code": "arts_can_see_figure.hears(laptop, 'listen');",
+"author": "projector",
+"run": "run-6fb0c0",
+"card": "w94",
+"other": null
+}
 ]
 },
 "consequences": [
@@ -31720,5 +31732,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-28T23:40:42-0500"
+"updated": "2026-12-29T01:15:58-0500"
 }
