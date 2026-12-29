@@ -30,7 +30,7 @@
     "hide"
    ],
    "instances": 74,
-   "arg_instances": 39,
+   "arg_instances": 40,
    "parent": "Thing",
    "chain": [
     "Person",
@@ -112,8 +112,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1389,
-   "arg_instances": 788,
+   "instances": 1391,
+   "arg_instances": 790,
    "parent": null,
    "chain": [
     "Thing"
@@ -5480,6 +5480,17 @@
     }
    ]
   },
+  "deywill": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0e8c",
+   "first_job": "j16",
+   "source": "pick",
+   "runs": [
+    "run-0e8c"
+   ],
+   "tweets": []
+  },
   "dez": {
    "class": "Person",
    "cue": "on stage: character",
@@ -10569,8 +10580,8 @@
    "class": "Person",
    "cue": "word",
    "first_run": "run-0e8c",
-   "first_job": null,
-   "source": "typed",
+   "first_job": "j16",
+   "source": "pick",
    "runs": [
     "run-0e8c",
     "run-2eb42d"
@@ -15782,6 +15793,17 @@
    "source": "pick",
    "runs": [
     "run-d290"
+   ],
+   "tweets": []
+  },
+  "program": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0e8c",
+   "first_job": "j16",
+   "source": "pick",
+   "runs": [
+    "run-0e8c"
    ],
    "tweets": []
   },
@@ -29796,15 +29818,27 @@
     "pick"
    ],
    [
-    "kazeemcrew",
+    "enyf",
     "Thing",
     "j15",
     "pick"
    ],
    [
-    "enyf",
+    "program",
     "Thing",
-    "j15",
+    "j16",
+    "pick"
+   ],
+   [
+    "kazeemcrew",
+    "Thing",
+    "j16",
+    "pick"
+   ],
+   [
+    "deywill",
+    "Thing",
+    "j16",
     "pick"
    ],
    [
@@ -32844,6 +32878,10 @@
   "jokes.receives": "receives(what: Thing)",
   "agenda.set": "set(what: Thing)",
   "cap.set": "set(what: Thing)",
+  "kazeem.give": "give(what: Thing)",
+  "kunle.receives": "receives(what: Thing)",
+  "pai.interactwith": "interactwith(who: Person)",
+  "tyg.set": "set(what: Thing)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -34188,7 +34226,11 @@
   "run-0e8c": [
    "agenda",
    "cap",
-   "pastor"
+   "kazeem",
+   "kunle",
+   "pai",
+   "pastor",
+   "tyg"
   ]
  },
  "genre_types": {
@@ -34263,5 +34305,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-29T09:33:03-05:00"
+ "updated": "2026-12-29T09:51:08-05:00"
 }
