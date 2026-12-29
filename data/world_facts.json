@@ -3926,26 +3926,6 @@
 ],
 "oyinboman": [
 {
-"id": "wt_4a5b3e3279",
-"kind": "state",
-"text": "Oyinboman enters the world in the hall as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as oyinboman) (strong)",
-"code": "oyinboman.appear('hall');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j91",
-"other": null
-},
-{
-"id": "wt_bb405f1bfe",
-"kind": "state",
-"text": "Oyinboman interacts with temptation.",
-"code": "oyinboman.interactwith(temptation);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j93",
-"other": null
-},
-{
 "id": "wt_d5d4dbbe25",
 "kind": "state",
 "text": "Oyinboman sets nahamciagas: oyinboman nahamciagas",
@@ -3973,6 +3953,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j101",
+"other": null
+},
+{
+"id": "wt_1fcebb3271",
+"kind": "state",
+"text": "Oyinboman receives temptation.acknowledge.",
+"code": "oyinboman.receives(temptation.acknowledge);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
+"other": null
+},
+{
+"id": "wt_e7aabf51a4",
+"kind": "state",
+"text": "Oyinboman give longing: oyinboman",
+"code": "oyinboman.give(longing);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
 "other": null
 }
 ],
@@ -6712,16 +6712,6 @@
 ],
 "cleacky": [
 {
-"id": "wf_5b699c489a",
-"kind": "consequence",
-"text": "The cleacky leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "two.interactwith(cleacky){ cleacky.receives(two.envelope); cleacky.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_9d6114eee7",
 "kind": "consequence",
 "text": "The cleacky now remembers the bird: Bird give enough: kind enough to grace the occasion.",
@@ -6760,6 +6750,16 @@
 "run": "run-78af48",
 "card": "j2",
 "other": "actionfilms"
+},
+{
+"id": "wt_8650f46395",
+"kind": "state",
+"text": "Cleacky enters the world on the steps as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as cleacky) (strong)",
+"code": "cleacky.appear('steps');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
+"other": null
 }
 ],
 "laff": [
@@ -23448,16 +23448,6 @@
 ],
 "temptation": [
 {
-"id": "wt_f845fd29a9",
-"kind": "consequence",
-"text": "ripple: temptation.receives(tll.nnb); temptation.set('anyway', 'nnb');",
-"code": "temptation.receives(tll.nnb); temptation.set('anyway', 'nnb');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j104",
-"other": null
-},
-{
 "id": "wt_f1b12827bb",
 "kind": "consequence",
 "text": "ripple: temptation.receives(man.yorubbbygehinny); temptation.set('acknowledge', 'older man and one younger man');",
@@ -23495,6 +23485,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j106",
+"other": null
+},
+{
+"id": "wt_029409cef2",
+"kind": "consequence",
+"text": "ripple: temptation.receives(oyinboman.longing); temptation.set('ambience', 'oyinboman');",
+"code": "temptation.receives(oyinboman.longing); temptation.set('ambience', 'oyinboman');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
 "other": null
 }
 ],
@@ -24568,26 +24568,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_899b20e525",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(temptation.state); abeokutakodes.set('acknowledge', 'me use this opportunity to say');",
-"code": "abeokutakodes.receives(temptation.state); abeokutakodes.set('acknowledge', 'me use this opportunity to say');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j102",
-"other": null
-},
-{
-"id": "wt_feb99f4e3a",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(temptation.anyway); abeokutakodes.set('anyway', 'go finish data, keep refreshing stomach');",
-"code": "abeokutakodes.receives(temptation.anyway); abeokutakodes.set('anyway', 'go finish data, keep refreshing stomach');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j103",
-"other": null
-},
-{
 "id": "wt_4faad03884",
 "kind": "state",
 "text": "Abeokutakodes rest ive: entire body of tweets—your cryptic poetry",
@@ -24615,6 +24595,26 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j106",
+"other": null
+},
+{
+"id": "wt_1093d9ff19",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(temptation.anyway); abeokutakodes.set('acknowledge', 'go tell it on the mountain, oyinboman das mad');",
+"code": "abeokutakodes.receives(temptation.anyway); abeokutakodes.set('acknowledge', 'go tell it on the mountain, oyinboman das mad');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
+"other": null
+},
+{
+"id": "wt_3d43ca5ace",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('anyway', 'oyinboman absolootely, oyinboman das mad');",
+"code": "abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('anyway', 'oyinboman absolootely, oyinboman das mad');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
 "other": null
 }
 ],
@@ -26044,16 +26044,6 @@
 ],
 "pastor": [
 {
-"id": "wt_ee7de6c066",
-"kind": "state",
-"text": "Pastor interactwiths play. (light)",
-"code": "pastor.interactwith('play');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j59",
-"other": null
-},
-{
 "id": "wt_b0e7be76b4",
 "kind": "state",
 "text": "pastor and play are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
@@ -26091,6 +26081,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j102",
+"other": null
+},
+{
+"id": "wt_a05ccdc41d",
+"kind": "state",
+"text": "Pastor interacts with temptation.",
+"code": "pastor.interactwith(temptation);",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107",
 "other": null
 }
 ],
@@ -31325,39 +31325,6 @@
 },
 "consequences": [
 {
-"id": "wt_ae736bd94f",
-"ts": "2026-12-28T11:23:21-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(temptation.president); abeokutakodes.set('bminy', 'will be ready for you, they will give us awa reparations');",
-"text": "ripple: abeokutakodes.receives(temptation.president); abeokutakodes.set('bminy', 'will be ready for you, they will give us awa reparations');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j86"
-},
-{
-"id": "wt_cba1ece785",
-"ts": "2026-12-28T11:23:21-0500",
-"a": null,
-"b": "add",
-"code": "add.receives(yorubbbygehinny.anger); add.set('ambience', 'yorubbbygehinny');",
-"text": "ripple: add.receives(yorubbbygehinny.anger); add.set('ambience', 'yorubbbygehinny');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j86"
-},
-{
-"id": "wt_5bf3de23da",
-"ts": "2026-12-28T11:30:54-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(aotl.started); temptation.set('acknowledge', 'ttb mr accuracy');",
-"text": "ripple: temptation.receives(aotl.started); temptation.set('acknowledge', 'ttb mr accuracy');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j87"
-},
-{
 "id": "wt_b24c975bba",
 "ts": "2026-12-28T11:42:18-0500",
 "a": null,
@@ -31763,6 +31730,39 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j106"
+},
+{
+"id": "wt_1093d9ff19",
+"ts": "2026-12-29T04:15:29-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(temptation.anyway); abeokutakodes.set('acknowledge', 'go tell it on the mountain, oyinboman das mad');",
+"text": "ripple: abeokutakodes.receives(temptation.anyway); abeokutakodes.set('acknowledge', 'go tell it on the mountain, oyinboman das mad');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107"
+},
+{
+"id": "wt_3d43ca5ace",
+"ts": "2026-12-29T04:15:29-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('anyway', 'oyinboman absolootely, oyinboman das mad');",
+"text": "ripple: abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('anyway', 'oyinboman absolootely, oyinboman das mad');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107"
+},
+{
+"id": "wt_029409cef2",
+"ts": "2026-12-29T04:15:29-0500",
+"a": null,
+"b": "temptation",
+"code": "temptation.receives(oyinboman.longing); temptation.set('ambience', 'oyinboman');",
+"text": "ripple: temptation.receives(oyinboman.longing); temptation.set('ambience', 'oyinboman');",
+"author": "cos",
+"run": "run-6fb0c0",
+"card": "j107"
 }
 ],
 "memories": [
@@ -31866,5 +31866,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-29T04:02:16-0500"
+"updated": "2026-12-29T04:15:51-0500"
 }
