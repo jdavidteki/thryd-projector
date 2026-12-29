@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j101",
- "card": "w101",
- "sig": "b03a993b113a",
- "generated": "2026-12-29T02:22:12-0500",
+ "job": "j102",
+ "card": "w102",
+ "sig": "cd5c8a368bd8",
+ "generated": "2026-12-29T02:23:57-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j101",
-   "card": "w101",
+   "job": "j102",
+   "card": "w102",
    "weight": 1.0,
-   "n_mood": 89,
-   "activity": "2026-12-29T02:21:54-0500",
+   "n_mood": 90,
+   "activity": "2026-12-29T02:23:41-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,18 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: The last run ended on \"#oyinboman - das mad\".",
+  "story": "What just happened: You're in the booth at Monk's with George when a kid of about nineteen leans over to ask where he got the giant headphones, because that retro look is exactly what everybody wants now. George, who took them from Kramer a",
   "place": "",
-  "problem": "Now: A week later, the story picks up again. Get the first line of what happens next.",
+  "problem": "Now: 📖 Now The bell over the door rings, and Kramer walks in with his eyes already on the headphones.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j101",
+    "line": "#oyinboman - a genz figure",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j100",
     "line": "#oyinboman - das mad",
@@ -355,21 +360,21 @@
   "consequences": [],
   "terms": [
    "oyinboman",
-   "temptation",
-   "das",
-   "mad",
-   "nahamciagas",
    "now",
-   "week",
-   "later",
-   "story",
-   "picks",
-   "first",
-   "line",
-   "happens",
-   "next",
-   "happened",
-   "last"
+   "genz",
+   "temptation",
+   "headphones",
+   "kramer",
+   "george",
+   "kid",
+   "figure",
+   "bell",
+   "door",
+   "rings",
+   "walks",
+   "eyes",
+   "already",
+   "set"
   ],
   "mood": {
    "vector": {
@@ -378,18 +383,14 @@
     "sorrow": 0.0,
     "hope": 0.0,
     "humour": 0.0,
-    "energy": 1.0
+    "energy": 0.0
    },
    "source": "unknown (no vec_ keys)",
-   "lexicon_hits": {
-    "energy": [
-     "run"
-    ]
-   },
+   "lexicon_hits": {},
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w101_mood.json"
+   "note": "run/w102_mood.json"
   },
-  "semantic_query": "Now: A week later, the story picks up again. Get the first line of what happens next. #oyinboman - das mad #oyinboman - in his nahamciagas"
+  "semantic_query": "Now: 📖 Now The bell over the door rings, and Kramer walks in with his eyes already on the headphones. #oyinboman - a genz figure #oyinboman - das mad #oyinboman - in his nahamciagas"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -716,24 +717,6 @@
    "src_job": "j34"
   },
   {
-   "id": "7tw405ULbK8",
-   "title": "Angelina",
-   "artist": "Juls ft Falz, Oxlade",
-   "score": 0.779,
-   "match": 0.999,
-   "mood": 0.866,
-   "semantic": 0.251,
-   "match_raw": 30.078,
-   "why": "♪ run-6fb0c0 j101: “Omo you make I run mad” ↔ run-6fb0c0 j100 seat “#oyinboman - das mad” · match 1.00 · mood 0.87 · sem 0.25",
-   "line": "Omo you make I run mad",
-   "via": "run-6fb0c0 j100 seat “#oyinboman - das mad”",
-   "trigger": "#oyinboman - das mad",
-   "trigger_job": "j100",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j101"
-  },
-  {
    "id": "PlL23GFOCZo",
    "title": "Go outside",
    "artist": "Nonso Amadi ft Mr Eazi",
@@ -896,24 +879,6 @@
    "src_job": "j17"
   },
   {
-   "id": "WBlz7Y5RpXY",
-   "title": "Electricity",
-   "artist": "Pheelz x Davido",
-   "score": 0.748,
-   "match": 0.912,
-   "mood": 0.881,
-   "semantic": 0.289,
-   "match_raw": 27.458,
-   "why": "♪ run-6fb0c0 j101: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.91 · mood 0.88 · sem 0.29",
-   "line": "Beautiful temptation tation",
-   "via": "run-6fb0c0 d: temptation (124. temptation)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j101"
-  },
-  {
    "id": "0u1K1w8La5A",
    "title": "Yes/No",
    "artist": "Banky W",
@@ -984,24 +949,6 @@
    "agenda_title": "1222. most of romance is reaching, right?",
    "src_run": "run-cf203b",
    "src_job": "j34"
-  },
-  {
-   "id": "9oEGKZ_Hbx4",
-   "title": "Alakori",
-   "artist": "Falz Dice, Ailes",
-   "score": 0.731,
-   "match": 0.847,
-   "mood": 0.921,
-   "semantic": 0.312,
-   "match_raw": 25.487,
-   "why": "♪ run-6fb0c0 j101: “Psst ah are you mad” ↔ run-6fb0c0 j100 seat “#oyinboman - das mad” · match 0.85 · mood 0.92 · sem 0.31",
-   "line": "Psst ah are you mad",
-   "via": "run-6fb0c0 j100 seat “#oyinboman - das mad”",
-   "trigger": "#oyinboman - das mad",
-   "trigger_job": "j100",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j101"
   },
   {
    "id": "oNYiG6f9W_g",
@@ -1470,6 +1417,60 @@
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
    "src_job": "j23"
+  },
+  {
+   "id": "X9A0L0MD6T4",
+   "title": "Champion",
+   "artist": "Fireboy DML ft Dsmoke",
+   "score": 0.593,
+   "match": 0.431,
+   "mood": 0.965,
+   "semantic": 0.546,
+   "match_raw": 34.613,
+   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
+   "line": "With this baby face fine girls them really hate me",
+   "via": "run-ff3591 j22 seat “- let them be girls”",
+   "trigger": "- let them be girls",
+   "trigger_job": "j22",
+   "agenda_title": "326. what the arts can see",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
+  },
+  {
+   "id": "MywolTUUMKY",
+   "title": "Radio",
+   "artist": "Nonso Amadi, Juls",
+   "score": 0.591,
+   "match": 0.52,
+   "mood": 0.691,
+   "semantic": 0.631,
+   "match_raw": 31.391,
+   "why": "♪ run-0bd7c0 j40: “Man ah get dirty ya ya stay on the radio” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.52 · mood 0.69 · sem 0.63",
+   "line": "Man ah get dirty ya ya stay on the radio",
+   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
+   "trigger": "and now i stand here a man myself",
+   "trigger_job": "j39",
+   "agenda_title": "510. something is happening",
+   "src_run": "run-0bd7c0",
+   "src_job": "j40"
+  },
+  {
+   "id": "E3tTHxP2gFQ",
+   "title": "AG Baby",
+   "artist": "Adekunle Gold",
+   "score": 0.59,
+   "match": 0.856,
+   "mood": 0.142,
+   "semantic": 0.506,
+   "match_raw": 51.682,
+   "why": "♪ run-0bd7c0 j40: “The moment you see now see now” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.86 · mood 0.14 · sem 0.51",
+   "line": "The moment you see now see now",
+   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
+   "trigger": "and now i stand here a man myself",
+   "trigger_job": "j39",
+   "agenda_title": "510. something is happening",
+   "src_run": "run-0bd7c0",
+   "src_job": "j40"
   }
  ]
 }
