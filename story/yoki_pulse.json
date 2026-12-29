@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-0e8c",
- "job": "j22",
- "card": "w22",
- "sig": "7ed28bfb10b8",
- "generated": "2026-12-29T12:03:23-0500",
+ "job": "j23",
+ "card": "w23",
+ "sig": "08d081256262",
+ "generated": "2026-12-29T12:30:22-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-0e8c",
-   "job": "j22",
-   "card": "w22",
+   "job": "j23",
+   "card": "w23",
    "weight": 1.0,
-   "n_mood": 10,
-   "activity": "2026-12-29T12:03:06-0500",
+   "n_mood": 11,
+   "activity": "2026-12-29T12:30:07-0500",
    "path": "/workspace/run-0e8c",
    "live": true
   },
@@ -344,13 +344,33 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: the lines that landed (j21): “potentially derailing AfCFTA integration and Agenda 2063 goals” · “#thryd - now solve [[fx]] your agenda!” · “her laughter like rain on tin roofs” · “Blood, chaos, screaming teenagers, like ",
+  "story": "What just happened: The last run ended on \"Let them have the \"content.\" Let them have the videos.\", \"[[bygt]] - daz all i know\", \"you see this #life, na smo smo\" and \"den daz not good [[enyf]] [[because]] na\".",
   "place": "",
-  "problem": "Now: the gap they leave: j21 lands beside j20's “sugar is where you laugh”; what connects them is yours to decide.",
+  "problem": "Now: A week later, the story picks up again. Get the first line of what happens next.",
   "s": "outside",
   "d": "fear (812. fear)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j22",
+    "line": "Let them have the \"content.\" Let them have the videos.",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j22",
+    "line": "[[bygt]] - daz all i know",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j22",
+    "line": "- you see this #life, na smo smo",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j22",
+    "line": "-- den daz not good [[enyf]] [[because]] na",
+    "run": "run-0e8c"
+   },
    {
     "job": "j21",
     "line": "potentially derailing AfCFTA integration and Agenda 2063 goals.",
@@ -370,55 +390,35 @@
     "job": "j21",
     "line": "Blood, chaos, screaming teenagers, like Jordan Peele.",
     "run": "run-0e8c"
-   },
-   {
-    "job": "j20",
-    "line": "[[tgt]] - i don print the ticket o",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j20",
-    "line": "oya, ask your daddy",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j20",
-    "line": "[[yvsfdl]] — he just laughed",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j20",
-    "line": "— sugar is where you laugh",
-    "run": "run-0e8c"
    }
   ],
   "consequences": [],
   "terms": [
-   "agenda",
+   "daz",
+   "na",
+   "smo",
+   "content",
+   "videos",
+   "bygt",
+   "life",
+   "enyf",
+   "den",
+   "good",
+   "because",
    "now",
-   "potentially",
-   "afcfta",
-   "rain",
-   "jordan",
-   "peele",
-   "_comedy",
-   "kazeem",
    "fear",
-   "derailing",
-   "integration",
-   "goals",
-   "solve",
-   "fx",
-   "laughter"
+   "agenda",
+   "mama",
+   "set"
   ],
   "mood": {
    "vector": {
-    "tension": 0.408,
+    "tension": 0.333,
     "joy": 0.0,
     "sorrow": 0.0,
     "hope": 0.0,
-    "humour": 0.816,
-    "energy": 0.408
+    "humour": 0.667,
+    "energy": 0.667
    },
    "source": "unknown (no vec_ keys)",
    "lexicon_hits": {
@@ -430,13 +430,14 @@
      "laughter"
     ],
     "energy": [
+     "run",
      "oya"
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w22_mood.json"
+   "note": "run/w23_mood.json"
   },
-  "semantic_query": "Now: the gap they leave: j21 lands beside j20's “sugar is where you laugh”; what connects them is yours to decide. potentially derailing AfCFTA integration and Agenda 2063 goals. #thryd - now solve [[fx]] your agenda! her laughter like rain on tin roofs. Blood, chaos, screaming teenagers, like Jordan Peele."
+  "semantic_query": "Now: A week later, the story picks up again. Get the first line of what happens next. Let them have the \"content.\" Let them have the videos. [[bygt]] - daz all i know - you see this #life, na smo smo -- den daz not good [[enyf]] [[because]] na"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -871,6 +872,24 @@
    "src_job": "j15"
   },
   {
+   "id": "pubKdUVo3L0",
+   "title": "Daz How Star Do",
+   "artist": "Skiibii ft Falz, Teni, DJ Neptune",
+   "score": 0.764,
+   "match": 1.0,
+   "mood": 0.629,
+   "semantic": 0.427,
+   "match_raw": 60.271,
+   "why": "♪ run-0e8c j23: “Daz how star do” ↔ run-0e8c j23 story so far · match 1.00 · mood 0.63 · sem 0.43",
+   "line": "Daz how star do",
+   "via": "run-0e8c j23 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-0e8c",
+   "src_job": "j23"
+  },
+  {
    "id": "Ri_VVDbpkdY",
    "title": "Cloak & Dagger",
    "artist": "Burna Boy ft J Hus",
@@ -941,6 +960,24 @@
    "agenda_title": "",
    "src_run": "run-b9b963",
    "src_job": "j28"
+  },
+  {
+   "id": "DfLS0A5IAhk",
+   "title": "Feeling",
+   "artist": "Ladipoe ft Buju",
+   "score": 0.747,
+   "match": 0.901,
+   "mood": 0.708,
+   "semantic": 0.479,
+   "match_raw": 54.3,
+   "why": "♪ run-0e8c j23: “So we toast to the good life good life” ↔ run-0e8c j22 seat “- you see this #life, na smo smo” · match 0.90 · mood 0.71 · sem 0.48",
+   "line": "So we toast to the good life good life",
+   "via": "run-0e8c j22 seat “- you see this #life, na smo smo”",
+   "trigger": "- you see this #life, na smo smo",
+   "trigger_job": "j22",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j23"
   },
   {
    "id": "1kU5BzdfDfg",
@@ -1051,40 +1088,22 @@
    "src_job": "j11"
   },
   {
-   "id": "1yDCViB8nwc",
-   "title": "Ten Over Ten",
-   "artist": "Naeto C",
-   "score": 0.72,
-   "match": 1.0,
-   "mood": 0.282,
-   "semantic": 0.598,
-   "match_raw": 65.88,
-   "why": "♪ run-0e8c j22: “Cos I know their agenda” ↔ run-0e8c j22 story so far · match 1.00 · mood 0.28 · sem 0.60",
-   "line": "Cos I know their agenda",
-   "via": "run-0e8c j22 story so far",
+   "id": "rYiUHMF7upY",
+   "title": "Pami",
+   "artist": "Wizkid, Adekunle Gold, Omah Lay",
+   "score": 0.711,
+   "match": 0.78,
+   "mood": 0.771,
+   "semantic": 0.512,
+   "match_raw": 46.992,
+   "why": "♪ run-0e8c j23: “na me be one for you now” ↔ run-0e8c j23 story so far · match 0.78 · mood 0.77 · sem 0.51",
+   "line": "na me be one for you now",
+   "via": "run-0e8c j23 story so far",
    "trigger": "",
    "trigger_job": "",
    "agenda_title": "",
    "src_run": "run-0e8c",
-   "src_job": "j22"
-  },
-  {
-   "id": "Hz-AyMeKT1o",
-   "title": "Like To Party",
-   "artist": "Burna Boy",
-   "score": 0.708,
-   "match": 0.917,
-   "mood": 0.4,
-   "semantic": 0.598,
-   "match_raw": 60.381,
-   "why": "♪ run-0e8c j22: “Rain rain go away” ↔ run-0e8c j21 seat “her laughter like rain on tin roofs.” · match 0.92 · mood 0.40 · sem 0.60",
-   "line": "Rain rain go away",
-   "via": "run-0e8c j21 seat “her laughter like rain on tin roofs.”",
-   "trigger": "her laughter like rain on tin roofs.",
-   "trigger_job": "j21",
-   "agenda_title": "426. 360⁰",
-   "src_run": "run-0e8c",
-   "src_job": "j22"
+   "src_job": "j23"
   },
   {
    "id": "0q4KRlPcnN4",
@@ -1177,6 +1196,24 @@
    "src_job": "j34"
   },
   {
+   "id": "Hz-AyMeKT1o",
+   "title": "Like To Party",
+   "artist": "Burna Boy",
+   "score": 0.67,
+   "match": 0.679,
+   "mood": 0.779,
+   "semantic": 0.542,
+   "match_raw": 58.703,
+   "why": "♪ run-44583f j15: “Rain rain go away” ↔ run-44583f j15 story so far · match 0.68 · mood 0.78 · sem 0.54",
+   "line": "Rain rain go away",
+   "via": "run-44583f j15 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-44583f",
+   "src_job": "j15"
+  },
+  {
    "id": "b1S9mqXxEKc",
    "title": "Taboo",
    "artist": "Wande Coal",
@@ -1193,6 +1230,24 @@
    "agenda_title": "",
    "src_run": "run-175d",
    "src_job": "j21"
+  },
+  {
+   "id": "Yp9Bvu-qNeQ",
+   "title": "Particula",
+   "artist": "Major Lazer feat Nasty C, Ice Prince, Patoranking & Jidenna",
+   "score": 0.666,
+   "match": 0.773,
+   "mood": 0.592,
+   "semantic": 0.527,
+   "match_raw": 46.585,
+   "why": "♪ run-0e8c j23: “Get your life get your life little mama” ↔ run-0e8c j22 seat “- you see this #life, na smo smo” · match 0.77 · mood 0.59 · sem 0.53",
+   "line": "Get your life get your life little mama",
+   "via": "run-0e8c j22 seat “- you see this #life, na smo smo”",
+   "trigger": "- you see this #life, na smo smo",
+   "trigger_job": "j22",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j23"
   },
   {
    "id": "YoMEPM2HvtI",
@@ -1231,24 +1286,6 @@
    "src_job": "j15"
   },
   {
-   "id": "9oEGKZ_Hbx4",
-   "title": "Alakori",
-   "artist": "Falz Dice, Ailes",
-   "score": 0.656,
-   "match": 0.703,
-   "mood": 0.582,
-   "semantic": 0.637,
-   "match_raw": 46.311,
-   "why": "♪ run-0e8c j22: “Tele mi Im bout to make it rain” ↔ run-0e8c j21 seat “her laughter like rain on tin roofs.” · match 0.70 · mood 0.58 · sem 0.64",
-   "line": "Tele mi Im bout to make it rain",
-   "via": "run-0e8c j21 seat “her laughter like rain on tin roofs.”",
-   "trigger": "her laughter like rain on tin roofs.",
-   "trigger_job": "j21",
-   "agenda_title": "426. 360⁰",
-   "src_run": "run-0e8c",
-   "src_job": "j22"
-  },
-  {
    "id": "9410qCyQuJ4",
    "title": "AWAY",
    "artist": "Oxlade",
@@ -1265,24 +1302,6 @@
    "agenda_title": "204. hustle",
    "src_run": "run-143d69",
    "src_job": "j11"
-  },
-  {
-   "id": "PFPfxcvRshk",
-   "title": "23",
-   "artist": "Burna Boy",
-   "score": 0.635,
-   "match": 0.671,
-   "mood": 0.619,
-   "semantic": 0.579,
-   "match_raw": 44.175,
-   "why": "♪ run-0e8c j22: “the music make me feel i be jordan” ↔ run-0e8c j21 seat “Blood, chaos, screaming teenagers, like Jordan P” · match 0.67 · mood 0.62 · sem 0.58",
-   "line": "the music make me feel i be jordan",
-   "via": "run-0e8c j21 seat “Blood, chaos, screaming teenagers, like Jordan P”",
-   "trigger": "Blood, chaos, screaming teenagers, like Jordan Peele.",
-   "trigger_job": "j21",
-   "agenda_title": "426. 360⁰",
-   "src_run": "run-0e8c",
-   "src_job": "j22"
   },
   {
    "id": "iAbnEUA0wpA",
@@ -1393,16 +1412,16 @@
    "src_job": "j1"
   },
   {
-   "id": "so4dgTRaWFk",
-   "title": "Anybody",
-   "artist": "Burna Boy",
-   "score": 0.612,
-   "match": 0.875,
-   "mood": 0.7,
+   "id": "9wBeNVp5UZY",
+   "title": "Aii",
+   "artist": "Kizz Daniel",
+   "score": 0.611,
+   "match": 0.984,
+   "mood": 0.477,
    "semantic": 0,
-   "match_raw": 31.223,
-   "why": "♪ run-bd649b j12: “I look you dey laugh you gon gon gon gongongon” ↔ run-bd649b d: 626. laugh (626. laugh) · match 0.88 · mood 0.70 · sem 0.00",
-   "line": "I look you dey laugh you gon gon gon gongongon",
+   "match_raw": 35.12,
+   "why": "♪ run-bd649b j12: “when you laugh im finished” ↔ run-bd649b d: 626. laugh (626. laugh) · match 0.98 · mood 0.48 · sem 0.00",
+   "line": "when you laugh im finished",
    "via": "run-bd649b d: 626. laugh (626. laugh)",
    "trigger": "",
    "trigger_job": "",
@@ -1499,24 +1518,6 @@
    "agenda_title": "",
    "src_run": "run-ff3591",
    "src_job": "j23"
-  },
-  {
-   "id": "XjenB-EaqC4",
-   "title": "Beamer",
-   "artist": "Rema",
-   "score": 0.601,
-   "match": 0.694,
-   "mood": 0.565,
-   "semantic": 0.449,
-   "match_raw": 41.939,
-   "why": "♪ run-0bd7c0 j40: “Ooh yeah boys like you” ↔ run-0bd7c0 j40 story so far · match 0.69 · mood 0.57 · sem 0.45",
-   "line": "Ooh yeah boys like you",
-   "via": "run-0bd7c0 j40 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0bd7c0",
-   "src_job": "j40"
   }
  ]
 }
