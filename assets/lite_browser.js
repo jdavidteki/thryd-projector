@@ -59,6 +59,15 @@
     '#tburl:focus{border-color:#ffd76a}',
     '#tbgo{flex:0 0 auto;height:32px;padding:0 11px;border-radius:7px;background:#ffd76a;color:#111;border:1px solid #c9a227;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
     '#tbwrap{flex:1 1 auto;min-height:0;position:relative;background:#111}',
+    '#tbrelay{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;overflow:auto;background:#0e0d0b;color:#f3ebd9;padding:14px;gap:10px}',
+    '#tbrelay.on{display:flex}',
+    '#tbrelay .tbrelaymsg{margin:auto auto 0;font:700 16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#ffd76a;text-align:center}',
+    '#tbrelay .tbrelaysub{margin:0 auto auto;font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#c7bfa9;text-align:center;word-break:break-all}',
+    '#tbrelay .tbrelayhead{flex:0 0 auto}',
+    '#tbrelay .tbrelaytitle{font:700 15px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#ffd76a}',
+    '#tbrelay .tbrelayurl{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#c7bfa9;word-break:break-all}',
+    '#tbrelay .tbrelayshot{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(255,215,106,.2)}',
+    '#tbrelay .tbrelaytext{white-space:pre-wrap;font:500 12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e6dfd0}',
     '#tbframe{width:100%;height:100%;border:0;display:block;background:#fff}',
     '#tbfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;'
       + 'font:400 11px/1.3 ui-sans-serif,system-ui,sans-serif;color:#9a9384;background:rgba(0,0,0,.35);border-top:1px solid rgba(255,255,255,.06)}',
@@ -192,6 +201,7 @@
           mirrorEverHealthy = true;
           mirrorUndelivered = false;
         }
+        relayMirrorLive();
         return;
       }
       if(!mirrorEverHealthy && mirrorTarget) mirrorUndelivered = true;
@@ -265,6 +275,7 @@
     if(!shown || ev.origin !== shown || ev.data.type !== 'thryd-live-connection') return;
     mirrorChildAlive = Date.now();
     if(ev.data.state === 'connected'){
+      relayMirrorLive();
       mirrorHealthy = true;
       mirrorEverHealthy = true;
       mirrorBroken = false;
@@ -285,6 +296,139 @@
   document.addEventListener('visibilitychange', () => {
     if(document.visibilityState === 'visible') resumeMirrorWatch();
   });
+
+  // ---------- Vercel relay fallback (v785, Jesuye 29 Dec 2026 1:13 PM ET: "add vercel so it wakes you up and you process requests")
+  // The free Cloudflare mirror stays the main path. If the live mirror has not connected within a few
+  // seconds, the requested page is queued on the always-on Vercel relay, which wakes Chief of Staff;
+  // the box opens it in the live Chrome and posts back the final URL, title, text and a screenshot.
+  // The panel shows that result and keeps retrying the live mirror, switching back as soon as it connects.
+  const RELAY = 'https://thryd-browser-relay.vercel.app';
+  const RELAY_WAIT_MS = 6000;
+  let relayEl = null, relayTimer = null, relayPollTimer = null, relayId = '', relayKey = '', relayActive = false, relayShownFor = '';
+  let relayDownSince = 0;
+
+  function relayEnsureEl(){
+    if(relayEl || !box) return relayEl;
+    const wrap = document.getElementById('tbwrap');
+    if(!wrap) return null;
+    relayEl = document.createElement('div');
+    relayEl.id = 'tbrelay';
+    relayEl.setAttribute('aria-live', 'polite');
+    wrap.appendChild(relayEl);
+    return relayEl;
+  }
+  function relayHide(){
+    relayActive = false;
+    relayId = '';
+    relayKey = '';
+    clearTimeout(relayPollTimer); relayPollTimer = null;
+    if(relayEl){ relayEl.classList.remove('on'); relayEl.innerHTML = ''; }
+  }
+  function relayMirrorLive(){
+    // Called when the live mirror is confirmed connected: go back to the mirror.
+    relayDownSince = 0;
+    if(relayActive) relayHide();
+  }
+  function relayMsg(text, sub){
+    const el = relayEnsureEl();
+    if(!el) return;
+    el.classList.add('on');
+    el.innerHTML = '';
+    const m = document.createElement('div'); m.className = 'tbrelaymsg'; m.textContent = text;
+    el.appendChild(m);
+    if(sub){ const s = document.createElement('div'); s.className = 'tbrelaysub'; s.textContent = sub; el.appendChild(s); }
+  }
+  function relayRender(result){
+    const el = relayEnsureEl();
+    if(!el) return;
+    el.classList.add('on');
+    el.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'tbrelayhead';
+    const t = document.createElement('div'); t.className = 'tbrelaytitle'; t.textContent = result.title || result.final_url || '';
+    const u = document.createElement('div'); u.className = 'tbrelayurl'; u.textContent = result.final_url || '';
+    const note = document.createElement('div'); note.className = 'tbrelaysub'; note.textContent = 'snapshot from the live Chrome · switching back to the live mirror when it reconnects';
+    head.append(t, u, note);
+    el.appendChild(head);
+    if(result.screenshot){
+      const img = document.createElement('img'); img.className = 'tbrelayshot'; img.alt = result.title || 'page snapshot'; img.src = result.screenshot;
+      el.appendChild(img);
+    }
+    if(result.text){
+      const pre = document.createElement('div'); pre.className = 'tbrelaytext'; pre.textContent = result.text;
+      el.appendChild(pre);
+    }
+    if(result.final_url){
+      if(inp && document.activeElement !== inp) inp.value = result.final_url;
+      if(statEl) statEl.textContent = (result.title ? result.title + ' · ' : '') + result.final_url;
+    }
+  }
+  function relayPoll(id, key){
+    clearTimeout(relayPollTimer);
+    const started = Date.now();
+    const tick = async () => {
+      if(!relayActive || relayId !== id || relayKey !== key) return;
+      if(mirrorHealthy && shownMirror()){ relayMirrorLive(); return; }
+      try {
+        const r = await fetch(RELAY + '/api/status?id=' + encodeURIComponent(id) + '&t=' + Date.now(), {cache:'no-store'});
+        const d = await r.json();
+        if(!relayActive || relayId !== id) return;
+        if(d && d.status === 'done' && d.result){ relayRender(d.result); return; }
+        if(d && d.status === 'error'){
+          relayMsg('the engine could not open this page', (d.result && d.result.error) || '');
+          return;
+        }
+      } catch(e){}
+      if(Date.now() - started > 4 * 60 * 1000){ relayMsg('still waiting for the engine…', 'the live mirror keeps retrying'); }
+      relayPollTimer = setTimeout(tick, 3000);
+    };
+    relayPollTimer = setTimeout(tick, 1500);
+  }
+  async function relayEnqueue(action, url){
+    const key = action + '|' + (url || '');
+    if(relayActive && relayKey === key && relayId) return;
+    relayActive = true;
+    relayKey = key;
+    relayId = '';
+    relayMsg('waking the engine…', url || '');
+    try {
+      const r = await fetch(RELAY + '/api/enqueue', {
+        method: 'POST',
+        headers: {'Content-Type': 'text/plain'},
+        body: JSON.stringify({url: url || '', action: action || 'goto', client: 'projector-panel'}),
+      });
+      const d = await r.json();
+      if(!relayActive || relayKey !== key) return;
+      if(d && d.ok && d.id){ relayId = d.id; relayPoll(d.id, key); }
+      else relayMsg('waking the engine…', 'relay busy, retrying');
+    } catch(e){
+      if(relayActive && relayKey === key) relayMsg('waking the engine…', 'relay unreachable, retrying');
+    }
+  }
+  function relayCurrentTarget(){
+    return mirrorTarget || ((hIdx >= 0 && hist[hIdx]) || '') || DEFAULT_URL;
+  }
+  function relayTick(){
+    if(!mirrorPanelOpen() || browserMode !== 'live'){ if(relayActive) relayHide(); return; }
+    if(!liveFrameActive) return;
+    if(mirrorHealthy && shownMirror()){ relayMirrorLive(); return; }
+    const down = mirrorBroken || !mirrorHealthy;
+    if(!down) return;
+    if(!relayDownSince) relayDownSince = Date.now();
+    if(Date.now() - relayDownSince < RELAY_WAIT_MS) return;
+    const target = relayCurrentTarget();
+    if(!/^https?:\/\//i.test(target)) return;
+    if(relayActive && relayKey === 'goto|' + target) return;
+    relayEnqueue('goto', target);
+  }
+  function relayStartTimer(){
+    clearInterval(relayTimer);
+    relayDownSince = Date.now();
+    relayTimer = setInterval(relayTick, 1500);
+  }
+  function relayStopTimer(){
+    clearInterval(relayTimer); relayTimer = null;
+    relayHide();
+  }
   refreshMirrorUrl();
   let browserVol = 0.7;
   let lastNonZeroVol = 0.7;
@@ -610,6 +754,9 @@
         }
         frame.src = mirrorSrc;
       }
+    }
+    if(relayActive && browserMode === 'live' && /^https?:\/\//i.test(target) && !(mirrorHealthy && shownMirror())){
+      relayEnqueue('goto', target);
     }
     if(extA) extA.href = target;
     if(statEl) statEl.textContent = target;
@@ -1103,6 +1250,7 @@
     box.classList.add('on');
     if(btn) btn.classList.add('active');
     if(!mirrorPollTimer) startMirrorWatch();
+    relayStartTimer();
     applyPos();
     placeDrawer();
     if(url){
@@ -1119,6 +1267,7 @@
 
   function close(){
     stopMirrorWatch();
+    relayStopTimer();
     closeHistory();
     if(box) box.classList.remove('on');
     if(btn) btn.classList.remove('active');
