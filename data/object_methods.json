@@ -35271,7 +35271,7 @@
     ],
     "text": "hide(what: Thing)"
    },
-   "receiver_class": "Thing",
+   "receiver_class": "Manner",
    "prior": [
     {
      "id": "seniorboys.hide",
@@ -52241,12 +52241,12 @@
      "tweets": [],
      "consequence": "What just happened: Down one flight, the junior boys are crowded around a whiteboard propped on the stairs, arguing over what to add next to their elevator shortcut plan.",
      "consequence_job": "j61",
-     "resolved": "juniorboys.receives(what=howimetyourmotger:Thing) from j60",
+     "resolved": "juniorboys.receives(what=comicbookstore:Thing) from j60",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "howimetyourmotger",
+       "instance": "comicbookstore",
        "from_run": "run-6fb0c0",
        "from_job": "j60",
        "source": "typed"
@@ -66842,7 +66842,7 @@
     ],
     "text": "love(what: Thing)"
    },
-   "receiver_class": "Thing",
+   "receiver_class": "Manner",
    "prior": [
     {
      "id": "temptation.love",
@@ -70718,7 +70718,7 @@
     ],
     "text": "tucks(what: Thing)"
    },
-   "receiver_class": "Thing",
+   "receiver_class": "Manner",
    "prior": [
     {
      "id": "juniorboys.tucks",
@@ -73023,11 +73023,13 @@
    "method": "set",
    "args": [
     "collect",
-    "omo"
+    "omo",
+    "kemi"
    ],
    "runs": [
     "run-b9b963",
-    "run-d290"
+    "run-d290",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-b9b963",
@@ -73037,8 +73039,29 @@
     "emoji": "♟️",
     "at": "2026-12-08T01:41:59-05:00"
    },
-   "calls": 1,
+   "calls": 2,
    "titles": [
+    {
+     "title": "woman.set(kemi)",
+     "emoji": "🪞",
+     "arg": "kemi",
+     "run": "run-6fb0c0",
+     "job": "j111",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j111): “kemi · tobi · the woman · the uber driver” · “don’t you wish your caretakers hadn’t cut corners?” · “i don forget wetin i dey tok” · “#cleacky - clear”.",
+     "consequence_job": "j112",
+     "resolved": "woman.set(what=alcohol:Thing) from j111",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "alcohol",
+       "from_run": "run-6fb0c0",
+       "from_job": "j111",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "woman.set(omo)",
      "emoji": "🦡",
@@ -73104,35 +73127,35 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "car.set",
+     "title": "car.set(poc)",
+     "run": "run-6fb0c0",
+     "job": "j108",
+     "at": "2026-12-29T04:24:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.set",
+     "title": "juniorboys.set(shake)",
+     "run": "run-6fb0c0",
+     "job": "j105",
+     "at": "2026-12-29T03:44:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nmf.set",
+     "title": "nmf.set(nnb)",
+     "run": "run-6fb0c0",
+     "job": "j104",
+     "at": "2026-12-29T03:17:09-05:00",
+     "why": "same method"
+    },
+    {
      "id": "yorubbbygehinny.set",
-     "title": "yorubbbygehinny.set(nigeria)",
-     "run": "run-d290",
-     "job": "j28",
-     "at": "2026-12-23T10:15:25-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oyinboman.set",
-     "title": "oyinboman.set(wonderful)",
-     "run": "run-d290",
-     "job": "j27",
-     "at": "2026-12-23T09:39:08-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "king.set",
-     "title": "king.set(pain)",
-     "run": "run-d290",
-     "job": "j26",
-     "at": "2026-12-23T09:00:45-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "pain.set",
-     "title": "pain.set(understand)",
-     "run": "run-d290",
-     "job": "j25",
-     "at": "2026-12-23T08:47:38-05:00",
+     "title": "yorubbbygehinny.set(newyork)",
+     "run": "run-6fb0c0",
+     "job": "j103",
+     "at": "2026-12-29T02:52:22-05:00",
      "why": "same method"
     }
    ],
@@ -100889,7 +100912,8 @@
    "args": [
     "cooler",
     "yorubbbygehinny",
-    "bowl"
+    "bowl",
+    "family"
    ],
    "runs": [
     "run-6fb0c0"
@@ -100902,8 +100926,29 @@
     "emoji": "🦍",
     "at": "2026-12-24T07:34:39-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "temptation.interactwith(family)",
+     "emoji": "🪬",
+     "arg": "family",
+     "run": "run-6fb0c0",
+     "job": "j111",
+     "tweets": [],
+     "consequence": "Where things stand: Everyone is where the last card left them.",
+     "consequence_job": "j112",
+     "resolved": "temptation.interactwith(what=alcohol:Thing) from j111",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "alcohol",
+       "from_run": "run-6fb0c0",
+       "from_job": "j111",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "temptation.interactwith(bowl)",
      "emoji": "🐜",
@@ -100985,35 +101030,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "temptation.interactwith",
-     "title": "temptation.interactwith(yorubbbygehinny)",
+     "id": "oyinboman.interactwith",
+     "title": "oyinboman.interactwith(temptation)",
      "run": "run-6fb0c0",
-     "job": "j45",
-     "at": "2026-12-25T15:48:51-05:00",
+     "job": "j108",
+     "at": "2026-12-29T04:24:37-05:00",
      "why": "same method"
     },
     {
-     "id": "yorubbbygehinny.interactwith",
-     "title": "yorubbbygehinny.interactwith(temptation)",
+     "id": "pastor.interactwith",
+     "title": "pastor.interactwith(temptation)",
      "run": "run-6fb0c0",
-     "job": "j39",
-     "at": "2026-12-25T06:01:02-05:00",
+     "job": "j107",
+     "at": "2026-12-29T04:15:28-05:00",
      "why": "same method"
     },
     {
-     "id": "name.interactwith",
-     "title": "name.interactwith(temptation)",
+     "id": "world.interactwith",
+     "title": "world.interactwith(oyinboman)",
      "run": "run-6fb0c0",
-     "job": "j38",
-     "at": "2026-12-25T05:50:52-05:00",
+     "job": "j106",
+     "at": "2026-12-29T04:01:47-05:00",
      "why": "same method"
     },
     {
-     "id": "market.interactwith",
-     "title": "market.interactwith(fantasy_liberty)",
+     "id": "abeokutakodes.interactwith",
+     "title": "abeokutakodes.interactwith(temptation)",
      "run": "run-6fb0c0",
-     "job": "j36",
-     "at": "2026-12-24T08:33:55-05:00",
+     "job": "j90",
+     "at": "2026-12-28T18:42:48-05:00",
      "why": "same method"
     }
    ],
@@ -105564,12 +105609,12 @@
      "tweets": [],
      "consequence": "What just happened: Down one flight, the junior boys are crowded around a whiteboard propped on the stairs, arguing over what to add next to their elevator shortcut plan.",
      "consequence_job": "j61",
-     "resolved": "add.rest(what=howimetyourmotger:Thing) from j60",
+     "resolved": "add.rest(what=comicbookstore:Thing) from j60",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "howimetyourmotger",
+       "instance": "comicbookstore",
        "from_run": "run-6fb0c0",
        "from_job": "j60",
        "source": "typed"
@@ -110933,6 +110978,192 @@
    "faded": true,
    "last_run": "run-6fb0c0"
   },
+  "cleacky.appear": {
+   "object": "cleacky",
+   "method": "appear",
+   "args": [
+    "clear"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j111",
+    "card": "w111",
+    "title": "cleacky.appear(clear)",
+    "emoji": "📋",
+    "at": "2026-12-29T07:48:01-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "cleacky.appear(clear)",
+     "emoji": "📋",
+     "arg": "clear",
+     "run": "run-6fb0c0",
+     "job": "j111",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j111): “kemi · tobi · the woman · the uber driver” · “don’t you wish your caretakers hadn’t cut corners?” · “i don forget wetin i dey tok” · “#cleacky - clear”.",
+     "consequence_job": "j112",
+     "resolved": "cleacky.appear(what=alcohol:Thing) from j111",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "alcohol",
+       "from_run": "run-6fb0c0",
+       "from_job": "j111",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "clear",
+      "first_run": "run-fa5946",
+      "first_job": "j23"
+     }
+    ],
+    "text": "appear(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "temptation.appear",
+     "title": "temptation.appear(bta)",
+     "run": "run-6fb0c0",
+     "job": "j67",
+     "at": "2026-12-27T09:48:26-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "juniorboys.appear",
+     "title": "juniorboys.appear(somasalt)",
+     "run": "run-6fb0c0",
+     "job": "j65",
+     "at": "2026-12-27T09:08:54-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.appear",
+     "title": "temptation.appear(bosss)",
+     "run": "run-6fb0c0",
+     "job": "j64",
+     "at": "2026-12-27T05:32:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oxlade.appear",
+     "title": "oxlade.appear(seniorgehs)",
+     "run": "run-6fb0c0",
+     "job": "j57",
+     "at": "2026-12-27T00:41:27-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": true,
+   "last_run": "run-6fb0c0"
+  },
+  "forget.receives": {
+   "object": "forget",
+   "method": "receives",
+   "args": [
+    "temptation.acknowledge"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j111",
+    "card": "w111",
+    "title": "forget.receives(temptation.acknowledge)",
+    "emoji": "🧊",
+    "at": "2026-12-29T07:48:01-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "forget.receives(temptation.acknowledge)",
+     "emoji": "🧊",
+     "arg": "temptation.acknowledge",
+     "run": "run-6fb0c0",
+     "job": "j111",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j111): “kemi · tobi · the woman · the uber driver” · “don’t you wish your caretakers hadn’t cut corners?” · “i don forget wetin i dey tok” · “#cleacky - clear”.",
+     "consequence_job": "j112",
+     "resolved": "forget.receives(what=alcohol:Thing) from j111",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "alcohol",
+       "from_run": "run-6fb0c0",
+       "from_job": "j111",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "temptationacknowledge",
+      "first_run": "run-6fb0c0",
+      "first_job": "j42"
+     }
+    ],
+    "text": "receives(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "abeokutakodes.receives",
+     "title": "abeokutakodes.receives(temptation.anyway)",
+     "run": "run-6fb0c0",
+     "job": "j110",
+     "at": "2026-12-29T07:29:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(abeokutakodes.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j108",
+     "at": "2026-12-29T04:24:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(temptation.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j107",
+     "at": "2026-12-29T04:15:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "name.receives",
+     "title": "name.receives(temptation.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j106",
+     "at": "2026-12-29T04:01:47-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": true,
+   "last_run": "run-6fb0c0"
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -115741,11 +115972,13 @@
   ],
   "cleacky": [
    "cleacky.set",
-   "cleacky.rest"
+   "cleacky.rest",
+   "cleacky.appear"
   ],
   "cleacky_44583f": [
    "cleacky.set",
-   "cleacky.rest"
+   "cleacky.rest",
+   "cleacky.appear"
   ],
   "cleaner": [
    "cleaner.lift"
@@ -115840,11 +116073,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "cup.setname",
+   "person.rest"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -115918,10 +116151,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "person.rest",
    "cup.setname",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "person.rest"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -115936,10 +116169,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
    "cooler_subject_third.hears",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -116394,7 +116627,8 @@
    "person.rest"
   ],
   "forget": [
-   "forget.give"
+   "forget.give",
+   "forget.receives"
   ],
   "forgive": [
    "forgive.oloriburuku"
@@ -117347,9 +117581,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -121995,6 +122229,8 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "forget.receives",
+     "cleacky.appear",
      "car.set",
      "man.rest",
      "abeokutakodes.hears",
@@ -122116,6 +122352,7 @@
      "safe.set",
      "yorubbbygehinny.receives",
      "man.receives",
+     "woman.set",
      "juniorboys.interactwith",
      "oyinboman.interactwith",
      "goldman.love",
@@ -135449,6 +135686,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "forget.receives",
+     "cleacky.appear",
      "car.set",
      "man.rest",
      "abeokutakodes.hears",
@@ -135570,6 +135809,7 @@
      "safe.set",
      "yorubbbygehinny.receives",
      "man.receives",
+     "woman.set",
      "juniorboys.interactwith",
      "oyinboman.interactwith",
      "goldman.love",
@@ -138611,6 +138851,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "forget.receives",
+     "cleacky.appear",
      "car.set",
      "man.rest",
      "abeokutakodes.hears",
@@ -138732,6 +138974,7 @@
      "safe.set",
      "yorubbbygehinny.receives",
      "man.receives",
+     "woman.set",
      "juniorboys.interactwith",
      "oyinboman.interactwith",
      "goldman.love",
@@ -146517,6 +146760,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "forget.receives",
+     "cleacky.appear",
      "car.set",
      "man.rest",
      "abeokutakodes.hears",
@@ -146638,6 +146883,7 @@
      "safe.set",
      "yorubbbygehinny.receives",
      "man.receives",
+     "woman.set",
      "juniorboys.interactwith",
      "oyinboman.interactwith",
      "goldman.love",
@@ -146937,6 +147183,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "forget.receives",
+     "cleacky.appear",
      "car.set",
      "man.rest",
      "abeokutakodes.hears",
@@ -147058,6 +147306,7 @@
      "safe.set",
      "yorubbbygehinny.receives",
      "man.receives",
+     "woman.set",
      "juniorboys.interactwith",
      "oyinboman.interactwith",
      "goldman.love",
@@ -157178,6 +157427,8 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "forget.receives",
+     "cleacky.appear",
      "car.set",
      "man.rest",
      "abeokutakodes.hears",
@@ -157299,6 +157550,7 @@
      "safe.set",
      "yorubbbygehinny.receives",
      "man.receives",
+     "woman.set",
      "juniorboys.interactwith",
      "oyinboman.interactwith",
      "goldman.love",
@@ -160203,6 +160455,7 @@
     "goldman.love",
     "oyinboman.interactwith",
     "juniorboys.interactwith",
+    "woman.set",
     "man.receives",
     "yorubbbygehinny.receives",
     "safe.set",
@@ -160323,7 +160576,9 @@
     "nmf.set",
     "abeokutakodes.hears",
     "man.rest",
-    "car.set"
+    "car.set",
+    "cleacky.appear",
+    "forget.receives"
    ]
   },
   "run-788e05": {
@@ -163993,6 +164248,7 @@
     "goldman.love",
     "oyinboman.interactwith",
     "juniorboys.interactwith",
+    "woman.set",
     "man.receives",
     "yorubbbygehinny.receives",
     "safe.set",
@@ -164113,7 +164369,9 @@
     "nmf.set",
     "abeokutakodes.hears",
     "man.rest",
-    "car.set"
+    "car.set",
+    "cleacky.appear",
+    "forget.receives"
    ],
    "runs": [
     "run-6fb0c0"
@@ -170271,7 +170529,8 @@
   ],
   "cleacky": [
    "cleacky.set",
-   "cleacky.rest"
+   "cleacky.rest",
+   "cleacky.appear"
   ],
   "cleaner": [
    "cleaner.lift"
@@ -170621,7 +170880,8 @@
    "football.love"
   ],
   "forget": [
-   "forget.give"
+   "forget.give",
+   "forget.receives"
   ],
   "forgive": [
    "forgive.oloriburuku"
@@ -173200,6 +173460,7 @@
    "become",
    "bowl",
    "car",
+   "cleacky",
    "clone",
    "close",
    "club",
@@ -173212,6 +173473,7 @@
    "endsars",
    "family",
    "fantasy_liberty",
+   "forget",
    "friend",
    "fstt",
    "funke",
@@ -174109,5 +174371,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-29T07:47:57-05:00"
+ "updated": "2026-12-29T07:52:00-05:00"
 }
