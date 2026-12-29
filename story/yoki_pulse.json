@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-0e8c",
- "job": "j24",
- "card": "w24",
- "sig": "ca7a2ad445aa",
- "generated": "2026-12-29T12:47:45-0500",
+ "job": "j25",
+ "card": "w25",
+ "sig": "36d5fe5477f7",
+ "generated": "2026-12-29T13:23:36-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-0e8c",
-   "job": "j24",
-   "card": "w24",
+   "job": "j25",
+   "card": "w25",
    "weight": 1.0,
-   "n_mood": 12,
-   "activity": "2026-12-29T12:47:30-0500",
+   "n_mood": 13,
+   "activity": "2026-12-29T13:23:26-0500",
    "path": "/workspace/run-0e8c",
    "live": true
   },
@@ -344,13 +344,33 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: the lines that landed (j23): “banky dey len [[bow]] for [[when]] i dey!” · “With an easy smile on his face, he [[started]] towards…” · “[[isl]] - i laughed so [[hard]]” · “[[upandan]] - click the job you want” · “[[tyg]]",
+  "story": "What just happened: the lines that landed (j24): “[[sbk]] — #seniorboys - prime time like baba keke” · “As we move forward, Thryd invites exploration, creativity” · “but ok, fine. we will vote tomorrow” · “ooouuu africariyoki to the world! ",
   "place": "",
-  "problem": "Now: the gap they leave: j23 lands beside j22's “den daz not good [[enyf]] [[because]] na”; what connects them is yours to decide.",
+  "problem": "Now: the gap they leave: j24 lands beside j23's “#bta - blame the a.i! we didn't need to [[pai]]”; what connects them is yours to decide.",
   "s": "outside",
   "d": "fear (812. fear)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j24",
+    "line": "[[sbk]] — #seniorboys - prime time like baba keke",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j24",
+    "line": "As we move forward, Thryd invites exploration, creativity",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j24",
+    "line": "but ok, fine. we will vote tomorrow",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j24",
+    "line": "ooouuu africariyoki to the world! haha",
+    "run": "run-0e8c"
+   },
    {
     "job": "j23",
     "line": "-- banky dey len [[bow]] for [[when]] i dey!",
@@ -370,55 +390,35 @@
     "job": "j23",
     "line": "[[upandan]] - click the job you want",
     "run": "run-0e8c"
-   },
-   {
-    "job": "j23",
-    "line": "[[tyg]] - daz what #thryd does!",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j23",
-    "line": "[[ijbui]] - .slap() function daz",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j23",
-    "line": "Pastor AY: The people of this world…",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j23",
-    "line": "#bta - blame the a.i! we didn't need to [[pai]]",
-    "run": "run-0e8c"
    }
   ],
   "consequences": [],
   "terms": [
-   "daz",
-   "dey",
-   "banky",
-   "bow",
-   "smile",
-   "face",
-   "isl",
-   "pastor",
+   "world",
    "mama",
-   "na",
-   "len",
-   "easy",
-   "started",
-   "towards",
-   "laughed",
-   "hard"
+   "sbk",
+   "baba",
+   "vote",
+   "_time",
+   "daz",
+   "seniorboys",
+   "prime",
+   "time",
+   "keke",
+   "move",
+   "forward",
+   "invites",
+   "exploration",
+   "creativity"
   ],
   "mood": {
    "vector": {
-    "tension": 0.577,
-    "joy": 0.577,
+    "tension": 0.5,
+    "joy": 0.5,
     "sorrow": 0.0,
     "hope": 0.0,
-    "humour": 0.577,
-    "energy": 0.0
+    "humour": 0.5,
+    "energy": 0.5
    },
    "source": "unknown (no vec_ keys)",
    "lexicon_hits": {
@@ -429,13 +429,16 @@
      "smile"
     ],
     "humour": [
-     "laughter"
+     "haha"
+    ],
+    "energy": [
+     "move"
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w24_mood.json"
+   "note": "run/w25_mood.json"
   },
-  "semantic_query": "Now: the gap they leave: j23 lands beside j22's “den daz not good [[enyf]] [[because]] na”; what connects them is yours to decide. -- banky dey len [[bow]] for [[when]] i dey! With an easy smile on his face, he started towards… [[isl]] - i laughed so [[hard]] [[upandan]] - click the job you want"
+  "semantic_query": "Now: the gap they leave: j24 lands beside j23's “#bta - blame the a.i! we didn't need to [[pai]]”; what connects them is yours to decide. [[sbk]] — #seniorboys - prime time like baba keke As we move forward, Thryd invites exploration, creativity but ok, fine. we will vote tomorrow ooouuu africariyoki to the world! haha"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -636,6 +639,24 @@
    "src_job": "j17"
   },
   {
+   "id": "BKtUjHzyeys",
+   "title": "Fall In Love",
+   "artist": "D’banj",
+   "score": 0.822,
+   "match": 0.999,
+   "mood": 0.817,
+   "semantic": 0.473,
+   "match_raw": 74.128,
+   "why": "♪ run-0e8c j25: “Eh mama eh mama eh mama” ↔ run-0e8c j24 thryd.interactwith(mama) 🧸 · match 1.00 · mood 0.82 · sem 0.47",
+   "line": "Eh mama eh mama eh mama",
+   "via": "run-0e8c j24 thryd.interactwith(mama) 🧸",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-0e8c",
+   "src_job": "j25"
+  },
+  {
    "id": "oy9-4SpaYoY",
    "title": "For Instance",
    "artist": "2Face",
@@ -724,24 +745,6 @@
    "agenda_title": "510. flirting in pidgin",
    "src_run": "run-fa5946",
    "src_job": "j54"
-  },
-  {
-   "id": "pubKdUVo3L0",
-   "title": "Daz How Star Do",
-   "artist": "Skiibii ft Falz, Teni, DJ Neptune",
-   "score": 0.785,
-   "match": 1.0,
-   "mood": 0.645,
-   "semantic": 0.496,
-   "match_raw": 99.404,
-   "why": "♪ run-0e8c j24: “Daz how star do” ↔ run-0e8c j24 story so far · match 1.00 · mood 0.65 · sem 0.50",
-   "line": "Daz how star do",
-   "via": "run-0e8c j24 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0e8c",
-   "src_job": "j24"
   },
   {
    "id": "jcD9olHl_XE",
@@ -906,6 +909,24 @@
    "src_job": "j17"
   },
   {
+   "id": "pQK4KpophPo",
+   "title": "Beautiful Onyinye",
+   "artist": "P-square",
+   "score": 0.755,
+   "match": 1.0,
+   "mood": 0.588,
+   "semantic": 0.431,
+   "match_raw": 74.169,
+   "why": "♪ run-0e8c j25: “Mama mama let me see you” ↔ run-0e8c j24 thryd.interactwith(mama) 🧸 · match 1.00 · mood 0.59 · sem 0.43",
+   "line": "Mama mama let me see you",
+   "via": "run-0e8c j24 thryd.interactwith(mama) 🧸",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-0e8c",
+   "src_job": "j25"
+  },
+  {
    "id": "sz5EhyESHR8",
    "title": "If Love Is A Crime",
    "artist": "2face",
@@ -1030,6 +1051,24 @@
    "agenda_title": "524. still baba keke?",
    "src_run": "run-b70200",
    "src_job": "j11"
+  },
+  {
+   "id": "qEEsc8j-FVI",
+   "title": "Reckless",
+   "artist": "Wizkid",
+   "score": 0.728,
+   "match": 0.814,
+   "mood": 0.734,
+   "semantic": 0.551,
+   "match_raw": 60.345,
+   "why": "♪ run-0e8c j25: “im on the move no be keke now everybody askin for me o” ↔ run-0e8c j24 seat “[[sbk]] — #seniorboys - prime time like baba kek” · match 0.81 · mood 0.73 · sem 0.55",
+   "line": "im on the move no be keke now everybody askin for me o",
+   "via": "run-0e8c j24 seat “[[sbk]] — #seniorboys - prime time like baba kek”",
+   "trigger": "[[sbk]] — #seniorboys - prime time like baba keke",
+   "trigger_job": "j24",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j25"
   },
   {
    "id": "j5KHNguba7U",
@@ -1446,24 +1485,6 @@
    "src_job": "j118"
   },
   {
-   "id": "MPlSogWaCOQ",
-   "title": "Hypocrite",
-   "artist": "Falz",
-   "score": 0.603,
-   "match": 0.639,
-   "mood": 0.611,
-   "semantic": 0.525,
-   "match_raw": 63.47,
-   "why": "♪ run-0e8c j24: “Pastor wey dey do like say he no be sinner” ↔ run-0e8c j23 seat “Pastor AY: The people of this world…” · match 0.64 · mood 0.61 · sem 0.52",
-   "line": "Pastor wey dey do like say he no be sinner",
-   "via": "run-0e8c j23 seat “Pastor AY: The people of this world…”",
-   "trigger": "Pastor AY: The people of this world…",
-   "trigger_job": "j23",
-   "agenda_title": "426. 360⁰",
-   "src_run": "run-0e8c",
-   "src_job": "j24"
-  },
-  {
    "id": "s6stHyWHt1U",
    "title": "Imagine That",
    "artist": "Styl-Plus",
@@ -1498,24 +1519,6 @@
    "agenda_title": "",
    "src_run": "run-0bd7c0",
    "src_job": "j40"
-  },
-  {
-   "id": "mrDFizMiNVw",
-   "title": "What If I Say",
-   "artist": "Fireboy DML",
-   "score": 0.596,
-   "match": 0.503,
-   "mood": 0.867,
-   "semantic": 0.512,
-   "match_raw": 40.45,
-   "why": "♪ run-ff3591 j23: “Now oh” ↔ run-ff3591 j22 seat “#bta - ok, i want to hammer now” · match 0.50 · mood 0.87 · sem 0.51",
-   "line": "Now oh",
-   "via": "run-ff3591 j22 seat “#bta - ok, i want to hammer now”",
-   "trigger": "#bta - ok, i want to hammer now",
-   "trigger_job": "j22",
-   "agenda_title": "326. what the arts can see",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
   }
  ]
 }
