@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j107",
- "card": "w107",
- "sig": "bd547e70d45e",
- "generated": "2026-12-29T04:02:13-0500",
+ "job": "j108",
+ "card": "w108",
+ "sig": "2445d74487c7",
+ "generated": "2026-12-29T04:15:55-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j107",
-   "card": "w107",
+   "job": "j108",
+   "card": "w108",
    "weight": 1.0,
-   "n_mood": 95,
-   "activity": "2026-12-29T04:02:12-0500",
+   "n_mood": 96,
+   "activity": "2026-12-29T04:15:47-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,28 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: You're on Jerry's couch when the stranger knocks, flowers in one hand and an envelope in the other, and it turns out he doesn't want the headphones for himself. Kramer and George are at it again on the sidewalk outside M",
+  "story": "What just happened: You're still standing between George and Kramer on the sidewalk outside Monk's when a pastor in a grey suit steps off the bus from the church office uptown, takes one look at the two grown men tugging on a pair of headph",
   "place": "",
-  "problem": "Now: Now you are the one holding the headphones, and it's your turn to be tempted.",
+  "problem": "Now: Now the kid only wants the headphones to have something to give her anyway, and George smells an opening.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j107",
+    "line": "Pastor AY: Go tell it on the mountain!",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j107",
+    "line": "#oyinboman -- absolootely!!",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j107",
+    "line": "#oyinboman - 🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j106",
     "line": "i can’t wait to give you the world too",
@@ -365,55 +380,43 @@
     "job": "j106",
     "line": "#oyinboman — dem neva hear anytin at all!",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j105",
-    "line": "Anyway, we see two people: one older man and one younger man.",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j105",
-    "line": "#juniorboys - oya shake body!",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j105",
-    "line": "#juniorboys - make una fight",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
-   "pls",
+   "oyinboman",
    "temptation",
    "give",
+   "pastor",
+   "pls",
+   "george",
    "headphones",
-   "juniorboys",
-   "una",
-   "world",
-   "name",
-   "oyinboman",
    "now",
-   "man",
-   "shove",
-   "_dance",
-   "cant",
-   "wait",
-   "jol"
+   "anyway",
+   "stranger",
+   "office",
+   "ay",
+   "tell",
+   "mountain",
+   "absolootely",
+   "receives"
   ],
   "mood": {
    "vector": {
-    "tension": 0.447,
+    "tension": 0.408,
     "joy": 0.0,
     "sorrow": 0.0,
     "hope": 0.0,
-    "humour": 0.0,
-    "energy": 0.894
+    "humour": 0.408,
+    "energy": 0.816
    },
    "source": "unknown (no vec_ keys)",
    "lexicon_hits": {
     "tension": [
      "fight"
+    ],
+    "humour": [
+     "laughing"
     ],
     "energy": [
      "shake",
@@ -421,9 +424,9 @@
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w107_mood.json"
+   "note": "run/w108_mood.json"
   },
-  "semantic_query": "Now: Now you are the one holding the headphones, and it's your turn to be tempted. i can’t wait to give you the world too #thryd[[jol]] - give him anada slap pls! #tmisu - pls una own no go spoil o - sir, pls is your name @officialpbat?"
+  "semantic_query": "Now: Now the kid only wants the headphones to have something to give her anyway, and George smells an opening. Pastor AY: Go tell it on the mountain! #oyinboman -- absolootely!! #oyinboman - 🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣🤣 i can’t wait to give you the world too"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -606,22 +609,22 @@
    "src_job": "j17"
   },
   {
-   "id": "1_bq1F9hV8g",
-   "title": "ARA",
-   "artist": "Brymo",
-   "score": 0.824,
+   "id": "0q4KRlPcnN4",
+   "title": "Risky",
+   "artist": "Davido ft. Popcaan",
+   "score": 0.823,
    "match": 1.0,
-   "mood": 0.896,
-   "semantic": 0.399,
-   "match_raw": 52.992,
-   "why": "♪ run-6fb0c0 j107: “Just make a move say baby pls be mine” ↔ run-6fb0c0 j106 seat “#thryd[[jol]] - give him anada slap pls!” · match 1.00 · mood 0.90 · sem 0.40",
-   "line": "Just make a move say baby pls be mine",
-   "via": "run-6fb0c0 j106 seat “#thryd[[jol]] - give him anada slap pls!”",
-   "trigger": "#thryd[[jol]] - give him anada slap pls!",
-   "trigger_job": "j106",
+   "mood": 0.811,
+   "semantic": 0.481,
+   "match_raw": 48.303,
+   "why": "♪ run-6fb0c0 j108: “Call the pastor” ↔ run-6fb0c0 j107 seat “Pastor AY: Go tell it on the mountain!” · match 1.00 · mood 0.81 · sem 0.48",
+   "line": "Call the pastor",
+   "via": "run-6fb0c0 j107 seat “Pastor AY: Go tell it on the mountain!”",
+   "trigger": "Pastor AY: Go tell it on the mountain!",
+   "trigger_job": "j107",
    "agenda_title": "607. orishirishi",
    "src_run": "run-6fb0c0",
-   "src_job": "j107"
+   "src_job": "j108"
   },
   {
    "id": "ij3phecS9gY",
@@ -640,24 +643,6 @@
    "agenda_title": "",
    "src_run": "run-2716",
    "src_job": "j17"
-  },
-  {
-   "id": "DLdXLiU4M0Y",
-   "title": "Pepper Dem Gang",
-   "artist": "olamide ft davolee",
-   "score": 0.813,
-   "match": 0.814,
-   "mood": 0.981,
-   "semantic": 0.645,
-   "match_raw": 43.134,
-   "why": "♪ run-6fb0c0 j107: “Oya give dem oya give dem” ↔ run-6fb0c0 j106 seat “i can’t wait to give you the world too” · match 0.81 · mood 0.98 · sem 0.64",
-   "line": "Oya give dem oya give dem",
-   "via": "run-6fb0c0 j106 seat “i can’t wait to give you the world too”",
-   "trigger": "i can’t wait to give you the world too",
-   "trigger_job": "j106",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j107"
   },
   {
    "id": "oy9-4SpaYoY",
@@ -784,24 +769,6 @@
    "agenda_title": "1222. most of romance is reaching, right?",
    "src_run": "run-cf203b",
    "src_job": "j34"
-  },
-  {
-   "id": "WBlz7Y5RpXY",
-   "title": "Electricity",
-   "artist": "Pheelz x Davido",
-   "score": 0.779,
-   "match": 0.782,
-   "mood": 0.934,
-   "semantic": 0.618,
-   "match_raw": 41.43,
-   "why": "♪ run-6fb0c0 j107: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.78 · mood 0.93 · sem 0.62",
-   "line": "Beautiful temptation tation",
-   "via": "run-6fb0c0 d: temptation (124. temptation)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j107"
   },
   {
    "id": "PlL23GFOCZo",
@@ -984,6 +951,24 @@
    "src_job": "j28"
   },
   {
+   "id": "WBlz7Y5RpXY",
+   "title": "Electricity",
+   "artist": "Pheelz x Davido",
+   "score": 0.742,
+   "match": 0.809,
+   "mood": 0.873,
+   "semantic": 0.479,
+   "match_raw": 39.06,
+   "why": "♪ run-6fb0c0 j108: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.81 · mood 0.87 · sem 0.48",
+   "line": "Beautiful temptation tation",
+   "via": "run-6fb0c0 d: temptation (124. temptation)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j108"
+  },
+  {
    "id": "1kU5BzdfDfg",
    "title": "Higher",
    "artist": "Tems",
@@ -1056,6 +1041,24 @@
    "src_job": "j11"
   },
   {
+   "id": "lta5go9P-go",
+   "title": "FEM",
+   "artist": "Davido",
+   "score": 0.729,
+   "match": 0.816,
+   "mood": 0.872,
+   "semantic": 0.412,
+   "match_raw": 39.416,
+   "why": "♪ run-6fb0c0 j108: “dem go tell me who dey give them mind give them mind” ↔ run-6fb0c0 j108 📖 problem · match 0.82 · mood 0.87 · sem 0.41",
+   "line": "dem go tell me who dey give them mind give them mind",
+   "via": "run-6fb0c0 j108 📖 problem",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j108"
+  },
+  {
    "id": "j5KHNguba7U",
    "title": "Gaga Shuffle",
    "artist": "2baba",
@@ -1092,24 +1095,6 @@
    "src_job": "j11"
   },
   {
-   "id": "0q4KRlPcnN4",
-   "title": "Risky",
-   "artist": "Davido ft. Popcaan",
-   "score": 0.719,
-   "match": 0.658,
-   "mood": 0.856,
-   "semantic": 0.703,
-   "match_raw": 34.869,
-   "why": "♪ run-6fb0c0 j107: “Let me give you the world my baby” ↔ run-6fb0c0 j106 seat “i can’t wait to give you the world too” · match 0.66 · mood 0.86 · sem 0.70",
-   "line": "Let me give you the world my baby",
-   "via": "run-6fb0c0 j106 seat “i can’t wait to give you the world too”",
-   "trigger": "i can’t wait to give you the world too",
-   "trigger_job": "j106",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j107"
-  },
-  {
    "id": "n3hSeu2NYXU",
    "title": "Gwarm",
    "artist": "Juls ft Burna Boy",
@@ -1144,6 +1129,24 @@
    "agenda_title": "510. flirting in pidgin",
    "src_run": "run-fa5946",
    "src_job": "j54"
+  },
+  {
+   "id": "MPlSogWaCOQ",
+   "title": "Hypocrite",
+   "artist": "Falz",
+   "score": 0.698,
+   "match": 0.791,
+   "mood": 0.775,
+   "semantic": 0.434,
+   "match_raw": 38.202,
+   "why": "♪ run-6fb0c0 j108: “Pastor wey dey do like say he no be sinner” ↔ run-6fb0c0 j107 seat “Pastor AY: Go tell it on the mountain!” · match 0.79 · mood 0.77 · sem 0.43",
+   "line": "Pastor wey dey do like say he no be sinner",
+   "via": "run-6fb0c0 j107 seat “Pastor AY: Go tell it on the mountain!”",
+   "trigger": "Pastor AY: Go tell it on the mountain!",
+   "trigger_job": "j107",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j108"
   },
   {
    "id": "Gih_Nk9NBBw",
