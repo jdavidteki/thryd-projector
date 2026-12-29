@@ -1258,6 +1258,10 @@
     const run = LV.activeRun;
     let pool = LV.list.filter(v => run && v.run === run && hasCut(v));
     if(!pool.length) pool = LV.list.filter(hasCut);
+    // v784 no-wait (29 Dec 2026): a Wikimedia/stock clip never becomes the newest view while the agenda has generated
+    // views, so the latest generated view stays on stage until the requested generated view replaces it.
+    const gen = pool.filter(v => v.generated !== false);
+    if(gen.length) pool = gen;
     return pool.slice().sort((a, b) => (b.mtime || 0) - (a.mtime || 0)).slice(0, n || LIVE_KEEP);
   }
   function liveOn(id){

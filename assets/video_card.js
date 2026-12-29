@@ -187,8 +187,10 @@
   }
   function lvRows(d){
     var out=[], seen={};
+    var anyGenerated=((d&&d.views)||[]).some(function(v){ return v && v.generated===true && v.stage!==false; });
     ((d&&d.views)||[]).slice().sort(function(x,y){ return (y.mtime||0)-(x.mtime||0); }).forEach(function(v){
       if(!v||v.stage===false||v.alternate||!/^https?:/.test(v.url||'')) return;
+      if(v.generated===false && anyGenerated) return; /* v784: stock clips never lead while generated views exist */
       var k=(v.run||'')+':'+(v.card||''); if(seen[k]) return; seen[k]=1;
       out.push({id:'live:'+k, kind:'live', url:v.url, video:v.url, label:'\ud83c\udfa5 '+(v.card||'')+' · '+(v.run||''), mtime:v.mtime||0, run:v.run, card:v.card});
     });
