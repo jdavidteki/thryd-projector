@@ -39767,14 +39767,14 @@
      "tweets": [],
      "consequence": "What just happened: You are standing with Amaka by the mailboxes when she finally tells you what she has been carrying for weeks: there is a truth about 4B that is about to come out whether anyone likes it or not.",
      "consequence_job": "j59",
-     "resolved": "seniorboys.set(what=vegas:Thing) from j58",
+     "resolved": "seniorboys.set(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "vegas",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j58",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -53237,7 +53237,8 @@
     "bicycle.joke",
     "orishirishi.shrine",
     "orishirishi.dance",
-    "temptation.acknowledge"
+    "temptation.acknowledge",
+    "abeokutakodes.acknowledge"
    ],
    "runs": [
     "run-10dc",
@@ -53254,8 +53255,29 @@
     "emoji": "🦎",
     "at": "2026-12-02T02:21:52-05:00"
    },
-   "calls": 7,
+   "calls": 8,
    "titles": [
+    {
+     "title": "oyinboman.receives(abeokutakodes.acknowledge)",
+     "emoji": "🍝",
+     "arg": "abeokutakodes.acknowledge",
+     "run": "run-6fb0c0",
+     "job": "j108",
+     "tweets": [],
+     "consequence": "What just happened: You're sitting on the stoop beside the kid, the flowers drooping between his knees, when George crouches down and holds the JBL headphones out like a peace offering.",
+     "consequence_job": "j109",
+     "resolved": "oyinboman.receives(what=officermustafa:Thing) from j108",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "officermustafa",
+       "from_run": "run-6fb0c0",
+       "from_job": "j108",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "oyinboman.receives(temptation.acknowledge)",
      "emoji": "🍫",
@@ -53413,33 +53435,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "oyinboman.receives(freak.blue)",
-     "emoji": "🦎",
-     "arg": "freak.blue",
-     "run": "run-10dc",
-     "job": "j26",
-     "tweets": [
-      {
-       "text": "#oyinboman [[tos]] - crushes all eez enemis!",
-       "year": "2026",
-       "id": "2025657354201571735"
-      }
-     ],
-     "consequence": "we are the adults now.\", \"#oyinboman [[tos]] - crushes all eez enemis!\", \"nigeria rn, for longer\" and \"#seniorboys — people look at him and see money\".",
-     "consequence_job": "j27",
-     "resolved": "oyinboman.receives(what=hand:Thing) from j26",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "hand",
-       "from_run": "run-10dc",
-       "from_job": "j26",
-       "source": "pick"
-      }
-     ]
     }
    ],
    "source": null,
@@ -53458,6 +53453,14 @@
    },
    "receiver_class": "Person",
    "prior": [
+    {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(temptation.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j107",
+     "at": "2026-12-29T04:15:28-05:00",
+     "why": "same method"
+    },
     {
      "id": "name.receives",
      "title": "name.receives(temptation.acknowledge)",
@@ -53480,14 +53483,6 @@
      "run": "run-6fb0c0",
      "job": "j102",
      "at": "2026-12-29T02:34:22-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "temptation.receives",
-     "title": "temptation.receives(yorubbbygehinny.anger)",
-     "run": "run-6fb0c0",
-     "job": "j97",
-     "at": "2026-12-29T02:05:03-05:00",
      "why": "same method"
     }
    ],
@@ -65900,7 +65895,8 @@
     "politically",
     "physical",
     "atleast",
-    "president"
+    "president",
+    "oyinboman"
    ],
    "runs": [
     "run-6fb0c0"
@@ -65913,8 +65909,29 @@
     "emoji": "🔑",
     "at": "2026-12-06T22:01:30-05:00"
    },
-   "calls": 3,
+   "calls": 4,
    "titles": [
+    {
+     "title": "temptation.give(oyinboman)",
+     "emoji": "🍝",
+     "arg": "oyinboman",
+     "run": "run-6fb0c0",
+     "job": "j108",
+     "tweets": [],
+     "consequence": "What just happened: You're sitting on the stoop beside the kid, the flowers drooping between his knees, when George crouches down and holds the JBL headphones out like a peace offering.",
+     "consequence_job": "j109",
+     "resolved": "temptation.give(how=politically:Manner) from j15",
+     "injected": [
+      {
+       "param": "how",
+       "class": "Manner",
+       "instance": "politically",
+       "from_run": "run-6fb0c0",
+       "from_job": "j15",
+       "source": "original"
+      }
+     ]
+    },
     {
      "title": "temptation.give(president)",
      "emoji": "🕶️",
@@ -66027,6 +66044,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "oyinboman.give",
+     "title": "oyinboman.give(longing)",
+     "run": "run-6fb0c0",
+     "job": "j107",
+     "at": "2026-12-29T04:15:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.give",
+     "title": "temptation.give(president)",
+     "run": "run-6fb0c0",
+     "job": "j86",
+     "at": "2026-12-28T11:23:21-05:00",
+     "why": "same method"
+    },
+    {
      "id": "seniorgehs.give",
      "title": "seniorgehs.give(juniorboys)",
      "run": "run-6fb0c0",
@@ -66040,22 +66073,6 @@
      "run": "run-6fb0c0",
      "job": "j45",
      "at": "2026-12-25T15:48:51-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "temptation.give",
-     "title": "temptation.give(atleast)",
-     "run": "run-6fb0c0",
-     "job": "j43",
-     "at": "2026-12-25T10:15:40-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "bowl.give",
-     "title": "bowl.give(earth)",
-     "run": "run-6fb0c0",
-     "job": "j39",
-     "at": "2026-12-25T06:01:02-05:00",
      "why": "same method"
     }
    ],
@@ -66621,14 +66638,14 @@
      "tweets": [],
      "consequence": "What just happened: You are standing with Amaka by the mailboxes when she finally tells you what she has been carrying for weeks: there is a truth about 4B that is about to come out whether anyone likes it or not.",
      "consequence_job": "j59",
-     "resolved": "temptation.receives(what=vegas:Thing) from j58",
+     "resolved": "temptation.receives(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "vegas",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j58",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -67754,8 +67771,29 @@
     "emoji": "🪞",
     "at": "2026-12-07T07:00:53-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "oyinboman.interactwith(temptation)",
+     "emoji": "🍝",
+     "arg": "temptation",
+     "run": "run-6fb0c0",
+     "job": "j108",
+     "tweets": [],
+     "consequence": "What just happened: You're sitting on the stoop beside the kid, the flowers drooping between his knees, when George crouches down and holds the JBL headphones out like a peace offering.",
+     "consequence_job": "j109",
+     "resolved": "oyinboman.interactwith(who=lateef:Person) from j5",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "lateef",
+       "from_run": "run-6fb0c0",
+       "from_job": "j5",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "oyinboman.interactwith(temptation)",
      "emoji": "📗",
@@ -67842,6 +67880,22 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "pastor.interactwith",
+     "title": "pastor.interactwith(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j107",
+     "at": "2026-12-29T04:15:28-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "world.interactwith",
+     "title": "world.interactwith(oyinboman)",
+     "run": "run-6fb0c0",
+     "job": "j106",
+     "at": "2026-12-29T04:01:47-05:00",
+     "why": "same method"
+    },
+    {
      "id": "abeokutakodes.interactwith",
      "title": "abeokutakodes.interactwith(temptation)",
      "run": "run-6fb0c0",
@@ -67855,22 +67909,6 @@
      "run": "run-6fb0c0",
      "job": "j86",
      "at": "2026-12-28T11:23:21-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "content.interactwith",
-     "title": "content.interactwith(temptation)",
-     "run": "run-6fb0c0",
-     "job": "j83",
-     "at": "2026-12-28T10:15:46-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.interactwith",
-     "title": "seniorboys.interactwith(temptation)",
-     "run": "run-6fb0c0",
-     "job": "j82",
-     "at": "2026-12-28T09:49:43-05:00",
      "why": "same method"
     }
    ],
@@ -104658,14 +104696,14 @@
      "tweets": [],
      "consequence": "What just happened: You are standing with Amaka by the mailboxes when she finally tells you what she has been carrying for weeks: there is a truth about 4B that is about to come out whether anyone likes it or not.",
      "consequence_job": "j59",
-     "resolved": "truth.isprego(what=vegas:Thing) from j58",
+     "resolved": "truth.isprego(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "vegas",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j58",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -105297,12 +105335,12 @@
      "tweets": [],
      "consequence": "What just happened: Sheldon squints at the stranger waiting by the broken elevator and decides, out loud, that he knows this type: the man is clearly a Frank.",
      "consequence_job": "j60",
-     "resolved": "author.set(what=stephenhawking:Thing) from j59",
+     "resolved": "author.set(what=aimiedoor:Thing) from j59",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "stephenhawking",
+       "instance": "aimiedoor",
        "from_run": "run-6fb0c0",
        "from_job": "j59",
        "source": "typed"
@@ -105390,12 +105428,12 @@
      "tweets": [],
      "consequence": "What just happened: Sheldon squints at the stranger waiting by the broken elevator and decides, out loud, that he knows this type: the man is clearly a Frank.",
      "consequence_job": "j60",
-     "resolved": "kiyos.rest(what=stephenhawking:Thing) from j59",
+     "resolved": "kiyos.rest(what=aimiedoor:Thing) from j59",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "stephenhawking",
+       "instance": "aimiedoor",
        "from_run": "run-6fb0c0",
        "from_job": "j59",
        "source": "typed"
@@ -110781,6 +110819,99 @@
    "faded": true,
    "last_run": "run-6fb0c0"
   },
+  "car.set": {
+   "object": "car",
+   "method": "set",
+   "args": [
+    "poc"
+   ],
+   "runs": [
+    "run-6fb0c0"
+   ],
+   "defined": {
+    "run": "run-6fb0c0",
+    "job": "j108",
+    "card": "w108",
+    "title": "car.set(poc)",
+    "emoji": "🍝",
+    "at": "2026-12-29T04:24:37-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "car.set(poc)",
+     "emoji": "🍝",
+     "arg": "poc",
+     "run": "run-6fb0c0",
+     "job": "j108",
+     "tweets": [],
+     "consequence": "What just happened: You're sitting on the stoop beside the kid, the flowers drooping between his knees, when George crouches down and holds the JBL headphones out like a peace offering.",
+     "consequence_job": "j109",
+     "resolved": "car.set(what=officermustafa:Thing) from j108",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "officermustafa",
+       "from_run": "run-6fb0c0",
+       "from_job": "j108",
+       "source": "typed"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "poc",
+      "first_run": "run-6fb0c0",
+      "first_job": "j108"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "juniorboys.set",
+     "title": "juniorboys.set(shake)",
+     "run": "run-6fb0c0",
+     "job": "j105",
+     "at": "2026-12-29T03:44:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nmf.set",
+     "title": "nmf.set(nnb)",
+     "run": "run-6fb0c0",
+     "job": "j104",
+     "at": "2026-12-29T03:17:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "yorubbbygehinny.set",
+     "title": "yorubbbygehinny.set(newyork)",
+     "run": "run-6fb0c0",
+     "job": "j103",
+     "at": "2026-12-29T02:52:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "pastor.set",
+     "title": "pastor.set(wear)",
+     "run": "run-6fb0c0",
+     "job": "j102",
+     "at": "2026-12-29T02:34:22-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -115527,9 +115658,11 @@
    "cant.cough"
   ],
   "car": [
+   "car.set",
    "car.setlocation"
   ],
   "car_9780ba": [
+   "car.set",
    "car.setlocation"
   ],
   "carbohydrates_maggi_figure": [
@@ -115623,6 +115756,7 @@
    "phone.set"
   ],
   "club_terrace_admiralty_subject_eighth": [
+   "car.set",
    "car.setlocation"
   ],
   "club_terrace_admiralty_subject_sixth": [
@@ -115685,11 +115819,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "cup.setname",
-   "person.rest"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -115764,9 +115898,9 @@
   ],
   "cooler_subject_second": [
    "cup.setname",
+   "person.rest",
    "bowl.give",
-   "bowl.iscrying",
-   "person.rest"
+   "bowl.iscrying"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -115781,10 +115915,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "bowl.give",
-   "bowl.iscrying",
    "cooler_subject_third.hears",
-   "person.rest"
+   "person.rest",
+   "bowl.give",
+   "bowl.iscrying"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -115848,6 +115982,7 @@
    "titi.receives"
   ],
   "danfo_stuck_halfway_subject_sixth": [
+   "car.set",
    "car.setlocation"
   ],
   "danfo_stuck_third_subject": [
@@ -116281,6 +116416,7 @@
    "envelope.receives"
   ],
   "front_step_house_subject_third": [
+   "car.set",
    "car.setlocation"
   ],
   "fstt": [
@@ -116630,6 +116766,7 @@
    "ijbui.receives"
   ],
   "ikeja_laundromat_subject": [
+   "car.set",
    "car.setlocation"
   ],
   "ikeja_laundromat_subject_second": [
@@ -116912,6 +117049,7 @@
    "person.rest"
   ],
   "lekki_pharmacy_subject_second": [
+   "car.set",
    "car.setlocation"
   ],
   "lekki_rooftop_subject_fourth": [
@@ -118385,9 +118523,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -121836,6 +121974,7 @@
     "from": "7e8fc2f63e0e",
     "title": "228. again",
     "funcs": [
+     "car.set",
      "man.rest",
      "abeokutakodes.hears",
      "nmf.set",
@@ -135289,6 +135428,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "car.set",
      "man.rest",
      "abeokutakodes.hears",
      "nmf.set",
@@ -138450,6 +138590,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "car.set",
      "man.rest",
      "abeokutakodes.hears",
      "nmf.set",
@@ -146355,6 +146496,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "car.set",
      "man.rest",
      "abeokutakodes.hears",
      "nmf.set",
@@ -146774,6 +146916,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "car.set",
      "man.rest",
      "abeokutakodes.hears",
      "nmf.set",
@@ -157014,6 +157157,7 @@
     "scope": "run",
     "from": "run-6fb0c0",
     "funcs": [
+     "car.set",
      "man.rest",
      "abeokutakodes.hears",
      "nmf.set",
@@ -160157,7 +160301,8 @@
     "abeokutakodes.rest",
     "nmf.set",
     "abeokutakodes.hears",
-    "man.rest"
+    "man.rest",
+    "car.set"
    ]
   },
   "run-788e05": {
@@ -163946,7 +164091,8 @@
     "abeokutakodes.rest",
     "nmf.set",
     "abeokutakodes.hears",
-    "man.rest"
+    "man.rest",
+    "car.set"
    ],
    "runs": [
     "run-6fb0c0"
@@ -170061,6 +170207,7 @@
    "cant.cough"
   ],
   "car": [
+   "car.set",
    "car.setlocation"
   ],
   "care": [
@@ -172976,6 +173123,7 @@
   "tdoa": [],
   "screens": [],
   "nmf": [],
+  "car": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -173017,8 +173165,7 @@
   "uber": [],
   "chrome": [],
   "randomwoman": [],
-  "cos_test_obj": [],
-  "car": []
+  "cos_test_obj": []
  },
  "casts": {
   "run-6fb0c0": [
@@ -173031,6 +173178,7 @@
    "author",
    "become",
    "bowl",
+   "car",
    "clone",
    "close",
    "club",
@@ -173940,5 +174088,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-29T04:23:59-05:00"
+ "updated": "2026-12-29T04:25:23-05:00"
 }
