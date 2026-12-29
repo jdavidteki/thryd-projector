@@ -112259,6 +112259,99 @@
    "faded": true,
    "last_run": "run-6fb0c0"
   },
+  "agenda.set": {
+   "object": "agenda",
+   "method": "set",
+   "args": [
+    "click"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j14",
+    "card": "w14",
+    "title": "agenda.set(click)",
+    "emoji": "🧾",
+    "at": "2026-12-29T09:31:18-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "agenda.set(click)",
+     "emoji": "🧾",
+     "arg": "click",
+     "run": "run-0e8c",
+     "job": "j14",
+     "tweets": [],
+     "consequence": "What just happened: the lines that landed (j14): “now click [[agenda]] top right”.",
+     "consequence_job": "j15",
+     "resolved": "agenda.set(what=click:Thing) from j14",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "click",
+       "from_run": "run-0e8c",
+       "from_job": "j14",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "click",
+      "first_run": "run-0bd7c0",
+      "first_job": "j26"
+     }
+    ],
+    "text": "set(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "sister.set",
+     "title": "sister.set(kemi)",
+     "run": "run-6fb0c0",
+     "job": "j118",
+     "at": "2026-12-29T09:24:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "boat.set",
+     "title": "boat.set(state)",
+     "run": "run-6fb0c0",
+     "job": "j116",
+     "at": "2026-12-29T08:50:34-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "house.set",
+     "title": "house.set(dan)",
+     "run": "run-6fb0c0",
+     "job": "j113",
+     "at": "2026-12-29T08:02:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tbu.set",
+     "title": "tbu.set(tao)",
+     "run": "run-6fb0c0",
+     "job": "j112",
+     "at": "2026-12-29T07:55:49-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
   "cooler.getdatemanufactured": {
    "object": "cooler",
    "method": "getDateManufactured",
@@ -116644,6 +116737,9 @@
   "agboro": [
    "agboro.lan"
   ],
+  "agenda": [
+   "agenda.set"
+  ],
   "agenda_scene": [
    "agenda_scene.give"
   ],
@@ -117170,11 +117266,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest"
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -117248,10 +117344,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
+   "person.rest",
    "cup.setname",
    "bowl.give",
-   "bowl.iscrying",
-   "person.rest"
+   "bowl.iscrying"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -117267,9 +117363,9 @@
   ],
   "cooler_subject_third": [
    "cooler_subject_third.hears",
+   "person.rest",
    "bowl.give",
-   "bowl.iscrying",
-   "person.rest"
+   "bowl.iscrying"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -123979,6 +124075,15 @@
     "funcs": [
      "thryd.interactwith",
      "why.thunder"
+    ]
+   }
+  ],
+  "bowl1": [
+   {
+    "scope": "run",
+    "from": "run-0e8c",
+    "funcs": [
+     "agenda.set"
     ]
    }
   ],
@@ -147843,6 +147948,13 @@
   "person1": [
    {
     "scope": "run",
+    "from": "run-0e8c",
+    "funcs": [
+     "agenda.set"
+    ]
+   },
+   {
+    "scope": "run",
     "from": "run-17efb0",
     "funcs": [
      "car.setlocation",
@@ -148280,6 +148392,13 @@
   "person2": [
    {
     "scope": "run",
+    "from": "run-0e8c",
+    "funcs": [
+     "agenda.set"
+    ]
+   },
+   {
+    "scope": "run",
     "from": "run-17efb0",
     "funcs": [
      "car.setlocation",
@@ -148622,6 +148741,13 @@
   "person3": [
    {
     "scope": "run",
+    "from": "run-0e8c",
+    "funcs": [
+     "agenda.set"
+    ]
+   },
+   {
+    "scope": "run",
     "from": "run-17efb0",
     "funcs": [
      "car.setlocation",
@@ -148681,6 +148807,13 @@
    }
   ],
   "person4": [
+   {
+    "scope": "run",
+    "from": "run-0e8c",
+    "funcs": [
+     "agenda.set"
+    ]
+   },
    {
     "scope": "safe",
     "from": "9e60097b53d0",
@@ -161107,6 +161240,12 @@
     "cli.cli"
    ]
   },
+  "run-0e8c": {
+   "safe": "e761ccd31e05",
+   "funcs": [
+    "agenda.set"
+   ]
+  },
   "run-10dc": {
    "safe": "ee265b66263b",
    "funcs": [
@@ -162650,6 +162789,10 @@
   },
   "run-g2-B": {
    "safe": "8fcf1dde28ef",
+   "funcs": []
+  },
+  "run-g3-A": {
+   "safe": "e761ccd31e05",
    "funcs": []
   },
   "run-g3-B": {
@@ -167532,6 +167675,16 @@
    ],
    "runs": []
   },
+  "e761ccd31e05": {
+   "title": "1104. at the top",
+   "funcs": [
+    "agenda.set"
+   ],
+   "runs": [
+    "run-0e8c",
+    "run-g3-A"
+   ]
+  },
   "e8a71fe19bff": {
    "title": "727. pray",
    "funcs": [
@@ -169391,6 +169544,9 @@
   ],
   "1*9nvX_VwLJViyKMM13fgZXQ.gif": [
    "08a8466187dc"
+  ],
+  "1*YGqsi8vC8PWwSMlQf8JsKw.gif": [
+   "e761ccd31e05"
   ],
   "1*51Z3dcIsHZSljTI10mQG6Q.gif": [
    "6501199f898f"
@@ -171451,6 +171607,9 @@
   ],
   "agboro": [
    "agboro.lan"
+  ],
+  "agenda": [
+   "agenda.set"
   ],
   "agenda_scene": [
    "agenda_scene.give"
@@ -174643,6 +174802,7 @@
   "sharon": [],
   "kasai": [],
   "jokes": [],
+  "agenda": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -175585,6 +175745,9 @@
    "women",
    "yorubbbygehinny",
    "yuwa"
+  ],
+  "run-0e8c": [
+   "agenda"
   ]
  },
  "gc": {
@@ -175615,5 +175778,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-29T09:30:58-05:00"
+ "updated": "2026-12-29T09:32:01-05:00"
 }
