@@ -39830,14 +39830,14 @@
      "tweets": [],
      "consequence": "What just happened: From the low wall between your family villa and the Tyersall Park steps, you watch Bernard brag to Eddie that he promised a luxury fashion house he could double half their annual sales before midyear.",
      "consequence_job": "j52",
-     "resolved": "seniorboys.set(what=comingtoamerica:Thing) from j50",
+     "resolved": "seniorboys.set(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -42536,14 +42536,14 @@
      "tweets": [],
      "consequence": "What just happened: On the wide front steps of Tyersall Park, you stand beside Peik Lin with an AfroTech lanyard still looped around your wrist from the hotel panel as a junior cousin begs Eddie to put in a word with Eleanor about the estat",
      "consequence_job": "j51",
-     "resolved": "seniorboys.receives(what=comingtoamerica:Thing) from j50",
+     "resolved": "seniorboys.receives(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -66430,7 +66430,8 @@
     "temi.comparison",
     "seniorboys.understand",
     "mama.bminy",
-    "yorubbbygehinny.anger"
+    "yorubbbygehinny.anger",
+    "clock.state"
    ],
    "runs": [
     "run-6fb0c0"
@@ -66443,8 +66444,29 @@
     "emoji": "📯",
     "at": "2026-12-07T01:01:54-05:00"
    },
-   "calls": 8,
+   "calls": 9,
    "titles": [
+    {
+     "title": "temptation.receives(clock.state)",
+     "emoji": "📘",
+     "arg": "clock.state",
+     "run": "run-6fb0c0",
+     "job": "j102",
+     "tweets": [],
+     "consequence": "What just happened: Elaine is getting ready in Jerry's bathroom for a christening at her coworker's church, and the coworker has hinted twice that the pastor likes things neat.",
+     "consequence_job": "j103",
+     "resolved": "temptation.receives(what=ybgny:Thing) from j102",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ybgny",
+       "from_run": "run-6fb0c0",
+       "from_job": "j102",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "temptation.receives(yorubbbygehinny.anger)",
      "emoji": "🍨",
@@ -66538,14 +66560,14 @@
      "tweets": [],
      "consequence": "What just happened: From the low wall between your family villa and the Tyersall Park steps, you watch Bernard brag to Eddie that he promised a luxury fashion house he could double half their annual sales before midyear.",
      "consequence_job": "j52",
-     "resolved": "temptation.receives(what=comingtoamerica:Thing) from j50",
+     "resolved": "temptation.receives(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -66591,27 +66613,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "temptation.receives(add.love)",
-     "emoji": "🐠",
-     "arg": "add.love",
-     "run": "run-6fb0c0",
-     "job": "j32",
-     "tweets": [],
-     "consequence": "What just happened: You lean over the stone balustrade from the neighbouring veranda as Eleanor draws Rachel past the orchids toward the koi pond.",
-     "consequence_job": "j33",
-     "resolved": "temptation.receives(what=lateefandselasi:Thing) from j8",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "lateefandselasi",
-       "from_run": "run-6fb0c0",
-       "from_job": "j8",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -66631,6 +66632,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "oyinboman.receives",
+     "title": "oyinboman.receives(temptation.acknowledge)",
+     "run": "run-6fb0c0",
+     "job": "j100",
+     "at": "2026-12-29T02:21:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.receives",
+     "title": "temptation.receives(yorubbbygehinny.anger)",
+     "run": "run-6fb0c0",
+     "job": "j97",
+     "at": "2026-12-29T02:05:03-05:00",
+     "why": "same method"
+    },
+    {
      "id": "screens.receives",
      "title": "screens.receives(temptation.acknowledge)",
      "run": "run-6fb0c0",
@@ -66644,22 +66661,6 @@
      "run": "run-6fb0c0",
      "job": "j93",
      "at": "2026-12-28T23:36:02-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "oyinboman.receives",
-     "title": "oyinboman.receives(temptation.acknowledge)",
-     "run": "run-6fb0c0",
-     "job": "j91",
-     "at": "2026-12-28T23:15:06-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "yorubbbygehinny.receives",
-     "title": "yorubbbygehinny.receives(abeokutakodes.anyway)",
-     "run": "run-6fb0c0",
-     "job": "j90",
-     "at": "2026-12-28T18:42:48-05:00",
      "why": "same method"
     }
    ],
@@ -93064,10 +93065,12 @@
    "object": "pastor",
    "method": "set",
    "args": [
-    "care"
+    "care",
+    "wear"
    ],
    "runs": [
-    "run-78af48"
+    "run-78af48",
+    "run-6fb0c0"
    ],
    "defined": {
     "run": "run-78af48",
@@ -93077,8 +93080,29 @@
     "emoji": "🥭",
     "at": "2026-12-18T00:44:47-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "pastor.set(wear)",
+     "emoji": "👞",
+     "arg": "wear",
+     "run": "run-6fb0c0",
+     "job": "j102",
+     "tweets": [],
+     "consequence": "What just happened: Elaine is getting ready in Jerry's bathroom for a christening at her coworker's church, and the coworker has hinted twice that the pastor likes things neat.",
+     "consequence_job": "j103",
+     "resolved": "pastor.set(feeling=care:Feeling) from j5",
+     "injected": [
+      {
+       "param": "feeling",
+       "class": "Feeling",
+       "instance": "care",
+       "from_run": "run-606ed7",
+       "from_job": "j5",
+       "source": "original"
+      }
+     ]
+    },
     {
      "title": "pastor.set(care)",
      "emoji": "🥭",
@@ -93118,35 +93142,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "brother.set",
-     "title": "brother.set(transition)",
-     "run": "run-78af48",
-     "job": "j46",
-     "at": "2026-12-18T00:01:14-05:00",
+     "id": "oyinboman.set",
+     "title": "oyinboman.set(genz)",
+     "run": "run-6fb0c0",
+     "job": "j101",
+     "at": "2026-12-29T02:23:28-05:00",
      "why": "same method"
     },
     {
-     "id": "world.set",
-     "title": "world.set(ttb)",
-     "run": "run-78af48",
-     "job": "j45",
-     "at": "2026-12-17T23:18:29-05:00",
+     "id": "oyinboman.set",
+     "title": "oyinboman.set(nahamciagas)",
+     "run": "run-6fb0c0",
+     "job": "j99",
+     "at": "2026-12-29T02:17:20-05:00",
      "why": "same method"
     },
     {
-     "id": "tbu.set",
-     "title": "tbu.set(pepu)",
-     "run": "run-78af48",
-     "job": "j44",
-     "at": "2026-12-17T22:51:58-05:00",
+     "id": "yorubbbygehinny.set",
+     "title": "yorubbbygehinny.set(blows)",
+     "run": "run-6fb0c0",
+     "job": "j92",
+     "at": "2026-12-28T23:26:40-05:00",
      "why": "same method"
     },
     {
-     "id": "money.set",
-     "title": "money.set(taomm)",
-     "run": "run-78af48",
-     "job": "j43",
-     "at": "2026-12-17T22:18:07-05:00",
+     "id": "add.set",
+     "title": "add.set(bele)",
+     "run": "run-6fb0c0",
+     "job": "j89",
+     "at": "2026-12-28T11:54:24-05:00",
      "why": "same method"
     }
    ],
@@ -104092,14 +104116,14 @@
      "tweets": [],
      "consequence": "What just happened: On the wide front steps of Tyersall Park, you stand beside Peik Lin with an AfroTech lanyard still looped around your wrist from the hotel panel as a junior cousin begs Eddie to put in a word with Eleanor about the estat",
      "consequence_job": "j51",
-     "resolved": "senior.set(what=comingtoamerica:Thing) from j50",
+     "resolved": "senior.set(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -104229,14 +104253,14 @@
      "tweets": [],
      "consequence": "What just happened: On the wide front steps of Tyersall Park, you stand beside Peik Lin with an AfroTech lanyard still looped around your wrist from the hotel panel as a junior cousin begs Eddie to put in a word with Eleanor about the estat",
      "consequence_job": "j51",
-     "resolved": "temptation.appear(what=comingtoamerica:Thing) from j50",
+     "resolved": "temptation.appear(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -104322,14 +104346,14 @@
      "tweets": [],
      "consequence": "What just happened: On the wide front steps of Tyersall Park, you stand beside Peik Lin with an AfroTech lanyard still looped around your wrist from the hotel panel as a junior cousin begs Eddie to put in a word with Eleanor about the estat",
      "consequence_job": "j51",
-     "resolved": "tll.interactwith(what=comingtoamerica:Thing) from j50",
+     "resolved": "tll.interactwith(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -104415,14 +104439,14 @@
      "tweets": [],
      "consequence": "What just happened: From the low wall between your family villa and the Tyersall Park steps, you watch Bernard brag to Eddie that he promised a luxury fashion house he could double half their annual sales before midyear.",
      "consequence_job": "j52",
-     "resolved": "eai.appear(what=comingtoamerica:Thing) from j50",
+     "resolved": "eai.appear(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -104529,14 +104553,14 @@
      "tweets": [],
      "consequence": "What just happened: From the low wall between your family villa and the Tyersall Park steps, you watch Bernard brag to Eddie that he promised a luxury fashion house he could double half their annual sales before midyear.",
      "consequence_job": "j52",
-     "resolved": "truth.isprego(what=comingtoamerica:Thing) from j50",
+     "resolved": "truth.isprego(what=lateefandselasi:Thing) from j8",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "comingtoamerica",
+       "instance": "lateefandselasi",
        "from_run": "run-6fb0c0",
-       "from_job": "j50",
+       "from_job": "j8",
        "source": "typed"
       }
      ]
@@ -109940,7 +109964,8 @@
    "object": "yorubbbygehinny",
    "method": "rest",
    "args": [
-    "complex"
+    "complex",
+    "liver"
    ],
    "runs": [
     "run-6fb0c0"
@@ -109953,8 +109978,29 @@
     "emoji": "🧹",
     "at": "2026-12-29T02:01:48-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "yorubbbygehinny.rest(liver)",
+     "emoji": "🖍️",
+     "arg": "liver",
+     "run": "run-6fb0c0",
+     "job": "j102",
+     "tweets": [],
+     "consequence": "What just happened: Elaine is getting ready in Jerry's bathroom for a christening at her coworker's church, and the coworker has hinted twice that the pastor likes things neat.",
+     "consequence_job": "j103",
+     "resolved": "yorubbbygehinny.rest(what=ybgny:Thing) from j102",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "ybgny",
+       "from_run": "run-6fb0c0",
+       "from_job": "j102",
+       "source": "typed"
+      }
+     ]
+    },
     {
      "title": "yorubbbygehinny.rest(complex)",
      "emoji": "🧹",
@@ -109994,6 +110040,14 @@
    "receiver_class": "Person",
    "prior": [
     {
+     "id": "yorubbbygehinny.rest",
+     "title": "yorubbbygehinny.rest(complex)",
+     "run": "run-6fb0c0",
+     "job": "j95",
+     "at": "2026-12-29T02:01:48-05:00",
+     "why": "same method"
+    },
+    {
      "id": "add.rest",
      "title": "add.rest(oluwa)",
      "run": "run-6fb0c0",
@@ -110015,14 +110069,6 @@
      "run": "run-6fb0c0",
      "job": "j59",
      "at": "2026-12-27T01:27:49-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "truth.rest",
-     "title": "truth.rest(total)",
-     "run": "run-6fb0c0",
-     "job": "j44",
-     "at": "2026-12-25T10:34:48-05:00",
      "why": "same method"
     }
    ],
@@ -115023,11 +115069,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "person.rest",
-   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "person.rest",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -115102,9 +115148,9 @@
   ],
   "cooler_subject_second": [
    "person.rest",
-   "cup.setname",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -115119,10 +115165,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "person.rest",
-   "cooler_subject_third.hears",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -116525,9 +116571,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -121276,6 +121322,7 @@
      "investor.receives",
      "add.receives",
      "juniorboys.love",
+     "pastor.set",
      "abeokutakodes.receives",
      "sister.set",
      "man.set",
@@ -134720,6 +134767,7 @@
      "investor.receives",
      "add.receives",
      "juniorboys.love",
+     "pastor.set",
      "abeokutakodes.receives",
      "sister.set",
      "man.set",
@@ -137872,6 +137920,7 @@
      "investor.receives",
      "add.receives",
      "juniorboys.love",
+     "pastor.set",
      "abeokutakodes.receives",
      "sister.set",
      "man.set",
@@ -145768,6 +145817,7 @@
      "investor.receives",
      "add.receives",
      "juniorboys.love",
+     "pastor.set",
      "abeokutakodes.receives",
      "sister.set",
      "man.set",
@@ -146178,6 +146228,7 @@
      "investor.receives",
      "add.receives",
      "juniorboys.love",
+     "pastor.set",
      "abeokutakodes.receives",
      "sister.set",
      "man.set",
@@ -156409,6 +156460,7 @@
      "investor.receives",
      "add.receives",
      "juniorboys.love",
+     "pastor.set",
      "abeokutakodes.receives",
      "sister.set",
      "man.set",
@@ -159321,6 +159373,7 @@
     "man.set",
     "sister.set",
     "abeokutakodes.receives",
+    "pastor.set",
     "juniorboys.love",
     "add.receives",
     "investor.receives",
@@ -163101,6 +163154,7 @@
     "man.set",
     "sister.set",
     "abeokutakodes.receives",
+    "pastor.set",
     "juniorboys.love",
     "add.receives",
     "investor.receives",
@@ -172332,6 +172386,7 @@
    "name",
    "oxlade",
    "oyinboman",
+   "pastor",
    "piano",
    "protection",
    "rdbjz",
@@ -173190,5 +173245,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-29T02:33:42-05:00"
+ "updated": "2026-12-29T02:34:49-05:00"
 }
