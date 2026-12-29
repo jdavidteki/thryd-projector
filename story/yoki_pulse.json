@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j113",
- "card": "w113",
- "sig": "279819c89272",
- "generated": "2026-12-29T07:56:16-0500",
+ "job": "j114",
+ "card": "w114",
+ "sig": "d45563e0c053",
+ "generated": "2026-12-29T08:02:41-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j113",
-   "card": "w113",
+   "job": "j114",
+   "card": "w114",
    "weight": 1.0,
-   "n_mood": 101,
-   "activity": "2026-12-29T07:56:01-0500",
+   "n_mood": 102,
+   "activity": "2026-12-29T08:02:32-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,33 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: the lines that landed (j112): “sp - na tao! we go tbu! i really like her skits” · “the fstt #tyn i tell my students” · “tell my 5'oclock appointment to wait” · “ah! dat ashc make alot of sense”.",
+  "story": "What just happened: the lines that landed (j113): “his house is dan the street” · “#thryd rpc -- the new reality is running now” · “what did you wt happened instead?” · “irteiutk - you wey i see for! ok!”.",
   "place": "",
-  "problem": "Now: the gap they leave: j112 lands beside j111's “#cleacky - clear”; what connects them is yours to decide.",
+  "problem": "Now: the gap they leave: j113 lands beside j112's “ah! dat ashc make alot of sense”; what connects them is yours to decide.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j113",
+    "line": "— his house is dan the street",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j113",
+    "line": "#thryd [[rpc]] -- the new reality is running now",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j113",
+    "line": "- what did you [[wt]] happened instead?",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j113",
+    "line": "[[irteiutk]] - you wey i see for! ok!",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j112",
     "line": "[[sp]] - na tao! we go [[tbu]]! i really like her skits",
@@ -360,46 +380,26 @@
     "job": "j112",
     "line": "- ah! dat [[ashc]] make alot of sense",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j111",
-    "line": "kemi · tobi · the woman · the uber driver",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j111",
-    "line": "don’t you wish your caretakers hadn’t cut corners?",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j111",
-    "line": "- i don [[forget]] wetin i dey tok",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j111",
-    "line": "#cleacky - clear",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
-   "tell",
    "temptation",
-   "tao",
-   "tbu",
-   "fstt",
-   "ashc",
-   "sp",
-   "na",
-   "really",
-   "skits",
-   "tyn",
-   "students",
-   "5oclock",
-   "appointment",
-   "wait",
-   "dat"
+   "happened",
+   "now",
+   "house",
+   "dan",
+   "irteiutk",
+   "street",
+   "rpc",
+   "new",
+   "reality",
+   "running",
+   "wt",
+   "instead",
+   "wey",
+   "ok",
+   "ashc"
   ],
   "mood": {
    "vector": {
@@ -408,14 +408,18 @@
     "sorrow": 0.0,
     "hope": 0.0,
     "humour": 0.0,
-    "energy": 0.0
+    "energy": 1.0
    },
    "source": "unknown (no vec_ keys)",
-   "lexicon_hits": {},
+   "lexicon_hits": {
+    "energy": [
+     "running"
+    ]
+   },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w113_mood.json"
+   "note": "run/w114_mood.json"
   },
-  "semantic_query": "Now: the gap they leave: j112 lands beside j111's “#cleacky - clear”; what connects them is yours to decide. [[sp]] - na tao! we go [[tbu]]! i really like her skits - the [[fstt]] #tyn i tell my students tell my 5'oclock appointment to wait - ah! dat [[ashc]] make alot of sense"
+  "semantic_query": "Now: the gap they leave: j113 lands beside j112's “ah! dat ashc make alot of sense”; what connects them is yours to decide. — his house is dan the street #thryd [[rpc]] -- the new reality is running now - what did you [[wt]] happened instead? [[irteiutk]] - you wey i see for! ok!"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -475,19 +479,19 @@
    "id": "ET0LuQ3_ZIw",
    "title": "Energy (Stay Far Away)",
    "artist": "Skepta & WizKid",
-   "score": 0.866,
-   "match": 0.911,
-   "mood": 0.973,
-   "semantic": 0.671,
-   "match_raw": 40.416,
-   "why": "♪ run-b9b963 j28: “Bad energy stay far away make you stay far away” ↔ run-b9b963 j28 📖 problem · match 0.91 · mood 0.97 · sem 0.67",
-   "line": "Bad energy stay far away make you stay far away",
-   "via": "run-b9b963 j28 📖 problem",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-b9b963",
-   "src_job": "j28"
+   "score": 0.882,
+   "match": 0.97,
+   "mood": 0.988,
+   "semantic": 0.599,
+   "match_raw": 53.99,
+   "why": "♪ run-6fb0c0 j114: “Wiz got the house full of freaks” ↔ run-6fb0c0 j113 seat “— his house is dan the street” · match 0.97 · mood 0.99 · sem 0.60",
+   "line": "Wiz got the house full of freaks",
+   "via": "run-6fb0c0 j113 seat “— his house is dan the street”",
+   "trigger": "— his house is dan the street",
+   "trigger_job": "j113",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j114"
   },
   {
    "id": "iGr4gjya_Pk",
@@ -562,6 +566,24 @@
    "src_job": "j44"
   },
   {
+   "id": "WBlz7Y5RpXY",
+   "title": "Electricity",
+   "artist": "Pheelz x Davido",
+   "score": 0.845,
+   "match": 0.958,
+   "mood": 0.881,
+   "semantic": 0.584,
+   "match_raw": 53.278,
+   "why": "♪ run-6fb0c0 j114: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.96 · mood 0.88 · sem 0.58",
+   "line": "Beautiful temptation tation",
+   "via": "run-6fb0c0 d: temptation (124. temptation)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j114"
+  },
+  {
    "id": "AmpZWWo_EkQ",
    "title": "Ice T",
    "artist": "Tems",
@@ -578,6 +600,24 @@
    "agenda_title": "531. sinners",
    "src_run": "run-10dc",
    "src_job": "j44"
+  },
+  {
+   "id": "IRm_2m-fnY8",
+   "title": "Suddenly",
+   "artist": "D'banj",
+   "score": 0.834,
+   "match": 0.949,
+   "mood": 0.857,
+   "semantic": 0.58,
+   "match_raw": 52.774,
+   "why": "♪ run-6fb0c0 j114: “And all this happened suddenly” ↔ run-6fb0c0 j114 story so far · match 0.95 · mood 0.86 · sem 0.58",
+   "line": "And all this happened suddenly",
+   "via": "run-6fb0c0 j114 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j114"
   },
   {
    "id": "GYPXp1DT8J8",
@@ -614,6 +654,24 @@
    "agenda_title": "",
    "src_run": "run-2716",
    "src_job": "j17"
+  },
+  {
+   "id": "XlCPF3-IyIw",
+   "title": "Bank On It",
+   "artist": "Burna Boy",
+   "score": 0.822,
+   "match": 1.0,
+   "mood": 0.679,
+   "semantic": 0.609,
+   "match_raw": 55.634,
+   "why": "♪ run-6fb0c0 j114: “make you ask them what happened” ↔ run-6fb0c0 j114 story so far · match 1.00 · mood 0.68 · sem 0.61",
+   "line": "make you ask them what happened",
+   "via": "run-6fb0c0 j114 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j114"
   },
   {
    "id": "oy9-4SpaYoY",
@@ -670,24 +728,6 @@
    "src_job": "j30"
   },
   {
-   "id": "bp6UdUPtXxE",
-   "title": "Safe",
-   "artist": "M.I ft Djinee",
-   "score": 0.789,
-   "match": 0.792,
-   "mood": 0.915,
-   "semantic": 0.658,
-   "match_raw": 36.939,
-   "why": "♪ run-888ea9 j11: “Youre on a long thing” ↔ run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ” · match 0.79 · mood 0.91 · sem 0.66",
-   "line": "Youre on a long thing",
-   "via": "run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ”",
-   "trigger": "[[thitg]] - the only thing that can ![[cam]] it not to",
-   "trigger_job": "j10",
-   "agenda_title": "1209. this ongoing revolution",
-   "src_run": "run-888ea9",
-   "src_job": "j11"
-  },
-  {
    "id": "-hyDrO0uOXQ",
    "title": "Molowo",
    "artist": "Samklef ft Wizkid, D'Prince, Ice Prince",
@@ -704,6 +744,24 @@
    "agenda_title": "510. flirting in pidgin",
    "src_run": "run-fa5946",
    "src_job": "j54"
+  },
+  {
+   "id": "5gvgDWmTFKA",
+   "title": "First of All",
+   "artist": "Olamide",
+   "score": 0.786,
+   "match": 0.94,
+   "mood": 0.681,
+   "semantic": 0.583,
+   "match_raw": 43.857,
+   "why": "♪ run-888ea9 j11: “You dont know the thing” ↔ run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ” · match 0.94 · mood 0.68 · sem 0.58",
+   "line": "You dont know the thing",
+   "via": "run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ”",
+   "trigger": "[[thitg]] - the only thing that can ![[cam]] it not to",
+   "trigger_job": "j10",
+   "agenda_title": "1209. this ongoing revolution",
+   "src_run": "run-888ea9",
+   "src_job": "j11"
   },
   {
    "id": "jcD9olHl_XE",
@@ -1030,6 +1088,24 @@
    "src_job": "j11"
   },
   {
+   "id": "65ZUr3n9NAI",
+   "title": "Medicine",
+   "artist": "Jaywillz",
+   "score": 0.714,
+   "match": 0.657,
+   "mood": 0.97,
+   "semantic": 0.57,
+   "match_raw": 29.159,
+   "why": "♪ run-b9b963 j28: “Me no go use your body play o play o” ↔ run-b9b963 j28 story so far · match 0.66 · mood 0.97 · sem 0.57",
+   "line": "Me no go use your body play o play o",
+   "via": "run-b9b963 j28 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-b9b963",
+   "src_job": "j28"
+  },
+  {
    "id": "0q4KRlPcnN4",
    "title": "Risky",
    "artist": "Davido ft. Popcaan",
@@ -1246,24 +1322,6 @@
    "src_job": "j21"
   },
   {
-   "id": "IRm_2m-fnY8",
-   "title": "Suddenly",
-   "artist": "D'banj",
-   "score": 0.628,
-   "match": 0.673,
-   "mood": 0.857,
-   "semantic": 0.308,
-   "match_raw": 26.639,
-   "why": "♪ run-b70200 j11: “And all these happen suddenly so suddenly” ↔ run-b70200 j10 seat “- say it so it will happen” · match 0.67 · mood 0.86 · sem 0.31",
-   "line": "And all these happen suddenly so suddenly",
-   "via": "run-b70200 j10 seat “- say it so it will happen”",
-   "trigger": "- say it so it will happen",
-   "trigger_job": "j10",
-   "agenda_title": "524. still baba keke?",
-   "src_run": "run-b70200",
-   "src_job": "j11"
-  },
-  {
    "id": "Lk14JL-JcZQ",
    "title": "Keys to the Kingdom",
    "artist": "Tiwa Savage & Mr. Eazi",
@@ -1390,24 +1448,6 @@
    "src_job": "j17"
   },
   {
-   "id": "s6stHyWHt1U",
-   "title": "Imagine That",
-   "artist": "Styl-Plus",
-   "score": 0.602,
-   "match": 0.494,
-   "mood": 0.874,
-   "semantic": 0.545,
-   "match_raw": 39.719,
-   "why": "♪ run-ff3591 j23: “Every time I try to settle down and have a wife” ↔ run-ff3591 d: wife (814. i hate my wife) · match 0.49 · mood 0.87 · sem 0.54",
-   "line": "Every time I try to settle down and have a wife",
-   "via": "run-ff3591 d: wife (814. i hate my wife)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
-  },
-  {
    "id": "XjenB-EaqC4",
    "title": "Beamer",
    "artist": "Rema",
@@ -1460,42 +1500,6 @@
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
    "src_job": "j23"
-  },
-  {
-   "id": "MywolTUUMKY",
-   "title": "Radio",
-   "artist": "Nonso Amadi, Juls",
-   "score": 0.591,
-   "match": 0.52,
-   "mood": 0.691,
-   "semantic": 0.631,
-   "match_raw": 31.391,
-   "why": "♪ run-0bd7c0 j40: “Man ah get dirty ya ya stay on the radio” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.52 · mood 0.69 · sem 0.63",
-   "line": "Man ah get dirty ya ya stay on the radio",
-   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
-   "trigger": "and now i stand here a man myself",
-   "trigger_job": "j39",
-   "agenda_title": "510. something is happening",
-   "src_run": "run-0bd7c0",
-   "src_job": "j40"
-  },
-  {
-   "id": "E3tTHxP2gFQ",
-   "title": "AG Baby",
-   "artist": "Adekunle Gold",
-   "score": 0.59,
-   "match": 0.856,
-   "mood": 0.142,
-   "semantic": 0.506,
-   "match_raw": 51.682,
-   "why": "♪ run-0bd7c0 j40: “The moment you see now see now” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.86 · mood 0.14 · sem 0.51",
-   "line": "The moment you see now see now",
-   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
-   "trigger": "and now i stand here a man myself",
-   "trigger_job": "j39",
-   "agenda_title": "510. something is happening",
-   "src_run": "run-0bd7c0",
-   "src_job": "j40"
   }
  ]
 }
