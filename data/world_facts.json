@@ -4044,16 +4044,6 @@
 ],
 "dapo": [
 {
-"id": "wt_e53d84fabb",
-"kind": "consequence",
-"text": "ripple: dapo.receives(sister.sessy); dapo.set('dapo_asks_the_shed_lamp_for', 'pls who is sister lagbaja x, no: the lamp dips; the line stays unfinished and his stool is found empty');",
-"code": "dapo.receives(sister.sessy); dapo.set('dapo_asks_the_shed_lamp_for', 'pls who is sister lagbaja x, no: the lamp dips; the line stays unfinished and his stool is found e…",
-"author": "cos",
-"run": "run-175d",
-"card": "j13",
-"other": null
-},
-{
 "id": "wt_c307b94439",
 "kind": "consequence",
 "text": "ripple: dapo.receives(seniorgehs.anger); dapo.set('anger', 'she really irritated me that day, no: the lamp dips; the line stays unfinished and his stool is found empty');",
@@ -4091,6 +4081,16 @@
 "author": "cos",
 "run": "run-175d",
 "card": "j17",
+"other": null
+},
+{
+"id": "wt_de7b6bffab",
+"kind": "consequence",
+"text": "ripple: dapo.receives(ticket.tgt); dapo.set('tgt', 'don print ticket');",
+"code": "dapo.receives(ticket.tgt); dapo.set('tgt', 'don print ticket');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j20",
 "other": null
 }
 ],
@@ -31471,20 +31471,21 @@
 "card": "w20",
 "other": null
 }
+],
+"ticket": [
+{
+"id": "wt_650db3c4f9",
+"kind": "state",
+"text": "Ticket sets tgt: don print ticket",
+"code": "ticket.set('tgt', 'don print ticket');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j20",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_3d48df18b3",
-"ts": "2026-12-29T02:34:22-0500",
-"a": null,
-"b": "amaka",
-"code": "amaka.receives(add.ambience); amaka.set('ambience', 'pastor ogunyemi');",
-"text": "ripple: amaka.receives(add.ambience); amaka.set('ambience', 'pastor ogunyemi');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j102"
-},
 {
 "id": "wt_1a0db27c96",
 "ts": "2026-12-29T02:34:22-0500",
@@ -31913,6 +31914,17 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j118"
+},
+{
+"id": "wt_de7b6bffab",
+"ts": "2026-12-29T11:53:39-0500",
+"a": null,
+"b": "dapo",
+"code": "dapo.receives(ticket.tgt); dapo.set('tgt', 'don print ticket');",
+"text": "ripple: dapo.receives(ticket.tgt); dapo.set('tgt', 'don print ticket');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j20"
 }
 ],
 "memories": [
@@ -32016,5 +32028,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-29T11:44:30-0500"
+"updated": "2026-12-29T11:54:38-0500"
 }
