@@ -68,7 +68,7 @@
  "lines": 343,
  "next_lock_at_lines": 342,
  "lock_open": true,
- "at": "2026-12-29T09:24:16-05:00",
+ "at": "2026-12-29T09:24:37-05:00",
  "pinned": true,
  "waiting": true,
  "seated_job": "j118",
@@ -88,13 +88,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "menu-175cfbf9-5d59-4016-bed4-19d164c35b14",
-   "type": "menu_action",
-   "status": "done",
-   "job": "j110",
-   "action": "jump ahead"
-  },
   {
    "event_id": "pick-cfa33f8a-5afb-4243-b7dc-a7ea565bfd1a",
    "type": "card_pick",
@@ -174,6 +167,13 @@
    "status": "seated",
    "job": "j118",
    "action": null
+  },
+  {
+   "event_id": "menu-b8fe4775-4342-44a3-8802-1d82613e421d",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j118",
+   "action": "menu: Show all agendas"
   }
  ],
  "async_jobs": [],
@@ -205,14 +205,302 @@
   }
  },
  "sheet": {
-  "kind": "hold",
-  "prompt": "🎁 j116 Hold · run-6fb0c0",
-  "helpText": "🕊️ [[poetry]] · fiction",
-  "options": [],
+  "kind": "agendas",
+  "prompt": "📋 All agendas · 48 open to tap",
+  "helpText": "Tap an agenda, or type its name (like cheat → mean). Its summary opens on this panel; the pinned [[god]] run stays pinned. Protected agendas are hidden.",
+  "options": [
+   {
+    "label": "office → temptation · j118",
+    "value": "agenda: run-6fb0c0",
+    "safe": "124. temptation",
+    "line": "124. temptation"
+   },
+   {
+    "label": "daddy → orishirishi · j30",
+    "value": "agenda: run-d290",
+    "safe": "607. orishirishi",
+    "line": "607. orishirishi"
+   },
+   {
+    "label": "reekys → play · j77",
+    "value": "agenda: run-78af48",
+    "safe": "803. play",
+    "line": "803. play"
+   },
+   {
+    "label": "emotions → music · j53",
+    "value": "agenda: run-fa5946",
+    "safe": "510. flirting in pidgin",
+    "line": "510. flirting in pidgin"
+   },
+   {
+    "label": "change → zuzu · j39",
+    "value": "agenda: run-0bd7c0",
+    "safe": "804. who dey zuzu?!",
+    "line": "804. who dey zuzu?!"
+   },
+   {
+    "label": "happiness → lover boy · j27",
+    "value": "agenda: run-b9b963",
+    "safe": "915. lover boy",
+    "line": "915. lover boy"
+   },
+   {
+    "label": "see → line · j20",
+    "value": "agenda: run-175d",
+    "safe": "827. the properties of a line",
+    "line": "827. the properties of a line"
+   },
+   {
+    "label": "submit → billionaires · j19",
+    "value": "agenda: run-17efb0",
+    "safe": "815. billionaires",
+    "line": "815. billionaires"
+   },
+   {
+    "label": "almighty → wife · j22",
+    "value": "agenda: run-ff3591",
+    "safe": "814. i hate my wife",
+    "line": "814. i hate my wife"
+   },
+   {
+    "label": "happy → gods · j17",
+    "value": "agenda: run-3a15d2",
+    "safe": "903. men and gods",
+    "line": "903. men and gods"
+   },
+   {
+    "label": "hope → freak · j44",
+    "value": "agenda: run-10dc",
+    "safe": "419. nigeria wey be freak",
+    "line": "419. nigeria wey be freak"
+   },
+   {
+    "label": "gwagwalada → elites · j16",
+    "value": "agenda: run-9780ba",
+    "safe": "1125. the elites",
+    "line": "1125. the elites"
+   },
+   {
+    "label": "undenayable → evidence · j17",
+    "value": "agenda: run-2716",
+    "safe": "1218. evidence",
+    "line": "1218. evidence"
+   },
+   {
+    "label": "maintain → football · j23",
+    "value": "agenda: run-606ed7",
+    "safe": "the football match",
+    "line": "the football match"
+   },
+   {
+    "label": "rap → champagne · j21",
+    "value": "agenda: run-788e05",
+    "safe": "1117. champagne by moonlight",
+    "line": "1117. champagne by moonlight"
+   },
+   {
+    "label": "cheat → mean · j79",
+    "value": "agenda: run-cf203b",
+    "safe": "1222. most of romance is reaching, right?",
+    "line": "1222. most of romance is reaching, right?"
+   },
+   {
+    "label": "confusion → shock · j14",
+    "value": "agenda: run-6e6a",
+    "safe": "814. shock",
+    "line": "814. shock"
+   },
+   {
+    "label": "afraid → lie",
+    "value": "agenda: run-0ae93c",
+    "safe": "821. let every line be a [[lie]]",
+    "line": "821. let every line be a [[lie]]"
+   },
+   {
+    "label": "outside → fear",
+    "value": "agenda: run-0e8c",
+    "safe": "426. 360⁰",
+    "line": "426. 360⁰"
+   },
+   {
+    "label": "hustle",
+    "value": "agenda: run-143d69",
+    "safe": "204. hustle",
+    "line": "204. hustle"
+   },
+   {
+    "label": "internet → reason",
+    "value": "agenda: run-345b3d",
+    "safe": "630. no worries",
+    "line": "630. no worries"
+   },
+   {
+    "label": "dev paid",
+    "value": "agenda: run-36cfdb",
+    "safe": "201. dev paid me",
+    "line": "201. dev paid me"
+   },
+   {
+    "label": "absence → rain",
+    "value": "agenda: run-44583f",
+    "safe": "405. how to [[discover river niger]]",
+    "line": "405. how to [[discover river niger]]"
+   },
+   {
+    "label": "crown",
+    "value": "agenda: run-648e0d",
+    "safe": "1217. the crown",
+    "line": "1217. the crown"
+   },
+   {
+    "label": "makeup → deals",
+    "value": "agenda: run-65400f",
+    "safe": "703. my favourite line is a smile",
+    "line": "703. my favourite line is a smile"
+   },
+   {
+    "label": "control → lagos",
+    "value": "agenda: run-74ea",
+    "safe": "126. somewhere in the heart of lagos",
+    "line": "126. somewhere in the heart of lagos"
+   },
+   {
+    "label": "deep → dragging",
+    "value": "agenda: run-77df89",
+    "safe": "526. balance",
+    "line": "526. balance"
+   },
+   {
+    "label": "fell → guys",
+    "value": "agenda: run-7c51d3",
+    "safe": "1218. bring your guys too",
+    "line": "1218. bring your guys too"
+   },
+   {
+    "label": "urgent → heaven",
+    "value": "agenda: run-7fd0",
+    "safe": "810. spending!!!!",
+    "line": "810. spending!!!!"
+   },
+   {
+    "label": "everything → now",
+    "value": "agenda: run-86b1",
+    "safe": "(pending)",
+    "line": "(pending)"
+   },
+   {
+    "label": "secret → here",
+    "value": "agenda: run-89c4",
+    "safe": "i've been here before",
+    "line": "i've been here before"
+   },
+   {
+    "label": "world → pawa",
+    "value": "agenda: run-93d6ff",
+    "safe": "904. pawa pass pawa",
+    "line": "904. pawa pass pawa"
+   },
+   {
+    "label": "little → feast",
+    "value": "agenda: run-9e3e84",
+    "safe": "704. industry feast",
+    "line": "704. industry feast"
+   },
+   {
+    "label": "understand → freaky",
+    "value": "agenda: run-9e59ca",
+    "safe": "223. freaky freaky",
+    "line": "223. freaky freaky"
+   },
+   {
+    "label": "sound → device",
+    "value": "agenda: run-a19af0",
+    "safe": "629. lines are now falling in pleasant places",
+    "line": "629. lines are now falling in pleasant places"
+   },
+   {
+    "label": "depends → confirmation",
+    "value": "agenda: run-ab4653",
+    "safe": "1204. state capture",
+    "line": "1204. state capture"
+   },
+   {
+    "label": "appointments → dance",
+    "value": "agenda: run-b70200",
+    "safe": "524. still baba keke?",
+    "line": "524. still baba keke?"
+   },
+   {
+    "label": "worm → laugh",
+    "value": "agenda: run-bd649b",
+    "safe": "626. laugh",
+    "line": "626. laugh"
+   },
+   {
+    "label": "brilliant → history",
+    "value": "agenda: run-c51768",
+    "safe": "720. neck like ostrich",
+    "line": "720. neck like ostrich"
+   },
+   {
+    "label": "sunshine → happiness",
+    "value": "agenda: run-cb805f",
+    "safe": "701. how to [[as a poor man explain you're not lazy]]",
+    "line": "701. how to [[as a poor man explain you're not lazy]]"
+   },
+   {
+    "label": "possibilities → future",
+    "value": "agenda: run-d6fc",
+    "safe": "225. i can see the future",
+    "line": "225. i can see the future"
+   },
+   {
+    "label": "history → nigeria",
+    "value": "agenda: run-d9d5",
+    "safe": "1123. insert african state",
+    "line": "1123. insert african state"
+   },
+   {
+    "label": "kamala → lie",
+    "value": "agenda: run-db09",
+    "safe": "1203. the stories are strong",
+    "line": "1203. the stories are strong"
+   },
+   {
+    "label": "means → gwagwalada",
+    "value": "agenda: run-dfd59e",
+    "safe": "1115. ankara cerebellum",
+    "line": "1115. ankara cerebellum"
+   },
+   {
+    "label": "different → nice",
+    "value": "agenda: run-e043",
+    "safe": "1018. 9ice, that way",
+    "line": "1018. 9ice, that way"
+   },
+   {
+    "label": "future → happy · j3",
+    "value": "agenda: run-ed4c",
+    "safe": "1216. geometry will make us happy again",
+    "line": "1216. geometry will make us happy again"
+   },
+   {
+    "label": "presence → psychology",
+    "value": "agenda: run-f73e23",
+    "safe": "701. inside odunlade's brain",
+    "line": "701. inside odunlade's brain"
+   },
+   {
+    "label": "love → breakup",
+    "value": "agenda: run-febe",
+    "safe": "127. the breakup",
+    "line": "127. the breakup"
+   }
+  ],
   "allowCustom": false,
-  "at": "2026-12-29T08:41:15-05:00",
-  "body": "[[main]]: George keeps revising the story of Kramer's headphones to save face, while the people around him remember exactly how everyone behaved and who actually came to give something.\n\nThe last Hold ended with George paying the Abeokuta kids to swear the headphones were his, and Sessy admiring the result. In this fictional Seinfeld world, a week can pass and George still hasn't settled on what happened.\n\nWhen the headphones fly loose outside Monk's and you catch them, everyone stares at your hands as if holding them makes you guilty too. George swears nobody heard him promise anything. Then a pastor steps off the bus and tells the whole corner to confess, and out comes George's plan to keep both the headphones and the boy's money. The boy pays him anyway. He laughs until he has to sit down when he learns the girl already owns a better pair, then goes quiet over the flowers in his lap. Across the street, a blue Power Rangers helmet glows in the Halloween shop window, and for a moment he considers taking his money back. Two men who know his mother greet him by his full family name. Standing up for them, he looks like someone who is already loved at home. George hides the envelope in his sock.\n\nA week later, Kemi arrives in an Uber with her nephew Tobi and sees the crisp bills in the children's hands. They all point at George. His parents bring an unwanted casserole and discover that George blames their cheapness for his dishonesty. The third time George tells his story, he forgets the middle, and one of the paid children finishes it perfectly. You put down your groceries. Even Cleacky, climbing down from his ladder with a dripping squeegee, remembers more than George wants him to: Kramer had left those headphones by the mailboxes for anyone to take.\n\nAt Monk's, Elaine plays a skit by her favourite comedian, and George sits down just as the punchline reaches a man bribing children. He starts studying the comments. Sessy tells George what she tells every new dance student, that a cheated step is a step never learned. Kramer, oddly enough, understands George completely and offers to rent him the headphones by the hour. Jerry has you postpone his five o'clock appointment so he can listen to the whole humiliating business again from the beginning.\n\nIn Jerry's apartment, George announces that a new chapter has begun, one in which he gave everything back himself and was thanked by the boy's whole family down the street. Kemi, who saw him on the stoop, asks what he wishes had happened instead. Sharon pulls a Sprite from her handbag and stares at it; she was sure she'd packed the drink the boy likes. That small uncertainty is enough for George. He begins to explain her mistake, edging closer until she tells him to move. Two older women in bright headwraps watch him from beside the table, and one wags her finger: he needs to learn his audience. Jerry asks what you call a person who knows too much. George opens his mouth, and for once nobody helps him.\n\nUnderneath all of it, George wants an audience who will let him become whoever he describes. The boy gave what he had even after it stopped being needed, and Sharon noticed when she'd brought the wrong thing. George is still waiting for the room to admire him, standing a careful step away from a table where everyone else is already listening to each other.",
-  "source_action": "souvenir"
+  "at": "2026-12-29T09:24:35-05:00",
+  "source_action": "menu: Show all agendas"
  },
- "sheet_hash": "5439100b3688551a"
+ "sheet_hash": "e363bf7a0b2e55dc"
 }
