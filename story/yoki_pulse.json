@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j104",
- "card": "w104",
- "sig": "09a37a3e7f46",
- "generated": "2026-12-29T02:52:51-0500",
+ "job": "j105",
+ "card": "w105",
+ "sig": "c5448938c5b1",
+ "generated": "2026-12-29T03:17:36-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j104",
-   "card": "w104",
+   "job": "j105",
+   "card": "w105",
    "weight": 1.0,
-   "n_mood": 92,
-   "activity": "2026-12-29T02:52:43-0500",
+   "n_mood": 93,
+   "activity": "2026-12-29T03:17:23-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,28 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: You're coming back from the new hairdresser next to Monk's when the whole block seems to be heading uptown to the Garden. From your window across the airshaft you watch Elaine plug Kramer's headphones into Jerry's stereo",
+  "story": "What just happened: George wakes with a jolt, convinced he has cracked the young stranger. You're in the booth at Monk's when George leans over and admits, barely above a whisper, that last night a little voice urged him to sell the headpho",
   "place": "",
-  "problem": "Now: Now George will wake up to an empty head and a full column A, and someone will have to tell him.",
+  "problem": "Now: Now Kramer wants to trade George a whole plate for the headphones back, and George is hungry.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j104",
+    "line": "I've carefully reviewed your entire body of tweets—your cryptic poetry",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j104",
+    "line": "and then i heard the devil whisper to me",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j104",
+    "line": "[[ff]] + [[nmf]] = #nnb",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j103",
     "line": "#yorubbbygehinny - all of newyork @thegarden - aaammmeeeennnn",
@@ -365,61 +380,42 @@
     "job": "j103",
     "line": "#nnb - us a hit in a long #time",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j103",
-    "line": "- rachel go finish data",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j102",
-    "line": "i will wear my nappy hair, pastor ogunyemi!",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j102",
-    "line": "[[td]] - if na you, you get liver?",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
-   "yorubbbygehinny",
-   "data",
-   "temptation",
    "george",
-   "tell",
-   "newyork",
-   "sessy",
-   "rachel",
-   "now",
-   "play",
+   "temptation",
+   "nnb",
+   "yorubbbygehinny",
+   "whisper",
+   "nmf",
    "headphones",
-   "jerrys",
-   "aaammmeeeennnn",
-   "ttb",
-   "story",
-   "baby"
+   "kramer",
+   "now",
+   "data",
+   "carefully",
+   "reviewed",
+   "entire",
+   "body",
+   "tweets",
+   "cryptic"
   ],
   "mood": {
    "vector": {
     "tension": 0.0,
-    "joy": 1.0,
+    "joy": 0.0,
     "sorrow": 0.0,
     "hope": 0.0,
     "humour": 0.0,
     "energy": 0.0
    },
    "source": "unknown (no vec_ keys)",
-   "lexicon_hits": {
-    "joy": [
-     "happy"
-    ]
-   },
+   "lexicon_hits": {},
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w104_mood.json"
+   "note": "run/w105_mood.json"
   },
-  "semantic_query": "Now: Now George will wake up to an empty head and a full column A, and someone will have to tell him. #yorubbbygehinny - all of newyork @thegarden - aaammmeeeennnn #ttb - you can tell the story from the data #yorubbbygehinny — baby me jowo, jeka jo ma gbadun #sessy - just keep it pushing"
+  "semantic_query": "Now: Now Kramer wants to trade George a whole plate for the headphones back, and George is hungry. I've carefully reviewed your entire body of tweets—your cryptic poetry and then i heard the devil whisper to me [[ff]] + [[nmf]] = #nnb #yorubbbygehinny - all of newyork @thegarden - aaammmeeeennnn"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -744,24 +740,6 @@
    "agenda_title": "1222. most of romance is reaching, right?",
    "src_run": "run-cf203b",
    "src_job": "j34"
-  },
-  {
-   "id": "Os2Z5KdHy6w",
-   "title": "If You No Love",
-   "artist": "chike",
-   "score": 0.777,
-   "match": 0.943,
-   "mood": 0.936,
-   "semantic": 0.288,
-   "match_raw": 41.595,
-   "why": "♪ run-6fb0c0 j104: “Tell me make I know now” ↔ run-6fb0c0 j103 seat “#ttb - you can tell the story from the data” · match 0.94 · mood 0.94 · sem 0.29",
-   "line": "Tell me make I know now",
-   "via": "run-6fb0c0 j103 seat “#ttb - you can tell the story from the data”",
-   "trigger": "#ttb - you can tell the story from the data",
-   "trigger_job": "j103",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j104"
   },
   {
    "id": "PlL23GFOCZo",
@@ -1106,24 +1084,6 @@
    "src_job": "j54"
   },
   {
-   "id": "1yDCViB8nwc",
-   "title": "Ten Over Ten",
-   "artist": "Naeto C",
-   "score": 0.697,
-   "match": 0.746,
-   "mood": 0.918,
-   "semantic": 0.377,
-   "match_raw": 32.91,
-   "why": "♪ run-6fb0c0 j104: “Thats a whole other story” ↔ run-6fb0c0 j103 seat “#ttb - you can tell the story from the data” · match 0.75 · mood 0.92 · sem 0.38",
-   "line": "Thats a whole other story",
-   "via": "run-6fb0c0 j103 seat “#ttb - you can tell the story from the data”",
-   "trigger": "#ttb - you can tell the story from the data",
-   "trigger_job": "j103",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j104"
-  },
-  {
    "id": "Gih_Nk9NBBw",
    "title": "Holy Father",
    "artist": "Mayorkun",
@@ -1248,24 +1208,6 @@
    "agenda_title": "204. hustle",
    "src_run": "run-143d69",
    "src_job": "j11"
-  },
-  {
-   "id": "UYZbkPNF0us",
-   "title": "Tungba",
-   "artist": "Ajebutter22",
-   "score": 0.64,
-   "match": 0.659,
-   "mood": 0.927,
-   "semantic": 0.315,
-   "match_raw": 29.066,
-   "why": "♪ run-6fb0c0 j104: “As long as you make me happy ehen” ↔ run-6fb0c0 j103 seat “#nnb - us a hit in a long #time” · match 0.66 · mood 0.93 · sem 0.32",
-   "line": "As long as you make me happy ehen",
-   "via": "run-6fb0c0 j103 seat “#nnb - us a hit in a long #time”",
-   "trigger": "#nnb - us a hit in a long #time",
-   "trigger_job": "j103",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j104"
   },
   {
    "id": "iAbnEUA0wpA",
@@ -1448,24 +1390,6 @@
    "src_job": "j17"
   },
   {
-   "id": "_IgD-qWC_ek",
-   "title": "Jowo",
-   "artist": "Davido",
-   "score": 0.605,
-   "match": 0.939,
-   "mood": 0.169,
-   "semantic": 0.373,
-   "match_raw": 41.431,
-   "why": "♪ run-6fb0c0 j104: “My baby jo jowo jowo” ↔ run-6fb0c0 j103 seat “#yorubbbygehinny — baby me jowo, jeka jo ma gbad” · match 0.94 · mood 0.17 · sem 0.37",
-   "line": "My baby jo jowo jowo",
-   "via": "run-6fb0c0 j103 seat “#yorubbbygehinny — baby me jowo, jeka jo ma gbad”",
-   "trigger": "#yorubbbygehinny — baby me jowo, jeka jo ma gbadun",
-   "trigger_job": "j103",
-   "agenda_title": "607. orishirishi",
-   "src_run": "run-6fb0c0",
-   "src_job": "j104"
-  },
-  {
    "id": "s6stHyWHt1U",
    "title": "Imagine That",
    "artist": "Styl-Plus",
@@ -1498,6 +1422,78 @@
    "trigger": "",
    "trigger_job": "",
    "agenda_title": "",
+   "src_run": "run-0bd7c0",
+   "src_job": "j40"
+  },
+  {
+   "id": "mrDFizMiNVw",
+   "title": "What If I Say",
+   "artist": "Fireboy DML",
+   "score": 0.596,
+   "match": 0.503,
+   "mood": 0.867,
+   "semantic": 0.512,
+   "match_raw": 40.45,
+   "why": "♪ run-ff3591 j23: “Now oh” ↔ run-ff3591 j22 seat “#bta - ok, i want to hammer now” · match 0.50 · mood 0.87 · sem 0.51",
+   "line": "Now oh",
+   "via": "run-ff3591 j22 seat “#bta - ok, i want to hammer now”",
+   "trigger": "#bta - ok, i want to hammer now",
+   "trigger_job": "j22",
+   "agenda_title": "326. what the arts can see",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
+  },
+  {
+   "id": "X9A0L0MD6T4",
+   "title": "Champion",
+   "artist": "Fireboy DML ft Dsmoke",
+   "score": 0.593,
+   "match": 0.431,
+   "mood": 0.965,
+   "semantic": 0.546,
+   "match_raw": 34.613,
+   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
+   "line": "With this baby face fine girls them really hate me",
+   "via": "run-ff3591 j22 seat “- let them be girls”",
+   "trigger": "- let them be girls",
+   "trigger_job": "j22",
+   "agenda_title": "326. what the arts can see",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
+  },
+  {
+   "id": "MywolTUUMKY",
+   "title": "Radio",
+   "artist": "Nonso Amadi, Juls",
+   "score": 0.591,
+   "match": 0.52,
+   "mood": 0.691,
+   "semantic": 0.631,
+   "match_raw": 31.391,
+   "why": "♪ run-0bd7c0 j40: “Man ah get dirty ya ya stay on the radio” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.52 · mood 0.69 · sem 0.63",
+   "line": "Man ah get dirty ya ya stay on the radio",
+   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
+   "trigger": "and now i stand here a man myself",
+   "trigger_job": "j39",
+   "agenda_title": "510. something is happening",
+   "src_run": "run-0bd7c0",
+   "src_job": "j40"
+  },
+  {
+   "id": "E3tTHxP2gFQ",
+   "title": "AG Baby",
+   "artist": "Adekunle Gold",
+   "score": 0.59,
+   "match": 0.856,
+   "mood": 0.142,
+   "semantic": 0.506,
+   "match_raw": 51.682,
+   "why": "♪ run-0bd7c0 j40: “The moment you see now see now” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.86 · mood 0.14 · sem 0.51",
+   "line": "The moment you see now see now",
+   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
+   "trigger": "and now i stand here a man myself",
+   "trigger_job": "j39",
+   "agenda_title": "510. something is happening",
    "src_run": "run-0bd7c0",
    "src_job": "j40"
   }
