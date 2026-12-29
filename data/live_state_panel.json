@@ -3,7 +3,7 @@
  "source": "thryd-db/live_state.py + world_routines.py (local sqlite, zero credits)",
  "runs": {
   "run-6fb0c0": {
-   "header": "live state after j110: 0.23 real h = 1.38 story h (scale 6x)",
+   "header": "live state after j110: 0.24 real h = 1.44 story h (scale 6x)",
    "last_job": "j110",
    "lines": [
     {
@@ -2165,6 +2165,54 @@
      "run": "run-6fb0c0",
      "t": "rachel.hear(eleanor);",
      "note": "=> eleanor.slap(rachel) on j33 [daughter.hear] [[chain]] ch_6fb0c0_night_145_rachel [[because]] guest/night [crazyrichasians+nollywooddrama] routine"
+    },
+    {
+     "id": "trg-t1-armed",
+     "kind": "trigger",
+     "ts": "2026-12-29T03:48:18-05:00",
+     "story_at": "2026-12-29T03:48:18-05:00",
+     "run": "run-6fb0c0",
+     "t": "after(2m).if(seinfeld.location == 'priest.getoffice' and jerry.activity != 'sleeping').then(jerry.notice('anyway'));  // ⟵ \"Anyway, we see two people: one older man and one younger man.\" — https://notnotnotnotyn.medium.com/you-people-4e8c3b6226de",
+     "note": "t1 armed: condition held; waiting 2m story time; armed at world time Sat 15 Feb 2020 12:00 (our time 03:48 29 Dec); fires at world time Sat 15 Feb 2020 12:02; author: world // ⟵ \"Anyway, we see two people: one older man and one younger man.\" — https://notnotnotnotyn.medium.com/you-people-4e8c3b6226de · author: world",
+     "author": "world",
+     "citation": {
+      "line": "Anyway, we see two people: one older man and one younger man.",
+      "kind": "medium",
+      "source": "https://notnotnotnotyn.medium.com/you-people-4e8c3b6226de",
+      "title": "you people"
+     }
+    },
+    {
+     "id": "trg-t2-armed",
+     "kind": "trigger",
+     "ts": "2026-12-29T03:48:18-05:00",
+     "story_at": "2026-12-29T03:48:18-05:00",
+     "run": "run-6fb0c0",
+     "t": "after(10m).if(seinfeld.location == 'priest.getoffice').then(kramer.lookaround('newyork'));  // ⟵ \"#yorubbbygehinny - all of newyork @thegarden - aaammmeeeennnn\" — x.com/notnotnotnotyn/status/2024978630913212597",
+     "note": "t2 armed: condition held; waiting 10m story time; armed at world time Sat 15 Feb 2020 12:00 (our time 03:48 29 Dec); fires at world time Sat 15 Feb 2020 12:10; author: world // ⟵ \"#yorubbbygehinny - all of newyork @thegarden - aaammmeeeennnn\" — x.com/notnotnotnotyn/status/2024978630913212597 · author: world",
+     "author": "world",
+     "citation": {
+      "line": "#yorubbbygehinny - all of newyork @thegarden - aaammmeeeennnn",
+      "kind": "tweet",
+      "id": "2024978630913212597",
+      "source": "x.com/notnotnotnotyn/status/2024978630913212597"
+     }
+    },
+    {
+     "id": "trg-t3-armed",
+     "kind": "trigger",
+     "ts": "2026-12-29T04:24:47-05:00",
+     "story_at": "2026-12-29T04:24:47-05:00",
+     "run": "run-6fb0c0",
+     "t": "after(10m).if(george.availability != 'gone').then(george.whisper('say'));  // ⟵ \"- i say make you [[poc]] this car!\" — https://notnotnotnotyn.medium.com/123-they-will-save-africa-4d7bcfaec082",
+     "note": "t3 armed: condition held; waiting 10m story time; armed at world time Sat 15 Feb 2020 12:00 (our time 04:24 29 Dec); fires at world time Sat 15 Feb 2020 12:10; author: world // ⟵ \"- i say make you [[poc]] this car!\" — https://notnotnotnotyn.medium.com/123-they-will-save-africa-4d7bcfaec082 · author: world",
+     "author": "world",
+     "citation": {
+      "line": "- i say make you [[poc]] this car!",
+      "kind": "medium",
+      "source": "https://notnotnotnotyn.medium.com/123-they-will-save-africa-4d7bcfaec082",
+      "title": "123. they will save africa"
+     }
     }
    ],
    "snapshot": [
@@ -2249,8 +2297,8 @@
      "run": "run-6fb0c0"
     }
    ],
-   "snapshot_at": "2026-12-29T07:43:19-05:00",
-   "at": "2026-12-29T07:43:19-05:00",
+   "snapshot_at": "2026-12-29T07:43:46-05:00",
+   "at": "2026-12-29T07:43:46-05:00",
    "source": "thryd-db/live_state.py"
   }
  }
