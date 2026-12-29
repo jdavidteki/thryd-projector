@@ -112,8 +112,8 @@
     "set",
     "interactwith"
    ],
-   "instances": 1395,
-   "arg_instances": 794,
+   "instances": 1396,
+   "arg_instances": 795,
    "parent": null,
    "chain": [
     "Thing"
@@ -150,12 +150,12 @@
   "Feeling": {
    "param": "feeling",
    "methods": [
-    "give",
     "love",
+    "give",
     "hide"
    ],
-   "instances": 14,
-   "arg_instances": 13,
+   "instances": 15,
+   "arg_instances": 14,
    "parent": "Thing",
    "chain": [
     "Feeling",
@@ -6936,6 +6936,17 @@
    "runs": [
     "run-78af48",
     "run-9e3e84"
+   ],
+   "tweets": []
+  },
+  "fear": {
+   "class": "Feeling",
+   "cue": "word",
+   "first_run": "run-0e8c",
+   "first_job": "j19",
+   "source": "pick",
+   "runs": [
+    "run-0e8c"
    ],
    "tweets": []
   },
@@ -19921,6 +19932,17 @@
    ],
    "tweets": []
   },
+  "tmiwil": {
+   "class": "Thing",
+   "cue": "default",
+   "first_run": "run-0e8c",
+   "first_job": "j19",
+   "source": "pick",
+   "runs": [
+    "run-0e8c"
+   ],
+   "tweets": []
+  },
   "tnbt": {
    "class": "Thing",
    "cue": "default",
@@ -29910,6 +29932,18 @@
     "pick"
    ],
    [
+    "tmiwil",
+    "Thing",
+    "j19",
+    "pick"
+   ],
+   [
+    "fear",
+    "Feeling",
+    "j19",
+    "pick"
+   ],
+   [
     "laughter",
     "Thing",
     "j13",
@@ -32954,6 +32988,8 @@
   "jktiago.receives": "receives(what: Thing)",
   "rwp.set": "set(what: Thing)",
   "shoes.receives": "receives(what: Thing)",
+  "amazon.interactwith": "interactwith(who: Person)",
+  "kazeem.love": "love(feeling: Feeling)",
   "cooler.getdatemanufactured": "getDateManufactured()",
   "ronke.getlikes.contains": "getlikes.contains()",
   "kazeem.goodqualities.filter": "filter()",
@@ -34297,6 +34333,7 @@
   ],
   "run-0e8c": [
    "agenda",
+   "amazon",
    "cap",
    "htftp",
    "jktiago",
@@ -34308,6 +34345,7 @@
    "shoes",
    "thryd",
    "tyg",
+   "water",
    "world"
   ]
  },
@@ -34383,5 +34421,5 @@
   "epilogue": "quiet",
   "coda": "quiet"
  },
- "updated": "2026-12-29T10:16:54-05:00"
+ "updated": "2026-12-29T11:40:27-05:00"
 }
