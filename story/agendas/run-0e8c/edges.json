@@ -1,20 +1,20 @@
 {
- "v": 1798557368,
- "at": "2026-12-29 10:16 AM ET",
+ "v": 1798563220,
+ "at": "2026-12-29 11:53 AM ET",
  "legend_title": "agenda run-0e8c · painted by gode",
- "latest_seated": "j18",
+ "latest_seated": "j20",
  "run": "run-0e8c",
  "dest_check": {
   "run": "run-0e8c",
   "s": "#juniorboys - don't go outside o",
   "d": "812. fear",
   "d_word": "fear",
-  "updates_count": 4,
-  "checked_at": "2026-12-29 10:16 AM ET",
+  "updates_count": 24,
+  "checked_at": "2026-12-29 11:53 AM ET",
   "standard": "generic_state_permutation_v2",
   "hit": false,
-  "score": 0.5,
-  "met_count": 2,
+  "score": 0.75,
+  "met_count": 3,
   "total_stages": 4,
   "permutation_ok": false,
   "stages": [
@@ -22,12 +22,12 @@
     "id": "baseline_state",
     "name": "1. Baseline state set",
     "met": true,
-    "first_job": "p1",
+    "first_job": "w20",
     "evidence": [
-     "p1 kunle.interactwith(dapo)",
-     "p5 mama.interactwith(pastor_obi)",
-     "p4 the_hawkers.interactwith(the_bus_stop)",
-     "p3 kazeem.interactwith(the_crew)"
+     "w20 person.rest(amaka)",
+     "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)",
+     "w20 add.hears(order_pure_water_figure, 'rest)",
+     "w20 amaka.hears(order_pure_water_figure, 'rest)"
     ],
     "requirement": "Opening state updates fire from the starting anchor s."
    },
@@ -35,31 +35,39 @@
     "id": "multi_domain_motion",
     "name": "2. Multi-domain state motion (2+ objects/actors)",
     "met": true,
-    "first_job": "p1",
+    "first_job": "w20",
     "domains": [
-     "kazeem",
-     "kunle",
-     "mama",
-     "the_hawkers"
+     "abeokutakodes",
+     "add",
+     "agenda",
+     "amaka",
+     "amazon",
+     "cap",
+     "dapo",
+     "kazeem"
     ],
     "evidence": [
-     "kazeem",
-     "kunle",
-     "mama",
-     "the_hawkers"
+     "abeokutakodes",
+     "add",
+     "agenda",
+     "amaka",
+     "amazon",
+     "cap"
     ],
     "requirement": "At least 2 distinct objects/domains mutate state across the agenda."
    },
    {
     "id": "causal_shift",
     "name": "3. Causal shift across jobs (2+ verbs, 2+ jobs)",
-    "met": false,
-    "first_job": "p1",
+    "met": true,
+    "first_job": "p4",
     "evidence": [
-     "p1 kunle.interactwith(dapo)",
-     "p5 mama.interactwith(pastor_obi)",
-     "p4 the_hawkers.interactwith(the_bus_stop)",
-     "p3 kazeem.interactwith(the_crew)"
+     "w20 person.rest(amaka)",
+     "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)",
+     "w20 add.hears(order_pure_water_figure, 'rest)",
+     "w20 amaka.hears(order_pure_water_figure, 'rest)",
+     "j20 person.rest(amaka)",
+     "w20 scenarios.receives(amaka)"
     ],
     "requirement": "At least 2 distinct state verbs fire across 2+ jobs in sequence."
    },
@@ -75,16 +83,16 @@
     "requirement": "Destination keyword (fear) enters state updates or seated picks."
    }
   ],
-  "summary": "[[fear]] 2/4 stages — missing: 3. Causal shift across jobs (2+ verbs, 2+ jobs), 4. Destination [[fear]] convergence."
+  "summary": "[[fear]] 3/4 stages — missing: 4. Destination [[fear]] convergence."
  },
  "story": {
   "d": "812. fear",
   "d_word": "fear",
   "m": 30,
-  "budget": "45 of 30 lines",
-  "lines_in": 45,
-  "current": "j18",
-  "latest_seated": "j18",
+  "budget": "52 of 30 lines",
+  "lines_in": 52,
+  "current": "j20",
+  "latest_seated": "j20",
   "header": "run-0e8c → fear"
  },
  "edges": [
@@ -94,7 +102,7 @@
     "j1"
    ],
    "k": 1,
-   "n": 18,
+   "n": 20,
    "beam": "- my soljas are ready",
    "label": "🟪 j1 · - my soljas are ready",
    "m": 30,
@@ -112,7 +120,7 @@
     "j2"
    ],
    "k": 2,
-   "n": 18,
+   "n": 20,
    "beam": "assuming you talk, i for don help you. but you no talk",
    "label": "🟨 j2 · assuming you talk, i for don help you. but you no talk",
    "m": 30,
@@ -130,7 +138,7 @@
     "j3"
    ],
    "k": 3,
-   "n": 18,
+   "n": 20,
    "beam": "[[iwhy]] - was very unusually happy",
    "label": "🟫 j3 · [[iwhy]] - was very unusually happy",
    "m": 30,
@@ -148,7 +156,7 @@
     "j4"
    ],
    "k": 4,
-   "n": 18,
+   "n": 20,
    "beam": "the next generation of african leaders 👏🏿👏🏿👏🏿",
    "label": "🟩 j4 · the next generation of african leaders 👏🏿👏🏿👏🏿",
    "m": 30,
@@ -166,7 +174,7 @@
     "j5"
    ],
    "k": 5,
-   "n": 18,
+   "n": 20,
    "beam": "una no dey update una script ni. everytime 'prosperous' nige",
    "label": "🟦 j5 · una no dey update una script ni. everytime 'prosperous' nige",
    "m": 30,
@@ -184,7 +192,7 @@
     "j6"
    ],
    "k": 6,
-   "n": 18,
+   "n": 20,
    "beam": "people do their phones more than they do their lovers #senio",
    "label": "🟥 j6 · people do their phones more than they do their lovers #senio",
    "m": 30,
@@ -202,7 +210,7 @@
     "j7"
    ],
    "k": 7,
-   "n": 18,
+   "n": 20,
    "beam": "chill. God knows exactly what She is doing! #seniorgirls",
    "label": "🩷 j7 · chill. God knows exactly what She is doing! #seniorgirls",
    "m": 30,
@@ -220,7 +228,7 @@
     "j8"
    ],
    "k": 8,
-   "n": 18,
+   "n": 20,
    "beam": "someone needs to figure out afrosoul asap!",
    "label": "🩵 j8 · someone needs to figure out afrosoul asap!",
    "m": 30,
@@ -238,7 +246,7 @@
     "j9"
    ],
    "k": 9,
-   "n": 18,
+   "n": 20,
    "beam": "the bible of african entertainment",
    "label": "🟪 j9 · the bible of african entertainment",
    "m": 30,
@@ -256,7 +264,7 @@
     "j10"
    ],
    "k": 10,
-   "n": 18,
+   "n": 20,
    "beam": "now they are asking guys to forgive them.",
    "label": "🟨 j10 · now they are asking guys to forgive them.",
    "m": 30,
@@ -274,7 +282,7 @@
     "j11"
    ],
    "k": 11,
-   "n": 18,
+   "n": 20,
    "beam": "dm them to me. i love weird thoughts",
    "label": "🟫 j11 · dm them to me. i love weird thoughts",
    "m": 30,
@@ -292,7 +300,7 @@
     "j12"
    ],
    "k": 12,
-   "n": 18,
+   "n": 20,
    "beam": "right hook, left hook, like ali, uncle dele!!",
    "label": "🟩 j12 · right hook, left hook, like ali, uncle dele!!",
    "m": 30,
@@ -310,7 +318,7 @@
     "j13"
    ],
    "k": 13,
-   "n": 18,
+   "n": 20,
    "beam": "j13",
    "label": "🟦 j13 · j13",
    "m": 30,
@@ -328,7 +336,7 @@
     "j14"
    ],
    "k": 14,
-   "n": 18,
+   "n": 20,
    "beam": "now click [[agenda]] top right.",
    "label": "🟥 j14 · now click [[agenda]] top right.",
    "m": 30,
@@ -346,7 +354,7 @@
     "j15"
    ],
    "k": 15,
-   "n": 18,
+   "n": 20,
    "beam": "- daz [[enyf]] i go [[cap]] am now",
    "label": "🩷 j15 · - daz [[enyf]] i go [[cap]] am now",
    "m": 30,
@@ -364,7 +372,7 @@
     "j16"
    ],
    "k": 16,
-   "n": 18,
+   "n": 20,
    "beam": "[[tyg]] -- deywill be so right about us!",
    "label": "🩵 j16 · [[tyg]] -- deywill be so right about us!",
    "m": 30,
@@ -382,7 +390,7 @@
     "j17"
    ],
    "k": 17,
-   "n": 18,
+   "n": 20,
    "beam": "and the dreamers who shape a world where creativity knows no",
    "label": "🟪 j17 · and the dreamers who shape a world where creativity knows no",
    "m": 30,
@@ -400,17 +408,53 @@
     "j18"
    ],
    "k": 18,
-   "n": 18,
+   "n": 20,
    "beam": "[[rwp]] - how to [[humanize my oppressors]]?",
    "label": "🟨 j18 · [[rwp]] - how to [[humanize my oppressors]]?",
    "m": 30,
    "lines_in": 4,
-   "status": "current",
+   "status": "closed",
    "verdict": "",
    "hex": "#ca8a04",
    "dot": "🟨",
    "compiled": false,
    "compile_reason": "4 lines seated"
+  },
+  {
+   "job": "j19",
+   "jobs": [
+    "j19"
+   ],
+   "k": 19,
+   "n": 20,
+   "beam": "[[tmiwil]] - no air, no [[water]], no [[light]]",
+   "label": "🟫 j19 · [[tmiwil]] - no air, no [[water]], no [[light]]",
+   "m": 30,
+   "lines_in": 3,
+   "status": "closed",
+   "verdict": "",
+   "hex": "#92400e",
+   "dot": "🟫",
+   "compiled": false,
+   "compile_reason": "3 lines seated"
+  },
+  {
+   "job": "j20",
+   "jobs": [
+    "j20"
+   ],
+   "k": 20,
+   "n": 20,
+   "beam": "person.rest(amaka), scenarios.receives(amaka), person.rest(tmiwil)",
+   "label": "🟩 j20 · person.rest(amaka), scenarios.receives(amaka), person.rest(tmiwil)",
+   "m": 30,
+   "lines_in": 4,
+   "status": "current",
+   "verdict": "",
+   "hex": "#16a34a",
+   "dot": "🟩",
+   "compiled": true,
+   "compile_reason": "5 state updates"
   }
  ],
  "agendas": [
@@ -418,17 +462,127 @@
    "run": "run-0e8c",
    "dot": "🟪",
    "hex": "#7c3aed",
-   "jobs": "j1–j18",
-   "calls": 4,
+   "jobs": "j1–j20",
+   "calls": 24,
    "s": "#juniorboys - don't go outside o",
    "d": "812. fear",
    "live": true,
-   "progress": "45/30 lines",
+   "progress": "52/30 lines",
    "compiled": false,
-   "compile_reason": "[[fear]] 2/4 stages — missing: 3. Causal shift across jobs (2+ verbs, 2+ jobs), 4. Destination [[fear]] convergence."
+   "compile_reason": "[[fear]] 3/4 stages — missing: 4. Destination [[fear]] convergence."
   }
  ],
  "floaters": [
+  {
+   "id": "person",
+   "name": "person",
+   "kind": "object",
+   "emoji": "✨",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "abeokutakodes",
+   "name": "abeokutakodes",
+   "kind": "object",
+   "emoji": "🧱",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "add",
+   "name": "add",
+   "kind": "object",
+   "emoji": "🔑",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "amaka",
+   "name": "amaka",
+   "kind": "object",
+   "emoji": "🧭",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "scenarios",
+   "name": "scenarios",
+   "kind": "object",
+   "emoji": "🕯️",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "agenda",
+   "name": "agenda",
+   "kind": "object",
+   "emoji": "🎭",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "amazon",
+   "name": "amazon",
+   "kind": "object",
+   "emoji": "⚡",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "cap",
+   "name": "cap",
+   "kind": "object",
+   "emoji": "🪜",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "w20"
+  },
+  {
+   "id": "ticket",
+   "name": "ticket",
+   "kind": "object",
+   "emoji": "🫧",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "j20"
+  },
+  {
+   "id": "dapo",
+   "name": "dapo",
+   "kind": "object",
+   "emoji": "🌶️",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "j20"
+  },
   {
    "id": "kunle",
    "name": "kunle",
