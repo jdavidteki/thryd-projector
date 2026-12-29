@@ -72,9 +72,220 @@
 
   let box = null, inp = null, frame = null, btn = null, backB = null, fwdB = null, statEl = null, extA = null, audB = null, resB = null, modeB = null;
   let browserMode = 'live';
-  let liveMirrorUrl = "https://effectiveness-beaches-naturals-board.trycloudflare.com";
+  let liveMirrorUrl = "https://provide-continent-steady-democrats.trycloudflare.com";
   let liveFrameActive = false;
-  fetch(MIRROR_API, {cache:'no-store'}).then(r=>r.json()).then(d=>{ if(d&&d.url&&/^https:\/\//.test(d.url)) liveMirrorUrl = d.url; }).catch(()=>{});
+  const knownMirrors = new Set([liveMirrorUrl]);
+  let mirrorLoadedAt = 0, mirrorBroken = false, mirrorHealthy = false, mirrorEverHealthy = false;
+  let mirrorLastCheck = 0, mirrorChildAlive = 0;
+  let mirrorTarget = '', mirrorUndelivered = false;
+  let mirrorRefreshPromise = null, mirrorCheckPromise = null;
+  let mirrorPollTimer = null, mirrorWatchTimer = null, mirrorRetryTimer = null;
+
+  function mirrorOrigin(u){ try { return new URL(u).origin; } catch(e){ return ''; } }
+  function mirrorPanelOpen(){ return !!(box && box.classList.contains('on')); }
+  function shownMirror(){
+    if(!frame || !liveFrameActive || browserMode !== 'live') return '';
+    const src = frame.getAttribute('src') || '';
+    if(!/^https?:\/\//i.test(src)) return '';
+    const origin = mirrorOrigin(src);
+    return knownMirrors.has(origin) ? origin : '';
+  }
+  function resetMirrorTracking(){
+    mirrorLoadedAt = Date.now();
+    mirrorLastCheck = Date.now();
+    mirrorHealthy = false;
+    mirrorBroken = false;
+    mirrorEverHealthy = false;
+    mirrorChildAlive = 0;
+  }
+  function mirrorGet(url, json){
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    let timer;
+    const p = fetch(url, ctl ? {cache:'no-store', signal:ctl.signal} : {cache:'no-store'}).then(r => {
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return json ? r.json() : true;
+    });
+    return Promise.race([
+      p,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => { try { if(ctl) ctl.abort(); } catch(e){} reject(new Error('timeout')); }, 7000);
+      })
+    ]).finally(() => clearTimeout(timer));
+  }
+  function probeMirrorSocket(base){
+    return new Promise(resolve => {
+      let sock = null, finished = false;
+      const timer = setTimeout(() => finish(false), 6000);
+      function finish(ok){
+        if(finished) return;
+        finished = true;
+        clearTimeout(timer);
+        if(sock){
+          sock.onopen = sock.onerror = sock.onclose = null;
+          try { sock.close(); } catch(e){}
+        }
+        resolve(ok);
+      }
+      try {
+        sock = new WebSocket(base.replace(/^http/, 'ws') + '/ws');
+        sock.onopen = () => finish(true);
+        sock.onerror = () => finish(false);
+        sock.onclose = () => finish(false);
+      } catch(e){ finish(false); }
+    });
+  }
+  function reconnectMirror(){
+    if(!shownMirror()) return;
+    // Preserve the remote browser's current page unless a requested navigation never reached it.
+    const target = (mirrorUndelivered || !mirrorEverHealthy) ? mirrorTarget : '';
+    const src = liveMirrorUrl + '/?' + (target ? 'u=' + encodeURIComponent(target) + '&' : '')
+      + 'vol=' + encodeURIComponent(browserVol) + '&_r=' + Date.now();
+    liveFrameActive = true;
+    frame.src = src;
+    resetMirrorTracking();
+    if(!target) mirrorEverHealthy = true;
+    else mirrorUndelivered = true;
+  }
+  function switchMirrorIfChanged(){
+    const shown = shownMirror();
+    if(shown && mirrorPanelOpen() && shown !== mirrorOrigin(liveMirrorUrl)){
+      reconnectMirror();
+      return true;
+    }
+    return false;
+  }
+  function refreshMirrorUrl(){
+    if(mirrorRefreshPromise) return mirrorRefreshPromise;
+    mirrorRefreshPromise = (async () => {
+      try {
+        const d = await mirrorGet(MIRROR_API + '?t=' + Date.now(), true);
+        if(d && typeof d.url === 'string' && /^https:\/\//.test(d.url)){
+          const origin = mirrorOrigin(d.url);
+          if(origin){ liveMirrorUrl = origin; knownMirrors.add(origin); }
+        }
+      } catch(e){}
+      switchMirrorIfChanged();
+    })().finally(() => { mirrorRefreshPromise = null; });
+    return mirrorRefreshPromise;
+  }
+  function checkMirror(){
+    if(mirrorCheckPromise) return mirrorCheckPromise;
+    const shown = shownMirror();
+    if(!shown || !mirrorPanelOpen()) return Promise.resolve();
+    if(switchMirrorIfChanged()) return Promise.resolve();
+    mirrorCheckPromise = (async () => {
+      const startedSrc = frame.getAttribute('src');
+      mirrorLastCheck = Date.now();
+      let ok = false;
+      try {
+        ok = !!(await mirrorGet(shown + '/?_health=' + Date.now(), false));
+        if(ok) ok = await probeMirrorSocket(shown);
+      } catch(e){ ok = false; }
+      if(!frame || frame.getAttribute('src') !== startedSrc || shownMirror() !== shown) return;
+      if(ok){
+        const recovered = mirrorBroken;
+        mirrorBroken = false;
+        if(recovered){
+          if(mirrorPanelOpen()) reconnectMirror();
+        } else {
+          mirrorHealthy = true;
+          mirrorEverHealthy = true;
+          mirrorUndelivered = false;
+        }
+        return;
+      }
+      if(!mirrorEverHealthy && mirrorTarget) mirrorUndelivered = true;
+      mirrorHealthy = false;
+      mirrorBroken = true;
+      await refreshMirrorUrl();
+    })().finally(() => { mirrorCheckPromise = null; });
+    return mirrorCheckPromise;
+  }
+  function mirrorFailed(){
+    if(!shownMirror() || !mirrorPanelOpen() || mirrorRetryTimer) return;
+    mirrorRetryTimer = setTimeout(async () => {
+      if(!shownMirror() || !mirrorPanelOpen()){ mirrorRetryTimer = null; return; }
+      try {
+        await refreshMirrorUrl();
+        await checkMirror();
+      } finally {
+        mirrorRetryTimer = null;
+      }
+    }, 1000);
+  }
+  function stopMirrorWatch(){
+    clearInterval(mirrorPollTimer); clearInterval(mirrorWatchTimer); clearTimeout(mirrorRetryTimer);
+    mirrorPollTimer = mirrorWatchTimer = mirrorRetryTimer = null;
+  }
+  function startMirrorWatch(){
+    stopMirrorWatch();
+    switchMirrorIfChanged();
+    const now = Date.now();
+    mirrorLoadedAt = now;
+    mirrorChildAlive = 0;
+    refreshMirrorUrl();
+    mirrorPollTimer = setInterval(async () => {
+      if(!mirrorPanelOpen()){ stopMirrorWatch(); return; }
+      await refreshMirrorUrl();
+      if(mirrorPanelOpen()) await checkMirror();
+    }, 60000);
+    mirrorWatchTimer = setInterval(async () => {
+      if(!mirrorPanelOpen()){ stopMirrorWatch(); return; }
+      if(!shownMirror() || switchMirrorIfChanged()) return;
+      const t = Date.now();
+      const stalled = (!mirrorHealthy && t - mirrorLoadedAt >= 10000)
+        || (mirrorChildAlive && t - mirrorChildAlive >= 15000);
+      if(mirrorBroken || stalled){
+        if(t - mirrorLastCheck >= 4000){
+          await refreshMirrorUrl();
+          await checkMirror();
+        }
+      }
+    }, 5000);
+  }
+  function bindMirrorFrame(){
+    frame.addEventListener('load', () => {
+      if(!shownMirror() || !mirrorPanelOpen()) return;
+      if(switchMirrorIfChanged()) return;
+      const pending = mirrorCheckPromise;
+      if(pending) pending.then(() => checkMirror());
+      else checkMirror();
+    });
+    frame.addEventListener('error', () => {
+      if(!shownMirror()) return;
+      if(!mirrorEverHealthy && mirrorTarget) mirrorUndelivered = true;
+      mirrorHealthy = false;
+      mirrorBroken = true;
+      mirrorFailed();
+    });
+  }
+  addEventListener('message', ev => {
+    if(!ev || !ev.data || typeof ev.data !== 'object' || !frame || ev.source !== frame.contentWindow) return;
+    const shown = shownMirror();
+    if(!shown || ev.origin !== shown || ev.data.type !== 'thryd-live-connection') return;
+    mirrorChildAlive = Date.now();
+    if(ev.data.state === 'connected'){
+      mirrorHealthy = true;
+      mirrorEverHealthy = true;
+      mirrorBroken = false;
+      mirrorUndelivered = false;
+    } else if(ev.data.state === 'disconnected'){
+      mirrorHealthy = false;
+      mirrorBroken = true;
+      mirrorFailed();
+    }
+  });
+  function resumeMirrorWatch(){
+    if(!mirrorPanelOpen()) return;
+    mirrorLoadedAt = Date.now();
+    mirrorChildAlive = 0;
+    refreshMirrorUrl().then(() => checkMirror());
+  }
+  addEventListener('online', resumeMirrorWatch);
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible') resumeMirrorWatch();
+  });
+  refreshMirrorUrl();
   let browserVol = 0.7;
   let lastNonZeroVol = 0.7;
   let volRange = null, volBtn = null, volPct = null;
@@ -374,11 +585,30 @@
     const media = isMediaUrl(target);
     if(inp) inp.value = target;
     if(frame){
+      const mirrorSrc = toFrameSrc(target);
+      const isLiveMirror = browserMode === 'live' && mirrorOrigin(mirrorSrc) === mirrorOrigin(liveMirrorUrl);
       if(browserMode === 'live' && liveFrameActive && !isSameOriginPath(target) && frame.contentWindow){
-        try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'goto', url: target}, '*'); } catch(e){ frame.src = toFrameSrc(target); }
+        if(isLiveMirror && shownMirror()){
+          mirrorTarget = target;
+          if(!mirrorHealthy || shownMirror() !== mirrorOrigin(liveMirrorUrl)){
+            mirrorUndelivered = true;
+            reconnectMirror();
+            refreshMirrorUrl();
+          } else {
+            mirrorUndelivered = false;
+            try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'goto', url: target}, '*'); } catch(e){ frame.src = mirrorSrc; resetMirrorTracking(); }
+          }
+        } else {
+          try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'goto', url: target}, '*'); } catch(e){ frame.src = toFrameSrc(target); }
+        }
       } else {
         liveFrameActive = (browserMode === 'live' && !isSameOriginPath(target) && !!liveMirrorUrl);
-        frame.src = toFrameSrc(target);
+        if(isLiveMirror){
+          mirrorTarget = target;
+          mirrorUndelivered = false;
+          resetMirrorTracking();
+        }
+        frame.src = mirrorSrc;
       }
     }
     if(extA) extA.href = target;
@@ -779,6 +1009,7 @@
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation');
     frame.addEventListener('load', hookSameOriginAudio);
+    bindMirrorFrame();
     wrap.appendChild(frame);
 
     const foot = document.createElement('div');
@@ -871,6 +1102,7 @@
     ui();
     box.classList.add('on');
     if(btn) btn.classList.add('active');
+    if(!mirrorPollTimer) startMirrorWatch();
     applyPos();
     placeDrawer();
     if(url){
@@ -886,6 +1118,7 @@
   }
 
   function close(){
+    stopMirrorWatch();
     closeHistory();
     if(box) box.classList.remove('on');
     if(btn) btn.classList.remove('active');
