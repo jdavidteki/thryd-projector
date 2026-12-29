@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-0e8c",
- "job": "j15",
- "card": "w15",
- "sig": "4d12f7831a50",
- "generated": "2026-12-29T09:31:45-0500",
+ "job": "j16",
+ "card": "w16",
+ "sig": "92c4d3b77c15",
+ "generated": "2026-12-29T09:33:14-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-0e8c",
-   "job": "j15",
-   "card": "w15",
+   "job": "j16",
+   "card": "w16",
    "weight": 1.0,
-   "n_mood": 3,
-   "activity": "2026-12-29T09:31:28-0500",
+   "n_mood": 4,
+   "activity": "2026-12-29T09:32:57-0500",
    "path": "/workspace/run-0e8c",
    "live": true
   },
@@ -344,54 +344,54 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: the lines that landed (j14): “now click [[agenda]] top right”.",
+  "story": "What just happened: the lines that landed (j15): “daz [[enyf]] i go [[cap]] am now” · “Pastor AY: Let us [[bow]] our heads and pray”.",
   "place": "",
-  "problem": "Now: the gap they leave: j14 lands beside j13; what connects them is yours to decide.",
+  "problem": "Now: the gap they leave: j15 lands beside j14's “now click [[agenda]] top right”; what connects them is yours to decide.",
   "s": "outside",
   "d": "fear (812. fear)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
    {
+    "job": "j15",
+    "line": "- daz [[enyf]] i go [[cap]] am now",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j15",
+    "line": "Pastor AY: Let us bow our heads and pray",
+    "run": "run-0e8c"
+   },
+   {
     "job": "j14",
     "line": "now click [[agenda]] top right.",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j12",
-    "line": "right hook, left hook, like ali, uncle dele!!",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j12",
-    "line": "where minister of foreign affairs! are your children not ashamed of you? fgs!",
     "run": "run-0e8c"
    }
   ],
   "consequences": [],
   "terms": [
    "now",
+   "enyf",
+   "cap",
+   "pastor",
+   "daz",
+   "ay",
+   "bow",
+   "heads",
+   "pray",
    "click",
    "agenda",
-   "right",
    "top",
+   "right",
    "fear",
-   "gap",
-   "leave",
-   "lands",
-   "beside",
-   "connects",
-   "decide",
-   "happened",
-   "lines",
-   "landed",
-   "hook"
+   "_god",
+   "gap"
   ],
   "mood": {
    "vector": {
-    "tension": 1.0,
+    "tension": 0.707,
     "joy": 0.0,
     "sorrow": 0.0,
-    "hope": 0.0,
+    "hope": 0.707,
     "humour": 0.0,
     "energy": 0.0
    },
@@ -399,12 +399,15 @@
    "lexicon_hits": {
     "tension": [
      "fear"
+    ],
+    "hope": [
+     "pray"
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w15_mood.json"
+   "note": "run/w16_mood.json"
   },
-  "semantic_query": "Now: the gap they leave: j14 lands beside j13; what connects them is yours to decide. now click [[agenda]] top right. right hook, left hook, like ali, uncle dele!! where minister of foreign affairs! are your children not ashamed of you? fgs!"
+  "semantic_query": "Now: the gap they leave: j15 lands beside j14's “now click [[agenda]] top right”; what connects them is yours to decide. - daz [[enyf]] i go [[cap]] am now Pastor AY: Let us bow our heads and pray now click [[agenda]] top right."
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -603,6 +606,24 @@
    "agenda_title": "",
    "src_run": "run-2716",
    "src_job": "j17"
+  },
+  {
+   "id": "lGduJvOtuT8",
+   "title": "Location",
+   "artist": "Dave, Burna Boy",
+   "score": 0.815,
+   "match": 1.0,
+   "mood": 0.695,
+   "semantic": 0.563,
+   "match_raw": 77.396,
+   "why": "♪ run-0e8c j16: “Nigga I was down but I made it to the top right now right …” ↔ run-0e8c j16 📖 problem · match 1.00 · mood 0.70 · sem 0.56",
+   "line": "Nigga I was down but I made it to the top right now right now right now right now",
+   "via": "run-0e8c j16 📖 problem",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-0e8c",
+   "src_job": "j16"
   },
   {
    "id": "oy9-4SpaYoY",
@@ -893,24 +914,6 @@
    "src_job": "j17"
   },
   {
-   "id": "lGduJvOtuT8",
-   "title": "Location",
-   "artist": "Dave, Burna Boy",
-   "score": 0.749,
-   "match": 1.0,
-   "mood": 0.488,
-   "semantic": 0.509,
-   "match_raw": 71.546,
-   "why": "♪ run-0e8c j15: “Nigga I was down but I made it to the top right now right …” ↔ run-0e8c j14 seat “now click [[agenda]] top right.” · match 1.00 · mood 0.49 · sem 0.51",
-   "line": "Nigga I was down but I made it to the top right now right now right now right now",
-   "via": "run-0e8c j14 seat “now click [[agenda]] top right.”",
-   "trigger": "now click [[agenda]] top right.",
-   "trigger_job": "j14",
-   "agenda_title": "426. 360⁰",
-   "src_run": "run-0e8c",
-   "src_job": "j15"
-  },
-  {
    "id": "0u1K1w8La5A",
    "title": "Yes/No",
    "artist": "Banky W",
@@ -1199,6 +1202,24 @@
    "src_job": "j15"
   },
   {
+   "id": "o5KyLuuqFms",
+   "title": "Bad Influence",
+   "artist": "Omah Lay",
+   "score": 0.647,
+   "match": 0.62,
+   "mood": 0.753,
+   "semantic": 0.597,
+   "match_raw": 47.971,
+   "why": "♪ run-0e8c j16: “i know you got me now” ↔ run-0e8c j16 📖 problem · match 0.62 · mood 0.75 · sem 0.60",
+   "line": "i know you got me now",
+   "via": "run-0e8c j16 📖 problem",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-0e8c",
+   "src_job": "j16"
+  },
+  {
    "id": "9410qCyQuJ4",
    "title": "AWAY",
    "artist": "Oxlade",
@@ -1325,6 +1346,24 @@
    "src_job": "j1"
   },
   {
+   "id": "qEEsc8j-FVI",
+   "title": "Reckless",
+   "artist": "Wizkid",
+   "score": 0.615,
+   "match": 0.515,
+   "mood": 0.838,
+   "semantic": 0.591,
+   "match_raw": 39.897,
+   "why": "♪ run-0e8c j16: “dont know why they pray on my downfall” ↔ run-0e8c j15 seat “Pastor AY: Let us bow our heads and pray” · match 0.52 · mood 0.84 · sem 0.59",
+   "line": "dont know why they pray on my downfall",
+   "via": "run-0e8c j15 seat “Pastor AY: Let us bow our heads and pray”",
+   "trigger": "Pastor AY: Let us bow our heads and pray",
+   "trigger_job": "j15",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j16"
+  },
+  {
    "id": "so4dgTRaWFk",
    "title": "Anybody",
    "artist": "Burna Boy",
@@ -1449,42 +1488,6 @@
    "agenda_title": "",
    "src_run": "run-0bd7c0",
    "src_job": "j40"
-  },
-  {
-   "id": "mrDFizMiNVw",
-   "title": "What If I Say",
-   "artist": "Fireboy DML",
-   "score": 0.596,
-   "match": 0.503,
-   "mood": 0.867,
-   "semantic": 0.512,
-   "match_raw": 40.45,
-   "why": "♪ run-ff3591 j23: “Now oh” ↔ run-ff3591 j22 seat “#bta - ok, i want to hammer now” · match 0.50 · mood 0.87 · sem 0.51",
-   "line": "Now oh",
-   "via": "run-ff3591 j22 seat “#bta - ok, i want to hammer now”",
-   "trigger": "#bta - ok, i want to hammer now",
-   "trigger_job": "j22",
-   "agenda_title": "326. what the arts can see",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
-  },
-  {
-   "id": "X9A0L0MD6T4",
-   "title": "Champion",
-   "artist": "Fireboy DML ft Dsmoke",
-   "score": 0.593,
-   "match": 0.431,
-   "mood": 0.965,
-   "semantic": 0.546,
-   "match_raw": 34.613,
-   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
-   "line": "With this baby face fine girls them really hate me",
-   "via": "run-ff3591 j22 seat “- let them be girls”",
-   "trigger": "- let them be girls",
-   "trigger_job": "j22",
-   "agenda_title": "326. what the arts can see",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
   }
  ]
 }
