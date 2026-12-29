@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-0e8c",
- "job": "j14",
- "card": "w14",
- "sig": "cb525b381ac1",
- "generated": "2026-12-29T09:27:32-0500",
+ "job": "j15",
+ "card": "w15",
+ "sig": "4d12f7831a50",
+ "generated": "2026-12-29T09:31:45-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-0e8c",
-   "job": "j14",
-   "card": "w14",
+   "job": "j15",
+   "card": "w15",
    "weight": 1.0,
-   "n_mood": 2,
-   "activity": "2026-12-29T09:27:17-0500",
+   "n_mood": 3,
+   "activity": "2026-12-29T09:31:28-0500",
    "path": "/workspace/run-0e8c",
    "live": true
   },
@@ -344,13 +344,18 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: The last card asked for the first line of what happens next. The lines that landed: .",
+  "story": "What just happened: the lines that landed (j14): “now click [[agenda]] top right”.",
   "place": "",
-  "problem": "Now: Get the next line.",
+  "problem": "Now: the gap they leave: j14 lands beside j13; what connects them is yours to decide.",
   "s": "outside",
   "d": "fear (812. fear)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j14",
+    "line": "now click [[agenda]] top right.",
+    "run": "run-0e8c"
+   },
    {
     "job": "j12",
     "line": "right hook, left hook, like ali, uncle dele!!",
@@ -360,36 +365,26 @@
     "job": "j12",
     "line": "where minister of foreign affairs! are your children not ashamed of you? fgs!",
     "run": "run-0e8c"
-   },
-   {
-    "job": "j11",
-    "line": "dm them to me. i love weird thoughts",
-    "run": "run-0e8c"
-   },
-   {
-    "job": "j11",
-    "line": "for people wey no get light, una too like to dey iron una",
-    "run": "run-0e8c"
    }
   ],
   "consequences": [],
   "terms": [
-   "line",
-   "next",
-   "fear",
-   "hook",
    "now",
+   "click",
+   "agenda",
    "right",
-   "left",
-   "ali",
-   "uncle",
-   "dele",
-   "minister",
-   "foreign",
-   "affairs",
-   "children",
-   "ashamed",
-   "fgs"
+   "top",
+   "fear",
+   "gap",
+   "leave",
+   "lands",
+   "beside",
+   "connects",
+   "decide",
+   "happened",
+   "lines",
+   "landed",
+   "hook"
   ],
   "mood": {
    "vector": {
@@ -407,9 +402,9 @@
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w14_mood.json"
+   "note": "run/w15_mood.json"
   },
-  "semantic_query": "Now: Get the next line. right hook, left hook, like ali, uncle dele!! where minister of foreign affairs! are your children not ashamed of you? fgs! dm them to me. i love weird thoughts for people wey no get light, una too like to dey iron una"
+  "semantic_query": "Now: the gap they leave: j14 lands beside j13; what connects them is yours to decide. now click [[agenda]] top right. right hook, left hook, like ali, uncle dele!! where minister of foreign affairs! are your children not ashamed of you? fgs!"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -556,24 +551,6 @@
    "src_job": "j44"
   },
   {
-   "id": "2lY1oZq-8N0",
-   "title": "My Car",
-   "artist": "Tony Tetuila",
-   "score": 0.844,
-   "match": 0.932,
-   "mood": 0.92,
-   "semantic": 0.591,
-   "match_raw": 26.522,
-   "why": "♪ run-0e8c j14: “The next thing wey I hear for my back” ↔ run-0e8c j14 📖 problem · match 0.93 · mood 0.92 · sem 0.59",
-   "line": "The next thing wey I hear for my back",
-   "via": "run-0e8c j14 📖 problem",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0e8c",
-   "src_job": "j14"
-  },
-  {
    "id": "AmpZWWo_EkQ",
    "title": "Ice T",
    "artist": "Tems",
@@ -590,24 +567,6 @@
    "agenda_title": "531. sinners",
    "src_run": "run-10dc",
    "src_job": "j44"
-  },
-  {
-   "id": "hYTqUjT0ing",
-   "title": "Ojuju",
-   "artist": "Oxlade",
-   "score": 0.832,
-   "match": 1.0,
-   "mood": 0.652,
-   "semantic": 0.678,
-   "match_raw": 28.461,
-   "why": "♪ run-0e8c j14: “I dey fear fear fear of fallin” ↔ run-0e8c d: fear (812. fear) · match 1.00 · mood 0.65 · sem 0.68",
-   "line": "I dey fear fear fear of fallin",
-   "via": "run-0e8c d: fear (812. fear)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0e8c",
-   "src_job": "j14"
   },
   {
    "id": "GYPXp1DT8J8",
@@ -934,6 +893,24 @@
    "src_job": "j17"
   },
   {
+   "id": "lGduJvOtuT8",
+   "title": "Location",
+   "artist": "Dave, Burna Boy",
+   "score": 0.749,
+   "match": 1.0,
+   "mood": 0.488,
+   "semantic": 0.509,
+   "match_raw": 71.546,
+   "why": "♪ run-0e8c j15: “Nigga I was down but I made it to the top right now right …” ↔ run-0e8c j14 seat “now click [[agenda]] top right.” · match 1.00 · mood 0.49 · sem 0.51",
+   "line": "Nigga I was down but I made it to the top right now right now right now right now",
+   "via": "run-0e8c j14 seat “now click [[agenda]] top right.”",
+   "trigger": "now click [[agenda]] top right.",
+   "trigger_job": "j14",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j15"
+  },
+  {
    "id": "0u1K1w8La5A",
    "title": "Yes/No",
    "artist": "Banky W",
@@ -1058,42 +1035,6 @@
    "agenda_title": "1204. state capture",
    "src_run": "run-ab4653",
    "src_job": "j11"
-  },
-  {
-   "id": "MPlSogWaCOQ",
-   "title": "Hypocrite",
-   "artist": "Falz",
-   "score": 0.715,
-   "match": 0.654,
-   "mood": 0.862,
-   "semantic": 0.69,
-   "match_raw": 18.602,
-   "why": "♪ run-0e8c j14: “People too complain but dey fear to speak up” ↔ run-0e8c d: fear (812. fear) · match 0.65 · mood 0.86 · sem 0.69",
-   "line": "People too complain but dey fear to speak up",
-   "via": "run-0e8c d: fear (812. fear)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0e8c",
-   "src_job": "j14"
-  },
-  {
-   "id": "tZOuFyXKVh0",
-   "title": "wicked, sexy!",
-   "artist": "Odunsi ft Maison2500",
-   "score": 0.71,
-   "match": 0.729,
-   "mood": 0.923,
-   "semantic": 0.462,
-   "match_raw": 20.735,
-   "why": "♪ run-0e8c j14: “Groupies on my line now they wanna get freaky” ↔ run-0e8c j14 📖 problem · match 0.73 · mood 0.92 · sem 0.46",
-   "line": "Groupies on my line now they wanna get freaky",
-   "via": "run-0e8c j14 📖 problem",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0e8c",
-   "src_job": "j14"
   },
   {
    "id": "0q4KRlPcnN4",
@@ -1488,6 +1429,60 @@
    "trigger": "",
    "trigger_job": "",
    "agenda_title": "",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
+  },
+  {
+   "id": "XjenB-EaqC4",
+   "title": "Beamer",
+   "artist": "Rema",
+   "score": 0.601,
+   "match": 0.694,
+   "mood": 0.565,
+   "semantic": 0.449,
+   "match_raw": 41.939,
+   "why": "♪ run-0bd7c0 j40: “Ooh yeah boys like you” ↔ run-0bd7c0 j40 story so far · match 0.69 · mood 0.57 · sem 0.45",
+   "line": "Ooh yeah boys like you",
+   "via": "run-0bd7c0 j40 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-0bd7c0",
+   "src_job": "j40"
+  },
+  {
+   "id": "mrDFizMiNVw",
+   "title": "What If I Say",
+   "artist": "Fireboy DML",
+   "score": 0.596,
+   "match": 0.503,
+   "mood": 0.867,
+   "semantic": 0.512,
+   "match_raw": 40.45,
+   "why": "♪ run-ff3591 j23: “Now oh” ↔ run-ff3591 j22 seat “#bta - ok, i want to hammer now” · match 0.50 · mood 0.87 · sem 0.51",
+   "line": "Now oh",
+   "via": "run-ff3591 j22 seat “#bta - ok, i want to hammer now”",
+   "trigger": "#bta - ok, i want to hammer now",
+   "trigger_job": "j22",
+   "agenda_title": "326. what the arts can see",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
+  },
+  {
+   "id": "X9A0L0MD6T4",
+   "title": "Champion",
+   "artist": "Fireboy DML ft Dsmoke",
+   "score": 0.593,
+   "match": 0.431,
+   "mood": 0.965,
+   "semantic": 0.546,
+   "match_raw": 34.613,
+   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
+   "line": "With this baby face fine girls them really hate me",
+   "via": "run-ff3591 j22 seat “- let them be girls”",
+   "trigger": "- let them be girls",
+   "trigger_job": "j22",
+   "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
    "src_job": "j23"
   }
