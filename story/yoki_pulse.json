@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-0e8c",
- "job": "j16",
- "card": "w16",
- "sig": "92c4d3b77c15",
- "generated": "2026-12-29T09:33:14-0500",
+ "job": "j17",
+ "card": "w17",
+ "sig": "befc4f73f5ee",
+ "generated": "2026-12-29T09:50:32-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-0e8c",
-   "job": "j16",
-   "card": "w16",
+   "job": "j17",
+   "card": "w17",
    "weight": 1.0,
-   "n_mood": 4,
-   "activity": "2026-12-29T09:32:57-0500",
+   "n_mood": 5,
+   "activity": "2026-12-29T09:50:15-0500",
    "path": "/workspace/run-0e8c",
    "live": true
   },
@@ -344,13 +344,33 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: the lines that landed (j15): “daz [[enyf]] i go [[cap]] am now” · “Pastor AY: Let us [[bow]] our heads and pray”.",
+  "story": "What just happened: the lines that landed (j16): “[[tyg]] -- deywill be so right about us!” · “now he don get the job, he leg wan” · “guys, you can program the slap!” · “[[pai]] -- na that %2% nayimhim enter congo loss”.",
   "place": "",
-  "problem": "Now: the gap they leave: j15 lands beside j14's “now click [[agenda]] top right”; what connects them is yours to decide.",
+  "problem": "Now: the gap they leave: j16 lands beside j15's “Pastor AY: Let us [[bow]] our heads and pray”; what connects them is yours to decide.",
   "s": "outside",
   "d": "fear (812. fear)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j16",
+    "line": "[[tyg]] -- deywill be so right about us!",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j16",
+    "line": "- now he don get the job, he leg wan",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j16",
+    "line": "- guys, you can program the slap!",
+    "run": "run-0e8c"
+   },
+   {
+    "job": "j16",
+    "line": "[[pai]] -- na that %2% nayimhim enter congo loss",
+    "run": "run-0e8c"
+   },
    {
     "job": "j15",
     "line": "- daz [[enyf]] i go [[cap]] am now",
@@ -370,21 +390,21 @@
   "consequences": [],
   "terms": [
    "now",
-   "enyf",
-   "cap",
-   "pastor",
-   "daz",
-   "ay",
-   "bow",
-   "heads",
-   "pray",
-   "click",
-   "agenda",
-   "top",
+   "tyg",
+   "deywill",
+   "program",
+   "pai",
    "right",
-   "fear",
-   "_god",
-   "gap"
+   "kazeem",
+   "job",
+   "leg",
+   "wan",
+   "guys",
+   "slap",
+   "na",
+   "nayimhim",
+   "enter",
+   "congo"
   ],
   "mood": {
    "vector": {
@@ -405,9 +425,9 @@
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w16_mood.json"
+   "note": "run/w17_mood.json"
   },
-  "semantic_query": "Now: the gap they leave: j15 lands beside j14's “now click [[agenda]] top right”; what connects them is yours to decide. - daz [[enyf]] i go [[cap]] am now Pastor AY: Let us bow our heads and pray now click [[agenda]] top right."
+  "semantic_query": "Now: the gap they leave: j16 lands beside j15's “Pastor AY: Let us [[bow]] our heads and pray”; what connects them is yours to decide. [[tyg]] -- deywill be so right about us! - now he don get the job, he leg wan - guys, you can program the slap! [[pai]] -- na that %2% nayimhim enter congo loss"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -572,6 +592,24 @@
    "src_job": "j44"
   },
   {
+   "id": "lGduJvOtuT8",
+   "title": "Location",
+   "artist": "Dave, Burna Boy",
+   "score": 0.836,
+   "match": 1.0,
+   "mood": 0.695,
+   "semantic": 0.65,
+   "match_raw": 76.884,
+   "why": "♪ run-0e8c j17: “Nigga I was down but I made it to the top right now right …” ↔ run-0e8c j16 seat “- now he don get the job, he leg wan” · match 1.00 · mood 0.70 · sem 0.65",
+   "line": "Nigga I was down but I made it to the top right now right now right now right now",
+   "via": "run-0e8c j16 seat “- now he don get the job, he leg wan”",
+   "trigger": "- now he don get the job, he leg wan",
+   "trigger_job": "j16",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j17"
+  },
+  {
    "id": "GYPXp1DT8J8",
    "title": "Ihe Ne Me",
    "artist": "2Baba",
@@ -608,22 +646,22 @@
    "src_job": "j17"
   },
   {
-   "id": "lGduJvOtuT8",
-   "title": "Location",
-   "artist": "Dave, Burna Boy",
-   "score": 0.815,
-   "match": 1.0,
-   "mood": 0.695,
-   "semantic": 0.563,
-   "match_raw": 77.396,
-   "why": "♪ run-0e8c j16: “Nigga I was down but I made it to the top right now right …” ↔ run-0e8c j16 📖 problem · match 1.00 · mood 0.70 · sem 0.56",
-   "line": "Nigga I was down but I made it to the top right now right now right now right now",
-   "via": "run-0e8c j16 📖 problem",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
+   "id": "o5KyLuuqFms",
+   "title": "Bad Influence",
+   "artist": "Omah Lay",
+   "score": 0.81,
+   "match": 0.966,
+   "mood": 0.753,
+   "semantic": 0.556,
+   "match_raw": 74.282,
+   "why": "♪ run-0e8c j17: “now i don loss my” ↔ run-0e8c j16 seat “[[pai]] -- na that %2% nayimhim enter congo loss” · match 0.97 · mood 0.75 · sem 0.56",
+   "line": "now i don loss my",
+   "via": "run-0e8c j16 seat “[[pai]] -- na that %2% nayimhim enter congo loss”",
+   "trigger": "[[pai]] -- na that %2% nayimhim enter congo loss",
+   "trigger_job": "j16",
+   "agenda_title": "426. 360⁰",
    "src_run": "run-0e8c",
-   "src_job": "j16"
+   "src_job": "j17"
   },
   {
    "id": "oy9-4SpaYoY",
@@ -1112,6 +1150,24 @@
    "src_job": "j11"
   },
   {
+   "id": "QUSc5al8JpY",
+   "title": "Blessed",
+   "artist": "Wizkid ft Damian Marley",
+   "score": 0.672,
+   "match": 0.674,
+   "mood": 0.665,
+   "semantic": 0.678,
+   "match_raw": 51.785,
+   "why": "♪ run-0e8c j17: “I pray you never see no loss yeah” ↔ run-0e8c j16 seat “[[pai]] -- na that %2% nayimhim enter congo loss” · match 0.67 · mood 0.66 · sem 0.68",
+   "line": "I pray you never see no loss yeah",
+   "via": "run-0e8c j16 seat “[[pai]] -- na that %2% nayimhim enter congo loss”",
+   "trigger": "[[pai]] -- na that %2% nayimhim enter congo loss",
+   "trigger_job": "j16",
+   "agenda_title": "426. 360⁰",
+   "src_run": "run-0e8c",
+   "src_job": "j17"
+  },
+  {
    "id": "HE8p1lJaPyg",
    "title": "Olufunmi",
    "artist": "Styl-Plus",
@@ -1202,22 +1258,22 @@
    "src_job": "j15"
   },
   {
-   "id": "o5KyLuuqFms",
-   "title": "Bad Influence",
-   "artist": "Omah Lay",
-   "score": 0.647,
-   "match": 0.62,
-   "mood": 0.753,
-   "semantic": 0.597,
-   "match_raw": 47.971,
-   "why": "♪ run-0e8c j16: “i know you got me now” ↔ run-0e8c j16 📖 problem · match 0.62 · mood 0.75 · sem 0.60",
-   "line": "i know you got me now",
-   "via": "run-0e8c j16 📖 problem",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
+   "id": "1nCU_k-VPQo",
+   "title": "One Naira",
+   "artist": "M.I Abaga ft Waje",
+   "score": 0.657,
+   "match": 0.548,
+   "mood": 0.796,
+   "semantic": 0.735,
+   "match_raw": 42.139,
+   "why": "♪ run-0e8c j17: “Things are hard right now lot of stress yeah” ↔ run-0e8c j16 seat “- now he don get the job, he leg wan” · match 0.55 · mood 0.80 · sem 0.74",
+   "line": "Things are hard right now lot of stress yeah",
+   "via": "run-0e8c j16 seat “- now he don get the job, he leg wan”",
+   "trigger": "- now he don get the job, he leg wan",
+   "trigger_job": "j16",
+   "agenda_title": "426. 360⁰",
    "src_run": "run-0e8c",
-   "src_job": "j16"
+   "src_job": "j17"
   },
   {
    "id": "9410qCyQuJ4",
@@ -1346,24 +1402,6 @@
    "src_job": "j1"
   },
   {
-   "id": "qEEsc8j-FVI",
-   "title": "Reckless",
-   "artist": "Wizkid",
-   "score": 0.615,
-   "match": 0.515,
-   "mood": 0.838,
-   "semantic": 0.591,
-   "match_raw": 39.897,
-   "why": "♪ run-0e8c j16: “dont know why they pray on my downfall” ↔ run-0e8c j15 seat “Pastor AY: Let us bow our heads and pray” · match 0.52 · mood 0.84 · sem 0.59",
-   "line": "dont know why they pray on my downfall",
-   "via": "run-0e8c j15 seat “Pastor AY: Let us bow our heads and pray”",
-   "trigger": "Pastor AY: Let us bow our heads and pray",
-   "trigger_job": "j15",
-   "agenda_title": "426. 360⁰",
-   "src_run": "run-0e8c",
-   "src_job": "j16"
-  },
-  {
    "id": "so4dgTRaWFk",
    "title": "Anybody",
    "artist": "Burna Boy",
@@ -1470,24 +1508,6 @@
    "agenda_title": "",
    "src_run": "run-ff3591",
    "src_job": "j23"
-  },
-  {
-   "id": "XjenB-EaqC4",
-   "title": "Beamer",
-   "artist": "Rema",
-   "score": 0.601,
-   "match": 0.694,
-   "mood": 0.565,
-   "semantic": 0.449,
-   "match_raw": 41.939,
-   "why": "♪ run-0bd7c0 j40: “Ooh yeah boys like you” ↔ run-0bd7c0 j40 story so far · match 0.69 · mood 0.57 · sem 0.45",
-   "line": "Ooh yeah boys like you",
-   "via": "run-0bd7c0 j40 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-0bd7c0",
-   "src_job": "j40"
   }
  ]
 }
