@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j98",
- "card": "w98",
- "sig": "de0430fabcee",
- "generated": "2026-12-29T02:06:08-0500",
+ "job": "j99",
+ "card": "w99",
+ "sig": "f4fd3f6c2251",
+ "generated": "2026-12-29T02:11:39-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j98",
-   "card": "w98",
+   "job": "j99",
+   "card": "w99",
    "weight": 1.0,
-   "n_mood": 86,
-   "activity": "2026-12-29T02:05:48-0500",
+   "n_mood": 87,
+   "activity": "2026-12-29T02:11:36-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,9 +334,9 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: Late at night everyone refreshes their screens until hunger wins: you admit the temptation of the second pie out loud, phones go face down, and the shared slice turns up a hidden note that may finally name the baker, pul",
+  "story": "What just happened: The pie tin sits empty on the counter and nobody moves to wash it. Ross finally checks his phone; his date has confirmed for tomorrow, and he tries very hard not to look pleased. The Yoruba girl folds her note into a tin",
   "place": "",
-  "problem": "Now: You stay with them while the next turn takes shape.",
+  "problem": "Now: 📖 Now the apartment empties out toward bed, but the girl stays on the couch, still holding the note in her pocket.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
@@ -350,30 +350,25 @@
     "job": "j96",
     "line": "- keep refreshing your [[screens]]! then stomach.",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j95",
-    "line": "#yorubbbygehinny - complex data structures",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
    "temptation",
-   "stay",
-   "screens",
-   "next",
-   "keep",
-   "pls",
-   "translate",
-   "idoma",
-   "yorubbbygehinny",
+   "girl",
+   "note",
+   "pocket",
    "now",
-   "while",
-   "turn",
-   "takes",
-   "shape",
-   "receives",
+   "tomorrow",
+   "apartment",
+   "empties",
+   "toward",
+   "bed",
+   "stays",
+   "couch",
+   "still",
+   "holding",
+   "_time",
    "happened"
   ],
   "mood": {
@@ -383,18 +378,14 @@
     "sorrow": 0.0,
     "hope": 0.0,
     "humour": 0.0,
-    "energy": 1.0
+    "energy": 0.0
    },
    "source": "unknown (no vec_ keys)",
-   "lexicon_hits": {
-    "energy": [
-     "loud"
-    ]
-   },
+   "lexicon_hits": {},
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w98_mood.json"
+   "note": "run/w99_mood.json"
   },
-  "semantic_query": "Now: You stay with them while the next turn takes shape. -- @grok, pls translate that to idoma - keep refreshing your [[screens]]! then stomach. #yorubbbygehinny - complex data structures"
+  "semantic_query": "Now: 📖 Now the apartment empties out toward bed, but the girl stays on the couch, still holding the note in her pocket. -- @grok, pls translate that to idoma - keep refreshing your [[screens]]! then stomach."
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -593,24 +584,6 @@
    "agenda_title": "",
    "src_run": "run-2716",
    "src_job": "j17"
-  },
-  {
-   "id": "WBlz7Y5RpXY",
-   "title": "Electricity",
-   "artist": "Pheelz x Davido",
-   "score": 0.812,
-   "match": 1.0,
-   "mood": 0.881,
-   "semantic": 0.367,
-   "match_raw": 41.65,
-   "why": "♪ run-6fb0c0 j98: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 1.00 · mood 0.88 · sem 0.37",
-   "line": "Beautiful temptation tation",
-   "via": "run-6fb0c0 d: temptation (124. temptation)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j98"
   },
   {
    "id": "oy9-4SpaYoY",
@@ -919,24 +892,6 @@
    "src_job": "j28"
   },
   {
-   "id": "1nCU_k-VPQo",
-   "title": "One Naira",
-   "artist": "M.I Abaga ft Waje",
-   "score": 0.744,
-   "match": 0.952,
-   "mood": 0.566,
-   "semantic": 0.504,
-   "match_raw": 39.64,
-   "why": "♪ run-6fb0c0 j98: “Ill stay with you if youll stay with me stay with me stay …” ↔ run-6fb0c0 j98 story so far · match 0.95 · mood 0.57 · sem 0.50",
-   "line": "Ill stay with you if youll stay with me stay with me stay with me",
-   "via": "run-6fb0c0 j98 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j98"
-  },
-  {
    "id": "1kU5BzdfDfg",
    "title": "Higher",
    "artist": "Tems",
@@ -1117,24 +1072,6 @@
    "src_job": "j11"
   },
   {
-   "id": "9DWKrtscyy0",
-   "title": "Were",
-   "artist": "Teni",
-   "score": 0.677,
-   "match": 0.66,
-   "mood": 0.938,
-   "semantic": 0.448,
-   "match_raw": 27.493,
-   "why": "♪ run-6fb0c0 j98: “Just stay strong stay strong eyi” ↔ run-6fb0c0 j98 story so far · match 0.66 · mood 0.94 · sem 0.45",
-   "line": "Just stay strong stay strong eyi",
-   "via": "run-6fb0c0 j98 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j98"
-  },
-  {
    "id": "HE8p1lJaPyg",
    "title": "Olufunmi",
    "artist": "Styl-Plus",
@@ -1169,6 +1106,24 @@
    "agenda_title": "",
    "src_run": "run-44583f",
    "src_job": "j15"
+  },
+  {
+   "id": "q97K67MMVlY",
+   "title": "Playlist",
+   "artist": "M.I Abaga ft Nonso Amadi",
+   "score": 0.668,
+   "match": 1.0,
+   "mood": 0,
+   "semantic": 0.67,
+   "match_raw": 38.488,
+   "why": "♪ run-6fb0c0 j99: “I made a note to make you mine one day” ↔ run-6fb0c0 j99 📖 problem · match 1.00 · mood 0.00 · sem 0.67",
+   "line": "I made a note to make you mine one day",
+   "via": "run-6fb0c0 j99 📖 problem",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j99"
   },
   {
    "id": "b1S9mqXxEKc",
@@ -1475,6 +1430,42 @@
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
    "src_job": "j23"
+  },
+  {
+   "id": "X9A0L0MD6T4",
+   "title": "Champion",
+   "artist": "Fireboy DML ft Dsmoke",
+   "score": 0.593,
+   "match": 0.431,
+   "mood": 0.965,
+   "semantic": 0.546,
+   "match_raw": 34.613,
+   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
+   "line": "With this baby face fine girls them really hate me",
+   "via": "run-ff3591 j22 seat “- let them be girls”",
+   "trigger": "- let them be girls",
+   "trigger_job": "j22",
+   "agenda_title": "326. what the arts can see",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
+  },
+  {
+   "id": "MywolTUUMKY",
+   "title": "Radio",
+   "artist": "Nonso Amadi, Juls",
+   "score": 0.591,
+   "match": 0.52,
+   "mood": 0.691,
+   "semantic": 0.631,
+   "match_raw": 31.391,
+   "why": "♪ run-0bd7c0 j40: “Man ah get dirty ya ya stay on the radio” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.52 · mood 0.69 · sem 0.63",
+   "line": "Man ah get dirty ya ya stay on the radio",
+   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
+   "trigger": "and now i stand here a man myself",
+   "trigger_job": "j39",
+   "agenda_title": "510. something is happening",
+   "src_run": "run-0bd7c0",
+   "src_job": "j40"
   }
  ]
 }
