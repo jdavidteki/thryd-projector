@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j102",
- "card": "w102",
- "sig": "cd5c8a368bd8",
- "generated": "2026-12-29T02:23:57-0500",
+ "job": "j103",
+ "card": "w103",
+ "sig": "d98063289a93",
+ "generated": "2026-12-29T02:34:55-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j102",
-   "card": "w102",
+   "job": "j103",
+   "card": "w103",
    "weight": 1.0,
-   "n_mood": 90,
-   "activity": "2026-12-29T02:23:41-0500",
+   "n_mood": 91,
+   "activity": "2026-12-29T02:34:34-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,28 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: You're in the booth at Monk's with George when a kid of about nineteen leans over to ask where he got the giant headphones, because that retro look is exactly what everybody wants now. George, who took them from Kramer a",
+  "story": "What just happened: Elaine is getting ready in Jerry's bathroom for a christening at her coworker's church, and the coworker has hinted twice that the pastor likes things neat. You are on the arm of Jerry's couch with a bowl of his cereal w",
   "place": "",
-  "problem": "Now: 📖 Now The bell over the door rings, and Kramer walks in with his eyes already on the headphones.",
+  "problem": "Now: At four fifty-nine the buzzer sounds, and George's speech stops mid-sentence.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j102",
+    "line": "i will wear my nappy hair, pastor ogunyemi!",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j102",
+    "line": "[[td]] - if na you, you get liver?",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j102",
+    "line": "-- let me use this opportunity to say",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j101",
     "line": "#oyinboman - a genz figure",
@@ -350,31 +365,26 @@
     "job": "j100",
     "line": "#oyinboman - das mad",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j99",
-    "line": "#oyinboman - in his nahamciagas",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
-   "oyinboman",
-   "now",
-   "genz",
+   "pastor",
    "temptation",
-   "headphones",
-   "kramer",
+   "wear",
+   "liver",
+   "four",
+   "jerrys",
+   "oyinboman",
+   "clock",
    "george",
-   "kid",
-   "figure",
-   "bell",
-   "door",
-   "rings",
-   "walks",
-   "eyes",
-   "already",
-   "set"
+   "says",
+   "nappy",
+   "hair",
+   "ogunyemi",
+   "td",
+   "na",
+   "use"
   ],
   "mood": {
    "vector": {
@@ -383,14 +393,18 @@
     "sorrow": 0.0,
     "hope": 0.0,
     "humour": 0.0,
-    "energy": 0.0
+    "energy": 1.0
    },
    "source": "unknown (no vec_ keys)",
-   "lexicon_hits": {},
+   "lexicon_hits": {
+    "energy": [
+     "loud"
+    ]
+   },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w102_mood.json"
+   "note": "run/w103_mood.json"
   },
-  "semantic_query": "Now: 📖 Now The bell over the door rings, and Kramer walks in with his eyes already on the headphones. #oyinboman - a genz figure #oyinboman - das mad #oyinboman - in his nahamciagas"
+  "semantic_query": "Now: At four fifty-nine the buzzer sounds, and George's speech stops mid-sentence. i will wear my nappy hair, pastor ogunyemi! [[td]] - if na you, you get liver? -- let me use this opportunity to say #oyinboman - a genz figure"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -445,6 +459,24 @@
    "agenda_title": "",
    "src_run": "run-10dc",
    "src_job": "j44"
+  },
+  {
+   "id": "0q4KRlPcnN4",
+   "title": "Risky",
+   "artist": "Davido ft. Popcaan",
+   "score": 0.88,
+   "match": 1.0,
+   "mood": 0.926,
+   "semantic": 0.595,
+   "match_raw": 40.983,
+   "why": "♪ run-6fb0c0 j103: “Call the pastor” ↔ run-6fb0c0 j102 seat “i will wear my nappy hair, pastor ogunyemi!” · match 1.00 · mood 0.93 · sem 0.60",
+   "line": "Call the pastor",
+   "via": "run-6fb0c0 j102 seat “i will wear my nappy hair, pastor ogunyemi!”",
+   "trigger": "i will wear my nappy hair, pastor ogunyemi!",
+   "trigger_job": "j102",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j103"
   },
   {
    "id": "ET0LuQ3_ZIw",
@@ -753,6 +785,24 @@
    "src_job": "j11"
   },
   {
+   "id": "osmCHfPKgLQ",
+   "title": "Bloody Samaritan",
+   "artist": "Ayra starr",
+   "score": 0.771,
+   "match": 0.829,
+   "mood": 0.817,
+   "semantic": 0.607,
+   "match_raw": 33.989,
+   "why": "♪ run-6fb0c0 j103: “Na my pastor say I be my healer” ↔ run-6fb0c0 j102 seat “i will wear my nappy hair, pastor ogunyemi!” · match 0.83 · mood 0.82 · sem 0.61",
+   "line": "Na my pastor say I be my healer",
+   "via": "run-6fb0c0 j102 seat “i will wear my nappy hair, pastor ogunyemi!”",
+   "trigger": "i will wear my nappy hair, pastor ogunyemi!",
+   "trigger_job": "j102",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j103"
+  },
+  {
    "id": "mX4GjHpeAEI",
    "title": "One Woman",
    "artist": "Adekunle Gold, Ty Dolla $ign",
@@ -825,6 +875,24 @@
    "src_job": "j15"
   },
   {
+   "id": "0u1K1w8La5A",
+   "title": "Yes/No",
+   "artist": "Banky W",
+   "score": 0.761,
+   "match": 0.968,
+   "mood": 0.585,
+   "semantic": 0.524,
+   "match_raw": 39.652,
+   "why": "♪ run-6fb0c0 j103: “She says she likes it when I stay” ↔ run-6fb0c0 j103 story so far · match 0.97 · mood 0.58 · sem 0.52",
+   "line": "She says she likes it when I stay",
+   "via": "run-6fb0c0 j103 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j103"
+  },
+  {
    "id": "Ri_VVDbpkdY",
    "title": "Cloak & Dagger",
    "artist": "Burna Boy ft J Hus",
@@ -877,24 +945,6 @@
    "agenda_title": "",
    "src_run": "run-3a15d2",
    "src_job": "j17"
-  },
-  {
-   "id": "0u1K1w8La5A",
-   "title": "Yes/No",
-   "artist": "Banky W",
-   "score": 0.747,
-   "match": 0.863,
-   "mood": 0.701,
-   "semantic": 0.562,
-   "match_raw": 38.289,
-   "why": "♪ run-b9b963 j28: “So would you be my lover now” ↔ run-b9b963 d: lover boy (915. lover boy) · match 0.86 · mood 0.70 · sem 0.56",
-   "line": "So would you be my lover now",
-   "via": "run-b9b963 d: lover boy (915. lover boy)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-b9b963",
-   "src_job": "j28"
   },
   {
    "id": "1kU5BzdfDfg",
@@ -1005,22 +1055,40 @@
    "src_job": "j11"
   },
   {
-   "id": "0q4KRlPcnN4",
-   "title": "Risky",
-   "artist": "Davido ft. Popcaan",
-   "score": 0.704,
-   "match": 0.577,
-   "mood": 0.985,
-   "semantic": 0.677,
-   "match_raw": 61.241,
-   "why": "♪ run-3a15d2 j17: “Been a very long time yeah” ↔ run-3a15d2 j16 seat “#time -- i'll [[wait]]” · match 0.58 · mood 0.99 · sem 0.68",
-   "line": "Been a very long time yeah",
-   "via": "run-3a15d2 j16 seat “#time -- i'll [[wait]]”",
-   "trigger": "#time -- i'll [[wait]]",
-   "trigger_job": "j16",
-   "agenda_title": "213. chilling in ibiza",
-   "src_run": "run-3a15d2",
-   "src_job": "j17"
+   "id": "WBlz7Y5RpXY",
+   "title": "Electricity",
+   "artist": "Pheelz x Davido",
+   "score": 0.715,
+   "match": 0.738,
+   "mood": 0.881,
+   "semantic": 0.505,
+   "match_raw": 30.244,
+   "why": "♪ run-6fb0c0 j103: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.74 · mood 0.88 · sem 0.51",
+   "line": "Beautiful temptation tation",
+   "via": "run-6fb0c0 d: temptation (124. temptation)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j103"
+  },
+  {
+   "id": "65ZUr3n9NAI",
+   "title": "Medicine",
+   "artist": "Jaywillz",
+   "score": 0.714,
+   "match": 0.657,
+   "mood": 0.97,
+   "semantic": 0.57,
+   "match_raw": 29.159,
+   "why": "♪ run-b9b963 j28: “Me no go use your body play o play o” ↔ run-b9b963 j28 story so far · match 0.66 · mood 0.97 · sem 0.57",
+   "line": "Me no go use your body play o play o",
+   "via": "run-b9b963 j28 story so far",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-b9b963",
+   "src_job": "j28"
   },
   {
    "id": "n3hSeu2NYXU",
@@ -1417,60 +1485,6 @@
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
    "src_job": "j23"
-  },
-  {
-   "id": "X9A0L0MD6T4",
-   "title": "Champion",
-   "artist": "Fireboy DML ft Dsmoke",
-   "score": 0.593,
-   "match": 0.431,
-   "mood": 0.965,
-   "semantic": 0.546,
-   "match_raw": 34.613,
-   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
-   "line": "With this baby face fine girls them really hate me",
-   "via": "run-ff3591 j22 seat “- let them be girls”",
-   "trigger": "- let them be girls",
-   "trigger_job": "j22",
-   "agenda_title": "326. what the arts can see",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
-  },
-  {
-   "id": "MywolTUUMKY",
-   "title": "Radio",
-   "artist": "Nonso Amadi, Juls",
-   "score": 0.591,
-   "match": 0.52,
-   "mood": 0.691,
-   "semantic": 0.631,
-   "match_raw": 31.391,
-   "why": "♪ run-0bd7c0 j40: “Man ah get dirty ya ya stay on the radio” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.52 · mood 0.69 · sem 0.63",
-   "line": "Man ah get dirty ya ya stay on the radio",
-   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
-   "trigger": "and now i stand here a man myself",
-   "trigger_job": "j39",
-   "agenda_title": "510. something is happening",
-   "src_run": "run-0bd7c0",
-   "src_job": "j40"
-  },
-  {
-   "id": "E3tTHxP2gFQ",
-   "title": "AG Baby",
-   "artist": "Adekunle Gold",
-   "score": 0.59,
-   "match": 0.856,
-   "mood": 0.142,
-   "semantic": 0.506,
-   "match_raw": 51.682,
-   "why": "♪ run-0bd7c0 j40: “The moment you see now see now” ↔ run-0bd7c0 j39 seat “and now i stand here a man myself” · match 0.86 · mood 0.14 · sem 0.51",
-   "line": "The moment you see now see now",
-   "via": "run-0bd7c0 j39 seat “and now i stand here a man myself”",
-   "trigger": "and now i stand here a man myself",
-   "trigger_job": "j39",
-   "agenda_title": "510. something is happening",
-   "src_run": "run-0bd7c0",
-   "src_job": "j40"
   }
  ]
 }
