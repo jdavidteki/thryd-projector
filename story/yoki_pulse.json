@@ -1,10 +1,10 @@
 {
  "v": 2,
  "run": "run-6fb0c0",
- "job": "j114",
- "card": "w114",
- "sig": "d45563e0c053",
- "generated": "2026-12-29T08:02:41-0500",
+ "job": "j116",
+ "card": "w116",
+ "sig": "9c9bb7e3f71b",
+ "generated": "2026-12-29T08:33:29-0500",
  "weights": {
   "match": 0.5,
   "mood": 0.25,
@@ -14,11 +14,11 @@
  "agendas": [
   {
    "run": "run-6fb0c0",
-   "job": "j114",
-   "card": "w114",
+   "job": "j116",
+   "card": "w116",
    "weight": 1.0,
-   "n_mood": 102,
-   "activity": "2026-12-29T08:02:32-0500",
+   "n_mood": 104,
+   "activity": "2026-12-29T08:33:23-0500",
    "path": "/workspace/run-6fb0c0",
    "live": true
   },
@@ -334,13 +334,33 @@
   }
  ],
  "pulse": {
-  "story": "What just happened: the lines that landed (j113): “his house is dan the street” · “#thryd rpc -- the new reality is running now” · “what did you wt happened instead?” · “irteiutk - you wey i see for! ok!”.",
+  "story": "What just happened: the lines that landed (j115): “wetin dem dey call person wey too sabi??”.",
   "place": "",
-  "problem": "Now: the gap they leave: j113 lands beside j112's “ah! dat ashc make alot of sense”; what connects them is yours to decide.",
+  "problem": "Now: the gap they leave: j115 lands beside j114's “#seniorgehs — you have to learn your audience”; what connects them is yours to decide.",
   "s": "office",
   "d": "temptation (124. temptation)",
   "spice": "🌶️🌶️🌶️ extra spicy",
   "seats": [
+   {
+    "job": "j115",
+    "line": "- wetin dem dey call person wey too sabi??",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j114",
+    "line": "So how come Sharon had removed Sprite from her bag?",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j114",
+    "line": "she tell am make him shift",
+    "run": "run-6fb0c0"
+   },
+   {
+    "job": "j114",
+    "line": "#seniorgehs — you have to learn your audience",
+    "run": "run-6fb0c0"
+   },
    {
     "job": "j113",
     "line": "— his house is dan the street",
@@ -360,46 +380,26 @@
     "job": "j113",
     "line": "[[irteiutk]] - you wey i see for! ok!",
     "run": "run-6fb0c0"
-   },
-   {
-    "job": "j112",
-    "line": "[[sp]] - na tao! we go [[tbu]]! i really like her skits",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j112",
-    "line": "- the [[fstt]] #tyn i tell my students",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j112",
-    "line": "tell my 5'oclock appointment to wait",
-    "run": "run-6fb0c0"
-   },
-   {
-    "job": "j112",
-    "line": "- ah! dat [[ashc]] make alot of sense",
-    "run": "run-6fb0c0"
    }
   ],
   "consequences": [],
   "terms": [
    "temptation",
+   "call",
+   "sabi",
+   "wey",
+   "wetin",
+   "dem",
+   "dey",
+   "person",
+   "seniorgehs",
+   "learn",
+   "audience",
    "happened",
    "now",
-   "house",
-   "dan",
-   "irteiutk",
-   "street",
-   "rpc",
-   "new",
-   "reality",
-   "running",
-   "wt",
-   "instead",
-   "wey",
-   "ok",
-   "ashc"
+   "sharon",
+   "tell",
+   "shift"
   ],
   "mood": {
    "vector": {
@@ -417,9 +417,9 @@
     ]
    },
    "method": "vec_mood (rising/tense/drifting) + vec_closing + lexicon hits on the mood note, 📖 line and seats; no vec_ keys → lexicon only",
-   "note": "run/w114_mood.json"
+   "note": "run/w116_mood.json"
   },
-  "semantic_query": "Now: the gap they leave: j113 lands beside j112's “ah! dat ashc make alot of sense”; what connects them is yours to decide. — his house is dan the street #thryd [[rpc]] -- the new reality is running now - what did you [[wt]] happened instead? [[irteiutk]] - you wey i see for! ok!"
+  "semantic_query": "Now: the gap they leave: j115 lands beside j114's “#seniorgehs — you have to learn your audience”; what connects them is yours to decide. - wetin dem dey call person wey too sabi?? So how come Sharon had removed Sprite from her bag? she tell am make him shift #seniorgehs — you have to learn your audience"
  },
  "note": "story pulse → africariyoki: BM25 lyric match blended with mood (heading/closing + lexicon) and archive-embedder semantic cosine of 📖 + seats vs title+lyrics, pooled across every agenda that has mood notes (equal-opportunity weight 1.0 across all agendas, max 4/agenda & 2/trigger line; tools/story_yoki_pulse.py); the page picks among the best unplayed few",
  "candidates": [
@@ -479,19 +479,55 @@
    "id": "ET0LuQ3_ZIw",
    "title": "Energy (Stay Far Away)",
    "artist": "Skepta & WizKid",
-   "score": 0.882,
-   "match": 0.97,
-   "mood": 0.988,
-   "semantic": 0.599,
-   "match_raw": 53.99,
-   "why": "♪ run-6fb0c0 j114: “Wiz got the house full of freaks” ↔ run-6fb0c0 j113 seat “— his house is dan the street” · match 0.97 · mood 0.99 · sem 0.60",
-   "line": "Wiz got the house full of freaks",
-   "via": "run-6fb0c0 j113 seat “— his house is dan the street”",
-   "trigger": "— his house is dan the street",
-   "trigger_job": "j113",
+   "score": 0.866,
+   "match": 0.911,
+   "mood": 0.973,
+   "semantic": 0.671,
+   "match_raw": 40.416,
+   "why": "♪ run-b9b963 j28: “Bad energy stay far away make you stay far away” ↔ run-b9b963 j28 📖 problem · match 0.91 · mood 0.97 · sem 0.67",
+   "line": "Bad energy stay far away make you stay far away",
+   "via": "run-b9b963 j28 📖 problem",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-b9b963",
+   "src_job": "j28"
+  },
+  {
+   "id": "f_f3HCH5YFE",
+   "title": "B. D'OR",
+   "artist": "Burna Boy ft Wizkid",
+   "score": 0.856,
+   "match": 1.0,
+   "mood": 0.972,
+   "semantic": 0.452,
+   "match_raw": 50.441,
+   "why": "♪ run-6fb0c0 j116: “I dey with one wey dey call me Messi” ↔ run-6fb0c0 j115 seat “- wetin dem dey call person wey too sabi??” · match 1.00 · mood 0.97 · sem 0.45",
+   "line": "I dey with one wey dey call me Messi",
+   "via": "run-6fb0c0 j115 seat “- wetin dem dey call person wey too sabi??”",
+   "trigger": "- wetin dem dey call person wey too sabi??",
+   "trigger_job": "j115",
    "agenda_title": "607. orishirishi",
    "src_run": "run-6fb0c0",
-   "src_job": "j114"
+   "src_job": "j116"
+  },
+  {
+   "id": "lta5go9P-go",
+   "title": "FEM",
+   "artist": "Davido",
+   "score": 0.856,
+   "match": 0.965,
+   "mood": 0.981,
+   "semantic": 0.514,
+   "match_raw": 48.67,
+   "why": "♪ run-6fb0c0 j116: “person wey dey find the pity” ↔ run-6fb0c0 j115 seat “- wetin dem dey call person wey too sabi??” · match 0.96 · mood 0.98 · sem 0.51",
+   "line": "person wey dey find the pity",
+   "via": "run-6fb0c0 j115 seat “- wetin dem dey call person wey too sabi??”",
+   "trigger": "- wetin dem dey call person wey too sabi??",
+   "trigger_job": "j115",
+   "agenda_title": "607. orishirishi",
+   "src_run": "run-6fb0c0",
+   "src_job": "j116"
   },
   {
    "id": "iGr4gjya_Pk",
@@ -566,24 +602,6 @@
    "src_job": "j44"
   },
   {
-   "id": "WBlz7Y5RpXY",
-   "title": "Electricity",
-   "artist": "Pheelz x Davido",
-   "score": 0.845,
-   "match": 0.958,
-   "mood": 0.881,
-   "semantic": 0.584,
-   "match_raw": 53.278,
-   "why": "♪ run-6fb0c0 j114: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.96 · mood 0.88 · sem 0.58",
-   "line": "Beautiful temptation tation",
-   "via": "run-6fb0c0 d: temptation (124. temptation)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j114"
-  },
-  {
    "id": "AmpZWWo_EkQ",
    "title": "Ice T",
    "artist": "Tems",
@@ -600,24 +618,6 @@
    "agenda_title": "531. sinners",
    "src_run": "run-10dc",
    "src_job": "j44"
-  },
-  {
-   "id": "IRm_2m-fnY8",
-   "title": "Suddenly",
-   "artist": "D'banj",
-   "score": 0.834,
-   "match": 0.949,
-   "mood": 0.857,
-   "semantic": 0.58,
-   "match_raw": 52.774,
-   "why": "♪ run-6fb0c0 j114: “And all this happened suddenly” ↔ run-6fb0c0 j114 story so far · match 0.95 · mood 0.86 · sem 0.58",
-   "line": "And all this happened suddenly",
-   "via": "run-6fb0c0 j114 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j114"
   },
   {
    "id": "GYPXp1DT8J8",
@@ -654,24 +654,6 @@
    "agenda_title": "",
    "src_run": "run-2716",
    "src_job": "j17"
-  },
-  {
-   "id": "XlCPF3-IyIw",
-   "title": "Bank On It",
-   "artist": "Burna Boy",
-   "score": 0.822,
-   "match": 1.0,
-   "mood": 0.679,
-   "semantic": 0.609,
-   "match_raw": 55.634,
-   "why": "♪ run-6fb0c0 j114: “make you ask them what happened” ↔ run-6fb0c0 j114 story so far · match 1.00 · mood 0.68 · sem 0.61",
-   "line": "make you ask them what happened",
-   "via": "run-6fb0c0 j114 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-6fb0c0",
-   "src_job": "j114"
   },
   {
    "id": "oy9-4SpaYoY",
@@ -728,6 +710,42 @@
    "src_job": "j30"
   },
   {
+   "id": "bp6UdUPtXxE",
+   "title": "Safe",
+   "artist": "M.I ft Djinee",
+   "score": 0.789,
+   "match": 0.792,
+   "mood": 0.915,
+   "semantic": 0.658,
+   "match_raw": 36.939,
+   "why": "♪ run-888ea9 j11: “Youre on a long thing” ↔ run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ” · match 0.79 · mood 0.91 · sem 0.66",
+   "line": "Youre on a long thing",
+   "via": "run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ”",
+   "trigger": "[[thitg]] - the only thing that can ![[cam]] it not to",
+   "trigger_job": "j10",
+   "agenda_title": "1209. this ongoing revolution",
+   "src_run": "run-888ea9",
+   "src_job": "j11"
+  },
+  {
+   "id": "WBlz7Y5RpXY",
+   "title": "Electricity",
+   "artist": "Pheelz x Davido",
+   "score": 0.788,
+   "match": 0.93,
+   "mood": 0.881,
+   "semantic": 0.411,
+   "match_raw": 46.923,
+   "why": "♪ run-6fb0c0 j116: “Beautiful temptation tation” ↔ run-6fb0c0 d: temptation (124. temptation) · match 0.93 · mood 0.88 · sem 0.41",
+   "line": "Beautiful temptation tation",
+   "via": "run-6fb0c0 d: temptation (124. temptation)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-6fb0c0",
+   "src_job": "j116"
+  },
+  {
    "id": "-hyDrO0uOXQ",
    "title": "Molowo",
    "artist": "Samklef ft Wizkid, D'Prince, Ice Prince",
@@ -744,24 +762,6 @@
    "agenda_title": "510. flirting in pidgin",
    "src_run": "run-fa5946",
    "src_job": "j54"
-  },
-  {
-   "id": "5gvgDWmTFKA",
-   "title": "First of All",
-   "artist": "Olamide",
-   "score": 0.786,
-   "match": 0.94,
-   "mood": 0.681,
-   "semantic": 0.583,
-   "match_raw": 43.857,
-   "why": "♪ run-888ea9 j11: “You dont know the thing” ↔ run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ” · match 0.94 · mood 0.68 · sem 0.58",
-   "line": "You dont know the thing",
-   "via": "run-888ea9 j10 seat “[[thitg]] - the only thing that can ![[cam]] it ”",
-   "trigger": "[[thitg]] - the only thing that can ![[cam]] it not to",
-   "trigger_job": "j10",
-   "agenda_title": "1209. this ongoing revolution",
-   "src_run": "run-888ea9",
-   "src_job": "j11"
   },
   {
    "id": "jcD9olHl_XE",
@@ -1088,24 +1088,6 @@
    "src_job": "j11"
   },
   {
-   "id": "65ZUr3n9NAI",
-   "title": "Medicine",
-   "artist": "Jaywillz",
-   "score": 0.714,
-   "match": 0.657,
-   "mood": 0.97,
-   "semantic": 0.57,
-   "match_raw": 29.159,
-   "why": "♪ run-b9b963 j28: “Me no go use your body play o play o” ↔ run-b9b963 j28 story so far · match 0.66 · mood 0.97 · sem 0.57",
-   "line": "Me no go use your body play o play o",
-   "via": "run-b9b963 j28 story so far",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-b9b963",
-   "src_job": "j28"
-  },
-  {
    "id": "0q4KRlPcnN4",
    "title": "Risky",
    "artist": "Davido ft. Popcaan",
@@ -1322,6 +1304,24 @@
    "src_job": "j21"
   },
   {
+   "id": "IRm_2m-fnY8",
+   "title": "Suddenly",
+   "artist": "D'banj",
+   "score": 0.628,
+   "match": 0.673,
+   "mood": 0.857,
+   "semantic": 0.308,
+   "match_raw": 26.639,
+   "why": "♪ run-b70200 j11: “And all these happen suddenly so suddenly” ↔ run-b70200 j10 seat “- say it so it will happen” · match 0.67 · mood 0.86 · sem 0.31",
+   "line": "And all these happen suddenly so suddenly",
+   "via": "run-b70200 j10 seat “- say it so it will happen”",
+   "trigger": "- say it so it will happen",
+   "trigger_job": "j10",
+   "agenda_title": "524. still baba keke?",
+   "src_run": "run-b70200",
+   "src_job": "j11"
+  },
+  {
    "id": "Lk14JL-JcZQ",
    "title": "Keys to the Kingdom",
    "artist": "Tiwa Savage & Mr. Eazi",
@@ -1376,24 +1376,6 @@
    "src_job": "j1"
   },
   {
-   "id": "so4dgTRaWFk",
-   "title": "Anybody",
-   "artist": "Burna Boy",
-   "score": 0.612,
-   "match": 0.875,
-   "mood": 0.7,
-   "semantic": 0,
-   "match_raw": 31.223,
-   "why": "♪ run-bd649b j12: “I look you dey laugh you gon gon gon gongongon” ↔ run-bd649b d: 626. laugh (626. laugh) · match 0.88 · mood 0.70 · sem 0.00",
-   "line": "I look you dey laugh you gon gon gon gongongon",
-   "via": "run-bd649b d: 626. laugh (626. laugh)",
-   "trigger": "",
-   "trigger_job": "",
-   "agenda_title": "",
-   "src_run": "run-bd649b",
-   "src_job": "j12"
-  },
-  {
    "id": "9wBeNVp5UZY",
    "title": "Aii",
    "artist": "Kizz Daniel",
@@ -1430,6 +1412,24 @@
    "src_job": "j19"
   },
   {
+   "id": "7GME5jEkf2s",
+   "title": "Obianuju",
+   "artist": "Duncan Mighty",
+   "score": 0.606,
+   "match": 0.923,
+   "mood": 0.579,
+   "semantic": 0,
+   "match_raw": 32.92,
+   "why": "♪ run-bd649b j12: “Anytime I want to laugh” ↔ run-bd649b d: 626. laugh (626. laugh) · match 0.92 · mood 0.58 · sem 0.00",
+   "line": "Anytime I want to laugh",
+   "via": "run-bd649b d: 626. laugh (626. laugh)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-bd649b",
+   "src_job": "j12"
+  },
+  {
    "id": "TIKF16oagBY",
    "title": "Abule",
    "artist": "Patoranking",
@@ -1446,6 +1446,24 @@
    "agenda_title": "",
    "src_run": "run-g1-B",
    "src_job": "j17"
+  },
+  {
+   "id": "s6stHyWHt1U",
+   "title": "Imagine That",
+   "artist": "Styl-Plus",
+   "score": 0.602,
+   "match": 0.494,
+   "mood": 0.874,
+   "semantic": 0.545,
+   "match_raw": 39.719,
+   "why": "♪ run-ff3591 j23: “Every time I try to settle down and have a wife” ↔ run-ff3591 d: wife (814. i hate my wife) · match 0.49 · mood 0.87 · sem 0.54",
+   "line": "Every time I try to settle down and have a wife",
+   "via": "run-ff3591 d: wife (814. i hate my wife)",
+   "trigger": "",
+   "trigger_job": "",
+   "agenda_title": "",
+   "src_run": "run-ff3591",
+   "src_job": "j23"
   },
   {
    "id": "XjenB-EaqC4",
@@ -1478,24 +1496,6 @@
    "line": "Now oh",
    "via": "run-ff3591 j22 seat “#bta - ok, i want to hammer now”",
    "trigger": "#bta - ok, i want to hammer now",
-   "trigger_job": "j22",
-   "agenda_title": "326. what the arts can see",
-   "src_run": "run-ff3591",
-   "src_job": "j23"
-  },
-  {
-   "id": "X9A0L0MD6T4",
-   "title": "Champion",
-   "artist": "Fireboy DML ft Dsmoke",
-   "score": 0.593,
-   "match": 0.431,
-   "mood": 0.965,
-   "semantic": 0.546,
-   "match_raw": 34.613,
-   "why": "♪ run-ff3591 j23: “With this baby face fine girls them really hate me” ↔ run-ff3591 j22 seat “- let them be girls” · match 0.43 · mood 0.97 · sem 0.55",
-   "line": "With this baby face fine girls them really hate me",
-   "via": "run-ff3591 j22 seat “- let them be girls”",
-   "trigger": "- let them be girls",
    "trigger_job": "j22",
    "agenda_title": "326. what the arts can see",
    "src_run": "run-ff3591",
