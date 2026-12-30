@@ -7,7 +7,7 @@ function run(ageMin, n=400){
   const store = {};
   const ctx = {console, Date, Math, JSON, Promise, Set, Array, Uint32Array, crypto: globalThis.crypto,
     localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v}},
-    fetch: async (u)=>({ok:true,json:async()=> u.includes('yoki_songs') ? {songs} : {v:2,job:'j1',generated:gen,agendas:[{run:'run-a',activity:gen,singing:{moved:gen,title:'a',lines:[{job:'j1',line:'ocean silver'}]}},{run:'run-b',activity:gen,singing:{moved:gen,title:'b',lines:[{job:'j1',line:'ocean silver'}]}}],candidates:cands}}),
+    fetch: async (u)=>({ok:true,json:async()=> u.includes('yoki_songs') ? {songs} : {v:2,job:'j1',generated:gen,agendas:Array.from({length:30},(_,i)=>({run:'run-'+i,activity:gen,singing:{moved:gen,title:'a'+i,lines:[{job:'j1',line:'ocean silver'},{job:'j2',line:'silver ocean again'}]}})),candidates:cands}}),
     document:{createElement:()=>({style:{}}),body:{appendChild(){}}}, setTimeout, clearTimeout};
   ctx.window = ctx; vm.createContext(ctx); vm.runInContext(src.replace('(function(root){','(function(root){root=root||this;'), ctx);
   return ctx;

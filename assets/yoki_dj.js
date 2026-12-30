@@ -1,5 +1,5 @@
 /* v788 (30 Dec 2026): every next song is a fresh crypto-random weighted draw. The singing agenda is drawn with equal
-   base odds and a light temporary boost after a move; never the same agenda or song twice in a row. Its seated archive lines
+   odds; moves never change how often an agenda sings. Never the same agenda or song twice in a row. Its seated archive lines
    (words, numbers, mood, spice) and world updates weight the whole catalog, including #thryd.singreality tracks.
    The older pagenda builder below remains available as an API, but next() no longer plays prebuilt six-song sets.
 
@@ -363,9 +363,10 @@
 
 
   // ---------- v788: the agendas sing through the music
-  // Every pick is a fresh crypto-random weighted draw. Agendas start equal; a move gives only a temporary light boost.
+  // Every pick is a fresh crypto-random weighted draw. All agendas have equal odds; moves affect only lines and songs.
   // The Fisher-Yates bag (thryd_yoki_bag) still nudges coverage across the whole catalog, without dictating an order.
   const HKEY = 'thryd_yoki_singing', FRESH_MS = 30 * 60 * 1000;
+  const CAP_WINDOW = 60, CAP_AGENDA = 4, CAP_LINE = 2;
   let singHist = [], singFeatures = null, singFeaturesFor = null;
   try{ const h = JSON.parse(localStorage.getItem(HKEY) || '[]'); if(Array.isArray(h)) singHist = h.filter(x => x && typeof x === 'object'); }catch(e){}
   const NUMWORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
@@ -602,23 +603,52 @@
     }
 
     const prevAgenda = hist.length ? hist[hist.length - 1].run : null;
-    const agendaChoices = agendas.length > 1 ? agendas.filter(a => a.run !== prevAgenda) : agendas;
-    const agendaPool = agendaChoices.length ? agendaChoices : agendas;
-    const agendaWeight = a => {
-      // No rotation or catch-up schedule: equal base odds, only a temporary boost after a move.
-      let w = 1 + 1.5 * a.fresh;
-            return w;
-    };
-    const g = weighted(agendaPool, agendaWeight);
+    // Dec 28 caps came from the 60-song pulse set. Enforce them over every sliding 60 songs,
+    // including across set boundaries. Lines are scoped to their agenda, as in the original pulse.
+    const capHist = hist.slice(-(CAP_WINDOW - 1));
+    const agendaCounts = new Map(), lineCounts = new Map();
+    const lineKey = (run, line) => JSON.stringify([run, String(line || '').trim().toLowerCase()]);
+    for(const h of capHist){
+      agendaCounts.set(h.run, (agendaCounts.get(h.run) || 0) + 1);
+      const k = lineKey(h.run, h.line);
+      lineCounts.set(k, (lineCounts.get(k) || 0) + 1);
+    }
+    const lineAllowed = (a, line) => (lineCounts.get(lineKey(a.run, line)) || 0) < CAP_LINE;
+    const agendaPool = agendas.filter(a =>
+      (agendas.length === 1 || a.run !== prevAgenda) &&
+      (agendaCounts.get(a.run) || 0) < CAP_AGENDA &&
+      (a.lines.length ? a.lines.some(l => lineAllowed(a, l.line)) : lineAllowed(a, '')));
+    if(!agendaPool.length){
+      // Only possible when there are too few agendas or lines to fill a 60-song window under the caps.
+      // Keep playing a random song without attributing it to a capped agenda or line.
+      const s = songs[eligible[Math.min(eligible.length - 1, Math.floor(rnd(eligible.length)))]];
+      last = s.id; remember(s.id);
+      bag = bag.filter(id => id !== s.id);
+      if(!bag.length) refill(); else save();
+      hist.push({run:null, id:s.id, line:''});
+      singHist = hist.slice(-100);
+      try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
+      const why = {src:'shuffle', text:'♪ ' + String(s.t || '').toLowerCase(), line:'', trigger:'', trigger_job:'', agenda:''};
+      DJ.state = 'ok'; DJ.mode = 'shuffle'; DJ.why = why;
+      DJ.idle = !agendas.some(a => a.fresh > 0) && !!p && pulseAge(p) > IDLE_MS;
+      DJ.log.push({at:new Date().toISOString(), id:s.id, title:s.t, artist:s.a, mode:'shuffle', idle:DJ.idle, why:why.text});
+      if(DJ.log.length > 300) DJ.log.shift();
+      DJ.preparedSignal = signalKey(p);
+      return {id:s.id, title:s.t, artist:s.a, why};
+    }
+    // Exactly equal odds for every agenda that the caps and the no-back-to-back rule still allow.
+    const g = agendaPool[Math.min(agendaPool.length - 1, Math.floor(rnd(agendaPool.length)))];
 
     const fs = features();
     DJ.idle = !agendas.some(a => a.fresh > 0) && !!p && pulseAge(p) > IDLE_MS;
     const usedLines = new Set(hist.slice(-60).filter(h => h.run === g.run).map(h => h.line));
     const allLines = g.lines;
-    let linePool = allLines.filter(l => !usedLines.has(l.line));
+    const allowedLines = allLines.filter(l => lineAllowed(g, l.line));
+    let linePool = allowedLines.filter(l => !usedLines.has(l.line));
     if(!linePool.length){
       const lastLine = hist.slice().reverse().find(h => h.run === g.run);
-      linePool = allLines.length > 1 && lastLine ? allLines.filter(l => l.line !== lastLine.line) : allLines.slice();
+      linePool = allowedLines.length > 1 && lastLine ? allowedLines.filter(l => l.line !== lastLine.line) : allowedLines.slice();
+      if(!linePool.length) linePool = allowedLines.slice();
     }
     // Prefer lines that contain something the catalog can echo, while every line remains possible.
     const newest = new Set(allLines.slice(-4));
