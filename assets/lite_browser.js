@@ -59,14 +59,17 @@
     '#tburl:focus{border-color:#ffd76a}',
     '#tbgo{flex:0 0 auto;height:32px;padding:0 11px;border-radius:7px;background:#ffd76a;color:#111;border:1px solid #c9a227;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
     '#tbwrap{flex:1 1 auto;min-height:0;position:relative;background:#111}',
-    '#tbrelay{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;overflow:auto;background:#0e0d0b;color:#f3ebd9;padding:14px;gap:10px}',
+    '#tbrelay{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;overflow-x:hidden;overflow-y:auto;background:#0e0d0b;color:#f3ebd9;padding:8px;gap:8px}',
     '#tbrelay.on{display:flex}',
     '#tbrelay .tbrelaymsg{margin:auto auto 0;font:700 16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#ffd76a;text-align:center}',
     '#tbrelay .tbrelaysub{margin:0 auto auto;font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#c7bfa9;text-align:center;word-break:break-all}',
     '#tbrelay .tbrelayhead{flex:0 0 auto}',
     '#tbrelay .tbrelaytitle{font:700 15px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#ffd76a}',
     '#tbrelay .tbrelayurl{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#c7bfa9;word-break:break-all}',
-    '#tbrelay .tbrelayshot{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid rgba(255,215,106,.2)}',
+    '#tbrelay .tbrelayshot{display:block;width:100%;max-width:100%;height:auto;margin:0;border-radius:8px;border:1px solid rgba(255,215,106,.2);cursor:pointer;touch-action:manipulation}',
+    '#tbrelay .tbrelaybar{display:flex;gap:6px;flex:0 0 auto}',
+    '#tbrelay .tbrelaybar button{flex:1 1 0;min-width:0;height:34px;border-radius:7px;border:1px solid rgba(255,215,106,.35);background:#1e1c18;color:#ffd76a;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer}',
+    '#tbrelay .tbrelaystate{flex:0 0 auto;font:600 11px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#ffd76a;text-align:center}',
     '#tbrelay .tbrelaytext{white-space:pre-wrap;font:500 12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e6dfd0}',
     '#tbframe{width:100%;height:100%;border:0;display:block;background:#fff}',
     '#tbfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;'
@@ -344,19 +347,39 @@
     if(!el) return;
     el.classList.add('on');
     el.innerHTML = '';
-    const head = document.createElement('div'); head.className = 'tbrelayhead';
-    const t = document.createElement('div'); t.className = 'tbrelaytitle'; t.textContent = result.title || result.final_url || '';
-    const u = document.createElement('div'); u.className = 'tbrelayurl'; u.textContent = result.final_url || '';
-    const note = document.createElement('div'); note.className = 'tbrelaysub'; note.textContent = 'snapshot from the live Chrome · switching back to the live mirror when it reconnects';
-    head.append(t, u, note);
-    el.appendChild(head);
+    const state = document.createElement('div');
+    state.className = 'tbrelaystate';
+    state.textContent = 'snapshot mode — tap to interact, updates in ~5s';
+    el.appendChild(state);
+    const bar = document.createElement('div');
+    bar.className = 'tbrelaybar';
+    const mk = (label, fn) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); fn(); });
+      bar.appendChild(b);
+    };
+    mk('←', () => relayEnqueue('back', ''));
+    mk('→', () => relayEnqueue('forward', ''));
+    mk('↑', () => relayEnqueue('scroll', '', 0, {dy: -600}));
+    mk('↓', () => relayEnqueue('scroll', '', 0, {dy: 600}));
+    el.appendChild(bar);
     if(result.screenshot){
-      const img = document.createElement('img'); img.className = 'tbrelayshot'; img.alt = result.title || 'page snapshot'; img.src = result.screenshot;
+      const img = document.createElement('img');
+      img.className = 'tbrelayshot';
+      img.alt = result.title || 'page snapshot';
+      img.src = result.screenshot;
+      img.addEventListener('click', ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const rect = img.getBoundingClientRect();
+        if(!rect.width || !rect.height) return;
+        const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height));
+        relayEnqueue('click', '', 0, {x: x, y: y});
+      });
       el.appendChild(img);
-    }
-    if(result.text){
-      const pre = document.createElement('div'); pre.className = 'tbrelaytext'; pre.textContent = result.text;
-      el.appendChild(pre);
     }
     if(result.final_url){
       if(inp && document.activeElement !== inp) inp.value = result.final_url;
@@ -366,12 +389,10 @@
   function relayPoll(id, key){
     clearTimeout(relayPollTimer);
     const started = Date.now();
-    let attempts = 0;
     const tick = async () => {
       if(!relayActive || relayId !== id || relayKey !== key) return;
       if(mirrorHealthy && shownMirror()){ relayMirrorLive(); return; }
       try {
-        // Read status directly from the Worker; use Vercel only if the Worker cannot be reached.
         let r;
         try {
           r = await fetch(RELAY_QUEUE + '/status?id=' + encodeURIComponent(id), {cache:'no-store'});
@@ -397,47 +418,49 @@
         relayMsg('still waiting for the engine…', 'stopped checking this request · open another address to retry');
         return;
       }
-      if(elapsed > 4 * 60 * 1000 && !warned){
-        warned = true;
-        relayMsg('still waiting for the engine…', 'the live mirror keeps retrying');
-      }
-      const delays = [3000, 4000, 5000, 7000, 10000, 15000];
-      let delay = attempts < delays.length ? delays[attempts] : (elapsed > 4 * 60 * 1000 ? 60000 : 20000);
-      if(document.hidden) delay = Math.max(delay, 60000);
-      attempts++;
+      // Poll quickly for about two minutes after a request, then slow down.
+      let delay = elapsed < 2 * 60 * 1000 ? 1500 : 15000;
+      if(document.hidden) delay = Math.max(delay, 8000);
       relayPollTimer = setTimeout(tick, delay);
     };
-    let warned = false;
-    relayPollTimer = setTimeout(tick, 3000);
+    relayPollTimer = setTimeout(tick, 1000);
   }
-  async function relayEnqueue(action, url, retry){
-    const key = action + '|' + (url || '');
-    if(!retry && relayActive && relayKey === key && relayId) return;
+  async function relayEnqueue(action, url, retry, extra){
+    extra = extra || {};
+    const key = action + '|' + (url || '') + '|' + (extra.x == null ? '' : extra.x) + '|' + (extra.y == null ? '' : extra.y) + '|' + (extra.dy == null ? '' : extra.dy) + '|' + Date.now();
+    const interactive = action === 'click' || action === 'scroll' || action === 'back' || action === 'forward';
     relayActive = true;
     relayKey = key;
     relayId = '';
     clearTimeout(relayPollTimer); relayPollTimer = null;
-    if(!retry) relayMsg('waking the engine…', url || '');
+    if(!retry && !interactive) relayMsg('waking the engine…', url || '');
+    else if(!retry && interactive && relayEl){
+      const st = relayEl.querySelector('.tbrelaystate');
+      if(st) st.textContent = 'snapshot mode — updating…';
+    }
     const attempt = retry || 0;
     const again = (message, error) => {
       if(!relayActive || relayKey !== key) return;
-      const delays = [15000, 60000, 180000];
+      const delays = [8000, 20000, 45000];
       if(error === 'daily_limit' || attempt >= delays.length){
         relayMsg('the engine is unavailable right now', 'open another address to retry · the live mirror keeps retrying');
         return;
       }
-      relayMsg('waking the engine…', message);
+      if(!interactive) relayMsg('waking the engine…', message);
       relayPollTimer = setTimeout(() => {
         if(!relayActive || relayKey !== key || relayId) return;
         if(mirrorHealthy && shownMirror()){ relayMirrorLive(); return; }
-        relayEnqueue(action, url, attempt + 1);
+        relayEnqueue(action, url, attempt + 1, extra);
       }, delays[attempt]);
     };
     try {
+      const payload = {url: url || '', action: action || 'goto', client: 'projector-panel'};
+      if(action === 'click'){ payload.x = extra.x; payload.y = extra.y; }
+      if(action === 'scroll'){ payload.dy = extra.dy; }
       const r = await fetch(RELAY + '/api/enqueue', {
         method: 'POST',
         headers: {'Content-Type': 'text/plain'},
-        body: JSON.stringify({url: url || '', action: action || 'goto', client: 'projector-panel'}),
+        body: JSON.stringify(payload),
       });
       const d = await r.json();
       if(!relayActive || relayKey !== key) return;
@@ -460,7 +483,7 @@
     if(Date.now() - relayDownSince < RELAY_WAIT_MS) return;
     const target = relayCurrentTarget();
     if(!/^https?:\/\//i.test(target)) return;
-    if(relayActive && relayKey === 'goto|' + target) return;
+    if(relayActive) return;
     relayEnqueue('goto', target);
   }
   function relayStartTimer(){
@@ -1246,6 +1269,7 @@
     popB.addEventListener('click', e => { e.stopPropagation(); const u = (hIdx >= 0 && hist[hIdx]) || (inp && inp.value) || DEFAULT_URL; window.open(normalizeTarget(u), '_blank', 'noopener'); });
     backB.addEventListener('click', e => {
       e.stopPropagation();
+      if(relayActive && !(mirrorHealthy && shownMirror())){ relayEnqueue('back', ''); return; }
       if(browserMode === 'live' && liveFrameActive && frame && frame.contentWindow){
         try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'back'}, '*'); return; } catch(err){}
       }
@@ -1253,6 +1277,7 @@
     });
     fwdB.addEventListener('click', e => {
       e.stopPropagation();
+      if(relayActive && !(mirrorHealthy && shownMirror())){ relayEnqueue('forward', ''); return; }
       if(browserMode === 'live' && liveFrameActive && frame && frame.contentWindow){
         try { frame.contentWindow.postMessage({type:'thryd-live-cmd', cmd:'forward'}, '*'); return; } catch(err){}
       }
