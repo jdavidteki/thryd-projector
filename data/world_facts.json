@@ -18628,16 +18628,6 @@
 ],
 "yvsfdl": [
 {
-"id": "wf_78d0b3558c",
-"kind": "memory",
-"text": "The [[yvsfdl]] at New Afrika Shrine, near the Fela painting by the bar: opened.",
-"code": "yvsfdl.state('opened');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j27",
-"other": null
-},
-{
 "id": "wf_2816db22bf",
 "kind": "consequence",
 "text": "The yvsfdl now remembers the bicycle: Bicycle receives agbada.joke.",
@@ -18676,6 +18666,16 @@
 "run": "run-0e8c",
 "card": "j17",
 "other": "cooler"
+},
+{
+"id": "wf_255fdcfa46",
+"kind": "consequence",
+"text": "The yvsfdl now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"code": "bird.interactwith(yvsfdl){ yvsfdl.receives(bird.something); }",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29",
+"other": "bird"
 }
 ],
 "jokes": [
@@ -31757,17 +31757,6 @@
 },
 "consequences": [
 {
-"id": "wt_f1b12827bb",
-"ts": "2026-12-29T03:44:58-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(man.yorubbbygehinny); temptation.set('acknowledge', 'older man and one younger man');",
-"text": "ripple: temptation.receives(man.yorubbbygehinny); temptation.set('acknowledge', 'older man and one younger man');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j105"
-},
-{
 "id": "wt_d578899cd0",
 "ts": "2026-12-29T03:44:58-0500",
 "a": null,
@@ -32195,6 +32184,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j27"
+},
+{
+"id": "wf_255fdcfa46",
+"ts": "2026-12-30T09:44:33-0500",
+"a": "bird",
+"b": "yvsfdl",
+"code": "bird.interactwith(yvsfdl){ yvsfdl.receives(bird.something); }",
+"text": "The yvsfdl now remembers the bird: Bird give enough: kind enough to grace the occasion.",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29"
 }
 ],
 "memories": [
@@ -32298,5 +32298,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-30T09:34:21-0500"
+"updated": "2026-12-30T09:44:33-0500"
 }
