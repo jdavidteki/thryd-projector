@@ -738,6 +738,19 @@
       return weight(i) * Math.exp(1.2 * fit);
     };
     const chosen = weighted(songPool, songPool === echoes || wander ? weight : widerWeight);
+    // v791 prophecy drop (Jesuye 30 Dec 2026): after a prophecy comes to pass, if a song title echoes the prophecy's words,
+    // that song is queued next. The agenda was already drawn with equal odds and the caps above, and the pick is recorded
+    // in the same history, so it counts toward the per-agenda and per-line caps like any other song.
+    let prophecyEcho = null;
+    try{
+      const echo = DJ._prophecyEcho;
+      if(echo && Date.now() - echo.at < 30 * 60 * 1000 && echo.words && echo.words.length){
+        const hits = eligible.filter(i => { const t = String(songs[i].t || '').toLowerCase(); return echo.words.some(w => t.includes(w)); });
+        if(hits.length){ chosen = hits[Math.min(hits.length - 1, Math.floor(rnd(hits.length)))]; prophecyEcho = echo.words.filter(w => String(songs[chosen].t || '').toLowerCase().includes(w)); }
+      }
+      DJ._prophecyEcho = null;
+    }catch(e){}
+
     const s = songs[chosen];
 
     let lyric = '';
@@ -764,7 +777,7 @@
     const why = {
       src:'agenda', text:g.title + ' is singing', line:lyric, title:s.t,
       job:called ? called.job : '', trigger:called ? called.line : '',
-      trigger_job:called ? called.job : '', agenda:g.title, run:g.run,
+      trigger_job:called ? called.job : '', agenda:g.title, run:g.run, prophecy_echo: prophecyEcho || undefined,
       matched:shared, fresh:g.fresh > 0
     };
     DJ.state = 'ok'; DJ.mode = 'agenda'; DJ.why = why;
@@ -818,6 +831,7 @@
   };
 
   DJ.next = next;
+  DJ.queueEcho = words => { DJ._prophecyEcho = {words: (words || []).map(w => String(w).toLowerCase()).filter(w => w.length >= 5).slice(0, 8), at: Date.now()}; return DJ._prophecyEcho; };
   DJ.setActive = on => { DJ.active = !!on; if(!on) DJ.hideWhy(); };
   DJ.match = ()=> ({state: DJ.state, mode: DJ.mode, n: songs ? songs.length : 0, job: pulse && pulse.job, sig: pulse && pulse.sig, recent: recent().slice(-10)});
   DJ.recent = ()=> recent().slice(-10);
