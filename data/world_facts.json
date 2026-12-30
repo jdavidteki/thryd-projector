@@ -24708,16 +24708,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_4c3b348f8d",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=amaka:Thing) from j114).",
-"code": "abeokutakodes.hears(pastor, 'rest');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w25",
-"other": null
-},
-{
 "id": "wt_32b860b19d",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because person.rest(what=amaka:Thing) from j114).",
@@ -24755,6 +24745,16 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j27",
+"other": null
+},
+{
+"id": "wt_ba96a1a7c1",
+"kind": "consequence",
+"text": "ripple: abeokutakodes.receives(content.australia); abeokutakodes.set('australia', 'what we used to call them');",
+"code": "abeokutakodes.receives(content.australia); abeokutakodes.set('australia', 'what we used to call them');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29",
 "other": null
 }
 ],
@@ -26801,6 +26801,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j83",
+"other": null
+},
+{
+"id": "wt_02228826c7",
+"kind": "state",
+"text": "Content give australia: what we used to call them",
+"code": "content.give(australia);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29",
 "other": null
 }
 ],
@@ -31753,20 +31763,31 @@
 "card": "j27",
 "other": null
 }
+],
+"burnaboy": [
+{
+"id": "wt_8ef1fd437c",
+"kind": "state",
+"text": "Burnaboy downloads souvenir. (state-only)",
+"code": "burnaboy.download('souvenir');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29",
+"other": null
+},
+{
+"id": "wt_53a3011906",
+"kind": "state",
+"text": "burnaboy and souvenir are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
+"code": "burnaboy.download(souvenir);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29",
+"other": "souvenir"
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_d578899cd0",
-"ts": "2026-12-29T03:44:58-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(juniorboys.shake); temptation.set('ambience', 'oya shake body');",
-"text": "ripple: temptation.receives(juniorboys.shake); temptation.set('ambience', 'oya shake body');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j105"
-},
 {
 "id": "wt_e04a4c6322",
 "ts": "2026-12-29T03:44:58-0500",
@@ -32195,6 +32216,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j29"
+},
+{
+"id": "wt_ba96a1a7c1",
+"ts": "2026-12-30T09:45:49-0500",
+"a": null,
+"b": "abeokutakodes",
+"code": "abeokutakodes.receives(content.australia); abeokutakodes.set('australia', 'what we used to call them');",
+"text": "ripple: abeokutakodes.receives(content.australia); abeokutakodes.set('australia', 'what we used to call them');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j29"
 }
 ],
 "memories": [
@@ -32298,5 +32330,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-30T09:44:33-0500"
+"updated": "2026-12-30T09:46:44-0500"
 }
