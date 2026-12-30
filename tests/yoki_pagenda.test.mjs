@@ -50,57 +50,23 @@ test('harvester pools ideas from every screen part, tagged with their source, sk
   assert.ok(pool.every(p => p.text && p.words.length));
 });
 
-test('a pagenda is 6 songs matched to ideas from at least 3 screen parts, with a title from those ideas', async () => {
-  const {DJ, store} = load();
-  const r = await DJ.next(() => true);
-  assert.equal(r.why.src, 'pagenda');
-  const p = DJ.pagenda();
+test('the optional pagenda builder still makes 6 songs from at least 3 screen parts', async () => {
+  const {DJ} = load();
+  const p = await DJ.buildPagenda(() => true);
   assert.equal(p.tracks.length, 6);
   assert.ok(p.sources.length >= 3, 'sources: ' + p.sources);
   for(const t of p.tracks.filter(t => t.src !== 'shuffle bag')){ const s = catalog.find(c => c.id === t.id); assert.equal(t.term, Object.keys(s.k)[0], t.idea + ' ~ ' + s.t); assert.match(t.line, new RegExp(t.term)); }
   assert.match(p.title, /\w+, \w+ & \w+/);
-  const bag = JSON.parse(store.thryd_yoki_bag).bag;
-  for(const t of p.tracks) assert.ok(!bag.includes(t.id), 'pagenda songs are taken out of the bag');
-  assert.equal(DJ.mode, 'pagenda');
 });
 
-test('bag fairness: no song repeats until the bag empties and refills, pagendas or not', async () => {
-  const {DJ, store} = load();
-  const ids = [];
-  for(let i = 0; i < catalog.length; i++) ids.push((await DJ.next(() => true)).id);
-  assert.equal(new Set(ids).size, catalog.length, 'first 30 picks are all different');
-  // over three more laps: a song can only come back after a refill that happened since it last played
-  const lastAt = new Map(), refills = []; let prev = JSON.parse(store.thryd_yoki_bag).bag.length;
-  for(let i = 0; i < catalog.length * 3; i++){
-    const id = (await DJ.next(() => true)).id;
-    const n = JSON.parse(store.thryd_yoki_bag).bag.length; if(n > prev) refills.push(i); prev = n;
-    if(lastAt.has(id)) assert.ok(refills.some(r => r > lastAt.get(id)), id + ' repeated at ' + i + ' without a refill since ' + lastAt.get(id));
-    assert.ok(!JSON.parse(store.thryd_yoki_bag).bag.includes(id), 'a played song is never still in the bag');
-    lastAt.set(id, i);
+test('default playback no longer plays prebuilt pagenda sets', async () => {
+  for(const search of ['', '?mode=live&pagenda=0']){
+    const {DJ} = load({search});
+    const ids = [];
+    for(let i = 0; i < 20; i++){ const r = await DJ.next(() => true); ids.push(r.id); assert.notEqual(DJ.mode, 'pagenda'); }
+    assert.equal(new Set(ids).size, ids.length);
   }
-  assert.ok(refills.length >= 2);
-  assert.ok((DJ.pagendas || 0) >= 2);
-});
-
-test('the panel shows the pagenda title and each track\'s screen part under the why pill', async () => {
-  const {DJ, body} = load();
-  const r = await DJ.next(() => true);
-  DJ.showWhy(r.why);
-  const pill = body.children.find(n => n.id === 'yoki_why');
-  assert.match(pill.textContent, /▤ /);
-  const panel = body.children.find(n => n.id === 'yoki_pagenda');
-  assert.ok(panel, 'panel mounted');
-  assert.match(panel.textContent, /^▤ pagenda · /);
-  assert.match(panel.textContent, /▸ 1\. Song \d+ — Artist \d+  ·  [a-z ]+: “/);
-  assert.match(panel.style.cssText, /top:126px/);
-  DJ.hideWhy(); assert.equal(panel.style.opacity, '0');
-});
-
-test('?pagenda=0 switches it off, and too few matching ideas falls back to the pulse / shuffle', async () => {
-  const off = load({search: '?mode=live&pagenda=0'});
-  const r = await off.DJ.next(() => true);
-  assert.notEqual(r.why && r.why.src, 'pagenda'); assert.equal(off.DJ.pagendaOn, false);
   const bare = load({screen: {'#storycard': [el('zzz qqq')]}});
-  const r2 = await bare.DJ.next(() => true);
-  assert.notEqual(r2.why && r2.why.src, 'pagenda'); assert.equal(bare.DJ.mode, 'shuffle');
+  await bare.DJ.next(() => true);
+  assert.equal(bare.DJ.mode, 'shuffle');
 });

@@ -272,7 +272,16 @@ function loadSongs(){ if(ylist) return Promise.resolve(ylist); let i=0;
       const s=(d&&d.songs||[]).filter(x=>x&&/^https:\/\//.test(String(x.audio||''))); if(!s.length) throw new Error('empty');
       ylist=s; ybase=u.replace(/[^/]*$/,''); return s; }).catch(tryOne); };
   return tryOne(); }
-function pick(){ if(!ybag.length){ ybag=ylist.slice(); for(let i=ybag.length-1;i>0;i--){ let j; try{const u=new Uint32Array(1);crypto.getRandomValues(u);j=Math.floor(u[0]/4294967296*(i+1));}catch(e){j=Math.floor(Math.random()*(i+1));} const t=ybag[i]; ybag[i]=ybag[j]; ybag[j]=t;} }
+function pick(){ if(!ylist||!ylist.length) return null;
+  if(ylist.length>1){
+    let rec=[];try{rec=JSON.parse(localStorage.getItem('thryd_yoki_recent')||'[]')||[];}catch(e){}
+    let opts=ylist.filter(s=>s!==ysong&&(!ysong||s.id!==ysong.id)&&!rec.includes(s.id));
+    if(!opts.length)opts=ylist.filter(s=>s!==ysong&&(!ysong||s.id!==ysong.id));
+    if(opts.length){let i=Math.floor(Math.random()*opts.length);try{const u=new Uint32Array(1);crypto.getRandomValues(u);i=Math.floor(u[0]/4294967296*opts.length);}catch(e){}
+      const s=opts[i];try{localStorage.setItem('thryd_yoki_recent',JSON.stringify(rec.filter(id=>id!==s.id).concat([s.id]).slice(-40)));}catch(e){}
+      return s;}
+  }
+  if(!ybag.length){ ybag=ylist.slice(); for(let i=ybag.length-1;i>0;i--){ let j; try{const u=new Uint32Array(1);crypto.getRandomValues(u);j=Math.floor(u[0]/4294967296*(i+1));}catch(e){j=Math.floor(Math.random()*(i+1));} const t=ybag[i]; ybag[i]=ybag[j]; ybag[j]=t;} }
   return ybag.pop(); }
 function parseLrc(t){ const out=[]; String(t||'').split('\n').forEach(l=>{ const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/); if(m){ const x=m[3].trim(); out.push([+m[1]*60+ +m[2], x.length>90?x.slice(0,88)+'…':x]); } });
   return out.sort((a,b)=>a[0]-b[0]); }
@@ -314,9 +323,10 @@ function yokiLeft(el){ const a=el||au; if(!a) return Infinity; const d=+a.durati
 function yokiPlaying(){ return !!(au&&!au.ended&&!au.paused&&(au.src||(au.getAttribute&&au.getAttribute('src')))&&(+au.currentTime||0)>0.2); }
 function resolveNext(){ if(yNextSong&&ylist&&ylist.some(x=>x.id===yNextSong.id)&&yNextSong!==ysong) return Promise.resolve({s:yNextSong, why:yNextWhy});
   const tok=++yPrepTok, dj=YDJ(), avoid=ysong&&ysong.id;
-  const go=r=>{ if(tok!==yPrepTok||!want||mode!=='yoki') return null; const s=r&&ylist.find(x=>x.id===r.id&&x.id!==avoid); yNextSong=s||pick(); yNextWhy=s?r.why:null; if(yNextSong&&yNextSong===ysong) yNextSong=pick(); return yNextSong?{s:yNextSong, why:yNextWhy}:null; };
+  const go=r=>{ if(tok!==yPrepTok||!want||mode!=='yoki') return null; addSingreality(); const s=r&&ylist.find(x=>x.id===r.id&&x.id!==avoid); yNextSong=s||pick(); yNextWhy=s?r.why:null; if(yNextSong&&yNextSong===ysong) yNextSong=pick(); return yNextSong?{s:yNextSong, why:yNextWhy}:null; };
   if(!dj) return Promise.resolve(go(null));
-  return Promise.race([dj.next(id=>ylist.some(x=>x.id===id)&&id!==avoid), new Promise(res=>setTimeout(()=>res(null),6000))]).catch(()=>null).then(go); }
+  addSingreality();
+  return Promise.race([dj.next(id=>{addSingreality();return ylist.some(x=>x.id===id)&&id!==avoid;}), new Promise(res=>setTimeout(()=>res(null),6000))]).catch(()=>null).then(go); }
 function preloadNext(){ return resolveNext().then(r=>{ if(!r||!r.s||!want||mode!=='yoki') return r;
     if(yNext&&yNext._yokiId===r.s.id) return r;
     if(yNext&&yNext!==au) yokiDrop(yNext);
@@ -360,9 +370,48 @@ function yokiOnHide(){ if(mode!=='yoki'||!want) return;
     if(au&&au.paused&&!au.ended&&!wdUserPause){ try{ const p=au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
     setCredit(); setSession(); }
   armNext(); }
+// Newly dropped #thryd.singreality tracks become playable without reloading the projector.
+function addSingreality(){ const dj=YDJ(); if(!ylist||!dj||!dj.singrealityTracks) return;
+  for(const t of dj.singrealityTracks()) if(t&&t.id&&/^https:\/\//.test(String(t.audio||''))&&!ylist.some(x=>x.id===t.id)) ylist.push(Object.assign({},t,{source:'singreality'})); }
+// The next song is prepared early for background playback. Near the end, redraw that prepared pick once
+// if an agenda moved in the meantime, so the newest seats and world updates reach the very next song.
+let yRefresh=null;
+function refreshPreparedNext(left){
+  const dj=YDJ(); if(!dj||!dj.changedSincePrepared||yRefresh||!yNextSong||!ysong||!isFinite(left)) return;
+  const current=ysong, prepared=yNextSong, preparedWhy=yNextWhy;
+  if(left>YOKI.prep+8){current._yokiRefreshed=false;return;}
+  if(current._yokiRefreshed||left<=YOKI.preEnd+7) return;
+  current._yokiRefreshed=true;
+  const token=yPrepTok;
+  yRefresh=Promise.resolve().then(()=>Promise.race([dj.changedSincePrepared(),new Promise(res=>setTimeout(()=>res(false),2500))])).then(changed=>{
+    if(!changed||token!==yPrepTok||ysong!==current||yNextSong!==prepared||yFading||!want||mode!=='yoki') return;
+    if(yokiLeft()<YOKI.preEnd+2) return;
+    // Keep the old prepared song if the replacement fails.
+    const accept=id=>{addSingreality();return ylist.some(x=>x.id===id)&&id!==current.id;};
+    dj.discardPrepared&&dj.discardPrepared(prepared.id,preparedWhy);
+    return preloadReplacement(dj,accept,current,prepared,preparedWhy,token);
+  }).catch(()=>{}).finally(()=>{yRefresh=null;});
+}
+function preloadReplacement(dj,accept,current,prepared,preparedWhy,token){
+  return dj.next(accept).then(r=>{
+    addSingreality();
+    if(token!==yPrepTok||ysong!==current||yNextSong!==prepared||yFading||!want||mode!=='yoki'){
+      if(r&&dj.discardPrepared)dj.discardPrepared(r.id,r.why);
+      // The prepared song may already have started because the listener skipped ahead.
+      if(ysong===prepared&&dj.restorePrepared)dj.restorePrepared(prepared.id,preparedWhy);
+      return;
+    }
+    const s=r&&ylist.find(x=>x.id===r.id&&x.id!==current.id);
+    if(!s){ if(dj.restorePrepared)dj.restorePrepared(prepared.id,preparedWhy); return; }
+    if(yNext&&yNext!==au)yokiDrop(yNext);
+    yNext=null;yNextSong=s;yNextWhy=r.why;
+    return preloadNext();
+  }).catch(()=>{if(ysong===current&&yNextSong===prepared&&dj.restorePrepared)dj.restorePrepared(prepared.id,preparedWhy);});
+}
 function yokiEarly(el){ if(mode!=='yoki'||!want||waitTap||yFading||!el||el!==au) return;
   armNext();
   const left=yokiLeft(el); const known=left<1e8;
+  refreshPreparedNext(left);
   if(known&&left<=YOKI.prep){ if(!yNextSong||!yNext) preloadNext();
     if(!document.hidden&&yNext&&left<=YOKI.preEnd+(YOKI.warm||3)&&left>YOKI.preEnd+0.35) warmNext(); }
   if(document.hidden){ // v680: no second-element bleed while hidden; ended will swap src on this element
@@ -956,7 +1005,7 @@ function applyBridge(){ if(LAYER||mode!=='talking'||!want||!credit) return;
     credit.textContent=i.credit.text; credit.title=i.credit.title||''; credit.className=''; shown=true; break; }
   const y=layers.yoki&&layers.yoki.info;
   if(lyr){ if(y&&y.lyric&&y.lyric.text&&y.lyric.cls!=='off'){ lyr.textContent=y.lyric.text; lyr.className=''; } else { lyr.className='off'; lyr.textContent=''; } }
-  if(y&&y.why&&y.why!==whySeen){ whySeen=y.why; try{ window.thrydYokiDJ.showWhy({text:y.why}); }catch(e){} }
+  if(y&&y.why&&y.why!==whySeen){ whySeen=y.why; try{ window.thrydYokiDJ.showWhy({src:'bridge',text:String(y.why).toLowerCase()}); }catch(e){} }
   if(!shown) credit.className='off'; }
 sel.onchange=e=>{ e&&e.stopPropagation&&e.stopPropagation(); setMode(sel.value, true); };
 // compact toggle dropdown that replaces the visible select (same place in #modes); the panel is fixed to the body so it never hides behind the menu

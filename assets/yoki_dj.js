@@ -1,4 +1,9 @@
-/* yoki DJ v6 — the story sings its own soundtrack (Jesuye 22 Nov 2026 3:15 PM EST, staffroom: "turn that feature back on ...
+/* v788 (30 Dec 2026): every next song is a fresh crypto-random weighted draw. The singing agenda is drawn with equal
+   base odds and a light temporary boost after a move; never the same agenda or song twice in a row. Its seated archive lines
+   (words, numbers, mood, spice) and world updates weight the whole catalog, including #thryd.singreality tracks.
+   The older pagenda builder below remains available as an API, but next() no longer plays prebuilt six-song sets.
+
+   yoki DJ v6 — the story sings its own soundtrack (Jesuye 22 Nov 2026 3:15 PM EST, staffroom: "turn that feature back on ...
    the story should sing its own soundtrack"). v554 (17 Nov) had reverted yoki to a plain full-catalog shuffle; this turns the
    story-following pick back on, now from the CURRENT church story instead of the old 10-agenda pool:
    - story/yoki_pulse.json, rebuilt on the box after every seat (tools/story_yoki_pulse.py, run by story_edges_publish.sh): the open
@@ -34,7 +39,7 @@
     if(songs) return Promise.resolve(songs);
     if(songsP) return songsP;
     songsP = fetch('data/yoki_songs.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(new Error('yoki_songs ' + r.status))).then(d => {
-      songs = (d.songs || []).map(s => ({id: s.id, t: s.t, a: s.a, k: s.k || null, all: Array.isArray(s.all) ? s.all : (Array.isArray(s.l) ? s.l : []), v: typeof s.v === 'string' ? s.v : null})).filter(s => s && s.id);
+      songs = (d.songs || []).map(normalizeSong).filter(s => s && s.id);
       idx = null;
       if(!songs.length) throw new Error('empty catalog');
       restore(); DJ.state = 'ok'; return songs;
@@ -80,10 +85,22 @@
   }
   DJ.pulseAge = pulseAge;
 
-  async function next(ok){
+  let nextQueue = Promise.resolve();
+  function next(ok){
+    const run = nextQueue.then(() => nextOne(ok));
+    nextQueue = run.catch(() => {});
+    return run;
+  }
+  async function nextOne(ok){
     await loadSongs();
     const accept = typeof ok === 'function' ? ok : ()=> true;
-    if(PAG_ON){ try{ const r = await pagendaNext(accept); if(r) return r; }catch(e){ DJ.errors.push('pagenda: ' + String(e && e.message || e)); if(DJ.errors.length > 20) DJ.errors.shift(); } }
+    try{
+      const sung = await singingNext(accept);
+      if(sung) return sung;
+    }catch(e){
+      DJ.errors.push('agenda: ' + String(e && e.message || e));
+      if(DJ.errors.length > 20) DJ.errors.shift();
+    }
     const rec = new Set(recent());
     const known = new Set(songs.map(s => s.id));
     const p = await loadPulse();
@@ -314,6 +331,15 @@
   let note = null;
   const CSS = 'position:fixed;right:1.5vw;top:calc(7.4vh + 2.15em + 18px + 2.7 * max(10px,1.3vh));max-width:min(72vw,820px);z-index:70;pointer-events:none;box-sizing:border-box;font-size:max(10px,1.15vh);line-height:1.35;color:#111;background:rgba(255,255,255,.78);border:0;border-radius:12px;padding:4px 12px;opacity:0;transition:opacity .8s ease;text-align:right;white-space:pre-line;overflow:hidden;overflow-wrap:break-word';
   function whyText(w){
+    if(w.src === 'agenda'){
+      const name = String(w.agenda || w.run || 'agenda').trim();
+      const called = String(w.trigger || '').trim();
+      let dash = called;
+      if(called && !/^[-–—]/.test(called)) dash = '- ' + called;
+      const lyric = String(w.line || '').trim();
+      const head = name + ' is singing' + (called ? '  ·  ' + dash : '');
+      return ((lyric ? '♪ “' + lyric + '”\n' : '') + head).toLowerCase();
+    }
     const song = (w.line && String(w.line).trim()) ? ('♪ “' + String(w.line).trim() + '”') : (w.text || '');
     const trig = (w.trigger && String(w.trigger).trim()) || '';
     if(!trig) return song;
@@ -328,12 +354,438 @@
     if(!note){ note = document.createElement('div'); note.id = 'yoki_why'; document.body.appendChild(note); }
     const text = whyText(w);
     if(!text) return;
-    note.style.cssText = CSS; note.textContent = text; note.title = text; requestAnimationFrame(()=>{ note.style.opacity = '1'; });
+    note.style.cssText = CSS + (w.src === 'agenda' || w.src === 'bridge' ? ';font-size:max(9px,1.0vh);color:#222;background:rgba(255,255,255,.62);text-transform:lowercase;max-width:min(72vw,620px);font-family:inherit' : ''); note.textContent = text; note.title = text; requestAnimationFrame(()=>{ note.style.opacity = '1'; });
     if(w.src === 'pagenda' && cur && w.pagenda === cur.at){ cur.playing = w.k; keep();
       let top = null; try{ const r = note.getBoundingClientRect && note.getBoundingClientRect(); if(r && r.height) top = Math.round(r.bottom + 6) + 'px'; }catch(e){}
       paintPanel(top); }
     else if(panel) panel.style.opacity = '0'; };
   DJ.hideWhy = ()=>{ if(note) note.style.opacity = '0'; if(panel) panel.style.opacity = '0'; };
+
+
+  // ---------- v788: the agendas sing through the music
+  // Every pick is a fresh crypto-random weighted draw. Agendas start equal; a move gives only a temporary light boost.
+  // The Fisher-Yates bag (thryd_yoki_bag) still nudges coverage across the whole catalog, without dictating an order.
+  const HKEY = 'thryd_yoki_singing', FRESH_MS = 30 * 60 * 1000;
+  let singHist = [], singFeatures = null, singFeaturesFor = null;
+  try{ const h = JSON.parse(localStorage.getItem(HKEY) || '[]'); if(Array.isArray(h)) singHist = h.filter(x => x && typeof x === 'object'); }catch(e){}
+  const NUMWORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+  const NUMMAP = Object.create(null); NUMWORDS.forEach((w, i) => { NUMMAP[w] = String(i); });
+  Object.assign(NUMMAP, {thirty:'30', forty:'40', fifty:'50', sixty:'60', seventy:'70', eighty:'80', ninety:'90', hundred:'100', thousand:'1000'});
+  const SING_STOP = new Set([...STOP, 'are','were','don','doesn','didn','isn','aren','wasn','won','can','could','would','should','have','has','had','having','there','their','they','them','then','than','when','what','where','who','why','which','while','with','your','yours','you','myself','yourself','himself','herself','itself','ourselves','themselves','about','after','again','because','before','being','below','between','during','through','until','very','just','like','some','more','most','other','only','also','into','onto','over','under','here','want','wanted','know','said','says','say','tell','told','come','came','going','gonna','make','made','take','took','see','seen','think','thing','things','really','even','still','ever','never','always','every','everything','something','anything','nothing','shey','abeg','dey','wetin','una','wana','weh','don','doh','naa','am','and','the','for','not','but','his','her','him','its','our','out','off','who','yes','nah','okay','that','this','these','those','will','shall','may','might','must','been','has','ill','im','ive','dont','cant','thryd','need','seniorboys','juniorboys','seniorgehs']);
+  const MOOD_WORDS = {
+    tension: 'tension tense fear afraid scare scared worry danger threat fight conflict pressure trouble wahala war anger angry kill hate',
+    joy: 'joy joyful happy happiness proud celebrate celebration enjoy smile smiling glad sweet love lovely love baby',
+    sorrow: 'sorrow sad sadness cry crying tears pain painful lonely alone hurt broken heartbreak grief miss missing lost die dead',
+    hope: 'hope hopeful promise faith pray prayer heaven miracle bless blessing blessed future amen grace god dream dreams',
+    humour: 'humour humor laugh laughing laughter joke funny comedy yeye playful silly haha clown',
+    energy: 'energy energetic loud fire dance dancing running run shake party vibe vibes groove power night club'
+  };
+  const CALM_WORDS = new Set('calm peace peaceful quiet soft slow sleep rest gentle moon river rain dream hold home'.split(' '));
+  const MOODS = Object.keys(MOOD_WORDS);
+
+  function singTokens(text){
+    const out = new Set();
+    const t = String(text || '').toLowerCase().replace(/https?:\/\/\S+/g, ' ');
+    const m = t.match(/\d+|[a-z\u00c0-\u024f]+(?:'[a-z]+)?/g) || [];
+    for(let w of m){
+      w = w.replace(/'s$/, '');
+      if(/^\d+$/.test(w)){ out.add(String(+w)); continue; }
+      if(NUMMAP[w] !== undefined){ out.add(NUMMAP[w]); continue; }
+      if(w.length < 3 || w.length > 24 || SING_STOP.has(w)) continue;
+      out.add(w);
+      if(w.length > 4 && w.endsWith('ies')) out.add(w.slice(0, -3) + 'y');
+      else if(w.length > 4 && w.endsWith('s') && !w.endsWith('ss')) out.add(w.slice(0, -1));
+      else if(w.length > 5 && w.endsWith('ing')) out.add(w.slice(0, -3));
+    }
+    return out;
+  }
+
+  function features(){
+    if(singFeatures && singFeaturesFor === songs && singFeatures.length === songs.length) return singFeatures;
+    const fs = songs.map(s => {
+      const title = singTokens(s.t), artist = singTokens(s.a), terms = new Map();
+      const add = (w, v) => { if(v > (terms.get(w) || 0)) terms.set(w, v); };
+      (s.all || []).forEach(l => singTokens(l).forEach(w => add(w, 0.65)));
+      if(s.k && typeof s.k === 'object') for(const k in s.k) singTokens(k).forEach(w => add(w, 0.55 + 0.45 * Math.min(1, Math.max(0, +s.k[k] || 0))));
+      artist.forEach(w => add(w, 1.05));
+      (s.tags || []).forEach(w => singTokens(w).forEach(x => add(x, 0.9)));
+      title.forEach(w => add(w, 1.6));
+      const mood = {}; let calm = 0;
+      for(const m of MOODS){
+        let n = 0;
+        for(const w of new Set(MOOD_WORDS[m].split(' '))) if(terms.has(w)) n += terms.get(w);
+        mood[m] = n;
+      }
+      CALM_WORDS.forEach(w => { if(terms.has(w)) calm += terms.get(w); });
+      let total = calm;
+      MOODS.forEach(m => { total += mood[m]; });
+      if(total > 0){ MOODS.forEach(m => { mood[m] /= total; }); calm /= total; }
+      return {terms, mood, calm};
+    });
+    const inv = new Map();
+    fs.forEach((f, i) => f.terms.forEach((v, w) => { let a = inv.get(w); if(!a){ a = []; inv.set(w, a); } a.push([i, v]); }));
+    fs.inv = inv;
+    singFeatures = fs; singFeaturesFor = songs;
+    return fs;
+  }
+
+  function weighted(items, weight){
+    if(!items.length) return null;
+    let total = 0; const ws = new Array(items.length);
+    for(let i = 0; i < items.length; i++){ const w = Math.max(0, +weight(items[i], i) || 0); ws[i] = w; total += w; }
+    if(!(total > 0)) return items[Math.min(items.length - 1, Math.floor(rnd(items.length)))];
+    let x = rnd(total), lastPositive = -1;
+    for(let i = 0; i < items.length; i++){ if(ws[i] <= 0) continue; lastPositive = i; x -= ws[i]; if(x < 0) return items[i]; }
+    return items[lastPositive];
+  }
+
+  function timedFetch(url, ms){
+    return new Promise(resolve => {
+      let done = false;
+      const timer = setTimeout(() => finish(null), ms || 1800);
+      function finish(v){ if(done) return; done = true; clearTimeout(timer); resolve(v); }
+      try{
+        Promise.resolve(fetch(url, {cache:'no-store'})).then(r => r && r.ok ? r.json() : null).then(finish, () => finish(null));
+      }catch(e){ finish(null); }
+    });
+  }
+  let liveSig = {card:null, tracks:null}, liveAt = 0, liveP = null;
+  function normalizeSong(s){
+    const tags = [];
+    for(const k of ['genre','mood','album','country']) if(typeof s[k] === 'string' && s[k]) tags.push(s[k]);
+    for(const k of ['tags','moods']) if(Array.isArray(s[k])) s[k].forEach(x => { if(typeof x === 'string') tags.push(x); });
+    return {id:s.id, t:s.t || s.title || '', a:s.a || s.artist || '', k:s.k || null,
+      all:Array.isArray(s.all) ? s.all : (Array.isArray(s.l) ? s.l : (typeof s.line === 'string' ? [s.line] : [])),
+      v:typeof s.v === 'string' ? s.v : null, tags, source:s.source || '', run:s.run || ''};
+  }
+  function loadLive(){
+    if(liveP) return liveP;
+    if(liveAt && Date.now() - liveAt < 10000) return Promise.resolve(liveSig);
+    liveP = Promise.all([
+      timedFetch('data/open_card.json?t=' + Date.now()),
+      timedFetch('data/singreality_tracks.json?t=' + Date.now())
+    ]).then(([card, tracks]) => {
+      if(card && typeof card.run === 'string') liveSig.card = card;
+      if(tracks && Array.isArray(tracks.tracks)){
+        liveSig.tracks = tracks.tracks.filter(t => t && t.id);
+        for(const t of liveSig.tracks){
+          const have = songs && songs.find(s => s.id === t.id);
+          if(have){ have.source = 'singreality'; have.run = have.run || t.run || ''; }
+          else if(songs){ songs.push(normalizeSong(Object.assign({}, t, {source:'singreality'}))); idx = null; }
+        }
+      }
+      liveAt = Date.now(); liveP = null; return liveSig;
+    }).catch(() => { liveP = null; return liveSig; });
+    return liveP;
+  }
+
+  function timeMs(v){
+    if(!v) return 0;
+    if(typeof v === 'number') return v < 1e12 ? v * 1000 : v;
+    const s = String(v).replace(/([+-]\d\d)(\d\d)$/, '$1:$2');
+    const t = Date.parse(s);
+    return isFinite(t) ? t : 0;
+  }
+  const observed = new Map();
+  function agendasFrom(p){
+    const map = new Map(), now = Date.now();
+    const ensure = run => {
+      run = String(run || '');
+      if(!map.has(run)) map.set(run, {run, title:run, lines:[], spice:'', mood:{}, world:[], moved:0, fresh:0, legacy:false});
+      return map.get(run);
+    };
+    if(!p) return [];
+    for(const a of (Array.isArray(p.agendas) ? p.agendas : [])){
+      if(!a || !a.run) continue;
+      const g = ensure(a.run), s = a.singing;
+      if(s && typeof s === 'object'){
+        g.title = String(s.title || a.run);
+        g.lines = (Array.isArray(s.lines) ? s.lines : []).filter(l => l && typeof l.line === 'string' && l.line.trim()).map(l => ({line:l.line, job:String(l.job || '')}));
+        g.spice = s.spice || ''; g.mood = s.mood || {};
+        g.world = Array.isArray(s.world) ? s.world : [];
+        g.moved = timeMs(s.moved);
+      }else g.legacy = true;
+    }
+    // Compatibility with an older published pulse.
+    for(const c of (p.candidates || [])){
+      if(!c || !c.src_run) continue;
+      const g = ensure(c.src_run);
+      if(!g.legacy) continue;
+      if(c.agenda_title && g.title === g.run) g.title = c.agenda_title;
+      if(c.trigger && c.via !== 'singreality' && !g.lines.some(l => l.line === c.trigger)) g.lines.push({line:String(c.trigger), job:String(c.trigger_job || '')});
+    }
+    if(p.run && p.pulse && map.has(p.run)){
+      const g = map.get(p.run);
+      if(g.legacy){
+        for(const l of (p.pulse.seats || [])) if(l && l.line && !g.lines.some(x => x.line === l.line)) g.lines.push({line:String(l.line), job:String(l.job || '')});
+        g.spice = p.pulse.spice || ''; g.mood = (p.pulse.mood && p.pulse.mood.vector) || {};
+        g.world = (p.pulse.consequences || []).map(c => c && c.consequence).filter(Boolean);
+      }
+    }
+    // The open card can publish a seat before the full pulse catches up.
+    const card = liveSig.card;
+    if(card && card.run && map.has(card.run)){
+      const g = map.get(card.run), seat = card.last_seat, at = seat && timeMs(seat.at);
+      if(seat && Array.isArray(seat.lines)){
+        for(const raw of seat.lines){
+          if(typeof raw !== 'string') continue;
+          for(const part of raw.split(/\n+|\s+\/\s+/)){
+            const line = part.replace(/^[jw]\d+:\s*/, '').trim();
+            if(line && /[a-z\u00c0-\u024f]/i.test(line) && !g.lines.some(l => l.line.toLowerCase() === line.toLowerCase()))
+              g.lines.push({line, job:String(seat.job || '')});
+          }
+        }
+        if(at > g.moved) g.moved = at;
+      }
+      const help = String(card.helpText || '');
+      const peppers = help.match(/🌶/gu);
+      if(peppers && timeMs(card.at) >= g.moved) g.spice = peppers.join('');
+    }
+    const out = [...map.values()];
+    for(const g of out){
+      const signature = JSON.stringify([g.moved, g.lines.length, g.lines.length ? g.lines[g.lines.length - 1] : null, g.world]);
+      const prev = observed.get(g.run);
+      let seenAt = prev ? prev.seenAt : 0;
+      if(prev && prev.signature !== signature){
+        // A content change noticed while listening is a move, unless it is an older cached snapshot.
+        if(!prev.moved || !g.moved || g.moved >= prev.moved) seenAt = g.moved && now - g.moved < FRESH_MS ? Math.min(now, g.moved) : (!g.moved ? now : seenAt);
+      }
+      observed.set(g.run, {signature, moved:g.moved, seenAt});
+      const latest = Math.max(g.moved && g.moved <= now + 120000 ? g.moved : 0, seenAt);
+      g.fresh = latest ? Math.max(0, 1 - Math.max(0, now - latest) / FRESH_MS) : 0;
+    }
+    return out;
+  }
+
+  function spiceOf(v){
+    if(typeof v === 'number') return Math.max(0, Math.min(1, v > 1 ? v / 3 : v));
+    const s = String(v || '').toLowerCase(), n = (s.match(/🌶/gu) || []).length;
+    if(/extra spicy|🔥|oomph/.test(s)) return 1;
+    if(/mild/.test(s)) return 0;
+    if(n) return Math.min(1, Math.max(0, (n - 1) / 2));
+    if(/spicy|hot/.test(s)) return 0.67;
+    return 0.5;
+  }
+  function addEvidence(arr, fs, tokens, scale){
+    if(!tokens || !tokens.size) return;
+    const norm = 1 / Math.pow(Math.max(2, tokens.size), 0.3);
+    for(const w of tokens){
+      const hits = fs.inv.get(w); if(!hits) continue;
+      const idf = Math.min(1.5, Math.log(1 + (songs.length + 1) / (hits.length + 1)) / 2.2);
+      for(const [i, v] of hits) arr[i] += scale * v * idf * norm;
+    }
+  }
+
+  async function singingNext(accept){
+    const results = await Promise.all([loadPulse(), loadLive()]);
+    const p = results[0];
+    const agendas = agendasFrom(p);
+    if(!agendas.length) return null;
+    let hist;
+    try{ const h = JSON.parse(localStorage.getItem(HKEY) || 'null'); hist = Array.isArray(h) ? h.filter(x => x && typeof x === 'object') : singHist.slice(); }
+    catch(e){ hist = singHist.slice(); }
+
+    const available = songs.map((s, i) => i).filter(i => accept(songs[i].id));
+    if(!available.length) throw new Error('no song');
+    const rec = recent().slice();
+    if(last && rec[rec.length - 1] !== last) rec.push(last);
+    // Strictly avoid the previous song; shrink the longer window only for very small catalogs.
+    const windowN = Math.max(0, Math.min(RECENT, available.length - 1));
+    const blocked = new Set(windowN ? rec.slice(-windowN) : []);
+    if(available.length > 1 && last) blocked.add(last);
+    let eligible = available.filter(i => !blocked.has(songs[i].id));
+    if(!eligible.length){
+      // Relax the oldest exclusions first, never the immediately previous song unless it is the only one.
+      const prevIds = new Set([last, rec[rec.length - 1]].filter(Boolean));
+      eligible = available.filter(i => available.length === 1 || !prevIds.has(songs[i].id));
+      if(!eligible.length) eligible = available.filter(i => available.length === 1 || songs[i].id !== last);
+    }
+
+    const prevAgenda = hist.length ? hist[hist.length - 1].run : null;
+    const agendaChoices = agendas.length > 1 ? agendas.filter(a => a.run !== prevAgenda) : agendas;
+    const agendaPool = agendaChoices.length ? agendaChoices : agendas;
+    const agendaWeight = a => {
+      // No rotation or catch-up schedule: equal base odds, only a temporary boost after a move.
+      let w = 1 + 1.5 * a.fresh;
+            return w;
+    };
+    const g = weighted(agendaPool, agendaWeight);
+
+    const fs = features();
+    DJ.idle = !agendas.some(a => a.fresh > 0) && !!p && pulseAge(p) > IDLE_MS;
+    const usedLines = new Set(hist.slice(-60).filter(h => h.run === g.run).map(h => h.line));
+    const allLines = g.lines;
+    let linePool = allLines.filter(l => !usedLines.has(l.line));
+    if(!linePool.length){
+      const lastLine = hist.slice().reverse().find(h => h.run === g.run);
+      linePool = allLines.length > 1 && lastLine ? allLines.filter(l => l.line !== lastLine.line) : allLines.slice();
+    }
+    // Prefer lines that contain something the catalog can echo, while every line remains possible.
+    const newest = new Set(allLines.slice(-4));
+    const lineWeight = l => {
+      const ts = singTokens(l.line + ' ' + emoWords(l.line));
+      let echo = 0; for(const w of ts) if(fs.inv.has(w)) echo++;
+      return echo ? 1 : 0.08;
+    };
+    let called = null;
+    // While an agenda is fresh, most (not all) of its songs come from its newest seated job.
+    const latestJob = [...allLines].reverse().find(l => /^j\d+$/.test(l.job));
+    const freshJob = latestJob ? latestJob.job : null;
+    const freshLines = freshJob && g.fresh > 0 ? linePool.filter(l => l.job === freshJob) : [];
+    if(freshLines.length && rnd(1) < 0.65 * g.fresh) called = weighted(freshLines, lineWeight);
+    else called = weighted(linePool, lineWeight);
+
+    const lineScore = new Float64Array(songs.length), otherScore = new Float64Array(songs.length);
+    const worldScore = new Float64Array(songs.length), screenScore = new Float64Array(songs.length);
+    const lineTokens = called ? singTokens(called.line + ' ' + emoWords(called.line)) : new Set();
+    addEvidence(lineScore, fs, lineTokens, 1);
+    // Fresh seats and world updates add a light echo even when an older line is calling this song.
+    if(g.fresh > 0){
+      const freshTokens = new Set();
+      allLines.slice(-4).forEach(l => singTokens(l.line).forEach(w => freshTokens.add(w)));
+      addEvidence(otherScore, fs, freshTokens, 0.35 * g.fresh);
+    }
+    const worldTokens = singTokens(g.world.join(' ').replace(/[_.()]/g, ' '));
+    addEvidence(worldScore, fs, worldTokens, 0.12 + 0.30 * g.fresh);
+
+    // Ideas elsewhere on the screen remain occasional, light influences; no ordered screen tour.
+    if(PAG_ON && rnd(1) < 0.35){
+      try{
+        let pool = harvest();
+        if(!pool.length && root.parent && root.parent !== root && root.parent.document) pool = harvest(root.parent.document);
+        if(pool.length){
+          const idea = pool[Math.min(pool.length - 1, Math.floor(rnd(pool.length)))];
+          addEvidence(screenScore, fs, singTokens(idea.text + ' ' + emoWords(idea.text)), 0.18);
+        }
+      }catch(e){}
+    }
+
+    const spice = spiceOf(g.spice);
+    const mood = {};
+    let mt = 0;
+    MOODS.forEach(m => { mood[m] = Math.max(0, +((g.mood || {})[m]) || 0); });
+    MOODS.forEach(m => { for(const w of new Set(MOOD_WORDS[m].split(' '))) if(lineTokens.has(w)) mood[m] += 0.5; mt += mood[m]; });
+    if(mt > 0) MOODS.forEach(m => { mood[m] /= mt; });
+
+    const pulseScores = new Map();
+    for(const c of (p.candidates || [])) if(c && c.id && c.src_run === g.run) pulseScores.set(c.id, Math.max(0, Math.min(1, +c.semantic || 0)));
+
+    if(!bag.length) refill();
+    // Remove songs that are no longer known; newly published songs join on refill or immediately below.
+    let inBag = new Set(bag);
+    const prevSong = last ? songs.find(s => s.id === last) : null;
+    const spiceTemp = 0.9 + 0.25 * spice;
+    // Some picks wander more freely, but still start from the agenda and its archive line.
+    const wander = rnd(1) < (DJ.idle ? 0.18 : 0.10);
+    const weight = i => {
+      const s = songs[i], f = fs[i];
+      let affinity = 2.6 * Math.min(2.2, lineScore[i]) + Math.min(1, otherScore[i]) + Math.min(0.8, worldScore[i]) + Math.min(0.5, screenScore[i]);
+      let moodFit = 0;
+      if(mt > 0) MOODS.forEach(m => { moodFit += mood[m] * f.mood[m]; });
+      affinity += 0.65 * moodFit + 0.2 * (pulseScores.get(s.id) || 0);
+      const energetic = f.mood.energy + f.mood.tension;
+      affinity += 0.45 * (spice * energetic + (1 - spice) * f.calm);
+      if(wander) affinity *= 0.25;
+      let w = Math.exp(Math.min(6.2, affinity) * spiceTemp);
+      if(inBag.has(s.id)) w *= 1.15;
+      if(prevSong && prevSong.a && s.a === prevSong.a) w *= 0.65;
+      if(s.source === 'singreality'){
+        // Keep generated tracks audible as a small part of the pool, especially for the agenda that made them.
+        w *= s.run && s.run === g.run ? 3 : 1.5;
+      }
+      // Independent crypto jitter on every song and every draw.
+      return w * (0.75 + rnd(0.5));
+    };
+    // Most draws hear an actual echo of the calling line. The remaining draws are wider:
+    // mood, spice and world changes steer those, and every eligible song keeps a chance.
+    const echoes = eligible.filter(i => lineScore[i] > 0);
+    const songPool = !wander && echoes.length && rnd(1) < 0.78 ? echoes : eligible;
+    // Wider draws lean more on the agenda's mood and spice.
+    const widerWeight = i => {
+      const f = fs[i];
+      let fit = 0;
+      if(mt > 0) MOODS.forEach(m => { fit += mood[m] * f.mood[m]; });
+      return weight(i) * Math.exp(1.2 * fit);
+    };
+    const chosen = weighted(songPool, songPool === echoes || wander ? weight : widerWeight);
+    const s = songs[chosen];
+
+    let lyric = '';
+    if(s.all && s.all.length){
+      let best = 0; const tied = [];
+      for(const l of s.all){
+        let n = 0; for(const w of singTokens(l)) if(lineTokens.has(w)) n++;
+        if(n > best){ best = n; tied.length = 0; tied.push(l); }
+        else if(n > 0 && n === best) tied.push(l);
+      }
+      if(tied.length) lyric = clip(tied[Math.min(tied.length - 1, Math.floor(rnd(tied.length)))], 100);
+      else lyric = clip(s.all.find(l => String(l || '').trim()) || '', 100);
+    }
+    const shared = [];
+    for(const w of lineTokens) if(fs[chosen].terms.has(w)) shared.push(w);
+
+    last = s.id; remember(s.id);
+    bag = bag.filter(id => id !== s.id);
+    if(!bag.length) refill(); else save();
+    hist.push({run:g.run, id:s.id, line:called ? called.line : ''});
+    singHist = hist.slice(-100);
+    try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
+
+    const why = {
+      src:'agenda', text:g.title + ' is singing', line:lyric, title:s.t,
+      job:called ? called.job : '', trigger:called ? called.line : '',
+      trigger_job:called ? called.job : '', agenda:g.title, run:g.run,
+      matched:shared, fresh:g.fresh > 0
+    };
+    DJ.state = 'ok'; DJ.mode = 'agenda'; DJ.why = why;
+    DJ.log.push({at:new Date().toISOString(), id:s.id, title:s.t, artist:s.a, mode:'agenda', idle:DJ.idle,
+      run:g.run, agenda:g.title, job:why.job, sig:p && p.sig, trigger:why.trigger, matched:shared,
+      fresh:Math.round(g.fresh * 1000) / 1000, wander, why:why.text});
+    if(DJ.log.length > 300) DJ.log.shift();
+    DJ.preparedSignal = signalKey(p);
+    return {id:s.id, title:s.t, artist:s.a, why};
+  }
+
+  function signalKey(p){
+    try{
+      const card = liveSig.card;
+      return JSON.stringify([p && p.sig, p && p.agendas ? p.agendas.map(a => [a.run, a.singing && a.singing.moved]) : [],
+        card && [card.run, card.last_seat && card.last_seat.at], (liveSig.tracks || []).map(t => t.id)]);
+    }catch(e){ return ''; }
+  }
+
+  // Called shortly before the next song is due: did an agenda move since the prepared pick?
+  DJ.changedSincePrepared = async function(){
+    if(!songs || DJ.mode !== 'agenda') return false;
+    try{
+      pulseAt = 0; liveAt = 0;
+      const [p] = await Promise.all([loadPulse(), loadLive()]);
+      return !!DJ.preparedSignal && signalKey(p) !== DJ.preparedSignal;
+    }catch(e){ return false; }
+  };
+  DJ.singrealityTracks = () => (liveSig.tracks || []).slice();
+  DJ.discardPrepared = function(id, w){
+    if(!w || w.src !== 'agenda') return;
+    let h = singHist.slice();
+    try{ const saved = JSON.parse(localStorage.getItem(HKEY) || 'null'); if(Array.isArray(saved)) h = saved; }catch(e){}
+    const tail = h[h.length - 1];
+    if(!tail || tail.id !== id || tail.run !== w.run) return;
+    h.pop(); singHist = h;
+    try{
+      localStorage.setItem(HKEY, JSON.stringify(h));
+      const r = recent(); if(r[r.length - 1] === id){ r.pop(); localStorage.setItem(RKEY, JSON.stringify(r)); }
+    }catch(e){}
+    last = h.length ? h[h.length - 1].id : (recent().slice(-1)[0] || null);
+    if(!bag.includes(id)) bag.unshift(id);
+    save();
+  };
+  DJ.restorePrepared = function(id, w){
+    if(!w || w.src !== 'agenda') return;
+    singHist.push({run:w.run,id,line:w.trigger || ''});
+    singHist = singHist.slice(-100);
+    try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
+    last=id; remember(id); bag=bag.filter(x=>x!==id); save();
+  };
 
   DJ.next = next;
   DJ.setActive = on => { DJ.active = !!on; if(!on) DJ.hideWhy(); };

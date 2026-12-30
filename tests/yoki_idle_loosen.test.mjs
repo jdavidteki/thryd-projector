@@ -7,14 +7,14 @@ function run(ageMin, n=400){
   const store = {};
   const ctx = {console, Date, Math, JSON, Promise, Set, Array, Uint32Array, crypto: globalThis.crypto,
     localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v}},
-    fetch: async (u)=>({ok:true,json:async()=> u.includes('yoki_songs') ? {songs} : {v:2,job:'j1',generated:gen,agendas:[{activity:gen}],candidates:cands}}),
+    fetch: async (u)=>({ok:true,json:async()=> u.includes('yoki_songs') ? {songs} : {v:2,job:'j1',generated:gen,agendas:[{run:'run-a',activity:gen,singing:{moved:gen,title:'a',lines:[{job:'j1',line:'ocean silver'}]}},{run:'run-b',activity:gen,singing:{moved:gen,title:'b',lines:[{job:'j1',line:'ocean silver'}]}}],candidates:cands}}),
     document:{createElement:()=>({style:{}}),body:{appendChild(){}}}, setTimeout, clearTimeout};
   ctx.window = ctx; vm.createContext(ctx); vm.runInContext(src.replace('(function(root){','(function(root){root=root||this;'), ctx);
   return ctx;
 }
 const counts = async (age)=>{ const c = run(age); const DJ = c.thrydYokiDJ; let shuffle=0, deep=0;
-  for(let i=0;i<120;i++){ const r = await DJ.next(); const L = DJ.log[DJ.log.length-1];
-    if(L.mode==='shuffle') shuffle++; }
+  for(let i=0;i<1000;i++){ const r = await DJ.next(); const L = DJ.log[DJ.log.length-1];
+    if(L.mode==='shuffle'||L.wander) shuffle++; }
   return {shuffle, idle: DJ.idle}; };
 const live = await counts(2), idle = await counts(60);
 assert.equal(live.idle, false); assert.equal(idle.idle, true);
