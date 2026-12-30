@@ -3681,4 +3681,67 @@
       const again = ()=> MC.loadManifest().then(m => { if(m && (m.assets || []).length){ manifest = m; note('manifest', m.assets.length + ' assets'); } else setTimeout(again, 60000); }).catch(()=> setTimeout(again, 60000));
       setTimeout(again, 30000); });
   root.ThrydStage = S;
+  // v797 songs in play: only the active agenda's map pin shows its dynamic blend of songs.
+  (function songsInPlayPins(){
+    let DOC = null, styled = false;
+    const saved = new WeakMap();
+    function paint(){
+      try{
+        document.querySelectorAll('#gstage .gcut.gpin').forEach(el => {
+          const lab = el.querySelector('.gpin-lab'); if(!lab) return;
+          const run = el.dataset.run || '';
+          let active = null;
+          try{ active = root.thrydDebug ? root.thrydDebug().run : null; }catch(x){}
+          if(!active && root.thrydSongsInPlay){
+            const c = root.thrydSongsInPlay.current(); active = c ? c.run : null;
+          }
+          if(!active) active = (S.mapData && S.mapData.active_run) || (DOC && DOC.active_run) || null;
+          const e = DOC && DOC.runs && Object.prototype.hasOwnProperty.call(DOC.runs, run) ? DOC.runs[run] : null;
+          const songs = e && Array.isArray(e.songs) ? e.songs.filter(s => s && s.title) : [];
+          if(run && run === active && songs.length){
+            if(!styled){
+              styled = true;
+              const css = document.createElement('style');
+              css.textContent = '#gstage .gcut.gpin.sip-pin{overflow:visible}' +
+                '#gstage .gcut.gpin .gpin-lab.sip-song.sip-left{left:0;transform:none;text-align:left}' +
+                '#gstage .gcut.gpin .gpin-lab.sip-song.sip-right{left:auto;right:0;transform:none;text-align:right}' +
+                '#gstage .gcut.gpin .gpin-lab.sip-song{left:50%;right:auto;bottom:auto;top:100%;transform:translateX(-50%);width:max-content;max-width:min(220px,46vw);white-space:normal;overflow:visible;text-transform:lowercase;font-style:italic;font-weight:500;font-size:10px;line-height:1.15;opacity:.88}';
+              document.head.appendChild(css);
+            }
+            const t = songs.map(s => String(s.title)).join(' × ').toLowerCase();
+            if(!saved.has(lab)) saved.set(lab, {text:lab.textContent, label:t});
+            const o = saved.get(lab);
+            if(lab.textContent !== t){
+              if(lab.textContent !== o.label) o.text = lab.textContent;
+              lab.textContent = t;
+            }
+            o.label = t;
+            if(!lab.classList.contains('sip-song')) lab.classList.add('sip-song');
+            const rect = el.getBoundingClientRect();
+            const lw = lab.getBoundingClientRect().width || 160;
+            const cx = (rect.left + rect.right) / 2;
+            const left = cx - lw / 2 < 4, right = !left && cx + lw / 2 > innerWidth - 4;
+            if(lab.classList.contains('sip-left') !== left) lab.classList.toggle('sip-left', left);
+            if(lab.classList.contains('sip-right') !== right) lab.classList.toggle('sip-right', right);
+            if(!el.classList.contains('sip-pin')) el.classList.add('sip-pin');
+          }else if(saved.has(lab)){
+            const o = saved.get(lab);
+            lab.classList.remove('sip-song','sip-left','sip-right'); el.classList.remove('sip-pin');
+            const cut = (S.cuts || []).find(c => c && c.el === el);
+            lab.textContent = cut && cut.pin ? pinLabel(cut.pin) : o.text;
+            saved.delete(lab);
+          }
+        });
+      }catch(x){}
+    }
+    function load(){
+      return fetch('data/songs_in_play.json?t=' + Date.now(), {cache:'no-store'})
+        .then(r => r.ok ? r.json().then(d => { DOC = d; }) : (r.status === 404 ? (DOC = null) : null))
+        .then(paint).catch(() => { paint(); });
+    }
+    if(root.document && typeof fetch === 'function'){
+      S.songsInPlayPins = {paint, load};
+      load(); setInterval(load, 15000); setInterval(function(){ if(DOC) paint(); }, 1500);
+    }
+  })();
 })(typeof window !== 'undefined' ? window : globalThis);

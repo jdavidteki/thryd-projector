@@ -1596,3 +1596,69 @@ window.thrydWander={paths:()=>DPATH,move:b=>wMove(b),state:b=>WS.get(b)};
   window.thrydFS=s=>{const x=s&&s.foreshadows;F=x&&!x.error?{open:Array.isArray(x.open)?x.open:[],paid_off:Array.isArray(x.paid_off)?x.paid_off:[]}:{open:[],paid_off:[]};
     F.paid_off.forEach(f=>{const k=s.run+'|'+f.id;if(seen.has(k))return;mark(k);paid(f);});draw();};
   window.thrydFSstate=()=>F;setInterval(draw,1500);})();
+
+// v797 songs in play (Jesuye 30 Dec 2026 12:51 PM EST: "everything should be dynamic. his discography is the reality (canvas)
+// we are painting on"). data/songs_in_play.json (thryd-db/songs_in_play_export.py) carries the dynamic blend from each run's
+// song_world.json. The displayed agenda's current room shows that blend; the room key (data-name) stays unchanged.
+// An agenda without songs in play keeps its original room label.
+(function songsInPlayRoom(){
+  let DOC=null,styled=false;
+  const saved=new WeakMap();
+  function current(){
+    if(!DOC||!DOC.runs||typeof DOC.runs!=='object')return null;
+    let run=null;
+    try{run=typeof CUR_RUN!=='undefined'?CUR_RUN:null;}catch(x){}
+    if(!run){try{run=new URLSearchParams(location.search).get('run');}catch(x){}}
+    if(!run)run=DOC.active_run||null;
+    const e=run&&Object.prototype.hasOwnProperty.call(DOC.runs,run)?DOC.runs[run]:null;
+    return e&&Array.isArray(e.songs)&&e.songs.some(s=>s&&s.title)?e:null;
+  }
+  function restore(h){
+    const o=saved.get(h);if(!o)return;
+    h.classList.remove('sip-song');
+    if(h.textContent===o.label)h.textContent=o.text;
+    if(o.hadTitle)h.title=o.title;else h.removeAttribute('title');
+    saved.delete(h);
+  }
+  function paint(){try{
+    const map=document.getElementById('map');if(!map)return;
+    const e=current(),target=e?map.querySelector('.ph.here:not(.lib)'):null;
+    map.querySelectorAll('.ph').forEach(h=>{if(h!==target&&saved.has(h))restore(h);});
+    if(!e||!target)return;
+    const songs=e.songs.filter(s=>s&&s.title);
+    const label=songs.map(s=>String(s.title)).join(' × ').toLowerCase();
+    if(!styled){
+      styled=true;const css=document.createElement('style');
+      css.textContent='.ph.sip-song{text-transform:lowercase!important;letter-spacing:.025em;font-style:italic;white-space:normal;overflow:visible;line-height:1.2;font-size:clamp(11px,1.35vh,14px)!important;width:min(280px,42vw)!important;opacity:.88;z-index:4}.ph.r.sip-song{left:auto!important;right:1vw}@media(max-width:600px){.ph.sip-song,.ph.r.sip-song{font-size:11px!important;right:auto!important;top:99px!important;left:16%!important;width:54vw!important;text-align:center;background:rgba(255,255,255,.48);backdrop-filter:blur(3px);border:0;border-radius:8px;padding:3px 7px;box-sizing:border-box;color:#34291f;opacity:.95}}';
+      document.head.appendChild(css);
+    }
+    if(!saved.has(target))saved.set(target,{text:target.textContent,title:target.title,hadTitle:target.hasAttribute('title'),label});
+    const o=saved.get(target);
+    if(target.textContent!==label){
+      if(target.textContent!==o.label)o.text=target.textContent;
+      target.textContent=label;
+    }
+    o.label=label;
+    if(!target.classList.contains('sip-song'))target.classList.add('sip-song');
+    const title=o.text+'\n'+songs.map(s=>[s.title,s.album,s.year].filter(v=>v!==null&&v!==undefined&&v!=='').join(' · ')).join('\n');
+    if(target.title!==title)target.title=title;
+  }catch(x){}}
+  let loading=false;
+  async function load(){
+    if(loading)return;loading=true;
+    try{
+      const r=await fetch('data/songs_in_play.json?t='+Date.now(),{cache:'no-store'});
+      if(r.ok)DOC=await r.json();else if(r.status===404)DOC=null;
+    }catch(x){}
+    finally{loading=false;paint();}
+  }
+  window.thrydSongsInPlay={paint,load,current};
+  load();setInterval(load,15000);
+  const start=()=>{
+    const map=document.getElementById('map');
+    if(map&&window.MutationObserver)new MutationObserver(()=>paint()).observe(map,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
+    paint();
+  };
+  setInterval(paint,2000);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

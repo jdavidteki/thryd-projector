@@ -331,6 +331,9 @@
   let note = null;
   const CSS = 'position:fixed;right:1.5vw;top:calc(7.4vh + 2.15em + 18px + 2.7 * max(10px,1.3vh));max-width:min(72vw,820px);z-index:70;pointer-events:none;box-sizing:border-box;font-size:max(10px,1.15vh);line-height:1.35;color:#111;background:rgba(255,255,255,.78);border:0;border-radius:12px;padding:4px 12px;opacity:0;transition:opacity .8s ease;text-align:right;white-space:pre-line;overflow:hidden;overflow-wrap:break-word';
   function whyText(w){
+    if(w.src === 'agenda' && w.entrance){
+      return "entering '" + String(w.song || w.title || '') + "'" + (w.play && w.play.text ? '\n' + w.play.text : '');
+    }
     if(w.src === 'agenda'){
       const name = String(w.agenda || w.run || 'agenda').trim();
       const called = String(w.trigger || '').trim();
@@ -577,8 +580,79 @@
     }
   }
 
+  // ---------- v797: entrance of a song newly in play
+  // The agenda is still chosen by the normal equal-odds draw. On that agenda's next turn, one newly entered song may replace
+  // its usual song, recorded against the same archive line, so both caps count it. No agenda gets an extra turn.
+  const SIPKEY = 'thryd_yoki_songs_in_play';
+  let sipState = null;
+  const sipNorm = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\((feat|ft|with)\.?[^)]*\)|\[(feat|ft)[^\]]*\]/g, ' ').replace(/\b(feat|ft)\.?\s.*$/, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  function sipSave(){ try{ localStorage.setItem(SIPKEY, JSON.stringify(sipState)); }catch(e){} }
+  function sipRead(){
+    try{
+      const v = JSON.parse(localStorage.getItem(SIPKEY) || 'null');
+      if(v && typeof v === 'object' && !Array.isArray(v)) return v;
+    }catch(e){}
+    return sipState || {};
+  }
+  function sipMatch(title, artist, accept){
+    const want = sipNorm(title); if(!want) return -1;
+    const hits = [];
+    songs.forEach((s, i) => { if(sipNorm(s.t) === want) hits.push(i); });
+    if(!hits.length) return -1;
+    let pool = hits;
+    if(artist){
+      const a = String(artist).toLowerCase();
+      pool = hits.filter(i => String(songs[i].a || '').toLowerCase().includes(a));
+    }
+    const ok = pool.find(i => !accept || accept(songs[i].id));
+    return ok === undefined ? -1 : ok;
+  }
+  function sipSkip(run, title, reason){
+    DJ.log.push({at:new Date().toISOString(), mode:'entrance-skipped', run, title, why:"entering '" + title + "': " + reason});
+    if(DJ.log.length > 300) DJ.log.shift();
+  }
+  function sipSync(doc, accept, agendaCounts){
+    if(!doc || typeof doc !== 'object' || !doc.runs || typeof doc.runs !== 'object') return null;
+    if(!Object.keys(doc.runs).length && !sipState){
+      try{ if(!localStorage.getItem(SIPKEY)) return null; }catch(e){ return null; }
+    }
+    sipState = sipRead();
+    let dirty = false;
+    for(const run of Object.keys(sipState)){
+      if(!Object.prototype.hasOwnProperty.call(doc.runs, run)){ delete sipState[run]; dirty = true; }
+    }
+    for(const run of Object.keys(doc.runs)){
+      const e = doc.runs[run];
+      if(!e || !Array.isArray(e.songs)) continue;
+      const titles = [];
+      for(const s of e.songs){
+        if(s && typeof s.title === 'string' && s.title && !titles.some(t => sipNorm(t) === sipNorm(s.title))) titles.push(s.title);
+      }
+      const prev = sipState[run];
+      const before = prev && Array.isArray(prev.titles) ? prev.titles.map(sipNorm) : [];
+      const now = titles.map(sipNorm);
+      let pending = prev && Array.isArray(prev.pending) ? prev.pending.filter(t => now.includes(sipNorm(t))) : [];
+      const fresh = titles.filter(t => !before.includes(sipNorm(t)));
+      for(const t of fresh){
+        if(sipMatch(t, e.artist, accept) < 0){ sipSkip(run, t, 'not available in the yoki catalog'); continue; }
+        pending.push(t);
+      }
+      if(pending.length && (agendaCounts.get(run) || 0) >= CAP_AGENDA){
+        pending.forEach(t => sipSkip(run, t, 'agenda cap'));
+        pending = [];
+      }
+      const nextState = {titles, pending, artist:e.artist || ''};
+      if(JSON.stringify(prev || null) !== JSON.stringify(nextState)){ sipState[run] = nextState; dirty = true; }
+    }
+    if(dirty) sipSave();
+    return sipState;
+  }
+  DJ.songsInPlayMatch = (title, artist) => { const i = songs ? sipMatch(title, artist) : -1; return i < 0 ? null : songs[i].id; };
+
   async function singingNext(accept){
-    const results = await Promise.all([loadPulse(), loadLive(), loadPhil(), loadWeather(), loadTyped()]);
+    const results = await Promise.all([loadPulse(), loadLive(), loadPhil(), loadWeather(), loadTyped(), timedFetch('data/songs_in_play.json?t=' + Date.now(), 1800)]);
     const p = results[0];
     const agendas = agendasFrom(p);
     if(!agendas.length) return null;
@@ -619,6 +693,7 @@
       (agendaCounts.get(a.run) || 0) < CAP_AGENDA &&
       (a.lines.length ? a.lines.some(l => lineAllowed(a, l.line)) : lineAllowed(a, '')));
     if(!agendaPool.length){
+      try{ sipSync(results[5], accept, agendaCounts); }catch(e){}
       // Only possible when there are too few agendas or lines to fill a 60-song window under the caps.
       // Keep playing a random song without attributing it to a capped agenda or line.
       const s = songs[eligible[Math.min(eligible.length - 1, Math.floor(rnd(eligible.length)))]];
@@ -640,6 +715,7 @@
       DJ.preparedSignal = signalKey(p);
       return {id:s.id, title:s.t, artist:s.a, why};
     }
+    try{ sipSync(results[5], accept, agendaCounts); }catch(e){ DJ.errors.push('songs in play: ' + String(e && e.message || e)); }
     // Exactly equal odds for every agenda that the caps and the no-back-to-back rule still allow.
     const g = agendaPool[Math.min(agendaPool.length - 1, Math.floor(rnd(agendaPool.length)))];
 
@@ -755,7 +831,30 @@
       DJ._prophecyEcho = null;
     }catch(e){}
 
-    const s = songs[chosen];
+    let entrance = null;
+    let entranceIndex = chosen;
+    try{
+      const st = results[5] && results[5].runs && sipState ? sipState[g.run] : null;
+      if(st && Array.isArray(st.pending) && st.pending.length && !prophecyEcho){
+        const line = called ? called.line : '';
+        while(st.pending.length){
+          const t = st.pending.shift();
+          const i = sipMatch(t, st.artist, accept);
+          let skip = '';
+          if((agendaCounts.get(g.run) || 0) >= CAP_AGENDA) skip = 'agenda cap';
+          else if(!lineAllowed(g, line)) skip = 'line cap';
+          else if(i < 0) skip = 'not available in the yoki catalog';
+          else if(!eligible.includes(i)) skip = 'played recently';
+          if(skip){ sipSkip(g.run, t, skip); continue; }
+          entranceIndex = i;
+          entrance = {run:g.run, title:t, text:"entering '" + t + "'"};
+          break;
+        }
+        sipSave();
+      }
+    }catch(e){ DJ.errors.push('songs in play: ' + String(e && e.message || e)); }
+
+    const s = songs[entrance ? entranceIndex : chosen];
 
     let lyric = '';
     if(s.all && s.all.length){
@@ -769,14 +868,14 @@
       else lyric = clip(s.all.find(l => String(l || '').trim()) || '', 100);
     }
     const shared = [];
-    for(const w of lineTokens) if(fs[chosen].terms.has(w)) shared.push(w);
+    for(const w of lineTokens) if(fs[entrance ? entranceIndex : chosen].terms.has(w)) shared.push(w);
     let play = null;
     try{ play = archivePlan(g, called, s, weatherNow); play.lyric = lyric || ''; }catch(e){ DJ.errors.push('plan: ' + String(e && e.message || e)); }
 
     last = s.id; remember(s.id);
     bag = bag.filter(id => id !== s.id);
     if(!bag.length) refill(); else save();
-    hist.push({run:g.run, id:s.id, line:called ? called.line : ''});
+    hist.push(entrance ? {run:g.run, id:s.id, line:called ? called.line : '', entrance:true} : {run:g.run, id:s.id, line:called ? called.line : ''});
     singHist = hist.slice(-100);
     try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
 
@@ -786,6 +885,7 @@
       trigger_job:called ? called.job : '', agenda:g.title, run:g.run, prophecy_echo: prophecyEcho || undefined,
       matched:shared, fresh:g.fresh > 0, play: play || undefined
     };
+    if(entrance){ why.entrance = true; why.song = entrance.title; why.text = entrance.text; }
     DJ.state = 'ok'; DJ.mode = 'agenda'; DJ.why = why;
     DJ.log.push({at:new Date().toISOString(), id:s.id, title:s.t, artist:s.a, mode:'agenda', idle:DJ.idle,
       run:g.run, agenda:g.title, job:why.job, sig:p && p.sig, trigger:why.trigger, matched:shared,
@@ -820,6 +920,17 @@
     const tail = h[h.length - 1];
     if(!tail || tail.id !== id || tail.run !== w.run) return;
     h.pop(); singHist = h;
+    if(w.entrance && w.song){
+      try{
+        sipState = sipRead();
+        const st = sipState[w.run];
+        if(st && Array.isArray(st.titles) && st.titles.some(t => sipNorm(t) === sipNorm(w.song))){
+          st.pending = Array.isArray(st.pending) ? st.pending : [];
+          if(!st.pending.some(t => sipNorm(t) === sipNorm(w.song))) st.pending.unshift(w.song);
+          sipSave();
+        }
+      }catch(e){}
+    }
     try{
       localStorage.setItem(HKEY, JSON.stringify(h));
       const r = recent(); if(r[r.length - 1] === id){ r.pop(); localStorage.setItem(RKEY, JSON.stringify(r)); }
@@ -830,7 +941,14 @@
   };
   DJ.restorePrepared = function(id, w){
     if(!w || w.src !== 'agenda') return;
-    singHist.push({run:w.run,id,line:w.trigger || ''});
+    singHist.push(w.entrance ? {run:w.run,id,line:w.trigger || '',entrance:true} : {run:w.run,id,line:w.trigger || ''});
+    if(w.entrance && w.song){
+      try{
+        sipState = sipRead();
+        const st = sipState[w.run];
+        if(st && Array.isArray(st.pending)){ st.pending = st.pending.filter(t => sipNorm(t) !== sipNorm(w.song)); sipSave(); }
+      }catch(e){}
+    }
     singHist = singHist.slice(-100);
     try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
     last=id; remember(id); bag=bag.filter(x=>x!==id); save();
