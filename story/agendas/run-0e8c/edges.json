@@ -1,16 +1,16 @@
 {
- "v": 1798630507,
- "at": "2026-12-30 06:35 AM ET",
+ "v": 1798641255,
+ "at": "2026-12-30 09:34 AM ET",
  "legend_title": "agenda run-0e8c · painted by gode",
- "latest_seated": "j26",
+ "latest_seated": "j27",
  "run": "run-0e8c",
  "dest_check": {
   "run": "run-0e8c",
   "s": "#juniorboys - don't go outside o",
   "d": "812. fear",
   "d_word": "fear",
-  "updates_count": 80,
-  "checked_at": "2026-12-30 06:35 AM ET",
+  "updates_count": 111,
+  "checked_at": "2026-12-30 09:34 AM ET",
   "standard": "generic_state_permutation_v2",
   "hit": true,
   "score": 1.0,
@@ -22,12 +22,12 @@
     "id": "baseline_state",
     "name": "1. Baseline state set",
     "met": true,
-    "first_job": "w20",
+    "first_job": "j15",
     "evidence": [
+     "j15 bicycle.interactwith(yvsfdl)",
+     "j17 cooler.interactwith(yvsfdl)",
      "w20 person.rest(amaka)",
-     "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)",
-     "w20 add.hears(order_pure_water_figure, 'rest)",
-     "w20 amaka.hears(order_pure_water_figure, 'rest)"
+     "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)"
     ],
     "requirement": "Opening state updates fire from the starting anchor s."
    },
@@ -35,7 +35,7 @@
     "id": "multi_domain_motion",
     "name": "2. Multi-domain state motion (2+ objects/actors)",
     "met": true,
-    "first_job": "w20",
+    "first_job": "j15",
     "domains": [
      "abeokutakodes",
      "add",
@@ -44,7 +44,7 @@
      "amaka",
      "amazon",
      "attendant",
-     "bird"
+     "bicycle"
     ],
     "evidence": [
      "abeokutakodes",
@@ -60,14 +60,14 @@
     "id": "causal_shift",
     "name": "3. Causal shift across jobs (2+ verbs, 2+ jobs)",
     "met": true,
-    "first_job": "p1",
+    "first_job": "p5",
     "evidence": [
+     "j15 bicycle.interactwith(yvsfdl)",
+     "j17 cooler.interactwith(yvsfdl)",
      "w20 person.rest(amaka)",
      "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)",
      "w20 add.hears(order_pure_water_figure, 'rest)",
-     "w20 amaka.hears(order_pure_water_figure, 'rest)",
-     "j20 person.rest(amaka)",
-     "w20 scenarios.receives(amaka)"
+     "w20 amaka.hears(order_pure_water_figure, 'rest)"
     ],
     "requirement": "At least 2 distinct state verbs fire across 2+ jobs in sequence."
    },
@@ -82,21 +82,22 @@
     "evidence": [
      "w25 chair.hears(today_episode_fear_figure, 'rest)",
      "w25 afcfta.hears(today_episode_fear_figure, 'rest)",
-     "w25 agenda.hears(today_episode_fear_figure, 'rest)"
+     "w25 agenda.hears(today_episode_fear_figure, 'rest)",
+     "w27 today_episode_fear_figure.hears(chair, 'give)"
     ],
     "requirement": "Destination keyword (fear) enters state updates or seated picks."
    }
   ],
-  "summary": "[[fear]] calculated (4/4 stages, 28 domains across 14 jobs)."
+  "summary": "[[fear]] calculated (4/4 stages, 38 domains across 18 jobs)."
  },
  "story": {
   "d": "812. fear",
   "d_word": "fear",
   "m": 30,
-  "budget": "77 of 30 lines",
-  "lines_in": 77,
-  "current": "j26",
-  "latest_seated": "j26",
+  "budget": "80 of 30 lines",
+  "lines_in": 80,
+  "current": "j27",
+  "latest_seated": "j27",
   "header": "run-0e8c → fear"
  },
  "edges": [
@@ -106,7 +107,7 @@
     "j1"
    ],
    "k": 1,
-   "n": 26,
+   "n": 27,
    "beam": "- my soljas are ready",
    "label": "🟪 j1 · - my soljas are ready",
    "m": 30,
@@ -124,7 +125,7 @@
     "j2"
    ],
    "k": 2,
-   "n": 26,
+   "n": 27,
    "beam": "assuming you talk, i for don help you. but you no talk",
    "label": "🟨 j2 · assuming you talk, i for don help you. but you no talk",
    "m": 30,
@@ -142,7 +143,7 @@
     "j3"
    ],
    "k": 3,
-   "n": 26,
+   "n": 27,
    "beam": "[[iwhy]] - was very unusually happy",
    "label": "🟫 j3 · [[iwhy]] - was very unusually happy",
    "m": 30,
@@ -160,7 +161,7 @@
     "j4"
    ],
    "k": 4,
-   "n": 26,
+   "n": 27,
    "beam": "the next generation of african leaders 👏🏿👏🏿👏🏿",
    "label": "🟩 j4 · the next generation of african leaders 👏🏿👏🏿👏🏿",
    "m": 30,
@@ -178,7 +179,7 @@
     "j5"
    ],
    "k": 5,
-   "n": 26,
+   "n": 27,
    "beam": "una no dey update una script ni. everytime 'prosperous' nige",
    "label": "🟦 j5 · una no dey update una script ni. everytime 'prosperous' nige",
    "m": 30,
@@ -196,7 +197,7 @@
     "j6"
    ],
    "k": 6,
-   "n": 26,
+   "n": 27,
    "beam": "people do their phones more than they do their lovers #senio",
    "label": "🟥 j6 · people do their phones more than they do their lovers #senio",
    "m": 30,
@@ -214,7 +215,7 @@
     "j7"
    ],
    "k": 7,
-   "n": 26,
+   "n": 27,
    "beam": "chill. God knows exactly what She is doing! #seniorgirls",
    "label": "🩷 j7 · chill. God knows exactly what She is doing! #seniorgirls",
    "m": 30,
@@ -232,7 +233,7 @@
     "j8"
    ],
    "k": 8,
-   "n": 26,
+   "n": 27,
    "beam": "someone needs to figure out afrosoul asap!",
    "label": "🩵 j8 · someone needs to figure out afrosoul asap!",
    "m": 30,
@@ -250,7 +251,7 @@
     "j9"
    ],
    "k": 9,
-   "n": 26,
+   "n": 27,
    "beam": "the bible of african entertainment",
    "label": "🟪 j9 · the bible of african entertainment",
    "m": 30,
@@ -268,7 +269,7 @@
     "j10"
    ],
    "k": 10,
-   "n": 26,
+   "n": 27,
    "beam": "now they are asking guys to forgive them.",
    "label": "🟨 j10 · now they are asking guys to forgive them.",
    "m": 30,
@@ -286,7 +287,7 @@
     "j11"
    ],
    "k": 11,
-   "n": 26,
+   "n": 27,
    "beam": "dm them to me. i love weird thoughts",
    "label": "🟫 j11 · dm them to me. i love weird thoughts",
    "m": 30,
@@ -304,7 +305,7 @@
     "j12"
    ],
    "k": 12,
-   "n": 26,
+   "n": 27,
    "beam": "right hook, left hook, like ali, uncle dele!!",
    "label": "🟩 j12 · right hook, left hook, like ali, uncle dele!!",
    "m": 30,
@@ -322,7 +323,7 @@
     "j13"
    ],
    "k": 13,
-   "n": 26,
+   "n": 27,
    "beam": "j13",
    "label": "🟦 j13 · j13",
    "m": 30,
@@ -340,7 +341,7 @@
     "j14"
    ],
    "k": 14,
-   "n": 26,
+   "n": 27,
    "beam": "now click [[agenda]] top right.",
    "label": "🟥 j14 · now click [[agenda]] top right.",
    "m": 30,
@@ -358,17 +359,17 @@
     "j15"
    ],
    "k": 15,
-   "n": 26,
-   "beam": "- daz [[enyf]] i go [[cap]] am now",
-   "label": "🩷 j15 · - daz [[enyf]] i go [[cap]] am now",
+   "n": 27,
+   "beam": "bicycle.interactwith(yvsfdl)",
+   "label": "🩷 j15 · bicycle.interactwith(yvsfdl)",
    "m": 30,
    "lines_in": 2,
    "status": "closed",
    "verdict": "",
    "hex": "#db2777",
    "dot": "🩷",
-   "compiled": false,
-   "compile_reason": "2 lines seated"
+   "compiled": true,
+   "compile_reason": "1 state updates"
   },
   {
    "job": "j16",
@@ -376,7 +377,7 @@
     "j16"
    ],
    "k": 16,
-   "n": 26,
+   "n": 27,
    "beam": "[[tyg]] -- deywill be so right about us!",
    "label": "🩵 j16 · [[tyg]] -- deywill be so right about us!",
    "m": 30,
@@ -394,17 +395,17 @@
     "j17"
    ],
    "k": 17,
-   "n": 26,
-   "beam": "and the dreamers who shape a world where creativity knows no",
-   "label": "🟪 j17 · and the dreamers who shape a world where creativity knows no",
+   "n": 27,
+   "beam": "cooler.interactwith(yvsfdl)",
+   "label": "🟪 j17 · cooler.interactwith(yvsfdl)",
    "m": 30,
    "lines_in": 4,
    "status": "closed",
    "verdict": "",
    "hex": "#7c3aed",
    "dot": "🟪",
-   "compiled": false,
-   "compile_reason": "4 lines seated"
+   "compiled": true,
+   "compile_reason": "1 state updates"
   },
   {
    "job": "j18",
@@ -412,7 +413,7 @@
     "j18"
    ],
    "k": 18,
-   "n": 26,
+   "n": 27,
    "beam": "[[rwp]] - how to [[humanize my oppressors]]?",
    "label": "🟨 j18 · [[rwp]] - how to [[humanize my oppressors]]?",
    "m": 30,
@@ -430,7 +431,7 @@
     "j19"
    ],
    "k": 19,
-   "n": 26,
+   "n": 27,
    "beam": "[[tmiwil]] - no air, no [[water]], no [[light]]",
    "label": "🟫 j19 · [[tmiwil]] - no air, no [[water]], no [[light]]",
    "m": 30,
@@ -448,7 +449,7 @@
     "j20"
    ],
    "k": 20,
-   "n": 26,
+   "n": 27,
    "beam": "person.rest(amaka), scenarios.receives(amaka), person.rest(tmiwil)",
    "label": "🟩 j20 · person.rest(amaka), scenarios.receives(amaka), person.rest(tmiwil)",
    "m": 30,
@@ -466,7 +467,7 @@
     "j21"
    ],
    "k": 21,
-   "n": 26,
+   "n": 27,
    "beam": "sessy.appear(yard)",
    "label": "🟦 j21 · sessy.appear(yard)",
    "m": 30,
@@ -484,7 +485,7 @@
     "j22"
    ],
    "k": 22,
-   "n": 26,
+   "n": 27,
    "beam": "man.receives(amaka), bygt.give(cap), dapo.receives(bygt.cap)",
    "label": "🟥 j22 · man.receives(amaka), bygt.give(cap), dapo.receives(bygt.cap)",
    "m": 30,
@@ -502,7 +503,7 @@
     "j23"
    ],
    "k": 23,
-   "n": 26,
+   "n": 27,
    "beam": "-- banky dey len [[bow]] for [[when]] i dey!",
    "label": "🩷 j23 · -- banky dey len [[bow]] for [[when]] i dey!",
    "m": 30,
@@ -520,7 +521,7 @@
     "j24"
    ],
    "k": 24,
-   "n": 26,
+   "n": 27,
    "beam": "person.rest(mamacount), tessi.appear(yard)",
    "label": "🩵 j24 · person.rest(mamacount), tessi.appear(yard)",
    "m": 30,
@@ -538,7 +539,7 @@
     "j25"
    ],
    "k": 25,
-   "n": 26,
+   "n": 27,
    "beam": "person.rest(sbk), kazeem.lift(only), cell_phone.interactwith(sbk)",
    "label": "🟪 j25 · person.rest(sbk), kazeem.lift(only), cell_phone.interactwith(sbk)",
    "m": 30,
@@ -556,17 +557,35 @@
     "j26"
    ],
    "k": 26,
-   "n": 26,
+   "n": 27,
    "beam": "light.laugh(till), dapo.receives(light.till)",
    "label": "🟨 j26 · light.laugh(till), dapo.receives(light.till)",
    "m": 30,
    "lines_in": 4,
-   "status": "current",
-   "verdict": "YES",
+   "status": "closed",
+   "verdict": "",
    "hex": "#ca8a04",
    "dot": "🟨",
    "compiled": true,
    "compile_reason": "2 state updates"
+  },
+  {
+   "job": "j27",
+   "jobs": [
+    "j27"
+   ],
+   "k": 27,
+   "n": 27,
+   "beam": "mamaronke.sniff(example), yvsfdl.setlocation(New Afrika Shrine), yvsfdl.appear(New Afrika Shrine)",
+   "label": "🟫 j27 · mamaronke.sniff(example), yvsfdl.setlocation(New Afrika Shrine), yvsfdl.appear(New Afrika Shrine)",
+   "m": 30,
+   "lines_in": 3,
+   "status": "current",
+   "verdict": "YES",
+   "hex": "#92400e",
+   "dot": "🟫",
+   "compiled": true,
+   "compile_reason": "16 state updates"
   }
  ],
  "agendas": [
@@ -574,22 +593,44 @@
    "run": "run-0e8c",
    "dot": "🟪",
    "hex": "#7c3aed",
-   "jobs": "j1–j26",
-   "calls": 80,
+   "jobs": "j1–j27",
+   "calls": 111,
    "s": "#juniorboys - don't go outside o",
    "d": "812. fear",
    "live": true,
-   "progress": "77/30 lines",
+   "progress": "80/30 lines",
    "compiled": true,
-   "compile_reason": "[[fear]] calculated (4/4 stages, 28 domains across 14 jobs)."
+   "compile_reason": "[[fear]] calculated (4/4 stages, 38 domains across 18 jobs)."
   }
  ],
  "floaters": [
   {
+   "id": "bicycle",
+   "name": "bicycle",
+   "kind": "object",
+   "emoji": "✨",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "j15"
+  },
+  {
+   "id": "cooler",
+   "name": "cooler",
+   "kind": "object",
+   "emoji": "🧱",
+   "img": null,
+   "agenda": "run-0e8c",
+   "hex": "#7c3aed",
+   "dot": "🟪",
+   "job": "j17"
+  },
+  {
    "id": "person",
    "name": "person",
    "kind": "object",
-   "emoji": "✨",
+   "emoji": "🔑",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -600,7 +641,7 @@
    "id": "abeokutakodes",
    "name": "abeokutakodes",
    "kind": "object",
-   "emoji": "🧱",
+   "emoji": "🧭",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -611,7 +652,7 @@
    "id": "add",
    "name": "add",
    "kind": "object",
-   "emoji": "🔑",
+   "emoji": "🕯️",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -622,7 +663,7 @@
    "id": "amaka",
    "name": "amaka",
    "kind": "object",
-   "emoji": "🧭",
+   "emoji": "🎭",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -633,7 +674,7 @@
    "id": "scenarios",
    "name": "scenarios",
    "kind": "object",
-   "emoji": "🕯️",
+   "emoji": "⚡",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -644,7 +685,7 @@
    "id": "agenda",
    "name": "agenda",
    "kind": "object",
-   "emoji": "🎭",
+   "emoji": "🪜",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -655,7 +696,7 @@
    "id": "amazon",
    "name": "amazon",
    "kind": "object",
-   "emoji": "⚡",
+   "emoji": "🫧",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -666,7 +707,7 @@
    "id": "cap",
    "name": "cap",
    "kind": "object",
-   "emoji": "🪜",
+   "emoji": "🌶️",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -677,7 +718,7 @@
    "id": "ticket",
    "name": "ticket",
    "kind": "object",
-   "emoji": "🫧",
+   "emoji": "✨",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -688,7 +729,7 @@
    "id": "dapo",
    "name": "dapo",
    "kind": "object",
-   "emoji": "🌶️",
+   "emoji": "🧱",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -699,7 +740,7 @@
    "id": "sessy",
    "name": "sessy",
    "kind": "object",
-   "emoji": "✨",
+   "emoji": "🔑",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -710,7 +751,7 @@
    "id": "man",
    "name": "man",
    "kind": "object",
-   "emoji": "🧱",
+   "emoji": "🧭",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -721,7 +762,7 @@
    "id": "bygt",
    "name": "bygt",
    "kind": "object",
-   "emoji": "🔑",
+   "emoji": "🕯️",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -732,7 +773,7 @@
    "id": "notnotnotnotyn_may_figure",
    "name": "notnotnotnotyn_may_figure",
    "kind": "object",
-   "emoji": "🧭",
+   "emoji": "🎭",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -743,7 +784,7 @@
    "id": "afcfta",
    "name": "afcfta",
    "kind": "object",
-   "emoji": "🕯️",
+   "emoji": "⚡",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
@@ -754,34 +795,12 @@
    "id": "tessi",
    "name": "tessi",
    "kind": "object",
-   "emoji": "🎭",
-   "img": null,
-   "agenda": "run-0e8c",
-   "hex": "#7c3aed",
-   "dot": "🟪",
-   "job": "j24"
-  },
-  {
-   "id": "chair",
-   "name": "chair",
-   "kind": "object",
-   "emoji": "⚡",
-   "img": null,
-   "agenda": "run-0e8c",
-   "hex": "#7c3aed",
-   "dot": "🟪",
-   "job": "w25"
-  },
-  {
-   "id": "kazeem",
-   "name": "kazeem",
-   "kind": "object",
    "emoji": "🪜",
    "img": null,
    "agenda": "run-0e8c",
    "hex": "#7c3aed",
    "dot": "🟪",
-   "job": "w25"
+   "job": "j24"
   }
  ],
  "source": {

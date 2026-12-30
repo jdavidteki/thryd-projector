@@ -1,19 +1,19 @@
 {
- "v": 1798630507,
+ "v": 1798641255,
  "run": "run-0e8c",
  "d": "812. fear",
  "d_word": "fear",
  "gif": "story_painted_3d.png",
  "png": "story_painted_3d.png",
- "caption": "Agenda run-0e8c (fear), painted by gode: a textbook isometric solid seeded from this agenda's own s/d/m. [[fear]] calculated (4/4 stages, 28 domains across 14 jobs).",
- "at": "2026-12-30 06:35 AM ET",
+ "caption": "Agenda run-0e8c (fear), painted by gode: a textbook isometric solid seeded from this agenda's own s/d/m. [[fear]] calculated (4/4 stages, 38 domains across 18 jobs).",
+ "at": "2026-12-30 09:34 AM ET",
  "dest_check": {
   "run": "run-0e8c",
   "s": "#juniorboys - don't go outside o",
   "d": "812. fear",
   "d_word": "fear",
-  "updates_count": 80,
-  "checked_at": "2026-12-30 06:35 AM ET",
+  "updates_count": 111,
+  "checked_at": "2026-12-30 09:34 AM ET",
   "standard": "generic_state_permutation_v2",
   "hit": true,
   "score": 1.0,
@@ -25,12 +25,12 @@
     "id": "baseline_state",
     "name": "1. Baseline state set",
     "met": true,
-    "first_job": "w20",
+    "first_job": "j15",
     "evidence": [
+     "j15 bicycle.interactwith(yvsfdl)",
+     "j17 cooler.interactwith(yvsfdl)",
      "w20 person.rest(amaka)",
-     "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)",
-     "w20 add.hears(order_pure_water_figure, 'rest)",
-     "w20 amaka.hears(order_pure_water_figure, 'rest)"
+     "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)"
     ],
     "requirement": "Opening state updates fire from the starting anchor s."
    },
@@ -38,7 +38,7 @@
     "id": "multi_domain_motion",
     "name": "2. Multi-domain state motion (2+ objects/actors)",
     "met": true,
-    "first_job": "w20",
+    "first_job": "j15",
     "domains": [
      "abeokutakodes",
      "add",
@@ -47,7 +47,7 @@
      "amaka",
      "amazon",
      "attendant",
-     "bird"
+     "bicycle"
     ],
     "evidence": [
      "abeokutakodes",
@@ -63,14 +63,14 @@
     "id": "causal_shift",
     "name": "3. Causal shift across jobs (2+ verbs, 2+ jobs)",
     "met": true,
-    "first_job": "p1",
+    "first_job": "p5",
     "evidence": [
+     "j15 bicycle.interactwith(yvsfdl)",
+     "j17 cooler.interactwith(yvsfdl)",
      "w20 person.rest(amaka)",
      "w20 abeokutakodes.hears(order_pure_water_figure, 'rest)",
      "w20 add.hears(order_pure_water_figure, 'rest)",
-     "w20 amaka.hears(order_pure_water_figure, 'rest)",
-     "j20 person.rest(amaka)",
-     "w20 scenarios.receives(amaka)"
+     "w20 amaka.hears(order_pure_water_figure, 'rest)"
     ],
     "requirement": "At least 2 distinct state verbs fire across 2+ jobs in sequence."
    },
@@ -85,11 +85,12 @@
     "evidence": [
      "w25 chair.hears(today_episode_fear_figure, 'rest)",
      "w25 afcfta.hears(today_episode_fear_figure, 'rest)",
-     "w25 agenda.hears(today_episode_fear_figure, 'rest)"
+     "w25 agenda.hears(today_episode_fear_figure, 'rest)",
+     "w27 today_episode_fear_figure.hears(chair, 'give)"
     ],
     "requirement": "Destination keyword (fear) enters state updates or seated picks."
    }
   ],
-  "summary": "[[fear]] calculated (4/4 stages, 28 domains across 14 jobs)."
+  "summary": "[[fear]] calculated (4/4 stages, 38 domains across 18 jobs)."
  }
 }
