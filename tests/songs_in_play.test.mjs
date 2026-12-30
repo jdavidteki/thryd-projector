@@ -206,3 +206,48 @@ test('simulation: equal agenda odds and both caps hold with frequent entrances',
  assert.ok(report.withEntrances.playSeconds[0]>=8&&report.withEntrances.playSeconds[1]<=75);
  if(process.env.SIP_REPORT)fs.writeFileSync(process.env.SIP_REPORT,JSON.stringify(report,null,2)+'\n');
 });
+
+
+test('v798: each run and song enters once across timestamps, returning songs, missing runs and reloads',async()=>{
+ const f=setup();f.pulse.agendas=f.pulse.agendas.slice(0,2);
+ let e=load(f);
+ const entrances=[];
+ async function draw(){
+   // Isolate entrance memory from the separate agenda and recent-song limits.
+   put(e,[{run:'run-1',id:'previous',line:'other'}]);
+   e.store.thryd_yoki_recent='[]';
+   const q=await e.DJ.next();
+   if(q.why&&q.why.entrance)entrances.push(q.why.run+':'+q.id);
+   return q;
+ }
+ for(let i=0;i<60;i++){
+   const phase=i%6;
+   if(phase===3)set(f,'run-0',['Not In Catalog']);
+   else if(phase===4)f.sip={active_run:'run-0',runs:{}};
+   else set(f,'run-0',[phase===5?'THE REALÉST!':'The Realest']);
+   f.sip.updated_at='time-'+i;
+   for(const x of Object.values(f.sip.runs)){x.updated_at='time-'+i;x.card='w'+(i+1);}
+   await draw();
+   if(i%10===9)e=load(f,e.store);
+ }
+ assert.deepEqual(entrances.filter(x=>x==='run-0:b0'),['run-0:b0']);
+ // The same song in a different run gets its own entrance.
+ const f2=setup();f2.pulse.agendas=[f2.pulse.agendas[1]];
+ set(f2,'run-1',['The Realest']);
+ const e2=load(f2,{thryd_yoki_entrances:JSON.stringify([JSON.stringify(['run-0','the realest']),JSON.stringify(['run-0','id','b0'])])});
+ const q2=await e2.DJ.next();
+ assert.equal(q2.id,'b0');assert.equal(q2.why.entrance,true);assert.equal(q2.why.run,'run-1');
+});
+
+test('v798: migrates entrances already remembered by v797',async()=>{
+ const f=setup();f.pulse.agendas=f.pulse.agendas.slice(0,2);
+ set(f,'run-0',['Not In Catalog']);
+ const store={thryd_yoki_songs_in_play:JSON.stringify({'run-0':{titles:['The Realest'],pending:[],artist:'Burna Boy'}})};
+ const e=load(f,store);
+ for(let i=0;i<12;i++){
+   if(i===1)set(f,'run-0',['The Realest']);
+   const q=await e.DJ.next();
+   assert.ok(!q.why.entrance);
+ }
+ assert.ok(JSON.parse(store.thryd_yoki_entrances).length>0);
+});

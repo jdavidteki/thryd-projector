@@ -613,11 +613,71 @@
     DJ.log.push({at:new Date().toISOString(), mode:'entrance-skipped', run, title, why:"entering '" + title + "': " + reason});
     if(DJ.log.length > 300) DJ.log.shift();
   }
+  // v798: permanent once-per-run entrance memory, independent of snapshots, cards and timestamps.
+  const ENTERED_KEY = 'thryd_yoki_entrances';
+  let entered = null;
+  const enteredKey = (run, title) => JSON.stringify([String(run), sipNorm(title)]);
+  const enteredIdKey = (run, id) => JSON.stringify([String(run), 'id', String(id)]);
+  function enteredSave(){ try{ localStorage.setItem(ENTERED_KEY, JSON.stringify([...entered])); }catch(e){} }
+  function enteredSync(){
+    let saved = null;
+    try{ saved = JSON.parse(localStorage.getItem(ENTERED_KEY) || 'null'); }catch(e){}
+    if(Array.isArray(saved)){
+      if(!entered) entered = new Set();
+      for(const k of saved) if(typeof k === 'string') entered.add(k);
+    }else if(!entered){
+      entered = new Set();
+      // Migrate v797 browsers: a previously seen title that is no longer pending already used its entrance.
+      const old = sipRead();
+      for(const run of Object.keys(old)){
+        const st = old[run];
+        if(!st || !Array.isArray(st.titles)) continue;
+        const pending = Array.isArray(st.pending) ? st.pending.map(sipNorm) : [];
+        for(const t of st.titles){
+          if(!pending.includes(sipNorm(t))){
+            entered.add(enteredKey(run,t));
+            const i = songs ? sipMatch(t,st.artist) : -1;
+            if(i >= 0) entered.add(enteredIdKey(run,songs[i].id));
+          }
+        }
+      }
+      let h = singHist;
+      try{ const v = JSON.parse(localStorage.getItem(HKEY) || 'null'); if(Array.isArray(v)) h = v; }catch(e){}
+      for(const x of h){
+        if(x && x.entrance && x.run != null && x.id != null){
+          entered.add(enteredIdKey(x.run,x.id));
+          const song = songs && songs.find(y => y.id === x.id);
+          if(song) entered.add(enteredKey(x.run,song.t));
+        }
+      }
+      enteredSave();
+    }
+    return entered;
+  }
+  function hasEntered(run, title, i){
+    const e = enteredSync();
+    if(e.has(enteredKey(run,title))) return true;
+    return typeof i === 'number' && i >= 0 && !!songs && !!songs[i] && e.has(enteredIdKey(run,songs[i].id));
+  }
+  function markEntered(run, title, i){
+    const e = enteredSync();
+    e.add(enteredKey(run,title));
+    if(typeof i === 'number' && i >= 0 && songs && songs[i]) e.add(enteredIdKey(run,songs[i].id));
+    enteredSave();
+  }
+  function unmarkEntered(id, w){
+    const keys = [enteredKey(w.run,w.song), enteredIdKey(w.run,id)];
+    const e = enteredSync();
+    keys.forEach(k => e.delete(k));
+    enteredSave();
+  }
+
   function sipSync(doc, accept, agendaCounts){
     if(!doc || typeof doc !== 'object' || !doc.runs || typeof doc.runs !== 'object') return null;
     if(!Object.keys(doc.runs).length && !sipState){
       try{ if(!localStorage.getItem(SIPKEY)) return null; }catch(e){ return null; }
     }
+    enteredSync(); // migrate before removing any run from the v797 snapshot
     sipState = sipRead();
     let dirty = false;
     for(const run of Object.keys(sipState)){
@@ -633,14 +693,15 @@
       const prev = sipState[run];
       const before = prev && Array.isArray(prev.titles) ? prev.titles.map(sipNorm) : [];
       const now = titles.map(sipNorm);
-      let pending = prev && Array.isArray(prev.pending) ? prev.pending.filter(t => now.includes(sipNorm(t))) : [];
-      const fresh = titles.filter(t => !before.includes(sipNorm(t)));
+      let pending = prev && Array.isArray(prev.pending) ? prev.pending.filter(t => now.includes(sipNorm(t)) && !hasEntered(run,t,sipMatch(t,e.artist))) : [];
+      const fresh = titles.filter(t => !before.includes(sipNorm(t)) && !hasEntered(run,t,sipMatch(t,e.artist)) && !pending.some(p => sipNorm(p) === sipNorm(t)));
       for(const t of fresh){
-        if(sipMatch(t, e.artist, accept) < 0){ sipSkip(run, t, 'not available in the yoki catalog'); continue; }
+        const i = sipMatch(t, e.artist, accept);
+        if(i < 0){ sipSkip(run, t, 'not available in the yoki catalog'); markEntered(run,t,-1); continue; }
         pending.push(t);
       }
       if(pending.length && (agendaCounts.get(run) || 0) >= CAP_AGENDA){
-        pending.forEach(t => sipSkip(run, t, 'agenda cap'));
+        pending.forEach(t => { sipSkip(run, t, 'agenda cap'); markEntered(run,t,sipMatch(t,e.artist)); });
         pending = [];
       }
       const nextState = {titles, pending, artist:e.artist || ''};
@@ -674,6 +735,13 @@
       const prevIds = new Set([last, rec[rec.length - 1]].filter(Boolean));
       eligible = available.filter(i => available.length === 1 || !prevIds.has(songs[i].id));
       if(!eligible.length) eligible = available.filter(i => available.length === 1 || songs[i].id !== last);
+    }
+    // Different catalog entries with the same title are still the same song to a listener.
+    const previousSong = last ? songs.find(x => x.id === last) : null;
+    const previousTitle = previousSong ? sipNorm(previousSong.t) : '';
+    if(previousTitle){
+      const different = eligible.filter(i => sipNorm(songs[i].t) !== previousTitle);
+      if(different.length) eligible = different;
     }
 
     const prevAgenda = hist.length ? hist[hist.length - 1].run : null;
@@ -840,11 +908,13 @@
         while(st.pending.length){
           const t = st.pending.shift();
           const i = sipMatch(t, st.artist, accept);
+          if(hasEntered(g.run,t,i)) continue;
           let skip = '';
           if((agendaCounts.get(g.run) || 0) >= CAP_AGENDA) skip = 'agenda cap';
           else if(!lineAllowed(g, line)) skip = 'line cap';
           else if(i < 0) skip = 'not available in the yoki catalog';
           else if(!eligible.includes(i)) skip = 'played recently';
+          markEntered(g.run, t, i);
           if(skip){ sipSkip(g.run, t, skip); continue; }
           entranceIndex = i;
           entrance = {run:g.run, title:t, text:"entering '" + t + "'"};
@@ -921,6 +991,7 @@
     if(!tail || tail.id !== id || tail.run !== w.run) return;
     h.pop(); singHist = h;
     if(w.entrance && w.song){
+      try{ unmarkEntered(id,w); }catch(e){}
       try{
         sipState = sipRead();
         const st = sipState[w.run];
@@ -943,6 +1014,7 @@
     if(!w || w.src !== 'agenda') return;
     singHist.push(w.entrance ? {run:w.run,id,line:w.trigger || '',entrance:true} : {run:w.run,id,line:w.trigger || ''});
     if(w.entrance && w.song){
+      try{ markEntered(w.run,w.song,songs ? songs.findIndex(x => x.id === id) : -1); }catch(e){}
       try{
         sipState = sipRead();
         const st = sipState[w.run];
