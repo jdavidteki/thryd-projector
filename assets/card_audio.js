@@ -361,9 +361,139 @@ document.addEventListener('visibilitychange', function(){ applyGain(); if(docume
 addEventListener('storage', applyGain);
 setTimeout(function(){ loadLive(); loadSafe(); pollOpen(); }, 2500);
 
+
+// ---------------- v793: the archive drives the crowd (Jesuye 30 Dec 2026 9:59 AM ET) ----------------
+// The live agenda's newest seated lines (data/open_card.json last_seat, story/yoki_pulse.json singing lines) decide which crowd
+// layer plays (murmur, cheer, gasp, chant, laugh wave, silence), how strong, how long and when. The lines set weights and ranges;
+// a crypto draw picks inside them. Between songs, in Yoki's archive gap (thryd-yoki-gap), the room is quiet except that the crowd
+// may react at low volume. Same safety as before: gesture-gated, off by default, ducks under Yoki and voices, ?cardaudio=0 off,
+// and the laughter wave for a [[safe]] still plays at most once per browser per trigger.
+var crowdPlanLog=[], lastSeatKey=null, philC=null, gapActive=false, crowdTimers=[];
+function crnd(n){ try{ var u=new Uint32Array(1); crypto.getRandomValues(u); return u[0]/4294967296*(n==null?1:n); }catch(e){ return Math.random()*(n==null?1:n); } }
+function crowdSignals(lines){
+  var s=(lines||[]).join(' \n '), emo=s.match(/\p{Extended_Pictographic}/gu)||[];
+  return {text:s, words:(s.match(/[\p{L}\p{N}']+/gu)||[]).length,
+    q:(s.match(/\?/g)||[]).length, bang:(s.match(/!/g)||[]).length, dots:(s.match(/\.{2,}|…/g)||[]).length,
+    safes:(s.match(/\[\[[^\]]+\]\]/g)||[]).length,
+    laugh:emo.filter(function(e){return /🤣|😂|😆/.test(e);}).length + (/\b(lol|lmao|haha+|laugh\w*|joke|funny|chuckle)\b/i.test(s)?1:0),
+    cry:emo.filter(function(e){return /😭|😢|🥺|💔|😔/.test(e);}).length + (/\b(cry\w*|tears?|sad|grief|lonely|heartbreak)\b/i.test(s)?1:0),
+    shock:emo.filter(function(e){return /😱|😨|😲|⚰️|💀/.test(e);}).length + (/\b(fear|afraid|scared|shock\w*|wahala|danger|dead)\b/i.test(s)?1:0),
+    cheer:emo.filter(function(e){return /🔥|🎉|🥳|👏|🙌/.test(e);}).length + (/\b(win|won|great|proud|giant|celebrate|party|dance)\b/i.test(s)?1:0),
+    quiet:/\b(quiet|silence|silent|hush|sleep|alone|still)\b/i.test(s)?1:0};
+}
+var LAYERS=['murmur','cheer','gasp','chant','laugh','silence'];
+function crowdWeights(sig, phil){
+  var w={murmur:1.6, cheer:0.8, gasp:0.6, chant:0.6, laugh:0.4, silence:0.5};
+  if(sig.laugh) w.laugh+=2.2;
+  if(sig.cheer||sig.bang) w.cheer+=1.2+0.4*Math.min(2,sig.bang);
+  if(sig.q) w.gasp+=0.8;
+  if(sig.shock) w.gasp+=1.4;
+  if(sig.cry){ w.silence+=1.2; w.murmur+=0.6; }
+  if(sig.quiet||sig.dots){ w.silence+=1.0; w.murmur+=0.5; }
+  if(sig.safes) w.chant+=0.8;
+  if(phil){ var p=String(phil).toLowerCase();
+    if(/celebrat|party|joy/.test(p)){ w.cheer+=0.8; w.chant+=0.5; }
+    if(/heartbreak|grief|endurance/.test(p)){ w.silence+=0.6; w.murmur+=0.4; }
+    if(/outsider|ancestor|pan-african|bigness/.test(p)) w.chant+=0.6; }
+  return w;
+}
+function pickLayer(w){ var t=0; LAYERS.forEach(function(k){ t+=Math.max(0,w[k]); }); var x=crnd(t);
+  for(var i=0;i<LAYERS.length;i++){ x-=Math.max(0,w[LAYERS[i]]); if(x<0) return LAYERS[i]; } return 'murmur'; }
+function crowdPlan(lines, opts){
+  opts=opts||{};
+  var sig=crowdSignals(lines), phil=null;
+  if(philC && philC.archives){ var hay=sig.text.toLowerCase()+' '+String(opts.agendaText||'').toLowerCase();
+    philC.archives.forEach(function(a){ if((a.match||[]).some(function(m){ return hay.indexOf(String(m).toLowerCase())>=0; })){
+      var th=a.themes||[]; if(th.length){ var t=th[Math.floor(crnd(th.length))]; phil=t.name+' '+(t.mood||'')+' '+t.id; } } }); }
+  var w=crowdWeights(sig, phil), layer=pickLayer(w);
+  var base=0.25+0.08*Math.min(3,sig.bang)+0.1*Math.min(2,sig.laugh+sig.cheer)+0.05*Math.min(4,sig.safes)+(sig.words>30?0.1:0);
+  if(sig.cry||sig.quiet) base-=0.15;
+  var intensity=Math.max(0.1, Math.min(0.75, base + (crnd(0.2)-0.1)));
+  if(opts.inGap) intensity=Math.min(intensity, 0.4);
+  var dRange = layer==='silence' ? [4,10] : layer==='murmur' ? [5,14] : layer==='chant' ? [3,7] : [2,5];
+  if(sig.dots) dRange=[dRange[0]+2, dRange[1]+4];
+  var duration=Math.round((dRange[0]+crnd(dRange[1]-dRange[0]))*10)/10;
+  var tRange = opts.inGap ? [1, Math.max(2, Math.min(6, (opts.gapSeconds||10)-3))] : (sig.bang||sig.laugh ? [0.5,3] : [2,9]);
+  var delay=Math.round((tRange[0]+crnd(tRange[1]-tRange[0]))*10)/10;
+  var total=0; LAYERS.forEach(function(k){ total+=w[k]; });
+  var why=(lines&&lines.length?'seated lines':'no seated line')+' → '+layer+', intensity '+intensity.toFixed(2)+', '+duration+'s, after '+delay+'s'
+    +(opts.inGap?' (in the gap between songs, kept low)':'')+' · drew '+layer+' at '+Math.round(100*w[layer]/total)+'%';
+  var plan={layer:layer, intensity:+intensity.toFixed(2), duration:duration, delay:delay, inGap:!!opts.inGap, why:why, at:new Date().toISOString(),
+    weights:Object.fromEntries(LAYERS.map(function(k){ return [k, Math.round(100*w[k]/total)/100]; }))};
+  crowdPlanLog.push(plan); if(crowdPlanLog.length>60) crowdPlanLog.shift();
+  return plan;
+}
+function crowdSilence(secs){
+  if(!bed) return;
+  try{ bed.g.gain.setTargetAtTime(0.0001, AC.currentTime, 0.6); bed.voices.forEach(function(v){ v.g.gain.setTargetAtTime(0, AC.currentTime, 0.6); }); }catch(e){}
+  crowdTimers.push(setTimeout(function(){ try{ bed.g.gain.setTargetAtTime(0.12+0.22*activity, AC.currentTime, 1.5); }catch(e){} }, secs*1000));
+}
+function crowdMurmur(intensity, secs){ startBed(); swell(0.15+0.5*intensity, secs); }
+function playCrowdPlan(plan){
+  crowdTimers.push(setTimeout(function(){
+    if(!audible()) return;
+    var save=crowdBus?crowdBus.gain.value:1;
+    var cap=plan.inGap?0.55:0.85;
+    try{ if(crowdBus) crowdBus.gain.setTargetAtTime(Math.min(save, cap*(0.5+0.5*plan.intensity)), AC.currentTime, 0.2); }catch(e){}
+    if(plan.layer==='murmur') crowdMurmur(plan.intensity, plan.duration);
+    else if(plan.layer==='cheer') cheer(plan.intensity*0.8);
+    else if(plan.layer==='gasp') gasp();
+    else if(plan.layer==='chant') chant();
+    else if(plan.layer==='laugh') archiveLaugh(plan);
+    else if(plan.layer==='silence') crowdSilence(plan.duration);
+    plan.played=audible(); lastEvent='archive:'+plan.layer;
+    crowdTimers.push(setTimeout(function(){ try{ if(crowdBus) crowdBus.gain.setTargetAtTime(save, AC.currentTime, 0.8); }catch(e){} }, (plan.duration+1)*1000));
+  }, plan.delay*1000));
+}
+function archiveLaugh(plan){
+  if(!audible()) return; startBed();
+  var t=AC.currentTime+0.05, n=Math.max(3, Math.round(plan.duration*2));
+  for(var k=0;k<n;k++) laughOne(t+k*0.35+Math.random()*0.15, 160+Math.random()*200, 3+Math.floor(Math.random()*3), 0.02+0.02*plan.intensity);
+  swell(0.3, plan.duration);
+}
+var pulseC=null;
+function loadCrowdArchive(){
+  return Promise.all([
+    fetch('story/yoki_pulse.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }),
+    philC?Promise.resolve(philC):fetch('data/archive_philosophy.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }),
+    fetch('data/open_card.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+  ]).then(function(r){ pulseC=r[0]||pulseC; if(r[1]) philC=r[1]; return r[2]; });
+}
+function seatedLines(card){
+  var run=(card&&card.run)||(liveTime&&liveTime.run), out=[];
+  var seat=card&&card.last_seat;
+  if(seat&&Array.isArray(seat.lines)) out=seat.lines.filter(function(x){ return typeof x==='string'; });
+  if(!out.length && pulseC && Array.isArray(pulseC.agendas)){ var a=pulseC.agendas.find(function(x){ return x.run===run; });
+    if(a&&a.singing&&Array.isArray(a.singing.lines)) out=a.singing.lines.slice(-6).map(function(l){ return l.line; }); }
+  return {run:run, lines:out, key:(run||'')+'|'+((seat&&seat.at)||'')+'|'+out.join('|').slice(-300)};
+}
+function crowdArchiveTick(){
+  loadCrowdArchive().then(function(card){
+    var s=seatedLines(card);
+    if(lastSeatKey===null){ lastSeatKey=s.key; return; }
+    if(s.key===lastSeatKey) return;
+    lastSeatKey=s.key;
+    if(gapActive) return;
+    playCrowdPlan(crowdPlan(s.lines, {agendaText:s.run}));
+  });
+}
+setInterval(crowdArchiveTick, 12000);
+setTimeout(crowdArchiveTick, 4000);
+addEventListener('thryd-yoki-gap', function(e){
+  gapActive=true;
+  var d=(e&&e.detail)||{};
+  loadCrowdArchive().then(function(card){
+    var s=seatedLines(card), lines=s.lines.slice();
+    if(d.plan&&d.plan.line) lines.push(d.plan.line);
+    if(crnd(1)<0.3){ var p=crowdPlan(lines,{inGap:true, gapSeconds:d.seconds}); p.layer='silence'; p.why+=' · gap draw: stay silent'; crowdSilence(Math.min(d.seconds||10, p.duration)); return; }
+    playCrowdPlan(crowdPlan(lines,{inGap:true, gapSeconds:d.seconds}));
+  });
+});
+addEventListener('thryd-yoki-gap-end', function(){ gapActive=false; });
 window.thrydCardAudio={
   cheer:cheer, gasp:gasp, chant:chant, laughterWave:laughterWave, spot:spot,
-  state:function(){ return {gesture:gesture, soundOff:soundOff(), musicOn:musicOn(), yokiOn:yokiOn(), voice:voiceOn(), ctx:AC&&AC.state,
+  crowdPlan:crowdPlan, crowdPlans:function(){ return crowdPlanLog.slice(); }, playCrowdPlan:playCrowdPlan,
+  state:function(){ return {gesture:gesture, gapActive:gapActive, lastCrowdPlan:crowdPlanLog[crowdPlanLog.length-1]||null, soundOff:soundOff(), musicOn:musicOn(), yokiOn:yokiOn(), voice:voiceOn(), ctx:AC&&AC.state,
     master:master?+master.gain.value.toFixed(3):null, target:+targetGain().toFixed(3), bed:!!bed, videoAmbience:amb&&amb.kind, videoItem:lastItem,
     setting:settingWords(), lastEvent:lastEvent, pendingLaugh:pendingLaugh, safeObjects:document.querySelectorAll('.safe-obj').length}; }
 };

@@ -338,17 +338,17 @@
       if(called && !/^[-–—]/.test(called)) dash = '- ' + called;
       const lyric = String(w.line || '').trim();
       const head = name + ' is singing' + (called ? '  ·  ' + dash : '');
-      return ((lyric ? '♪ “' + lyric + '”\n' : '') + head).toLowerCase();
+      return ((lyric ? '♪ “' + lyric + '”\n' : '') + head + (w.play && w.play.text ? '\n' + w.play.text : '')).toLowerCase();
     }
     const song = (w.line && String(w.line).trim()) ? ('♪ “' + String(w.line).trim() + '”') : (w.text || '');
     const trig = (w.trigger && String(w.trigger).trim()) || '';
-    if(!trig) return song;
+    if(!trig) return song + (w.play && w.play.text ? '\n' + w.play.text : '');
     const job = (w.trigger_job && String(w.trigger_job).trim()) || '';
     const ag = (w.agenda && String(w.agenda).trim()) || '';
     let second = trig;
     if(job) second = job + ': ' + trig;
     if(ag) second += '  ·  ' + ag;
-    return song + '\n' + second;
+    return song + '\n' + second + (w.play && w.play.text ? '\n' + w.play.text : '');
   }
   DJ.showWhy = function(w){ w = w || DJ.why; if(!w || !(w.text || w.line) || !document.body) return;
     if(!note){ note = document.createElement('div'); note.id = 'yoki_why'; document.body.appendChild(note); }
@@ -578,7 +578,7 @@
   }
 
   async function singingNext(accept){
-    const results = await Promise.all([loadPulse(), loadLive()]);
+    const results = await Promise.all([loadPulse(), loadLive(), loadPhil(), loadWeather(), loadTyped()]);
     const p = results[0];
     const agendas = agendasFrom(p);
     if(!agendas.length) return null;
@@ -628,7 +628,11 @@
       hist.push({run:null, id:s.id, line:''});
       singHist = hist.slice(-100);
       try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
-      const why = {src:'shuffle', text:'♪ ' + String(s.t || '').toLowerCase(), line:'', trigger:'', trigger_job:'', agenda:''};
+      let splay = null;
+      try{ await Promise.all([loadPhil(), loadWeather(), loadTyped()]); const card = liveSig.card, seat = card && card.last_seat;
+        const ls = seat && Array.isArray(seat.lines) ? seat.lines.filter(x => typeof x === 'string') : [];
+        splay = archivePlan({title:'', lines:[], world:[], mood:{}, spice:''}, ls.length ? {line: ls[ls.length - 1]} : null, s, weatherNow); }catch(e){}
+      const why = {src:'shuffle', text:'♪ ' + String(s.t || '').toLowerCase(), line:'', trigger:'', trigger_job:'', agenda:'', play: splay || undefined};
       DJ.state = 'ok'; DJ.mode = 'shuffle'; DJ.why = why;
       DJ.idle = !agendas.some(a => a.fresh > 0) && !!p && pulseAge(p) > IDLE_MS;
       DJ.log.push({at:new Date().toISOString(), id:s.id, title:s.t, artist:s.a, mode:'shuffle', idle:DJ.idle, why:why.text});
@@ -766,6 +770,8 @@
     }
     const shared = [];
     for(const w of lineTokens) if(fs[chosen].terms.has(w)) shared.push(w);
+    let play = null;
+    try{ play = archivePlan(g, called, s, weatherNow); play.lyric = lyric || ''; }catch(e){ DJ.errors.push('plan: ' + String(e && e.message || e)); }
 
     last = s.id; remember(s.id);
     bag = bag.filter(id => id !== s.id);
@@ -778,12 +784,12 @@
       src:'agenda', text:g.title + ' is singing', line:lyric, title:s.t,
       job:called ? called.job : '', trigger:called ? called.line : '',
       trigger_job:called ? called.job : '', agenda:g.title, run:g.run, prophecy_echo: prophecyEcho || undefined,
-      matched:shared, fresh:g.fresh > 0
+      matched:shared, fresh:g.fresh > 0, play: play || undefined
     };
     DJ.state = 'ok'; DJ.mode = 'agenda'; DJ.why = why;
     DJ.log.push({at:new Date().toISOString(), id:s.id, title:s.t, artist:s.a, mode:'agenda', idle:DJ.idle,
       run:g.run, agenda:g.title, job:why.job, sig:p && p.sig, trigger:why.trigger, matched:shared,
-      fresh:Math.round(g.fresh * 1000) / 1000, wander, why:why.text});
+      fresh:Math.round(g.fresh * 1000) / 1000, wander, why:why.text, play:play ? play.text : undefined});
     if(DJ.log.length > 300) DJ.log.shift();
     DJ.preparedSignal = signalKey(p);
     return {id:s.id, title:s.t, artist:s.a, why};
@@ -829,6 +835,229 @@
     try{ localStorage.setItem(HKEY, JSON.stringify(singHist)); }catch(e){}
     last=id; remember(id); bag=bag.filter(x=>x!==id); save();
   };
+
+
+  // ---------- v793: the archive decides how long a song plays and which section it starts from
+  // (Jesuye 30 Dec 2026 9:59 AM ET, staffroom: "the archive should also control how long each song plays, which section plays,
+  // same for the people crowd"). The singing agenda's calling line (length, ? ! ..., emoji, [[safe]] tags), the agenda's mood
+  // and spice, archive weather (data/prophecies.json) and, when present, an archive philosophy (data/archive_philosophy.json)
+  // set WEIGHTS over the five sections and a RANGE of play lengths. A fresh crypto draw picks inside them, so the same line
+  // does not always give the same section or length. This never touches which agenda or song is drawn, or the caps.
+  // The plan is recorded on the pick (why.play) and shown in plain words on the why pill.
+  const SECTIONS = ['intro', 'verse', 'hook', 'bridge', 'outro'];
+  const SECTION_AT = {intro: 0, verse: 0.12, hook: 0.36, bridge: 0.66, outro: 0.85};
+  let phil = null, philAt = 0, weatherNow = null, weatherAt = 0;
+  function loadPhil(){
+    if(philAt && Date.now() - philAt < 120000) return Promise.resolve(phil);
+    return timedFetch('data/archive_philosophy.json?t=' + Date.now(), 1500).then(d => { philAt = Date.now(); if(d && Array.isArray(d.archives)) phil = d; return phil; });
+  }
+  function loadWeather(){
+    if(weatherAt && Date.now() - weatherAt < 60000) return Promise.resolve(weatherNow);
+    return timedFetch('data/prophecies.json?t=' + Date.now(), 1500).then(d => { weatherAt = Date.now(); if(d && d.weather) weatherNow = d.weather; return weatherNow; });
+  }
+  const EMOJI_RE = /\p{Extended_Pictographic}/gu;
+  function lineSignals(line, g){
+    const s = String(line || '');
+    const words = (s.replace(/\[\[[^\]]*\]\]/g, ' ').match(/[\p{L}\p{N}']+/gu) || []).length;
+    const emoji = s.match(EMOJI_RE) || [];
+    const mood = (g && g.mood) || {};
+    const mv = k => Math.max(0, Math.min(1, +mood[k] || 0));
+    return {
+      words, chars: s.length,
+      q: (s.match(/\?/g) || []).length, bang: (s.match(/!/g) || []).length, dots: (s.match(/\.{2,}|…/g) || []).length,
+      safes: (s.match(/\[\[[^\]]+\]\]/g) || []).length,
+      cry: emoji.filter(e => /😭|😢|🥺|💔|😔/.test(e)).length,
+      laugh: emoji.filter(e => /🤣|😂|😆/.test(e)).length,
+      coffin: emoji.filter(e => /⚰️|💀|☠/.test(e)).length,
+      fire: emoji.filter(e => /🔥|🎉|🥳|⚡/.test(e)).length,
+      emoji: emoji.length,
+      spice: spiceOf(g && g.spice),
+      tension: mv('tension'), joy: mv('joy'), sorrow: mv('sorrow'), hope: mv('hope'), humour: mv('humour'), energy: mv('energy')
+    };
+  }
+  function philosophyFor(g, song){
+    if(!phil || !g) return null;
+    const hay = (String(g.title || '') + ' ' + (g.lines || []).map(l => l.line).join(' ') + ' ' + (g.world || []).join(' ')).toLowerCase();
+    const songTag = song && phil.archives.map(a => a.song_tags && a.song_tags[song.id]).find(Boolean);
+    for(const a of phil.archives){
+      const hit = (a.match || []).some(m => hay.includes(String(m).toLowerCase())) || (song && a.song_tags && a.song_tags[song.id]);
+      if(!hit || !Array.isArray(a.themes) || !a.themes.length) continue;
+      // Belief: the song's own philosophy tag when it has one, else the belief whose name, alias or song titles the line echoes.
+      const tags = song && a.song_tags && a.song_tags[song.id] && a.song_tags[song.id].tags;
+      let theme = null;
+      if(tags && tags.length) theme = a.themes.find(t => t.id === tags[0]);
+      if(!theme){
+        const lt = singTokens(String(g._called || ''));
+        let best = 0;
+        for(const t of a.themes){
+          let n = 0;
+          [t.name].concat(t.aliases || [], t.songs || []).forEach(x => singTokens(x).forEach(w => { if(lt.has(w)) n++; }));
+          if(n > best){ best = n; theme = t; }
+        }
+      }
+      if(!theme) theme = a.themes[Math.min(a.themes.length - 1, Math.floor(rnd(a.themes.length)))];
+      return {world: a.world, theme};
+    }
+    return null;
+  }
+  const PHIL_LEAN = {
+    outsider_pride: {verse: 1, hook: 0.6}, pan_african_bigness: {hook: 1.4, len: 8}, hustle_wealth_gap: {verse: 1.2},
+    defiance: {hook: 1.2, bridge: 0.5}, wisdom: {verse: 0.8, bridge: 0.8, len: 4}, endurance: {verse: 0.8, outro: 0.6, len: 8},
+    heartbreak_to_release: {bridge: 1.2, outro: 0.8}, vindication: {hook: 1.3}, ancestors: {intro: 0.8, outro: 0.6, len: 6},
+    destiny: {hook: 0.8, verse: 0.5}, spirituality: {intro: 0.6, bridge: 0.8}, love_gratitude: {verse: 0.6, bridge: 0.6, len: 4},
+    independence: {verse: 0.8, outro: 0.4}, celebration: {hook: 1.6, len: -4}
+  };
+  function sectionWeights(sig, philHit, weather){
+    const w = {intro: 1, verse: 1.6, hook: 1.5, bridge: 0.9, outro: 0.7};
+    const why = [];
+    if(sig.words <= 4){ w.intro += 1.2; why.push('short line'); }
+    else if(sig.words >= 14){ w.verse += 1.0; w.bridge += 0.4; why.push('long line'); }
+    if(sig.q){ w.bridge += 0.9; w.verse += 0.5; why.push('a question'); }
+    if(sig.bang){ w.hook += 0.8 * Math.min(2, sig.bang); why.push('an exclamation'); }
+    if(sig.dots){ w.outro += 0.9; w.bridge += 0.5; why.push('a trailing off'); }
+    if(sig.cry || sig.laugh || sig.coffin){ w.hook += 1.6; why.push('😭🤣⚰️ emoji'); }
+    if(sig.fire){ w.hook += 1.0; why.push('fire emoji'); }
+    if(sig.safes){ w.bridge += 0.6; w.intro += 0.4; why.push('a [[safe]] tag'); }
+    if(sig.energy + sig.joy > 0.6){ w.hook += 0.8; }
+    if(sig.sorrow > 0.3){ w.bridge += 0.6; w.outro += 0.4; }
+    if(sig.tension > 0.4){ w.bridge += 0.4; }
+    if(sig.spice > 0.7){ w.hook += 0.5; }
+    if(weather && weather.mode){
+      if(weather.mode === 'confetti'){ w.hook += 0.7; why.push('confetti weather'); }
+      else if(weather.mode === 'rain'){ w.verse += 0.4; w.outro += 0.4; why.push('rain weather'); }
+      else if(weather.mode === 'embers'){ w.bridge += 0.5; why.push('embers weather'); }
+    }
+    if(philHit && philHit.theme){
+      const lean = PHIL_LEAN[philHit.theme.id] || {};
+      SECTIONS.forEach(k => { if(lean[k]) w[k] += lean[k]; });
+      why.push('the ' + philHit.theme.name + ' belief');
+      const pw = ((philHit.theme.mood || '') + ' ' + (philHit.theme.weather || '') + ' ' + (philHit.theme.tension || '')).toLowerCase();
+      if(/grie|loss|mourn|heartbreak|cold|funeral/.test(pw)){ w.bridge += 0.5; w.outro += 0.4; }
+      if(/party|celebrat|dance|joy|laugh/.test(pw)){ w.hook += 0.5; }
+    }
+    return {w, why};
+  }
+  function lengthRange(sig, section, philHit){
+    let lo = 30, hi = 62;
+    if(sig.words <= 4){ lo -= 8; hi -= 14; }
+    else if(sig.words >= 14){ lo += 8; hi += 18; }
+    if(sig.dots){ lo += 6; hi += 12; }
+    if(sig.cry || sig.laugh || sig.coffin){ hi += 8; }
+    if(sig.bang){ hi -= 4; }
+    if(section === 'hook'){ lo += 4; hi += 6; }
+    if(section === 'intro'){ lo -= 4; hi -= 8; }
+    if(section === 'outro'){ hi -= 6; }
+    if(sig.energy > 0.5 || sig.spice > 0.8){ hi -= 4; }
+    if(sig.sorrow > 0.3){ lo += 4; hi += 8; }
+    const lean = philHit && philHit.theme && PHIL_LEAN[philHit.theme.id];
+    if(lean && lean.len){ lo += lean.len / 2; hi += lean.len; }
+    lo = Math.max(16, Math.min(60, lo)); hi = Math.max(lo + 8, Math.min(95, hi));
+    return [Math.round(lo), Math.round(hi)];
+  }
+  function pickWeighted(w){
+    let total = 0; SECTIONS.forEach(k => { total += Math.max(0, w[k]); });
+    let x = rnd(total);
+    for(const k of SECTIONS){ x -= Math.max(0, w[k]); if(x < 0) return k; }
+    return 'verse';
+  }
+
+  // The gap after the section, before the next song (Jesuye 10:01 AM ET): the seated line or archive sets it. Short after a hook
+  // or a laugh line (about 8-14 s), long after a heavy or grief line (about 25-35 s), 20 s by default (small jitter, 19-21 s).
+  // A small crypto jitter inside the range keeps it from feeling patterned. why.play.gap records the choice.
+  const GRIEF_RE = /\b(grief|grieve|grieving|cry|crying|cried|tears?|sad|sorrow|pain|hurt|die|died|dead|death|funeral|lost|loss|lonely|alone|miss|missing|broken|heartbreak|goodbye|mourn|grave|bury|buried|rip)\b/i;
+  const HEAVY_RE = /\b(heavy|fear|afraid|scared|danger|war|fight|blood|prison|suffer|suffering|trauma|pray|prayer|god|amen|silence|quiet)\b/i;
+  const LAUGH_RE = /\b(lol|lmao|haha+|hahaha|laugh|laughing|laughter|funny|joke|jokes|chuckle|giggle|yeye)\b|😂|🤣|😆/i;
+  // v793 gap sources (Jesuye 10:03 AM ET: "the 20 seconds can come from the code or db or random. not just always 20").
+  // Each gap's source is drawn at random among: (a) the archive line, (b) world state (mood, archive weather, a temperature or a
+  // number in the agenda's world code), (c) typed code (yoki.gap = N, yoki_gap = N, yoki.gap(N) in the agenda's world lines or
+  // data/agenda_cmds.json), (d) pure crypto-random 5-40 s. A source with nothing to say falls back to random, never a fixed 20.
+  let typedCmds = null, typedAt = 0;
+  function loadTyped(){
+    if(typedAt && Date.now() - typedAt < 60000) return Promise.resolve(typedCmds);
+    return timedFetch('data/agenda_cmds.json?t=' + Date.now(), 1500).then(d => { typedAt = Date.now(); if(d) typedCmds = d; return typedCmds; });
+  }
+  const CODE_GAP_RE = /(?:yoki\s*[._]\s*gap|yoki_gap)\s*(?:=|\(|:)\s*['"]?(\d+(?:\.\d+)?)/i;
+  function typedGap(g){
+    const texts = ((g && g.world) || []).map(String).concat(((g && g.lines) || []).map(l => String(l.line || '')));
+    try{
+      const calls = typedCmds && Array.isArray(typedCmds.calls) ? typedCmds.calls : [];
+      calls.forEach(c => { if(c && (!c.run || !g || c.run === g.run)) texts.push(String(c.cmd || c.code || c.text || c.raw || '')); });
+    }catch(e){}
+    for(let i = texts.length - 1; i >= 0; i--){ const m = texts[i].match(CODE_GAP_RE); if(m) return {n: +m[1], raw: m[0]}; }
+    return null;
+  }
+  function dbGap(g, weather){
+    const world = ((g && g.world) || []).map(String).join(' ');
+    const mood = (g && g.mood) || {};
+    const mv = k => Math.max(0, Math.min(1, +mood[k] || 0));
+    const tm = world.match(/(?:temperature|temp)\w*\s*(?:\(|,|=)\s*[^,)]*?,?\s*(-?\d+(?:\.\d+)?)/i) || world.match(/(-?\d+(?:\.\d+)?)\s*(?:°|degrees)/i);
+    if(tm){ const t = +tm[1]; if(isFinite(t)){ const k = Math.max(0, Math.min(1, (t - 10) / 30)); const mid = 34 - 24 * k; return {range:[mid - 2, mid + 2], why:'temperature=' + t}; } }
+    const sorrow = mv('sorrow'), joy = mv('joy') + mv('humour') + mv('energy'), tension = mv('tension');
+    if(sorrow > 0.3 || tension > 0.5) return {range:[25, 35], why:'mood=' + (sorrow > 0.3 ? 'grief/sorrow ' + sorrow.toFixed(2) : 'tension ' + tension.toFixed(2))};
+    if(joy > 0.8) return {range:[8, 14], why:'mood=joy/energy ' + joy.toFixed(2)};
+    if(weather && weather.mode && weather.mode !== 'calm'){
+      if(weather.mode === 'confetti') return {range:[8, 14], why:'weather=confetti'};
+      if(weather.mode === 'rain' || weather.mode === 'embers') return {range:[24, 32], why:'weather=' + weather.mode};
+    }
+    const wm = world.match(/\b(cold|warm|hot|cool)\w*\b/i);
+    if(wm){ const w = wm[1].toLowerCase(); return /cold|cool/.test(w) ? {range:[24, 32], why:'room=' + w} : {range:[9, 15], why:'room=' + w}; }
+    const nm = world.match(/\.set\(\s*['"]?[a-z_]+['"]?\s*,\s*['"]?(\d{1,3})['"]?\s*\)/i);
+    if(nm){ const n = +nm[1]; const mid = 6 + (n % 33); return {range:[mid - 1.5, mid + 1.5], why:'world number ' + n}; }
+    return null;
+  }
+  function gapPlan(line, sig, section, g, philHit, weather){
+    const s = String(line || '');
+    const jitter = r => Math.round((r[0] + rnd(r[1] - r[0])) * 10) / 10;
+    const randomGap = note => { const seconds = Math.round((5 + rnd(35)) * 10) / 10; return {seconds, range:[5, 40], source:'random', why:note || 'crypto-random 5–40 s',
+      text:'gap ' + seconds + 's · random' + (note ? ': ' + note : '')}; };
+    const order = ['line', 'db', 'code', 'random'];
+    const source = order[Math.floor(rnd(4))];
+    if(source === 'random') return randomGap();
+    if(source === 'code'){
+      const t = typedGap(g);
+      if(t && isFinite(t.n)){ const n = Math.max(3, Math.min(60, t.n)); const seconds = Math.round(n * 10) / 10;
+        return {seconds, range:[n, n], source:'code', why:'typed ' + t.raw, text:'gap ' + seconds + 's · code: ' + t.raw}; }
+      return randomGap('no typed yoki.gap, so random');
+    }
+    if(source === 'db'){
+      const d = dbGap(g, weather);
+      if(d){ const seconds = jitter(d.range); return {seconds, range:d.range.map(x => Math.round(x * 10) / 10), source:'db', why:d.why, text:'gap ' + seconds + 's · db: ' + d.why}; }
+      return randomGap('world state says nothing, so random');
+    }
+    const grief = GRIEF_RE.test(s) || sig.cry > 0 || sig.coffin > 0 || sig.sorrow > 0.4;
+    const heavy = HEAVY_RE.test(s) || sig.dots > 0 || (sig.tension > 0.5 && sig.joy < 0.3);
+    const laugh = LAUGH_RE.test(s) || sig.laugh > 0 || sig.humour > 0.5;
+    const pt = philHit && philHit.theme ? ((philHit.theme.mood || '') + ' ' + (philHit.theme.id || '')).toLowerCase() : '';
+    let range, why;
+    if(grief || heavy || /heartbreak|grief|endurance/.test(pt)){
+      range = [25, 35]; why = grief ? 'a grief line' : heavy ? 'a heavy line' : 'the ' + philHit.theme.name + ' belief';
+    }else if(laugh || section === 'hook' || /celebration/.test(pt)){
+      range = [8, 14]; why = laugh ? 'a laugh line' : section === 'hook' ? 'the hook' : 'the celebration belief';
+    }else return randomGap('the line suggests nothing, so random');
+    const seconds = jitter(range);
+    return {seconds, range, source:'line', why, text:'gap ' + seconds + 's · line: ' + why + ' (' + range[0] + '–' + range[1] + ' s)'};
+  }
+  function archivePlan(g, called, song, weather){
+    const line = called ? called.line : '';
+    const sig = lineSignals(line, g);
+    const philHit = philosophyFor(Object.assign({}, g, {_called: line}), song);
+    const sw = sectionWeights(sig, philHit, weather);
+    const section = pickWeighted(sw.w);
+    const range = lengthRange(sig, section, philHit);
+    const seconds = Math.round(range[0] + rnd(range[1] - range[0]));
+    const gap = gapPlan(line, sig, section, g, philHit, weather);
+    const loud = !!((sig.cry || sig.laugh || sig.coffin || sig.bang || sig.fire) && section === 'hook');
+    const total = SECTIONS.reduce((a, k) => a + sw.w[k], 0);
+    const short = line.length > 48 ? line.slice(0, 46).trim() + '…' : line;
+    const reasons = sw.why.length ? sw.why.join(', ') : 'no strong signal';
+    const text = 'line “' + short + '” → ' + 'the ' + section + ', ' + seconds + 's (' + reasons + '; drew ' + section + ' at ' + Math.round(100 * sw.w[section] / total) + '% of the weight, ' + seconds + 's inside ' + range[0] + '–' + range[1] + 's) · ' + gap.text;
+    return {section, seconds, range, gap, lyric: '', startFrac: SECTION_AT[section], loud, line, reasons: sw.why,
+      weights: Object.fromEntries(SECTIONS.map(k => [k, Math.round(100 * sw.w[k] / total) / 100])),
+      philosophy: philHit && philHit.theme ? {world: philHit.world, belief: philHit.theme.name, tension: philHit.theme.tension || ''} : undefined,
+      weather: weather && weather.mode || undefined, text};
+  }
+  DJ.archivePlan = archivePlan;
+  DJ.lineSignals = lineSignals;
 
   DJ.next = next;
   DJ.queueEcho = words => { DJ._prophecyEcho = {words: (words || []).map(w => String(w).toLowerCase()).filter(w => w.length >= 5).slice(0, 8), at: Date.now()}; return DJ._prophecyEcho; };
