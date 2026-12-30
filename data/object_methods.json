@@ -51135,12 +51135,12 @@
      "tweets": [],
      "consequence": "What just happened: You come up the back stairs of the New Afrika Shrine in Lagos an hour before soundcheck, and the Fela painting from the Ye video set is leaning against the bar where the crew left it.",
      "consequence_job": "j25",
-     "resolved": "baba.set(what=sbk:Thing) from j24",
+     "resolved": "baba.set(what=vote:Thing) from j24",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sbk",
+       "instance": "vote",
        "from_run": "run-0e8c",
        "from_job": "j24",
        "source": "pick"
@@ -54701,12 +54701,12 @@
      "tweets": [],
      "consequence": "What just happened: You come up the back stairs of the New Afrika Shrine in Lagos an hour before soundcheck, and the Fela painting from the Ye video set is leaning against the bar where the crew left it.",
      "consequence_job": "j25",
-     "resolved": "thryd.interactwith(what=sbk:Thing) from j24",
+     "resolved": "thryd.interactwith(what=vote:Thing) from j24",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sbk",
+       "instance": "vote",
        "from_run": "run-0e8c",
        "from_job": "j24",
        "source": "pick"
@@ -78417,12 +78417,12 @@
      "tweets": [],
      "consequence": "What just happened: You come up the back stairs of the New Afrika Shrine in Lagos an hour before soundcheck, and the Fela painting from the Ye video set is leaning against the bar where the crew left it.",
      "consequence_job": "j25",
-     "resolved": "world.receives(what=sbk:Thing) from j24",
+     "resolved": "world.receives(what=vote:Thing) from j24",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sbk",
+       "instance": "vote",
        "from_run": "run-0e8c",
        "from_job": "j24",
        "source": "pick"
@@ -96790,12 +96790,12 @@
      "tweets": [],
      "consequence": "The Outsiders want a vote on whether the night opens with an old Ph City song or the new one, and somebody shouts prime time, and the whole crew laughs because nobody has decided anything.",
      "consequence_job": "j25",
-     "resolved": "mama.give(what=sbk:Thing) from j24",
+     "resolved": "mama.give(what=vote:Thing) from j24",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sbk",
+       "instance": "vote",
        "from_run": "run-0e8c",
        "from_job": "j24",
        "source": "pick"
@@ -112592,7 +112592,8 @@
    "object": "agenda",
    "method": "set",
    "args": [
-    "click"
+    "click",
+    "prime"
    ],
    "runs": [
     "run-0e8c"
@@ -112605,8 +112606,29 @@
     "emoji": "🧾",
     "at": "2026-12-29T09:31:18-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "agenda.set(prime)",
+     "emoji": "🐍",
+     "arg": "prime",
+     "run": "run-0e8c",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: The church van parks across the back gate, and the pastor climbs down with his Bible pressed flat against his chest.",
+     "consequence_job": "j32",
+     "resolved": "agenda.set(what=prime:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "prime",
+       "from_run": "run-0e8c",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "agenda.set(click)",
      "emoji": "🧾",
@@ -112646,35 +112668,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "sister.set",
-     "title": "sister.set(kemi)",
-     "run": "run-6fb0c0",
-     "job": "j118",
-     "at": "2026-12-29T09:24:15-05:00",
+     "id": "yupepu.set",
+     "title": "yupepu.set(bta)",
+     "run": "run-0e8c",
+     "job": "j30",
+     "at": "2026-12-30T12:00:37-05:00",
      "why": "same method"
     },
     {
-     "id": "boat.set",
-     "title": "boat.set(state)",
-     "run": "run-6fb0c0",
-     "job": "j116",
-     "at": "2026-12-29T08:50:34-05:00",
+     "id": "thryd.set",
+     "title": "thryd.set(great)",
+     "run": "run-0e8c",
+     "job": "j29",
+     "at": "2026-12-30T09:45:48-05:00",
      "why": "same method"
     },
     {
-     "id": "house.set",
-     "title": "house.set(dan)",
-     "run": "run-6fb0c0",
-     "job": "j113",
-     "at": "2026-12-29T08:02:10-05:00",
+     "id": "king.set",
+     "title": "king.set(skepta)",
+     "run": "run-0e8c",
+     "job": "j27",
+     "at": "2026-12-30T09:34:15-05:00",
      "why": "same method"
     },
     {
-     "id": "tbu.set",
-     "title": "tbu.set(tao)",
-     "run": "run-6fb0c0",
-     "job": "j112",
-     "at": "2026-12-29T07:55:49-05:00",
+     "id": "amazon.set",
+     "title": "amazon.set(example)",
+     "run": "run-0e8c",
+     "job": "j26",
+     "at": "2026-12-30T06:35:06-05:00",
      "why": "same method"
     }
    ],
@@ -115787,6 +115809,285 @@
    ],
    "faded": false,
    "last_run": "run-0e8c"
+  },
+  "bow.rest": {
+   "object": "bow",
+   "method": "rest",
+   "args": [
+    "eating"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j31",
+    "card": "w31",
+    "title": "bow.rest(eating)",
+    "emoji": "🦎",
+    "at": "2026-12-30T12:12:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "bow.rest(eating)",
+     "emoji": "🦎",
+     "arg": "eating",
+     "run": "run-0e8c",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "Mama Ronke pushes a hot bowl into your hands and will not take it back until you eat.",
+     "consequence_job": "j32",
+     "resolved": "bow.rest(what=eating:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "eating",
+       "from_run": "run-0e8c",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "eating",
+      "first_run": "run-0e8c",
+      "first_job": "j31"
+     }
+    ],
+    "text": "rest(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "thryd.rest",
+     "title": "thryd.rest(substatiating)",
+     "run": "run-0e8c",
+     "job": "j28",
+     "at": "2026-12-30T09:40:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "dapo.rest",
+     "title": "dapo.rest(babe)",
+     "run": "run-0e8c",
+     "job": "j27",
+     "at": "2026-12-30T09:34:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.rest",
+     "title": "man.rest(anyway)",
+     "run": "run-6fb0c0",
+     "job": "j105",
+     "at": "2026-12-29T03:44:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.rest",
+     "title": "abeokutakodes.rest(ive)",
+     "run": "run-6fb0c0",
+     "job": "j104",
+     "at": "2026-12-29T03:17:09-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "fac.give": {
+   "object": "fac",
+   "method": "give",
+   "args": [
+    "sbk"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j31",
+    "card": "w31",
+    "title": "fac.give(sbk)",
+    "emoji": "🐊",
+    "at": "2026-12-30T12:12:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "fac.give(sbk)",
+     "emoji": "🐊",
+     "arg": "sbk",
+     "run": "run-0e8c",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: The church van parks across the back gate, and the pastor climbs down with his Bible pressed flat against his chest.",
+     "consequence_job": "j32",
+     "resolved": "fac.give(what=sbk:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "sbk",
+       "from_run": "run-0e8c",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "sbk",
+      "first_run": "run-10dc",
+      "first_job": "j29"
+     }
+    ],
+    "text": "give(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "content.give",
+     "title": "content.give(australia)",
+     "run": "run-0e8c",
+     "job": "j29",
+     "at": "2026-12-30T09:45:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mama.give",
+     "title": "mama.give(vote)",
+     "run": "run-0e8c",
+     "job": "j24",
+     "at": "2026-12-29T13:23:08-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "bygt.give",
+     "title": "bygt.give(cap)",
+     "run": "run-0e8c",
+     "job": "j22",
+     "at": "2026-12-29T12:29:43-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jordan.give",
+     "title": "jordan.give(peele)",
+     "run": "run-0e8c",
+     "job": "j21",
+     "at": "2026-12-29T12:02:57-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "pastor.hears": {
+   "object": "pastor",
+   "method": "hears",
+   "args": [
+    "agenda"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j31",
+    "card": "w31",
+    "title": "pastor.hears(agenda)",
+    "emoji": "🐢",
+    "at": "2026-12-30T12:12:20-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "pastor.hears(agenda)",
+     "emoji": "🐢",
+     "arg": "agenda",
+     "run": "run-0e8c",
+     "job": "j31",
+     "tweets": [],
+     "consequence": "What just happened: The church van parks across the back gate, and the pastor climbs down with his Bible pressed flat against his chest.",
+     "consequence_job": "j32",
+     "resolved": "pastor.hears(what=agenda:Thing) from j31",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "agenda",
+       "from_run": "run-0e8c",
+       "from_job": "j31",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "agenda",
+      "first_run": "run-cf203b",
+      "first_job": "j44"
+     }
+    ],
+    "text": "hears(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "world.hears",
+     "title": "world.hears(man)",
+     "run": "run-0e8c",
+     "job": "j30",
+     "at": "2026-12-30T12:00:37-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oganyz.hears",
+     "title": "oganyz.hears(dapo)",
+     "run": "run-0e8c",
+     "job": "j29",
+     "at": "2026-12-30T09:45:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "uncle.hears",
+     "title": "uncle.hears(dapo)",
+     "run": "run-0e8c",
+     "job": "j28",
+     "at": "2026-12-30T09:40:10-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.hears",
+     "title": "abeokutakodes.hears(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j105",
+     "at": "2026-12-29T03:44:58-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -120444,7 +120745,8 @@
   "bow": [
    "bow.receives",
    "bow.interactwith",
-   "bow.set"
+   "bow.set",
+   "bow.rest"
   ],
   "bowl": [
    "bowl.give",
@@ -120715,11 +121017,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
    "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives"
+   "cell_phone.receives",
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -120796,10 +121098,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
    "person.rest",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -120817,10 +121119,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
-   "person.rest",
    "bowl.give",
-   "bowl.iscrying"
+   "bowl.iscrying",
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -121158,7 +121460,8 @@
    "eye.give"
   ],
   "fac": [
-   "fac.hide"
+   "fac.hide",
+   "fac.give"
   ],
   "faith_figure": [
    "person.rest"
@@ -122277,9 +122580,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -122593,7 +122896,8 @@
    "pastor.receives",
    "pastor.interactwith",
    "pastor.set",
-   "pastor.mend"
+   "pastor.mend",
+   "pastor.hears"
   ],
   "pawa": [
    "pawa.full"
@@ -127606,6 +127910,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -129913,6 +130220,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -151576,6 +151886,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -152062,6 +152375,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -152455,6 +152771,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -152570,6 +152889,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -164812,6 +165134,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "pastor.hears",
+     "fac.give",
+     "bow.rest",
      "yupepu.set",
      "world.hears",
      "iwytti.appear",
@@ -165148,7 +165473,10 @@
     "oganyz.hears",
     "iwytti.appear",
     "world.hears",
-    "yupepu.set"
+    "yupepu.set",
+    "bow.rest",
+    "fac.give",
+    "pastor.hears"
    ]
   },
   "run-10dc": {
@@ -171630,7 +171958,10 @@
     "oganyz.hears",
     "iwytti.appear",
     "world.hears",
-    "yupepu.set"
+    "yupepu.set",
+    "bow.rest",
+    "fac.give",
+    "pastor.hears"
    ],
    "runs": [
     "run-0e8c",
@@ -175752,7 +176083,8 @@
   "bow": [
    "bow.receives",
    "bow.interactwith",
-   "bow.set"
+   "bow.set",
+   "bow.rest"
   ],
   "bowl": [
    "bowl.give",
@@ -176170,7 +176502,8 @@
    "eye.give"
   ],
   "fac": [
-   "fac.hide"
+   "fac.hide",
+   "fac.give"
   ],
   "false": [
    "false.agenda"
@@ -177130,7 +177463,8 @@
    "pastor.receives",
    "pastor.interactwith",
    "pastor.set",
-   "pastor.mend"
+   "pastor.mend",
+   "pastor.hears"
   ],
   "pawa": [
    "pawa.full"
@@ -179695,6 +180029,7 @@
    "daddy",
    "dapo",
    "enyf",
+   "fac",
    "htftp",
    "isl",
    "iwytti",
@@ -179850,5 +180185,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-30T12:11:09-05:00"
+ "updated": "2026-12-30T12:13:16-05:00"
 }
