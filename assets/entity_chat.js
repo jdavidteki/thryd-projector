@@ -504,7 +504,41 @@
     box.innerHTML = html;
   }
 
-  function buildProvenanceEl(prov){
+  // v792: the live server may still compact a safe-open reply to 2 archive lines and 80-char state notes.
+  // data/safe_texts.json carries the full lines, sources and state notes, so the tap reveal shows all of them.
+  let safeTexts = null, safeTextsAt = 0;
+  function loadSafeTexts(){
+    if (safeTexts && Date.now() - safeTextsAt < 60000) return;
+    safeTextsAt = Date.now();
+    fetch('data/safe_texts.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      const changed = JSON.stringify(d) !== JSON.stringify(safeTexts);
+      safeTexts = d;
+      if (changed && state.entity) renderThread();
+    }).catch(() => {});
+  }
+  function fullSafeProv(prov){
+    if (!prov || !safeTexts) return prov;
+    const lines = prov.archive_lines || [];
+    const safe = prov.safe || ((lines.map(a => (String(a.text || '').match(/\[\[([^\]\]]+)\]\]/) || [])[1]).find(Boolean)) ? '[[' + lines.map(a => (String(a.text || '').match(/\[\[([^\]\]]+)\]\]/) || [])[1]).find(Boolean) + ']]' : '');
+    if (!safe) return prov;
+    const open = (safeTexts.opens || []).find(o => o.safe === safe && (!state.entity || o.entity === state.entity));
+    if (!open) return prov;
+    const mine = lines.some(a => String(a.text || '').includes(safe)) || (prov.state_updates || []).some(s => /opened the safe/.test(s));
+    if (!mine) return prov;
+    return Object.assign({}, prov, {
+      archive_lines: (open.lines || []).map(l => ({text: l.line, card: (l.kind === 'tweet' ? 'tweet' : (l.title || 'medium')) + ' · ' + l.source, source: l.source, kind: l.kind})),
+      state_updates: (open.state_updates && open.state_updates.length) ? open.state_updates : [
+        'opened the safe ' + safe + ' from a text',
+        open.object ? (safe + ' now sits at ' + [open.object.place, open.object.near].filter(Boolean).join(', ')) : '',
+        open.scene || '',
+        open.trigger ? ('prophecy seeded: ' + open.trigger.raw + (open.trigger.citation ? ' — “' + open.trigger.citation.line + '”' : '')) : '',
+      ].filter(Boolean),
+    });
+  }
+  function buildProvenanceEl(prov0){
+    loadSafeTexts();
+    const prov = fullSafeProv(prov0);
     const wrap = document.createElement('div');
     wrap.className = 'gchat-prov';
     const lines = (prov && prov.archive_lines) || [];
@@ -524,6 +558,19 @@
           tag.className = 'gchat-prov-tag';
           tag.textContent = a.card;
           q.appendChild(tag);
+        }
+        // v792: a safe opened by text cites its Medium / tweet source as a link
+        const srcU = a.source || ((String(a.card || '').match(/https?:\/\/\S+/) || [])[0]);
+        if (srcU && /^https?:\/\//.test(srcU) && !a.card){
+          const lk = document.createElement('a');
+          lk.className = 'gchat-prov-tag'; lk.href = srcU; lk.target = '_blank'; lk.rel = 'noopener';
+          lk.textContent = a.kind === 'tweet' ? 'tweet' : 'medium';
+          lk.addEventListener('click', ev => ev.stopPropagation());
+          q.appendChild(lk);
+        } else if (srcU && /^https?:\/\//.test(srcU)){
+          const lk = document.createElement('a');
+          lk.href = srcU; lk.target = '_blank'; lk.rel = 'noopener'; lk.style.color = 'inherit';
+          lk.textContent = '';
         }
         wrap.appendChild(q);
       }
@@ -698,6 +745,16 @@
         b2.onclick = () => refreshInbox(false);
         acts.appendChild(b1); acts.appendChild(b2);
         d.appendChild(acts);
+      }
+      // v792: tapping a reply reveals the archive lines and sources behind it
+      if (hasProv){
+        d.style.cursor = 'pointer';
+        d.addEventListener('click', ev => {
+          if (ev.target && ev.target.closest && ev.target.closest('a,button')) return;
+          const on = d.classList.toggle('expanded');
+          const ab = d.querySelector('.gchat-arch-btn');
+          if (ab) ab.textContent = on ? 'Hide archive' : 'Archive';
+        });
       }
       log.appendChild(d);
     }
