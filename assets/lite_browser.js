@@ -303,6 +303,7 @@
   // the box opens it in the live Chrome and posts back the final URL, title, text and a screenshot.
   // The panel shows that result and keeps retrying the live mirror, switching back as soon as it connects.
   const RELAY = 'https://thryd-browser-relay.vercel.app';
+  const RELAY_QUEUE = 'https://thryd-browser-proxy.thryd-projector.workers.dev/api/relay';
   const RELAY_WAIT_MS = 6000;
   let relayEl = null, relayTimer = null, relayPollTimer = null, relayId = '', relayKey = '', relayActive = false, relayShownFor = '';
   let relayDownSince = 0;
@@ -365,31 +366,73 @@
   function relayPoll(id, key){
     clearTimeout(relayPollTimer);
     const started = Date.now();
+    let attempts = 0;
     const tick = async () => {
       if(!relayActive || relayId !== id || relayKey !== key) return;
       if(mirrorHealthy && shownMirror()){ relayMirrorLive(); return; }
       try {
-        const r = await fetch(RELAY + '/api/status?id=' + encodeURIComponent(id) + '&t=' + Date.now(), {cache:'no-store'});
+        // Read status directly from the Worker; use Vercel only if the Worker cannot be reached.
+        let r;
+        try {
+          r = await fetch(RELAY_QUEUE + '/status?id=' + encodeURIComponent(id), {cache:'no-store'});
+        } catch(e) {
+          if(!relayActive || relayId !== id || relayKey !== key) return;
+          r = await fetch(RELAY + '/api/status?id=' + encodeURIComponent(id), {cache:'no-store'});
+        }
         const d = await r.json();
-        if(!relayActive || relayId !== id) return;
+        if(!relayActive || relayId !== id || relayKey !== key) return;
         if(d && d.status === 'done' && d.result){ relayRender(d.result); return; }
         if(d && d.status === 'error'){
           relayMsg('the engine could not open this page', (d.result && d.result.error) || '');
           return;
         }
+        if(r.status === 404 || r.status === 400){
+          relayMsg('this page request has expired', 'open another address to retry · the live mirror keeps retrying');
+          return;
+        }
       } catch(e){}
-      if(Date.now() - started > 4 * 60 * 1000){ relayMsg('still waiting for the engine…', 'the live mirror keeps retrying'); }
-      relayPollTimer = setTimeout(tick, 3000);
+      if(!relayActive || relayId !== id || relayKey !== key) return;
+      const elapsed = Date.now() - started;
+      if(elapsed >= 30 * 60 * 1000){
+        relayMsg('still waiting for the engine…', 'stopped checking this request · open another address to retry');
+        return;
+      }
+      if(elapsed > 4 * 60 * 1000 && !warned){
+        warned = true;
+        relayMsg('still waiting for the engine…', 'the live mirror keeps retrying');
+      }
+      const delays = [3000, 4000, 5000, 7000, 10000, 15000];
+      let delay = attempts < delays.length ? delays[attempts] : (elapsed > 4 * 60 * 1000 ? 60000 : 20000);
+      if(document.hidden) delay = Math.max(delay, 60000);
+      attempts++;
+      relayPollTimer = setTimeout(tick, delay);
     };
-    relayPollTimer = setTimeout(tick, 1500);
+    let warned = false;
+    relayPollTimer = setTimeout(tick, 3000);
   }
-  async function relayEnqueue(action, url){
+  async function relayEnqueue(action, url, retry){
     const key = action + '|' + (url || '');
-    if(relayActive && relayKey === key && relayId) return;
+    if(!retry && relayActive && relayKey === key && relayId) return;
     relayActive = true;
     relayKey = key;
     relayId = '';
-    relayMsg('waking the engine…', url || '');
+    clearTimeout(relayPollTimer); relayPollTimer = null;
+    if(!retry) relayMsg('waking the engine…', url || '');
+    const attempt = retry || 0;
+    const again = (message, error) => {
+      if(!relayActive || relayKey !== key) return;
+      const delays = [15000, 60000, 180000];
+      if(error === 'daily_limit' || attempt >= delays.length){
+        relayMsg('the engine is unavailable right now', 'open another address to retry · the live mirror keeps retrying');
+        return;
+      }
+      relayMsg('waking the engine…', message);
+      relayPollTimer = setTimeout(() => {
+        if(!relayActive || relayKey !== key || relayId) return;
+        if(mirrorHealthy && shownMirror()){ relayMirrorLive(); return; }
+        relayEnqueue(action, url, attempt + 1);
+      }, delays[attempt]);
+    };
     try {
       const r = await fetch(RELAY + '/api/enqueue', {
         method: 'POST',
@@ -399,9 +442,9 @@
       const d = await r.json();
       if(!relayActive || relayKey !== key) return;
       if(d && d.ok && d.id){ relayId = d.id; relayPoll(d.id, key); }
-      else relayMsg('waking the engine…', 'relay busy, retrying');
+      else again('relay busy, retrying', d && d.error);
     } catch(e){
-      if(relayActive && relayKey === key) relayMsg('waking the engine…', 'relay unreachable, retrying');
+      again('relay unreachable, retrying', '');
     }
   }
   function relayCurrentTarget(){
