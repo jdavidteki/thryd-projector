@@ -966,23 +966,43 @@
     for(let i = texts.length - 1; i >= 0; i--){ const m = texts[i].match(CODE_PLAY_RE); if(m) return {n: +m[1], raw: m[0]}; }
     return null;
   }
+  // v796 (Jesuye 12:10 PM ET: "i've not heard any yoki stay up to one minute. these things should follow numbers from the world"):
+  // world numbers now set the length directly (8-75 s), so a 70-degree room can mean a 70-second song.
+  const PLAY_MIN = 8, PLAY_MAX = 75;
+  function foldSeconds(n){
+    n = Math.abs(Math.round(n));
+    if(n >= PLAY_MIN && n <= PLAY_MAX) return n;
+    if(n >= 1000 && n <= 2999) n = n % 100;                       // a year like 2027 -> 27
+    if(n > PLAY_MAX) n = PLAY_MIN + (n % (PLAY_MAX - PLAY_MIN + 1));
+    if(n < PLAY_MIN) n = PLAY_MIN + n * 3;                         // small counts stretch a little
+    return Math.max(PLAY_MIN, Math.min(PLAY_MAX, n));
+  }
+  function worldNumbers(g, weather){
+    const out = [];
+    const world = ((g && g.world) || []).map(String);
+    const tm = world.join(' ').match(/(?:temperature|temp)\w*\s*(?:\(|,|=)\s*[^,)]*?,?\s*(-?\d+(?:\.\d+)?)/i) || world.join(' ').match(/(-?\d+(?:\.\d+)?)\s*(?:°|degrees)/i);
+    if(tm) out.push({n:+tm[1], why:'temperature=' + tm[1]});
+    for(let i = world.length - 1; i >= 0 && out.length < 12; i--){
+      const ms = world[i].match(/-?\d+(?:\.\d+)?/g) || [];
+      ms.forEach(m => { const v = +m; if(isFinite(v) && v !== 0) out.push({n:v, why:'world number ' + m + ' (' + clip(world[i], 40) + ')'}); });
+    }
+    if(weather && weather.temp != null && isFinite(+weather.temp)) out.push({n:+weather.temp, why:'weather temp ' + weather.temp});
+    return out;
+  }
   function dbPlay(g, weather){
-    const world = ((g && g.world) || []).map(String).join(' ');
+    const nums = worldNumbers(g, weather);
+    if(nums.length){
+      const pick = nums[Math.min(nums.length - 1, Math.floor(rnd(nums.length)))];
+      const sec = foldSeconds(pick.n);
+      return {range:[sec, sec], why:pick.why + ' -> ' + sec + 's'};
+    }
     const mood = (g && g.mood) || {};
     const mv = k => Math.max(0, Math.min(1, +mood[k] || 0));
-    const tm = world.match(/(?:temperature|temp)\w*\s*(?:\(|,|=)\s*[^,)]*?,?\s*(-?\d+(?:\.\d+)?)/i) || world.match(/(-?\d+(?:\.\d+)?)\s*(?:°|degrees)/i);
-    if(tm){ const t = +tm[1]; if(isFinite(t)){ const k = Math.max(0, Math.min(1, (t - 10) / 30)); const mid = 28 - 13 * k; return {range:[Math.round(mid - 2), Math.round(mid + 2)], why:'temperature=' + t}; } }
     const sorrow = mv('sorrow'), joy = mv('joy') + mv('humour') + mv('energy'), tension = mv('tension');
-    if(sorrow > 0.3 || tension > 0.5) return {range:[23, 32], why:sorrow > 0.3 ? 'mood=grief/sorrow' : 'mood=tension'};
-    if(joy > 0.8) return {range:[13, 20], why:'mood=' + (mv('joy') >= mv('humour') && mv('joy') >= mv('energy') ? 'joy' : mv('energy') >= mv('humour') ? 'energy' : 'humour')};
-    if(weather && weather.mode && weather.mode !== 'calm'){
-      if(weather.mode === 'confetti') return {range:[15, 24], why:'weather=confetti'};
-      if(weather.mode === 'rain' || weather.mode === 'embers') return {range:[22, 30], why:'weather=' + weather.mode};
-    }
-    const wm = world.match(/\b(cold|warm|hot|cool)\w*\b/i);
-    if(wm){ const w = wm[1].toLowerCase(); return /cold|cool/.test(w) ? {range:[22, 29], why:'room=' + w} : {range:[14, 21], why:'room=' + w}; }
-    const nm = world.match(/\.set\(\s*['"]?[a-z_]+['"]?\s*,\s*['"]?(\d{1,3})['"]?\s*\)/i);
-    if(nm){ const n = +nm[1]; const mid = 13 + (n % 17); return {range:[mid - 1, mid + 1], why:'world number ' + n}; }
+    if(sorrow > 0.3 || tension > 0.5) return {range:[35, 70], why:sorrow > 0.3 ? 'mood=grief/sorrow' : 'mood=tension'};
+    if(joy > 0.8) return {range:[12, 28], why:'mood=joy'};
+    if(weather && weather.mode === 'confetti') return {range:[15, 35], why:'weather=confetti'};
+    if(weather && (weather.mode === 'rain' || weather.mode === 'embers')) return {range:[30, 65], why:'weather=' + weather.mode};
     return null;
   }
   function playLength(line, sig, section, g, philHit, weather){
@@ -993,16 +1013,18 @@
     };
     const randomPlay = (drawn, note) => {
       // Even crypto draw across 10-35 s, centred near 20 s, without piling up on any one length.
-      const seconds = 10 + Math.min(25, Math.floor(rnd(26)));
-      const why = note || 'crypto-random 10–35 s';
-      return {seconds, range:[10, 35], source:'random', drawn, why, text:'random: ' + why};
+      // Log-spread crypto draw 8-75 s: mostly around 20, sometimes past a minute.
+      const seconds = Math.round(PLAY_MIN * Math.pow(PLAY_MAX / PLAY_MIN, rnd(1)));
+      const why = note || 'crypto-random 8–75 s';
+      return {seconds, range:[PLAY_MIN, PLAY_MAX], source:'random', drawn, why, text:'random: ' + why};
     };
-    const drawn = ['line', 'db', 'code', 'random'][Math.min(3, Math.floor(rnd(4)))];
+    // World numbers lead (half the picks), then the line, typed code and pure chance.
+    const u = rnd(1); const drawn = u < 0.5 ? 'db' : u < 0.7 ? 'line' : u < 0.85 ? 'code' : 'random';
     let out = null;
     if(drawn === 'random') return randomPlay(drawn);
     if(drawn === 'code'){
       const t = typedPlay(g);
-      if(t && isFinite(t.n) && t.n > 0){ const n = Math.max(3, Math.min(120, t.n));
+      if(t && isFinite(t.n) && t.n > 0){ const n = Math.max(3, Math.min(180, t.n));
         return {seconds:n, range:[n, n], source:'code', drawn, why:'typed ' + t.raw, text:'code: ' + t.raw}; }
       return randomPlay(drawn, 'no typed yoki.play, so random');
     }
@@ -1015,8 +1037,8 @@
       const grief = GRIEF_RE.test(s) || sig.cry > 0 || sig.coffin > 0;
       const heavy = HEAVY_RE.test(s) || sig.dots > 0;
       const laugh = LAUGH_RE.test(s) || sig.laugh > 0;
-      if(grief || heavy) out = make('line', [25, 35], grief ? 'a grief line' : 'a heavy line');
-      else if(laugh || section === 'hook') out = make('line', [12, 18], laugh ? 'a laugh line' : 'the hook');
+      if(grief || heavy) out = make('line', grief ? [40, 75] : [30, 60], grief ? 'a grief line' : 'a heavy line');
+      else if(laugh || section === 'hook') out = make('line', [12, 25], laugh ? 'a laugh line' : 'the hook');
       else return randomPlay(drawn, 'the line suggests nothing, so random');
     }
     out.drawn = drawn;

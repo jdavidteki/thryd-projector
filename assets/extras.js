@@ -338,6 +338,7 @@ function ysecPlace(el){ const plan=el&&el._yplan; if(!plan||el._yplaced||!el.dur
   const d=+el.duration, [a,b]=YSEC_EDGE[plan.section]; let start=a*d, how='section start';
   const lt=ysecLyricAt(el, plan.lyric);
   if(lt!=null&&lt>=a*d-2&&lt<=b*d){ start=Math.max(a*d, lt-0.6); how='the lyric the archive steered toward'; }
+  if(start+plan.seconds>d&&d>plan.seconds){ start=Math.max(0,d-plan.seconds-1); how+=' (moved back so the full '+plan.seconds+'s fits)'; } // v796
   const end=Math.min(d, start+plan.seconds); // v794: play the chosen length, but never past the song's end
   plan.startAt=Math.round(start*10)/10; plan.endAt=Math.round(end*10)/10; plan.startHow=how; plan.playedSeconds=Math.round(end-start);
   el._yplaced=true;
