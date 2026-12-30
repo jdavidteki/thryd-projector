@@ -39952,7 +39952,8 @@
     "abeokutakodes.sheks",
     "play.awa",
     "temptation.acknowledge",
-    "mama.obi"
+    "mama.obi",
+    "dapo.tgt"
    ],
    "runs": [
     "run-606ed7",
@@ -39973,8 +39974,29 @@
     "emoji": "🚲",
     "at": "2026-11-29T14:36:36-05:00"
    },
-   "calls": 19,
+   "calls": 20,
    "titles": [
+    {
+     "title": "thryd.receives(dapo.tgt)",
+     "emoji": "🌵",
+     "arg": "dapo.tgt",
+     "run": "run-0e8c",
+     "job": "j28",
+     "tweets": [],
+     "consequence": "What just happened: In the dark yard you feel your way to the bench by the back gate, and the London visitor drops down beside you, finally awake.",
+     "consequence_job": "j29",
+     "resolved": "thryd.receives(what=dapotgt:Thing) from j28",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "dapotgt",
+       "from_run": "run-0e8c",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.receives(mama.obi)",
      "emoji": "🛸",
@@ -40132,32 +40154,6 @@
        "source": "pick"
       }
      ]
-    },
-    {
-     "title": "thryd.receives(ats.envelope)",
-     "emoji": "🔑",
-     "arg": "ats.envelope",
-     "run": "run-0bd7c0",
-     "job": "j15",
-     "tweets": [
-      {
-       "text": "#thryd - ok, i see this line eez",
-       "year": "2024"
-      }
-     ],
-     "consequence": "What just happened: You are the neighbour taking the bins down when the yard fills up again, and suddenly a lot is happening at once outside the hall.",
-     "consequence_job": "j16",
-     "resolved": "thryd.receives(what=adekunlegold:Thing) from j14",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "adekunlegold",
-       "from_run": "run-0bd7c0",
-       "from_job": "j14",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -40177,6 +40173,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "ticket.receives",
+     "title": "ticket.receives(dapo.tgt)",
+     "run": "run-0e8c",
+     "job": "j27",
+     "at": "2026-12-30T09:34:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.receives",
+     "title": "thryd.receives(mama.obi)",
+     "run": "run-0e8c",
+     "job": "j25",
+     "at": "2026-12-30T06:32:29-05:00",
+     "why": "same method"
+    },
+    {
      "id": "world.receives",
      "title": "world.receives(mama.obi)",
      "run": "run-0e8c",
@@ -40190,22 +40202,6 @@
      "run": "run-0e8c",
      "job": "j23",
      "at": "2026-12-29T12:47:14-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "enyf.receives",
-     "title": "enyf.receives(mama.obi)",
-     "run": "run-0e8c",
-     "job": "j22",
-     "at": "2026-12-29T12:29:43-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "rain.receives",
-     "title": "rain.receives(kazeem.crew)",
-     "run": "run-0e8c",
-     "job": "j21",
-     "at": "2026-12-29T12:02:57-05:00",
      "why": "same method"
     }
    ],
@@ -114945,12 +114941,12 @@
      "tweets": [],
      "consequence": "Dapo waves a printed ticket at you, the one he finally got for tonight, while Yorubabbbygehinny hands out cold malt to whoever is nearest.",
      "consequence_job": "j28",
-     "resolved": "ticket.receives(what=dapotgt:Thing) from j27",
+     "resolved": "ticket.receives(what=skepta:Thing) from j27",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "dapotgt",
+       "instance": "skepta",
        "from_run": "run-0e8c",
        "from_job": "j27",
        "source": "pick"
@@ -115009,6 +115005,285 @@
    ],
    "faded": false,
    "last_run": "run-0e8c"
+  },
+  "thryd.rest": {
+   "object": "thryd",
+   "method": "rest",
+   "args": [
+    "substatiating"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j28",
+    "card": "w28",
+    "title": "thryd.rest(substatiating)",
+    "emoji": "🌋",
+    "at": "2026-12-30T09:40:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.rest(substatiating)",
+     "emoji": "🌋",
+     "arg": "substatiating",
+     "run": "run-0e8c",
+     "job": "j28",
+     "tweets": [],
+     "consequence": "What just happened: In the dark yard you feel your way to the bench by the back gate, and the London visitor drops down beside you, finally awake.",
+     "consequence_job": "j29",
+     "resolved": "thryd.rest(what=substatiating:Thing) from j28",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "substatiating",
+       "from_run": "run-0e8c",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "substatiating",
+      "first_run": "run-0e8c",
+      "first_job": "j28"
+     }
+    ],
+    "text": "rest(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "dapo.rest",
+     "title": "dapo.rest(babe)",
+     "run": "run-0e8c",
+     "job": "j27",
+     "at": "2026-12-30T09:34:15-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "man.rest",
+     "title": "man.rest(anyway)",
+     "run": "run-6fb0c0",
+     "job": "j105",
+     "at": "2026-12-29T03:44:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "abeokutakodes.rest",
+     "title": "abeokutakodes.rest(ive)",
+     "run": "run-6fb0c0",
+     "job": "j104",
+     "at": "2026-12-29T03:17:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.rest",
+     "title": "temptation.rest(rachel)",
+     "run": "run-6fb0c0",
+     "job": "j103",
+     "at": "2026-12-29T02:52:22-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "uncle.hears": {
+   "object": "uncle",
+   "method": "hears",
+   "args": [
+    "dapo"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j28",
+    "card": "w28",
+    "title": "uncle.hears(dapo)",
+    "emoji": "🏝️",
+    "at": "2026-12-30T09:40:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "uncle.hears(dapo)",
+     "emoji": "🏝️",
+     "arg": "dapo",
+     "run": "run-0e8c",
+     "job": "j28",
+     "tweets": [],
+     "consequence": "Dapo's phone torch is the only light in the yard, and he swings it around until it lands on his ticket again, as if checking it has not vanished with the power.",
+     "consequence_job": "j29",
+     "resolved": "uncle.hears(who=dapo:Person) from j28",
+     "injected": [
+      {
+       "param": "who",
+       "class": "Person",
+       "instance": "dapo",
+       "from_run": "run-0e8c",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "who",
+      "class": "Person",
+      "default": "dapo",
+      "first_run": "run-175d",
+      "first_job": "j12"
+     }
+    ],
+    "text": "hears(who: Person)"
+   },
+   "receiver_class": "Person",
+   "prior": [
+    {
+     "id": "abeokutakodes.hears",
+     "title": "abeokutakodes.hears(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j105",
+     "at": "2026-12-29T03:44:58-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.hears",
+     "title": "temptation.hears(abeokutakodes)",
+     "run": "run-6fb0c0",
+     "job": "j104",
+     "at": "2026-12-29T03:17:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "temptation.hears",
+     "title": "temptation.hears(seniorgehs)",
+     "run": "run-6fb0c0",
+     "job": "j91",
+     "at": "2026-12-28T23:15:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "oyinboman.hears",
+     "title": "oyinboman.hears(temptation)",
+     "run": "run-6fb0c0",
+     "job": "j84",
+     "at": "2026-12-28T10:52:01-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "yvsfdl.laugh": {
+   "object": "yvsfdl",
+   "method": "laugh",
+   "args": [
+    "laughter"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j28",
+    "card": "w28",
+    "title": "yvsfdl.laugh(laughter)",
+    "emoji": "🌾",
+    "at": "2026-12-30T09:40:10-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "yvsfdl.laugh(laughter)",
+     "emoji": "🌾",
+     "arg": "laughter",
+     "run": "run-0e8c",
+     "job": "j28",
+     "tweets": [],
+     "consequence": "What just happened: In the dark yard you feel your way to the bench by the back gate, and the London visitor drops down beside you, finally awake.",
+     "consequence_job": "j29",
+     "resolved": "yvsfdl.laugh(what=dapotgt:Thing) from j28",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "dapotgt",
+       "from_run": "run-0e8c",
+       "from_job": "j28",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "laughter",
+      "first_run": "run-0e8c",
+      "first_job": "j28"
+     }
+    ],
+    "text": "laugh(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "light.laugh",
+     "title": "light.laugh(till)",
+     "run": "run-0e8c",
+     "job": "j26",
+     "at": "2026-12-30T06:35:06-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "kazeem.laugh",
+     "title": "kazeem.laugh(sugar)",
+     "run": "run-0e8c",
+     "job": "j20",
+     "at": "2026-12-29T11:53:39-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "marisol.laugh",
+     "title": "marisol.laugh(bank)",
+     "run": "run-5a58c4",
+     "job": "j59",
+     "at": "2026-11-24T18:44:48-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "calla.laugh",
+     "title": "calla.laugh(crowd)",
+     "run": "run-5a58c4",
+     "job": "j38",
+     "at": "2026-11-24T00:34:37-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -120017,10 +120292,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "bowl.give",
-   "bowl.iscrying",
    "person.rest",
-   "cup.setname"
+   "cup.setname",
+   "bowl.give",
+   "bowl.iscrying"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -120038,10 +120313,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
+   "person.rest",
    "cooler_subject_third.hears",
    "bowl.give",
-   "bowl.iscrying",
-   "person.rest"
+   "bowl.iscrying"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -121495,9 +121770,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -122609,6 +122884,7 @@
    "thryd.remembers",
    "thryd.catch",
    "thryd.hears",
+   "thryd.rest",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -122712,9 +122988,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -122760,7 +123036,8 @@
   ],
   "uncle": [
    "uncle.give",
-   "uncle.set"
+   "uncle.set",
+   "uncle.hears"
   ],
   "uncle_will_smith_figure": [
    "person.rest"
@@ -123024,7 +123301,8 @@
    "yuwa.set"
   ],
   "yvsfdl": [
-   "yvsfdl.receives"
+   "yvsfdl.receives",
+   "yvsfdl.laugh"
   ],
   "zuzu": [
    "zuzu.interactwith",
@@ -126816,6 +127094,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "yvsfdl.laugh",
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -129114,6 +129395,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "yvsfdl.laugh",
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -150768,6 +151052,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "yvsfdl.laugh",
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -151246,6 +151533,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "yvsfdl.laugh",
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -151631,6 +151921,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "yvsfdl.laugh",
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -151737,6 +152030,9 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "yvsfdl.laugh",
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -163970,6 +164266,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "uncle.hears",
+     "thryd.rest",
      "ticket.receives",
      "dapo.rest",
      "light.laugh",
@@ -164289,7 +164587,10 @@
     "amazon.set",
     "light.laugh",
     "dapo.rest",
-    "ticket.receives"
+    "ticket.receives",
+    "thryd.rest",
+    "uncle.hears",
+    "yvsfdl.laugh"
    ]
   },
   "run-10dc": {
@@ -170762,7 +171063,10 @@
     "amazon.set",
     "light.laugh",
     "dapo.rest",
-    "ticket.receives"
+    "ticket.receives",
+    "thryd.rest",
+    "uncle.hears",
+    "yvsfdl.laugh"
    ],
    "runs": [
     "run-0e8c",
@@ -176831,6 +177135,7 @@
    "thryd.remembers",
    "thryd.catch",
    "thryd.hears",
+   "thryd.rest",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -176945,7 +177250,8 @@
   ],
   "uncle": [
    "uncle.give",
-   "uncle.set"
+   "uncle.set",
+   "uncle.hears"
   ],
   "understand": [
    "understand.now"
@@ -177130,7 +177436,8 @@
    "yuwa.set"
   ],
   "yvsfdl": [
-   "yvsfdl.receives"
+   "yvsfdl.receives",
+   "yvsfdl.laugh"
   ],
   "zuzu": [
    "zuzu.interactwith",
@@ -178930,6 +179237,7 @@
    "thryd",
    "ticket",
    "tyg",
+   "uncle",
    "water",
    "world",
    "yvsfdl"
@@ -178964,5 +179272,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-30T09:39:35-05:00"
+ "updated": "2026-12-30T09:40:36-05:00"
 }

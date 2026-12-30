@@ -1,36 +1,44 @@
 {
  "v": 1,
- "generated": "2026-12-30T09:38:36-05:00",
+ "generated": "2026-12-30T09:40:39-05:00",
  "active_run": "run-0e8c",
  "world_now": {
   "run-6fb0c0": "2020-02-15T12:00"
  },
  "note": "prophecy events for the projector (thryd-db/prophecies.py). test:true events never play for viewers.",
- "events": [],
- "pending": [
+ "events": [
   {
+   "id": "452a1ba9278e",
+   "type": "prophecy_fulfilled",
    "run": "run-0e8c",
-   "id": "t3",
-   "raw": "after(2 jobs).if(burna.activity != 'sleeping').then(burna.laugh('[[yvsfdl]]'))",
-   "status": "waiting",
-   "author": "world",
+   "via": "trigger_fired",
+   "prophecy": "after(2 jobs).if(burna.activity != 'sleeping').then(burna.laugh('[[yvsfdl]]'))",
+   "prophecy_kind": "world_trigger",
    "citation": {
     "line": "[[yvsfdl]] — he always knows how to make me laff",
     "kind": "medium",
     "source": "https://notnotnotnotyn.medium.com/1117-unc-status-1807dafe6f98",
     "title": "1117. unc status"
    },
-   "armed_world": null,
-   "due_world": null,
-   "due_job_n": 28,
-   "armed_job_n": 26,
+   "changed": {
+    "key": "trigger t3",
+    "old": "waiting",
+    "new": "fired: burna.laugh('[[yvsfdl]]')"
+   },
+   "world_time": "Wed 30 Dec 2026 09:40",
+   "world_time_source": "world tick clock",
    "near": {
     "label": "burna",
     "kind": "object",
     "location": null
    },
-   "note": "condition held; waiting 2 jobs"
-  },
+   "card": "j27",
+   "detail": "the wait ended and 2 jobs passed, then burna.activity != 'sleeping' held: burna.laugh('[[yvsfdl]]') happened · author: world // ⟵ \"[[yvsfdl]] — he always knows how to make me laff\" — https://notnotnotnotyn.medium.com/1117-unc-status-1807dafe6f98",
+   "at": "2026-12-30T09:40:21-05:00",
+   "source_at": "2026-12-30T09:40:20-05:00"
+  }
+ ],
+ "pending": [
   {
    "run": "run-6fb0c0",
    "id": "t1",
@@ -106,7 +114,7 @@
   "runs": [
    {
     "run": "run-0e8c",
-    "prophecies": 5,
+    "prophecies": 7,
     "triggers": 3,
     "objects": 576
    },
@@ -131,7 +139,7 @@
   "counts": {
    "tense": 0,
    "sad": 1,
-   "joy": 3
+   "joy": 2
   },
   "spice_avg": 1.5,
   "agendas": 2,
@@ -163,7 +171,7 @@
    "m": 30,
    "seated": 30,
    "progress": 1.0,
-   "gap_ratio": 0.171,
+   "gap_ratio": 0.179,
    "near_hold": true
   },
   "run-175d": {
