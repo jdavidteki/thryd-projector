@@ -937,23 +937,6 @@
     }
     return {w, why};
   }
-  function lengthRange(sig, section, philHit){
-    let lo = 30, hi = 62;
-    if(sig.words <= 4){ lo -= 8; hi -= 14; }
-    else if(sig.words >= 14){ lo += 8; hi += 18; }
-    if(sig.dots){ lo += 6; hi += 12; }
-    if(sig.cry || sig.laugh || sig.coffin){ hi += 8; }
-    if(sig.bang){ hi -= 4; }
-    if(section === 'hook'){ lo += 4; hi += 6; }
-    if(section === 'intro'){ lo -= 4; hi -= 8; }
-    if(section === 'outro'){ hi -= 6; }
-    if(sig.energy > 0.5 || sig.spice > 0.8){ hi -= 4; }
-    if(sig.sorrow > 0.3){ lo += 4; hi += 8; }
-    const lean = philHit && philHit.theme && PHIL_LEAN[philHit.theme.id];
-    if(lean && lean.len){ lo += lean.len / 2; hi += lean.len; }
-    lo = Math.max(16, Math.min(60, lo)); hi = Math.max(lo + 8, Math.min(95, hi));
-    return [Math.round(lo), Math.round(hi)];
-  }
   function pickWeighted(w){
     let total = 0; SECTIONS.forEach(k => { total += Math.max(0, w[k]); });
     let x = rnd(total);
@@ -961,81 +944,83 @@
     return 'verse';
   }
 
-  // The gap after the section, before the next song (Jesuye 10:01 AM ET): the seated line or archive sets it. Short after a hook
-  // or a laugh line (about 8-14 s), long after a heavy or grief line (about 25-35 s), 20 s by default (small jitter, 19-21 s).
-  // A small crypto jitter inside the range keeps it from feeling patterned. why.play.gap records the choice.
   const GRIEF_RE = /\b(grief|grieve|grieving|cry|crying|cried|tears?|sad|sorrow|pain|hurt|die|died|dead|death|funeral|lost|loss|lonely|alone|miss|missing|broken|heartbreak|goodbye|mourn|grave|bury|buried|rip)\b/i;
   const HEAVY_RE = /\b(heavy|fear|afraid|scared|danger|war|fight|blood|prison|suffer|suffering|trauma|pray|prayer|god|amen|silence|quiet)\b/i;
   const LAUGH_RE = /\b(lol|lmao|haha+|hahaha|laugh|laughing|laughter|funny|joke|jokes|chuckle|giggle|yeye)\b|😂|🤣|😆/i;
-  // v793 gap sources (Jesuye 10:03 AM ET: "the 20 seconds can come from the code or db or random. not just always 20").
-  // Each gap's source is drawn at random among: (a) the archive line, (b) world state (mood, archive weather, a temperature or a
-  // number in the agenda's world code), (c) typed code (yoki.gap = N, yoki_gap = N, yoki.gap(N) in the agenda's world lines or
-  // data/agenda_cmds.json), (d) pure crypto-random 5-40 s. A source with nothing to say falls back to random, never a fixed 20.
+  // v794 play-length sources (Jesuye 10:03 AM ET: "the 20 seconds can come from the code or db or random. not just always 20";
+  // 10:20 AM ET: "no gaps! the 20s is for how long it should play before the next one"). Each pick draws its source at random among:
+  // (a) the archive line, (b) world state, (c) typed code yoki.play = N / yoki_play / yoki.play(N) (yoki.gap accepted as an alias),
+  // (d) pure crypto-random about 10-35 s. A source with nothing to say falls back to random, never a fixed 20.
   let typedCmds = null, typedAt = 0;
   function loadTyped(){
     if(typedAt && Date.now() - typedAt < 60000) return Promise.resolve(typedCmds);
     return timedFetch('data/agenda_cmds.json?t=' + Date.now(), 1500).then(d => { typedAt = Date.now(); if(d) typedCmds = d; return typedCmds; });
   }
-  const CODE_GAP_RE = /(?:yoki\s*[._]\s*gap|yoki_gap)\s*(?:=|\(|:)\s*['"]?(\d+(?:\.\d+)?)/i;
-  function typedGap(g){
+  const CODE_PLAY_RE = /yoki\s*[._]\s*(?:play|gap)\s*(?:=|\(|:)\s*['"]?(\d+(?:\.\d+)?)/i;
+  function typedPlay(g){
     const texts = ((g && g.world) || []).map(String).concat(((g && g.lines) || []).map(l => String(l.line || '')));
     try{
       const calls = typedCmds && Array.isArray(typedCmds.calls) ? typedCmds.calls : [];
       calls.forEach(c => { if(c && (!c.run || !g || c.run === g.run)) texts.push(String(c.cmd || c.code || c.text || c.raw || '')); });
     }catch(e){}
-    for(let i = texts.length - 1; i >= 0; i--){ const m = texts[i].match(CODE_GAP_RE); if(m) return {n: +m[1], raw: m[0]}; }
+    for(let i = texts.length - 1; i >= 0; i--){ const m = texts[i].match(CODE_PLAY_RE); if(m) return {n: +m[1], raw: m[0]}; }
     return null;
   }
-  function dbGap(g, weather){
+  function dbPlay(g, weather){
     const world = ((g && g.world) || []).map(String).join(' ');
     const mood = (g && g.mood) || {};
     const mv = k => Math.max(0, Math.min(1, +mood[k] || 0));
     const tm = world.match(/(?:temperature|temp)\w*\s*(?:\(|,|=)\s*[^,)]*?,?\s*(-?\d+(?:\.\d+)?)/i) || world.match(/(-?\d+(?:\.\d+)?)\s*(?:°|degrees)/i);
-    if(tm){ const t = +tm[1]; if(isFinite(t)){ const k = Math.max(0, Math.min(1, (t - 10) / 30)); const mid = 34 - 24 * k; return {range:[mid - 2, mid + 2], why:'temperature=' + t}; } }
+    if(tm){ const t = +tm[1]; if(isFinite(t)){ const k = Math.max(0, Math.min(1, (t - 10) / 30)); const mid = 28 - 13 * k; return {range:[Math.round(mid - 2), Math.round(mid + 2)], why:'temperature=' + t}; } }
     const sorrow = mv('sorrow'), joy = mv('joy') + mv('humour') + mv('energy'), tension = mv('tension');
-    if(sorrow > 0.3 || tension > 0.5) return {range:[25, 35], why:'mood=' + (sorrow > 0.3 ? 'grief/sorrow ' + sorrow.toFixed(2) : 'tension ' + tension.toFixed(2))};
-    if(joy > 0.8) return {range:[8, 14], why:'mood=joy/energy ' + joy.toFixed(2)};
+    if(sorrow > 0.3 || tension > 0.5) return {range:[23, 32], why:sorrow > 0.3 ? 'mood=grief/sorrow' : 'mood=tension'};
+    if(joy > 0.8) return {range:[13, 20], why:'mood=' + (mv('joy') >= mv('humour') && mv('joy') >= mv('energy') ? 'joy' : mv('energy') >= mv('humour') ? 'energy' : 'humour')};
     if(weather && weather.mode && weather.mode !== 'calm'){
-      if(weather.mode === 'confetti') return {range:[8, 14], why:'weather=confetti'};
-      if(weather.mode === 'rain' || weather.mode === 'embers') return {range:[24, 32], why:'weather=' + weather.mode};
+      if(weather.mode === 'confetti') return {range:[15, 24], why:'weather=confetti'};
+      if(weather.mode === 'rain' || weather.mode === 'embers') return {range:[22, 30], why:'weather=' + weather.mode};
     }
     const wm = world.match(/\b(cold|warm|hot|cool)\w*\b/i);
-    if(wm){ const w = wm[1].toLowerCase(); return /cold|cool/.test(w) ? {range:[24, 32], why:'room=' + w} : {range:[9, 15], why:'room=' + w}; }
+    if(wm){ const w = wm[1].toLowerCase(); return /cold|cool/.test(w) ? {range:[22, 29], why:'room=' + w} : {range:[14, 21], why:'room=' + w}; }
     const nm = world.match(/\.set\(\s*['"]?[a-z_]+['"]?\s*,\s*['"]?(\d{1,3})['"]?\s*\)/i);
-    if(nm){ const n = +nm[1]; const mid = 6 + (n % 33); return {range:[mid - 1.5, mid + 1.5], why:'world number ' + n}; }
+    if(nm){ const n = +nm[1]; const mid = 13 + (n % 17); return {range:[mid - 1, mid + 1], why:'world number ' + n}; }
     return null;
   }
-  function gapPlan(line, sig, section, g, philHit, weather){
+  function playLength(line, sig, section, g, philHit, weather){
     const s = String(line || '');
-    const jitter = r => Math.round((r[0] + rnd(r[1] - r[0])) * 10) / 10;
-    const randomGap = note => { const seconds = Math.round((5 + rnd(35)) * 10) / 10; return {seconds, range:[5, 40], source:'random', why:note || 'crypto-random 5–40 s',
-      text:'gap ' + seconds + 's · random' + (note ? ': ' + note : '')}; };
-    const order = ['line', 'db', 'code', 'random'];
-    const source = order[Math.floor(rnd(4))];
-    if(source === 'random') return randomGap();
-    if(source === 'code'){
-      const t = typedGap(g);
-      if(t && isFinite(t.n)){ const n = Math.max(3, Math.min(60, t.n)); const seconds = Math.round(n * 10) / 10;
-        return {seconds, range:[n, n], source:'code', why:'typed ' + t.raw, text:'gap ' + seconds + 's · code: ' + t.raw}; }
-      return randomGap('no typed yoki.gap, so random');
+    const make = (source, range, why, extra) => {
+      const seconds = Math.round(range[0] + rnd(range[1] - range[0]));
+      return Object.assign({seconds, range, source, why, text:source + ': ' + why}, extra || {});
+    };
+    const randomPlay = (drawn, note) => {
+      // Even crypto draw across 10-35 s, centred near 20 s, without piling up on any one length.
+      const seconds = 10 + Math.min(25, Math.floor(rnd(26)));
+      const why = note || 'crypto-random 10–35 s';
+      return {seconds, range:[10, 35], source:'random', drawn, why, text:'random: ' + why};
+    };
+    const drawn = ['line', 'db', 'code', 'random'][Math.min(3, Math.floor(rnd(4)))];
+    let out = null;
+    if(drawn === 'random') return randomPlay(drawn);
+    if(drawn === 'code'){
+      const t = typedPlay(g);
+      if(t && isFinite(t.n) && t.n > 0){ const n = Math.max(3, Math.min(120, t.n));
+        return {seconds:n, range:[n, n], source:'code', drawn, why:'typed ' + t.raw, text:'code: ' + t.raw}; }
+      return randomPlay(drawn, 'no typed yoki.play, so random');
     }
-    if(source === 'db'){
-      const d = dbGap(g, weather);
-      if(d){ const seconds = jitter(d.range); return {seconds, range:d.range.map(x => Math.round(x * 10) / 10), source:'db', why:d.why, text:'gap ' + seconds + 's · db: ' + d.why}; }
-      return randomGap('world state says nothing, so random');
+    if(drawn === 'db'){
+      const d = dbPlay(g, weather);
+      if(!d) return randomPlay(drawn, 'world state says nothing, so random');
+      out = make('db', d.range, d.why);
+    }else{
+      // The line source reads the seated line itself; the drawn section is part of what the archive chose.
+      const grief = GRIEF_RE.test(s) || sig.cry > 0 || sig.coffin > 0;
+      const heavy = HEAVY_RE.test(s) || sig.dots > 0;
+      const laugh = LAUGH_RE.test(s) || sig.laugh > 0;
+      if(grief || heavy) out = make('line', [25, 35], grief ? 'a grief line' : 'a heavy line');
+      else if(laugh || section === 'hook') out = make('line', [12, 18], laugh ? 'a laugh line' : 'the hook');
+      else return randomPlay(drawn, 'the line suggests nothing, so random');
     }
-    const grief = GRIEF_RE.test(s) || sig.cry > 0 || sig.coffin > 0 || sig.sorrow > 0.4;
-    const heavy = HEAVY_RE.test(s) || sig.dots > 0 || (sig.tension > 0.5 && sig.joy < 0.3);
-    const laugh = LAUGH_RE.test(s) || sig.laugh > 0 || sig.humour > 0.5;
-    const pt = philHit && philHit.theme ? ((philHit.theme.mood || '') + ' ' + (philHit.theme.id || '')).toLowerCase() : '';
-    let range, why;
-    if(grief || heavy || /heartbreak|grief|endurance/.test(pt)){
-      range = [25, 35]; why = grief ? 'a grief line' : heavy ? 'a heavy line' : 'the ' + philHit.theme.name + ' belief';
-    }else if(laugh || section === 'hook' || /celebration/.test(pt)){
-      range = [8, 14]; why = laugh ? 'a laugh line' : section === 'hook' ? 'the hook' : 'the celebration belief';
-    }else return randomGap('the line suggests nothing, so random');
-    const seconds = jitter(range);
-    return {seconds, range, source:'line', why, text:'gap ' + seconds + 's · line: ' + why + ' (' + range[0] + '–' + range[1] + ' s)'};
+    out.drawn = drawn;
+    return out;
   }
   function archivePlan(g, called, song, weather){
     const line = called ? called.line : '';
@@ -1043,15 +1028,14 @@
     const philHit = philosophyFor(Object.assign({}, g, {_called: line}), song);
     const sw = sectionWeights(sig, philHit, weather);
     const section = pickWeighted(sw.w);
-    const range = lengthRange(sig, section, philHit);
-    const seconds = Math.round(range[0] + rnd(range[1] - range[0]));
-    const gap = gapPlan(line, sig, section, g, philHit, weather);
+    const length = playLength(line, sig, section, g, philHit, weather);
+    const range = length.range, seconds = length.seconds;
     const loud = !!((sig.cry || sig.laugh || sig.coffin || sig.bang || sig.fire) && section === 'hook');
     const total = SECTIONS.reduce((a, k) => a + sw.w[k], 0);
     const short = line.length > 48 ? line.slice(0, 46).trim() + '…' : line;
     const reasons = sw.why.length ? sw.why.join(', ') : 'no strong signal';
-    const text = 'line “' + short + '” → ' + 'the ' + section + ', ' + seconds + 's (' + reasons + '; drew ' + section + ' at ' + Math.round(100 * sw.w[section] / total) + '% of the weight, ' + seconds + 's inside ' + range[0] + '–' + range[1] + 's) · ' + gap.text;
-    return {section, seconds, range, gap, lyric: '', startFrac: SECTION_AT[section], loud, line, reasons: sw.why,
+    const text = 'line “' + short + '” → the ' + section + ', ' + seconds + 's · ' + length.text + ' (' + reasons + ')';
+    return {section, seconds, range, lengthSource:length.source, lengthDrawn:length.drawn, lengthWhy:length.why, lyric: '', startFrac: SECTION_AT[section], loud, line, reasons: sw.why,
       weights: Object.fromEntries(SECTIONS.map(k => [k, Math.round(100 * sw.w[k] / total) / 100])),
       philosophy: philHit && philHit.theme ? {world: philHit.world, belief: philHit.theme.name, tension: philHit.theme.tension || ''} : undefined,
       weather: weather && weather.mode || undefined, text};

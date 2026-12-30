@@ -242,7 +242,7 @@ function wireMedia(a){ if(!a||a._wired||!a.addEventListener) return a; a._wired=
   a.addEventListener('playing',()=>{ if(a!==au) return; tries=0; yfail=0; if(isClipMode()){talkFails=0; talkBurst=0;} if(want){muted=false; show(); setCredit(); setSession();}});
   a.addEventListener('ended',()=>{ if(!want||waitTap) return; if(TYT.on&&isClipMode()){ if(a!==au) return; return ytShadowNext(); }
     if(mode==='yoki'){ if(a!==au){ yokiDrop(a); return; } if(yFading) return;
-      if(a._yplan&&!a._ygapDone){ ysecBeginGap(a); return; } if(yGap) return;
+      if(a._yplan){ if(!a._yended) ysecNext(a); return; }
       if(document.hidden){ if(yokiAdoptSync()) return; nextSong(false); } else nextSong(false,{fadeIn:true}); }
     else if(isClipMode()){ if(a!==au) return; if(document.hidden){ if(talkAdoptSync(null,'hidden ended')) return; } talkNext(false); } else if(a===au) retry(); });
   a.addEventListener('error',()=>{ if(!want||waitTap) return; if(!(a.src||(a.getAttribute&&a.getAttribute('src')))) return;
@@ -287,7 +287,7 @@ function pick(){ if(!ylist||!ylist.length) return null;
 function parseLrc(t){ const out=[]; String(t||'').split('\n').forEach(l=>{ const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/); if(m){ const x=m[3].trim(); out.push([+m[1]*60+ +m[2], x.length>90?x.slice(0,88)+'…':x]); } });
   return out.sort((a,b)=>a[0]-b[0]); }
 function yokiLyricSrc(){ if(yFading&&yPrev&&yPrev!==au&&!yPrev.ended&&!yPrev.paused){ const pv=+(yPrev.volume||0), iv=+(au&&au.volume||0); if(pv>iv) return yPrev; } return au; }
-function yokiPaintLyrics(from){ if(!lyr||mode!=='yoki') return; if(yGap) return; const src=from||yokiLyricSrc(); if(!src){ lyr.textContent=''; lyr.className='off'; return; }
+function yokiPaintLyrics(from){ if(!lyr||mode!=='yoki') return; const src=from||yokiLyricSrc(); if(!src){ lyr.textContent=''; lyr.className='off'; return; }
   const lines=src._ylrc||[]; const t=+src.currentTime||0; let cur=''; for(let i=0;i<lines.length&&lines[i][0]<=t+.2;i++) cur=lines[i][1];
   if(lyr.textContent!==cur){ lyr.textContent=cur; lyr.className=cur?'':'off'; } }
 function loadLrc(s, el){ const target=el||au; if(!s||!s.lrc){ if(target) target._ylrc=[]; if(!yokiLyricSrc()||target===yokiLyricSrc()){ ylrc=[]; yokiPaintLyrics(target); } return; }
@@ -319,15 +319,15 @@ function setSession(){ try{ if(LAYER) return; const ms=typeof navigator!=='undef
       ms.setActionHandler('previoustrack', ()=>{ if(au&&mode==='yoki'){ try{au.currentTime=0; const p=au.play(); if(p&&p.catch)p.catch(()=>{}); }catch(e){} } }); }
   }catch(e){} }
 function yokiDrop(a){ if(!a) return; try{ a.pause(); if(a.removeAttribute) a.removeAttribute('src'); }catch(e){} if(a===yNext) yNext=null; if(a===yPrev) yPrev=null; }
-function yokiClear(){ ysecClearGap(); yFading=false; yNextSong=null; yNextWhy=null; yPrepTok++; if(yNext&&yNext!==au) yokiDrop(yNext); if(yPrev&&yPrev!==au) yokiDrop(yPrev); yNext=null; yPrev=null; }
-// ---------- v793 archive sections + gap (Jesuye 30 Dec 2026 9:59 / 10:01 AM ET) ----------
-// Each yoki pick plays only the archive-chosen section (why.play from yoki_dj.js) for the archive-chosen length, fades out,
-// then the room is quiet for the archive-chosen gap (why.play.gap) before the next song starts. The lyric the archive steered
-// toward (why.line) is used as the start when it falls inside the chosen section (from the song's LRC timing).
-// ?yokisections=0 turns this off (songs play in full, back to back, as before).
+function yokiClear(){ yFading=false; yNextSong=null; yNextWhy=null; yPrepTok++; if(yNext&&yNext!==au) yokiDrop(yNext); if(yPrev&&yPrev!==au) yokiDrop(yPrev); yNext=null; yPrev=null; }
+// ---------- v794 archive sections (Jesuye 30 Dec 2026 10:20 AM ET: "no gaps! the 20s is for how long it should play before the next one") ----------
+// Each yoki pick starts at the archive-chosen section (why.play from yoki_dj.js) and plays for the archive-chosen length.
+// Then the next song starts right away, with a short crossfade (1 s or less). The lyric the archive steered toward (why.line)
+// is used as the start when it falls inside the chosen section (from the song's LRC timing).
+// ?yokisections=0 turns this off (songs play in full, as before).
 const YSEC_ON=!/(?:^|[?&])yokisections=0(?:&|$)/.test(location.search);
 const YSEC_EDGE={intro:[0,0.12], verse:[0.12,0.36], hook:[0.36,0.66], bridge:[0.66,0.85], outro:[0.85,1]};
-let yGap=null, yGapTick=0, yCurWhy=null;
+let yPrevSongForCrowd=null;
 function ysecEmit(name, detail){ try{ dispatchEvent(new CustomEvent(name,{detail})); }catch(e){}
   try{ if(LAYER&&parent&&parent!==window) parent.dispatchEvent(new CustomEvent(name,{detail})); }catch(e){} }
 function ysecPlan(why){ const p=why&&why.play; return YSEC_ON&&p&&p.section&&YSEC_EDGE[p.section]?p:null; }
@@ -338,18 +338,18 @@ function ysecPlace(el){ const plan=el&&el._yplan; if(!plan||el._yplaced||!el.dur
   const d=+el.duration, [a,b]=YSEC_EDGE[plan.section]; let start=a*d, how='section start';
   const lt=ysecLyricAt(el, plan.lyric);
   if(lt!=null&&lt>=a*d-2&&lt<=b*d){ start=Math.max(a*d, lt-0.6); how='the lyric the archive steered toward'; }
-  let end=Math.min(d, start+plan.seconds);
-  const secEnd=b*d;
-  if(plan.section!=='outro'&&secEnd>start+8&&end>secEnd) end=secEnd; // stay inside the chosen section
-  if(end-start<8) end=Math.min(d, start+8);
+  const end=Math.min(d, start+plan.seconds); // v794: play the chosen length, but never past the song's end
   plan.startAt=Math.round(start*10)/10; plan.endAt=Math.round(end*10)/10; plan.startHow=how; plan.playedSeconds=Math.round(end-start);
   el._yplaced=true;
   if(!(el._yresume>1)){ try{ el.currentTime=start; }catch(e){} }
   try{ yokiPaintLyrics(el); }catch(e){}
-  ysecEmit('thryd-yoki-section',{id:el._yokiSong&&el._yokiSong.id, plan:{section:plan.section, seconds:plan.playedSeconds, startAt:plan.startAt, loud:!!plan.loud, line:plan.line||'', gap:plan.gap||null}});
+  ysecEmit('thryd-yoki-section',{id:el._yokiSong&&el._yokiSong.id, plan:{section:plan.section, seconds:plan.playedSeconds, startAt:plan.startAt, loud:!!plan.loud, line:plan.line||''}});
 }
-function ysecAttach(el, why, resume){ if(!el) return; const plan=ysecPlan(why); yCurWhy=why||yCurWhy;
-  el._yplan=plan?Object.assign({},plan,{gap:plan.gap?Object.assign({},plan.gap):null}):null; el._yplaced=false; el._yresume=resume||0; el._ygapDone=false;
+function ysecAttach(el, why, resume){ if(!el) return; const plan=ysecPlan(why);
+  el._yplan=plan?Object.assign({},plan):null; el._yplaced=false; el._yresume=resume||0; el._yended=false; el._yEndedAt=0;
+  const prev=yPrevSongForCrowd;
+  yPrevSongForCrowd={id:ysong&&ysong.id, line:(plan&&plan.line)||'', section:plan?plan.section:''};
+  if(prev) ysecEmit('thryd-yoki-song-change',{id:ysong&&ysong.id, previous:prev, plan:{section:plan?plan.section:'', line:(plan&&plan.line)||''}});
   if(!plan) return;
   const go=()=>ysecPlace(el);
   if(el.readyState>=1) go(); else el.addEventListener('loadedmetadata', go, {once:true});
@@ -361,28 +361,29 @@ function ysecAttach(el, why, resume){ if(!el) return; const plan=ysecPlan(why); 
     if(el._yresume>1||(+el.currentTime||0)>p.startAt+4){ clearInterval(t); return; }
     el._yplaced=false; ysecPlace(el); clearInterval(t); }, 500);
 }
-function ysecClearGap(){ if(yGapTick){ clearInterval(yGapTick); yGapTick=0; } if(yGap){ yGap=null; ysecEmit('thryd-yoki-gap-end',{}); } }
-function ysecBeginGap(el){ const plan=el&&el._yplan; if(!plan||el._ygapDone) return false; el._ygapDone=true;
-  const gap=plan.gap&&+plan.gap.seconds>0?+plan.gap.seconds:20;
-  // fade the section out over ~1.5 s, then pause
-  const v0=+(el.volume||0), t0=Date.now();
-  const fo=setInterval(()=>{ const k=Math.min(1,(Date.now()-t0)/1500); try{ el.volume=Math.max(0,v0*(1-k)); }catch(e){}
-    if(k>=1){ clearInterval(fo); try{ el.pause(); el.volume=v0; }catch(e){} } }, 80);
-  ysecClearGap();
-  yGap={until:Date.now()+gap*1000, seconds:gap, plan, why:yCurWhy};
-  ysecEmit('thryd-yoki-gap',{seconds:gap, gap:plan.gap||null, plan:{section:plan.section, line:plan.line||'', loud:!!plan.loud}});
-  armNext();
-  const paint=()=>{ if(!yGap) return; const left=Math.max(0,Math.ceil((yGap.until-Date.now())/1000));
-    if(lyr&&mode==='yoki'&&!muted){ const tx='next song in '+left+'s'; if(lyr.textContent!==tx){ lyr.textContent=tx; lyr.className='ygap'; lyr.style.opacity='0.55'; } }
-    if(Date.now()>=yGap.until){ ysecClearGap(); if(lyr){ lyr.style.opacity=''; lyr.className='off'; lyr.textContent=''; }
-      if(want&&mode==='yoki') commitNext(false,{fadeIn:true, afterGap:true}); } };
-  yGapTick=setInterval(paint, 250); paint();
-  return true; }
-function ysecCheck(el){ const plan=el&&el._yplan; if(!plan||el!==au||!plan.endAt||el._ygapDone||yFading) return;
+function ysecNext(el){
+  if(!el||el._yended) return;
+  el._yended=true; el._yEndedAt=Date.now();
+  const ct=+el.currentTime||0, plan=el._yplan||{};
+  const left=plan.endAt?Math.max(0,plan.endAt-ct):0;
+  const fade=Math.max(0.3,Math.min(1,left||1));
+  el._early=true;
+  if(document.hidden){
+    if(yokiAdoptSync()) return;
+    return resolveNext().then(r=>{ if(!want||mode!=='yoki') return; if(!r||!r.s){ el._yended=false; return; } yokiAdoptSync(r.s,r.why); });
+  }
+  if(el.ended||!yokiPlaying()) return commitNext(false,{fadeIn:true,sectionFade:0.6});
+  return commitNext(false,{sectionFade:left>0?fade:1});
+}
+function ysecCheck(el){ const plan=el&&el._yplan; if(!plan||el!==au||yFading) return;
   if(!el._yplaced) ysecPlace(el);
   if(!plan.endAt) return;
+  // If a transition could not start, let a later check try again.
+  if(el._yended){ if(Date.now()-el._yEndedAt<6000) return; el._yended=false; }
   const ct=+el.currentTime||0;
-  if(ct>=plan.endAt-0.15 && !el.paused) ysecBeginGap(el);
+  const remaining=plan.endAt-ct;
+  const lead=document.hidden?0:1;
+  if(remaining<=lead && (!el.paused||el.ended) && (ct>=plan.startAt-1||el.ended)) ysecNext(el);
 }
 function yokiLeft(el){ const a=el||au; if(!a) return Infinity; const d=+a.duration; if(!isFinite(d)||d<=0) return Infinity; return d-(+a.currentTime||0); }
 function yokiPlaying(){ return !!(au&&!au.ended&&!au.paused&&(au.src||(au.getAttribute&&au.getAttribute('src')))&&(+au.currentTime||0)>0.2); }
@@ -420,7 +421,7 @@ function yokiAdoptSync(s, why){ // v680: same already-playing element, no second
   s=s||yNextSong; if(why===undefined) why=yNextWhy; if(!s||!s.audio||!want||mode!=='yoki') return false;
   const a=mkAudio(); yFading=false;
   if(yNext&&yNext!==a) yokiDrop(yNext); if(yPrev&&yPrev!==a) yokiDrop(yPrev); yNext=null; yPrev=null;
-  ysecClearGap(); ysong=s; yNextSong=null; yNextWhy=null; a._yokiSong=s; loadLrc(ysong, a); if(lyr){lyr.textContent=''; lyr.className='off'; lyr.style.opacity='';} ysecAttach(a, why, 0);
+  ysong=s; yNextSong=null; yNextWhy=null; a._yokiSong=s; loadLrc(ysong, a); if(lyr){lyr.textContent=''; lyr.className='off'; lyr.style.opacity='';} ysecAttach(a, why, 0);
   try{ a.preload='auto'; a.muted=false; }catch(e){} a.volume=YOKI.vol; a._early=false; a.src=s.audio;
   setCredit(); setSession();
   try{ const p=a.play(); if(p&&p.then) p.then(()=>{ if(!want||mode!=='yoki') return; waitTap=false; muted=false; show(); setCredit(); savePos(); setSession(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why); armNext(); }).catch(e=>played(e,false)); }
@@ -474,8 +475,7 @@ function preloadReplacement(dj,accept,current,prepared,preparedWhy,token){
   }).catch(()=>{if(ysong===current&&yNextSong===prepared&&dj.restorePrepared)dj.restorePrepared(prepared.id,preparedWhy);});
 }
 function yokiEarly(el){ if(mode!=='yoki'||!want||waitTap||yFading||!el||el!==au) return;
-  if(yGap) return;
-  if(el._yplan){ ysecCheck(el); if(el._ygapDone) return;
+  if(el._yplan){ ysecCheck(el); if(el._yended||el!==au) return;
     armNext();
     const pl=el._yplan; if(pl.endAt){ const left=pl.endAt-(+el.currentTime||0); if(left<=YOKI.prep&&(!yNextSong||!yNext)) preloadNext(); }
     return; }
@@ -490,11 +490,10 @@ function yokiEarly(el){ if(mode!=='yoki'||!want||waitTap||yFading||!el||el!==au)
   if(!known) return; // duration unknown (stream / no metadata): fade-in on ended instead
   if(left<=YOKI.preEnd+0.35&&left>0.05){ if(el._early) return; el._early=true; commitNext(false); } }
 function commitNext(hard, opts){ if(!ylist||!ylist.length) return start(false);
-  if(yGap&&!hard&&!(opts&&opts.afterGap)) return; if(yGap) ysecClearGap();
   if(yFading&&!hard) return; if(hard&&yFading){ yokiClear(); yFading=false; }
   const visible=!document.hidden, playing=yokiPlaying(), fadeInOnly=!!(opts&&opts.fadeIn)&&!playing;
   // only bleed when a song is already playing (or fade-in after ended). a fresh start must use the existing element.
-  const fade=visible&&(playing||fadeInOnly)?(hard?YOKI.skipFade:fadeInOnly?Math.min(4,YOKI.fade):yokiFadeSecs(au,hard)):0;
+  const fade=visible&&(playing||fadeInOnly)?(opts&&opts.sectionFade?Math.min(1,opts.sectionFade):hard?YOKI.skipFade:fadeInOnly?Math.min(4,YOKI.fade):yokiFadeSecs(au,hard)):0;
   if(!(fade>0)){ if(yNextSong&&yokiAdoptSync(yNextSong, yNextWhy)) return; return resolveNext().then(r=>{ if(!want||mode!=='yoki'||!r||!r.s) return; yokiAdoptSync(r.s, r.why); }); }
   return resolveNext().then(r=>{ if(!want||mode!=='yoki'||!r||!r.s) return; return startIncoming(r.s, r.why, fade, fadeInOnly); }); }
 function startIncoming(s, why, fade, fadeInOnly){ if(!s) return;
@@ -507,7 +506,7 @@ function startIncoming(s, why, fade, fadeInOnly){ if(!s) return;
   wireMedia(incoming); if(document.body&&document.body.appendChild&&!incoming.parentNode) document.body.appendChild(incoming);
   const tok=++ytok; yFading=true;
   const old=au; if(old){ old._yokiSong=old._yokiSong||ysong; if(!(old._ylrc&&old._ylrc.length)&&ylrc&&ylrc.length) old._ylrc=ylrc; }
-  ysecClearGap(); ysong=s; yNextSong=null; yNext=null; yNextWhy=null; loadLrc(s, incoming); ysecAttach(incoming, why, 0);
+  ysong=s; yNextSong=null; yNext=null; yNextWhy=null; loadLrc(s, incoming); ysecAttach(incoming, why, 0);
   yPrev=(old&&old!==incoming)?old:null; au=incoming; au.id='lofi'; incoming._yokiSong=s; incoming._early=false;
   try{ yokiPaintLyrics(); }catch(e){}
   setCredit(); setSession(); savePos(); waitTap=false; muted=false; show(); const dj=YDJ(); if(why&&dj&&dj.showWhy) dj.showWhy(why);
@@ -523,7 +522,7 @@ function startIncoming(s, why, fade, fadeInOnly){ if(!s) return;
     if(e&&e.name==='NotAllowedError'){ if(au&&tok===ytok) return playSong(s, why); return played(e,false); }
     return playSong(s, why); }); }
 function nextSong(hard, opts){ if(!ylist||!ylist.length) return start(false); return commitNext(!!hard, opts); }
-function playSong(s, why){ if(!s) return; ysecClearGap(); ysong=s; yNextSong=null; yNextWhy=null; if(yNext&&yNext!==au) yokiDrop(yNext); yFading=false;
+function playSong(s, why){ if(!s) return; ysong=s; yNextSong=null; yNextWhy=null; if(yNext&&yNext!==au) yokiDrop(yNext); yFading=false;
   const a=mkAudio(); a.src=ysong.audio; a.volume=YOKI.vol; a._early=false; a._yokiSong=s; loadLrc(ysong, a); if(lyr){lyr.textContent=''; lyr.className='off';} try{ a.muted=false; a.preload='auto'; }catch(e){} setCredit(); setSession();
   const saved=peekPos(), t=(saved&&saved.id===ysong.id)?(+saved.t||0):0;
   ysecAttach(a, why, t);
@@ -1174,7 +1173,6 @@ function wdTick(){ const t=Date.now(); wd.ticks++; wd.mode=mode; wd.waitTap=wait
   if(!want||mode==='off'){ wd.playing=false; wdEl=null; wdSrc=''; wdT=-1; wdBrownAt=0; wd.lastAdvanceAt=0; wdUserPause=false; return; }
   if(!wd.lastAdvanceAt){ wd.lastAdvanceAt=t; return; } // just switched on: give start() a full window
   if(wdUserPause){ wd.playing=false; wd.lastAdvanceAt=t; return; }
-  if(mode==='yoki'&&yGap){ wd.playing=false; wd.lastAdvanceAt=t; wd.gap=true; if(Date.now()>yGap.until+8000){ ysecClearGap(); if(want) commitNext(false,{fadeIn:true}); } return; } wd.gap=false;
   if(mode==='brown'){
     const a=au; wd.ctx='audio';
     if(waitTap){ wd.playing=false; if(a&&(a.src||(a.getAttribute&&a.getAttribute('src')))){ try{ const p=a.play(); if(p&&p.then) p.then(()=>{ if(!want||mode!=='brown'||!waitTap) return; BN.on=true; waitTap=false; muted=false; brownTo(brownVol(),BROWN.fade); show(); setCredit(); setSession(); try{gate.classList.add('off');}catch(e){} }).catch(()=>{}); }catch(e){} } wd.lastAdvanceAt=t; return; }

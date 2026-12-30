@@ -365,10 +365,10 @@ setTimeout(function(){ loadLive(); loadSafe(); pollOpen(); }, 2500);
 // ---------------- v793: the archive drives the crowd (Jesuye 30 Dec 2026 9:59 AM ET) ----------------
 // The live agenda's newest seated lines (data/open_card.json last_seat, story/yoki_pulse.json singing lines) decide which crowd
 // layer plays (murmur, cheer, gasp, chant, laugh wave, silence), how strong, how long and when. The lines set weights and ranges;
-// a crypto draw picks inside them. Between songs, in Yoki's archive gap (thryd-yoki-gap), the room is quiet except that the crowd
-// may react at low volume. Same safety as before: gesture-gated, off by default, ducks under Yoki and voices, ?cardaudio=0 off,
+// a crypto draw picks inside them. When one Yoki song changes to the next (thryd-yoki-song-change), the crowd sometimes reacts softly.
+// Same safety as before: gesture-gated, off by default, ducks under Yoki and voices, ?cardaudio=0 off,
 // and the laughter wave for a [[safe]] still plays at most once per browser per trigger.
-var crowdPlanLog=[], lastSeatKey=null, philC=null, gapActive=false, crowdTimers=[];
+var crowdPlanLog=[], lastSeatKey=null, philC=null, crowdTimers=[];
 function crnd(n){ try{ var u=new Uint32Array(1); crypto.getRandomValues(u); return u[0]/4294967296*(n==null?1:n); }catch(e){ return Math.random()*(n==null?1:n); } }
 function crowdSignals(lines){
   var s=(lines||[]).join(' \n '), emo=s.match(/\p{Extended_Pictographic}/gu)||[];
@@ -409,16 +409,16 @@ function crowdPlan(lines, opts){
   var base=0.25+0.08*Math.min(3,sig.bang)+0.1*Math.min(2,sig.laugh+sig.cheer)+0.05*Math.min(4,sig.safes)+(sig.words>30?0.1:0);
   if(sig.cry||sig.quiet) base-=0.15;
   var intensity=Math.max(0.1, Math.min(0.75, base + (crnd(0.2)-0.1)));
-  if(opts.inGap) intensity=Math.min(intensity, 0.4);
+  if(opts.onChange) intensity=Math.min(intensity, 0.35);
   var dRange = layer==='silence' ? [4,10] : layer==='murmur' ? [5,14] : layer==='chant' ? [3,7] : [2,5];
   if(sig.dots) dRange=[dRange[0]+2, dRange[1]+4];
   var duration=Math.round((dRange[0]+crnd(dRange[1]-dRange[0]))*10)/10;
-  var tRange = opts.inGap ? [1, Math.max(2, Math.min(6, (opts.gapSeconds||10)-3))] : (sig.bang||sig.laugh ? [0.5,3] : [2,9]);
+  var tRange = opts.onChange ? [0.5, 3] : (sig.bang||sig.laugh ? [0.5,3] : [2,9]);
   var delay=Math.round((tRange[0]+crnd(tRange[1]-tRange[0]))*10)/10;
   var total=0; LAYERS.forEach(function(k){ total+=w[k]; });
   var why=(lines&&lines.length?'seated lines':'no seated line')+' → '+layer+', intensity '+intensity.toFixed(2)+', '+duration+'s, after '+delay+'s'
-    +(opts.inGap?' (in the gap between songs, kept low)':'')+' · drew '+layer+' at '+Math.round(100*w[layer]/total)+'%';
-  var plan={layer:layer, intensity:+intensity.toFixed(2), duration:duration, delay:delay, inGap:!!opts.inGap, why:why, at:new Date().toISOString(),
+    +(opts.onChange?' (soft reaction at a song change)':'')+' · drew '+layer+' at '+Math.round(100*w[layer]/total)+'%';
+  var plan={layer:layer, intensity:+intensity.toFixed(2), duration:duration, delay:delay, onChange:!!opts.onChange, why:why, at:new Date().toISOString(),
     weights:Object.fromEntries(LAYERS.map(function(k){ return [k, Math.round(100*w[k]/total)/100]; }))};
   crowdPlanLog.push(plan); if(crowdPlanLog.length>60) crowdPlanLog.shift();
   return plan;
@@ -432,8 +432,8 @@ function crowdMurmur(intensity, secs){ startBed(); swell(0.15+0.5*intensity, sec
 function playCrowdPlan(plan){
   crowdTimers.push(setTimeout(function(){
     if(!audible()) return;
-    var save=crowdBus?crowdBus.gain.value:1;
-    var cap=plan.inGap?0.55:0.85;
+    var save=crowdBus?0.9:1;
+    var cap=plan.onChange?0.5:0.85;
     try{ if(crowdBus) crowdBus.gain.setTargetAtTime(Math.min(save, cap*(0.5+0.5*plan.intensity)), AC.currentTime, 0.2); }catch(e){}
     if(plan.layer==='murmur') crowdMurmur(plan.intensity, plan.duration);
     else if(plan.layer==='cheer') cheer(plan.intensity*0.8);
@@ -473,27 +473,30 @@ function crowdArchiveTick(){
     if(lastSeatKey===null){ lastSeatKey=s.key; return; }
     if(s.key===lastSeatKey) return;
     lastSeatKey=s.key;
-    if(gapActive) return;
     playCrowdPlan(crowdPlan(s.lines, {agendaText:s.run}));
   });
 }
 setInterval(crowdArchiveTick, 12000);
 setTimeout(crowdArchiveTick, 4000);
-addEventListener('thryd-yoki-gap', function(e){
-  gapActive=true;
+addEventListener('thryd-yoki-song-change', function(e){
+  if(!audible()) return;
   var d=(e&&e.detail)||{};
+  // v794: sometimes, and always driven by the archive, the crowd reacts softly when the song changes.
+  if(crnd(1)>=0.5) return;
   loadCrowdArchive().then(function(card){
-    var s=seatedLines(card), lines=s.lines.slice();
+    if(!audible()) return;
+    var s=seatedLines(card), lines=[];
+    if(d.previous&&d.previous.line) lines.push(d.previous.line);
     if(d.plan&&d.plan.line) lines.push(d.plan.line);
-    if(crnd(1)<0.3){ var p=crowdPlan(lines,{inGap:true, gapSeconds:d.seconds}); p.layer='silence'; p.why+=' · gap draw: stay silent'; crowdSilence(Math.min(d.seconds||10, p.duration)); return; }
-    playCrowdPlan(crowdPlan(lines,{inGap:true, gapSeconds:d.seconds}));
+    if(!lines.length) lines=s.lines.slice();
+    var p=crowdPlan(lines,{onChange:true, agendaText:s.run});
+    if(p.layer!=='silence') playCrowdPlan(p);
   });
 });
-addEventListener('thryd-yoki-gap-end', function(){ gapActive=false; });
 window.thrydCardAudio={
   cheer:cheer, gasp:gasp, chant:chant, laughterWave:laughterWave, spot:spot,
   crowdPlan:crowdPlan, crowdPlans:function(){ return crowdPlanLog.slice(); }, playCrowdPlan:playCrowdPlan,
-  state:function(){ return {gesture:gesture, gapActive:gapActive, lastCrowdPlan:crowdPlanLog[crowdPlanLog.length-1]||null, soundOff:soundOff(), musicOn:musicOn(), yokiOn:yokiOn(), voice:voiceOn(), ctx:AC&&AC.state,
+  state:function(){ return {gesture:gesture, lastCrowdPlan:crowdPlanLog[crowdPlanLog.length-1]||null, soundOff:soundOff(), musicOn:musicOn(), yokiOn:yokiOn(), voice:voiceOn(), ctx:AC&&AC.state,
     master:master?+master.gain.value.toFixed(3):null, target:+targetGain().toFixed(3), bed:!!bed, videoAmbience:amb&&amb.kind, videoItem:lastItem,
     setting:settingWords(), lastEvent:lastEvent, pendingLaugh:pendingLaugh, safeObjects:document.querySelectorAll('.safe-obj').length}; }
 };
