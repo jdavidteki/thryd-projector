@@ -18628,26 +18628,6 @@
 ],
 "yvsfdl": [
 {
-"id": "wt_2eea3f9300",
-"kind": "func_call",
-"text": "The customer typed [[yvsfdl]] on run-606ed7 j1.",
-"code": "[[yvsfdl]];",
-"author": "customer",
-"run": "run-606ed7",
-"card": "j1",
-"other": null
-},
-{
-"id": "wt_bc18190c51",
-"kind": "state",
-"text": "Yvsfdl receives funmi.draughtsman.",
-"code": "yvsfdl.receives(funmi.draughtsman);",
-"author": "cos",
-"run": "run-175d",
-"card": "j17",
-"other": null
-},
-{
 "id": "wt_safe_a4b2bfb61a",
 "kind": "state",
 "text": "The safe [[yvsfdl]] is opened by text and now sits at the New Afrika Shrine, near the Fela painting by the bar.",
@@ -18676,6 +18656,26 @@
 "run": "run-0e8c",
 "card": "j27",
 "other": null
+},
+{
+"id": "wf_2816db22bf",
+"kind": "consequence",
+"text": "The yvsfdl now remembers the bicycle: Bicycle receives agbada.joke.",
+"code": "bicycle.interactwith(yvsfdl){ yvsfdl.receives(bicycle.something); }",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j15",
+"other": "bicycle"
+},
+{
+"id": "wf_3a3b284c01",
+"kind": "consequence",
+"text": "The yvsfdl now remembers the laptop: laptop and sandrafingerprint are entangled (contact, medium 0.62): what changes one shows.",
+"code": "laptop.interactwith(yvsfdl){ yvsfdl.receives(laptop.e); }",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j27",
+"other": "laptop"
 }
 ],
 "jokes": [
@@ -23286,6 +23286,36 @@
 "run": "run-17efb0",
 "card": "j13",
 "other": null
+},
+{
+"id": "wt_09935466b1",
+"kind": "func_call",
+"text": "Someone at the projector tapped the chair and called yorubabbbygehinny.give(what=example:Thing) from j26 from its safe, first seated in run-17efb0 j13.",
+"code": "yorubabbbygehinny.give('example');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w27",
+"other": null
+},
+{
+"id": "wt_bec8556608",
+"kind": "state",
+"text": "Yorubabbbygehinny hands over example to whoever is nearest. (light)",
+"code": "yorubabbbygehinny.give('example');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j27",
+"other": null
+},
+{
+"id": "wt_691a2b6c65",
+"kind": "state",
+"text": "yorubabbbygehinny and example are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "yorubabbbygehinny.give('example');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j27",
+"other": "example"
 }
 ],
 "kofi": [
@@ -31490,16 +31520,6 @@
 ],
 "agenda": [
 {
-"id": "wt_fa0bbb2041",
-"kind": "func_call",
-"text": "The agenda hears it (because person.rest(what=sbk:Thing) from j24).",
-"code": "agenda.hears(notnotnotnotyn_jan_figure, 'rest');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w25",
-"other": null
-},
-{
 "id": "wt_bd64d0d94c",
 "kind": "func_call",
 "text": "The agenda hears it (because cell_phone.interactwith(what=sbk:Thing) from j24).",
@@ -31534,6 +31554,16 @@
 "kind": "func_call",
 "text": "The agenda hears it (because mamaronke.sniff(what=example:Thing) from j26).",
 "code": "agenda.hears(zebra, 'sniff');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w27",
+"other": null
+},
+{
+"id": "wt_867c254bb1",
+"kind": "func_call",
+"text": "The agenda hears it (because yorubabbbygehinny.give(what=example:Thing) from j26).",
+"code": "agenda.hears(chair, 'give');",
 "author": "projector",
 "run": "run-0e8c",
 "card": "w27",
@@ -31606,16 +31636,6 @@
 ],
 "afcfta": [
 {
-"id": "wt_1ef2f9cbb7",
-"kind": "func_call",
-"text": "The afcfta hears it (because person.rest(what=sbk:Thing) from j24).",
-"code": "afcfta.hears(notnotnotnotyn_jan_figure, 'rest');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w25",
-"other": null
-},
-{
 "id": "wt_57f1140f4e",
 "kind": "func_call",
 "text": "The afcfta hears it (because cell_phone.interactwith(what=sbk:Thing) from j24).",
@@ -31654,6 +31674,16 @@
 "run": "run-0e8c",
 "card": "w27",
 "other": null
+},
+{
+"id": "wt_bbe4767f8e",
+"kind": "func_call",
+"text": "The afcfta hears it (because yorubabbbygehinny.give(what=example:Thing) from j26).",
+"code": "afcfta.hears(chair, 'give');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w27",
+"other": null
 }
 ],
 "tessi": [
@@ -31678,32 +31708,44 @@
 "run": "run-0e8c",
 "card": "j27",
 "other": null
+},
+{
+"id": "wt_safe_a4b2bfb61ad",
+"kind": "state",
+"text": "burna reads [[yvsfdl]] with his back to the room and freezes, speechless.",
+"code": "burna.speechless(true);",
+"author": "world",
+"run": "run-0e8c",
+"card": "j27",
+"other": null
+}
+],
+"today_episode_fear_figure": [
+{
+"id": "wt_184e0e6d02",
+"kind": "func_call",
+"text": "The today episode fear figure hears it (because yorubabbbygehinny.give(what=example:Thing) from j26).",
+"code": "today_episode_fear_figure.hears(chair, 'give');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w27",
+"other": null
+}
+],
+"new_afrika_shrine": [
+{
+"id": "wt_safe_a4b2bfb61ae",
+"kind": "state",
+"text": "The mood at the New Afrika Shrine turns to laughter: the room catches burna frozen and cracks up.",
+"code": "room.setmood('laughter');",
+"author": "world",
+"run": "run-0e8c",
+"card": "j27",
+"other": null
 }
 ]
 },
 "consequences": [
-{
-"id": "wt_edb8c51423",
-"ts": "2026-12-29T02:52:22-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(yorubbbygehinny.newyork); temptation.set('acknowledge', 'all of newyork @thegarden - aaammmeeeennnn, complex data structures');",
-"text": "ripple: temptation.receives(yorubbbygehinny.newyork); temptation.set('acknowledge', 'all of newyork @thegarden - aaammmeeeennnn, complex data structures');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j103"
-},
-{
-"id": "wt_d45601e493",
-"ts": "2026-12-29T02:52:22-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(sessy.yorubbbygehinny); temptation.set('ambience', 'a hit in a long time, complex data structures');",
-"text": "ripple: temptation.receives(sessy.yorubbbygehinny); temptation.set('ambience', 'a hit in a long time, complex data structures');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j103"
-},
 {
 "id": "wt_feb99f4e3a",
 "ts": "2026-12-29T02:52:22-0500",
@@ -32121,6 +32163,28 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j26"
+},
+{
+"id": "wf_2816db22bf",
+"ts": "2026-12-30T08:39:34-0500",
+"a": "bicycle",
+"b": "yvsfdl",
+"code": "bicycle.interactwith(yvsfdl){ yvsfdl.receives(bicycle.something); }",
+"text": "The yvsfdl now remembers the bicycle: Bicycle receives agbada.joke.",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j15"
+},
+{
+"id": "wf_3a3b284c01",
+"ts": "2026-12-30T08:40:43-0500",
+"a": "laptop",
+"b": "yvsfdl",
+"code": "laptop.interactwith(yvsfdl){ yvsfdl.receives(laptop.e); }",
+"text": "The yvsfdl now remembers the laptop: laptop and sandrafingerprint are entangled (contact, medium 0.62): what changes one shows.",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j27"
 }
 ],
 "memories": [
@@ -32224,5 +32288,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-30T08:35:25-0500"
+"updated": "2026-12-30T08:40:43-0500"
 }
