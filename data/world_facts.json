@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wf_241fee4fdc",
-"kind": "consequence",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "two.interactwith(tie){ tie.receives(two.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "two"
-},
-{
 "id": "wf_239c6f4175",
 "kind": "consequence",
 "text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
@@ -2243,6 +2233,16 @@
 "author": "projector",
 "run": "run-0e8c",
 "card": "w27",
+"other": null
+},
+{
+"id": "wt_07f24ae0de",
+"kind": "func_call",
+"text": "The tie hears it (because person.rest(what=fish:Thing) from j36).",
+"code": "tie.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
 "other": null
 }
 ],
@@ -3116,16 +3116,6 @@
 ],
 "laakl": [
 {
-"id": "wf_dccd47f9fd",
-"kind": "consequence",
-"text": "The laakl leaves with a Yaba bukka counter chit with Bisola's name and 'plate of jollof rice' on it, 6:35am.",
-"code": "yaba_bukka_counter.interactwith(laakl){ laakl.receives(yaba_bukka_counter.rice); laakl.remembers(bisola, 'plate of jollof rice'); }",
-"author": "cos",
-"run": "run-b9b963",
-"card": "j4",
-"other": "yaba_bukka_counter"
-},
-{
 "id": "wf_0283ad2850",
 "kind": "consequence",
 "text": "The laakl now remembers the pure water cooler: Pure water cooler interacts with cooler.",
@@ -3163,6 +3153,16 @@
 "author": "cos",
 "run": "run-78af48",
 "card": "j44",
+"other": null
+},
+{
+"id": "wt_a37ae4357c",
+"kind": "state",
+"text": "Laakl interacts with tie.",
+"code": "laakl.interactwith(tie);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j37",
 "other": null
 }
 ],
@@ -12424,53 +12424,53 @@
 ],
 "person": [
 {
-"id": "wt_2e5aea47a1",
+"id": "wt_f7282503f6",
 "kind": "func_call",
-"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=example:Thing) from j26, first seated in run-788e05 j4.",
-"code": "person.rest('example');",
+"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=fish:Thing) from j36, first seated in run-788e05 j4.",
+"code": "person.rest('fish');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w27",
+"card": "w38",
 "other": null
 },
 {
-"id": "wt_6e96eb6fc1",
+"id": "wt_1bb8d7b2ec",
 "kind": "state",
-"text": "Person stops for example: a pause in what they were doing. (strong)",
-"code": "person.rest('example');",
+"text": "Person stops for fish: a pause in what they were doing. (strong)",
+"code": "person.rest('fish');",
 "author": "cos",
 "run": "run-0e8c",
-"card": "j27",
+"card": "j38",
 "other": null
 },
 {
-"id": "wt_1711f1bf7b",
+"id": "wt_729ba41c38",
 "kind": "func_call",
-"text": "Someone at the projector tapped the wife and called person.rest(what=great:Thing) from j29, first seated in run-788e05 j4.",
-"code": "person.rest('great');",
+"text": "Someone at the projector tapped the wife and called person.rest(what=kingskepta:Thing) from j34, first seated in run-788e05 j4.",
+"code": "person.rest('kingskepta');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w30",
+"card": "w38",
 "other": null
 },
 {
-"id": "wt_62412226ec",
+"id": "wt_9478cbec2d",
 "kind": "state",
-"text": "Person stops for great: a pause in what they were doing. (strong)",
-"code": "person.rest('great');",
+"text": "Person stops for kingskepta: a pause in what they were doing. (light)",
+"code": "person.rest('kingskepta');",
 "author": "cos",
 "run": "run-0e8c",
-"card": "j30",
+"card": "j38",
 "other": null
 },
 {
-"id": "wt_1ab6fc447f",
+"id": "wt_1f93bfee02",
 "kind": "func_call",
-"text": "Someone at the projector tapped the grok aunty figure and called person.rest(what=great:Thing) from j29, first seated in run-788e05 j4.",
-"code": "person.rest('great');",
+"text": "Someone at the projector tapped the notnotnotnotyn jan figure and called person.rest(what=fish:Thing) from j36, first seated in run-788e05 j4.",
+"code": "person.rest('fish');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w30",
+"card": "w38",
 "other": null
 }
 ],
@@ -18628,16 +18628,6 @@
 ],
 "yvsfdl": [
 {
-"id": "wf_7769e26b97",
-"kind": "consequence",
-"text": "The yvsfdl now remembers the chair: The chair hears it (because person.rest(what=sbk:Thing) from j24).",
-"code": "chair.interactwith(yvsfdl){ yvsfdl.receives(chair.something); }",
-"author": "cos",
-"run": "run-0e8c",
-"card": "w25",
-"other": "chair"
-},
-{
 "id": "wf_cb87a6aeb7",
 "kind": "consequence",
 "text": "The yvsfdl now remembers the cooler: Cooler love collapse.",
@@ -18676,6 +18666,16 @@
 "run": "run-0e8c",
 "card": "w27",
 "other": "tie"
+},
+{
+"id": "wf_95218eddaa",
+"kind": "consequence",
+"text": "The yvsfdl now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"code": "cup.interactwith(yvsfdl){ yvsfdl.receives(cup.something); }",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j53",
+"other": "cup"
 }
 ],
 "jokes": [
@@ -23836,6 +23836,16 @@
 "run": "run-78af48",
 "card": "w20",
 "other": null
+},
+{
+"id": "wt_439700d9ea",
+"kind": "consequence",
+"text": "ripple: good_pastor_figure.receives(laakl.state); good_pastor_figure.set('state', 'side dem');",
+"code": "good_pastor_figure.receives(laakl.state); good_pastor_figure.set('state', 'side dem');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j37",
+"other": null
 }
 ],
 "good_pastor": [
@@ -24718,36 +24728,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_8960b51ec0",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=amaka:Thing) from j114).",
-"code": "abeokutakodes.hears(pastor, 'rest');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w25",
-"other": null
-},
-{
-"id": "wt_584578048d",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(king.skepta); abeokutakodes.set('skepta', 'this is awa new king! juniorboys');",
-"code": "abeokutakodes.receives(king.skepta); abeokutakodes.set('skepta', 'this is awa new king! juniorboys');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j27",
-"other": null
-},
-{
-"id": "wt_ba96a1a7c1",
-"kind": "consequence",
-"text": "ripple: abeokutakodes.receives(content.australia); abeokutakodes.set('australia', 'what we used to call them');",
-"code": "abeokutakodes.receives(content.australia); abeokutakodes.set('australia', 'what we used to call them');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j29",
-"other": null
-},
-{
 "id": "wt_33444d8195",
 "kind": "state",
 "text": "Abeokutakodes receives king.skepta.",
@@ -24765,6 +24745,36 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j34",
+"other": null
+},
+{
+"id": "wt_df5b519d58",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=fish:Thing) from j36).",
+"code": "abeokutakodes.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
+"other": null
+},
+{
+"id": "wt_ee0f7b993c",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=kingskepta:Thing) from j34).",
+"code": "abeokutakodes.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
+"other": null
+},
+{
+"id": "wt_f6be5c8e76",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because person.rest(what=fish:Thing) from j36).",
+"code": "abeokutakodes.hears(notnotnotnotyn_jan_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
 "other": null
 }
 ],
@@ -31666,26 +31676,6 @@
 ],
 "afcfta": [
 {
-"id": "wt_bbe4767f8e",
-"kind": "func_call",
-"text": "The afcfta hears it (because yorubabbbygehinny.give(what=example:Thing) from j26).",
-"code": "afcfta.hears(chair, 'give');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w27",
-"other": null
-},
-{
-"id": "wt_dace32be98",
-"kind": "func_call",
-"text": "The afcfta hears it (because person.rest(what=example:Thing) from j26).",
-"code": "afcfta.hears(good_pastor_figure, 'rest');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w27",
-"other": null
-},
-{
 "id": "wt_9d18cdedcb",
 "kind": "func_call",
 "text": "The afcfta hears it (because person.rest(what=great:Thing) from j29).",
@@ -31713,6 +31703,26 @@
 "author": "projector",
 "run": "run-0e8c",
 "card": "w30",
+"other": null
+},
+{
+"id": "wt_2a9ced84dd",
+"kind": "func_call",
+"text": "The afcfta hears it (because person.rest(what=kingskepta:Thing) from j34).",
+"code": "afcfta.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
+"other": null
+},
+{
+"id": "wt_f2c1491274",
+"kind": "func_call",
+"text": "The afcfta hears it (because person.rest(what=fish:Thing) from j36).",
+"code": "afcfta.hears(notnotnotnotyn_jan_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
 "other": null
 }
 ],
@@ -31860,6 +31870,36 @@
 "run": "run-0e8c",
 "card": "j34",
 "other": null
+},
+{
+"id": "wt_cba8d07db5",
+"kind": "func_call",
+"text": "The adunni hears it (because person.rest(what=fish:Thing) from j36).",
+"code": "adunni.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
+"other": null
+},
+{
+"id": "wt_9d25aeb6c9",
+"kind": "func_call",
+"text": "The adunni hears it (because person.rest(what=kingskepta:Thing) from j34).",
+"code": "adunni.hears(wife, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
+"other": null
+},
+{
+"id": "wt_0a8503ab50",
+"kind": "func_call",
+"text": "The adunni hears it (because person.rest(what=fish:Thing) from j36).",
+"code": "adunni.hears(notnotnotnotyn_jan_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w38",
+"other": null
 }
 ],
 "saibabasecurity": [
@@ -31888,28 +31928,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_a9e31d298d",
-"ts": "2026-12-29T04:24:38-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(family.state); temptation.set('acknowledge', 'say make car, oyinboman genz figure');",
-"text": "ripple: temptation.receives(family.state); temptation.set('acknowledge', 'say make car, oyinboman genz figure');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j108"
-},
-{
-"id": "wt_3544310dc9",
-"ts": "2026-12-29T04:24:38-0500",
-"a": null,
-"b": "abeokutakodes",
-"code": "abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('anyway', 'pawa rangers spd, oyinboman das mad');",
-"text": "ripple: abeokutakodes.receives(oyinboman.anyway); abeokutakodes.set('anyway', 'pawa rangers spd, oyinboman das mad');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j108"
-},
 {
 "id": "wt_5de5a33082",
 "ts": "2026-12-29T04:24:38-0500",
@@ -32327,6 +32345,28 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j34"
+},
+{
+"id": "wt_439700d9ea",
+"ts": "2026-12-30T13:37:22-0500",
+"a": null,
+"b": "good_pastor_figure",
+"code": "good_pastor_figure.receives(laakl.state); good_pastor_figure.set('state', 'side dem');",
+"text": "ripple: good_pastor_figure.receives(laakl.state); good_pastor_figure.set('state', 'side dem');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j37"
+},
+{
+"id": "wf_95218eddaa",
+"ts": "2026-12-30T19:47:56-0500",
+"a": "cup",
+"b": "yvsfdl",
+"code": "cup.interactwith(yvsfdl){ yvsfdl.receives(cup.something); }",
+"text": "The yvsfdl now remembers the cup: Cup setname two: handled the cutlasses at a time.",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j53"
 }
 ],
 "memories": [
@@ -32430,5 +32470,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-30T12:43:43-0500"
+"updated": "2026-12-30T19:47:56-0500"
 }
