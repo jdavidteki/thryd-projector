@@ -18628,16 +18628,6 @@
 ],
 "yvsfdl": [
 {
-"id": "wf_cc66477255",
-"kind": "consequence",
-"text": "The yvsfdl now remembers the bed: Bed give seniorgehs: should it go.",
-"code": "bed.interactwith(yvsfdl){ yvsfdl.receives(bed.something); }",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j22",
-"other": "bed"
-},
-{
 "id": "wf_8f0728882d",
 "kind": "consequence",
 "text": "The yvsfdl now remembers the tie: The tie hears it (because person.rest(what=example:Thing) from j26).",
@@ -18676,6 +18666,16 @@
 "run": "run-0e8c",
 "card": "j22",
 "other": "cell_phone"
+},
+{
+"id": "wf_caff88d7dc",
+"kind": "consequence",
+"text": "The yvsfdl now remembers the sports ball: The sports ball hears it (because person.rest(what=stringtheory:Thing) from j64).",
+"code": "sports_ball.interactwith(yvsfdl){ yvsfdl.receives(sports_ball.something); }",
+"author": "cos",
+"run": "run-0e8c",
+"card": "w65",
+"other": "sports_ball"
 }
 ],
 "jokes": [
@@ -31929,17 +31929,6 @@
 },
 "consequences": [
 {
-"id": "wt_5935ba1a6a",
-"ts": "2026-12-29T07:29:16-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(sessy.mana); temptation.set('acknowledge', 'mana sexercise sessy, a hit in a long time');",
-"text": "ripple: temptation.receives(sessy.mana); temptation.set('acknowledge', 'mana sexercise sessy, a hit in a long time');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j110"
-},
-{
 "id": "wt_6b510d9e6f",
 "ts": "2026-12-29T07:29:16-0500",
 "a": null,
@@ -32367,6 +32356,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j22"
+},
+{
+"id": "wf_caff88d7dc",
+"ts": "2026-12-30T20:36:29-0500",
+"a": "sports_ball",
+"b": "yvsfdl",
+"code": "sports_ball.interactwith(yvsfdl){ yvsfdl.receives(sports_ball.something); }",
+"text": "The yvsfdl now remembers the sports ball: The sports ball hears it (because person.rest(what=stringtheory:Thing) from j64).",
+"author": "cos",
+"run": "run-0e8c",
+"card": "w65"
 }
 ],
 "memories": [
@@ -32470,5 +32470,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-30T20:16:56-0500"
+"updated": "2026-12-30T20:36:29-0500"
 }
