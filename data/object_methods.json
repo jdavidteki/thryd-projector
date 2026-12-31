@@ -38937,12 +38937,12 @@
      "tweets": [],
      "consequence": "What just happened: Nobody sleeps, so somebody calls a game.",
      "consequence_job": "j34",
-     "resolved": "thryd.set(what=game:Thing) from j33",
+     "resolved": "thryd.set(what=twinkling:Thing) from j33",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "game",
+       "instance": "twinkling",
        "from_run": "run-0e8c",
        "from_job": "j33",
        "source": "pick"
@@ -78197,11 +78197,13 @@
    "args": [
     "longer",
     "ignite",
-    "presses"
+    "presses",
+    "prayer"
    ],
    "runs": [
     "run-0bd7c0",
-    "run-fa5946"
+    "run-fa5946",
+    "run-0e8c"
    ],
    "defined": {
     "run": "run-0bd7c0",
@@ -78211,8 +78213,29 @@
     "emoji": "🦗",
     "at": "2026-12-10T06:51:37-05:00"
    },
-   "calls": 2,
+   "calls": 3,
    "titles": [
+    {
+     "title": "key.set(prayer)",
+     "emoji": "🦭",
+     "arg": "prayer",
+     "run": "run-0e8c",
+     "job": "j49",
+     "tweets": [],
+     "consequence": "What just happened: As the Cokers' neighbour from two doors down, you squeeze into the bridal suite just as Dunni's door handle refuses to turn.",
+     "consequence_job": "j50",
+     "resolved": "key.set(what=prayer:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "prayer",
+       "from_run": "run-0e8c",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "key.set(presses)",
      "emoji": "🦞",
@@ -78309,35 +78332,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "defensive.set",
-     "title": "defensive.set(con)",
-     "run": "run-fa5946",
-     "job": "j6",
-     "at": "2026-12-11T19:11:16-05:00",
+     "id": "thryd.set",
+     "title": "thryd.set(wwhm)",
+     "run": "run-0e8c",
+     "job": "j48",
+     "at": "2026-12-31T09:58:10-05:00",
      "why": "same method"
     },
     {
-     "id": "key.set",
-     "title": "key.set(ignite)",
-     "run": "run-0bd7c0",
-     "job": "j39",
-     "at": "2026-12-11T06:03:56-05:00",
+     "id": "seniorboys.set",
+     "title": "seniorboys.set(blend)",
+     "run": "run-0e8c",
+     "job": "j47",
+     "at": "2026-12-31T09:32:24-05:00",
      "why": "same method"
     },
     {
-     "id": "man.set",
-     "title": "man.set(young)",
-     "run": "run-0bd7c0",
-     "job": "j38",
-     "at": "2026-12-11T05:42:34-05:00",
+     "id": "thryd.set",
+     "title": "thryd.set(strategy)",
+     "run": "run-0e8c",
+     "job": "j46",
+     "at": "2026-12-31T08:48:49-05:00",
      "why": "same method"
     },
     {
-     "id": "mjon.set",
-     "title": "mjon.set(dye)",
-     "run": "run-0bd7c0",
-     "job": "j37",
-     "at": "2026-12-11T05:19:57-05:00",
+     "id": "jesus.set",
+     "title": "jesus.set(foc)",
+     "run": "run-0e8c",
+     "job": "j42",
+     "at": "2026-12-31T03:29:31-05:00",
      "why": "same method"
     }
    ],
@@ -112763,15 +112786,15 @@
      "tweets": [],
      "consequence": "What just happened: The church van parks across the back gate, and the pastor climbs down with his Bible pressed flat against his chest.",
      "consequence_job": "j32",
-     "resolved": "agenda.set(what=eating:Thing) from j31",
+     "resolved": "agenda.set(what=ghana:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "eating",
+       "instance": "ghana",
        "from_run": "run-0e8c",
-       "from_job": "j31",
-       "source": "pick"
+       "from_job": "j30",
+       "source": "typed"
       }
      ]
     },
@@ -115199,12 +115222,12 @@
      "tweets": [],
      "consequence": "What just happened: Nobody sleeps, so somebody calls a game.",
      "consequence_job": "j34",
-     "resolved": "thryd.rest(what=game:Thing) from j33",
+     "resolved": "thryd.rest(what=twinkling:Thing) from j33",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "game",
+       "instance": "twinkling",
        "from_run": "run-0e8c",
        "from_job": "j33",
        "source": "pick"
@@ -116006,15 +116029,15 @@
      "tweets": [],
      "consequence": "Mama Ronke pushes a hot bowl into your hands and will not take it back until you eat.",
      "consequence_job": "j32",
-     "resolved": "bow.rest(what=eating:Thing) from j31",
+     "resolved": "bow.rest(what=ghana:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "eating",
+       "instance": "ghana",
        "from_run": "run-0e8c",
-       "from_job": "j31",
-       "source": "pick"
+       "from_job": "j30",
+       "source": "typed"
       }
      ]
     }
@@ -116099,15 +116122,15 @@
      "tweets": [],
      "consequence": "What just happened: The church van parks across the back gate, and the pastor climbs down with his Bible pressed flat against his chest.",
      "consequence_job": "j32",
-     "resolved": "fac.give(what=sbk:Thing) from j31",
+     "resolved": "fac.give(what=ghana:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "sbk",
+       "instance": "ghana",
        "from_run": "run-0e8c",
-       "from_job": "j31",
-       "source": "pick"
+       "from_job": "j30",
+       "source": "typed"
       }
      ]
     }
@@ -116214,15 +116237,15 @@
      "tweets": [],
      "consequence": "What just happened: The church van parks across the back gate, and the pastor climbs down with his Bible pressed flat against his chest.",
      "consequence_job": "j32",
-     "resolved": "pastor.hears(what=agenda:Thing) from j31",
+     "resolved": "pastor.hears(what=ghana:Thing) from j30",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "agenda",
+       "instance": "ghana",
        "from_run": "run-0e8c",
-       "from_job": "j31",
-       "source": "pick"
+       "from_job": "j30",
+       "source": "typed"
       }
      ]
     }
@@ -119414,6 +119437,192 @@
    ],
    "faded": false,
    "last_run": "run-0e8c"
+  },
+  "nonso_amadi.appear": {
+   "object": "nonso_amadi",
+   "method": "appear",
+   "args": [
+    "sleep"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j49",
+    "card": "w49",
+    "title": "nonso_amadi.appear(sleep)",
+    "emoji": "🐡",
+    "at": "2026-12-31T11:13:13-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "nonso_amadi.appear(sleep)",
+     "emoji": "🐡",
+     "arg": "sleep",
+     "run": "run-0e8c",
+     "job": "j49",
+     "tweets": [],
+     "consequence": "What just happened: As the Cokers' neighbour from two doors down, you squeeze into the bridal suite just as Dunni's door handle refuses to turn.",
+     "consequence_job": "j50",
+     "resolved": "nonso_amadi.appear(what=sleep:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "sleep",
+       "from_run": "run-0e8c",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "sleep",
+      "first_run": "run-0e8c",
+      "first_job": "j49"
+     }
+    ],
+    "text": "appear(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "world.appear",
+     "title": "world.appear(break)",
+     "run": "run-0e8c",
+     "job": "j47",
+     "at": "2026-12-31T09:32:24-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "jol.appear",
+     "title": "jol.appear(sih)",
+     "run": "run-0e8c",
+     "job": "j46",
+     "at": "2026-12-31T08:48:49-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "laakl.appear",
+     "title": "laakl.appear(elonmusk)",
+     "run": "run-0e8c",
+     "job": "j45",
+     "at": "2026-12-31T08:29:36-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "tivvvi.appear",
+     "title": "tivvvi.appear(surprise)",
+     "run": "run-0e8c",
+     "job": "j43",
+     "at": "2026-12-31T03:45:02-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
+  },
+  "thryd.arrive": {
+   "object": "thryd",
+   "method": "arrive",
+   "args": [
+    "phone"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j49",
+    "card": "w49",
+    "title": "thryd.arrive(phone)",
+    "emoji": "🐬",
+    "at": "2026-12-31T11:13:13-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "thryd.arrive(phone)",
+     "emoji": "🐬",
+     "arg": "phone",
+     "run": "run-0e8c",
+     "job": "j49",
+     "tweets": [],
+     "consequence": "Your phone buzzes in the bridal suite with a message from an unsaved number telling you to wait, because soon you will see everything.",
+     "consequence_job": "j50",
+     "resolved": "thryd.arrive(what=phone:Thing) from j49",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "phone",
+       "from_run": "run-0e8c",
+       "from_job": "j49",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "phone",
+      "first_run": "run-2eb42d",
+      "first_job": "j38"
+     }
+    ],
+    "text": "arrive(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "man.arrive",
+     "title": "man.arrive(anyway)",
+     "run": "run-6fb0c0",
+     "job": "j20",
+     "at": "2026-12-07T00:21:00-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "gods.arrive",
+     "title": "gods.arrive(btw)",
+     "run": "run-3a15d2",
+     "job": "j14",
+     "at": "2026-12-05T01:10:09-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "mentalhealth.arrive",
+     "title": "mentalhealth.arrive(decide)",
+     "run": "run-3a15d2",
+     "job": "j12",
+     "at": "2026-12-05T00:51:22-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nigeria.arrive",
+     "title": "nigeria.arrive(seniorboys)",
+     "run": "run-10dc",
+     "job": "j31",
+     "at": "2026-12-02T23:36:37-05:00",
+     "why": "same method"
+    }
+   ],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -124364,11 +124573,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
+   "person.rest",
+   "cup.setname",
    "cell_phone.interactwith",
    "cell_phone.set",
-   "cell_phone.receives",
-   "person.rest",
-   "cup.setname"
+   "cell_phone.receives"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -124468,8 +124677,8 @@
   "cooler_subject_third": [
    "bowl.give",
    "bowl.iscrying",
-   "person.rest",
-   "cooler_subject_third.hears"
+   "cooler_subject_third.hears",
+   "person.rest"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -125956,9 +126165,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
+   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith",
-   "person.rest"
+   "mouth_big_figure.interactwith"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -126066,6 +126275,9 @@
    "nobody.see",
    "nobody.try",
    "nobody.cut"
+  ],
+  "nonso_amadi": [
+   "nonso_amadi.appear"
   ],
   "not_me_but_subject": [
    "object.look"
@@ -127088,6 +127300,7 @@
    "thryd.hears",
    "thryd.rest",
    "thryd.laugh",
+   "thryd.arrive",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -131305,6 +131518,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -131388,6 +131603,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "yvsfdl.receives",
      "life.interactwith",
@@ -133660,6 +133876,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -133743,6 +133961,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "yvsfdl.receives",
      "life.interactwith",
@@ -155371,6 +155590,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -155454,6 +155675,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "yvsfdl.receives",
      "life.interactwith",
@@ -155849,7 +156071,6 @@
      "room.give",
      "story.love",
      "eiti.give",
-     "key.set",
      "music.receives",
      "abeokutakodes.set",
      "inside.receives",
@@ -155895,6 +156116,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -155978,6 +156201,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "yvsfdl.receives",
      "life.interactwith",
@@ -156329,6 +156553,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -156412,6 +156638,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "yvsfdl.receives",
      "life.interactwith",
@@ -156492,6 +156719,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -156575,6 +156804,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "yvsfdl.receives",
      "life.interactwith",
@@ -168782,6 +169012,8 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "thryd.arrive",
+     "nonso_amadi.appear",
      "light.receives",
      "world.appear",
      "dailyloud.setdistance",
@@ -168864,6 +169096,7 @@
      "pastor.receives",
      "story.give",
      "world.receives",
+     "key.set",
      "juniorboys.interactwith",
      "life.interactwith",
      "world.set",
@@ -169132,6 +169365,7 @@
     "life.interactwith",
     "yvsfdl.receives",
     "juniorboys.interactwith",
+    "key.set",
     "world.receives",
     "story.give",
     "pastor.receives",
@@ -169214,7 +169448,9 @@
     "connections.receives",
     "dailyloud.setdistance",
     "world.appear",
-    "light.receives"
+    "light.receives",
+    "nonso_amadi.appear",
+    "thryd.arrive"
    ]
   },
   "run-10dc": {
@@ -175662,6 +175898,7 @@
     "life.interactwith",
     "yvsfdl.receives",
     "juniorboys.interactwith",
+    "key.set",
     "world.receives",
     "story.give",
     "pastor.receives",
@@ -175744,7 +175981,9 @@
     "connections.receives",
     "dailyloud.setdistance",
     "world.appear",
-    "light.receives"
+    "light.receives",
+    "nonso_amadi.appear",
+    "thryd.arrive"
    ],
    "runs": [
     "run-0e8c",
@@ -181169,6 +181408,9 @@
    "nobody.try",
    "nobody.cut"
   ],
+  "nonso_amadi": [
+   "nonso_amadi.appear"
+  ],
   "nothing": [
    "nothing.funny"
   ],
@@ -181876,6 +182118,7 @@
    "thryd.hears",
    "thryd.rest",
    "thryd.laugh",
+   "thryd.arrive",
    "thryd.importtheme",
    "thryd.jumpahead",
    "thryd.changereality",
@@ -183026,6 +183269,7 @@
   "iceprince": [],
   "connections": [],
   "dailyloud": [],
+  "nonso_amadi": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -183905,6 +184149,7 @@
    "jordan",
    "juniorboys",
    "kazeem",
+   "key",
    "king",
    "kunle",
    "laakl",
@@ -183912,6 +184157,7 @@
    "light",
    "mama",
    "man",
+   "nonso_amadi",
    "oganyz",
    "pai",
    "pastor",
@@ -184066,5 +184312,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2026-12-31T11:05:44-05:00"
+ "updated": "2026-12-31T11:13:26-05:00"
 }
