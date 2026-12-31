@@ -282,7 +282,7 @@ function sparks(chain){const src=runPoint(chain.run,chain.source);if(!src)return
 
 // archive weather
 let amb=null, ambMode=null;
-function weather(w){const mode=(w&&w.mode)||'calm';if(mode===ambMode)return;ambMode=mode;if(amb){amb.remove();amb=null;}if(mode==='calm')return;
+function weather(w){const mode=(w&&w.mode)||'calm';if(mode===ambMode)return;const prev=ambMode;ambMode=mode;if(amb){const old=amb;amb=null;if(prev==='confetti'&&mode!=='confetti'&&w&&w.confetti==='off'){const fs=Math.max(5,Math.min(180,+(w.fade_s)||60));old.style.transition='opacity '+fs+'s linear';old.style.opacity='1';requestAnimationFrame(()=>{old.style.opacity='0';});setTimeout(()=>old.remove(),fs*1000+500);}else{old.remove();}}if(mode==='calm')return;
   amb=document.createElement('div');amb.className='pfx-amb '+mode;const n=RM()?8:(innerWidth<500?16:26);const cols=['#ffd166','#ef476f','#06d6a0','#118ab2','#f78c6b'];
   for(let i=0;i<n;i++){const e=document.createElement('i');e.style.left=(Math.random()*100).toFixed(1)+'%';if(mode==='embers')e.style.top=(60+Math.random()*40).toFixed(1)+'%';else e.style.top='-20px';
     e.style.setProperty('--d',(mode==='rain'?1.2+Math.random()*.8:mode==='confetti'?4+Math.random()*3:7+Math.random()*5).toFixed(1)+'s');e.style.setProperty('--dl',(-Math.random()*8).toFixed(1)+'s');e.style.setProperty('--sx',((Math.random()-.5)*60).toFixed(0)+'px');if(mode==='confetti')e.style.setProperty('--c',cols[i%cols.length]);amb.appendChild(e);}
