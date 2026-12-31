@@ -1,4 +1,5 @@
-/* v788 (30 Dec 2026): every next song is a fresh crypto-random weighted draw. The singing agenda is drawn with equal
+/* v802 (31 Dec 2026): coverage weighting, see the v802 block below.
+   v788 (30 Dec 2026): every next song is a fresh crypto-random weighted draw. The singing agenda is drawn with equal
    odds; moves never change how often an agenda sings. Never the same agenda or song twice in a row. Its seated archive lines
    (words, numbers, mood, spice) and world updates weight the whole catalog, including #thryd.singreality tracks.
    The older pagenda builder below remains available as an API, but next() no longer plays prebuilt six-song sets.
@@ -54,7 +55,43 @@
     }).catch(()=> pulse);
   }
   const recent = ()=>{ try{ const r = JSON.parse(localStorage.getItem(RKEY) || '[]'); return Array.isArray(r) ? r : []; }catch(e){ return []; } };
-  function remember(id){ const r = recent().filter(x => x !== id); r.push(id); try{ localStorage.setItem(RKEY, JSON.stringify(r.slice(-RECENT))); }catch(e){} }
+  function remember(id){ const r = recent().filter(x => x !== id); r.push(id); try{ localStorage.setItem(RKEY, JSON.stringify(r.slice(-RECENT))); }catch(e){} countPlay(id, 1); }
+
+  // ---------- v802: coverage. Every song gets airtime over a day or two, while the stories still steer.
+  // (Jesuye 31 Dec 2026 2:49 AM EST, staffroom: "yes! we want to touch everything, still based on how the stories move.")
+  // A persistent per-browser play-count ledger (localStorage thryd_yoki_plays, by song id). Each pick builds an 8-song pool
+  // from the story-matched ranking: the 4 best story matches, plus 4 reserved for the least-played songs among the top 150
+  // by match whose match is still non-trivial (>= 12% of the best match). The draw inside the pool is crypto-random,
+  // weighted by match x novelty, novelty = (1 + plays)^-1.3, so never-played songs get the strongest boost.
+  const PKEY_PLAYS = 'thryd_yoki_plays';
+  const COVER_SLOTS = 8, COVER_RESERVE = 4, COVER_DEEP = 150, COVER_FLOOR = 0.12, COVER_POW = 1.3;
+  function ledger(){
+    try{ const d = JSON.parse(localStorage.getItem(PKEY_PLAYS) || '{}'); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; }catch(e){ return {}; }
+  }
+  function playsOf(led, id){ const n = +led[id]; return n > 0 ? n : 0; }
+  function countPlay(id, delta){
+    if(!id) return;
+    try{ const led = ledger(); const n = playsOf(led, id) + delta; if(n > 0) led[id] = n; else delete led[id]; localStorage.setItem(PKEY_PLAYS, JSON.stringify(led)); }catch(e){}
+  }
+  function novelty(led, id){ return Math.pow(1 + playsOf(led, id), -COVER_POW); }
+  // ranked: [{key, match}] sorted by match desc (story ranking). Returns the pool.
+  function coveragePool(ranked, led, slots, reserve){
+    slots = slots || COVER_SLOTS; reserve = reserve == null ? COVER_RESERVE : reserve;
+    if(ranked.length <= slots) return ranked.slice();
+    const story = ranked.slice(0, Math.max(1, slots - reserve));
+    const seen = new Set(story.map(x => x.key));
+    const deep = ranked.slice(0, COVER_DEEP);
+    const floor = Math.max(0, deep[0].match) * COVER_FLOOR;
+    const cand = deep.filter(x => !seen.has(x.key) && x.match > 0 && x.match >= floor);
+    // least played first; among equal counts, the better story match first
+    cand.sort((a, b) => (playsOf(led, a.key) - playsOf(led, b.key)) || (b.match - a.match));
+    const out = story.concat(cand.slice(0, reserve));
+    for(const x of ranked){ if(out.length >= slots) break; if(!out.includes(x)) out.push(x); }
+    return out;
+  }
+  function coverageDraw(pool, led, matchOf){
+    return weighted(pool, x => Math.max(1e-9, matchOf(x)) * novelty(led, x.key));
+  }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify({bag, last, n: songs ? songs.length : 0})); }catch(e){} }
   function restore(){
     const ids = new Set(songs.map(s => s.id));
@@ -68,10 +105,14 @@
   function shuffle(accept, rec){
     for(let pass = 0; pass < 2; pass++){
       if(!bag.length) refill();
-      const skipped = []; let id = null;
-      while(bag.length){ const c = bag.pop(); if(accept(c) && !rec.has(c)){ id = c; break; } skipped.push(c); }
-      if(skipped.length) bag = bag.concat(skipped.reverse());
-      if(id) return id;
+      // v802: the bag stays the source, but the draw inside it leans toward songs played less often.
+      const ok = bag.filter(c => accept(c) && !rec.has(c));
+      if(ok.length){
+        const led = ledger();
+        const c = weighted(ok, id => novelty(led, id));
+        bag = bag.filter(x => x !== c);
+        return c;
+      }
       bag = [];
     }
     return null;
@@ -108,11 +149,13 @@
     const idle = !!p && pulseAge(p) > IDLE_MS;
     DJ.idle = idle;
     if(p && !(idle && rnd(1) < IDLE_MIX)){
-      const pool = p.candidates.filter(c => c && c.id && known.has(c.id) && !rec.has(c.id) && accept(c.id)).slice(0, idle ? IDLE_POOL : POOL);
-      const tot = pool.reduce((s, c) => s + Math.max(0.01, +c.score || 0), 0);
-      let x = rnd(tot);
-      for(const c of pool){ x -= Math.max(0.01, +c.score || 0); if(x <= 0){ pick = c; break; } }
-      if(!pick && pool.length) pick = pool[pool.length - 1];
+      // v802: idle widens the story slots (30), and the coverage reserve still pulls in least-played matches.
+      const ranked = p.candidates.filter(c => c && c.id && known.has(c.id) && !rec.has(c.id) && accept(c.id))
+        .map(c => ({key: c.id, c, match: Math.max(0.01, +c.score || 0)})).sort((a, b) => b.match - a.match);
+      const led = ledger();
+      const pool = coveragePool(ranked, led, (idle ? IDLE_POOL : POOL) + COVER_RESERVE, COVER_RESERVE);
+      const pc = coverageDraw(pool, led, x => x.match);
+      if(pc) pick = pc.c;
       if(pick){ mode = 'pulse'; why = {src: 'match', text: pick.why, line: pick.line, title: pick.title, job: p.job, trigger: pick.trigger || '', trigger_job: pick.trigger_job || '', agenda: pick.agenda_title || ''}; }
     }
     let id = pick ? pick.id : shuffle(accept, rec);
@@ -240,10 +283,16 @@
         const x = groups.get(src).shift(); if(!x) continue;
         if(!work.length){ work = fy(songs.map(s => s.id).filter(id => !chosen.has(id))); }
         const inBag = new Set(work); let pick = null, pr = null, pickRec = null, prRec = null, ps = 0, psRec = 0;
+        // v802: instead of always the single best song, draw from the idea's top matches with coverage weighting.
+        const opts1 = [], optsRec = [];
         x.sc.forEach((r, i) => { const id = songs[i].id; if(!inBag.has(id) || chosen.has(id) || !accept(id) || r.s <= 0) return;
           const v = usedTerms.has(r.term) ? r.s * 0.5 : r.s; // a fresh word beats one this set already used
-          if(rec.has(id)){ if(!prRec || v > psRec){ pickRec = id; prRec = r; psRec = v; } return; }
-          if(!pr || v > ps){ pick = id; pr = r; ps = v; } });
+          (rec.has(id) ? optsRec : opts1).push({key: id, r, match: v}); });
+        const ledP = ledger();
+        const use = opts1.length ? opts1 : optsRec;
+        use.sort((a, b) => b.match - a.match);
+        const pcP = use.length ? coverageDraw(coveragePool(use, ledP), ledP, x => x.match) : null;
+        if(pcP){ if(opts1.length){ pick = pcP.key; pr = pcP.r; } else { pickRec = pcP.key; prRec = pcP.r; } }
         if(!pick && pickRec){ pick = pickRec; pr = prRec; }
         if(!pick) continue;
         const s = byId.get(pick); chosen.add(pick); work = work.filter(x => x !== pick); usedTerms.add(pr.term);
@@ -764,7 +813,8 @@
       try{ sipSync(results[5], accept, agendaCounts); }catch(e){}
       // Only possible when there are too few agendas or lines to fill a 60-song window under the caps.
       // Keep playing a random song without attributing it to a capped agenda or line.
-      const s = songs[eligible[Math.min(eligible.length - 1, Math.floor(rnd(eligible.length)))]];
+      const ledS = ledger();
+      const s = songs[weighted(eligible, i => novelty(ledS, songs[i].id))];
       last = s.id; remember(s.id);
       bag = bag.filter(id => id !== s.id);
       if(!bag.length) refill(); else save();
@@ -885,7 +935,17 @@
       if(mt > 0) MOODS.forEach(m => { fit += mood[m] * f.mood[m]; });
       return weight(i) * Math.exp(1.2 * fit);
     };
-    const chosen = weighted(songPool, songPool === echoes || wander ? weight : widerWeight);
+    let chosen = weighted(songPool, songPool === echoes || wander ? weight : widerWeight);
+    // v802 coverage: 4 best story matches + 4 least-played songs from the top 150 by match, drawn by match x novelty.
+    let cover = null;
+    try{
+      const baseW = songPool === echoes || wander ? weight : widerWeight;
+      const led = ledger();
+      const ranked = songPool.map(i => ({key: songs[i].id, i, match: Math.max(0, baseW(i))})).sort((a, b) => b.match - a.match);
+      const pool = coveragePool(ranked, led);
+      const pc = coverageDraw(pool, led, x => x.match);
+      if(pc){ chosen = pc.i; cover = {pool: pool.length, reserved: pool.slice(COVER_SLOTS - COVER_RESERVE).map(x => x.key), plays: playsOf(led, pc.key)}; }
+    }catch(e){ DJ.errors.push('coverage: ' + String(e && e.message || e)); }
     // v791 prophecy drop (Jesuye 30 Dec 2026): after a prophecy comes to pass, if a song title echoes the prophecy's words,
     // that song is queued next. The agenda was already drawn with equal odds and the caps above, and the pick is recorded
     // in the same history, so it counts toward the per-agenda and per-line caps like any other song.
@@ -959,7 +1019,7 @@
     DJ.state = 'ok'; DJ.mode = 'agenda'; DJ.why = why;
     DJ.log.push({at:new Date().toISOString(), id:s.id, title:s.t, artist:s.a, mode:'agenda', idle:DJ.idle,
       run:g.run, agenda:g.title, job:why.job, sig:p && p.sig, trigger:why.trigger, matched:shared,
-      fresh:Math.round(g.fresh * 1000) / 1000, wander, why:why.text, play:play ? play.text : undefined});
+      fresh:Math.round(g.fresh * 1000) / 1000, wander, why:why.text, play:play ? play.text : undefined, coverage: cover || undefined});
     if(DJ.log.length > 300) DJ.log.shift();
     DJ.preparedSignal = signalKey(p);
     return {id:s.id, title:s.t, artist:s.a, why};
@@ -1004,7 +1064,7 @@
     }
     try{
       localStorage.setItem(HKEY, JSON.stringify(h));
-      const r = recent(); if(r[r.length - 1] === id){ r.pop(); localStorage.setItem(RKEY, JSON.stringify(r)); }
+      const r = recent(); if(r[r.length - 1] === id){ r.pop(); localStorage.setItem(RKEY, JSON.stringify(r)); countPlay(id, -1); }
     }catch(e){}
     last = h.length ? h[h.length - 1].id : (recent().slice(-1)[0] || null);
     if(!bag.includes(id)) bag.unshift(id);
@@ -1260,4 +1320,14 @@
   DJ.setActive = on => { DJ.active = !!on; if(!on) DJ.hideWhy(); };
   DJ.match = ()=> ({state: DJ.state, mode: DJ.mode, n: songs ? songs.length : 0, job: pulse && pulse.job, sig: pulse && pulse.sig, recent: recent().slice(-10)});
   DJ.recent = ()=> recent().slice(-10);
+  DJ.coverage = ()=>{
+    const led = ledger();
+    const ids = songs ? songs.map(s => s.id) : Object.keys(led);
+    const counts = ids.map(id => playsOf(led, id));
+    const played = counts.filter(n => n > 0).length;
+    return {played, total: ids.length, text: played + '/' + ids.length, unplayed: ids.length - played,
+      min: counts.length ? Math.min(...counts) : 0, max: counts.length ? Math.max(...counts) : 0,
+      plays: counts.reduce((a, b) => a + b, 0)};
+  };
+  DJ.plays = ()=> ledger();
 })(typeof window !== 'undefined' ? window : globalThis);
