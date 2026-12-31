@@ -200,7 +200,7 @@ async function load(){
   countdowns();
 }
 css();
-window.thrydProphecyFX={reload:load,play:ev=>{markSeen(ev.id);enqueue(ev);},state:()=>({live,queued:queue.length,last:window.__pfxLast||null,events:(data&&data.events)||[]})};
+window.thrydProphecyFX={explode,reload:load,play:ev=>{markSeen(ev.id);enqueue(ev);},state:()=>({live,queued:queue.length,last:window.__pfxLast||null,events:(data&&data.events)||[]})};
 setTimeout(load,2500);setInterval(load,POLL);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 })();
 
@@ -321,4 +321,158 @@ async function tick(){let d=null;try{const r=await fetch('data/prophecies.json?t
   window.__pfxExtras={weather:d.weather,loops:d.loops&&d.loops[d.active_run],quiet:d.quiet};}
 window.thrydProphecyExtras={coincidence,newsEcho,quietText,sparks,weather,bolt,ripple,yokiOn};
 setTimeout(tick,3500);setInterval(tick,30000);
+})();
+
+// ---------- v800: story tangents that happened pop at the agenda's map pin ----------
+(function(){
+'use strict';
+if(/(?:^|[?&])prophecyfx=0(?:&|$)/.test(location.search)) return;
+const KEY='thryd_song_tangents_seen_v1', memory=new Map();
+let first=true, loading=null, doc=null, busy=false;
+const queue=[];
+
+function stamp(v){
+  if(typeof v==='number')return v<1e12?v*1000:v;
+  if(typeof v!=='string'||!v)return NaN;
+  return Date.parse(v);
+}
+function readSeen(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'[]');
+    if(Array.isArray(s))s.forEach(k=>{if(typeof k==='string'&&!memory.has(k))memory.set(k,true);});
+  }catch(e){}
+}
+function writeSeen(current){
+  // Keep every entry still present in the exported data, plus recent history.
+  if(memory.size>2000){
+    for(const k of memory.keys()){
+      if(memory.size<=2000)break;
+      if(!current.has(k))memory.delete(k);
+    }
+  }
+  try{localStorage.setItem(KEY,JSON.stringify([...memory.keys()]));}catch(e){}
+}
+function activeRun(){
+  let run=null;
+  try{run=window.thrydDebug?window.thrydDebug().run:null;}catch(e){}
+  if(!run){try{run=new URLSearchParams(location.search).get('run');}catch(e){}}
+  if(!run){try{const c=window.thrydSongsInPlay&&window.thrydSongsInPlay.current();run=c&&c.run;}catch(e){}}
+  return run||(doc&&(doc.active_run||doc.run))||null;
+}
+function pinFor(run){
+  const pins=[...document.querySelectorAll('#gstage .gcut.gpin')].filter(p=>p.dataset.run===run);
+  return pins.find(p=>{
+    const r=p.getBoundingClientRect(),s=getComputedStyle(p);
+    return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0&&
+      r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight;
+  })||null;
+}
+function style(){
+  if(document.getElementById('song-tangent-fx-css'))return;
+  const s=document.createElement('style');s.id='song-tangent-fx-css';
+  s.textContent='.song-tangent-cap{position:fixed;z-index:2147483001;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));padding:4px 9px;border-radius:10px;background:rgba(16,10,4,.84);color:#ffe9b0;font:11px/1.4 system-ui,sans-serif;font-style:italic;text-transform:lowercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;animation:pfxCap 5s ease both}@media(prefers-reduced-motion:reduce){.song-tangent-cap{animation:none}}';
+  document.head.appendChild(s);
+}
+function show(item,pin){
+  const mark=pin.querySelector('.gmappin')||pin;
+  let r=mark.getBoundingClientRect();
+  if(!r.width||!r.height)r=pin.getBoundingClientRect();
+  const x=r.left+r.width/2,y=r.top+r.height/2;
+  const fx=window.thrydProphecyFX;
+  if(!fx||!fx.explode)return false;
+  const box=fx.explode(x,y);
+  box.dataset.songTangent='1';box.dataset.run=item.run;
+  style();
+  const cap=document.createElement('div');cap.className='song-tangent-cap';
+  cap.setAttribute('role','status');
+  const clean=v=>String(v==null?'':v).split(/[ \t\r\n]+/).filter(Boolean).join(' ');
+  const text=[clean(item.ev.label),clean(item.ev.tangent)].filter(Boolean).join(' · ').toLowerCase();
+  cap.textContent=text;cap.title=text;
+  document.querySelectorAll('.song-tangent-cap').forEach(c=>c.remove());
+  document.body.appendChild(cap);
+  const started=Date.now();
+  function follow(){
+    const target=pinFor(item.run)||pin;
+    const marker=target.querySelector('.gmappin')||target;
+    let rect=marker.getBoundingClientRect();
+    if(!rect.width||!rect.height)rect=target.getBoundingClientRect();
+    const px=rect.left+rect.width/2,py=rect.top+rect.height/2;
+    if(target.isConnected){
+      if(box.isConnected){box.style.left=px+'px';box.style.top=py+'px';}
+      if(cap.isConnected){
+        const w=cap.offsetWidth,h=cap.offsetHeight;
+        const left=Math.max(8,Math.min(innerWidth-w-8,px-w/2));
+        let top=py+42;
+        if(top+h>innerHeight-8)top=py-h-42;
+        top=Math.max(8,Math.min(innerHeight-h-8,top));
+        cap.style.left=left+'px';cap.style.top=top+'px';
+      }
+    }
+  }
+  follow();
+  const timer=setInterval(()=>{
+    if(Date.now()-started>=5000){clearInterval(timer);cap.remove();return;}
+    follow();
+  },50);
+  return true;
+}
+function pump(){
+  if(busy||!queue.length)return;
+  if(performance.now()<3000||document.readyState==='loading')return;
+  const item=queue[0];
+  if(document.hidden)return;
+  const active=activeRun();
+  if(active&&item.run!==active){
+    if(Date.now()-item.queuedAt>60000){queue.shift();pump();}
+    return;
+  }
+  const pin=pinFor(item.run);
+  if(!pin){
+    if(Date.now()-item.queuedAt>60000){queue.shift();pump();}
+    return;
+  }
+  // Respect the existing limit of two simultaneous prophecy explosions.
+  if(document.querySelectorAll('.pfx .flash, .pfx .pfx-halo-glow').length>=2)return;
+  if(!show(item,pin))return;
+  queue.shift();busy=true;
+  setTimeout(()=>{busy=false;pump();},5200);
+}
+function accept(d){
+  if(!d||typeof d!=='object')return;
+  doc=d;
+  readSeen();
+  const runs=d.runs&&typeof d.runs==='object'?d.runs:(d.run?{[d.run]:d}:{});
+  const current=new Set();let changed=false;
+  for(const [run,e] of Object.entries(runs)){
+    if(!e||!Array.isArray(e.fired))continue;
+    for(const ev of e.fired){
+      if(!ev||typeof ev!=='object'||ev.tangent==null||String(ev.tangent).trim()==='')continue;
+      const key=JSON.stringify([run,String(ev.card==null?'':ev.card),String(ev.song==null?'':ev.song),String(ev.tangent)]);
+      current.add(key);
+      if(memory.has(key))continue;
+      memory.set(key,true);changed=true;
+      const t=stamp(ev.at);
+      if(first&&(!Number.isFinite(t)||Date.now()-t>10*60*1000))continue;
+      const active=activeRun();
+      if(active&&run!==active)continue;
+      queue.push({run,ev,queuedAt:Date.now()});
+    }
+  }
+  first=false;
+  if(changed)writeSeen(current);
+  pump();
+}
+function load(){
+  if(loading)return loading;
+  if(document.hidden)return Promise.resolve();
+  loading=fetch('data/songs_in_play.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{if(d)accept(d);})
+    .catch(()=>{})
+    .finally(()=>{loading=null;});
+  return loading;
+}
+window.thrydSongTangentFX={load,state:()=>({queued:queue.length,busy,seen:memory.size})};
+load();setInterval(load,15000);setInterval(pump,700);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();pump();}});
 })();
