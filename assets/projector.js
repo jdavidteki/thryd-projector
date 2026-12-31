@@ -1613,9 +1613,15 @@ window.thrydWander={paths:()=>DPATH,move:b=>wMove(b),state:b=>WS.get(b)};
     const e=run&&Object.prototype.hasOwnProperty.call(DOC.runs,run)?DOC.runs[run]:null;
     return e&&Array.isArray(e.songs)&&e.songs.some(s=>s&&s.title)?e:null;
   }
+  function storyLabel(e,s){
+    const title=String(s.title), stories=e&&e.stories;
+    if(!stories||typeof stories!=='object'||!Object.prototype.hasOwnProperty.call(stories,title))return title;
+    const st=stories[title], l=st&&typeof st.label==='string'?st.label.split(/\s+/).filter(Boolean).join(' '):'';
+    return l?title+' · '+l:title;
+  }
   function restore(h){
     const o=saved.get(h);if(!o)return;
-    h.classList.remove('sip-song');
+    h.classList.remove('sip-song','sip-story');
     if(h.textContent===o.label)h.textContent=o.text;
     if(o.hadTitle)h.title=o.title;else h.removeAttribute('title');
     saved.delete(h);
@@ -1626,10 +1632,10 @@ window.thrydWander={paths:()=>DPATH,move:b=>wMove(b),state:b=>WS.get(b)};
     map.querySelectorAll('.ph').forEach(h=>{if(h!==target&&saved.has(h))restore(h);});
     if(!e||!target)return;
     const songs=e.songs.filter(s=>s&&s.title);
-    const label=songs.map(s=>String(s.title)).join(' × ').toLowerCase();
+    const plain=songs.map(s=>String(s.title)).join(' × ').toLowerCase(); const label=songs.map(s=>storyLabel(e,s)).join(' × ').toLowerCase();
     if(!styled){
       styled=true;const css=document.createElement('style');
-      css.textContent='.ph.sip-song{text-transform:lowercase!important;letter-spacing:.025em;font-style:italic;white-space:normal;overflow:visible;line-height:1.2;font-size:clamp(11px,1.35vh,14px)!important;width:min(280px,42vw)!important;opacity:.88;z-index:4}.ph.r.sip-song{left:auto!important;right:1vw}@media(max-width:600px){.ph.sip-song,.ph.r.sip-song{font-size:11px!important;right:auto!important;top:99px!important;left:16%!important;width:54vw!important;text-align:center;background:rgba(255,255,255,.48);backdrop-filter:blur(3px);border:0;border-radius:8px;padding:3px 7px;box-sizing:border-box;color:#34291f;opacity:.95}}';
+      css.textContent='.ph.sip-song{text-transform:lowercase!important;letter-spacing:.025em;font-style:italic;white-space:normal;overflow:visible;line-height:1.2;font-size:clamp(11px,1.35vh,14px)!important;width:min(280px,42vw)!important;opacity:.88;z-index:4}.ph.r.sip-song{left:auto!important;right:1vw}@media(max-width:600px){.ph.sip-song,.ph.r.sip-song{font-size:11px!important;right:auto!important;top:99px!important;left:16%!important;width:54vw!important;text-align:center;background:rgba(255,255,255,.48);backdrop-filter:blur(3px);border:0;border-radius:8px;padding:3px 7px;box-sizing:border-box;color:#34291f;opacity:.95}}@media(max-width:600px){#map .ph.sip-song.sip-story,#map .ph.r.sip-song.sip-story{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;left:8px!important;right:auto!important;width:calc(70vw - 12px)!important;max-width:calc(70vw - 12px)!important;white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:anywhere;text-align:left;transition:none}}';
       document.head.appendChild(css);
     }
     if(!saved.has(target))saved.set(target,{text:target.textContent,title:target.title,hadTitle:target.hasAttribute('title'),label});
@@ -1639,8 +1645,9 @@ window.thrydWander={paths:()=>DPATH,move:b=>wMove(b),state:b=>WS.get(b)};
       target.textContent=label;
     }
     o.label=label;
+    if(target.classList.contains('sip-story')!==(label!==plain))target.classList.toggle('sip-story',label!==plain);
     if(!target.classList.contains('sip-song'))target.classList.add('sip-song');
-    const title=o.text+'\n'+songs.map(s=>[s.title,s.album,s.year].filter(v=>v!==null&&v!==undefined&&v!=='').join(' · ')).join('\n');
+    const title=o.text+'\n'+songs.map(s=>[s.title,s.album,s.year].filter(v=>v!==null&&v!==undefined&&v!=='').join(' · ')).join('\n')+(label!==plain?String.fromCharCode(10)+label:'');
     if(target.title!==title)target.title=title;
   }catch(x){}}
   let loading=false;

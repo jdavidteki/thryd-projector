@@ -3685,6 +3685,12 @@
   (function songsInPlayPins(){
     let DOC = null, styled = false;
     const saved = new WeakMap();
+    function storyLabel(e,s){
+    const title=String(s.title), stories=e&&e.stories;
+    if(!stories||typeof stories!=='object'||!Object.prototype.hasOwnProperty.call(stories,title))return title;
+    const st=stories[title], l=st&&typeof st.label==='string'?st.label.split(/\s+/).filter(Boolean).join(' '):'';
+    return l?title+' · '+l:title;
+  }
     function paint(){
       try{
         document.querySelectorAll('#gstage .gcut.gpin').forEach(el => {
@@ -3705,11 +3711,12 @@
               css.textContent = '#gstage .gcut.gpin.sip-pin{overflow:visible}' +
                 '#gstage .gcut.gpin .gpin-lab.sip-song.sip-left{left:0;transform:none;text-align:left}' +
                 '#gstage .gcut.gpin .gpin-lab.sip-song.sip-right{left:auto;right:0;transform:none;text-align:right}' +
-                '#gstage .gcut.gpin .gpin-lab.sip-song{left:50%;right:auto;bottom:auto;top:100%;transform:translateX(-50%);width:max-content;max-width:min(220px,46vw);white-space:normal;overflow:visible;text-transform:lowercase;font-style:italic;font-weight:500;font-size:10px;line-height:1.15;opacity:.88}';
+                '#gstage .gcut.gpin .gpin-lab.sip-song{left:50%;right:auto;bottom:auto;top:100%;transform:translateX(-50%);width:max-content;max-width:min(220px,46vw);white-space:normal;overflow:visible;text-transform:lowercase;font-style:italic;font-weight:500;font-size:10px;line-height:1.15;opacity:.88}' + '@media(max-width:600px){#gstage .gcut.gpin .gpin-lab.sip-song.sip-story{display:block;max-width:min(260px,66vw);white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;translate:var(--sip-shift,0px) 0}}';
               document.head.appendChild(css);
             }
-            const t = songs.map(s => String(s.title)).join(' × ').toLowerCase();
+            const plain = songs.map(s => String(s.title)).join(' × ').toLowerCase(); const t = songs.map(s => storyLabel(e,s)).join(' × ').toLowerCase();
             if(!saved.has(lab)) saved.set(lab, {text:lab.textContent, label:t});
+            if(lab.classList.contains('sip-story') !== (t !== plain)) lab.classList.toggle('sip-story', t !== plain);
             const o = saved.get(lab);
             if(lab.textContent !== t){
               if(lab.textContent !== o.label) o.text = lab.textContent;
@@ -3724,9 +3731,24 @@
             if(lab.classList.contains('sip-left') !== left) lab.classList.toggle('sip-left', left);
             if(lab.classList.contains('sip-right') !== right) lab.classList.toggle('sip-right', right);
             if(!el.classList.contains('sip-pin')) el.classList.add('sip-pin');
+            let shift=0;
+            if(t!==plain&&innerWidth<=600){
+              const lr=lab.getBoundingClientRect();
+              const previous=parseFloat(lab.style.getPropertyValue('--sip-shift'))||0;
+              const scale=lab.offsetWidth?lr.width/lab.offsetWidth:1;
+              const base=lr.left-previous*scale;
+              let delta=0;
+              if(base<4)delta=4-base;
+              else if(base+lr.width>innerWidth-4)delta=innerWidth-4-(base+lr.width);
+              if(scale>0)shift=Math.round(delta/scale*10)/10;
+            }
+            const value=shift?shift+'px':'';
+            if(lab.style.getPropertyValue('--sip-shift')!==value){
+              if(value)lab.style.setProperty('--sip-shift',value);else lab.style.removeProperty('--sip-shift');
+            }
           }else if(saved.has(lab)){
             const o = saved.get(lab);
-            lab.classList.remove('sip-song','sip-left','sip-right'); el.classList.remove('sip-pin');
+            lab.classList.remove('sip-song','sip-story','sip-left','sip-right'); lab.style.removeProperty('--sip-shift'); el.classList.remove('sip-pin');
             const cut = (S.cuts || []).find(c => c && c.el === el);
             lab.textContent = cut && cut.pin ? pinLabel(cut.pin) : o.text;
             saved.delete(lab);
