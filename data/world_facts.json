@@ -18628,16 +18628,6 @@
 ],
 "yvsfdl": [
 {
-"id": "wf_8f0728882d",
-"kind": "consequence",
-"text": "The yvsfdl now remembers the tie: The tie hears it (because person.rest(what=example:Thing) from j26).",
-"code": "tie.interactwith(yvsfdl){ yvsfdl.receives(tie.something); }",
-"author": "cos",
-"run": "run-0e8c",
-"card": "w27",
-"other": "tie"
-},
-{
 "id": "wf_95218eddaa",
 "kind": "consequence",
 "text": "The yvsfdl now remembers the cup: Cup setname two: handled the cutlasses at a time.",
@@ -18676,6 +18666,16 @@
 "run": "run-0e8c",
 "card": "w65",
 "other": "sports_ball"
+},
+{
+"id": "wf_e672c5e365",
+"kind": "consequence",
+"text": "The yvsfdl leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"code": "sheep.interactwith(yvsfdl){ yvsfdl.receives(sheep.number); yvsfdl.remembers(kunle, 'scorched container number'); }",
+"author": "cos",
+"run": "run-0e8c",
+"card": "w7",
+"other": "sheep"
 }
 ],
 "jokes": [
@@ -31929,17 +31929,6 @@
 },
 "consequences": [
 {
-"id": "wt_6b510d9e6f",
-"ts": "2026-12-29T07:29:16-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(sessy.boyyy); temptation.set('ambience', 'fine boyyy sessy, a hit in a long time');",
-"text": "ripple: temptation.receives(sessy.boyyy); temptation.set('ambience', 'fine boyyy sessy, a hit in a long time');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j110"
-},
-{
 "id": "wt_0dffe9fd39",
 "ts": "2026-12-29T07:48:01-0500",
 "a": null,
@@ -32367,6 +32356,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "w65"
+},
+{
+"id": "wf_e672c5e365",
+"ts": "2026-12-30T21:12:53-0500",
+"a": "sheep",
+"b": "yvsfdl",
+"code": "sheep.interactwith(yvsfdl){ yvsfdl.receives(sheep.number); yvsfdl.remembers(kunle, 'scorched container number'); }",
+"text": "The yvsfdl leaves with a Sheep note with Kunle's name and 'scorched container number' on it.",
+"author": "cos",
+"run": "run-0e8c",
+"card": "w7"
 }
 ],
 "memories": [
@@ -32470,5 +32470,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-30T20:36:29-0500"
+"updated": "2026-12-30T21:12:53-0500"
 }
