@@ -93,7 +93,7 @@
  "lines": 139,
  "next_lock_at_lines": 169,
  "lock_open": false,
- "at": "2026-12-31T05:05:20-05:00",
+ "at": "2026-12-31T05:32:40-05:00",
  "pinned": true,
  "angles": {
   "you": "you",
@@ -119,13 +119,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "pick-ae95d8aa-ffd5-47f3-8d90-7aac4dac2d12",
-   "type": "card_pick",
-   "status": "seated",
-   "job": "j38",
-   "action": null
-  },
   {
    "event_id": "pick-a579bd6b-608f-41e8-a483-3bd673ddc8e5",
    "type": "card_pick",
@@ -206,6 +199,13 @@
    "status": "done",
    "job": "j43",
    "action": "jump ahead"
+  },
+  {
+   "event_id": "menu-4e998d50-30e6-4281-ab20-35fbad2a547f",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j44",
+   "action": "menu: Draw a story"
   }
  ],
  "async_jobs": [],
@@ -439,16 +439,31 @@
   }
  ],
  "sheet": {
-  "kind": "hold",
-  "prompt": "🎁 j23 Hold · run-0e8c",
-  "helpText": "🕊️ [[poetry]] · fiction",
-  "options": [],
-  "allowCustom": false,
-  "at": "2026-12-29T12:41:28-05:00",
-  "body": "[[main]]: Kazeem keeps handing Oga Investor the hawkers' jokes and dreams in exchange for a better future, until Mama Ronke makes him see that the investor is buying their performance while they are still paying for the food.\n\nOn the morning of Tuesday, 9 March 2027, in this fictional Lagos, Ronke is the first to spot the [[agenda]] in the top right corner of the chairman's screen. A danfo conductor shouts the bus stop over her voice, and someone answers him by mistake. Kazeem slaps his cap against his knee and says it's enough; he's going to take charge now. Pastor AY asks everyone to bow their heads, and half the town hall bows over Mama Ronke's cooler. Kazeem takes his crew to Kunle, who has apparently offered him a job, and announces that everyone who doubted them will turn out to be right about them. Then he shows the hawkers how to program a slap for the comedy show. Oga Investor reads the program twice before saying thank you.\n\nFive years later, in 2032, the picture on the wall shows Kazeem's crew as dreamers who made a world without limits, but the poster next to it demands their rebellious art by tomorrow. In a photographer's studio across Lagos, Kazeem asks how the hawkers are supposed to see their oppressors as human. Oga Investor, who has just received the crew's plans for trade across borders, tells them the question would make a wonderful performance. Mama Ronke, who has followed them with her egusi, watches the tissue under the soup turn orange and asks who is going to buy shoes for the barefoot man in the poster.\n\nEight months after that, at the closed market, there is no air, no [[water]], and no [[light]]. Kazeem admits to the people by the cooler that he loves something in the middle of all this fear. A delivery van rolls past without stopping. You stand beside him while he decides whether to go home. He doesn't. Ninety days on, at the bus depot, he prints a ticket for the show, Dapo takes a copy, and a hawker tells him to ask his father for the rest of the money. His father just laughs. Kazeem steals a pinch of sugar from the tea tray and laughs too, and for a little while neither of them needs to say anything else.\n\nThree weeks after that, rain hammers the tin roof of the town hall. The chairman has been saying \"two minutes\" for two hours. Mama Ronke serves Oga Investor his egusi, and Kazeem laughs so loudly that she laughs back, the sound of it lost in the rain. He wants to fix the foreign exchange rate before the soup gets cold. She checks the cooler lid. Seven days later, Kazeem's crew is gathered at the bus depot again, and Oga Investor raises his phone to film them. Mama Ronke lets him have the videos. That's all she knows, she says, and life comes small by small. Then she stops herself: small by small is not good enough, because the cooler keeps getting emptier.\n\nBy evening the lights are still on, barely, and Kazeem hands nothing to anybody. He carries the cooler back to the bus stop outside, where Ronke is waiting with her cap pulled low. The same danfo conductor calls out the same stop. Kazeem turns the [[agenda]] around so the whole crew can add their names, and when the conductor shouts again, this time the hawkers answer together. Mama Ronke is the last to climb aboard. She had fed that investor from the first day; now she eats from her own plate.\n\nUnderneath it all, Kazeem was so afraid of staying at that bus stop that he kept giving away pieces of the life he wanted to save. Oga Investor was polite every time. Mama Ronke counted what each polite thank you cost, and kept laughing with Kazeem so he would remember who was still beside him.",
-  "source_action": "souvenir"
+  "kind": "minutes",
+  "prompt": "How many minutes?",
+  "helpText": "How long is this sitting? 30 min is 18 lines, 1 hr is 35, 2 hrs is 65 (about 9 lines / 16 min per card). Type a custom length if you like.",
+  "options": [
+   {
+    "label": "30 min",
+    "value": "minutes: 30",
+    "safe": "18 lines (about 9 lines / 16 min per card)"
+   },
+   {
+    "label": "1 hr",
+    "value": "minutes: 60",
+    "safe": "35 lines (about 9 lines / 16 min per card)"
+   },
+   {
+    "label": "2 hrs",
+    "value": "minutes: 120",
+    "safe": "65 lines (about 9 lines / 16 min per card)"
+   }
+  ],
+  "allowCustom": true,
+  "at": "2026-12-31T05:32:39-05:00",
+  "source_action": "menu: Draw a story"
  },
- "sheet_hash": "c3c87a8c20a63b97",
+ "sheet_hash": "76220cad84ea4e0f",
  "narr_ahead": {
   "job": "j44",
   "options": [
