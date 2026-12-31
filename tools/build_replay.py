@@ -106,11 +106,15 @@ try:
     h=open(os.path.join(R,'hold.md')).read().strip()
     if h: hold=h[:4000]
 except Exception: pass
+def _miracle_count():
+    if '/workspace/thryd-db' not in sys.path: sys.path.insert(0,'/workspace/thryd-db')
+    import miracle_ledger as ML
+    return ML.count(R)
 J_=[x for x in steps if x.get('kind')=='job']
 growth={'jobs':len(J_),'picks':sum(len(x.get('picks') or []) for x in J_),
   'typed':sum(1 for x in J_ if x.get('typed')),
   'forced':sum(1 for x in J_ if '!' in (x.get('typed') or '')),
-  'miracles':sum(len(re.findall(r'miracle\.log',x.get('typed') or '')) for x in J_),
+  'miracles':_miracle_count(),
   'liveviews':sum(1 for x in J_ if x.get('gif')),
   'changereality':sum(1 for x in J_ if 'changereality' in (x.get('typed') or ''))}
 gifs=[]
