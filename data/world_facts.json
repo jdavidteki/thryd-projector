@@ -8906,16 +8906,6 @@
 ],
 "thryd": [
 {
-"id": "wt_ec42c40ffb",
-"kind": "state",
-"text": "Thryd receives temptation.acknowledge.",
-"code": "thryd.receives(temptation.acknowledge);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j71",
-"other": null
-},
-{
 "id": "wt_941706d195",
 "kind": "state",
 "text": "Thryd sets game: thryd game",
@@ -8943,6 +8933,16 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j39",
+"other": null
+},
+{
+"id": "wt_7ae45c3386",
+"kind": "state",
+"text": "Thryd sets htpto: thryd poto",
+"code": "thryd.set('htpto', 'thryd poto, thryd game');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j40",
 "other": null
 },
 {
@@ -31772,16 +31772,6 @@
 ],
 "today_episode_fear_figure": [
 {
-"id": "wt_a139075280",
-"kind": "consequence",
-"text": "ripple: today_episode_fear_figure.receives(thryd.game); today_episode_fear_figure.set('game', 'thryd game');",
-"code": "today_episode_fear_figure.receives(thryd.game); today_episode_fear_figure.set('game', 'thryd game');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j33",
-"other": null
-},
-{
 "id": "wt_093e12255e",
 "kind": "consequence",
 "text": "ripple: today_episode_fear_figure.receives(thryd.confirming); today_episode_fear_figure.set('confirming', 'thryd confirming');",
@@ -31819,6 +31809,16 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j39",
+"other": null
+},
+{
+"id": "wt_abc9eae807",
+"kind": "consequence",
+"text": "ripple: today_episode_fear_figure.receives(thryd.htpto); today_episode_fear_figure.set('htpto', 'thryd poto, thryd confirming');",
+"code": "today_episode_fear_figure.receives(thryd.htpto); today_episode_fear_figure.set('htpto', 'thryd poto, thryd confirming');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j40",
 "other": null
 }
 ],
@@ -31982,17 +31982,6 @@
 ]
 },
 "consequences": [
-{
-"id": "wt_9eb62711b3",
-"ts": "2026-12-29T07:55:50-0500",
-"a": null,
-"b": "temptation",
-"code": "temptation.receives(tbu.tao); temptation.set('acknowledge', '! i really like her skits, oyinboman abeokutakodes, oyinboman genz figure');",
-"text": "ripple: temptation.receives(tbu.tao); temptation.set('acknowledge', '! i really like her skits, oyinboman abeokutakodes, oyinboman genz figure');",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j112"
-},
 {
 "id": "wt_2f1cd7e655",
 "ts": "2026-12-29T07:55:50-0500",
@@ -32421,6 +32410,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j39"
+},
+{
+"id": "wt_abc9eae807",
+"ts": "2026-12-31T02:40:04-0500",
+"a": null,
+"b": "today_episode_fear_figure",
+"code": "today_episode_fear_figure.receives(thryd.htpto); today_episode_fear_figure.set('htpto', 'thryd poto, thryd confirming');",
+"text": "ripple: today_episode_fear_figure.receives(thryd.htpto); today_episode_fear_figure.set('htpto', 'thryd poto, thryd confirming');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j40"
 }
 ],
 "memories": [
@@ -32524,5 +32524,5 @@
 "card": "j9"
 }
 ],
-"updated": "2026-12-31T01:39:10-0500"
+"updated": "2026-12-31T02:40:40-0500"
 }

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-31T02:37:24-05:00",
+ "generated": "2026-12-31T02:40:51-05:00",
  "active_run": "run-0e8c",
  "world_now": {
   "run-6fb0c0": "2020-02-15T12:00"
@@ -66,32 +66,39 @@
    "detail": "the wait ended and 1 job passed, then burna.mood != 'furious' held: burna.lookaround('here') happened · author: world // ⟵ \"[[here]] + [[icons]] - good to see [[hfsn]] [[again]]\" — https://notnotnotnotyn.medium.com/1223-the-last-lines-f66ba7f6b4f3",
    "at": "2026-12-30T12:01:38-05:00",
    "source_at": "2026-12-30T12:01:38-05:00"
-  }
- ],
- "pending": [
+  },
   {
+   "id": "bfe7113ec70b",
+   "type": "prophecy_fulfilled",
    "run": "run-0e8c",
-   "id": "t5",
-   "raw": "after(1 jobs).if(engineer.activity != 'sleeping').then(engineer.straighten('wear'))",
-   "status": "waiting",
-   "author": "world",
+   "via": "trigger_fired",
+   "prophecy": "after(1 jobs).if(engineer.activity != 'sleeping').then(engineer.straighten('wear'))",
+   "prophecy_kind": "world_trigger",
    "citation": {
     "line": "- not to want. what to [[ate]], wear",
     "kind": "medium",
     "source": "https://notnotnotnotyn.medium.com/yuwa-very-stupid-for-that-laughter-c4809ec73eb6",
     "title": "yuwa very stupid for that laughter"
    },
-   "armed_world": null,
-   "due_world": null,
-   "due_job_n": 40,
-   "armed_job_n": 39,
+   "changed": {
+    "key": "trigger t5",
+    "old": "waiting",
+    "new": "fired: engineer.straighten('wear')"
+   },
+   "world_time": "Thu 31 Dec 2026 02:40",
+   "world_time_source": "world tick clock",
    "near": {
     "label": "engineer",
     "kind": "object",
     "location": null
    },
-   "note": "condition held; waiting 1 job"
-  },
+   "card": "j39",
+   "detail": "the wait ended and 1 job passed, then engineer.activity != 'sleeping' held: engineer.straighten('wear') happened · author: world // ⟵ \"- not to want. what to [[ate]], wear\" — https://notnotnotnotyn.medium.com/yuwa-very-stupid-for-that-laughter-c4809ec73eb6",
+   "at": "2026-12-31T02:40:50-05:00",
+   "source_at": "2026-12-31T02:40:38-05:00"
+  }
+ ],
+ "pending": [
   {
    "run": "run-6fb0c0",
    "id": "t1",
@@ -167,9 +174,9 @@
   "runs": [
    {
     "run": "run-0e8c",
-    "prophecies": 16,
+    "prophecies": 18,
     "triggers": 5,
-    "objects": 589
+    "objects": 592
    },
    {
     "run": "run-6fb0c0",
@@ -178,9 +185,22 @@
     "objects": 228
    }
   ],
-  "candidates": 0
+  "candidates": 1
  },
- "chains": [],
+ "chains": [
+  {
+   "id": "449fbdb2ebb0",
+   "from_event": "bfe7113ec70b",
+   "run": "run-0e8c",
+   "source": "engineer",
+   "location": null,
+   "connected": [],
+   "boost": 0.225,
+   "boosted_triggers": [],
+   "boost_until": "2026-12-31T03:40:50-05:00",
+   "at": "2026-12-31T02:40:50-05:00"
+  }
+ ],
  "weather": {
   "mode": "calm",
   "counts": {
@@ -217,7 +237,7 @@
    "m": 30,
    "seated": 30,
    "progress": 1.0,
-   "gap_ratio": 13.284,
+   "gap_ratio": 0.118,
    "near_hold": true
   },
   "run-175d": {
@@ -610,7 +630,7 @@
   {
    "run": "run-6fb0c0",
    "character": "mamaronke",
-   "hours_untouched": 49.0,
+   "hours_untouched": 49.1,
    "dim": 0.51
   },
   {
