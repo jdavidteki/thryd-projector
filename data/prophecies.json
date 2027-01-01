@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2027-01-01T02:05:37-05:00",
+ "generated": "2027-01-01T02:07:42-05:00",
  "active_run": "run-0e8c",
  "world_now": {
   "run-6fb0c0": "2020-02-15T12:00"
@@ -156,32 +156,39 @@
    "detail": "the wait ended and 1 job passed, then dunni.activity != 'sleeping' held: dunni.checkwatch('time') happened · author: world // ⟵ \"poetic justice #time\" — x.com/notnotnotnotyn/status/1671071602048466949",
    "at": "2026-12-31T10:00:23-05:00",
    "source_at": "2026-12-31T09:58:52-05:00"
-  }
- ],
- "pending": [
+  },
   {
+   "id": "8c6a588f0aee",
+   "type": "prophecy_fulfilled",
    "run": "run-0e8c",
-   "id": "t8",
-   "raw": "after(2 jobs).if(chief.availability != 'gone').then(chief.whisper('say'))",
-   "status": "waiting",
-   "author": "world",
+   "via": "trigger_fired",
+   "prophecy": "after(2 jobs).if(chief.availability != 'gone').then(chief.whisper('say'))",
+   "prophecy_kind": "world_trigger",
    "citation": {
     "line": "- and now you say i tudunt #thryd",
     "kind": "medium",
     "source": "https://notnotnotnotyn.medium.com/805-we-tend-to-think-africans-are-stupid-77cd5c8885b1",
     "title": "805. we tend to think africans are stupid"
    },
-   "armed_world": null,
-   "due_world": null,
-   "due_job_n": 53,
-   "armed_job_n": 51,
+   "changed": {
+    "key": "trigger t8",
+    "old": "waiting",
+    "new": "fired: chief.whisper('say')"
+   },
+   "world_time": "Fri 01 Jan 2027 02:07",
+   "world_time_source": "world tick clock",
    "near": {
     "label": "chief",
     "kind": "object",
     "location": null
    },
-   "note": "condition held; waiting 2 jobs"
-  },
+   "card": "j51",
+   "detail": "the wait ended and 2 jobs passed, then chief.availability != 'gone' held: chief.whisper('say') happened · author: world // ⟵ \"- and now you say i tudunt #thryd\" — https://notnotnotnotyn.medium.com/805-we-tend-to-think-africans-are-stupid-77cd5c8885b1",
+   "at": "2027-01-01T02:07:42-05:00",
+   "source_at": "2027-01-01T02:07:38-05:00"
+  }
+ ],
+ "pending": [
   {
    "run": "run-6fb0c0",
    "id": "t1",
@@ -257,9 +264,9 @@
   "runs": [
    {
     "run": "run-0e8c",
-    "prophecies": 27,
+    "prophecies": 28,
     "triggers": 8,
-    "objects": 636
+    "objects": 637
    },
    {
     "run": "run-6fb0c0",
@@ -268,7 +275,7 @@
     "objects": 228
    }
   ],
-  "candidates": 0
+  "candidates": 1
  },
  "chains": [
   {
@@ -282,6 +289,18 @@
    "boosted_triggers": [],
    "boost_until": "2026-12-31T11:00:23-05:00",
    "at": "2026-12-31T10:00:23-05:00"
+  },
+  {
+   "id": "0f17875738c6",
+   "from_event": "8c6a588f0aee",
+   "run": "run-0e8c",
+   "source": "chief",
+   "location": null,
+   "connected": [],
+   "boost": 0.225,
+   "boosted_triggers": [],
+   "boost_until": "2027-01-01T03:07:42-05:00",
+   "at": "2027-01-01T02:07:42-05:00"
   }
  ],
  "weather": {
@@ -289,7 +308,7 @@
   "counts": {
    "tense": 0,
    "sad": 0,
-   "joy": 1
+   "joy": 0
   },
   "spice_avg": 1.5,
   "agendas": 1,
@@ -324,7 +343,7 @@
    "m": 30,
    "seated": 30,
    "progress": 1.0,
-   "gap_ratio": 7.155,
+   "gap_ratio": 0.05,
    "near_hold": true
   },
   "run-175d": {
