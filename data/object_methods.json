@@ -38804,7 +38804,8 @@
     "adichie",
     "strategy",
     "wwhm",
-    "tudunt"
+    "tudunt",
+    "layers"
    ],
    "runs": [
     "run-606ed7",
@@ -38822,8 +38823,29 @@
     "emoji": "🏮",
     "at": "2026-11-29T13:46:49-05:00"
    },
-   "calls": 16,
+   "calls": 17,
    "titles": [
+    {
+     "title": "thryd.set(layers)",
+     "emoji": "🐫",
+     "arg": "layers",
+     "run": "run-0e8c",
+     "job": "j53",
+     "tweets": [],
+     "consequence": "What just happened: The DJ pushes the volume until the cutlery buzzes, and under the noise you watch Dunni lean toward Yemisi with a question she does not want anyone else to hear.",
+     "consequence_job": "j54",
+     "resolved": "thryd.set(what=layers:Thing) from j53",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "layers",
+       "from_run": "run-0e8c",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "thryd.set(tudunt)",
      "emoji": "🦜",
@@ -38970,27 +38992,6 @@
        "source": "typed"
       }
      ]
-    },
-    {
-     "title": "thryd.set(great)",
-     "emoji": "🍄",
-     "arg": "great",
-     "run": "run-0e8c",
-     "job": "j29",
-     "tweets": [],
-     "consequence": "Where things stand: A week has passed.",
-     "consequence_job": "j30",
-     "resolved": "thryd.set(what=souvenir:Thing) from j29",
-     "injected": [
-      {
-       "param": "what",
-       "class": "Thing",
-       "instance": "souvenir",
-       "from_run": "run-0e8c",
-       "from_job": "j29",
-       "source": "typed"
-      }
-     ]
     }
    ],
    "source": null,
@@ -39010,6 +39011,22 @@
    "receiver_class": "Thing",
    "prior": [
     {
+     "id": "fireboydml.set",
+     "title": "fireboydml.set(append)",
+     "run": "run-0e8c",
+     "job": "j52",
+     "at": "2027-01-01T01:52:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "thryd.set",
+     "title": "thryd.set(tudunt)",
+     "run": "run-0e8c",
+     "job": "j51",
+     "at": "2027-01-01T01:25:23-05:00",
+     "why": "same method"
+    },
+    {
      "id": "key.set",
      "title": "key.set(prayer)",
      "run": "run-0e8c",
@@ -39023,22 +39040,6 @@
      "run": "run-0e8c",
      "job": "j48",
      "at": "2026-12-31T09:58:10-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "seniorboys.set",
-     "title": "seniorboys.set(blend)",
-     "run": "run-0e8c",
-     "job": "j47",
-     "at": "2026-12-31T09:32:24-05:00",
-     "why": "same method"
-    },
-    {
-     "id": "thryd.set",
-     "title": "thryd.set(strategy)",
-     "run": "run-0e8c",
-     "job": "j46",
-     "at": "2026-12-31T08:48:49-05:00",
      "why": "same method"
     }
    ],
@@ -55908,12 +55909,12 @@
      "tweets": [],
      "consequence": "What just happened: Your aunty sniffs at the japa forms on the compound table and flips the whole talk around: nobody is running abroad, the women of this house will build it here.",
      "consequence_job": "j39",
-     "resolved": "world.set(what=yvsfdl:Thing) from j38",
+     "resolved": "world.set(what=flips:Thing) from j38",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "yvsfdl",
+       "instance": "flips",
        "from_run": "run-0e8c",
        "from_job": "j38",
        "source": "pick"
@@ -116258,12 +116259,12 @@
      "tweets": [],
      "consequence": "Pastor Obadiah's voice note plays out loud in the compound: he warned you this was coming, and now the whole yard has heard it.",
      "consequence_job": "j39",
-     "resolved": "pastor.hears(what=yvsfdl:Thing) from j38",
+     "resolved": "pastor.hears(what=flips:Thing) from j38",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "yvsfdl",
+       "instance": "flips",
        "from_run": "run-0e8c",
        "from_job": "j38",
        "source": "pick"
@@ -117262,12 +117263,12 @@
      "tweets": [],
      "consequence": "Your uncle loosens his tie, sits you down on the new mattress in the yard and tells you to stop pacing.",
      "consequence_job": "j39",
-     "resolved": "sit.interactwith(what=tie:Thing) from j38",
+     "resolved": "sit.interactwith(what=flips:Thing) from j38",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "tie",
+       "instance": "flips",
        "from_run": "run-0e8c",
        "from_job": "j38",
        "source": "pick"
@@ -119103,8 +119104,29 @@
     "emoji": "🥦",
     "at": "2026-12-31T08:48:49-05:00"
    },
-   "calls": 0,
+   "calls": 1,
    "titles": [
+    {
+     "title": "connections.receives(color.flavor)",
+     "emoji": "🦛",
+     "arg": "color.flavor",
+     "run": "run-0e8c",
+     "job": "j53",
+     "tweets": [],
+     "consequence": "What just happened: The DJ pushes the volume until the cutlery buzzes, and under the noise you watch Dunni lean toward Yemisi with a question she does not want anyone else to hear.",
+     "consequence_job": "j54",
+     "resolved": "connections.receives(what=colorflavor:Thing) from j53",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "colorflavor",
+       "from_run": "run-0e8c",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    },
     {
      "title": "connections.receives(color.flavor)",
      "emoji": "🥦",
@@ -119114,12 +119136,12 @@
      "tweets": [],
      "consequence": "What just happened: You are the neighbour from across the road, still in your house slippers, standing by the hall gate because the music has kept you up anyway.",
      "consequence_job": "j47",
-     "resolved": "connections.receives(what=colorflavor:Thing) from j46",
+     "resolved": "connections.receives(what=strategy:Thing) from j46",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "colorflavor",
+       "instance": "strategy",
        "from_run": "run-0e8c",
        "from_job": "j46",
        "source": "pick"
@@ -119144,35 +119166,35 @@
    "receiver_class": "Thing",
    "prior": [
     {
-     "id": "afcfta.receives",
-     "title": "afcfta.receives(yvsfdl.container)",
+     "id": "thryd.receives",
+     "title": "thryd.receives(tivvvi.surprise)",
      "run": "run-0e8c",
-     "job": "j45",
-     "at": "2026-12-31T08:29:36-05:00",
+     "job": "j51",
+     "at": "2027-01-01T01:25:23-05:00",
      "why": "same method"
     },
     {
-     "id": "phone.receives",
-     "title": "phone.receives(abeokutakodes.skepta)",
+     "id": "moonlit.receives",
+     "title": "moonlit.receives(story.longing)",
      "run": "run-0e8c",
-     "job": "j42",
-     "at": "2026-12-31T03:29:31-05:00",
+     "job": "j50",
+     "at": "2026-12-31T11:55:08-05:00",
      "why": "same method"
     },
     {
-     "id": "seniorgehs.receives",
-     "title": "seniorgehs.receives(adunni.core)",
+     "id": "light.receives",
+     "title": "light.receives(seniorgehs.core)",
      "run": "run-0e8c",
-     "job": "j41",
-     "at": "2026-12-31T03:03:31-05:00",
+     "job": "j48",
+     "at": "2026-12-31T09:58:10-05:00",
      "why": "same method"
     },
     {
-     "id": "behind.receives",
-     "title": "behind.receives(dapo.cap)",
+     "id": "seniorboys.receives",
+     "title": "seniorboys.receives(thryd.htpto)",
      "run": "run-0e8c",
-     "job": "j40",
-     "at": "2026-12-31T02:40:03-05:00",
+     "job": "j47",
+     "at": "2026-12-31T09:32:24-05:00",
      "why": "same method"
     }
    ],
@@ -120224,6 +120246,66 @@
    ],
    "faded": false,
    "last_run": "run-0e8c"
+  },
+  "jol.increasevolume": {
+   "object": "jol",
+   "method": "increasevolume",
+   "args": [
+    "doubt"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j53",
+    "card": "w53",
+    "title": "jol.increasevolume(doubt)",
+    "emoji": "🐪",
+    "at": "2027-01-01T02:07:38-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "jol.increasevolume(doubt)",
+     "emoji": "🐪",
+     "arg": "doubt",
+     "run": "run-0e8c",
+     "job": "j53",
+     "tweets": [],
+     "consequence": "What just happened: The DJ pushes the volume until the cutlery buzzes, and under the noise you watch Dunni lean toward Yemisi with a question she does not want anyone else to hear.",
+     "consequence_job": "j54",
+     "resolved": "jol.increasevolume(what=doubt:Thing) from j53",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "doubt",
+       "from_run": "run-0e8c",
+       "from_job": "j53",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "doubt",
+      "first_run": "run-cf203b",
+      "first_job": "j25"
+     }
+    ],
+    "text": "increasevolume(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [],
+   "faded": false,
+   "last_run": null
   },
   "cooler.getdatemanufactured": {
    "object": "cooler",
@@ -125216,9 +125298,9 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
    "bowl.give",
    "bowl.iscrying",
+   "cup.setname",
    "person.rest"
   ],
   "cooler_subject_sixth": [
@@ -125237,10 +125319,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
-   "cooler_subject_third.hears",
    "bowl.give",
    "bowl.iscrying",
-   "person.rest"
+   "person.rest",
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -126238,7 +126320,8 @@
   ],
   "jol": [
    "jol.break",
-   "jol.appear"
+   "jol.appear",
+   "jol.increasevolume"
   ],
   "jordan": [
    "jordan.give"
@@ -126733,9 +126816,9 @@
    "mother.die"
   ],
   "mouth_big_figure": [
-   "person.rest",
    "mouth_big_figure.arrivesat",
-   "mouth_big_figure.interactwith"
+   "mouth_big_figure.interactwith",
+   "person.rest"
   ],
   "mrs": [
    "mrs.interactwith"
@@ -127979,9 +128062,9 @@
    "person.rest"
   ],
   "true_love_figure": [
-   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat"
+   "true_love_figure.arrivesat",
+   "person.rest"
   ],
   "truth": [
    "truth.without",
@@ -132090,6 +132173,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -134456,6 +134540,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -156178,6 +156263,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -156710,6 +156796,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -157153,6 +157240,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -157326,6 +157414,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -169626,6 +169715,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "jol.increasevolume",
      "woman.setname",
      "singer.appear",
      "fireboydml.set",
@@ -170079,7 +170169,8 @@
     "cake.setname",
     "fireboydml.set",
     "singer.appear",
-    "woman.setname"
+    "woman.setname",
+    "jol.increasevolume"
    ]
   },
   "run-10dc": {
@@ -176619,7 +176710,8 @@
     "cake.setname",
     "fireboydml.set",
     "singer.appear",
-    "woman.setname"
+    "woman.setname",
+    "jol.increasevolume"
    ],
    "runs": [
     "run-0e8c",
@@ -181604,7 +181696,8 @@
   ],
   "jol": [
    "jol.break",
-   "jol.appear"
+   "jol.appear",
+   "jol.increasevolume"
   ],
   "jordan": [
    "jordan.give"
@@ -184966,5 +185059,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2027-01-01T02:07:41-05:00"
+ "updated": "2027-01-01T02:08:44-05:00"
 }
