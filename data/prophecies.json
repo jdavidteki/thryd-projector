@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2027-01-01T09:30:55-05:00",
+ "generated": "2027-01-01T09:31:56-05:00",
  "active_run": "run-0e8c",
  "world_now": {
   "run-6fb0c0": "2020-02-15T12:00"
@@ -214,32 +214,39 @@
    "hours_untouched": 24.0,
    "world_time": "Fri 01 Jan 2027 02:56",
    "at": "2027-01-01T03:29:41-05:00"
-  }
- ],
- "pending": [
+  },
   {
+   "id": "5d8e791c3d6b",
+   "type": "prophecy_fulfilled",
    "run": "run-0e8c",
-   "id": "t9",
-   "raw": "after(2 jobs).if(chief.activity != 'sleeping').then(chief.checkwatch('time'))",
-   "status": "waiting",
-   "author": "world",
+   "via": "trigger_fired",
+   "prophecy": "after(2 jobs).if(chief.activity != 'sleeping').then(chief.checkwatch('time'))",
+   "prophecy_kind": "world_trigger",
    "citation": {
     "line": "Narrator (\"#time - yes lawwdddd!\"): We break the loop.",
     "kind": "medium",
     "source": "https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
     "title": "agenda1: compel reality"
    },
-   "armed_world": null,
-   "due_world": null,
-   "due_job_n": 56,
-   "armed_job_n": 54,
+   "changed": {
+    "key": "trigger t9",
+    "old": "waiting",
+    "new": "fired: chief.checkwatch('time')"
+   },
+   "world_time": "Fri 01 Jan 2027 09:30",
+   "world_time_source": "world tick clock",
    "near": {
     "label": "chief",
     "kind": "object",
     "location": null
    },
-   "note": "condition held; waiting 2 jobs"
-  },
+   "card": "j54",
+   "detail": "the wait ended and 2 jobs passed, then chief.activity != 'sleeping' held: chief.checkwatch('time') happened · author: world // ⟵ \"Narrator (\"#time - yes lawwdddd!\"): We break the loop.\" — https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
+   "at": "2027-01-01T09:31:56-05:00",
+   "source_at": "2027-01-01T09:31:55-05:00"
+  }
+ ],
+ "pending": [
   {
    "run": "run-6fb0c0",
    "id": "t1",
@@ -317,7 +324,7 @@
     "run": "run-0e8c",
     "prophecies": 34,
     "triggers": 9,
-    "objects": 649
+    "objects": 650
    },
    {
     "run": "run-6fb0c0",
@@ -326,7 +333,7 @@
     "objects": 228
    }
   ],
-  "candidates": 0
+  "candidates": 1
  },
  "chains": [
   {
@@ -352,6 +359,18 @@
    "boosted_triggers": [],
    "boost_until": "2027-01-01T03:07:42-05:00",
    "at": "2027-01-01T02:07:42-05:00"
+  },
+  {
+   "id": "7075cb493739",
+   "from_event": "5d8e791c3d6b",
+   "run": "run-0e8c",
+   "source": "chief",
+   "location": null,
+   "connected": [],
+   "boost": 0.225,
+   "boosted_triggers": [],
+   "boost_until": "2027-01-01T10:31:56-05:00",
+   "at": "2027-01-01T09:31:56-05:00"
   }
  ],
  "weather": {
