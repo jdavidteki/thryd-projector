@@ -2196,16 +2196,6 @@
 ],
 "tie": [
 {
-"id": "wf_3a89a30080",
-"kind": "consequence",
-"text": "The tie leaves with a Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am.",
-"code": "bta.interactwith(tie){ tie.receives(bta.envelope); tie.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-78af48",
-"card": "j6",
-"other": "bta"
-},
-{
 "id": "wt_aa839a0c77",
 "kind": "func_call",
 "text": "The tie hears it (because person.rest(what=king:Thing) from j18).",
@@ -2243,6 +2233,16 @@
 "author": "projector",
 "run": "run-0e8c",
 "card": "w47",
+"other": null
+},
+{
+"id": "wt_472a64fa4c",
+"kind": "func_call",
+"text": "The tie hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "tie.hears(good_pastor_figure, 'rest');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
 "other": null
 }
 ],
@@ -12434,53 +12434,53 @@
 ],
 "person": [
 {
-"id": "wt_0c2e96413f",
-"kind": "state",
-"text": "Person stops for strategy: a pause in what they were doing. (strong)",
-"code": "person.rest('strategy');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j47",
-"other": null
-},
-{
-"id": "wt_4999bc1011",
+"id": "wt_4379c77fdc",
 "kind": "func_call",
-"text": "Someone at the projector tapped the notnotnotnotyn dec figure and called person.rest(what=storylonging:Thing) from j50, first seated in run-788e05 j4.",
-"code": "person.rest('storylonging');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w51",
-"other": null
-},
-{
-"id": "wt_8c3e26f62c",
-"kind": "state",
-"text": "Person stops for storylonging: a pause in what they were doing. (light)",
-"code": "person.rest('storylonging');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j51",
-"other": null
-},
-{
-"id": "wt_8ab6e7fa09",
-"kind": "func_call",
-"text": "Someone at the projector tapped the pastor and called person.rest(what=layers:Thing) from j53, first seated in run-788e05 j4.",
-"code": "person.rest('layers');",
+"text": "Someone at the projector tapped the notnotnotnotyn jan figure and called person.rest(what=narrator:Thing) from j54, first seated in run-788e05 j4.",
+"code": "person.rest('narrator');",
 "author": "projector",
 "run": "run-0e8c",
 "card": "w55",
 "other": null
 },
 {
-"id": "wt_a401cded5c",
-"kind": "state",
-"text": "Person stops for layers: a pause in what they were doing. (strong)",
-"code": "person.rest('layers');",
-"author": "cos",
+"id": "wt_375d7d548f",
+"kind": "func_call",
+"text": "Someone at the projector tapped the good pastor figure and called person.rest(what=narrator:Thing) from j54, first seated in run-788e05 j4.",
+"code": "person.rest('narrator');",
+"author": "projector",
 "run": "run-0e8c",
-"card": "j55",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_6dc2f13c5a",
+"kind": "func_call",
+"text": "Someone at the projector tapped the can model hear figure and called person.rest(what=narrator:Thing) from j54, first seated in run-788e05 j4.",
+"code": "person.rest('narrator');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_3b89d0f999",
+"kind": "func_call",
+"text": "Someone at the projector tapped the people scene figure and called person.rest(what=narrator:Thing) from j54, first seated in run-788e05 j4.",
+"code": "person.rest('narrator');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_cc7edc6fc4",
+"kind": "func_call",
+"text": "Someone at the projector tapped the notnotnotnotyn jan figure and called person.rest(what=narrator:Thing) from j54, first seated in run-788e05 j4.",
+"code": "person.rest('narrator');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
 "other": null
 }
 ],
@@ -12569,6 +12569,16 @@
 "author": "projector",
 "run": "run-2eb42d",
 "card": "w1",
+"other": null
+},
+{
+"id": "wt_efdf407a48",
+"kind": "func_call",
+"text": "The old men see figure hears it (because pastor.receives(what=narrator:Thing) from j54).",
+"code": "old_men_see_figure.hears(pastor, 'receives');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
 "other": null
 }
 ],
@@ -19438,54 +19448,54 @@
 ],
 "wife": [
 {
-"id": "wt_e8273bec1e",
+"id": "wt_7264360f46",
 "kind": "state",
-"text": "Wife setmoods angry. (state-only)",
-"code": "wife.setmood('angry');",
+"text": "Wife hands over kunle to whoever is nearest. (strong)",
+"code": "wife.give('kunle');",
 "author": "cos",
-"run": "run-d290",
-"card": "j5",
+"run": "run-0e8c",
+"card": "j55",
 "other": null
 },
 {
-"id": "wt_1ee9c3037d",
+"id": "wt_f0df21a90f",
 "kind": "state",
-"text": "wife and angry are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
-"code": "wife.setmood(angry);",
+"text": "wife and kunle are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "wife.give('kunle');",
 "author": "cos",
-"run": "run-d290",
-"card": "j5",
-"other": "angry"
+"run": "run-0e8c",
+"card": "j55",
+"other": "kunle"
 },
 {
-"id": "wt_f5b03783c9",
+"id": "wt_20f243dbd1",
 "kind": "func_call",
-"text": "Someone at the projector tapped the wife and called wife.receives(what=cares:Thing) from j9, first seated in run-606ed7 j16.",
-"code": "wife.receives('cares');",
+"text": "Someone at the projector tapped the wife and called wife.receives(what=narrator:Thing) from j54, first seated in run-606ed7 j16.",
+"code": "wife.receives('narrator');",
 "author": "projector",
-"run": "run-d290",
-"card": "w13",
+"run": "run-0e8c",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_a16e39ab1c",
+"id": "wt_3af2771b6f",
 "kind": "state",
-"text": "Wife receiveses cares. (light)",
-"code": "wife.receives('cares');",
+"text": "Wife receiveses narrator. (strong)",
+"code": "wife.receives('narrator');",
 "author": "cos",
-"run": "run-d290",
-"card": "j13",
+"run": "run-0e8c",
+"card": "j55",
 "other": null
 },
 {
-"id": "wt_88808449bb",
+"id": "wt_327fce22bd",
 "kind": "state",
-"text": "wife and cares are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "wife.receives('cares');",
+"text": "wife and narrator are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "wife.receives('narrator');",
 "author": "cos",
-"run": "run-d290",
-"card": "j13",
-"other": "cares"
+"run": "run-0e8c",
+"card": "j55",
+"other": "narrator"
 }
 ],
 "guarda_municipal_officer": [
@@ -24768,50 +24778,50 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_6883681ef6",
+"id": "wt_073a3983a3",
 "kind": "func_call",
-"text": "The abeokutakodes hears it (because tivvvi.appear(what=surprise:Thing) from j43).",
-"code": "abeokutakodes.hears(cut6, 'appear');",
+"text": "The abeokutakodes hears it (because bobo.on(who=kunle:Person, act=follow:Action) from who<-j42, act<-j10).",
+"code": "abeokutakodes.hears(zebra, 'on');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w45",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_2ef0d2a232",
+"id": "wt_e23672b6a4",
 "kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=strategy:Thing) from j46).",
-"code": "abeokutakodes.hears(good_pastor_figure, 'rest');",
+"text": "The abeokutakodes hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "abeokutakodes.hears(notnotnotnotyn_jan_figure, 'rest');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w47",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_e3d2e41150",
+"id": "wt_f4605e323a",
 "kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=storylonging:Thing) from j50).",
-"code": "abeokutakodes.hears(notnotnotnotyn_dec_figure, 'rest');",
+"text": "The abeokutakodes hears it (because pastor.receives(what=narrator:Thing) from j54).",
+"code": "abeokutakodes.hears(pastor, 'receives');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w51",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_69aac26ca2",
-"kind": "state",
-"text": "Abeokutakodes hears cooler_subject_second.",
-"code": "abeokutakodes.hears(cooler_subject_second);",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j52",
-"other": null
-},
-{
-"id": "wt_93a83423f0",
+"id": "wt_4535bf9d1e",
 "kind": "func_call",
-"text": "The abeokutakodes hears it (because person.rest(what=layers:Thing) from j53).",
-"code": "abeokutakodes.hears(pastor, 'rest');",
+"text": "The abeokutakodes hears it (because wife.give(who=kunle:Person) from j42).",
+"code": "abeokutakodes.hears(wife, 'give');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_e66f3a9e2e",
+"kind": "func_call",
+"text": "The abeokutakodes hears it (because wife.receives(what=narrator:Thing) from j54).",
+"code": "abeokutakodes.hears(wife, 'receives');",
 "author": "projector",
 "run": "run-0e8c",
 "card": "w55",
@@ -24952,50 +24962,50 @@
 ],
 "accra": [
 {
-"id": "wt_435f9c5df6",
+"id": "wt_8896cad557",
 "kind": "func_call",
-"text": "The accra hears it (because tivvvi.appear(what=surprise:Thing) from j43).",
-"code": "accra.hears(cut6, 'appear');",
+"text": "The accra hears it (because bobo.on(who=kunle:Person, act=follow:Action) from who<-j42, act<-j10).",
+"code": "accra.hears(zebra, 'on');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w45",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_f5a2babe0e",
-"kind": "state",
-"text": "accra and thryd are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "accra.appear('thryd');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j45",
-"other": "thryd"
-},
-{
-"id": "wt_b05ac0869d",
+"id": "wt_4fce450495",
 "kind": "func_call",
-"text": "The accra hears it (because person.rest(what=strategy:Thing) from j46).",
-"code": "accra.hears(good_pastor_figure, 'rest');",
+"text": "The accra hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "accra.hears(notnotnotnotyn_jan_figure, 'rest');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w47",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_4b4d2c4610",
+"id": "wt_1c4069078c",
 "kind": "func_call",
-"text": "The accra hears it (because person.rest(what=storylonging:Thing) from j50).",
-"code": "accra.hears(notnotnotnotyn_dec_figure, 'rest');",
+"text": "The accra hears it (because pastor.receives(what=narrator:Thing) from j54).",
+"code": "accra.hears(pastor, 'receives');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w51",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_9c430f53fe",
+"id": "wt_438e5020a4",
 "kind": "func_call",
-"text": "The accra hears it (because person.rest(what=layers:Thing) from j53).",
-"code": "accra.hears(pastor, 'rest');",
+"text": "The accra hears it (because wife.give(who=kunle:Person) from j42).",
+"code": "accra.hears(wife, 'give');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_0d0108964c",
+"kind": "func_call",
+"text": "The accra hears it (because wife.receives(what=narrator:Thing) from j54).",
+"code": "accra.hears(wife, 'receives');",
 "author": "projector",
 "run": "run-0e8c",
 "card": "w55",
@@ -25642,26 +25652,6 @@
 ],
 "true_love_figure": [
 {
-"id": "wt_7fafa5f952",
-"kind": "state",
-"text": "True love figure arrivesat love: even me",
-"code": "true_love_figure.arrivesat(love);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j6",
-"other": null
-},
-{
-"id": "wt_5fd2e76459",
-"kind": "state",
-"text": "True love figure arrivesat love: love me when i am not",
-"code": "true_love_figure.arrivesat(love);",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j7",
-"other": null
-},
-{
 "id": "wt_31a4e44ec6",
 "kind": "consequence",
 "text": "ripple: true_love_figure.receives(mouth_big_figure.state); true_love_figure.set('state', 'i wouldn\\'t fight u');",
@@ -25689,6 +25679,26 @@
 "author": "projector",
 "run": "run-fa5946",
 "card": "w32",
+"other": null
+},
+{
+"id": "wt_c9665f4380",
+"kind": "func_call",
+"text": "The true love figure hears it (because wife.give(who=kunle:Person) from j42).",
+"code": "true_love_figure.hears(wife, 'give');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_fabce5abbe",
+"kind": "func_call",
+"text": "The true love figure hears it (because wife.receives(what=narrator:Thing) from j54).",
+"code": "true_love_figure.hears(wife, 'receives');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
 "other": null
 }
 ],
@@ -26274,36 +26284,6 @@
 ],
 "pastor": [
 {
-"id": "wt_b0e7be76b4",
-"kind": "state",
-"text": "pastor and play are entangled (contact, medium 0.62): what changes one shows lightly in the other.",
-"code": "pastor.interactwith('play');",
-"author": "cos",
-"run": "run-78af48",
-"card": "j59",
-"other": "play"
-},
-{
-"id": "wt_c2dcff9739",
-"kind": "state",
-"text": "Pastor setmoods angry. (state-only)",
-"code": "pastor.setmood('angry');",
-"author": "cos",
-"run": "run-d290",
-"card": "j21",
-"other": null
-},
-{
-"id": "wt_fb3775d30c",
-"kind": "state",
-"text": "pastor and angry are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
-"code": "pastor.setmood(angry);",
-"author": "cos",
-"run": "run-d290",
-"card": "j21",
-"other": "angry"
-},
-{
 "id": "wt_10891ff8f8",
 "kind": "state",
 "text": "Pastor sets wear: pastor ogunyemi",
@@ -26322,6 +26302,36 @@
 "run": "run-6fb0c0",
 "card": "j107",
 "other": null
+},
+{
+"id": "wt_426362a435",
+"kind": "func_call",
+"text": "Someone at the projector tapped the pastor and called pastor.receives(what=narrator:Thing) from j54, first seated in run-fa5946 j18.",
+"code": "pastor.receives('narrator');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_af58c81289",
+"kind": "state",
+"text": "Pastor receiveses narrator. (strong)",
+"code": "pastor.receives('narrator');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": null
+},
+{
+"id": "wt_bd428f9f7c",
+"kind": "state",
+"text": "pastor and narrator are entangled (contact, strong 0.7): what changes one shows lightly in the other.",
+"code": "pastor.receives('narrator');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": "narrator"
 }
 ],
 "vagina": [
@@ -31972,53 +31982,53 @@
 ],
 "adunni": [
 {
-"id": "wt_6491b9037f",
+"id": "wt_70e8457b23",
 "kind": "func_call",
-"text": "The adunni hears it (because person.rest(what=kingskepta:Thing) from j34).",
-"code": "adunni.hears(wife, 'rest');",
+"text": "The adunni hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "adunni.hears(notnotnotnotyn_jan_figure, 'rest');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w38",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_ecec6778c2",
+"id": "wt_3e7b691063",
 "kind": "func_call",
-"text": "The adunni hears it (because accra.appear(what=thryd:Thing) from j43).",
-"code": "adunni.hears(cut6, 'appear');",
+"text": "The adunni hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "adunni.hears(can_model_hear_figure, 'rest');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w45",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_f85ce1623b",
+"id": "wt_0721a65f74",
 "kind": "func_call",
-"text": "The adunni hears it (because tivvvi.appear(what=surprise:Thing) from j43).",
-"code": "adunni.hears(subtitles, 'appear');",
+"text": "The adunni hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "adunni.hears(people_scene_figure, 'rest');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w45",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_849eda3021",
+"id": "wt_211b63e5cb",
 "kind": "func_call",
-"text": "The adunni hears it (because tivvvi.appear(what=surprise:Thing) from j43).",
-"code": "adunni.hears(cut6, 'appear');",
+"text": "The adunni hears it (because bobo.on(who=kunle:Person, act=follow:Action) from who<-j42, act<-j10).",
+"code": "adunni.hears(zebra, 'on');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w45",
+"card": "w55",
 "other": null
 },
 {
-"id": "wt_d2af75bc22",
+"id": "wt_a6969162a4",
 "kind": "func_call",
-"text": "The adunni hears it (because person.rest(what=storylonging:Thing) from j50).",
-"code": "adunni.hears(notnotnotnotyn_dec_figure, 'rest');",
+"text": "The adunni hears it (because person.rest(what=narrator:Thing) from j54).",
+"code": "adunni.hears(notnotnotnotyn_jan_figure, 'rest');",
 "author": "projector",
 "run": "run-0e8c",
-"card": "w51",
+"card": "w55",
 "other": null
 }
 ],
@@ -32581,6 +32591,28 @@
 "card": "j54",
 "other": null
 }
+],
+"bobo": [
+{
+"id": "wt_10e305ac61",
+"kind": "func_call",
+"text": "Someone at the projector tapped the zebra and called bobo.on(who=kunle:Person, act=follow:Action) from who<-j42, act<-j10 from its safe, first seated in run-cb805f j10.",
+"code": "bobo.on('kunle', 'follow');",
+"author": "projector",
+"run": "run-0e8c",
+"card": "w55",
+"other": null
+},
+{
+"id": "wt_a32c908417",
+"kind": "state",
+"text": "Bobo ons kunle. (state-only)",
+"code": "bobo.on('kunle', 'follow');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": null
+}
 ]
 },
 "consequences": [
@@ -33126,5 +33158,5 @@
 "card": "j9"
 }
 ],
-"updated": "2027-01-01T02:37:37-0500"
+"updated": "2027-01-01T02:40:43-0500"
 }
