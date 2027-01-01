@@ -16642,16 +16642,6 @@
 ],
 "fly": [
 {
-"id": "wt_15fec069e4",
-"kind": "func_call",
-"text": "The customer typed [[fly]] on run-cf203b j66.",
-"code": "[[fly]];",
-"author": "customer",
-"run": "run-cf203b",
-"card": "j66",
-"other": null
-},
-{
 "id": "wt_aa80421468",
 "kind": "func_call",
 "text": "The customer typed [[fly]] on run-cf203b j77.",
@@ -16685,6 +16675,16 @@
 "id": "wt_60bf2f47fd",
 "kind": "state",
 "text": "Fly sets free: free away",
+"code": "fly.set('free', 'free away');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j57",
+"other": null
+},
+{
+"id": "wt_c3841d2792",
+"kind": "note",
+"text": "After j57 the fly is still free away, so it can leave the cake table.",
 "code": "fly.set('free', 'free away');",
 "author": "cos",
 "run": "run-0e8c",
@@ -31882,16 +31882,6 @@
 ],
 "today_episode_fear_figure": [
 {
-"id": "wt_8ee5afb2ed",
-"kind": "consequence",
-"text": "ripple: today_episode_fear_figure.receives(moonlit.longing); today_episode_fear_figure.set('adichie', 'fireflies dey dance, want marry person');",
-"code": "today_episode_fear_figure.receives(moonlit.longing); today_episode_fear_figure.set('adichie', 'fireflies dey dance, want marry person');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j50",
-"other": null
-},
-{
 "id": "wt_3879452eae",
 "kind": "consequence",
 "text": "ripple: today_episode_fear_figure.receives(started.dancing); today_episode_fear_figure.set('game', 'dancing afrobeats, as he cut dat cake now');",
@@ -31930,6 +31920,16 @@
 "run": "run-0e8c",
 "card": "j57",
 "other": null
+},
+{
+"id": "wt_1037660db6",
+"kind": "note",
+"text": "Because the fly is free away, the fear figure keeps confirming that freedom: free away, dancing afrobeats, as he cut dat cake now.",
+"code": "today_episode_fear_figure.receives(fly.free); today_episode_fear_figure.set('confirming', 'free away, dancing afrobeats, as he cut dat cake now');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j57",
+"other": "fly"
 }
 ],
 "new_afrika_shrine": [
@@ -32712,6 +32712,16 @@
 "run": "run-0e8c",
 "card": "j57",
 "other": null
+},
+{
+"id": "wt_60edeb7a17",
+"kind": "note",
+"text": "Because the cake is cut while that dance goes on, the two people already at the hightable stay seated there.",
+"code": "hightable.setnumpepu('2');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j57",
+"other": "today_episode_fear_figure"
 }
 ]
 },
@@ -33258,5 +33268,5 @@
 "card": "j9"
 }
 ],
-"updated": "2027-01-01T10:01:52-0500"
+"updated": "2027-01-01T10:35:03-0500"
 }
