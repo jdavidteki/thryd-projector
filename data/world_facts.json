@@ -20352,26 +20352,6 @@
 ],
 "car": [
 {
-"id": "wf_ed08cfa1b2",
-"kind": "consequence",
-"text": "The car leaves with a Marker note with Kunle's name and 'nice day sign' on it.",
-"code": "house.interactwith(car){ car.receives(house.sign); car.remembers(kunle, 'nice day sign'); }",
-"author": "cos",
-"run": "run-9780ba",
-"card": "j3",
-"other": "house"
-},
-{
-"id": "wt_3d2e00fd82",
-"kind": "state",
-"text": "Car setspeeds 45. (state-only)",
-"code": "car.setspeed('45');",
-"author": "cos",
-"run": "run-d290",
-"card": "j6",
-"other": null
-},
-{
 "id": "wt_bcfb89680c",
 "kind": "state",
 "text": "Car setcolours green. (state-only)",
@@ -20400,6 +20380,26 @@
 "run": "run-6fb0c0",
 "card": "j108",
 "other": null
+},
+{
+"id": "wt_15b59dd755",
+"kind": "state",
+"text": "Car setowners badmangangster. (state-only)",
+"code": "car.setowner('badmangangster');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j57",
+"other": null
+},
+{
+"id": "wt_d292d2b07f",
+"kind": "state",
+"text": "car and badmangangster are entangled (bond, strong 0.96): what changes one shows lightly in the other.",
+"code": "car.setowner(badmangangster);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j57",
+"other": "badmangangster"
 }
 ],
 "hon_ibinabo_kemefa": [
@@ -32701,6 +32701,18 @@
 "card": "j57",
 "other": null
 }
+],
+"hightable": [
+{
+"id": "wt_43c2858b35",
+"kind": "state",
+"text": "Hightable setnumpepus 2. (light)",
+"code": "hightable.setnumpepu('2');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j57",
+"other": null
+}
 ]
 },
 "consequences": [
@@ -33246,5 +33258,5 @@
 "card": "j9"
 }
 ],
-"updated": "2027-01-01T10:00:46-0500"
+"updated": "2027-01-01T10:01:52-0500"
 }
