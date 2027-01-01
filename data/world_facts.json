@@ -17354,16 +17354,6 @@
 ],
 "anyway": [
 {
-"id": "wt_11def1f46a",
-"kind": "func_call",
-"text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
-"code": "anyway.hears(cooler_subject_second, 'rest');",
-"author": "projector",
-"run": "run-d290",
-"card": "w30",
-"other": null
-},
-{
 "id": "wt_18c87c6c7b",
 "kind": "func_call",
 "text": "The anyway hears it (because person.rest(what=voice:Thing) from j21).",
@@ -17401,6 +17391,16 @@
 "author": "projector",
 "run": "run-0e8c",
 "card": "w45",
+"other": null
+},
+{
+"id": "wt_2ea56be9b1",
+"kind": "consequence",
+"text": "ripple: anyway.receives(abeokutakodes.skepta); anyway.set('skepta', 'rest for abeokutakodes! the hard part');",
+"code": "anyway.receives(abeokutakodes.skepta); anyway.set('skepta', 'rest for abeokutakodes! the hard part');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52",
 "other": null
 }
 ],
@@ -24768,16 +24768,6 @@
 ],
 "abeokutakodes": [
 {
-"id": "wt_386eef8a3c",
-"kind": "func_call",
-"text": "The abeokutakodes hears it (because accra.appear(what=thryd:Thing) from j43).",
-"code": "abeokutakodes.hears(cut6, 'appear');",
-"author": "projector",
-"run": "run-0e8c",
-"card": "w45",
-"other": null
-},
-{
 "id": "wt_25d5f960e2",
 "kind": "func_call",
 "text": "The abeokutakodes hears it (because tivvvi.appear(what=surprise:Thing) from j43).",
@@ -24815,6 +24805,16 @@
 "author": "projector",
 "run": "run-0e8c",
 "card": "w51",
+"other": null
+},
+{
+"id": "wt_69aac26ca2",
+"kind": "state",
+"text": "Abeokutakodes hears cooler_subject_second.",
+"code": "abeokutakodes.hears(cooler_subject_second);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52",
 "other": null
 }
 ],
@@ -32296,6 +32296,16 @@
 "run": "run-0e8c",
 "card": "j45",
 "other": "fireboydml"
+},
+{
+"id": "wt_25507e0765",
+"kind": "state",
+"text": "Singer appear rada: i i dont want any rada",
+"code": "singer.appear(rada);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52",
+"other": null
 }
 ],
 "connections": [
@@ -32491,31 +32501,43 @@
 "card": "j51",
 "other": "true"
 }
+],
+"fireboydml": [
+{
+"id": "wt_638ce3d708",
+"kind": "consequence",
+"text": "ripple: fireboydml.receives(singer.rada); fireboydml.set('rada', 'i i dont want any rada');",
+"code": "fireboydml.receives(singer.rada); fireboydml.set('rada', 'i i dont want any rada');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52",
+"other": null
+}
+],
+"venue": [
+{
+"id": "wt_027255b45e",
+"kind": "state",
+"text": "Venue setcosts 400000. (state-only)",
+"code": "venue.setcost('400000');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52",
+"other": null
+},
+{
+"id": "wt_a73ca40b3b",
+"kind": "state",
+"text": "Venue setnumtoiletses 4. (state-only)",
+"code": "venue.setnumtoilets('4');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wt_0e667b3f97",
-"ts": "2026-12-30T09:34:15-0500",
-"a": null,
-"b": "kunle",
-"code": "kunle.receives(ticket.tgt); kunle.set('to_finish_a_job_exactly', 'blinked lost vision, don print ticket');",
-"text": "ripple: kunle.receives(ticket.tgt); kunle.set('to_finish_a_job_exactly', 'blinked lost vision, don print ticket');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j27"
-},
-{
-"id": "wt_0891b13483",
-"ts": "2026-12-30T09:34:15-0500",
-"a": null,
-"b": "kunle",
-"code": "kunle.receives(dapo.babe); kunle.set('babe', 'big one');",
-"text": "ripple: kunle.receives(dapo.babe); kunle.set('babe', 'big one');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j27"
-},
 {
 "id": "wf_255fdcfa46",
 "ts": "2026-12-30T09:44:33-0500",
@@ -32933,6 +32955,28 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j50"
+},
+{
+"id": "wt_638ce3d708",
+"ts": "2027-01-01T01:52:01-0500",
+"a": null,
+"b": "fireboydml",
+"code": "fireboydml.receives(singer.rada); fireboydml.set('rada', 'i i dont want any rada');",
+"text": "ripple: fireboydml.receives(singer.rada); fireboydml.set('rada', 'i i dont want any rada');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52"
+},
+{
+"id": "wt_2ea56be9b1",
+"ts": "2027-01-01T01:52:01-0500",
+"a": null,
+"b": "anyway",
+"code": "anyway.receives(abeokutakodes.skepta); anyway.set('skepta', 'rest for abeokutakodes! the hard part');",
+"text": "ripple: anyway.receives(abeokutakodes.skepta); anyway.set('skepta', 'rest for abeokutakodes! the hard part');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j52"
 }
 ],
 "memories": [
@@ -33036,5 +33080,5 @@
 "card": "j9"
 }
 ],
-"updated": "2027-01-01T01:25:42-0500"
+"updated": "2027-01-01T01:52:17-0500"
 }
