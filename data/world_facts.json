@@ -23244,16 +23244,6 @@
 ],
 "room": [
 {
-"id": "wt_9429e81c44",
-"kind": "state",
-"text": "Room receives temptation.ambience.",
-"code": "room.receives(temptation.ambience);",
-"author": "cos",
-"run": "run-6fb0c0",
-"card": "j69",
-"other": null
-},
-{
 "id": "wt_b50e556721",
 "kind": "state",
 "text": "Room interacts with temptation.",
@@ -23291,6 +23281,16 @@
 "author": "cos",
 "run": "run-6fb0c0",
 "card": "j113",
+"other": null
+},
+{
+"id": "wt_d924f03490",
+"kind": "state",
+"text": "Room appear humanity: so white they reflected no humanity",
+"code": "room.appear(humanity);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
 "other": null
 }
 ],
@@ -31872,16 +31872,6 @@
 ],
 "today_episode_fear_figure": [
 {
-"id": "wt_41a8b155a0",
-"kind": "consequence",
-"text": "ripple: today_episode_fear_figure.receives(seniorboys.htpto); today_episode_fear_figure.set('game', 'blend seniorboys, eternal azure expanse (endless echo)');",
-"code": "today_episode_fear_figure.receives(seniorboys.htpto); today_episode_fear_figure.set('game', 'blend seniorboys, eternal azure expanse (endless echo)');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j47",
-"other": null
-},
-{
 "id": "wt_e9541764d9",
 "kind": "consequence",
 "text": "ripple: today_episode_fear_figure.receives(key.prayer); today_episode_fear_figure.set('confirming', 'prayer masta key, nia chase de wonder wide');",
@@ -31919,6 +31909,16 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j50",
+"other": null
+},
+{
+"id": "wt_5eed8eeeb5",
+"kind": "consequence",
+"text": "ripple: today_episode_fear_figure.receives(room.humanity); today_episode_fear_figure.set('adichie', 'so white they reflected no humanity, blend seniorboys, eternal azure expanse (endless echo)');",
+"code": "today_episode_fear_figure.receives(room.humanity); today_episode_fear_figure.set('adichie', 'so white they reflected no humanity, blend seniorboys, eternal azure expans…",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
 "other": null
 }
 ],
@@ -32613,20 +32613,53 @@
 "card": "j55",
 "other": null
 }
+],
+"weddingguest": [
+{
+"id": "wt_ba90aa899d",
+"kind": "state",
+"text": "Weddingguest adds falzthebhadguy. (state-only)",
+"code": "weddingguest.add('falzthebhadguy');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": null
+},
+{
+"id": "wt_97ba7f92b6",
+"kind": "state",
+"text": "weddingguest and falzthebhadguy are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "weddingguest.add(falzthebhadguy);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": "falzthebhadguy"
+}
+],
+"maiguard": [
+{
+"id": "wt_8d525e6b75",
+"kind": "state",
+"text": "Maiguard setnames mustapha. (state-only)",
+"code": "maiguard.setname('mustapha');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": null
+},
+{
+"id": "wt_62325af7ce",
+"kind": "state",
+"text": "maiguard and mustapha are entangled (contact, medium 0.66): what changes one shows lightly in the other.",
+"code": "maiguard.setname(mustapha);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55",
+"other": "mustapha"
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_255fdcfa46",
-"ts": "2026-12-30T09:44:33-0500",
-"a": "bird",
-"b": "yvsfdl",
-"code": "bird.interactwith(yvsfdl){ yvsfdl.receives(bird.something); }",
-"text": "The yvsfdl now remembers the bird: Bird give enough: kind enough to grace the occasion.",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j29"
-},
 {
 "id": "wt_ba96a1a7c1",
 "ts": "2026-12-30T09:45:49-0500",
@@ -33055,6 +33088,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j52"
+},
+{
+"id": "wt_5eed8eeeb5",
+"ts": "2027-01-01T02:56:04-0500",
+"a": null,
+"b": "today_episode_fear_figure",
+"code": "today_episode_fear_figure.receives(room.humanity); today_episode_fear_figure.set('adichie', 'so white they reflected no humanity, blend seniorboys, eternal azure expans…",
+"text": "ripple: today_episode_fear_figure.receives(room.humanity); today_episode_fear_figure.set('adichie', 'so white they reflected no humanity, blend seniorboys, eternal azure expanse (endless echo)');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j55"
 }
 ],
 "memories": [
@@ -33158,5 +33202,5 @@
 "card": "j9"
 }
 ],
-"updated": "2027-01-01T02:40:43-0500"
+"updated": "2027-01-01T02:57:59-0500"
 }
