@@ -78245,15 +78245,15 @@
      "tweets": [],
      "consequence": "What just happened: As the Cokers' neighbour from two doors down, you squeeze into the bridal suite just as Dunni's door handle refuses to turn.",
      "consequence_job": "j50",
-     "resolved": "key.set(what=phone:Thing) from j49",
+     "resolved": "key.set(what=oyedepo:Thing) from j49",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "phone",
+       "instance": "oyedepo",
        "from_run": "run-0e8c",
        "from_job": "j49",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     },
@@ -93585,8 +93585,8 @@
      "why": "same method"
     }
    ],
-   "faded": true,
-   "last_run": "run-78af48"
+   "faded": false,
+   "last_run": "run-0e8c"
   },
   "pastor.interactwith": {
    "object": "pastor",
@@ -119576,15 +119576,15 @@
      "tweets": [],
      "consequence": "What just happened: As the Cokers' neighbour from two doors down, you squeeze into the bridal suite just as Dunni's door handle refuses to turn.",
      "consequence_job": "j50",
-     "resolved": "nonso_amadi.appear(what=phone:Thing) from j49",
+     "resolved": "nonso_amadi.appear(what=oyedepo:Thing) from j49",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "phone",
+       "instance": "oyedepo",
        "from_run": "run-0e8c",
        "from_job": "j49",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -119669,15 +119669,15 @@
      "tweets": [],
      "consequence": "Your phone buzzes in the bridal suite with a message from an unsaved number telling you to wait, because soon you will see everything.",
      "consequence_job": "j50",
-     "resolved": "thryd.arrive(what=phone:Thing) from j49",
+     "resolved": "thryd.arrive(what=oyedepo:Thing) from j49",
      "injected": [
       {
        "param": "what",
        "class": "Thing",
-       "instance": "phone",
+       "instance": "oyedepo",
        "from_run": "run-0e8c",
        "from_job": "j49",
-       "source": "pick"
+       "source": "typed"
       }
      ]
     }
@@ -121737,6 +121737,99 @@
      "job": "j56",
      "at": "2027-01-01T09:30:53-05:00",
      "why": "same verb family (say)"
+    }
+   ],
+   "faded": false,
+   "last_run": "run-0e8c"
+  },
+  "stack.appear": {
+   "object": "stack",
+   "method": "appear",
+   "args": [
+    "eyes"
+   ],
+   "runs": [
+    "run-0e8c"
+   ],
+   "defined": {
+    "run": "run-0e8c",
+    "job": "j61",
+    "card": "w61",
+    "title": "stack.appear(eyes)",
+    "emoji": "🥨",
+    "at": "2027-01-01T11:00:18-05:00"
+   },
+   "calls": 0,
+   "titles": [
+    {
+     "title": "stack.appear(eyes)",
+     "emoji": "🥨",
+     "arg": "eyes",
+     "run": "run-0e8c",
+     "job": "j61",
+     "tweets": [],
+     "consequence": "What just happened: Your friend Elhanan drags you to the city gate at Bethlehem because his case is being heard today, a goat that wandered into a neighbour's field and never came back.",
+     "consequence_job": "j62",
+     "resolved": "stack.appear(what=eyes:Thing) from j61",
+     "injected": [
+      {
+       "param": "what",
+       "class": "Thing",
+       "instance": "eyes",
+       "from_run": "run-0e8c",
+       "from_job": "j61",
+       "source": "pick"
+      }
+     ]
+    }
+   ],
+   "source": null,
+   "cli": false,
+   "sig": {
+    "params": [
+     {
+      "name": "what",
+      "class": "Thing",
+      "default": "eyes",
+      "first_run": "run-fa5946",
+      "first_job": "j37"
+     }
+    ],
+    "text": "appear(what: Thing)"
+   },
+   "receiver_class": "Thing",
+   "prior": [
+    {
+     "id": "sew.appear",
+     "title": "sew.appear(thryd)",
+     "run": "run-0e8c",
+     "job": "j57",
+     "at": "2027-01-01T10:00:44-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "room.appear",
+     "title": "room.appear(humanity)",
+     "run": "run-0e8c",
+     "job": "j55",
+     "at": "2027-01-01T02:56:04-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "singer.appear",
+     "title": "singer.appear(rada)",
+     "run": "run-0e8c",
+     "job": "j52",
+     "at": "2027-01-01T01:52:01-05:00",
+     "why": "same method"
+    },
+    {
+     "id": "nonso_amadi.appear",
+     "title": "nonso_amadi.appear(sleep)",
+     "run": "run-0e8c",
+     "job": "j49",
+     "at": "2026-12-31T11:13:13-05:00",
+     "why": "same method"
     }
    ],
    "faded": false,
@@ -126652,11 +126745,11 @@
    "cooler.clilive567mdkxvp"
   ],
   "cooler_subject": [
-   "cup.setname",
+   "person.rest",
    "cell_phone.interactwith",
    "cell_phone.set",
    "cell_phone.receives",
-   "person.rest"
+   "cup.setname"
   ],
   "cooler_subject_2_fifth": [
    "kazeem.lift",
@@ -126733,10 +126826,10 @@
    "ronke.creditalert"
   ],
   "cooler_subject_second": [
-   "cup.setname",
+   "person.rest",
    "bowl.give",
    "bowl.iscrying",
-   "person.rest"
+   "cup.setname"
   ],
   "cooler_subject_sixth": [
    "kazeem.lift",
@@ -126754,10 +126847,10 @@
    "kazeem.use"
   ],
   "cooler_subject_third": [
+   "person.rest",
    "bowl.give",
    "bowl.iscrying",
-   "cooler_subject_third.hears",
-   "person.rest"
+   "cooler_subject_third.hears"
   ],
   "cos_test_obj": [
    "cos_test_obj.ping"
@@ -129141,6 +129234,9 @@
   "sprite": [
    "sprite.set"
   ],
+  "stack": [
+   "stack.appear"
+  ],
   "started": [
    "started.interactwith",
    "started.dance",
@@ -129521,9 +129617,9 @@
    "person.rest"
   ],
   "true_love_figure": [
+   "person.rest",
    "true_love_figure.love",
-   "true_love_figure.arrivesat",
-   "person.rest"
+   "true_love_figure.arrivesat"
   ],
   "truth": [
    "truth.without",
@@ -133638,6 +133734,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -136022,6 +136119,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -157762,6 +157860,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -158311,6 +158410,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -158771,6 +158871,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -158962,6 +159063,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -171280,6 +171382,7 @@
     "scope": "run",
     "from": "run-0e8c",
     "funcs": [
+     "stack.appear",
      "pepe.setnumtoilets",
      "veryhigh.setfuellevel",
      "jesus.rest",
@@ -171769,7 +171872,8 @@
     "generator.addcustomer",
     "jesus.rest",
     "veryhigh.setfuellevel",
-    "pepe.setnumtoilets"
+    "pepe.setnumtoilets",
+    "stack.appear"
    ]
   },
   "run-10dc": {
@@ -178327,7 +178431,8 @@
     "generator.addcustomer",
     "jesus.rest",
     "veryhigh.setfuellevel",
-    "pepe.setnumtoilets"
+    "pepe.setnumtoilets",
+    "stack.appear"
    ],
    "runs": [
     "run-0e8c",
@@ -184316,6 +184421,9 @@
   "sprite": [
    "sprite.set"
   ],
+  "stack": [
+   "stack.appear"
+  ],
   "started": [
    "started.interactwith",
    "started.dance",
@@ -185666,6 +185774,7 @@
   "dunni": [],
   "generator": [],
   "veryhigh": [],
+  "stack": [],
   "kazeem.goodqualities": [],
   "app": [],
   "#sbk": [],
@@ -186579,6 +186688,7 @@
    "shoes",
    "singer",
    "sit",
+   "stack",
    "started",
    "story",
    "tbu",
@@ -186726,5 +186836,5 @@
   "n": 2,
   "rule": "a function with no calls in the last 2 agendas fades; a call revives it"
  },
- "updated": "2027-01-01T11:00:10-05:00"
+ "updated": "2027-01-01T11:01:16-05:00"
 }
