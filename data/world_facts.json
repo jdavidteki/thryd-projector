@@ -7302,16 +7302,6 @@
 ],
 "hpr": [
 {
-"id": "wf_900ef84646",
-"kind": "consequence",
-"text": "A Yaba bookshop receipt with Bisola's name and 'brown envelope' on it, 7:40am, turns up with the teomarisollove, which is still in love, said out loud by Marisol (w14 causeway).",
-"code": "marker_c.interactwith(hpr){ hpr.receives(marker_c.envelope); hpr.remembers(bisola, 'brown envelope'); }",
-"author": "cos",
-"run": "run-5a58c4",
-"card": "j6",
-"other": "marker_c"
-},
-{
 "id": "wt_5d1f37c432",
 "kind": "func_call",
 "text": "The customer typed [[hpr]] on run-cf203b j54.",
@@ -7349,6 +7339,16 @@
 "author": "cos",
 "run": "run-606ed7",
 "card": "j23",
+"other": null
+},
+{
+"id": "wt_484b3211e3",
+"kind": "state",
+"text": "Hpr receives fly.free.",
+"code": "hpr.receives(fly.free);",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j64",
 "other": null
 }
 ],
@@ -11332,16 +11332,6 @@
 ],
 "life": [
 {
-"id": "wt_315739bf59",
-"kind": "state",
-"text": "A carton of Life is being sold at the gate; the kids ask what is inside. (typed as life) (strong)",
-"code": "life.appear('gate');",
-"author": "cos",
-"run": "run-fa5946",
-"card": "j38",
-"other": null
-},
-{
 "id": "wt_85ff130627",
 "kind": "state",
 "text": "Life enters the world on the steps as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as life) (strong)",
@@ -11380,6 +11370,16 @@
 "run": "run-6fb0c0",
 "card": "j43",
 "other": "uwsaas"
+},
+{
+"id": "wt_22a0308c30",
+"kind": "state",
+"text": "Life enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as life) (strong)",
+"code": "life.appear('yard');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j64",
+"other": null
 }
 ],
 "yaba_bukka_counter_subject": [
@@ -30720,6 +30720,16 @@
 "run": "run-6fb0c0",
 "card": "j51",
 "other": null
+},
+{
+"id": "wt_6102875e6c",
+"kind": "state",
+"text": "Judgementday enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as judgementday) (strong)",
+"code": "judgementday.appear('yard');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j64",
+"other": null
 }
 ],
 "madam": [
@@ -31902,16 +31912,6 @@
 ],
 "today_episode_fear_figure": [
 {
-"id": "wt_73bc5391a5",
-"kind": "consequence",
-"text": "ripple: today_episode_fear_figure.receives(jesus.searching); today_episode_fear_figure.set('adichie', 'but the devil’s got me surrounded');",
-"code": "today_episode_fear_figure.receives(jesus.searching); today_episode_fear_figure.set('adichie', 'but the devil’s got me surrounded');",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j58",
-"other": null
-},
-{
 "id": "wt_4a31f533f1",
 "kind": "consequence",
 "text": "ripple: today_episode_fear_figure.receives(pepe.osdf); today_episode_fear_figure.set('adichie', 'be a bishop not a pepe');",
@@ -31949,6 +31949,16 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j63",
+"other": null
+},
+{
+"id": "wt_0d9bdd6bf8",
+"kind": "consequence",
+"text": "ripple: today_episode_fear_figure.receives(hpr.free); today_episode_fear_figure.set('confirming', 'neva reach precision, free away, dancing afrobeats');",
+"code": "today_episode_fear_figure.receives(hpr.free); today_episode_fear_figure.set('confirming', 'neva reach precision, free away, dancing afrobeats');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j64",
 "other": null
 }
 ],
@@ -32921,20 +32931,21 @@
 "card": "j63",
 "other": null
 }
+],
+"buccicomedian": [
+{
+"id": "wt_ab877e0c70",
+"kind": "state",
+"text": "Buccicomedian enters the world in the yard as an object that acts on the scene (what it does comes from what the word means, never a label on a box). (typed as buccicomedian) (strong)",
+"code": "buccicomedian.appear('yard');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j64",
+"other": null
+}
 ]
 },
 "consequences": [
-{
-"id": "wf_95218eddaa",
-"ts": "2026-12-30T19:47:56-0500",
-"a": "cup",
-"b": "yvsfdl",
-"code": "cup.interactwith(yvsfdl){ yvsfdl.receives(cup.something); }",
-"text": "The yvsfdl now remembers the cup: Cup setname two: handled the cutlasses at a time.",
-"author": "cos",
-"run": "run-0e8c",
-"card": "j53"
-},
 {
 "id": "wf_9058cc34cd",
 "ts": "2026-12-30T19:53:11-0500",
@@ -33363,6 +33374,17 @@
 "author": "cos",
 "run": "run-0e8c",
 "card": "j63"
+},
+{
+"id": "wt_0d9bdd6bf8",
+"ts": "2027-01-02T10:15:18-0500",
+"a": null,
+"b": "today_episode_fear_figure",
+"code": "today_episode_fear_figure.receives(hpr.free); today_episode_fear_figure.set('confirming', 'neva reach precision, free away, dancing afrobeats');",
+"text": "ripple: today_episode_fear_figure.receives(hpr.free); today_episode_fear_figure.set('confirming', 'neva reach precision, free away, dancing afrobeats');",
+"author": "cos",
+"run": "run-0e8c",
+"card": "j64"
 }
 ],
 "memories": [
@@ -33466,5 +33488,5 @@
 "card": "j9"
 }
 ],
-"updated": "2027-01-02T09:52:08-0500"
+"updated": "2027-01-02T10:16:11-0500"
 }
