@@ -95,7 +95,7 @@
  "lines": 219,
  "next_lock_at_lines": 232,
  "lock_open": false,
- "at": "2027-01-02T14:14:35-05:00",
+ "at": "2027-01-02T14:14:47-05:00",
  "pinned": true,
  "angles": {
   "you": "you",
@@ -121,13 +121,6 @@
  },
  "pending": null,
  "resolved": [
-  {
-   "event_id": "pick-c6e1cfaf-a5f2-4b1d-8672-d462139f09b3",
-   "type": "card_pick",
-   "status": "seated",
-   "job": "j63",
-   "action": null
-  },
   {
    "event_id": "menu-f056fedc-62c7-4b9e-bbce-81ec86b933e5",
    "type": "menu_action",
@@ -207,6 +200,14 @@
    "status": "done",
    "job": "j69",
    "action": "prayer: run-17efb0 p58: no",
+   "note": "held, tap Send all"
+  },
+  {
+   "event_id": "menu-85e2ec54-2a7b-4682-9df3-b4b17504158f",
+   "type": "menu_action",
+   "status": "done",
+   "job": "j69",
+   "action": "prayer: run-17efb0 p57: maybe",
    "note": "held, tap Send all"
   }
  ],
@@ -440,24 +441,12 @@
  ],
  "sheet": {
   "kind": "prayers",
-  "prompt": "🙏 Prayer jobs · 44 answered · 100 listed · 47 sent",
+  "prompt": "🙏 Prayer jobs · 45 answered · 100 listed · 47 sent",
   "helpText": "5 at a time, Next for more. Tap Yes, Maybe or No. Answers are held and the card moves to the back; nothing is sent until you tap Send all.",
   "options": [
    {
-    "label": "📨 Send all answered prayers (44)",
-    "value": "prayer: send all 44"
-   },
-   {
-    "label": "Yes 🙏",
-    "value": "prayer: run-17efb0 p57: yes"
-   },
-   {
-    "label": "Maybe 🤔",
-    "value": "prayer: run-17efb0 p57: maybe"
-   },
-   {
-    "label": "No ✋",
-    "value": "prayer: run-17efb0 p57: no"
+    "label": "📨 Send all answered prayers (45)",
+    "value": "prayer: send all 45"
    },
    {
     "label": "Yes 🙏",
@@ -1646,46 +1635,34 @@
    {
     "label": "No ✋",
     "value": "prayer: run-17efb0 p58: no"
+   },
+   {
+    "label": "Yes 🙏",
+    "value": "prayer: run-17efb0 p57: yes"
+   },
+   {
+    "label": "Maybe 🤔",
+    "value": "prayer: run-17efb0 p57: maybe"
+   },
+   {
+    "label": "No ✋",
+    "value": "prayer: run-17efb0 p57: no"
    }
   ],
   "allowCustom": false,
-  "at": "2027-01-02T14:14:32-05:00",
+  "at": "2027-01-02T14:14:45-05:00",
   "source_action": "menu: Prayer jobs",
   "counts": {
-   "answered": 44,
+   "answered": 45,
    "listed": 100,
    "sent": 47
   },
   "send_all": {
-   "label": "📨 Send all answered prayers (44)",
-   "value": "prayer: send all 44",
-   "count": 44
+   "label": "📨 Send all answered prayers (45)",
+   "value": "prayer: send all 45",
+   "count": 45
   },
   "cards": [
-   {
-    "id": "p57",
-    "prompt": "🙏 p57: Bus stop crowd asks God for one quiet hour before the work starts. Yes, maybe or no?",
-    "helpText": "Prayer card. Not seated: it only changes the world.",
-    "options": [
-     {
-      "label": "Yes 🙏",
-      "value": "prayer: run-17efb0 p57: yes",
-      "safe": "The hour stays still, and Bus stop crowd gets a clear start. Rack focus from the speaker to the answer."
-     },
-     {
-      "label": "Maybe 🤔",
-      "value": "prayer: run-17efb0 p57: maybe",
-      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
-     },
-     {
-      "label": "No ✋",
-      "value": "prayer: run-17efb0 p57: no",
-      "safe": "The work arrives early, and Bus stop crowd has to begin in the noise. Close-up, shallow depth, a long held beat."
-     }
-    ],
-    "from": "submit → billionaires",
-    "run": "run-17efb0"
-   },
    {
     "id": "p56",
     "prompt": "🙏 p56: Bus stop crowd asks God to let the house stay ordinary tonight. Yes, maybe or no?",
@@ -4237,11 +4214,39 @@
     "answer": "no",
     "answer_label": "No ✋",
     "answered_at": "2027-01-02T14:14:32.751-05:00"
+   },
+   {
+    "id": "p57",
+    "prompt": "🙏 p57: Bus stop crowd asks God for one quiet hour before the work starts. Yes, maybe or no?",
+    "helpText": "Prayer card. Not seated: it only changes the world.",
+    "options": [
+     {
+      "label": "Yes 🙏",
+      "value": "prayer: run-17efb0 p57: yes",
+      "safe": "The hour stays still, and Bus stop crowd gets a clear start. Rack focus from the speaker to the answer."
+     },
+     {
+      "label": "Maybe 🤔",
+      "value": "prayer: run-17efb0 p57: maybe",
+      "safe": "Neither happens yet: the ask hangs in the room. Hold a long beat on the asker's face, no cut."
+     },
+     {
+      "label": "No ✋",
+      "value": "prayer: run-17efb0 p57: no",
+      "safe": "The work arrives early, and Bus stop crowd has to begin in the noise. Close-up, shallow depth, a long held beat."
+     }
+    ],
+    "from": "submit → billionaires",
+    "run": "run-17efb0",
+    "held": true,
+    "answer": "maybe",
+    "answer_label": "Maybe 🤔",
+    "answered_at": "2027-01-02T14:14:45.581-05:00"
    }
   ],
   "page_size": 5
  },
- "sheet_hash": "41f5764eb27a7a1b",
+ "sheet_hash": "edcfccd14d4a9ba2",
  "narr_ahead": {
   "job": "j69",
   "options": [
