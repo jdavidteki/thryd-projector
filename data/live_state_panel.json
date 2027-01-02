@@ -3,7 +3,7 @@
  "source": "thryd-db/live_state.py + world_routines.py (local sqlite, zero credits)",
  "runs": {
   "run-6fb0c0": {
-   "header": "live state after j118: 64.48 real h = 386.88 story h (scale 6x)",
+   "header": "live state after j118: 96.48 real h = 578.88 story h (scale 6x)",
    "last_job": "j118",
    "lines": [
     {
@@ -2297,94 +2297,9 @@
      "run": "run-6fb0c0"
     }
    ],
-   "snapshot_at": "2027-01-01T01:52:52-05:00",
-   "at": "2027-01-01T01:52:52-05:00",
+   "snapshot_at": "2027-01-02T09:52:49-05:00",
+   "at": "2027-01-02T09:52:49-05:00",
    "source": "thryd-db/live_state.py"
-  },
-  "run-0e8c": {
-   "lines": [
-    {
-     "id": "trg-t8-fired-1",
-     "kind": "trigger",
-     "ts": "2027-01-01T02:07:38-05:00",
-     "story_at": "2027-01-01T02:07:38-05:00",
-     "run": "run-0e8c",
-     "t": "chief.whisper('say');  // ⟵ \"- and now you say i tudunt #thryd\" — https://notnotnotnotyn.medium.com/805-we-tend-to-think-africans-are-stupid-77cd5c8885b1",
-     "note": "t8 fired: chief.whisper('say') happened [[because]] the wait ended and 2 jobs passed, then chief.availability != 'gone' held · armed at world time unknown (our time 01:25); fired at world time unknown (our time 02:07) · author: world · bank // ⟵ \"- and now you say i tudunt #thryd\" — https://notnotnotnotyn.medium.com/805-we-tend-to-think-africans-are-stupid-77cd5c8885b1",
-     "author": "world",
-     "citation": {
-      "line": "- and now you say i tudunt #thryd",
-      "kind": "medium",
-      "source": "https://notnotnotnotyn.medium.com/805-we-tend-to-think-africans-are-stupid-77cd5c8885b1",
-      "title": "805. we tend to think africans are stupid"
-     }
-    },
-    {
-     "id": "trg-t9-armed",
-     "kind": "trigger",
-     "ts": "2027-01-01T02:36:51-05:00",
-     "story_at": "2027-01-01T02:36:51-05:00",
-     "run": "run-0e8c",
-     "t": "after(2 jobs).if(chief.activity != 'sleeping').then(chief.checkwatch('time'));  // ⟵ \"Narrator (\"#time - yes lawwdddd!\"): We break the loop.\" — https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
-     "note": "t9 waiting: condition held; waiting 2 jobs · armed at world time unknown (our time 02:36 01 Jan); fires at job j56 · author: world · bank // ⟵ \"Narrator (\"#time - yes lawwdddd!\"): We break the loop.\" — https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
-     "author": "world",
-     "citation": {
-      "line": "Narrator (\"#time - yes lawwdddd!\"): We break the loop.",
-      "kind": "medium",
-      "source": "https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
-      "title": "agenda1: compel reality"
-     }
-    },
-    {
-     "id": "trg-t9-fired-1",
-     "kind": "trigger",
-     "ts": "2027-01-01T09:31:55-05:00",
-     "story_at": "2027-01-01T09:31:55-05:00",
-     "run": "run-0e8c",
-     "t": "chief.checkwatch('time');  // ⟵ \"Narrator (\"#time - yes lawwdddd!\"): We break the loop.\" — https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
-     "note": "t9 fired: chief.checkwatch('time') happened [[because]] the wait ended and 2 jobs passed, then chief.activity != 'sleeping' held · armed at world time unknown (our time 02:36); fired at world time unknown (our time 09:31) · author: world · bank // ⟵ \"Narrator (\"#time - yes lawwdddd!\"): We break the loop.\" — https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
-     "author": "world",
-     "citation": {
-      "line": "Narrator (\"#time - yes lawwdddd!\"): We break the loop.",
-      "kind": "medium",
-      "source": "https://notnotnotnotyn.medium.com/agenda1-compel-reality-8c5a827468bc",
-      "title": "agenda1: compel reality"
-     }
-    },
-    {
-     "id": "trg-t10-armed",
-     "kind": "trigger",
-     "ts": "2027-01-01T10:42:43-05:00",
-     "story_at": "2027-01-01T10:42:43-05:00",
-     "run": "run-0e8c",
-     "t": "after(2 jobs).if(dozie.activity != 'sleeping').then(dozie.notice('knew'));  // ⟵ \"we knew they'd resort to this.\" — x.com/notnotnotnotyn/status/1660674227802980354",
-     "note": "t10 waiting: condition held; waiting 2 jobs · armed at world time unknown (our time 10:42 01 Jan); fires at job j60 · author: world · bank // ⟵ \"we knew they'd resort to this.\" — x.com/notnotnotnotyn/status/1660674227802980354",
-     "author": "world",
-     "citation": {
-      "line": "we knew they'd resort to this.",
-      "kind": "tweet",
-      "id": "1660674227802980354",
-      "source": "x.com/notnotnotnotyn/status/1660674227802980354"
-     }
-    },
-    {
-     "id": "trg-t10-expired",
-     "kind": "trigger",
-     "ts": "2027-01-01T10:56:02-05:00",
-     "story_at": "2027-01-01T10:56:02-05:00",
-     "run": "run-0e8c",
-     "t": "after(2 jobs).if(dozie.activity != 'sleeping').then(dozie.notice('knew'));  // ⟵ \"we knew they'd resort to this.\" — x.com/notnotnotnotyn/status/1660674227802980354",
-     "note": "t10 expired: the world trigger belonged to an earlier reality fork · author: world · bank // ⟵ \"we knew they'd resort to this.\" — x.com/notnotnotnotyn/status/1660674227802980354",
-     "author": "world",
-     "citation": {
-      "line": "we knew they'd resort to this.",
-      "kind": "tweet",
-      "id": "1660674227802980354",
-      "source": "x.com/notnotnotnotyn/status/1660674227802980354"
-     }
-    }
-   ],
-   "snapshot": []
   }
  }
 }
